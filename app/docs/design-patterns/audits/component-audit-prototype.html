@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
   <title>Component audit of the prototype</title>
-  <meta name="description" content="The component audit playbook run automatically on every v4 page of the prototype: our own components, the design system components we have customised, and issues by component.">
+  <meta name="description" content="The component audit playbook run on every v4 page: the GOV.UK and MoJ components we use, which we customise, how they combine into page patterns, our own components, and where they drift or duplicate.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-10-23">
   <meta name="generated-by" content="scripts/component-audit.js">
@@ -14,12 +14,18 @@
   <style>
     body, .govuk-body, .govuk-heading-xl, .govuk-heading-l, .govuk-heading-m, .govuk-table, .govuk-list { font-family: Arial, sans-serif; }
     section { margin-bottom: 60px; }
+    h3.govuk-heading-m { margin-top: 40px; }
     .govuk-table { margin-bottom: 30px; }
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
     .govuk-table__header, .govuk-table__cell { padding: 10px; vertical-align: top; }
-    .govuk-table img { max-width: 260px; max-height: 120px; border: 1px solid #b1b4b6; background: #fff; display: block; margin-bottom: 5px; }
-    .govuk-table code { overflow-wrap: anywhere; }
+    .app-drift { background: #fff7e6; }
+    .app-item { border-top: 1px solid #b1b4b6; padding-top: 10px; margin-bottom: 40px; }
+    .app-shot { display: block; max-width: 100%; height: auto; border: 1px solid #b1b4b6; background: #fff; margin-bottom: 15px; }
+    .app-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .app-figure { margin: 0; }
+    .app-code { background: #f3f2f1; padding: 16px; overflow: auto; font-size: 14px; line-height: 1.4; max-height: 520px; margin: 0; }
     .app-muted { color: #505a5f; }
+    code { overflow-wrap: anywhere; }
   </style>
 </head>
 <body class="govuk-template__body app-doc">
@@ -30,7 +36,7 @@
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
-        <span class="govuk-phase-banner__text">Generated on 2026-10-23 by <code>scripts/component-audit.js</code>. A first automated run of the playbook, not reviewed by a person yet.</span>
+        <span class="govuk-phase-banner__text">Generated on 2026-10-23 by <code>scripts/component-audit.js</code>. An automated run of the playbook, not reviewed by a person yet.</span>
       </p>
     </div>
     <a href="/docs" class="govuk-back-link">&larr; Notes and thinking</a>
@@ -40,65 +46,208 @@
 
       <section id="summary">
         <h2 class="govuk-heading-l">Summary</h2>
-        <p class="govuk-body">The <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on 103 v4 pages.</p>
-        <ul class="govuk-list govuk-list--bullet">
-          <li><strong>7 of our own components</strong>, listed below.</li>
-          <li><strong>7 design system components we have customised</strong>: local CSS changes how they look on at least one page.</li>
-          <li><strong>16 design system components used as supplied</strong>, not listed: back-link, button, character-count, fieldset, hint, input, inset-text, label, pagination, radios, skip-link, summary-card, summary-list, tabs, textarea, warning-text.</li>
-          <li><strong>9 issues</strong>, one per rule and component.</li>
-          <li><strong>2 v4 links go to pages outside v4</strong>, so were not audited: <code>/v4/certificates-of-compliance/basic-user/producer-certificate → /v3/certificates-of-compliance/main/producer-certificate</code>, <code>/v4/certificates-of-compliance/admin-user/producer-certificate → /v3/certificates-of-compliance/main/producer-certificate</code>.</li>
-        </ul>
+        <p class="govuk-body">The <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on 97 v4 pages and 47 v4 page templates.</p>
+        <ol class="govuk-list govuk-list--number">
+          <li><a class="govuk-link" href="#design-system">23 GOV.UK and MoJ components</a> in use.</li>
+          <li><a class="govuk-link" href="#customised">7 of them changed by our own CSS</a>, and 5 built both with the macro and by hand.</li>
+          <li><a class="govuk-link" href="#patterns">5 page patterns</a> combine them, across 7 processes.</li>
+          <li><a class="govuk-link" href="#own">8 of our own components and 18 shared building blocks</a>.</li>
+          <li><a class="govuk-link" href="#drift">26 differences between processes in the page patterns, 6 components that render more than one way, and 1 set of files that look like the same thing built twice</a>.</li>
+        </ol>
       </section>
 
-      <section id="own">
-        <h2 class="govuk-heading-l">Our own components</h2>
+      <section id="design-system">
+        <h2 class="govuk-heading-l">1. GOV.UK and MoJ components we use</h2>
+        <p class="govuk-body">"Built with" comes from the v4 templates: the component's macro, its HTML written by hand, or both. "Inside another component" means it is only rendered by another component, such as a label inside radios.</p>
         
         <div class="moj-scrollable-pane" role="region" tabindex="0">
         <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">Components built for the prototype (app- and defra-)</caption>
-          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Variants</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
+          <caption class="govuk-table__caption govuk-table__caption--m">Design system components on v4 pages</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Library</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th><th scope="col" class="govuk-table__header">Variants</th><th scope="col" class="govuk-table__header">Built with</th><th scope="col" class="govuk-table__header">Our CSS</th></tr></thead>
           <tbody class="govuk-table__body">
             <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>app-card</code></th>
-              <td class="govuk-table__cell">clickable</td>
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/back-link/">back-link</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">87</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/button/">button</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">82</td>
+              <td class="govuk-table__cell">secondary, warning</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Macro and by hand</strong></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/character-count/">character-count</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">7</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/fieldset/">fieldset</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">18</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/hint/">hint</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">54</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">By hand</strong></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/input/">input</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">50</td>
+              <td class="govuk-table__cell">width-10, width-3</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Macro and by hand</strong></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/inset-text/">inset-text</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
               <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card.png" alt="app-card" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
             </tr>
             <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>app-card-group</code></th>
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/label/">label</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">71</td>
+              <td class="govuk-table__cell">l, m, s</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">By hand</strong></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/pagination/">pagination</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">23</td>
               <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><span class="app-muted">Inside another component</span></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/phase-banner/">phase-banner</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">92</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><span class="app-muted">Inside another component</span></td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-govuk-phase-banner">Customised</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/radios/">radios</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">16</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/service-navigation/">service-navigation</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">92</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><span class="app-muted">Inside another component</span></td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-govuk-service-navigation">Customised</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/skip-link/">skip-link</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">92</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><span class="app-muted">Inside another component</span></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/summary-list/">summary-card</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">6</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">By hand</strong></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/summary-list/">summary-list</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">12</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/table/">table</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">33</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Macro and by hand</strong></td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-govuk-table">Customised</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/tabs/">tabs</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">27</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Macro and by hand</strong></td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/tag/">tag</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">92</td>
+              <td class="govuk-table__cell">green, grey, light-blue, red, teal, yellow</td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Macro and by hand</strong></td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-govuk-tag">Customised</a></td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/textarea/">textarea</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">11</td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-system.service.gov.uk/components/warning-text/">warning-text</a></th>
+              <td class="govuk-table__cell">GOV.UK</td>
               <td class="govuk-table__cell govuk-table__cell--numeric">3</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-card-group.png" alt="app-card-group" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--cards">Example page</a></td>
+              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell">As supplied</td>
             </tr>
             <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>app-empty-state</code></th>
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/scrollable-pane/">scrollable-pane</a></th>
+              <td class="govuk-table__cell">MoJ</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">33</td>
               <td class="govuk-table__cell"><span class="app-muted">None</span></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">2</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-empty-state.png" alt="app-empty-state" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/organisation-details/submission-details">Example page</a></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">By hand</strong></td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-moj-scrollable-pane">Customised</a></td>
             </tr>
             <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>app-home-search</code></th>
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/search/">search</a></th>
+              <td class="govuk-table__cell">MoJ</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">26</td>
               <td class="govuk-table__cell"><span class="app-muted">None</span></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-home-search.png" alt="app-home-search" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--search-cards">Example page</a></td>
+              <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">By hand</strong></td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-moj-search">Customised</a></td>
             </tr>
             <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>app-service-list</code></th>
+              <th scope="row" class="govuk-table__header"><a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/sub-navigation/">sub-navigation</a></th>
+              <td class="govuk-table__cell">MoJ</td>
+              <td class="govuk-table__cell govuk-table__cell--numeric">21</td>
               <td class="govuk-table__cell"><span class="app-muted">None</span></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">1</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/app-service-list.png" alt="app-service-list" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/regulator-index--service-list">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>defra-internal-footer</code></th>
-              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">102</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal-footer.png" alt="defra-internal-footer" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>defra-internal-header</code></th>
-              <td class="govuk-table__cell"><span class="app-muted">None</span></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">102</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/defra-internal-header.png" alt="defra-internal-header" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
+              <td class="govuk-table__cell">Macro</td>
+              <td class="govuk-table__cell"><a class="govuk-link" href="#custom-moj-sub-navigation">Customised</a></td>
             </tr>
           </tbody>
         </table>
@@ -106,92 +255,1751 @@
       </section>
 
       <section id="customised">
-        <h2 class="govuk-heading-l">Customised design system components</h2>
-        <p class="govuk-body">A component is customised when a rule in the prototype's CSS that is not in the design system's own CSS targets it and matches something on a v4 page.</p>
+        <h2 class="govuk-heading-l">2. Components we have customised</h2>
+        <p class="govuk-body">A rule in the prototype's CSS that is not in the design system's own CSS targets the component and matches something on a v4 page.</p>
         
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-        <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">GOV.UK and MoJ components changed by local CSS</caption>
-          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Local CSS rules</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
-          <tbody class="govuk-table__body">
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>govuk-phase-banner</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .govuk-phase-banner__text-link</code></li><li><code>.v4 .govuk-phase-banner__text-link:focus</code></li><li><code>.v4 .govuk-phase-banner__text-link:hover</code></li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">102 of 102</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-phase-banner.png" alt="govuk-phase-banner" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>govuk-service-navigation</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.defra-internal .govuk-service-navigation</code></li><li><code>.defra-internal .govuk-service-navigation .govuk-service-navigation__container</code></li><li><code>.defra-internal .govuk-service-navigation .govuk-service-navigation__link:hover</code></li><li><code>.defra-internal .govuk-service-navigation &gt; .govuk-width-container</code></li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">102 of 102</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-service-navigation.png" alt="govuk-service-navigation" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>govuk-table</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.govuk-table__row</code></li><li><code>.v4 .moj-scrollable-pane .govuk-table__cell</code></li><li><code>.v4 .moj-scrollable-pane .govuk-table__header</code></li><li><code>.v4 .v3-compact-table .govuk-table__body .govuk-table__cell</code></li><li>and 1 more</li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">42 of 42</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-table.png" alt="govuk-table" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>govuk-tag</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .govuk-tag</code></li><li><code>.v4 .v3-compact-table .govuk-tag</code></li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">102 of 102</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/govuk-tag.png" alt="govuk-tag" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>moj-scrollable-pane</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .v3-allocation-panel .moj-scrollable-pane</code></li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">16 of 42</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-scrollable-pane.png" alt="moj-scrollable-pane" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>moj-search</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .v3-search-flush .moj-search__button</code></li><li><code>.v4 .v3-search-flush .moj-search__input-wrapper &gt; .moj-search__input</code></li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">32 of 33</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-search.png" alt="moj-search" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/approved-persons/">Example page</a></td>
-            </tr>
-            <tr class="govuk-table__row">
-              <th scope="row" class="govuk-table__header"><code>moj-sub-navigation</code></th>
-              <td class="govuk-table__cell"><ul class="govuk-list govuk-body-s"><li><code>.v4 .moj-sub-navigation</code></li><li><code>.v4 .moj-sub-navigation__item</code></li><li><code>.v4 .moj-sub-navigation__item:last-child</code></li><li><code>.v4 .moj-sub-navigation__link</code></li><li>and 7 more</li></ul></td>
-              <td class="govuk-table__cell govuk-table__cell--numeric">27 of 27</td>
-              <td class="govuk-table__cell"><img src="/public/images/docs/component-audit/moj-sub-navigation.png" alt="moj-sub-navigation" loading="lazy"><a class="govuk-link govuk-body-s" href="/v4/certificates-of-compliance/basic-user/certificates">Example page</a></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="app-item" id="custom-govuk-phase-banner">
+          <h3 class="govuk-heading-m">phase-banner <span class="govuk-caption-m">GOV.UK</span></h3>
+          <p class="govuk-body">Changed on 92 of the 92 pages that use it. Our CSS changes its background, border, color, cursor, font, margin, outline, padding, underline.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/govuk-phase-banner.png" alt="govuk-phase-banner" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.v4 .govuk-phase-banner__text-link { background: none; border: none; padding: 0px; margin-left: 10px; color: var(--govuk-link-colour, #1a65a6); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: inherit; }
+.v4 .govuk-phase-banner__text-link:hover { color: var(--govuk-link-hover-colour, #0f385c); }
+.v4 .govuk-phase-banner__text-link:focus { outline: rgb(255, 221, 0) solid 3px; outline-offset: 2px; }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;govuk-phase-banner govuk-width-container&quot;&gt;
+  &lt;p class=&quot;govuk-phase-banner__content&quot;&gt;
+    &lt;strong class=&quot;govuk-tag govuk-phase-banner__content__tag govuk-tag--green&quot;&gt;
+      Prototype: &amp;nbsp;v4
+    &lt;/strong&gt;
+    &lt;span class=&quot;govuk-phase-banner__text&quot;&gt;
+      This is used to test new ideas and get feedback from users. &lt;button type=&quot;button&quot; class=&quot;govuk-phase-banner__text-link&quot; id=&quot;changelog-modal-trigger&quot; aria-controls=&quot;changelog-modal&quot; style=&quot;display: none;&quot;&gt;View page changes&lt;/button&gt;
+    &lt;/span&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="custom-govuk-service-navigation">
+          <h3 class="govuk-heading-m">service-navigation <span class="govuk-caption-m">GOV.UK</span></h3>
+          <p class="govuk-body">Changed on 92 of the 92 pages that use it. Our CSS changes its align-items, background, border, color, display, flex.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/govuk-service-navigation.png" alt="govuk-service-navigation" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.defra-internal .govuk-service-navigation { background-color: rgb(235, 248, 239); border: 0px; }
+.defra-internal .govuk-service-navigation &gt; .govuk-width-container { display: flex; align-items: baseline; }
+.defra-internal .govuk-service-navigation .govuk-service-navigation__container { flex-grow: 1; }
+.defra-internal .govuk-service-navigation .govuk-service-navigation__link:hover, .defra-internal .govuk-service-navigation .govuk-service-navigation__toggle:hover { color: rgb(9, 73, 49); }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;section aria-label=&quot;Service information&quot; class=&quot;govuk-service-navigation&quot; data-module=&quot;govuk-service-navigation&quot; data-govuk-service-navigation-init=&quot;&quot;&gt;
+  &lt;div class=&quot;govuk-width-container&quot;&gt;
+    &lt;div class=&quot;govuk-service-navigation__container&quot;&gt;
+        &lt;span class=&quot;govuk-service-navigation__service-name&quot;&gt;
+            &lt;a href=&quot;/&quot; class=&quot;govuk-service-navigation__link&quot;&gt;
+              pEPR: Regulators' Service
+            &lt;/a&gt;
+        &lt;/span&gt;
+    &lt;/div&gt;
+      &lt;ul class=&quot;defra-internal-service-navigation__account&quot;&gt;
+        &lt;li&gt;&lt;span class=&quot;govuk-visually-hidden&quot;&gt;Signed in as &lt;/span&gt;Rachel Adams&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Sign out&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;/section&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="custom-govuk-table">
+          <h3 class="govuk-heading-m">table <span class="govuk-caption-m">GOV.UK</span></h3>
+          <p class="govuk-body">Changed on 33 of the 33 pages that use it. Our CSS changes its break-inside, font, vertical-align, wrapping.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/govuk-table.png" alt="govuk-table" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.v4 .moj-scrollable-pane .govuk-table__header, .v4 .moj-scrollable-pane .govuk-table__cell { white-space: normal; }
+.v4 .v4-compact-table .govuk-table__body .govuk-table__cell { font-size: 1rem; vertical-align: middle; }
+.v4 .v4-compact-table .govuk-table__header { font-size: 1rem; vertical-align: middle; }
+.govuk-table__row { break-inside: avoid; }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;table class=&quot;govuk-table v4-compact-table govuk-!-margin-bottom-0&quot;&gt;
+      &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot; id=&quot;scrollable-pane-label-0&quot;&gt;Caseload by basic user and application status&lt;/caption&gt;
+      &lt;thead class=&quot;govuk-table__head&quot;&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;Basic user&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;Pending&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;Accepted&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;Rejected&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;Action&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody class=&quot;govuk-table__body&quot;&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Sarah Sheridan&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;10&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-01&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to Sarah Sheridan&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;James Cooper&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;10&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-02&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to James Cooper&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Priya Patel&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;10&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-03&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to Priya Patel&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Michael O'Brien&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-04&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to Michael O'Brien&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Assigned to me&lt;/th&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell&quot;&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header&quot;&gt;Total&lt;/th&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold&quot;&gt;30&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold&quot;&gt;0&lt;/td&gt;
+… 4 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="custom-govuk-tag">
+          <h3 class="govuk-heading-m">tag <span class="govuk-caption-m">GOV.UK</span></h3>
+          <p class="govuk-body">Changed on 92 of the 92 pages that use it. Our CSS changes its display, line-height, padding, size, wrapping.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/govuk-tag.png" alt="govuk-tag" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.v4 .govuk-tag { white-space: nowrap; max-width: none !important; width: auto !important; }
+.v4 .v4-compact-table .govuk-tag { display: inline-block; line-height: 1; padding: 2px 8px; }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;strong class=&quot;govuk-tag govuk-phase-banner__content__tag govuk-tag--green&quot;&gt;
+      Prototype: &amp;nbsp;v4
+    &lt;/strong&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="custom-moj-scrollable-pane">
+          <h3 class="govuk-heading-m">scrollable-pane <span class="govuk-caption-m">MoJ</span></h3>
+          <p class="govuk-body">Changed on 21 of the 33 pages that use it. Our CSS changes its background.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/moj-scrollable-pane.png" alt="moj-scrollable-pane" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.v4 .v4-allocation-panel .moj-scrollable-pane { background: linear-gradient(to right, rgb(243, 243, 243), rgb(243, 243, 243), rgba(255, 255, 255, 0) calc(1.5em)) 0% 0% / 100% 100% no-repeat local, radial-gradient(farthest-side at 0px 50%, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0)) 0% 0% / 0.75em 100% scroll, linear-gradient(to left, rgb(243, 243, 243), rgb(243, 243, 243), rgba(255, 255, 255, 0) calc(1.5em)) 0% 0% / 100% 100% local, radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0)) 100% center / 0.75em 100% scroll rgb(243, 243, 243); }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; tabindex=&quot;0&quot; aria-labelledby=&quot;scrollable-pane-label-0&quot;&gt;
+    &lt;table class=&quot;govuk-table v4-compact-table govuk-!-margin-bottom-0&quot;&gt;
+      &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot; id=&quot;scrollable-pane-label-0&quot;&gt;Caseload by basic user and application status&lt;/caption&gt;
+      &lt;thead class=&quot;govuk-table__head&quot;&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;Basic user&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;Pending&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;Accepted&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;Rejected&lt;/th&gt;
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;Action&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody class=&quot;govuk-table__body&quot;&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Sarah Sheridan&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;10&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-01&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to Sarah Sheridan&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;James Cooper&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;10&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-02&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to James Cooper&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Priya Patel&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;10&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-03&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to Priya Patel&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Michael O'Brien&lt;/th&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/assign-count?member=cs-cw-04&amp;amp;=&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to Michael O'Brien&lt;/span&gt;&lt;/a&gt;
+              &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Assigned to me&lt;/th&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;0&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell&quot;&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header&quot;&gt;Total&lt;/th&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold&quot;&gt;30&lt;/td&gt;
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold&quot;&gt;0&lt;/td&gt;
+… 6 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="custom-moj-search">
+          <h3 class="govuk-heading-m">search <span class="govuk-caption-m">MoJ</span></h3>
+          <p class="govuk-body">Changed on 25 of the 26 pages that use it. Our CSS changes its flex, margin.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/moj-search.png" alt="moj-search" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.v4 .v4-search-flush .moj-search__input-wrapper &gt; .moj-search__input { flex: 1 1 auto; }
+.v4 .v4-search-flush .moj-search__button { margin-left: 0px; }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;search class=&quot;moj-search v4-search-flush&quot;&gt;
+          &lt;form method=&quot;get&quot; action=&quot;/v4/approved-persons/index&quot;&gt;
+            &lt;input type=&quot;hidden&quot; name=&quot;tab&quot; value=&quot;pending&quot; style=&quot;&quot;&gt;
+&lt;div class=&quot;govuk-form-group&quot;&gt;
+  &lt;label class=&quot;govuk-label moj-search__label govuk-!-font-weight-bold&quot; for=&quot;option-2-ap-search&quot;&gt;
+    Search by organisation name or ID
+  &lt;/label&gt;
+  &lt;div class=&quot;govuk-input__wrapper moj-search__input-wrapper&quot;&gt;
+    &lt;input class=&quot;govuk-input moj-search__input&quot; id=&quot;option-2-ap-search&quot; name=&quot;reg-search&quot; type=&quot;search&quot; value=&quot;&quot; spellcheck=&quot;false&quot; autocomplete=&quot;off&quot; style=&quot;&quot;&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;govuk-button moj-search__button&quot; data-module=&quot;govuk-button&quot; data-govuk-button-init=&quot;&quot;&gt;
+      Search
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/search&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="custom-moj-sub-navigation">
+          <h3 class="govuk-heading-m">sub-navigation <span class="govuk-caption-m">MoJ</span></h3>
+          <p class="govuk-body">Changed on 21 of the 21 pages that use it. Our CSS changes its background, box-shadow, color, content, display, font, line-height, list style, margin, outline, padding, position, size, text-underline-offset, underline.</p>
+          <img class="app-shot" src="/public/images/docs/component-audit/moj-sub-navigation.png" alt="moj-sub-navigation" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Our CSS</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>.v4 .moj-sub-navigation { margin-top: 0px; margin-bottom: 30px; }
+.v4 .moj-sub-navigation__list { width: 100%; box-shadow: inset 0 -1px 0 var(--govuk-border-colour, #cecece); }
+.v4 .moj-sub-navigation__item { display: inline-block; margin-top: 0px; margin-right: 20px; box-shadow: none; }
+.v4 .moj-sub-navigation__item:last-child { box-shadow: none; }
+.v4 .moj-sub-navigation__link { padding-left: 0px; }
+.v4 .moj-sub-navigation__link:hover { color: var(--govuk-link-hover-colour, #0f385c); }
+.v4 .moj-sub-navigation__link:focus { position: relative; color: rgb(11, 12, 12); box-shadow: none; }
+.v4 .moj-sub-navigation__link:link, .v4 .moj-sub-navigation__link:visited { color: var(--govuk-link-colour, #1a65a6); }
+.v4 .moj-sub-navigation__link:link, .v4 .moj-sub-navigation__link:visited, .v4 .moj-sub-navigation__link:hover, .v4 .moj-sub-navigation__link:active { text-decoration: none; }
+.v4 .moj-sub-navigation__link:focus::before { width: 100%; height: 5px; }</code></pre></div>
+          </details>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;nav class=&quot;moj-sub-navigation govuk-!-margin-bottom-5 govuk-!-margin-top-6&quot; aria-label=&quot;Filter by producer type&quot;&gt;
+  &lt;ul class=&quot;moj-sub-navigation__list&quot;&gt;
+      &lt;li class=&quot;moj-sub-navigation__item&quot;&gt;
+        &lt;a class=&quot;moj-sub-navigation__link&quot; aria-current=&quot;page&quot; href=&quot;?producer-type=direct-producer&amp;amp;tab=pending&quot;&gt;Direct producers&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;moj-sub-navigation__item&quot;&gt;
+        &lt;a class=&quot;moj-sub-navigation__link&quot; href=&quot;?producer-type=compliance-scheme&amp;amp;tab=pending&quot;&gt;Compliance schemes&lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre></div>
+          </details>
         </div>
       </section>
 
-      <section id="issues">
-        <h2 class="govuk-heading-l">Issues by component</h2>
+      <section id="patterns">
+        <h2 class="govuk-heading-l">3. How we combine them into page patterns</h2>
+        <p class="govuk-body">Each pattern is the same job done in each process. The screenshots show the top of one page from each process. The table lists the components in the page's main content and the variants each process uses. Highlighted rows are where processes differ.</p>
+        
+        <div class="app-item" id="pattern-submissions_list">
+          <h3 class="govuk-heading-m">Submissions list</h3>
+          <p class="govuk-body">25 pages in 5 processes. Documented in the <a class="govuk-link" href="/docs/design-patterns/patterns/_pattern-submissions-list">pattern library</a>. Built from <code>includes/allocation/assign-error-text.njk</code>, <code>includes/allocation/list-messages.njk</code>, <code>includes/allocation-cells.njk</code>, <code>includes/allocation-messages.njk</code>, <code>includes/allocation-panel.njk</code>, <code>includes/allocation/allocation-panel--allocation-first.njk</code>, <code>includes/allocation/_table-cells.njk</code>, <code>includes/allocation/list-body.njk</code>, <code>includes/allocation/search-panel.njk</code>, <code>includes/allocation/sub-nav.njk</code>, <code>includes/allocation/submissions-tabs.njk</code>.</p>
+          <div class="app-shots"><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submissions_list_approved_people.png" alt="Submissions list: Approved people" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/approved-persons/index">Approved people</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submissions_list_certificates.png" alt="Submissions list: Certificates" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Certificates</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submissions_list_organisation_details.png" alt="Submissions list: Organisation details" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/organisation-details/index">Organisation details</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submissions_list_packaging_data.png" alt="Submissions list: Packaging data" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/packaging-data/accept-submission">Packaging data</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submissions_list_registration.png" alt="Submissions list: Registration" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/registration/cancel-registration">Registration</a></figcaption></figure></div>
+          
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Components in submissions list pages, by process</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Approved people</th><th scope="col" class="govuk-table__header">Certificates</th><th scope="col" class="govuk-table__header">Organisation details</th><th scope="col" class="govuk-table__header">Packaging data</th><th scope="col" class="govuk-table__header">Registration</th><th scope="col" class="govuk-table__header">Drift</th></tr></thead>
+          <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>moj-search</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-label</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-input</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-button</code></th>
+                <td class="govuk-table__cell">secondary</td><td class="govuk-table__cell">secondary</td><td class="govuk-table__cell">secondary</td><td class="govuk-table__cell">secondary</td><td class="govuk-table__cell">secondary</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>moj-scrollable-pane</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-table</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-tabs</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-pagination</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-hint</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>moj-sub-navigation</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-tag</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">green, grey, red, teal, yellow</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+          </tbody>
+        </table>
+        </div>
+        </div>
+        <div class="app-item" id="pattern-submission_details">
+          <h3 class="govuk-heading-m">Submission details</h3>
+          <p class="govuk-body">6 pages in 4 processes. <strong>Not in the pattern library yet.</strong> Built from <code>includes/allocation/activity.njk</code>, <code>includes/detail-body.njk</code>, <code>macros/coc-previous-years/macro.njk</code>, <code>macros/coc-previous-years/template.njk</code>, <code>macros/submission-history/macro.njk</code>, <code>macros/submission-history/template.njk</code>.</p>
+          <div class="app-shots"><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submission_details_organisation_details.png" alt="Submission details: Organisation details" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/organisation-details/submission-details">Organisation details</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submission_details_certificates.png" alt="Submission details: Certificates" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128">Certificates</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submission_details_packaging_data.png" alt="Submission details: Packaging data" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/packaging-data/submission-details?ref=R26EP9045344948">Packaging data</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-submission_details_registration.png" alt="Submission details: Registration" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/registration/registration-details?ref=R25EP1718192021-R1">Registration</a></figcaption></figure></div>
+          
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Components in submission details pages, by process</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Organisation details</th><th scope="col" class="govuk-table__header">Certificates</th><th scope="col" class="govuk-table__header">Packaging data</th><th scope="col" class="govuk-table__header">Registration</th><th scope="col" class="govuk-table__header">Drift</th></tr></thead>
+          <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-summary-list</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>app-empty-state</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-summary-card</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-warning-text</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-button</code></th>
+                <td class="govuk-table__cell">warning</td><td class="govuk-table__cell">secondary</td><td class="govuk-table__cell">secondary, warning</td><td class="govuk-table__cell">secondary, warning</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Different variants</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-inset-text</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-tag</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">green, red</td><td class="govuk-table__cell">green</td><td class="govuk-table__cell">green</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>moj-scrollable-pane</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-table</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-label</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">s</td><td class="govuk-table__cell">s</td><td class="govuk-table__cell">s</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-textarea</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-hint</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-input</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">width-10</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+          </tbody>
+        </table>
+        </div>
+        </div>
+        <div class="app-item" id="pattern-make_a_decision">
+          <h3 class="govuk-heading-m">Make a decision</h3>
+          <p class="govuk-body">18 pages in 5 processes. Documented in the <a class="govuk-link" href="/docs/design-patterns/patterns/_pattern-make-a-decision">pattern library</a>.</p>
+          <div class="app-shots"><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-make_a_decision_certificates.png" alt="Make a decision: Certificates" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">Certificates</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-make_a_decision_organisation_details.png" alt="Make a decision: Organisation details" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/organisation-details/accept-submission">Organisation details</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-make_a_decision_approved_people.png" alt="Make a decision: Approved people" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/approved-persons/reject-application?id=del-9120">Approved people</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-make_a_decision_packaging_data.png" alt="Make a decision: Packaging data" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/packaging-data/accept-submission?ref=R26EP9045344948">Packaging data</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-make_a_decision_registration.png" alt="Make a decision: Registration" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/registration/grant-registration?ref=R25EP1718192021-R1">Registration</a></figcaption></figure></div>
+          
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Components in make a decision pages, by process</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Certificates</th><th scope="col" class="govuk-table__header">Organisation details</th><th scope="col" class="govuk-table__header">Approved people</th><th scope="col" class="govuk-table__header">Packaging data</th><th scope="col" class="govuk-table__header">Registration</th><th scope="col" class="govuk-table__header">Drift</th></tr></thead>
+          <tbody class="govuk-table__body">
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-fieldset</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-radios</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-label</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">l</td><td class="govuk-table__cell">l</td><td class="govuk-table__cell">m</td><td class="govuk-table__cell">l</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Different variants</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-button</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">warning</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">secondary</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Different variants</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-summary-list</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-inset-text</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-hint</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-character-count</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-textarea</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+          </tbody>
+        </table>
+        </div>
+        </div>
+        <div class="app-item" id="pattern-allocation">
+          <h3 class="govuk-heading-m">Allocation</h3>
+          <p class="govuk-body">15 pages in 5 processes. Documented in the <a class="govuk-link" href="/docs/design-patterns/patterns/_pattern-allocation">pattern library</a>.</p>
+          <div class="app-shots"><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-allocation_approved_people.png" alt="Allocation: Approved people" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/approved-persons/distribute-settings">Approved people</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-allocation_certificates.png" alt="Allocation: Certificates" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Certificates</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-allocation_packaging_data.png" alt="Allocation: Packaging data" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/packaging-data/assign-count?member=cs-cw-01&amp;producer-type=direct-producer">Packaging data</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-allocation_registration.png" alt="Allocation: Registration" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/registration/assign-count?member=cs-cw-01&amp;producer-type=large-producer">Registration</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-allocation_organisation_details.png" alt="Allocation: Organisation details" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/organisation-details/distribute-settings?producer-type=direct-producer">Organisation details</a></figcaption></figure></div>
+          
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Components in allocation pages, by process</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Approved people</th><th scope="col" class="govuk-table__header">Certificates</th><th scope="col" class="govuk-table__header">Packaging data</th><th scope="col" class="govuk-table__header">Registration</th><th scope="col" class="govuk-table__header">Organisation details</th><th scope="col" class="govuk-table__header">Drift</th></tr></thead>
+          <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-label</code></th>
+                <td class="govuk-table__cell">m</td><td class="govuk-table__cell">m</td><td class="govuk-table__cell">m</td><td class="govuk-table__cell">m</td><td class="govuk-table__cell">m</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-hint</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-input</code></th>
+                <td class="govuk-table__cell">width-3</td><td class="govuk-table__cell">width-3</td><td class="govuk-table__cell">width-3</td><td class="govuk-table__cell">width-3</td><td class="govuk-table__cell">width-3</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-button</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>moj-scrollable-pane</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+              <tr class="govuk-table__row app-drift">
+                <th scope="row" class="govuk-table__header"><code>govuk-table</code></th>
+                <td class="govuk-table__cell"><span class="app-muted">Not used</span></td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td><td class="govuk-table__cell"><span class="app-muted">Not used</span></td>
+                <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Not in every process</strong></td>
+              </tr>
+          </tbody>
+        </table>
+        </div>
+        </div>
+        <div class="app-item" id="pattern-check_answers">
+          <h3 class="govuk-heading-m">Check answers</h3>
+          <p class="govuk-body">3 pages in 2 processes. <strong>Not in the pattern library yet.</strong></p>
+          <div class="app-shots"><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-check_answers_manage_account.png" alt="Check answers: Manage account" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/manage-account/check-details">Manage account</a></figcaption></figure><figure class="app-figure"><img class="app-shot" src="/public/images/docs/component-audit/pattern-check_answers_manage_organisation.png" alt="Check answers: Manage organisation" loading="lazy"><figcaption class="govuk-body-s"><a class="govuk-link" href="/v4/manage-organisation/check-answers-not-nominated">Manage organisation</a></figcaption></figure></div>
+          
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">Components in check answers pages, by process</caption>
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">Manage account</th><th scope="col" class="govuk-table__header">Manage organisation</th><th scope="col" class="govuk-table__header">Drift</th></tr></thead>
+          <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-summary-list</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header"><code>govuk-button</code></th>
+                <td class="govuk-table__cell">Used</td><td class="govuk-table__cell">Used</td>
+                <td class="govuk-table__cell"></td>
+              </tr>
+          </tbody>
+        </table>
+        </div>
+        </div>
+      </section>
+
+      <section id="own">
+        <h2 class="govuk-heading-l">4. Our own components and building blocks</h2>
+        <h3 class="govuk-heading-m">Components</h3>
+        
+        <div class="app-item" id="own-app-card">
+          <h3 class="govuk-heading-m"><code>app-card</code></h3>
+          <p class="govuk-body">On 3 pages. Variants: clickable. <a class="govuk-link" href="/v4/regulator-index--dashboard">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/app-card.png" alt="app-card" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;app-card app-task-card&quot;&gt;
+        &lt;div class=&quot;app-task-card__header&quot;&gt;
+          &lt;h3 class=&quot;govuk-heading-m app-card__heading&quot;&gt;Approved and delegated people&lt;/h3&gt;
+          &lt;strong class=&quot;govuk-tag govuk-tag--light-blue&quot;&gt;
+  30 pending
+&lt;/strong&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;govuk-body&quot;&gt;[Description]&lt;/p&gt;
+        &lt;p class=&quot;govuk-body govuk-!-margin-bottom-0&quot;&gt;&lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/index&quot;&gt;Review current submissions&lt;span class=&quot;govuk-visually-hidden&quot;&gt;: Approved and delegated people&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-app-card-group">
+          <h3 class="govuk-heading-m"><code>app-card-group</code></h3>
+          <p class="govuk-body">On 3 pages. <a class="govuk-link" href="/v4/regulator-index--cards">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/app-card-group.png" alt="app-card-group" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;ul class=&quot;govuk-grid-row app-card-group&quot; role=&quot;list&quot;&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;/v4/manage-account/index&quot;&gt;Manage your account&lt;/a&gt;
+            &lt;/h2&gt;
+            &lt;p class=&quot;govuk-body app-card__description&quot;&gt;Add or remove team members from your account&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;/v4/approved-persons/index&quot;&gt;Manage applications for approved and delegated people&lt;/a&gt;
+            &lt;/h2&gt;
+            &lt;p class=&quot;govuk-body app-card__description&quot;&gt;View, accept or reject applications for approved and delegated persons&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;/v4/registration/index&quot;&gt;Manage registration submissions&lt;/a&gt;
+            &lt;/h2&gt;
+            &lt;p class=&quot;govuk-body app-card__description&quot;&gt;View, accept or reject registration application submissions&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;/v4/packaging-data/index&quot;&gt;Manage packaging data submissions&lt;/a&gt;
+            &lt;/h2&gt;
+            &lt;p class=&quot;govuk-body app-card__description&quot;&gt;View, accept or reject packaging data submissions&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;/v4/manage-organisation/index&quot;&gt;Manage organisation and their approved person&lt;/a&gt;
+            &lt;/h2&gt;
+            &lt;p class=&quot;govuk-body app-card__description&quot;&gt;Remove or invite approved persons&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;/v4/certificates-of-compliance/admin-user/certificates?tab=pending&quot;&gt;View certificates and statements of compliance&lt;/a&gt;
+            &lt;/h2&gt;
+            &lt;p class=&quot;govuk-body app-card__description&quot;&gt;View, accept or cancel certificates and statements of compliance&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-app-empty-state">
+          <h3 class="govuk-heading-m"><code>app-empty-state</code></h3>
+          <p class="govuk-body">On 2 pages. <a class="govuk-link" href="/v4/organisation-details/submission-details">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/app-empty-state.png" alt="app-empty-state" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;span class=&quot;app-empty-state&quot;&gt;No data&lt;/span&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-app-home-search">
+          <h3 class="govuk-heading-m"><code>app-home-search</code></h3>
+          <p class="govuk-body">On 1 pages. <a class="govuk-link" href="/v4/regulator-index--search-cards">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/app-home-search.png" alt="app-home-search" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;app-home-search&quot;&gt;
+  &lt;form method=&quot;post&quot; action=&quot;/v4/manage-organisation/index&quot; novalidate=&quot;&quot;&gt;
+    &lt;search&gt;
+      &lt;div class=&quot;govuk-form-group&quot;&gt;
+        &lt;label class=&quot;govuk-label govuk-label--m&quot; for=&quot;a21org-search&quot;&gt;[Search for a producer]&lt;/label&gt;
+        &lt;div id=&quot;a21org-search-hint&quot; class=&quot;govuk-hint&quot;&gt;[Hint]&lt;/div&gt;
+        &lt;div class=&quot;app-home-search__inline&quot;&gt;
+          &lt;input class=&quot;govuk-input app-home-search__input&quot; id=&quot;a21org-search&quot; name=&quot;a21org-search&quot; type=&quot;search&quot; spellcheck=&quot;false&quot; aria-describedby=&quot;a21org-search-hint&quot; style=&quot;&quot;&gt;
+          &lt;button class=&quot;app-home-search__button&quot; type=&quot;submit&quot;&gt;
+            &lt;span class=&quot;govuk-visually-hidden&quot;&gt;Search&lt;/span&gt;
+            &lt;svg class=&quot;app-home-search__icon&quot; width=&quot;27&quot; height=&quot;27&quot; viewBox=&quot;0 0 27 27&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+              &lt;circle cx=&quot;12.0161&quot; cy=&quot;11.0161&quot; r=&quot;8.51613&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3&quot;&gt;&lt;/circle&gt;
+              &lt;line x1=&quot;17.8668&quot; y1=&quot;17.3587&quot; x2=&quot;26.4475&quot; y2=&quot;25.9393&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3&quot;&gt;&lt;/line&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/search&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-app-service-list">
+          <h3 class="govuk-heading-m"><code>app-service-list</code></h3>
+          <p class="govuk-body">On 1 pages. <a class="govuk-link" href="/v4/regulator-index--service-list">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/app-service-list.png" alt="app-service-list" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;ul class=&quot;govuk-grid-row app-service-list&quot; role=&quot;list&quot;&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-service-list__item&quot;&gt;
+          &lt;h2 class=&quot;govuk-heading-s app-service-list__heading&quot;&gt;
+            &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-service-list__link&quot; href=&quot;/v4/manage-account/index&quot;&gt;Manage your account&lt;/a&gt;
+          &lt;/h2&gt;
+          &lt;p class=&quot;govuk-body app-service-list__description&quot;&gt;Add or remove team members from your account&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-service-list__item&quot;&gt;
+          &lt;h2 class=&quot;govuk-heading-s app-service-list__heading&quot;&gt;
+            &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-service-list__link&quot; href=&quot;/v4/approved-persons/index&quot;&gt;Manage applications for approved and delegated people&lt;/a&gt;
+          &lt;/h2&gt;
+          &lt;p class=&quot;govuk-body app-service-list__description&quot;&gt;View, accept or reject applications for approved and delegated persons&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-service-list__item&quot;&gt;
+          &lt;h2 class=&quot;govuk-heading-s app-service-list__heading&quot;&gt;
+            &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-service-list__link&quot; href=&quot;/v4/registration/index&quot;&gt;Manage registration submissions&lt;/a&gt;
+          &lt;/h2&gt;
+          &lt;p class=&quot;govuk-body app-service-list__description&quot;&gt;View, accept or reject registration application submissions&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-service-list__item&quot;&gt;
+          &lt;h2 class=&quot;govuk-heading-s app-service-list__heading&quot;&gt;
+            &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-service-list__link&quot; href=&quot;/v4/packaging-data/index&quot;&gt;Manage packaging data submissions&lt;/a&gt;
+          &lt;/h2&gt;
+          &lt;p class=&quot;govuk-body app-service-list__description&quot;&gt;View, accept or reject packaging data submissions&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-service-list__item&quot;&gt;
+          &lt;h2 class=&quot;govuk-heading-s app-service-list__heading&quot;&gt;
+            &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-service-list__link&quot; href=&quot;/v4/manage-organisation/index&quot;&gt;Manage organisation and their approved person&lt;/a&gt;
+          &lt;/h2&gt;
+          &lt;p class=&quot;govuk-body app-service-list__description&quot;&gt;Remove or invite approved persons&lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li class=&quot;govuk-grid-column-one-third app-service-list__item&quot;&gt;
+          &lt;h2 class=&quot;govuk-heading-s app-service-list__heading&quot;&gt;
+            &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-service-list__link&quot; href=&quot;/v4/certificates-of-compliance/admin-user/certificates?tab=pending&quot;&gt;View certificates and statements of compliance&lt;/a&gt;
+          &lt;/h2&gt;
+          &lt;p class=&quot;govuk-body app-service-list__description&quot;&gt;View, accept or cancel certificates and statements of compliance&lt;/p&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-app-task-card">
+          <h3 class="govuk-heading-m"><code>app-task-card</code></h3>
+          <p class="govuk-body">On 1 pages. <a class="govuk-link" href="/v4/regulator-index--dashboard">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/app-task-card.png" alt="app-task-card" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;app-card app-task-card&quot;&gt;
+        &lt;div class=&quot;app-task-card__header&quot;&gt;
+          &lt;h3 class=&quot;govuk-heading-m app-card__heading&quot;&gt;Approved and delegated people&lt;/h3&gt;
+          &lt;strong class=&quot;govuk-tag govuk-tag--light-blue&quot;&gt;
+  30 pending
+&lt;/strong&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;govuk-body&quot;&gt;[Description]&lt;/p&gt;
+        &lt;p class=&quot;govuk-body govuk-!-margin-bottom-0&quot;&gt;&lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;/v4/approved-persons/index&quot;&gt;Review current submissions&lt;span class=&quot;govuk-visually-hidden&quot;&gt;: Approved and delegated people&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-defra-internal-footer">
+          <h3 class="govuk-heading-m"><code>defra-internal-footer</code></h3>
+          <p class="govuk-body">On 92 pages. <a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/defra-internal-footer.png" alt="defra-internal-footer" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;footer class=&quot;defra-internal-footer&quot;&gt;
+  &lt;div class=&quot;govuk-width-container&quot;&gt;
+    &lt;div class=&quot;govuk-footer__meta&quot;&gt;
+      &lt;div class=&quot;govuk-footer__meta-item govuk-footer__meta-item--grow&quot;&gt;
+          &lt;div class=&quot;govuk-!-margin-bottom-6&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-s govuk-!-margin-bottom-2&quot;&gt;Get help&lt;/h2&gt;
+              &lt;p class=&quot;govuk-body-s govuk-!-margin-bottom-1&quot;&gt;Email: &lt;a class=&quot;defra-internal-footer__link&quot; href=&quot;mailto:eprcustomerservice@defra.gov.uk&quot;&gt;eprcustomerservice@defra.gov.uk&lt;/a&gt;&lt;/p&gt;
+              &lt;p class=&quot;govuk-body-s govuk-!-margin-bottom-1&quot;&gt;Telephone: 0300 060 0002&lt;/p&gt;
+              &lt;p class=&quot;govuk-body-s govuk-!-margin-bottom-0&quot;&gt;Monday to Friday, 8am to 6pm&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;h2 class=&quot;govuk-visually-hidden&quot;&gt;Support links&lt;/h2&gt;
+          &lt;ul class=&quot;govuk-footer__inline-list&quot;&gt;
+              &lt;li class=&quot;govuk-footer__inline-list-item&quot;&gt;
+                &lt;a class=&quot;defra-internal-footer__link&quot; href=&quot;#&quot;&gt;Accessibility statement&lt;/a&gt;
+              &lt;/li&gt;
+              &lt;li class=&quot;govuk-footer__inline-list-item&quot;&gt;
+                &lt;a class=&quot;defra-internal-footer__link&quot; href=&quot;#&quot;&gt;Cookies&lt;/a&gt;
+              &lt;/li&gt;
+              &lt;li class=&quot;govuk-footer__inline-list-item&quot;&gt;
+                &lt;a class=&quot;defra-internal-footer__link&quot; href=&quot;#&quot;&gt;Privacy&lt;/a&gt;
+              &lt;/li&gt;
+              &lt;li class=&quot;govuk-footer__inline-list-item&quot;&gt;
+                &lt;a class=&quot;defra-internal-footer__link&quot; href=&quot;/manage-prototype/clear-data&quot;&gt;Clear session data&lt;/a&gt;
+              &lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;svg aria-hidden=&quot;true&quot; focusable=&quot;false&quot; class=&quot;govuk-footer__licence-logo&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 483.2 195.7&quot; height=&quot;17&quot; width=&quot;41&quot;&gt;
+            &lt;path fill=&quot;currentColor&quot; d=&quot;M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145&quot;&gt;&lt;/path&gt;
+          &lt;/svg&gt;
+          &lt;span class=&quot;govuk-footer__licence-description govuk-body-s govuk-!-margin-bottom-0&quot;&gt;
+            All content is available under the
+            &lt;a class=&quot;defra-internal-footer__link&quot; href=&quot;https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/&quot; rel=&quot;license&quot;&gt;Open Government Licence v3.0&lt;/a&gt;, except where otherwise stated
+          &lt;/span&gt;
+      &lt;/div&gt;
+        &lt;div class=&quot;govuk-footer__meta-item&quot;&gt;
+          &lt;a class=&quot;defra-internal-footer__link govuk-footer__copyright-logo govuk-body-s&quot; href=&quot;https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/&quot;&gt;© Crown copyright&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item" id="own-defra-internal-header">
+          <h3 class="govuk-heading-m"><code>defra-internal-header</code></h3>
+          <p class="govuk-body">On 92 pages. <a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">Example page</a></p>
+          <img class="app-shot" src="/public/images/docs/component-audit/defra-internal-header.png" alt="defra-internal-header" loading="lazy">
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Rendered HTML</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;header class=&quot;defra-internal-header&quot;&gt;
+  &lt;div class=&quot;govuk-width-container&quot;&gt;
+    &lt;div class=&quot;defra-internal-header__main&quot;&gt;
+      &lt;div class=&quot;defra-internal-header__logo&quot;&gt;
+        &lt;span class=&quot;defra-internal-header__logo-link&quot;&gt;
+          Department for Environment,&lt;br&gt;Food &amp;amp; Rural Affairs
+        &lt;/span&gt;
+      &lt;/div&gt;
+        &lt;p class=&quot;defra-internal-header__organisation&quot;&gt;Environment Agency&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre></div>
+          </details>
+        </div>
+        <h3 class="govuk-heading-m">Shared building blocks</h3>
+        <p class="govuk-body">v4 includes and macros used by more than one page. They are our patterns in code.</p>
+        
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/assign-error-text.njk</code></h3>
+          <p class="govuk-body">Used by 6 pages (Submissions list).</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% macro assignErrorText (assignError, copy) -%}
+  {%- if assignError.problem == 'empty' -%}
+    {%- if assignError.action == 'assign-caseworker' -%}Select a submission to assign to a basic user
+    {%- elif assignError.action == 'unassign' -%}Select a submission to unassign
+    {%- else -%}Select a submission to assign to you
+    {%- endif -%}
+  {%- elif assignError.problem == 'already-unassigned' -%}
+    {{- &quot;This submission is already unassigned&quot; if assignError.count == 1 else &quot;These submissions are already unassigned&quot; -}}
+  {%- elif assignError.problem == 'already-assigned' -%}
+    {%- if assignError.action == 'assign-caseworker' -%}
+      {{- (&quot;This submission is already assigned&quot; + copy.alreadyAssignedSuffix) if assignError.count == 1 else &quot;These submissions are already assigned&quot; -}}
+    {%- elif assignError.reason == 'self' -%}
+      {{- (&quot;This submission is already assigned to you&quot; + copy.alreadyAssignedSuffix) if assignError.count == 1 else &quot;These submissions are already assigned to you&quot; -}}
+    {%- else -%}You must unassign a submission before you can assign it to yourself
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/list-messages.njk</code></h3>
+          <p class="govuk-body">Used by 6 pages (Submissions list). Uses error-summary, notification-banner.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% if successBanner %}
+  {% if successBanner.type == 'distribute' %}
+    {{ govukNotificationBanner({
+      type: &quot;success&quot;,
+      text: successBanner.count + &quot; submission&quot; + (&quot;s&quot; if successBanner.count != 1 else &quot;&quot;) + &quot; assigned&quot;
+    }) }}
+  {% elif successBanner.type == 'assign' %}
+    {{ govukNotificationBanner({
+      type: &quot;success&quot;,
+      text: successBanner.count + &quot; submission&quot; + (&quot;s&quot; if successBanner.count != 1 else &quot;&quot;) + &quot; assigned to &quot; + successBanner.memberName + wf.copy.assignBannerSuffix
+    }) }}
+  {% elif successBanner.type == 'self-assign' %}
+    {% set _mineHref = &quot;?tab=mine&amp;&quot; + wf.subNav.param + &quot;=&quot; + subNavValue %}
+    {% set _selfAssignHeading = '&lt;p class=&quot;govuk-notification-banner__heading&quot;&gt;' + successBanner.count + ' submission' + ('s' if successBanner.count != 1 else '') + ' assigned to you&lt;/p&gt;' %}
+    {% if wf.copy.selfAssignBannerLink %}
+      {{ govukNotificationBanner({
+        type: &quot;success&quot;,
+        html: _selfAssignHeading + '&lt;p class=&quot;govuk-body&quot;&gt;&lt;a class=&quot;govuk-notification-banner__link&quot; href=&quot;' + _mineHref + '&quot;&gt;View submissions assigned to you&lt;/a&gt;&lt;/p&gt;'
+      }) }}
+    {% else %}
+      {{ govukNotificationBanner({
+        type: &quot;success&quot;,
+        html: _selfAssignHeading + '&lt;p class=&quot;govuk-body&quot;&gt;'
+      }) }}
+    {% endif %}
+  {% elif successBanner.type == 'unassign' %}
+    {{ govukNotificationBanner({
+      type: &quot;success&quot;,
+      text: successBanner.count + &quot; submission&quot; + (&quot;s&quot; if successBanner.count != 1 else &quot;&quot;) + &quot; unassigned&quot;
+    }) }}
+  {% endif %}
+{% endif %}
+{% if assignError %}
+  {% from &quot;v4/includes/allocation/assign-error-text.njk&quot; import assignErrorText %}
+  {{ govukErrorSummary({
+    titleText: &quot;There is a problem&quot;,
+    errorList: [
+      { text: assignErrorText(assignError, wf.copy), href: &quot;#select-all-&quot; + (activeTab or &quot;pending&quot;) }
+    ]
+  }) }}
+{% endif %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation-cells.njk</code></h3>
+          <p class="govuk-body">Used by 4 pages (Submissions list). Uses button, hint, label, tag.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% macro selects(kind) %}{{ 'yes' if kind == 'status' or kind == 'mine' else '' }}{% endmacro %}
+{% macro buttons(kind, tabId, actionBase, captionText, noun) %}
+  {% set _hidden = '&lt;span class=&quot;govuk-visually-hidden&quot;&gt; selected ' + ((noun or 'submissions') + ' assigned to you' if kind == 'mine' else (captionText | lower)) + '&lt;/span&gt;' %}
+  {% if kind == 'status' %}
+    &lt;div class=&quot;govuk-button-group govuk-!-margin-bottom-4&quot;&gt;
+      {{ govukButton({ html: &quot;Assign&quot; + _hidden, name: &quot;tab&quot;, value: tabId }) }}
+      {{ govukButton({ html: &quot;Assign&quot; + _hidden + &quot; to me&quot;, name: &quot;tab&quot;, value: tabId, classes: &quot;govuk-button--secondary&quot;, attributes: { formaction: actionBase + &quot;/assign-to-me&quot; } }) }}
+      {{ govukButton({ html: &quot;Unassign&quot; + _hidden, name: &quot;tab&quot;, value: tabId, classes: &quot;govuk-button--secondary&quot;, attributes: { formaction: actionBase + &quot;/unassign&quot; } }) }}
+    &lt;/div&gt;
+  {% elif kind == 'mine' %}
+    {{ govukButton({ html: &quot;Unassign&quot; + _hidden, name: &quot;tab&quot;, value: tabId, classes: &quot;govuk-!-margin-bottom-4 govuk-button--secondary&quot;, attributes: { formaction: actionBase + &quot;/unassign&quot; } }) }}
+  {% endif %}
+{% endmacro %}
+{% macro open(kind) %}{% if kind == 'status' or kind == 'mine' %}&lt;div class=&quot;v4-multi-select&quot;&gt;{% endif %}{% endmacro %}
+{% macro close(kind) %}{% if kind == 'status' or kind == 'mine' %}&lt;/div&gt;{% endif %}{% endmacro %}
+{% macro headLead(kind, tabId) %}
+  {% if kind == 'status' or kind == 'mine' %}
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot; id=&quot;select-{{ tabId }}-select-all&quot; style=&quot;width: 40px;&quot;&gt;
+      &lt;div class=&quot;govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox&quot;&gt;
+        &lt;input type=&quot;checkbox&quot; class=&quot;govuk-checkboxes__input v4-table-select-all&quot; id=&quot;select-all-{{ tabId }}&quot;&gt;
+        &lt;label class=&quot;govuk-label govuk-checkboxes__label&quot; for=&quot;select-all-{{ tabId }}&quot;&gt;
+          &lt;span class=&quot;govuk-visually-hidden&quot;&gt;Select all&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/th&gt;
+  {% endif %}
+{% endmacro %}
+{% macro headTrail(kind, typeLabel) %}
+  {% if typeLabel and kind != 'record' %}
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot; aria-sort=&quot;none&quot;&gt;{{ typeLabel }}&lt;/th&gt;
+  {% endif %}
+  {% if kind == 'mine' or kind == 'own' %}
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot; aria-sort=&quot;none&quot;&gt;Status&lt;/th&gt;
+  {% elif kind == 'status' %}
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot; aria-sort=&quot;none&quot;&gt;Assigned to&lt;/th&gt;
+  {% endif %}
+{% endmacro %}
+{% macro rowLead(kind, tabId, id, label) %}
+  {% if kind == 'status' or kind == 'mine' %}
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;
+      &lt;div class=&quot;govuk-checkboxes__item govuk-checkboxes--small&quot;&gt;
+        &lt;input class=&quot;govuk-checkboxes__input&quot; type=&quot;checkbox&quot; name=&quot;selected-orgs&quot; id=&quot;select-{{ id }}-{{ tabId }}&quot; value=&quot;{{ id }}&quot;&gt;
+        &lt;label class=&quot;govuk-label govuk-checkboxes__label&quot; for=&quot;select-{{ id }}-{{ tabId }}&quot;&gt;
+          &lt;span class=&quot;govuk-visually-hidden&quot;&gt;Select {{ label }}&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/td&gt;
+  {% endif %}
+{% endmacro %}
+{% macro rowTrail(kind, row, status, statusClass, typeText) %}
+  {% if typeText and kind != 'record' %}
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ typeText }}&lt;/td&gt;
+  {% endif %}
+  {% if kind == 'mine' or kind == 'own' %}
+    &lt;td class=&quot;govuk-table__cell&quot; data-sort-value=&quot;{{ status }}&quot;&gt;
+      {{ govukTag({ text: status, classes: (statusClass or '') + ' govuk-!-font-size-16' }) }}
+    &lt;/td&gt;
+  {% elif kind == 'status' %}
+    &lt;td class=&quot;govuk-table__cell&quot; data-sort-value=&quot;{{ ('1-' + row.allocatedToName) if row.allocatedToName else '0' }}&quot;&gt;
+      {%- if row.allocatedToName %}{{ row.allocatedToName }}
+… 24 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation-messages.njk</code></h3>
+          <p class="govuk-body">Used by 4 pages (Submissions list).</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% set wf = allocWf %}
+{% set successBanner = allocSuccess %}
+{% set assignError = allocError %}
+{% include &quot;v4/includes/allocation/list-messages.njk&quot; %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation-panel.njk</code></h3>
+          <p class="govuk-body">Used by 4 pages (Submissions list).</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% if a21.isAdmin %}
+  {% include &quot;v4/includes/allocation/allocation-panel--allocation-first.njk&quot; %}
+  &lt;hr class=&quot;govuk-section-break govuk-section-break--xl govuk-section-break--visible&quot;&gt;
+  &lt;h2 class=&quot;govuk-heading-m govuk-!-margin-bottom-4&quot;&gt;All submissions&lt;/h2&gt;
+{% endif %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/activity.njk</code></h3>
+          <p class="govuk-body">Used by 4 pages (Submission details). Uses button, hint, table, textarea, scrollable-pane.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;h2 class=&quot;govuk-heading-m&quot; id=&quot;case-notes&quot;&gt;{{ wf.activityHeading or &quot;Submission history&quot; }}&lt;/h2&gt;
+{% if showNoteForm !== false %}
+&lt;form method=&quot;post&quot; action=&quot;{{ addCommentUrl }}&quot; novalidate&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;{{ wf.idParam or 'orgId' }}&quot; value=&quot;{{ recordId }}&quot;&gt;
+  {{ govukTextarea({
+    name: &quot;comment-text&quot;,
+    id: &quot;comment-text&quot;,
+    label: {
+      text: &quot;Add a note&quot;,
+      classes: &quot;govuk-label--s&quot;
+    },
+    rows: 4,
+    errorMessage: { text: &quot;Enter a note&quot; } if commentError else null
+  }) }}
+  {{ govukButton({
+    text: &quot;Add note&quot;,
+    classes: &quot;govuk-button--secondary&quot;
+  }) }}
+&lt;/form&gt;
+{% endif %}
+{% if activity and activity.length &gt; 0 %}
+  {% set activityRows = [] %}
+  {% for item in activity %}
+    {% if item.kind == 'system' %}
+      {% set descHtml %}
+        &lt;span class=&quot;govuk-!-font-weight-bold&quot;&gt;{% if item.event == 'assigned' %}Assigned to {{ item.to }}{% else %}{{ activityLabels[item.event] }}{% endif %}&lt;/span&gt;{% if item.by and item.event != 'submitted' %} by {{ item.by }}{% endif %}
+        {% if item.reason %}&lt;br&gt;&lt;span class=&quot;govuk-hint govuk-!-margin-bottom-0&quot;&gt;Reason: {{ item.reason }}&lt;/span&gt;{% endif %}
+      {% endset %}
+      {% set dateHtml %}{{ item.dateText }}{% if item.timeText %}&lt;br&gt;&lt;span class=&quot;govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0&quot;&gt;at {{ item.timeText }}&lt;/span&gt;{% endif %}{% endset %}
+    {% else %}
+      {% set noteDate = item.dateText if item.dateText else (item.timestamp | displayDate) %}
+      {% set descHtml %}
+        &lt;span class=&quot;govuk-!-font-weight-bold&quot;&gt;Case note added&lt;/span&gt; by {{ item.author }}
+        &lt;br&gt;&lt;span class=&quot;v4-note-text&quot; data-module=&quot;v4-note-truncate&quot; style=&quot;white-space: pre-wrap;&quot;&gt;{{ item.text }}&lt;/span&gt;
+      {% endset %}
+      {% set dateHtml %}{{ noteDate }}{% if item.timeText %}&lt;br&gt;&lt;span class=&quot;govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0&quot;&gt;at {{ item.timeText }}&lt;/span&gt;{% endif %}{% endset %}
+    {% endif %}
+    {% set viewLinkHtml %}
+      {% if item.viewUrl %}
+        &lt;a href=&quot;{{ item.viewUrl }}&quot; class=&quot;govuk-link govuk-link--no-visited-state&quot; target=&quot;_blank&quot; rel=&quot;noreferrer noopener&quot;&gt;View submission&lt;span class=&quot;govuk-visually-hidden&quot;&gt; from {{ item.dateText }}&lt;/span&gt; (opens in new tab)&lt;/a&gt;
+      {% endif %}
+    {% endset %}
+    {% if showViewColumn %}
+      {% set activityRows = (activityRows.push([
+        { html: dateHtml },
+        { html: descHtml },
+        { html: viewLinkHtml }
+      ]), activityRows) %}
+    {% else %}
+      {% set activityRows = (activityRows.push([
+        { html: dateHtml },
+        { html: descHtml }
+      ]), activityRows) %}
+    {% endif %}
+  {% endfor %}
+  {% set activityHead = [
+    { text: &quot;Date&quot;, classes: &quot;govuk-!-width-one-quarter&quot; },
+    { text: &quot;Description&quot; }
+  ] %}
+  {% if showViewColumn %}
+… 13 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/allocation-panel--allocation-first.njk</code></h3>
+          <p class="govuk-body">Used by 4 pages (Submissions list). Uses button, table, scrollable-pane.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;v4-allocation-panel govuk-!-margin-bottom-4&quot;&gt;
+  &lt;h2 class=&quot;govuk-heading-m govuk-!-margin-bottom-4&quot;&gt;{{ headlineHeading }}&lt;/h2&gt;
+  &lt;div class=&quot;govuk-grid-row&quot;&gt;
+    &lt;div class=&quot;govuk-grid-column-one-half&quot;&gt;
+      &lt;p class=&quot;govuk-body-s govuk-!-margin-bottom-1&quot;&gt;To assign&lt;/p&gt;
+      &lt;p class=&quot;govuk-heading-xl govuk-!-margin-bottom-1&quot;&gt;{{ allocationStats.toAllocate | numComma }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;govuk-grid-column-one-half&quot;&gt;
+      &lt;p class=&quot;govuk-body-s govuk-!-margin-bottom-1&quot;&gt;Assigned&lt;/p&gt;
+      &lt;p class=&quot;govuk-heading-xl govuk-!-margin-bottom-1&quot;&gt;{{ allocationStats.inProgress | numComma }}&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  {% if showDistributeButton %}
+    &lt;div class=&quot;govuk-button-group govuk-!-margin-top-4 govuk-!-margin-bottom-0&quot;&gt;
+      {{ govukButton({
+        text: &quot;Assign&quot;,
+        href: distributeHref
+      }) }}
+    &lt;/div&gt;
+  {% endif %}
+&lt;/div&gt;
+&lt;div class=&quot;v4-allocation-panel govuk-!-margin-bottom-6&quot;&gt;
+  &lt;h2 class=&quot;govuk-heading-m govuk-!-margin-bottom-3&quot;&gt;Team workload&lt;/h2&gt;
+  &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; tabindex=&quot;0&quot;&gt;
+    &lt;table class=&quot;govuk-table v4-compact-table govuk-!-margin-bottom-0&quot;&gt;
+      &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot;&gt;{{ wf.workloadCaption }}&lt;/caption&gt;
+      &lt;thead class=&quot;govuk-table__head&quot;&gt;
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;Basic user&lt;/th&gt;
+          {% for col in wf.workloadColumns %}
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;{{ col.label }}&lt;/th&gt;
+          {% endfor %}
+          {% if wf.workloadRowAction %}
+            &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;Action&lt;/th&gt;
+          {% endif %}
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody class=&quot;govuk-table__body&quot;&gt;
+        {% for cw in caseworkerAllocations %}
+          &lt;tr class=&quot;govuk-table__row&quot;&gt;
+            &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;{{ cw.name }}&lt;/th&gt;
+            {% for col in wf.workloadColumns %}
+              &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;{{ cw[col.key] | numComma }}&lt;/td&gt;
+            {% endfor %}
+            {% if wf.workloadRowAction %}
+              &lt;td class=&quot;govuk-table__cell&quot;&gt;
+                {% if not cw.outsideRoster %}
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;{{ assignCountBase }}?member={{ cw.id }}&amp;amp;{{ wf.subNav.param }}={{ subNavValue }}&quot;&gt;Assign&lt;span class=&quot;govuk-visually-hidden&quot;&gt; to {{ cw.name }}&lt;/span&gt;&lt;/a&gt;
+                {% endif %}
+              &lt;/td&gt;
+            {% endif %}
+          &lt;/tr&gt;
+        {% endfor %}
+        &lt;tr class=&quot;govuk-table__row&quot;&gt;
+          &lt;th scope=&quot;row&quot; class=&quot;govuk-table__header govuk-!-font-weight-regular&quot;&gt;Assigned to me&lt;/th&gt;
+          {% for col in wf.workloadColumns %}
+            &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;{{ myAllocation[col.key] | numComma }}&lt;/td&gt;
+          {% endfor %}
+          {% if wf.workloadRowAction %}
+            &lt;td class=&quot;govuk-table__cell&quot;&gt;&lt;/td&gt;
+… 15 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/service-links.njk</code></h3>
+          <p class="govuk-body">Used by 4 pages. Uses tag.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% macro render(layout) %}
+  {% set base = &quot;/&quot; + version + &quot;&quot; %}
+  {% set _services = [
+    { href: base + &quot;/manage-account/index&quot;, section: &quot;account&quot;, name: &quot;Manage your account&quot;, description: &quot;Add or remove team members from your account&quot; },
+    { href: base + &quot;/approved-persons/index&quot;, section: &quot;people&quot;, task: &quot;people&quot;, title: &quot;Approved and delegated people&quot;, name: &quot;Manage applications for approved and delegated people&quot;, description: &quot;View, accept or reject applications for approved and delegated persons&quot;, links: [ { href: base + &quot;/approved-persons/index&quot;, text: &quot;Review current submissions&quot; }, { href: &quot;#&quot;, text: &quot;View previous years&quot; }, { href: base + &quot;/manage-organisation/index&quot;, text: &quot;Removing approved/delegated people&quot; }, { href: base + &quot;/manage-organisation/index&quot;, text: &quot;Nominating a new approved/delegated person&quot; } ] },
+    { href: base + &quot;/registration/index&quot;, section: &quot;submissions&quot;, task: &quot;registration&quot;, title: &quot;Registration&quot;, name: &quot;Manage registration submissions&quot;, description: &quot;View, accept or reject registration application submissions&quot;, links: [ { href: base + &quot;/registration/index&quot;, text: &quot;Review current submissions&quot; }, { href: &quot;#&quot;, text: &quot;View previous years&quot; } ] },
+    { href: base + &quot;/packaging-data/index&quot;, section: &quot;submissions&quot;, task: &quot;packaging&quot;, title: &quot;Packaging&quot;, name: &quot;Manage packaging data submissions&quot;, description: &quot;View, accept or reject packaging data submissions&quot;, links: [ { href: base + &quot;/packaging-data/index&quot;, text: &quot;Review current submissions&quot; }, { href: &quot;#&quot;, text: &quot;View previous years&quot; } ] },
+    { href: base + &quot;/manage-organisation/index&quot;, name: &quot;Manage organisation and their approved person&quot;, description: &quot;Remove or invite approved persons&quot; },
+    { href: base + &quot;/certificates-of-compliance/&quot; + a21.persona + &quot;/certificates&quot; + (&quot;?tab=pending&quot; if a21.isAdmin else &quot;&quot;), section: &quot;submissions&quot;, task: &quot;certificates&quot;, title: &quot;Certificates and statements of compliance&quot;, name: &quot;View certificates and statements of compliance&quot;, description: &quot;View, accept or cancel certificates and statements of compliance&quot;, links: [ { href: base + &quot;/certificates-of-compliance/&quot; + a21.persona + &quot;/certificates&quot; + (&quot;?tab=pending&quot; if a21.isAdmin else &quot;&quot;), text: &quot;Review current submissions&quot; }, { href: &quot;#&quot;, text: &quot;View previous years&quot; } ] }
+  ] %}
+  {% if layout == &quot;tasks&quot; %}
+    {% for s in _services %}{% if s.task %}
+      &lt;div class=&quot;app-card app-task-card&quot;&gt;
+        &lt;div class=&quot;app-task-card__header&quot;&gt;
+          &lt;h3 class=&quot;govuk-heading-m app-card__heading&quot;&gt;{{ s.title }}&lt;/h3&gt;
+          {{ govukTag({ text: taskCounts[s.task] + &quot; pending&quot;, classes: &quot;govuk-tag--light-blue&quot; }) }}
+        &lt;/div&gt;
+        &lt;p class=&quot;govuk-body&quot;&gt;[Description]&lt;/p&gt;
+        &lt;p class=&quot;govuk-body govuk-!-margin-bottom-0&quot;&gt;&lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;{{ s.links[0].href }}&quot;&gt;{{ s.links[0].text }}&lt;span class=&quot;govuk-visually-hidden&quot;&gt;: {{ s.title }}&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    {% endif %}{% endfor %}
+  {% elif layout == &quot;cards-links&quot; %}
+    {% set _sections = [
+      { key: &quot;submissions&quot;, heading: &quot;Submissions&quot; },
+      { key: &quot;people&quot;, heading: &quot;People applications&quot; },
+      { key: &quot;account&quot;, heading: &quot;[Heading]&quot; }
+    ] %}
+    {% for g in _sections %}
+      &lt;h2 class=&quot;govuk-heading-l&quot;&gt;{{ g.heading }}&lt;/h2&gt;
+      &lt;ul class=&quot;govuk-grid-row app-card-group&quot; role=&quot;list&quot;&gt;
+        {% for s in _services %}{% if s.section == g.key %}
+          &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+            {% if s.links %}
+              &lt;div class=&quot;app-card&quot;&gt;
+                &lt;h3 class=&quot;govuk-heading-m app-card__heading&quot;&gt;{{ s.title or s.name }}&lt;/h3&gt;
+                &lt;ul class=&quot;govuk-list app-card__links&quot; role=&quot;list&quot;&gt;
+                  {% for l in s.links %}
+                    &lt;li&gt;&lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;{{ l.href }}&quot;&gt;{{ l.text }}&lt;span class=&quot;govuk-visually-hidden&quot;&gt;: {{ s.title or s.name }}&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+                  {% endfor %}
+                &lt;/ul&gt;
+              &lt;/div&gt;
+            {% else %}
+              &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+                &lt;h3 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+                  &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;{{ s.href }}&quot;&gt;{{ s.name }}&lt;/a&gt;
+                &lt;/h3&gt;
+              &lt;/div&gt;
+            {% endif %}
+          &lt;/li&gt;
+        {% endif %}{% endfor %}
+      &lt;/ul&gt;
+    {% endfor %}
+  {% elif layout == &quot;cards&quot; %}
+    &lt;ul class=&quot;govuk-grid-row app-card-group&quot; role=&quot;list&quot;&gt;
+      {% for s in _services %}
+        &lt;li class=&quot;govuk-grid-column-one-third app-card-group__item&quot;&gt;
+          &lt;div class=&quot;app-card app-card--clickable&quot;&gt;
+            &lt;h2 class=&quot;govuk-heading-m app-card__heading&quot;&gt;
+              &lt;a class=&quot;govuk-link govuk-link--no-visited-state app-card__link&quot; href=&quot;{{ s.href }}&quot;&gt;{{ s.name }}&lt;/a&gt;
+            &lt;/h2&gt;
+… 18 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/_table-cells.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submissions list). Uses hint, label, table, tag, scrollable-pane.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% macro renderCell (row, col, detailBasePath, wf) %}
+  {%- set _empty = (col.emptyWhen and (row[col.emptyWhen.field] in col.emptyWhen.in)) or (col.emptyWhenBlank and not row[col.field]) -%}
+  {%- if col.kind == 'link' %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;
+    &lt;a href=&quot;{% if col.hrefField and row[col.hrefField] %}{{ row[col.hrefField] }}{% else %}{{ detailBasePath }}?{{ wf.idParam }}={{ row[wf.idField] }}{% endif %}&quot; class=&quot;govuk-link govuk-link--no-visited-state&quot;&gt;{{ row[col.field] }}&lt;/a&gt;
+  &lt;/td&gt;
+  {%- elif col.kind == 'date' %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;
+    {%- if row[col.field] %}
+      {%- if col.filter == 'displayDate' %}{{ row[col.field] | displayDate }}{% else %}{{ row[col.field] }}{% endif %}
+    {%- elif _empty %}&lt;span class=&quot;govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0&quot;&gt;{{ col.emptyText }}&lt;/span&gt;
+    {%- elif col.noDataText %}&lt;span class=&quot;govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0&quot;&gt;{{ col.noDataText }}&lt;/span&gt;
+    {%- else %}{{ col.fallback or '—' }}{% endif %}
+  &lt;/td&gt;
+  {%- elif col.kind == 'tag' %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;
+    {{ govukTag({ text: row[col.field], classes: row[col.classField] + ' govuk-!-font-size-16' }) }}
+  &lt;/td&gt;
+  {%- elif col.kind == 'tag-optional' %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;
+    {%- if row[col.field] %}&lt;strong class=&quot;govuk-tag {{ row[col.colourField] | tagColourClass }} govuk-!-font-size-16&quot;&gt;{{ row[col.field] }}&lt;/strong&gt;{% endif %}
+  &lt;/td&gt;
+  {%- elif col.kind == 'binary-tag' %}
+    {%- if _empty %}
+  &lt;td class=&quot;govuk-table__cell&quot; data-sort-value=&quot;{{ col.emptySortValue }}&quot;&gt;&lt;span class=&quot;govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0&quot;&gt;{{ col.emptyText }}&lt;/span&gt;&lt;/td&gt;
+    {%- else %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;
+    {%- if row[col.field] == col.equals %}{{ govukTag({ text: col.trueLabel, classes: &quot;govuk-tag--green govuk-!-font-size-16&quot; }) }}
+    {%- else %}{{ govukTag({ text: col.falseLabel, classes: &quot;govuk-tag--red govuk-!-font-size-16&quot; }) }}{% endif %}
+  &lt;/td&gt;
+    {%- endif %}
+  {%- elif col.kind == 'percent' %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;{{ row[col.field] }}%&lt;/td&gt;
+  {%- elif col.kind == 'assigned-to' %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;
+    {%- if row.allocatedToName %}{{ row.allocatedToName }}
+    {%- else %}&lt;span class=&quot;govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0&quot;&gt;Unassigned&lt;/span&gt;{% endif %}
+  &lt;/td&gt;
+  {%- else %}
+  &lt;td class=&quot;govuk-table__cell&quot;{% if col.sortValue %} data-sort-value=&quot;{{ row.sortValues[col.key] }}&quot;{% endif %}&gt;{% if row[col.field] %}{{ row[col.field] }}{% else %}{{ col.fallback or '' }}{% endif %}&lt;/td&gt;
+  {%- endif %}
+{% endmacro %}
+{% macro renderRowsTable (tab, captionText, multiSelect, showSelectAll, selectable,
+                          detailBasePath, currentUserId, wf) %}
+  {% set _sortDir = tab.sortDir or 'ascending' %}
+  {% set _showSelectCol = multiSelect and selectable != 'none' %}
+  {% if multiSelect %}
+    {% if showSelectAll %}
+  &lt;div class=&quot;v4-multi-select&quot;&gt;
+    {% else %}
+  &lt;div data-module=&quot;moj-multi-select&quot; data-moj-multi-select-id-prefix=&quot;select-{{ tab.id }}-&quot;&gt;
+    {% endif %}
+  {% endif %}
+  &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; tabindex=&quot;0&quot;&gt;
+  &lt;table class=&quot;govuk-table v4-compact-table&quot;
+    data-module=&quot;moj-sortable-table&quot;
+    data-paginate-rows=&quot;50&quot;&gt;
+    &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot;&gt;{{ captionText }}&lt;/caption&gt;
+    &lt;thead class=&quot;govuk-table__head&quot;&gt;
+      &lt;tr class=&quot;govuk-table__row&quot;&gt;
+… 48 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/list-body.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submissions list). Uses notification-banner.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>&lt;div class=&quot;govuk-grid-row&quot;&gt;
+  &lt;div class=&quot;govuk-grid-column-full&quot;&gt;
+    {% include &quot;v4/includes/allocation/list-messages.njk&quot; %}
+    {% if assignError %}
+      {% from &quot;v4/includes/allocation/assign-error-text.njk&quot; import assignErrorText %}
+      {% set listAssignErrorText = assignErrorText(assignError, wf.copy) %}
+    {% endif %}
+    {% if listCaption %}&lt;span class=&quot;govuk-caption-l&quot;&gt;{{ listCaption }}&lt;/span&gt;{% endif %}
+    &lt;h1 class=&quot;govuk-heading-xl govuk-!-margin-bottom-6&quot;&gt;{{ listHeading }}&lt;/h1&gt;
+    {% if listNoticeText %}
+      {{ govukNotificationBanner({
+        text: listNoticeText,
+        classes: &quot;govuk-!-margin-bottom-4&quot;
+      }) }}
+    {% endif %}
+    {% set pagePath = journeyBase + &quot;/&quot; + wf.listPage %}
+    {% set detailBasePath = journeyBase + &quot;/&quot; + wf.detailPage %}
+    {% set searchActionBase = journeyBase %}
+    {% include &quot;v4/includes/allocation/search-panel.njk&quot; %}
+    {% include &quot;v4/includes/allocation/sub-nav.njk&quot; %}
+    {% if not mineOnly %}
+      {% include allocationPanelInclude %}
+      &lt;hr class=&quot;govuk-section-break govuk-section-break--xl govuk-section-break--visible&quot;&gt;
+      &lt;h2 class=&quot;govuk-heading-m govuk-!-margin-bottom-4&quot;&gt;All submissions&lt;/h2&gt;
+      &lt;form method=&quot;post&quot; action=&quot;{{ journeyBase }}/assign-to-basic-user&quot; novalidate&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;{{ wf.subNav.param }}&quot; value=&quot;{{ subNavValue }}&quot;&gt;
+        {% set multiSelect = true %}
+        {% set actionButtonText = &quot;Assign&quot; %}
+        {% set actionButtonSecondary = false %}
+        {% set secondaryButtonText = &quot;Unassign&quot; %}
+        {% set secondaryButtonFormAction = journeyBase + &quot;/unassign&quot; %}
+        {% set tertiaryButtonText = &quot;Assign to me&quot; %}
+        {% set tertiaryButtonFormAction = journeyBase + &quot;/assign-to-me&quot; %}
+        {% set selectableWhen = 'all' %}
+        {% set showSelectAll = true %}
+        {% set mineActionable = true %}
+        {% include &quot;v4/includes/allocation/submissions-tabs.njk&quot; %}
+      &lt;/form&gt;
+    {% else %}
+      {% set multiSelect = false %}
+      {% include &quot;v4/includes/allocation/submissions-tabs.njk&quot; %}
+    {% endif %}
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/search-panel.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submissions list). Uses button, error-summary, hint, input, scrollable-pane, search.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% import &quot;v4/includes/allocation/_table-cells.njk&quot; as cells with context %}
+{% set _clearHref = pagePath + &quot;?tab=&quot; + activeTab %}
+{% if wf.hasViewParam %}
+  {% set _clearHref = _clearHref + &quot;&amp;view=&quot; + activeView %}
+{% endif %}
+{% if subNavValue and wf.subNav %}
+  {% set _clearHref = _clearHref + &quot;&amp;&quot; + wf.subNav.param + &quot;=&quot; + subNavValue %}
+{% endif %}
+{% if searchError %}
+  {{ govukErrorSummary({
+    titleText: &quot;There is a problem&quot;,
+    errorList: [
+      { text: wf.searchErrorText, href: &quot;#&quot; + dataSourceId + &quot;-input&quot; }
+    ]
+  }) }}
+{% endif %}
+&lt;div class=&quot;v4-search-panel govuk-!-margin-bottom-4&quot;&gt;
+  &lt;search class=&quot;moj-search v4-search-flush&quot;&gt;
+    &lt;form method=&quot;get&quot; action=&quot;{{ pagePath }}&quot;&gt;
+      &lt;input type=&quot;hidden&quot; name=&quot;tab&quot; value=&quot;{{ activeTab }}&quot;&gt;
+      {% if wf.hasViewParam %}
+        &lt;input type=&quot;hidden&quot; name=&quot;view&quot; value=&quot;{{ activeView }}&quot;&gt;
+      {% endif %}
+      {% if subNavValue and wf.subNav %}
+        &lt;input type=&quot;hidden&quot; name=&quot;{{ wf.subNav.param }}&quot; value=&quot;{{ subNavValue }}&quot;&gt;
+      {% endif %}
+      {% set mojSearchButton %}
+        {{ govukButton({
+          text: &quot;Search&quot;,
+          classes: &quot;moj-search__button&quot;
+        }) }}
+      {% endset %}
+      {{ govukInput({
+        inputWrapper: { classes: &quot;moj-search__input-wrapper&quot; },
+        formGroup: { afterInput: { html: mojSearchButton } },
+        id: dataSourceId + &quot;-input&quot;,
+        name: wf.searchParam,
+        type: &quot;search&quot;,
+        value: searchTerm,
+        classes: &quot;moj-search__input&quot;,
+        label: {
+          text: wf.searchLabel,
+          classes: &quot;moj-search__label govuk-!-font-weight-bold&quot;
+        },
+        errorMessage: { text: wf.searchErrorText } if searchError else undefined,
+        attributes: {
+          spellcheck: &quot;false&quot;,
+          autocomplete: &quot;off&quot;
+        }
+      }) }}
+    &lt;/form&gt;
+  &lt;/search&gt;
+  {% if searchData %}
+    &lt;script type=&quot;application/json&quot; id=&quot;{{ dataSourceId }}&quot;&gt;{{ searchData | dump | safe }}&lt;/script&gt;
+  {% endif %}
+  &lt;div data-results&gt;
+    {% if searchTerm %}
+      &lt;p class=&quot;govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0&quot;&gt;
+        {{ searchResults | length }} result{{ &quot;s&quot; if searchResults | length != 1 }} for &quot;&lt;strong&gt;{{ searchTerm }}&lt;/strong&gt;&quot;.
+        &lt;a href=&quot;{{ _clearHref }}&quot; class=&quot;govuk-link govuk-!-margin-left-2&quot;&gt;Clear search&lt;/a&gt;
+… 59 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/sub-nav.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submissions list). Uses sub-navigation.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% if wf.subNav %}
+  {% set _tabSuffix = &quot;&amp;tab=&quot; + (activeTab or wf.defaultTab) %}
+  {% set _subNavItems = [] %}
+  {% for item in wf.subNav.items %}
+    {% set _subNavItems = (_subNavItems.push({
+      text: item.label,
+      href: &quot;?&quot; + wf.subNav.param + &quot;=&quot; + item.value + _tabSuffix,
+      active: subNavValue == item.value
+    }), _subNavItems) %}
+  {% endfor %}
+  {{ mojSubNavigation({
+    label: wf.subNav.ariaLabel,
+    classes: &quot;govuk-!-margin-bottom-5 govuk-!-margin-top-6&quot;,
+    items: _subNavItems
+  }) }}
+{% endif %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/allocation/submissions-tabs.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submissions list). Uses button, error-message, tabs.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% set _selectable = 'none' if mineOnly else (selectableWhen or 'unallocated') %}
+{% import &quot;v4/includes/allocation/_table-cells.njk&quot; as cells with context %}
+{% macro namedButton (label, phrase) -%}
+  {%- set _hidden = '&lt;span class=&quot;govuk-visually-hidden&quot;&gt; ' + phrase + '&lt;/span&gt;' -%}
+  {%- if label == 'Assign to me' -%}Assign{{ _hidden | safe }} to me
+  {%- elif label == 'Assign' or label == 'Unassign' -%}{{ label }}{{ _hidden | safe }}
+  {%- else -%}{{ label }}{%- endif -%}
+{%- endmacro %}
+{% macro renderTabPanel (tab, o) %}
+  {% set _isMineTab = tab.id == 'mine' %}
+  {% set _mineOwnUnassign = o.mineActionable or o.mineFormAction %}
+  {% set _selectable = ('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable %}
+  {% set _actionButtonText = (o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText %}
+  {% set _panelFormAction = (o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null %}
+  {% set _secondaryButtonText = null if _isMineTab else o.secondaryButtonText %}
+  {% set _tertiaryButtonText = null if _isMineTab else o.tertiaryButtonText %}
+  {% set _phrase = ('selected ' + ((o.wf.caseNoun or 'submissions') + ' assigned to you')) if _isMineTab else ('selected ' + (tab.buttonObject or (tab.captionText | lower))) %}
+  &lt;div class=&quot;govuk-tabs__panel{% if tab.id != o.activeTab %} govuk-tabs__panel--hidden{% endif %}&quot; id=&quot;{{ tab.id }}&quot;&gt;
+    &lt;p class=&quot;govuk-body-l govuk-!-margin-bottom-4&quot;&gt;
+      &lt;strong&gt;{{ tab.count }}&lt;/strong&gt; {{ tab.summaryText | replace(&quot;{n_s}&quot;, &quot;s&quot; if tab.count != 1 else &quot;&quot;) | replace(&quot;{n}&quot;, tab.count) | safe }}
+    &lt;/p&gt;
+    {% set _showError = o.assignErrorText and tab.id == o.activeTab and tab.rows and tab.rows.length &gt; 0 and o.multiSelect %}
+    {% if _showError %}
+      &lt;div class=&quot;govuk-form-group govuk-form-group--error&quot;&gt;
+        &lt;p class=&quot;govuk-error-message&quot; id=&quot;{{ tab.id }}-selection-error&quot;&gt;
+          &lt;span class=&quot;govuk-visually-hidden&quot;&gt;Error:&lt;/span&gt; {{ o.assignErrorText }}
+        &lt;/p&gt;
+    {% endif %}
+    {% if tab.rows and tab.rows.length &gt; 0 and o.multiSelect and _actionButtonText %}
+      {% set _useSecondary = _panelFormAction or o.actionButtonSecondary %}
+      {% if _secondaryButtonText %}
+        &lt;div class=&quot;govuk-button-group govuk-!-margin-bottom-4&quot;&gt;
+          {{ govukButton({
+            name: &quot;tab&quot;,
+            value: tab.id,
+            html: namedButton(_actionButtonText, _phrase),
+            classes: (&quot;govuk-button--secondary&quot; if _useSecondary else &quot;&quot;),
+            attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
+          }) }}
+          {% if _tertiaryButtonText %}
+            {{ govukButton({
+              name: &quot;tab&quot;,
+              value: tab.id,
+              html: namedButton(_tertiaryButtonText, _phrase),
+              classes: &quot;govuk-button--secondary&quot;,
+              attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
+            }) }}
+          {% endif %}
+          {{ govukButton({
+            name: &quot;tab&quot;,
+            value: tab.id,
+            html: namedButton(_secondaryButtonText, _phrase),
+            classes: &quot;govuk-button--secondary&quot;,
+            attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
+          }) }}
+        &lt;/div&gt;
+      {% else %}
+        {{ govukButton({
+          name: &quot;tab&quot;,
+          value: tab.id,
+… 99 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>includes/detail-body.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submission details). Uses error-summary, hint, inset-text, notification-banner.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% set docType = &quot;Certificate&quot; if cert.type != &quot;compliance-scheme&quot; else &quot;Statement&quot; %}
+{% set docTypeLower = &quot;certificate&quot; if cert.type != &quot;compliance-scheme&quot; else &quot;statement&quot; %}
+{% set producerType = &quot;producer&quot; if cert.type != &quot;compliance-scheme&quot; else &quot;compliance scheme&quot; %}
+&lt;div class=&quot;govuk-grid-row&quot;&gt;
+  &lt;div class=&quot;govuk-grid-column-full&quot;&gt;
+    {% if commentError %}
+      {{ govukErrorSummary({
+        titleText: &quot;There is a problem&quot;,
+        errorList: [
+          { text: &quot;Enter a note&quot;, href: &quot;#comment-text&quot; }
+        ]
+      }) }}
+    {% endif %}
+    {% if assignSuccess %}
+      &lt;div class=&quot;govuk-grid-row&quot;&gt;
+        &lt;div class=&quot;govuk-grid-column-two-thirds&quot;&gt;
+          {% set assignBannerHtml %}
+            &lt;p class=&quot;govuk-body govuk-!-margin-bottom-0&quot;&gt;This case is now assigned to you.&lt;/p&gt;
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: assignBannerHtml,
+            titleText: &quot;Case assigned&quot;,
+            titleHeadingLevel: 3,
+            type: &quot;success&quot;
+          }) }}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    {% endif %}
+    {% if acceptSuccess %}
+      &lt;div class=&quot;govuk-grid-row&quot;&gt;
+        &lt;div class=&quot;govuk-grid-column-two-thirds&quot;&gt;
+          {% set acceptBannerHtml %}
+          &lt;p class=&quot;govuk-body govuk-!-margin-bottom-0&quot;&gt;{{ docType }} has been accepted.&lt;/p&gt;
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: acceptBannerHtml,
+            titleText: docType + &quot; accepted&quot;,
+            titleHeadingLevel: 3,
+            classes: &quot;&quot;
+          }) }}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    {% elif cancelSuccess %}
+      &lt;div class=&quot;govuk-grid-row&quot;&gt;
+        &lt;div class=&quot;govuk-grid-column-two-thirds&quot;&gt;
+          {% set cancelBannerHtml %}
+          &lt;p class=&quot;govuk-body&quot;&gt;{{ docType }} has been cancelled and an email sent to the {{ producerType }}.&lt;/p&gt;
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: cancelBannerHtml,
+            titleText: docType + &quot; cancelled&quot;,
+            classes: &quot;v4-notification-banner--grey&quot;
+          }) }}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    {% endif %}
+    &lt;span class=&quot;govuk-caption-l govuk-!-margin-bottom-2&quot;&gt;{{ cert.complianceYear }}
+      {{ docTypeLower }} of compliance&lt;/span&gt;
+    &lt;h1 class=&quot;govuk-heading-xl govuk-!-margin-bottom-4&quot;&gt;{{ cert.orgName }}&lt;/h1&gt;
+    {% if not isMonitoring %}
+… 89 more lines</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>macros/coc-previous-years/macro.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submission details).</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% macro cocPreviousYears(params) %}{%- include &quot;./template.njk&quot; -%}{% endmacro %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>macros/coc-previous-years/template.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submission details). Uses table, tag, scrollable-pane.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;govuk/components/table/macro.njk&quot; import govukTable %}
+{% from &quot;govuk/components/tag/macro.njk&quot; import govukTag %}
+{% set _noDateHtml = params.noDateHtml or '&lt;span class=&quot;app-empty-state&quot;&gt;Not applicable&lt;/span&gt;' %}
+{% set _emptyHtml = params.emptyHtml or '&lt;p class=&quot;govuk-body&quot;&gt;&lt;span class=&quot;app-empty-state&quot;&gt;No data&lt;/span&gt;&lt;/p&gt;' %}
+{% set _docType = &quot;statement&quot; if params.isStatement else &quot;certificate&quot; %}
+{% set _fromQuery = (&quot;&amp;amp;from=&quot; + (params.detailsHref | urlencode)) if params.detailsHref else &quot;&quot; %}
+{% if params.certificates and params.certificates.length &gt; 0 %}
+  {% set previousRows = [] %}
+  {% for entry in params.certificates %}
+    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
+    {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
+    {% set row = [
+      { text: entry.year },
+      { html: entry.submissionDate or _noDateHtml },
+      { html: submissionTagHtml },
+      { html: obligationTagHtml }
+    ] %}
+    {% if params.isStatement %}
+      {% if entry.reg43Status %}
+        {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
+        {% set row = (row.push({ html: reg43TagHtml }), row) %}
+      {% else %}
+        {% set row = (row.push({ html: '&lt;span class=&quot;app-empty-state&quot;&gt;No data&lt;/span&gt;' }), row) %}
+      {% endif %}
+    {% endif %}
+    {% if entry.submissionStatus == 'Not submitted' %}
+      {% set row = (row.push({ text: &quot;&quot; }), row) %}
+    {% else %}
+      {% set certificateLinkHtml %}&lt;a class=&quot;govuk-link&quot; href=&quot;{{ params.certificateHref }}?orgId={{ params.orgId | urlencode }}&amp;amp;year={{ entry.year }}{{ _fromQuery | safe }}&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;View {{ _docType }}&lt;span class=&quot;govuk-visually-hidden&quot;&gt; for {{ entry.year }}&lt;/span&gt; (opens in new tab)&lt;/a&gt;{% endset %}
+      {% set row = (row.push({ html: certificateLinkHtml }), row) %}
+    {% endif %}
+    {% set previousRows = (previousRows.push(row), previousRows) %}
+  {% endfor %}
+  {% set headCols = [
+    { text: params.yearHeading or &quot;Relevant year&quot; },
+    { text: &quot;Date submitted&quot; },
+    { text: &quot;Submission status&quot; },
+    { text: &quot;Recycling obligations&quot; }
+  ] %}
+  {% if params.isStatement %}
+    {% set headCols = (headCols.push({ text: &quot;Regulation 43&quot; }), headCols) %}
+  {% endif %}
+  {% set headCols = (headCols.push({ html: '&lt;span class=&quot;govuk-visually-hidden&quot;&gt;' + (_docType | capitalize) + '&lt;/span&gt;' }), headCols) %}
+  &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; tabindex=&quot;0&quot;&gt;
+    {{ govukTable({
+      caption: &quot;Last 3 compliance years&quot;,
+      captionClasses: &quot;govuk-visually-hidden&quot;,
+      firstCellIsHeader: true,
+      head: headCols,
+      rows: previousRows
+    }) }}
+  &lt;/div&gt;
+{% else %}
+  {{ _emptyHtml | safe }}
+{% endif %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>macros/submission-history/macro.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submission details).</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% macro submissionHistory(params) %}{%- include &quot;./template.njk&quot; -%}{% endmacro %}</code></pre></div>
+          </details>
+        </div>
+        <div class="app-item">
+          <h3 class="govuk-heading-s"><code>macros/submission-history/template.njk</code></h3>
+          <p class="govuk-body">Used by 2 pages (Submission details). Uses summary-card, table, tag, scrollable-pane.</p>
+          
+          <details class="govuk-details">
+            <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Nunjucks source</span></summary>
+            <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;govuk/components/table/macro.njk&quot; import govukTable %}
+{% from &quot;govuk/components/tag/macro.njk&quot; import govukTag %}
+{% set _head = [{ text: &quot;Relevant year&quot; }, { text: &quot;Producer registration number&quot; }] if params.showReference else [{ text: &quot;Submission period&quot; }] %}
+{% set _head = (_head.push(
+  { text: &quot;Date submitted&quot; },
+  { text: &quot;Submission type&quot; },
+  { text: &quot;Submission status&quot; }
+), _head) %}
+{% set _head = (_head.push(
+  { html: '&lt;span class=&quot;govuk-visually-hidden&quot;&gt;Download&lt;/span&gt;' }
+), _head) %}
+{% set historyHtml %}
+  {% if params.rows and params.rows.length &gt; 0 %}
+    {% set tableRows = [] %}
+    {% for entry in params.rows %}
+      {% set label = entry.ref if params.showReference else entry.period %}
+      {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
+      {% set downloadHtml %}&lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;{{ params.downloadHref }}&quot; download&gt;Download&lt;span class=&quot;govuk-visually-hidden&quot;&gt; for {{ label }}&lt;/span&gt;&lt;/a&gt;{% endset %}
+      {% set row = [{ text: entry.year }, { text: entry.ref }] if params.showReference else [{ text: entry.period }] %}
+      {% set row = (row.push(
+        { text: entry.date },
+        { text: &quot;Re-submission&quot; if entry.resubmission else &quot;First submission&quot; },
+        { html: statusTagHtml }
+      ), row) %}
+      {% set row = (row.push({ html: downloadHtml }), row) %}
+      {% set tableRows = (tableRows.push(row), tableRows) %}
+    {% endfor %}
+    &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; tabindex=&quot;0&quot;&gt;
+      {{ govukTable({
+        caption: &quot;Previous submissions&quot;,
+        captionClasses: &quot;govuk-visually-hidden&quot;,
+        firstCellIsHeader: true,
+        head: _head,
+        rows: tableRows
+      }) }}
+    &lt;/div&gt;
+  {% else %}
+    &lt;p class=&quot;govuk-body&quot;&gt;&lt;span class=&quot;app-empty-state&quot;&gt;No data&lt;/span&gt;&lt;/p&gt;
+  {% endif %}
+{% endset %}
+&lt;div class=&quot;govuk-summary-card&quot;&gt;
+  &lt;div class=&quot;govuk-summary-card__title-wrapper&quot;&gt;
+    &lt;h2 class=&quot;govuk-summary-card__title&quot;&gt;Previous submissions&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;govuk-summary-card__content&quot;&gt;
+    {{ historyHtml | safe }}
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="drift">
+        <h2 class="govuk-heading-l">5. Duplication and inconsistency</h2>
+        <h3 class="govuk-heading-m">Differences between processes</h3>
+        <ul class="govuk-list govuk-list--bullet"><li><a class="govuk-link" href="#pattern-submissions_list">Submissions list</a>: <code>govuk-pagination</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submissions_list">Submissions list</a>: <code>govuk-hint</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submissions_list">Submissions list</a>: <code>moj-sub-navigation</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submissions_list">Submissions list</a>: <code>govuk-tag</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>app-empty-state</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-summary-card</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-warning-text</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-button</code>, different variants</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-inset-text</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-tag</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>moj-scrollable-pane</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-table</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-label</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-textarea</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-hint</code>, not in every process</li><li><a class="govuk-link" href="#pattern-submission_details">Submission details</a>: <code>govuk-input</code>, not in every process</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-fieldset</code>, not in every process</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-radios</code>, not in every process</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-label</code>, different variants</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-button</code>, different variants</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-summary-list</code>, not in every process</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-inset-text</code>, not in every process</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-character-count</code>, not in every process</li><li><a class="govuk-link" href="#pattern-make_a_decision">Make a decision</a>: <code>govuk-textarea</code>, not in every process</li><li><a class="govuk-link" href="#pattern-allocation">Allocation</a>: <code>moj-scrollable-pane</code>, not in every process</li><li><a class="govuk-link" href="#pattern-allocation">Allocation</a>: <code>govuk-table</code>, not in every process</li></ul>
+        <h3 class="govuk-heading-m">Built both with the macro and by hand</h3>
+        <ul class="govuk-list govuk-list--bullet"><li><code>govuk-button</code>: macro in 48 files, by hand in <code>includes/changelog-modal.njk</code></li><li><code>govuk-input</code>: macro in 12 files, by hand in <code>includes/allocation/distribute-settings.njk</code>, <code>regulator-index--search-cards.njk</code></li><li><code>govuk-table</code>: macro in 13 files, by hand in <code>approved-persons/includes/applications-tabs.njk</code>, <code>includes/allocation/_table-cells.njk</code>, <code>includes/allocation/allocation-panel--allocation-first.njk</code>, <code>includes/allocation/assign-to-basic-user.njk</code>, <code>includes/allocation/distribute-settings.njk</code>, <code>macros/coc-cancelled-panel/template.njk</code>, <code>organisation-details/includes/submissions-tabs.njk</code>, <code>packaging-data/includes/submissions-tabs.njk</code>, <code>registration/includes/submissions-tabs.njk</code>, <code>regulator-index--dashboard.njk</code></li><li><code>govuk-tabs</code>: macro in 1 files, by hand in <code>approved-persons/includes/applications-tabs.njk</code>, <code>includes/allocation/submissions-tabs.njk</code>, <code>organisation-details/includes/submissions-tabs.njk</code>, <code>packaging-data/includes/submissions-tabs.njk</code>, <code>registration/includes/submissions-tabs.njk</code>, <code>regulator-index--dashboard.njk</code></li><li><code>govuk-tag</code>: macro in 16 files, by hand in <code>includes/allocation/_table-cells.njk</code>, <code>manage-organisation/organisation-details.njk</code>, <code>organisation-details/submission-details.njk</code>, <code>packaging-data/submission-details.njk</code></li></ul>
+        <h3 class="govuk-heading-m">Same file name in different folders</h3>
+        <ul class="govuk-list govuk-list--bullet"><li><code>submissions-tabs.njk</code>: <code>includes/allocation/submissions-tabs.njk</code>, <code>organisation-details/includes/submissions-tabs.njk</code>, <code>packaging-data/includes/submissions-tabs.njk</code>, <code>registration/includes/submissions-tabs.njk</code></li></ul>
+        <h3 class="govuk-heading-m">Components that render more than one way</h3>
+        <p class="govuk-body">Same component, variant and element with different computed styles across v4 pages. Some is context, such as a tag inside a table. The rest is drift.</p>
+        <ul class="govuk-list govuk-list--bullet"><li><code>govuk-hint</code>, default div: padding-left 0px or 59px</li><li><code>govuk-input</code>, default input: font-size 19px or 24px</li><li><code>govuk-label</code>, default label: font-weight 400 or 700; padding-top 7px or 0px; padding-left 15px or 0px</li><li><code>govuk-summary-card</code>, default div: font-size 16px or 19px</li><li><code>govuk-tag</code>, green strong: font-size 16px or 19px · red strong: font-size 16px or 19px · default strong: font-size 16px or 19px · teal strong: font-size 16px or 19px</li><li><code>moj-scrollable-pane</code>, default div: font-size 16px or 19px; background-color rgb(243, 243, 243) or rgb(255, 255, 255)</li></ul>
+        <h3 class="govuk-heading-m">Issues found on the pages</h3>
         
         <div class="moj-scrollable-pane" role="region" tabindex="0">
         <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">Issues found automatically, one per rule and component</caption>
+          <caption class="govuk-table__caption govuk-table__caption--m">Issues, one per rule and component</caption>
           <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Rule</th><th scope="col" class="govuk-table__header">Component</th><th scope="col" class="govuk-table__header">What it means</th><th scope="col" class="govuk-table__header govuk-table__header--numeric">Pages</th></tr></thead>
           <tbody class="govuk-table__body">
             <tr class="govuk-table__row">
               <th scope="row" class="govuk-table__header">MIS-04</th>
               <td class="govuk-table__cell"><code>a</code></td>
               <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
-              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">102</a></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">92</a></td>
             </tr>
             <tr class="govuk-table__row">
               <th scope="row" class="govuk-table__header">MIS-04</th>
               <td class="govuk-table__cell"><code>defra-internal-footer</code></td>
               <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
-              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">102</a></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/certificates-of-compliance/accept-certificate">92</a></td>
             </tr>
             <tr class="govuk-table__row">
               <th scope="row" class="govuk-table__header">MIS-04</th>
               <td class="govuk-table__cell"><code>govuk-link</code></td>
               <td class="govuk-table__cell">Links with no real destination: placeholders, or buttons built from links</td>
-              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/approved-persons/">77</a></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/approved-persons/index">68</a></td>
             </tr>
             <tr class="govuk-table__row">
               <th scope="row" class="govuk-table__header">MIS-02</th>
               <td class="govuk-table__cell"><code>govuk-link</code></td>
               <td class="govuk-table__cell">A link may change data: check it only opens a page</td>
-              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/approved-persons/">20</a></td>
+              <td class="govuk-table__cell govuk-table__cell--numeric"><a class="govuk-link" href="/v4/approved-persons/index">24</a></td>
             </tr>
             <tr class="govuk-table__row">
               <th scope="row" class="govuk-table__header">MIS-02</th>
@@ -226,7 +2034,6 @@
           </tbody>
         </table>
         </div>
-        <p class="govuk-body">The pages number links to an example. Rules are described in the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook#rules">playbook</a>.</p>
       </section>
     </main>
   </div>
