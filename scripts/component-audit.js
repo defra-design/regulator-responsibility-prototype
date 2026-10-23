@@ -11,7 +11,7 @@
 //    playbook, its one source), the list of components in <main> in order, the
 //    local CSS rules that change a design system component there, and a 320px check.
 // 2. v4 templates. Which GOV.UK and MoJ components are built with their macro and
-//    which by hand, and which shared includes and macros the pages are made from.
+//    which extend it with their own markup, and which shared includes and macros the pages are made from.
 //
 // A design system component counts as customised when a rule in the compiled
 // stylesheet that is not in GOV.UK or MoJ Frontend's own CSS targets it and
@@ -52,13 +52,13 @@ const rootOf = cls => (cls || '').replace(/(__|--).*$/, '')
 // Page patterns: the same job done in each process. Matched on the URL and on the
 // template path, which mirror each other in the prototype kit.
 const PAGE_PATTERNS = [
-  { name: 'Submissions list', doc: '/docs/design-patterns/patterns/_pattern-submissions-list', test: /^\/v4\/((registration|packaging-data|organisation-details|approved-persons)\/(index)?|certificates-of-compliance\/(admin|basic)-user\/certificates)$/ },
+  { name: 'Submissions list', doc: '/docs/design-patterns/patterns/_pattern-submissions-list', test: /^\/v4\/((registration|packaging-data|approved-persons)\/(index)?|certificates-of-compliance\/(admin|basic)-user\/certificates)$/ },
   { name: 'Submission details', doc: null, test: /\/(registration-details|submission-details|application-details|certificate-details)$/ },
   { name: 'Make a decision', doc: '/docs/design-patterns/patterns/_pattern-make-a-decision', test: /\/(accept|reject|grant|refuse|query|cancel)-[a-z-]+$/ },
   { name: 'Allocation', doc: '/docs/design-patterns/patterns/_pattern-allocation', test: /\/(assign-count|distribute-settings|distribute-review)$/ },
   { name: 'Check answers', doc: null, test: /\/check-(answers|details)[a-z-]*$/ }
 ]
-const PROCESS_NAMES = { registration: 'Registration', 'packaging-data': 'Packaging data', 'organisation-details': 'Organisation details', 'approved-persons': 'Approved people', 'certificates-of-compliance': 'Certificates', 'manage-account': 'Manage account', 'manage-organisation': 'Manage organisation' }
+const PROCESS_NAMES = { registration: 'Registration', 'packaging-data': 'Packaging data', 'approved-persons': 'Approved people', 'certificates-of-compliance': 'Certificates', 'manage-account': 'Manage account', 'manage-organisation': 'Manage organisation' }
 const patternOf = url => PAGE_PATTERNS.find(p => p.test.test(url))
 const processOf = url => PROCESS_NAMES[url.split('/')[2]] || url.split('/')[2]
 
@@ -398,15 +398,16 @@ function build (m) {
             <summary class="govuk-details__summary"><span class="govuk-details__summary-text">${esc(summary)}</span></summary>
             <div class="govuk-details__text"><pre class="app-code"><code>${esc(code)}</code></pre></div>
           </details>` : ''
-  const table = (caption, cols, rows) => `
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
+  let tableN = 0
+  const table = (caption, cols, rows) => (tableN++, `
+        <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="table-${tableN}">
         <table class="govuk-table">
-          <caption class="govuk-table__caption govuk-table__caption--m">${caption}</caption>
+          <caption class="govuk-table__caption govuk-table__caption--m" id="table-${tableN}">${caption}</caption>
           <thead class="govuk-table__head"><tr class="govuk-table__row">${cols.map(c => `<th scope="col" class="govuk-table__header${c.num ? ' govuk-table__header--numeric' : ''}">${c.t || c}</th>`).join('')}</tr></thead>
           <tbody class="govuk-table__body">${rows.join('')}
           </tbody>
         </table>
-        </div>`
+        </div>`)
   const td = (html, n) => `<td class="govuk-table__cell${n ? ' govuk-table__cell--numeric' : ''}">${html}</td>`
   const list = items => items.length ? `<ul class="govuk-list govuk-list--bullet">${items.join('')}</ul>` : '<p class="govuk-body">None found.</p>'
 
@@ -416,8 +417,8 @@ function build (m) {
               ${td(c.library)}
               ${td(num(c.pages), true)}
               ${td(c.variants.length ? c.variants.map(esc).join(', ') : '<span class="app-muted">None</span>')}
-              ${td(c.builtWithMacro && c.builtByHand ? '<strong class="govuk-tag govuk-tag--orange">Macro and by hand</strong>' : c.builtByHand ? '<strong class="govuk-tag govuk-tag--yellow">By hand</strong>' : c.builtWithMacro ? 'Macro' : '<span class="app-muted">Inside another component</span>')}
-              ${td(c.customised ? '<a class="govuk-link" href="#custom-' + esc(c.name) + '">Customised</a>' : 'As supplied')}
+              ${td(c.builtWithMacro && c.builtByHand ? 'Macro and extended by us' : c.builtByHand ? 'Extended by us' : c.builtWithMacro ? 'Macro' : '<span class="app-muted">In the page layout</span>')}
+              ${td(c.customised ? '<a class="govuk-link" href="#custom-' + esc(c.name) + '">Customised</a>' : 'Not customised')}
             </tr>`)
 
   const customBlocks = customised.map(c => `
@@ -435,28 +436,28 @@ function build (m) {
               <tr class="govuk-table__row${r.drift ? ' app-drift' : ''}">
                 <th scope="row" class="govuk-table__header"><code>${esc(r.root)}</code></th>
                 ${r.byProcess.map(v => td(cell(v))).join('')}
-                ${td(r.drift ? '<strong class="govuk-tag govuk-tag--orange">' + esc(r.drift) + '</strong>' : '')}
+                ${td(r.drift ? esc(r.drift) : '')}
               </tr>`)
     return `
         <div class="app-item" id="pattern-${slug(p.name)}">
           <h3 class="govuk-heading-m">${esc(p.name)}</h3>
           <p class="govuk-body">${num(p.pages)} pages in ${p.processes.length} ${p.processes.length === 1 ? 'process' : 'processes'}. ${p.doc ? `Documented in the <a class="govuk-link" href="${esc(p.doc)}">pattern library</a>.` : '<strong>Not in the pattern library yet.</strong>'}${p.blocks.length ? ' Built from ' + p.blocks.map(file).join(', ') + '.' : ''}</p>
           <div class="app-shots">${p.shots.map(s => `<figure class="app-figure">${img(s.file, p.name + ': ' + s.process)}<figcaption class="govuk-body-s"><a class="govuk-link" href="${esc(s.page)}">${esc(s.process)}</a></figcaption></figure>`).join('')}</div>
-          ${table('Components in ' + esc(p.name.toLowerCase()) + ' pages, by process', ['Component', ...p.processes, 'Drift'], rows)}
+          ${table('Components in ' + esc(p.name.toLowerCase()) + ' pages, by process', ['Component', ...p.processes, 'Difference'], rows)}
         </div>`
   }).join('')
 
   const ownBlocks = own.map(c => `
         <div class="app-item" id="own-${esc(c.name)}">
-          <h3 class="govuk-heading-m"><code>${esc(c.name)}</code></h3>
-          <p class="govuk-body">On ${num(c.pages)} pages.${c.variants.length ? ' Variants: ' + c.variants.map(esc).join(', ') + '.' : ''}${c.shot ? ` <a class="govuk-link" href="${esc(c.shot.page)}">Example page</a>` : ''}</p>
+          <h4 class="govuk-heading-m"><code>${esc(c.name)}</code></h4>
+          <p class="govuk-body">Used on ${c.pages === 1 ? 'one page' : num(c.pages) + ' pages'}.${c.variants.length ? ' Variants: ' + c.variants.map(esc).join(', ') + '.' : ''}${c.shot ? ` <a class="govuk-link" href="${esc(c.shot.page)}">Example page</a>` : ''}</p>
           ${img(c.shot && c.shot.file, c.name)}
           ${codeBox('Rendered HTML', c.shot && c.shot.html)}
         </div>`).join('')
 
   const blockItems = m.blocks.map(b => `
         <div class="app-item">
-          <h3 class="govuk-heading-s">${file(b.file)}</h3>
+          <h4 class="govuk-heading-s">${file(b.file)}</h4>
           <p class="govuk-body">Used by ${num(b.usedBy.length)} pages${b.patterns.length ? ' (' + b.patterns.map(esc).join(', ') + ')' : ''}.${b.components.length ? ' Uses ' + b.components.map(r => esc(short(r))).join(', ') + '.' : ''}</p>
           ${codeBox('Nunjucks source', b.code)}
         </div>`).join('')
@@ -468,7 +469,8 @@ function build (m) {
               <th scope="row" class="govuk-table__header">${esc(i.rule)}</th>
               ${td('<code>' + esc(i.component) + '</code>')}
               ${td(esc(i.description))}
-              ${td('<a class="govuk-link" href="' + esc(i.examplePage) + '">' + num(i.pages) + '</a>', true)}
+              ${td(num(i.pages), true)}
+              ${td('<a class="govuk-link" href="' + esc(i.examplePage) + '">Example page<span class="govuk-visually-hidden">: ' + esc(i.rule) + ' on ' + esc(i.component) + '</span></a>')}
             </tr>`)
 
   return `<!DOCTYPE html>
@@ -478,7 +480,7 @@ function build (m) {
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
   <title>Component audit of the prototype</title>
-  <meta name="description" content="The component audit playbook run on every v4 page: the GOV.UK and MoJ components we use, which we customise, how they combine into page patterns, our own components, and where they drift or duplicate.">
+  <meta name="description" content="The component audit playbook run on every v4 page: the GOV.UK and MoJ components we use, which we customise, how they combine into page patterns, our own components, and where they differ between processes or are duplicated.">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="${m.date}">
   <meta name="generated-by" content="scripts/component-audit.js">
@@ -487,14 +489,14 @@ function build (m) {
   <style>
     body, .govuk-body, .govuk-heading-xl, .govuk-heading-l, .govuk-heading-m, .govuk-table, .govuk-list { font-family: Arial, sans-serif; }
     section { margin-bottom: 60px; }
-    h3.govuk-heading-m { margin-top: 40px; }
+    h3 { margin-top: 40px; }
     .govuk-table { margin-bottom: 30px; }
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
     .govuk-table__header, .govuk-table__cell { padding: 10px; vertical-align: top; }
     .app-drift { background: #fff7e6; }
     .app-item { border-top: 1px solid #b1b4b6; padding-top: 10px; margin-bottom: 40px; }
-    .app-shot { display: block; max-width: 100%; height: auto; border: 1px solid #b1b4b6; background: #fff; margin-bottom: 15px; }
-    .app-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 20px; margin-bottom: 20px; }
+    .app-shot { display: block; max-width: 100%; height: auto; border: 1px solid #b1b4b6; background: #fff; padding: 16px; box-sizing: border-box; margin-bottom: 15px; }
+    .app-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr)); gap: 20px; margin-bottom: 20px; }
     .app-figure { margin: 0; }
     .app-code { background: #f3f2f1; padding: 16px; overflow: auto; font-size: 14px; line-height: 1.4; max-height: 520px; margin: 0; }
     .app-muted { color: #505a5f; }
@@ -509,7 +511,7 @@ function build (m) {
     <div class="govuk-phase-banner">
       <p class="govuk-phase-banner__content">
         <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
-        <span class="govuk-phase-banner__text">Generated on ${m.date} by <code>scripts/component-audit.js</code>. An automated run of the playbook, not reviewed by a person yet.</span>
+        <span class="govuk-phase-banner__text">Generated on ${new Date(m.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} by <code>scripts/component-audit.js</code>. An automated run of the playbook, not reviewed by a person yet.</span>
       </p>
     </div>
     <a href="/docs" class="govuk-back-link">&larr; Notes and thinking</a>
@@ -519,25 +521,28 @@ function build (m) {
 
       <section id="summary">
         <h2 class="govuk-heading-l">Summary</h2>
-        <p class="govuk-body">The <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a>, run by a script on ${num(m.pagesChecked)} v4 pages and ${num(m.templates)} v4 page templates.</p>
+        <p class="govuk-body">A script ran the <a class="govuk-link" href="/docs/design-patterns/guidance/component-audit-playbook">component audit playbook</a> on ${num(m.pagesChecked)} pages of prototype version 4 (v4). Those pages come from ${num(m.templates)} page templates.</p>
         <ol class="govuk-list govuk-list--number">
-          <li><a class="govuk-link" href="#design-system">${ds.length} GOV.UK and MoJ components</a> in use.</li>
-          <li><a class="govuk-link" href="#customised">${customised.length} of them changed by our own CSS</a>, and ${both.length} built both with the macro and by hand.</li>
+          <li><a class="govuk-link" href="#design-system">${ds.length} GOV.UK and Ministry of Justice (MoJ) components</a> in use.</li>
+          <li><a class="govuk-link" href="#customised">${customised.length} components customised with our own CSS</a>.</li>
+          <li><a class="govuk-link" href="#both">${both.length} components use the macro and are also extended by us</a>.</li>
           <li><a class="govuk-link" href="#patterns">${m.patterns.length} page patterns</a> combine them, across ${num(new Set(m.patterns.flatMap(p => p.processes)).size)} processes.</li>
           <li><a class="govuk-link" href="#own">${own.length} of our own components and ${m.blocks.length} shared building blocks</a>.</li>
-          <li><a class="govuk-link" href="#drift">${driftRows} differences between processes in the page patterns, ${lookDrift.length} components that render more than one way, and ${m.sameName.length} ${m.sameName.length === 1 ? 'set' : 'sets'} of files that look like the same thing built twice</a>.</li>
+          <li><a class="govuk-link" href="#drift">${driftRows} differences between processes in the page patterns</a>.</li>
+          <li><a class="govuk-link" href="#drift">${lookDrift.length} components that look different on different pages</a>.</li>
+          <li><a class="govuk-link" href="#drift">${m.sameName.length === 1 ? 'One set' : m.sameName.length + ' sets'} of files with the same name in different folders, which may be duplicates</a>.</li>
         </ol>
       </section>
 
       <section id="design-system">
         <h2 class="govuk-heading-l">1. GOV.UK and MoJ components we use</h2>
-        <p class="govuk-body">"Built with" comes from the v4 templates: the component's macro, its HTML written by hand, or both. "Inside another component" means it is only rendered by another component, such as a label inside radios.</p>
-        ${table('Design system components on v4 pages', ['Component', 'Library', { t: 'Pages', num: true }, 'Variants', 'Built with', 'Our CSS'], dsRows)}
+        <p class="govuk-body">Every component here comes from the GOV.UK Design System or MoJ Frontend. The table shows how each one is used in the v4 templates. "Macro" means the page calls the design system's own template for the component. "Extended by us" means one of our shared templates writes the component's HTML itself, because the macro cannot do what the page needs, such as putting a tag in a tab label or a checkbox column in a table. The component is still the design system's. "Customised" is different: our own CSS changes how the component looks. "In the page layout" means no v4 page calls it itself: the shared layout renders it, such as the phase banner and the skip link.</p>
+        ${table('Design system components on v4 pages', ['Component', 'Design system', { t: 'Pages', num: true }, 'Variants', 'How it is used', 'Our CSS'], dsRows)}
       </section>
 
       <section id="customised">
         <h2 class="govuk-heading-l">2. Components we have customised</h2>
-        <p class="govuk-body">A rule in the prototype's CSS that is not in the design system's own CSS targets the component and matches something on a v4 page.</p>
+        <p class="govuk-body">A component counts as customised when our own CSS targets it on at least one v4 page. Styles that come with the design system do not count.</p>
         ${customBlocks}
       </section>
 
@@ -560,15 +565,15 @@ function build (m) {
         <h2 class="govuk-heading-l">5. Duplication and inconsistency</h2>
         <h3 class="govuk-heading-m">Differences between processes</h3>
         ${list(driftItems)}
-        <h3 class="govuk-heading-m">Built both with the macro and by hand</h3>
-        ${list(both.map(c => `<li><code>${esc(c.name)}</code>: macro in ${c.builtWithMacro} files, by hand in ${c.byHandFiles.map(file).join(', ')}</li>`))}
+        <h3 class="govuk-heading-m" id="both">Components that use the macro and are also extended by us</h3>
+        ${list(both.map(c => `<li><code>${esc(c.name)}</code>: used as a macro in ${c.builtWithMacro === 1 ? 'one template' : c.builtWithMacro + ' templates'} and extended by us in ${c.byHandFiles.map(file).join(', ')}</li>`))}
         <h3 class="govuk-heading-m">Same file name in different folders</h3>
         ${list(m.sameName.map(s => `<li><code>${esc(s.name)}</code>: ${s.files.map(file).join(', ')}</li>`))}
-        <h3 class="govuk-heading-m">Components that render more than one way</h3>
-        <p class="govuk-body">Same component, variant and element with different computed styles across v4 pages. Some is context, such as a tag inside a table. The rest is drift.</p>
+        <h3 class="govuk-heading-m">Components that look different on different pages</h3>
+        <p class="govuk-body">The same component, in the same variant, can look different from page to page. Some differences are expected, such as a tag inside a table. Others may be unintended and need checking.</p>
         ${list(lookItems)}
         <h3 class="govuk-heading-m">Issues found on the pages</h3>
-        ${table('Issues, one per rule and component', ['Rule', 'Component', 'What it means', { t: 'Pages', num: true }], issueRows)}
+        ${table('Issues, one per rule and component', ['Rule', 'Component', 'What it means', { t: 'Pages', num: true }, 'Example'], issueRows)}
       </section>
     </main>
   </div>
