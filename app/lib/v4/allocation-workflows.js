@@ -297,7 +297,7 @@ var certificates = {
           fallback: { field: 'submissionDate', filter: 'isoDate' }
         }
       },
-      statusColumn(['mine', 'team', 'to-action', 'completed']),
+      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed']),
       // Completed keeps the column: a finished submission sits with whoever
       // decided it.
       assignedToColumn({ omitTabs: ['mine', 'to-action'] })
