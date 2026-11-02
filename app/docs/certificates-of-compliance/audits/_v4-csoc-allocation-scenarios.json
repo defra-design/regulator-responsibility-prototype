@@ -10,7 +10,7 @@
   "summary": [
    "Allocation on the v4 certificates lists as it stands for the first release: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release\">admin user list</a>, with its tabs by who holds the work, and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
    "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.",
-   "117 scenarios apply to the first release: 116 work and 1 are gaps."
+   "All 117 scenarios that apply to the first release work. The last gaps were fixed or settled by team decisions on 2 November 2026."
   ],
   "method": [
    "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md, the <a class=\"govuk-link\" href=\"/changes/certificates-list-work-items-only\">first-release change record</a> and the team's recorded decisions.",
@@ -1675,15 +1675,19 @@
    "lenses": [
     "rules"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "http://localhost:3000/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements",
-   "observed": "Doc unchanged on 2 Nov 2026: line 362 still says \"The prototype's basic user search box currently indexes the whole producer pool\", and lines 330 and 352 still cite MA / CM / CC need IDs. The search is scoped (068, 071), so the sentence is stale.",
-   "gap": {
+   "observed": "The requirements doc says basic user lists and search cover only their own work, and cites CWM need IDs only.",
+   "resolvedGap": {
     "type": "rule-unclear",
     "severity": "low",
     "gap": "Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.",
     "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html lines 330, 352, 362; CLAUDE.md user needs (dead IDs)",
     "suggestedFix": "Remove the stale sentence; replace MA/CC with current MON/CWM IDs."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "The requirements doc now describes the first release: the admin user's tabs, assigning through bulk assign, TL-05 partly met, the basic user's lists and search limited to their own work, the 2 November decisions, and current CWM need IDs."
    }
   },
   {

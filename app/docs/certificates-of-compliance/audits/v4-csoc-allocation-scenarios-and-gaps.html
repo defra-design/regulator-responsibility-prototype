@@ -68,7 +68,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Allocation on the v4 certificates lists as it stands for the first release: the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a>, with its tabs by who holds the work, and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC scenarios and gaps</a>.</p>
             <p class="govuk-body">Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.</p>
-            <p class="govuk-body">117 scenarios apply to the first release: 116 work and 1 are gaps.</p>
+            <p class="govuk-body">All 117 scenarios that apply to the first release work. The last gaps were fixed or settled by team decisions on 2 November 2026.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
               <thead class="govuk-table__head">
@@ -84,11 +84,11 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">117</td>
-                  <td class="govuk-table__cell">116</td>
-                  <td class="govuk-table__cell">1</td>
+                  <td class="govuk-table__cell">117</td>
                   <td class="govuk-table__cell">0</td>
                   <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">1</td>
+                  <td class="govuk-table__cell">0</td>
+                  <td class="govuk-table__cell">0</td>
                 </tr>
               </tbody>
             </table>
@@ -105,38 +105,14 @@
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">The one gap needs a decision. Highest severity first.</p>
-            <div class="app-scroll">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Scenario</th>
-                  <th scope="col" class="govuk-table__header">Gap</th>
-                  <th scope="col" class="govuk-table__header">Type</th>
-                  <th scope="col" class="govuk-table__header">Severity</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-079">S079</a></td>
-                  <td class="govuk-table__cell">Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.<br><span class="govuk-body-s app-muted">Fix: Remove the stale sentence; replace MA/CC with current MON/CWM IDs.</span></td>
-                  <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
+            <p class="govuk-body">No gaps.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="questions">
             <h2 class="govuk-heading-l">Decisions needed</h2>
-            <p class="govuk-body">These need a decision before they can be built.</p>
-            <ol class="govuk-list govuk-list--number">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-079">S079</a>: Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.</li>
-            </ol>
+            <p class="govuk-body">No open questions.</p>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
@@ -824,7 +800,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-who-sees-what">Who sees what</h3>
-            <p class="govuk-body">19 scenarios, 18 working.</p>
+            <p class="govuk-body">19 scenarios, 19 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Who sees what scenarios</caption>
@@ -932,8 +908,8 @@
                 <tr class="govuk-table__row" id="CSA-S-079">
                   <td class="govuk-table__cell">S079</td>
                   <td class="govuk-table__cell">Requirements doc still describes the basic user search as pool-wide</td>
-                  <td class="govuk-table__cell">Docs match the prototype</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Docs match the prototype<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The requirements doc now describes the first release: the admin user's tabs, assigning through bulk assign, TL-05 partly met, the basic user's lists and search limited to their own work, the 2 November decisions, and current CWM need IDs.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO">Open example<span class="govuk-visually-hidden"> for S079</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-080">
