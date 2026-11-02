@@ -64,7 +64,9 @@
                   attributes: { id: docsAnchor(topic.slug + " " + stream.title) }
                 }) }}
               {% else %}
-                <h3 class="govuk-heading-l" id="{{ docsAnchor(topic.slug + " " + stream.title) }}">{{ stream.title }}</h3>
+                {% if not stream.hideHeading %}
+                  <h3 class="govuk-heading-l" id="{{ docsAnchor(topic.slug + " " + stream.title) }}">{{ stream.title }}</h3>
+                {% endif %}
                 {% for type in stream.types %}
                   {{ docTable(type.title, type.docs, docsAnchor(topic.slug + ' ' + stream.title + ' ' + type.title)) }}
                 {% endfor %}

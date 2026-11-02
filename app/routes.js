@@ -848,6 +848,8 @@ const DOCS_TOPIC_GROUPS = [
     streams: [
       {
         title: 'Option 2.1',
+        // Its sections sit straight under the group, with no stream heading
+        hideHeading: true,
         docs: [
           'cdp-option-2-1-requirements-log',
           'regulator-index-layout-design-options',
@@ -1423,6 +1425,7 @@ function groupAreasByStream (group, areas) {
     });
     return {
       title: title,
+      hideHeading: !!(group.streams.find(function (s) { return s.title === title; }) || {}).hideHeading,
       archived: !!group.archiveFallback && title === group.streamFallback,
       types: areas.map(function (area) {
         return {
