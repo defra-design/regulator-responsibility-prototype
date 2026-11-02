@@ -91,7 +91,7 @@
             <p class="govuk-body">Four changes for the first release of allocation, for direct producers and compliance schemes. The admin user shares out work. A basic user works what they are given.</p>
             <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split the list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to team, Assigned to me and Completed.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The admin user's list and search drop the obligation figures and gain Submission status and Assigned to.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The admin user's list and search stop showing Recycling obligations and Percentage met, and show Submission status and Assigned to.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Assign submissions from the list</strong></a><br>The admin user ticks rows and shares them between people in two steps.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#basic"><strong>Show basic users their own work</strong></a><br>A basic user sees only what is assigned to them, and what they decided.</li>
             </ol>
@@ -103,7 +103,7 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs: Pending, Accepted, Not submitted</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to team, Assigned to me, Completed. Basic user: To action, Completed</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Every row shows Recycling obligations and Percentage met, or Regulation 43 for schemes</td><td class="govuk-table__cell">The admin user sees Organisation name, Organisation ID, Date submitted, Submission status and Assigned to</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Tick rows, press Assign, set how many each person gets, check and confirm</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Select rows, select Assign, set how many each person gets, check and confirm</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">A "Download list (CSV)" link in each tab</td><td class="govuk-table__cell">Removed. The "Download report (Excel)" button above the tabs is the only download</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Everyone sees every submission</td><td class="govuk-table__cell">A basic user sees their own work only</td></tr>
               </tbody>
@@ -139,10 +139,11 @@
             <ul class="govuk-list govuk-list--bullet">
               <li>Show four tabs to the admin user, each with its count: <strong>Unassigned</strong>, <strong>Assigned to team</strong>, <strong>Assigned to me</strong> and <strong>Completed</strong>.</li>
               <li>Open on Unassigned.</li>
-              <li>After Assign to me or Unassign, keep the admin user on the same tab. The row moves to Assigned to me or to Unassigned.</li>
+              <li>After Assign to me or Unassign, keep the admin user on the same tab.</li>
+              <li>Move the row to Assigned to me or to Unassigned.</li>
               <li>Show only pending submissions on the first three tabs.</li>
-              <li>Show accepted and cancelled submissions on Completed, tagged with the outcome and who decided it.</li>
-              <li>Leave Not submitted without a tab.</li>
+              <li>Show accepted and cancelled submissions on Completed, with an Accepted or Cancelled tag and who decided each one.</li>
+              <li>Do not show Not submitted as a tab.</li>
               <li>After a cancellation, show the new submission on Unassigned when it arrives. It is a new certificate, not a re-submission.</li>
               <li>Unassigned: offer Assign and Assign to me.</li>
               <li>Assigned to team and Assigned to me: offer Unassign.</li>
@@ -161,7 +162,7 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">A submission arrives</td><td class="govuk-table__cell">On Unassigned, with "Unassigned" in Assigned to</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns it to a basic user</td><td class="govuk-table__cell">Moves to Assigned to team, with their name</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user presses Assign to me</td><td class="govuk-table__cell">Moves to Assigned to me. Banner: "1 submission assigned to you"</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user unassigns a held row</td><td class="govuk-table__cell">Back on Unassigned. Banner: "1 submission unassigned"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user unassigns a row already assigned</td><td class="govuk-table__cell">Back on Unassigned. Banner: "1 submission unassigned"</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Someone accepts or cancels it</td><td class="govuk-table__cell">Moves to Completed, tagged Accepted or Cancelled, with their name</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">A producer's certificate is cancelled</td><td class="govuk-table__cell">Cancelled row on Completed. Nothing on the other tabs until the new certificate arrives</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Button pressed with nothing ticked</td><td class="govuk-table__cell">Error summary and inline error: "Select a submission to assign to a basic user", "Select a submission to unassign" or "Select a submission to assign to you"</td></tr>
@@ -184,7 +185,7 @@
               </figure></td>
                   <td class="govuk-table__cell"><figure class="shot">
                 <img src="/public/images/docs/v4-csoc-allocation-build/proto-completed.png" alt="Completed tab with Accepted and Cancelled tags and the name of whoever decided each row, with no checkboxes or buttons">
-                <figcaption>Completed: read-only, with the decider.</figcaption>
+                <figcaption>Completed: read-only, with who decided each one.</figcaption>
               </figure></td>
                 </tr>
               </tbody>
@@ -201,11 +202,13 @@
               </figure>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Submission status and Assigned to. Assigned to me leaves out Assigned to.</li>
-              <li>Leave out Recycling obligations, Percentage met and Regulation 43. They are for reviewing a submission, not allocating it, and the APIs cannot supply them at this stage. They stay on the submission page.</li>
+              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Submission status and Assigned to. On Assigned to me, leave out the Assigned to column.</li>
+              <li>Leave out Recycling obligations, Percentage met and Regulation 43. They stay on the submission page.</li>
+              <li>They are for reviewing a submission, not allocating it, and the APIs cannot supply them yet.</li>
               <li>Give the admin user's search results the same information, plus Assigned to, with no assign or unassign actions.</li>
-              <li>Show "No data" for the date of a certificate not yet submitted: it will have one.</li>
-              <li>Show who decided a Completed submission, accepted or cancelled, in Assigned to.</li>
+              <li>Label the status column "Submission status" on the list and in search.</li>
+              <li>For a certificate not yet submitted, show "No data" in Date submitted.</li>
+              <li>On Completed, show who decided each one in Assigned to.</li>
             </ul>
           </section>
 
@@ -236,16 +239,21 @@
             </table>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Tick rows on Unassigned and press <strong>Assign</strong> to open bulk assign with those rows, and only those rows.</li>
+              <li>Select rows on Unassigned and select <strong>Assign</strong> to open bulk assign with those rows, and only those rows.</li>
               <li>List every basic user in the regulator's own nation, then the admin user marked "(you)", each with their current workload.</li>
               <li>Count down "left to assign" as numbers are typed.</li>
-              <li>Show an error for a count that is not a whole number of 0 or more, a total of 0, or more than were selected.</li>
+              <li>Show an error if a count is not a whole number of 0 or more.</li>
+              <li>Show an error if every count is 0.</li>
+              <li>Show an error if the counts add up to more than the rows selected.</li>
               <li>Show the split for review, with a Change link back to the numbers, kept as entered.</li>
-              <li>On Confirm, assign the rows and log each on case activity.</li>
-              <li>Then open Assigned to team with "N submissions assigned", or Assigned to me if all went to the admin user.</li>
-              <li>If any rows were taken by someone else since the numbers were set, say so on the review before Confirm, and assign the rest.</li>
-              <li>Clear the selection and numbers from an Assign that was not confirmed.</li>
-              <li>When Assign is pressed on the list with a held row ticked, show: "This submission is already assigned."</li>
+              <li>On Confirm, assign the rows.</li>
+              <li>Record each assignment in the case activity.</li>
+              <li>After Confirm, show Assigned to team with the banner "N submissions assigned".</li>
+              <li>If all rows went to the admin user, show Assigned to me instead.</li>
+              <li>If a row was assigned to someone else after the numbers were set, show a warning on the review.</li>
+              <li>Assign the rest.</li>
+              <li>If the admin user does not confirm, clear the selected rows and numbers.</li>
+              <li>If Assign is selected with a row already assigned, show: "This submission is already assigned."</li>
             </ul>
             <figure class="shot">
                 <img src="/public/images/docs/v4-csoc-allocation-build/proto-banner.png" alt="Admin list after Confirm with a success banner reading 3 submissions assigned and the Assigned to team tab open">
@@ -265,6 +273,7 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">A selected row was taken meanwhile</td><td class="govuk-table__cell">Warning on review: "1 submission has been assigned to someone else since you set the numbers, so 2 will be assigned."</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Everything went to the admin user</td><td class="govuk-table__cell">Lands on Assigned to me</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user goes back to the list and starts again</td><td class="govuk-table__cell">Bulk assign opens with only the new rows and every count at 0</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A ticked row no longer exists</td><td class="govuk-table__cell">It is left out. If none are left: "Select a submission to assign to a basic user"</td></tr>
               </tbody>
             </table>
           </section>
@@ -274,8 +283,8 @@
           <section id="basic">
             <h2 class="govuk-heading-l">4. Show basic users their own work</h2>
             <figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-basic.png" alt="Basic user list with a Download report (Excel) button, To action and Completed tabs, and Recycling obligations, Percentage met, Date submitted and Status columns">
-                <figcaption>Basic user: To action open, figures kept.</figcaption>
+                <img src="/public/images/docs/v4-csoc-allocation-build/proto-basic.png" alt="Basic user list with a Download report (Excel) button, To action and Completed tabs, and Recycling obligations, Percentage met, Date submitted and Submission status columns">
+                <figcaption>Basic user: To action open, obligation columns kept.</figcaption>
               </figure>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
@@ -284,8 +293,9 @@
               <li>Keep the figures the production list shows: Recycling obligations and Percentage met for direct producers, Regulation 43 for schemes.</li>
               <li>Show no checkboxes, no allocation buttons and no unassigned work.</li>
               <li>Limit search to their own work, including what they decided.</li>
+              <li>Show the same columns in search as on their list.</li>
               <li>Show the Download report (Excel) button above the tabs.</li>
-              <li>A basic user can still open and decide any case they reach by its address. Every decision is logged against who made it.</li>
+              <li>A basic user can still open and decide any case they reach by its web address. Each decision is recorded with the name of the person who made it.</li>
             </ul>
           </section>
 
@@ -293,7 +303,7 @@
 
           <section id="code">
             <h2 class="govuk-heading-l">Code</h2>
-            <p class="govuk-body">Written for waste-packaging-regulators-fe at <code>c387b78</code>, from the prototype on 2 November 2026. The copy is the prototype's, word for word.</p>
+            <p class="govuk-body">Code for the waste-packaging-regulators-fe repository, at commit <code>c387b78</code>, from the prototype on 2 November 2026. The copy is the prototype's, word for word.</p>
             <h3 class="govuk-heading-m">1. Split the list by who holds the work</h3>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/list/index.njk</code> (changed)</span></summary>
@@ -408,12 +418,19 @@
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/search-results.njk</code> (changed)</span></summary>
               <div class="govuk-details__text"><pre class="app-code"><code>{# Admin user search: Organisation name, Organisation ID, Submission status,
    Date submitted, Assigned to. No obligation columns and no actions.
-   The basic user&#x27;s search keeps today&#x27;s columns. #}
+   The basic user&#x27;s search shows the same content as their list:
+   Recycling obligations and Percentage met for direct producers, and
+   Regulation 43 only for compliance schemes. #}
 {% if isAdmin %}
   &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.dateSubmitted&#x27;) }}&lt;/th&gt;
   &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.assignedTo&#x27;) }}&lt;/th&gt;
 {% else %}
-  {# existing Recycling obligations and Percentage met / Regulation 43 headers #}
+  {% if organisationType == &#x27;compliance-schemes&#x27; %}
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.regulation43&#x27;) }}&lt;/th&gt;
+  {% else %}
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.recyclingObligations&#x27;) }}&lt;/th&gt;
+    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.percentageMet&#x27;) }}&lt;/th&gt;
+  {% endif %}
 {% endif %}</code></pre></div>
             </details>
             <h3 class="govuk-heading-m">3. Assign submissions from the list</h3>
@@ -683,7 +700,7 @@
             </details>
             <p class="govuk-body">In <code>cy.json</code>, add the keys with the value <code>"[Welsh translation needed]"</code>. Still to build:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li>the allocation store and its activity events</li>
+              <li>a place to store who holds each case, and its record in the case activity</li>
               <li>routes for assign, assign to me, unassign and both bulk assign steps</li>
               <li>admin user and basic user roles</li>
               <li>server-side sorting and paging on the new columns</li>
@@ -705,12 +722,12 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, Completed</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=completed">Direct producers, Completed</a></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, an empty tab</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;view=first-release&amp;tab=mine">Compliance schemes, Assigned to me</a></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, search</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;mvp-coc-search=Veolia">Search for Veolia</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk assign</td><td class="govuk-table__cell">Tick rows on <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned">Unassigned</a> and press Assign</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk assign</td><td class="govuk-table__cell">Select rows on <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned">Unassigned</a> and select Assign</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Basic user, own work</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Sarah Sheridan's list</a></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Basic user, compliance schemes</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme">Sarah Sheridan's scheme list</a></td></tr>
               </tbody>
             </table>
-            <p class="govuk-body">Production screenshots: September 2026. Prototype screenshots: 2 November 2026, with made-up data. The prototype switches users by address and keeps assignments for the browser session only. The build must store assignments shared by everyone.</p>
+            <p class="govuk-body">Production screenshots: September 2026. Prototype screenshots: 2 November 2026, with made-up data. The prototype switches users by web address and keeps assignments only for the current browser session. The build must store assignments shared by everyone.</p>
             <p class="govuk-body">See the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-build-readiness">build readiness review</a> and the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">scenarios and gaps</a>.</p>
           </section>
 
