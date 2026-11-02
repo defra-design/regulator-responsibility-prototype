@@ -80,7 +80,8 @@ function getMilestones () {
 }
 
 // Userflow diagrams that walk through one or more change records end to end. A
-// flow manifest (app/docs/<topic>/flows/<slug>.flow.json) may carry a `changes`
+// flow manifest (app/docs/<topic>/flows/<slug>.flow.json), or a sitemap model
+// (<slug>.sitemap.json), may carry a `changes`
 // array naming the record slugs it illustrates, so a change page can link to
 // the flow that shows it in the app. The mapping lives on the flow — one place,
 // like a theme's changeSlugs — and is inverted here to changeSlug -> [links].
@@ -92,9 +93,10 @@ function readFlowManifests () {
     entries.forEach(function (e) {
       const p = path.join(dir, e.name)
       if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name.charAt(0) !== '.') walk(p) }
-      else if (e.name.endsWith('.flow.json')) {
+      else if (e.name.endsWith('.flow.json') || e.name.endsWith('.sitemap.json')) {
         const flow = readJson(p, null)
-        if (flow) out.push(flow)
+        // Served from the folder it sits in: flows/ for flows, audits/ for some sitemaps.
+        if (flow) out.push(Object.assign({ docsDir: path.relative(DOCS_DIR, dir) }, flow))
       }
     })
   })(DOCS_DIR)
@@ -105,7 +107,7 @@ function flowsByChangeSlug () {
   const map = {}
   readFlowManifests().forEach(function (flow) {
     if (!flow.slug || !Array.isArray(flow.changes)) return
-    const link = { title: flow.title || flow.slug, url: '/docs/' + (flow.topic || 'shared') + '/flows/' + flow.slug }
+    const link = { title: flow.title || flow.slug, url: '/docs/' + flow.docsDir.split(path.sep).join('/') + '/' + flow.slug }
     flow.changes.forEach(function (slug) {
       if (!map[slug]) map[slug] = []
       if (!map[slug].some(function (l) { return l.url === link.url })) map[slug].push(link)
