@@ -231,13 +231,20 @@ function timeTravel (commit) {
       await now.context.close()
       timeTravel(from)
       deadline = Date.now() + 90000
-      // The kit restarts or reloads when files change: wait until it serves
-      // the old version of the page
-      for (let i = 0; i < 40 && timeLeft() > 0; i++) {
+      // The kit reloads templates at once but restarts for route and lib
+      // changes a few seconds later: wait until it serves an old version of
+      // the page that has stopped changing
+      let prev = null
+      let settleAt = 0
+      for (let i = 0; i < 60 && timeLeft() > 0; i++) {
         await new Promise(function (resolve) { setTimeout(resolve, 750) })
         try {
           shot = await load()
-          if (shot.status === 200 && shot.html !== now.html) break
+          if (shot.status === 200 && shot.html !== now.html) {
+            if (!settleAt) settleAt = Date.now() + 5000
+            if (prev === shot.html && Date.now() > settleAt) break
+            prev = shot.html
+          }
           await shot.context.close()
           shot = null
         } catch (e) { shot = null }
