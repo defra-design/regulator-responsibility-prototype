@@ -92,7 +92,10 @@ function render (cat) {
   // Known types in a fixed order, then any others.
   const typeOrder = Object.keys(TYPE_CLAUSE).concat(Object.keys(typeCounts).filter(t => !TYPE_CLAUSE[t]))
   const clauses = typeOrder.filter(t => typeCounts[t]).map(t => `${typeCounts[t] === 1 ? 'one' : typeCounts[t]} ${verb(t, typeCounts[t])}`)
-  const gapIntro = gaps.length === 1
+  // No gaps left (every one fixed or disproved): nothing to introduce.
+  const gapIntro = gaps.length === 0
+    ? ''
+    : gaps.length === 1
     ? `The one gap ${verb(gaps[0].gap.type, 1)}`
     : `Of the ${gaps.length} gaps, ` + (clauses.length > 1
       ? clauses.slice(0, -1).join(', ') + ' and ' + clauses[clauses.length - 1]
