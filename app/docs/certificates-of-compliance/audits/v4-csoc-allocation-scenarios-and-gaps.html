@@ -68,7 +68,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Allocation on the v4 certificates lists as it stands for the first release: the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a>, with its tabs by who holds the work, and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC scenarios and gaps</a>.</p>
             <p class="govuk-body">Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.</p>
-            <p class="govuk-body">117 scenarios apply to the first release: 111 work and 6 are gaps.</p>
+            <p class="govuk-body">117 scenarios apply to the first release: 113 work and 4 are gaps.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
               <thead class="govuk-table__head">
@@ -84,11 +84,11 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">117</td>
-                  <td class="govuk-table__cell">111</td>
-                  <td class="govuk-table__cell">6</td>
+                  <td class="govuk-table__cell">113</td>
+                  <td class="govuk-table__cell">4</td>
                   <td class="govuk-table__cell">0</td>
                   <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">6</td>
+                  <td class="govuk-table__cell">4</td>
                 </tr>
               </tbody>
             </table>
@@ -105,7 +105,7 @@
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">Of the 6 gaps, 2 are missing behaviour and 4 need a decision. Highest severity first.</p>
+            <p class="govuk-body">Of the 4 gaps, 2 are missing behaviour and 2 need a decision. Highest severity first.</p>
             <div class="app-scroll">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
@@ -125,12 +125,6 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-073">S073</a></td>
-                  <td class="govuk-table__cell">Not-submitted rows show 'Not applicable' for Date submitted across v3 and v4, by design. The empty-state rule says a date not yet set is 'No data'. Content needs a ruling.<br><span class="govuk-body-s app-muted">Fix: Confirm the wording with the content designer; do not change the copy without agreement.</span></td>
-                  <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-079">S079</a></td>
                   <td class="govuk-table__cell">Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.<br><span class="govuk-body-s app-muted">Fix: Remove the stale sentence; replace MA/CC with current MON/CWM IDs.</span></td>
                   <td class="govuk-table__cell">Rule unclear</td>
@@ -140,12 +134,6 @@
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-090">S090</a></td>
                   <td class="govuk-table__cell">Assign to me accepts any posted id, so a stale or tampered form reports success for a case that does not exist. Bulk assign with only a bogus id lands on 'All submissions are assigned'.<br><span class="govuk-body-s app-muted">Fix: In the build, check each posted id exists and is assignable before writing; count only real assignments in the banner.</span></td>
                   <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-105">S105</a></td>
-                  <td class="govuk-table__cell">The change record says search results &quot;carry the same columns as the list&quot;, but the status column comes before the date and is headed &quot;Submission status&quot;, not &quot;Status&quot;. The code says this deliberately mirrors main's search results.<br><span class="govuk-body-s app-muted">Fix: Decide whether search follows the list (Date submitted, Status) or main's search (Submission status, Date submitted), and align one of them.</span></td>
-                  <td class="govuk-table__cell">Rule unclear</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -166,9 +154,7 @@
             <p class="govuk-body">These need a decision before they can be built.</p>
             <ol class="govuk-list govuk-list--number">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-011">S011</a>: Does the admin need to assign from the details page, or is the list enough?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-073">S073</a>: Is &quot;Not applicable&quot; deliberate here?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-079">S079</a>: Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-105">S105</a>: Is the different column order and header in search results accidental or deliberate?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-118">S118</a>: Should a basic user see Recycling obligations for compliance schemes, on the list as well as search, or on neither?</li>
             </ol>
           </section>
@@ -858,7 +844,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-who-sees-what">Who sees what</h3>
-            <p class="govuk-body">19 scenarios, 17 working.</p>
+            <p class="govuk-body">19 scenarios, 18 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Who sees what scenarios</caption>
@@ -924,8 +910,8 @@
                 <tr class="govuk-table__row" id="CSA-S-073">
                   <td class="govuk-table__cell">S073</td>
                   <td class="govuk-table__cell">A not-yet-submitted re-submission shows a blank date (now on the admin search results, since Assigned to me holds pending work only).</td>
-                  <td class="govuk-table__cell">The empty date reads &quot;No data&quot; (could exist later), not &quot;Not applicable&quot; (never exists).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">The empty date reads &quot;No data&quot; (could exist later), not &quot;Not applicable&quot; (never exists).<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Team decision 2 Nov 2026: a date that will come reads &quot;No data&quot;, and one that never applies reads &quot;Not applicable&quot;. A certificate not yet submitted now reads &quot;No data&quot; on the v4 list, search and task dashboard. Previous years keep &quot;Not applicable&quot;.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=101095">Open example<span class="govuk-visually-hidden"> for S073</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-074">
@@ -1127,7 +1113,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-first-release-list">First release list</h3>
-            <p class="govuk-body">25 scenarios, 23 working.</p>
+            <p class="govuk-body">25 scenarios, 24 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">First release list scenarios</caption>
@@ -1214,8 +1200,8 @@
                 <tr class="govuk-table__row" id="CSA-S-105">
                   <td class="govuk-table__cell">S105</td>
                   <td class="govuk-table__cell">Admin search results carry the core columns plus Assigned to and Action, with no obligation figures, for both producer types</td>
-                  <td class="govuk-table__cell">Columns Organisation name, Organisation ID, Submission status, Date submitted, Assigned to, Action. No Recycling obligations, Percentage met or Regulation 43. Unassigned live rows offer Assign (one id into assign-to-basic-user); assigned rows offer Unassign; cancelled records read Not applicable.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Columns Organisation name, Organisation ID, Submission status, Date submitted, Assigned to, Action. No Recycling obligations, Percentage met or Regulation 43. Unassigned live rows offer Assign (one id into assign-to-basic-user); assigned rows offer Unassign; cancelled records read Not applicable.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Team decision 2 Nov 2026: the list and search both say &quot;Submission status&quot;. Search keeps main's column order.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=Ace">Open example<span class="govuk-visually-hidden"> for S105</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-106">

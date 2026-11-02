@@ -91,7 +91,7 @@
             <p class="govuk-body">Four changes for the first release of allocation, for direct producers and compliance schemes. The admin user shares out work. A basic user works what they are given.</p>
             <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split the list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to team, Assigned to me and Completed.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The admin user's list and search drop the obligation figures and gain Status and Assigned to.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The admin user's list and search drop the obligation figures and gain Submission status and Assigned to.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Assign submissions from the list</strong></a><br>The admin user ticks rows and shares them between people in two steps.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#basic"><strong>Show basic users their own work</strong></a><br>A basic user sees only what is assigned to them, and what they decided.</li>
             </ol>
@@ -102,7 +102,7 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs: Pending, Accepted, Not submitted</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to team, Assigned to me, Completed. Basic user: To action, Completed</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Every row shows Recycling obligations and Percentage met, or Regulation 43 for schemes</td><td class="govuk-table__cell">The admin user sees Organisation name, Organisation ID, Date submitted, Status and Assigned to</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Every row shows Recycling obligations and Percentage met, or Regulation 43 for schemes</td><td class="govuk-table__cell">The admin user sees Organisation name, Organisation ID, Date submitted, Submission status and Assigned to</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Tick rows, press Assign, set how many each person gets, check and confirm</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">A "Download list (CSV)" link in each tab</td><td class="govuk-table__cell">Removed. The "Download report (Excel)" button above the tabs is the only download</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Everyone sees every submission</td><td class="govuk-table__cell">A basic user sees their own work only</td></tr>
@@ -201,9 +201,10 @@
               </figure>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Status and Assigned to. Assigned to me leaves out Assigned to.</li>
+              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Submission status and Assigned to. Assigned to me leaves out Assigned to.</li>
               <li>Leave out Recycling obligations, Percentage met and Regulation 43. They are for reviewing a submission, not allocating it, and the APIs cannot supply them at this stage. They stay on the submission page.</li>
               <li>Give the admin user's search results the same information, plus Assigned to, with no assign or unassign actions.</li>
+              <li>Show "No data" for the date of a certificate not yet submitted: it will have one.</li>
               <li>Show who decided a Completed submission, accepted or cancelled, in Assigned to.</li>
             </ul>
           </section>
@@ -369,7 +370,7 @@
   {# Columns after Organisation ID, replacing Recycling obligations and
      Percentage met (Regulation 43 for schemes) #}
   {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.dateSubmitted&#x27;), defaultDirection: &#x27;asc&#x27;, locale: locale, i18n: i18n }) }}
-  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;Status&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.status&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
+  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionStatus&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.submissionStatus&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
   {% if activeTab != &#x27;mine&#x27; %}
     {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.assignedTo&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
   {% endif %}
@@ -538,8 +539,7 @@
             <h3 class="govuk-heading-m">Copy and view model</h3>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json and cy.json</code> (changed)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.common.columns — add
-&quot;status&quot;: &quot;Status&quot;,
+              <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.common.columns — add (submissionStatus exists)
 &quot;assignedTo&quot;: &quot;Assigned to&quot;
 
 // certificatesOfCompliance.list — add

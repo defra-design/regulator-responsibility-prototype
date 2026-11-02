@@ -10,7 +10,7 @@
   "summary": [
    "Allocation on the v4 certificates lists as it stands for the first release: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release\">admin user list</a>, with its tabs by who holds the work, and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
    "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.",
-   "117 scenarios apply to the first release: 111 work and 6 are gaps."
+   "117 scenarios apply to the first release: 113 work and 4 are gaps."
   ],
   "method": [
    "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md, the <a class=\"govuk-link\" href=\"/changes/certificates-list-work-items-only\">first-release change record</a> and the team's recorded decisions.",
@@ -1548,16 +1548,20 @@
    "lenses": [
     "edges"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=101095 after cancelling 101095",
-   "observed": "Assigned to me (and every list tab) now carries pending work only, so no tab row has a blank date. The owed re-submission shows on the admin search results as Not submitted with Date submitted \"Not applicable\" and Assigned to \"Unassigned\"; the cancelled record's Action cell also reads \"Not applicable\". No basic user row showed either wording.",
-   "gap": {
+   "observed": "The basic user's scheme list and the admin search show \"No data\" for the Date submitted of a Not submitted certificate.",
+   "resolvedGap": {
     "type": "rule-unclear",
     "severity": "low",
     "gap": "Not-submitted rows show 'Not applicable' for Date submitted across v3 and v4, by design. The empty-state rule says a date not yet set is 'No data'. Content needs a ruling.",
     "source": "reference-empty-state-styling.md; app/lib/v4/allocation-workflows.js searchColumnsFor (emptyText 'Not applicable'); app/views/v4/includes/allocation/_table-cells.njk",
     "suggestedFix": "Confirm the wording with the content designer; do not change the copy without agreement.",
     "question": "Is \"Not applicable\" deliberate here?"
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Team decision 2 Nov 2026: a date that will come reads \"No data\", and one that never applies reads \"Not applicable\". A certificate not yet submitted now reads \"No data\" on the v4 list, search and task dashboard. Previous years keep \"Not applicable\"."
    }
   },
   {
@@ -2214,8 +2218,16 @@
     "state-x-page",
     "rules"
    ],
-   "result": "gap",
-   "gap": {
+   "result": "pass",
+   "situation": "Admin search results carry the core columns plus Assigned to and Action, with no obligation figures, for both producer types",
+   "steps": "Search \"Ace\" on direct producers and \"a\" on compliance schemes.",
+   "expected": "Columns Organisation name, Organisation ID, Submission status, Date submitted, Assigned to, Action. No Recycling obligations, Percentage met or Regulation 43. Unassigned live rows offer Assign (one id into assign-to-basic-user); assigned rows offer Unassign; cancelled records read Not applicable.",
+   "source": "app/routes/v4/certificates-of-compliance.js line 1638 (WF.searchColumnsFor(producerType), no obligations); app/lib/v4/allocation-workflows.js searchColumnsFor lines 311-331; search-panel.njk lines 100-150; brief \"What changed\" 5",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Ace",
+   "observed": "The admin list, the basic user's list and admin search all head the column \"Submission status\".",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Ace",
+   "resolvedGap": {
     "type": "rule-unclear",
     "severity": "low",
     "gap": "The change record says search results \"carry the same columns as the list\", but the status column comes before the date and is headed \"Submission status\", not \"Status\". The code says this deliberately mirrors main's search results.",
@@ -2223,14 +2235,10 @@
     "suggestedFix": "Decide whether search follows the list (Date submitted, Status) or main's search (Submission status, Date submitted), and align one of them.",
     "question": "Is the different column order and header in search results accidental or deliberate?"
    },
-   "situation": "Admin search results carry the core columns plus Assigned to and Action, with no obligation figures, for both producer types",
-   "steps": "Search \"Ace\" on direct producers and \"a\" on compliance schemes.",
-   "expected": "Columns Organisation name, Organisation ID, Submission status, Date submitted, Assigned to, Action. No Recycling obligations, Percentage met or Regulation 43. Unassigned live rows offer Assign (one id into assign-to-basic-user); assigned rows offer Unassign; cancelled records read Not applicable.",
-   "source": "app/routes/v4/certificates-of-compliance.js line 1638 (WF.searchColumnsFor(producerType), no obligations); app/lib/v4/allocation-workflows.js searchColumnsFor lines 311-331; search-panel.njk lines 100-150; brief \"What changed\" 5",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Ace",
-   "observed": "DP: 2 results; headers Organisation name, Organisation ID, Submission status, Date submitted, Assigned to, Action; NP Aerospace Limited Unassigned -> Assign (POST assign-to-basic-user selected-orgs=104606, producer-type only, no tab); Ace Casual Ltd Sarah Sheridan -> Unassign. CS: 15 results, same headers, Packcare's Cancelled record reads Not applicable; VALPAK LIMITED (Accepted) offers Assign (decided cases are re-assignable, CSA-S-019). Order differs from the list: the list runs Date submitted then Status; search runs \"Submission status\" then Date submitted.",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Ace"
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Team decision 2 Nov 2026: the list and search both say \"Submission status\". Search keeps main's column order."
+   }
   },
   {
    "id": "CSA-S-106",

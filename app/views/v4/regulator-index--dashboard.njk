@@ -93,7 +93,7 @@
                   </td>
                   <td class="govuk-table__cell" data-sort-value="{{ i.obligationPercent }}">{{ i.obligationPercent }}%</td>
                   <td class="govuk-table__cell" data-sort-value="{{ i.dateIso }}">
-                    {%- if i.submissionStatus == 'Not submitted' or i.submissionStatus == 'Late' %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+                    {%- if i.submissionStatus == 'Not submitted' or i.submissionStatus == 'Late' %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>
                     {%- elif i.dateLabel %}{{ i.dateLabel | displayDate }}
                     {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>{% endif %}
                   </td>

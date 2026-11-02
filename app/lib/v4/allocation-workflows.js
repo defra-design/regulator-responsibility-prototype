@@ -57,11 +57,11 @@ function nameColumn (opts) {
 
 // The tab's own status, shown only where a tab mixes statuses — the status
 // tabs are already the status, so repeating it there says nothing.
-function statusColumn (tabs) {
+function statusColumn (tabs, label) {
   return {
     key: 'status',
     kind: 'tag',
-    label: 'Status',
+    label: label || 'Status',
     ariaSort: true,
     tabs: tabs || ['mine', 'to-action', 'completed'],
     field: 'displayStatus',
@@ -313,8 +313,10 @@ var certificates = {
         omitTabs: ['not-submitted'],
         field: 'submissionDate',
         filter: 'displayDate',
+        // A certificate not yet submitted will have a date, so No data, not
+        // Not applicable (decision, 2 Nov 2026).
         emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] },
-        emptyText: 'Not applicable',
+        emptyText: 'No data',
         noDataText: 'No data',
         sortValue: {
           always: ['dateSortKey'],
@@ -322,7 +324,8 @@ var certificates = {
           fallback: { field: 'submissionDate', filter: 'isoDate' }
         }
       },
-      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed']),
+      // Named as in search (decision, 2 Nov 2026).
+      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed'], 'Submission status'),
       // Completed keeps the column: a finished submission sits with whoever
       // decided it.
       assignedToColumn({ omitTabs: ['mine', 'to-action'] })
@@ -349,7 +352,7 @@ var certificates = {
       { key: 'status', kind: 'tag', label: 'Submission status', field: 'displayStatus', classField: 'displayStatusClass' }
     ].concat(middle).concat([
       // When THIS submission arrived. A Not submitted one never did.
-      { key: 'submitted', kind: 'date', label: 'Date submitted', field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: 'Not applicable', noDataText: 'No data' }
+      { key: 'submitted', kind: 'date', label: 'Date submitted', field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: 'No data', noDataText: 'No data' }
     ])
   },
 
