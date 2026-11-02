@@ -1,12 +1,19 @@
 {
   "slug": "certificates-list-work-items-only",
-  "title": "Split the certificates list by who holds the work for admin users",
+  "title": "Caseworking - Allocation initial scope",
   "type": "change",
-  "categories": ["visual", "logic"],
+  "categories": [
+    "visual",
+    "logic"
+  ],
   "date": "2026-11-02",
-  "why": "The admin user allocates certificates and statements of compliance from this list, but it was laid out for reviewing them: tabs by submission status, with the obligation figures in every row.\n\n**The problem**\n\n- The admin's list had five tabs: Assigned to me, Not submitted, Pending, Accepted and Cancelled. To find work nobody held, they had to read down the Assigned to column of a 309-row Pending tab.\n- Every row carried Recycling obligations and Percentage met (Regulation 43 for schemes). Those are figures for the person reviewing the submission, not for the person handing it out.\n\n**What admin users see now**\n\n- Four tabs that follow the work: Unassigned (pending, nobody holds it), Assigned to team (pending, held by a basic user), Assigned to me, and Completed (accepted or cancelled, with whoever decided it). Not submitted has no tab: nothing has arrived to allocate.\n- The 309 pending rows now split 244 unassigned, 60 with the team and 5 with the admin. Completed holds the 46 accepted and 10 cancelled.\n- Columns are Organisation name, Organisation ID, Date submitted, Status and Assigned to. The obligation and Regulation 43 figures stay on the submission page.\n- Unassigned offers Assign and Assign to me only. Completed has no allocation actions.\n- Search results carry the same columns as the list.\n- The Team workload table drops its Not submitted column, as nothing not yet submitted is held by anyone.\n\n**What basic users see now**\n\n- Their own To action and Completed tabs are unchanged, and keep Recycling obligations and Percentage met for direct producers and Regulation 43 for schemes, as the main certificates list shows them.\n- They gain the Download report (Excel) button above their tabs, which was the admin user's only.",
-  "milestones": ["cdp-migration-option-2-1"],
-  "needs": ["CWM-08"],
+  "why": "The admin user allocates certificates and statements of compliance from this list, but the list was built for reviewing them: tabs by submission status, with the obligation figures in every row.\n\n**Core case information only**\n\n- Every row carried Recycling obligations and Percentage met, and Regulation 43 for schemes. Those figures are for reviewing a submission, not for allocating it.\n- The admin user's list now shows Organisation name, Organisation ID, Date submitted, Status and Assigned to. The figures stay on the submission page.\n- Search results carry the same columns as the list.\n- Basic users keep the figures in their To action and Completed tabs.\n- Basic users also gain the Download report (Excel) button, which only the admin user had.\n\n**Tabs by who holds the work**\n\n- The admin user had five tabs: Assigned to me, Not submitted, Pending, Accepted and Cancelled. To find unassigned work, they read down the Assigned to column of a 309-row Pending tab.\n- They now have four tabs. Unassigned: pending, not held by anyone.\n- Assigned to team: pending, held by a basic user.\n- Assigned to me: pending, held by the admin user.\n- Completed: accepted or cancelled, showing who decided each one.\n- Not submitted has no tab, as nothing has arrived yet.\n- The 309 pending rows split 244 unassigned, 60 with basic users and 5 with the admin user. Completed holds 46 accepted and 10 cancelled certificates.\n- Unassigned offers Assign and Assign to me only. Completed has no allocation actions.\n- An accepted certificate always shows who accepted it.\n\n**Also**\n\n- Team workload (not in the first release) drops its Not submitted column. Its other columns are now Assigned and Completed.",
+  "milestones": [
+    "cdp-migration-option-2-1"
+  ],
+  "needs": [
+    "CWM-08"
+  ],
   "pages": [
     { "label": "Admin user — direct producers", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned" },
     { "label": "Admin user — compliance schemes", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=unassigned" },
