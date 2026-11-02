@@ -989,6 +989,8 @@ const DOCS_STREAMS = {
         'allocation',
         'admin-user-allocation-sitemap',
         'basic-user-allocation-sitemap',
+        'v4-csoc-allocation-scenarios-and-gaps',
+        'v4-csoc-allocation-build-readiness',
         'COC_TRACKER_TEMPLATE'
       ]
     }
