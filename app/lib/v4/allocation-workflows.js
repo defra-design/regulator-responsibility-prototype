@@ -385,7 +385,7 @@ var certificates = {
     {
       key: 'accepted',
       label: 'Completed',
-      predicate: function (c) { return c.reviewStatus === 'Accepted' }
+      predicate: function (c) { return c.reviewStatus === 'Accepted' || c.reviewStatus === 'Cancelled' }
     }
   ],
   // The active caseload behind the heaviest-first sort: a certificate awaiting

@@ -822,7 +822,16 @@ function seedAllocationsIfEmpty (req) {
 // figures particular — that they are read from the submission and the review
 // together — is declared as a predicate per column in the workflow config.
 function getWorkloadBreakdown (certs, allocations, teamMembers) {
-  return workloadLib.workloadFor(certs, allocations, teamMembers, {
+  // A cancelled certificate sits in the pot for re-allocation, but it is
+  // completed work for whoever cancelled it, as the Completed tab shows it,
+  // so it counts against them here too.
+  var idByName = {}
+  ;(teamMembers || []).forEach(function (m) { idByName[m.name] = m.id })
+  var counted = Object.assign({}, allocations)
+  ;(certs || []).forEach(function (c) {
+    if (c.reviewStatus === 'Cancelled' && idByName[c.reviewedBy]) counted[c.orgId] = idByName[c.reviewedBy]
+  })
+  return workloadLib.workloadFor(certs, counted, teamMembers, {
     idField: 'orgId',
     columns: WF.workloadColumns,
     activePredicate: WF.workloadActivePredicate
