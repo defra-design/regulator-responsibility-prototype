@@ -104,8 +104,9 @@ Assign button and Team workload) sits under the sub-navigation, followed by an
 Cancelled tab is a record of cancellations, so it has no allocation controls.
 The whole-lane Download report (CSV) is the admin user's only, except on
 certificates, where the basic user has it too. The basic user's certificates
-list also keeps main's Recycling obligations and Percentage met columns for
-direct producers; the admin list dropped them on 23 Oct 2026.
+list also keeps main's figures: Recycling obligations and Percentage met for
+direct producers, Regulation 43 for schemes. The admin list dropped them on
+23 Oct and 2 Nov 2026.
 
 Everything else on each page is option 2's: the standing Power BI paragraph,
 the search, the sub-navigation lanes, the columns, the sort and the Cancelled

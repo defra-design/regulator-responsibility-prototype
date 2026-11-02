@@ -246,12 +246,13 @@ var certificates = {
     mineUnassignLabel: 'Unassign'
   }),
 
-  // options.obligations — the basic user's own-work list keeps the Recycling
-  // obligations and Percentage met columns for direct producers (as main
-  // shows them); the admin list allocates and leaves those figures to the
-  // submission page.
+  // options.obligations — the basic user's own-work list keeps the figures
+  // main shows: Recycling obligations and Percentage met for direct
+  // producers, Regulation 43 for schemes. The admin list allocates and
+  // leaves those figures to the submission page.
   columnsFor: function (producerType, options) {
-    var obligationColumns = (options || {}).obligations && producerType !== 'compliance-scheme'
+    var showObligations = !!(options || {}).obligations
+    var obligationColumns = showObligations && producerType !== 'compliance-scheme'
       ? [
         {
           key: 'obligations',
@@ -274,7 +275,7 @@ var certificates = {
         }
       ]
       : []
-    var middle = producerType === 'compliance-scheme'
+    var middle = showObligations && producerType === 'compliance-scheme'
       ? [
         {
           key: 'reg43',
