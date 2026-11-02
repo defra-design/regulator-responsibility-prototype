@@ -53,8 +53,6 @@
               <li class="moj-side-navigation__item"><a href="_pattern-allocation">Allocation</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-workload-overview">Workload overview</a></li>
               <li class="moj-side-navigation__item moj-side-navigation__item--active"><a href="_pattern-submissions-list" aria-current="page">Submissions list</a></li>
-              <li class="moj-side-navigation__item"><a href="_pattern-make-a-decision">Make a decision</a></li>
-              <li class="moj-side-navigation__item"><a href="_pattern-empty-values">Empty values</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-header-with-navigation">Header and service navigation</a></li>
             </ul>
           </nav>
@@ -65,13 +63,13 @@
           <p class="govuk-body-l">The submissions list is where a caseworker finds work. It has a search, a tab for each status and a sortable table, with the newest submissions first.</p>
 
           <h2 class="govuk-heading-l" id="example">Example</h2>
-          <p class="govuk-body">The admin user&rsquo;s registration submissions list. The search sits above the tabs, each tab shows its count, and the table opens sorted by date submitted, newest first.</p>
+          <p class="govuk-body">The admin user&rsquo;s certificates and statements of compliance list. The search sits above the tabs. Each tab shows its count. The table opens sorted by date submitted, newest first.</p>
           <div class="x-example">
             <div class="x-example__bar">
-              <span class="x-example__label">Registration submissions list</span>
-              <a class="govuk-link" href="/v4/registration/index?persona=admin-user" target="_blank" rel="noopener">Open in new tab</a>
+              <span class="x-example__label">Certificates and statements of compliance list</span>
+              <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release" target="_blank" rel="noopener">Open in new tab</a>
             </div>
-            <iframe class="x-example__frame" src="/v4/registration/index?persona=admin-user" title="Registration submissions list" height="960" loading="lazy"></iframe>
+            <iframe class="x-example__frame" src="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release" title="Certificates and statements of compliance list" height="960" loading="lazy"></iframe>
           </div>
 
           <h2 class="govuk-heading-l" id="terminology">Submissions and applications</h2>
@@ -98,7 +96,7 @@
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
           <ul class="govuk-list govuk-list--bullet">
             <li>put the search at the top of the page, above the tabs</li>
-            <li>give the admin user a tab for each status, such as Pending, Accepted and Rejected, or Pending, Queried, Granted, Refused and Cancelled for registration, with &lsquo;Assigned to me&rsquo; first</li>
+            <li>give the admin user a tab for who holds the work: &lsquo;Unassigned&rsquo;, &lsquo;Assigned to team&rsquo;, &lsquo;Assigned to me&rsquo; and &lsquo;Completed&rsquo;</li>
             <li>give the basic user two tabs for their own work: &lsquo;To action&rsquo; and &lsquo;Completed&rsquo;</li>
             <li>show the count in each tab label</li>
             <li>render every tab panel on the page and hide the inactive ones with <code>govuk-tabs__panel--hidden</code>, so the page works without JavaScript and a screenshot shows the whole list</li>

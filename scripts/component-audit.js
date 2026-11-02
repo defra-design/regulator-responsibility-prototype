@@ -54,7 +54,7 @@ const rootOf = cls => (cls || '').replace(/(__|--).*$/, '')
 const PAGE_PATTERNS = [
   { name: 'Submissions list', doc: '/docs/design-patterns/patterns/_pattern-submissions-list', test: /^\/v4\/((registration|packaging-data|approved-persons)\/(index)?|certificates-of-compliance\/(admin|basic)-user\/certificates)$/ },
   { name: 'Submission details', doc: null, test: /\/(registration-details|submission-details|application-details|certificate-details)$/ },
-  { name: 'Make a decision', doc: '/docs/design-patterns/patterns/_pattern-make-a-decision', test: /\/(accept|reject|grant|refuse|query|cancel)-[a-z-]+$/ },
+  { name: 'Make a decision', doc: null, test: /\/(accept|reject|grant|refuse|query|cancel)-[a-z-]+$/ },
   { name: 'Allocation', doc: '/docs/design-patterns/patterns/_pattern-allocation', test: /\/(assign-count|distribute-settings|distribute-review)$/ },
   { name: 'Check answers', doc: null, test: /\/check-(answers|details)[a-z-]*$/ }
 ]
