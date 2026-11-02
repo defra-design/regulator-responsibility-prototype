@@ -68,7 +68,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Allocation on the v4 certificates lists as it stands for the first release: the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a>, with its tabs by who holds the work, and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC scenarios and gaps</a>.</p>
             <p class="govuk-body">Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.</p>
-            <p class="govuk-body">118 scenarios apply to the first release: 100 work and 18 are gaps.</p>
+            <p class="govuk-body">117 scenarios apply to the first release: 111 work and 6 are gaps.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
               <thead class="govuk-table__head">
@@ -83,12 +83,12 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">118</td>
-                  <td class="govuk-table__cell">100</td>
-                  <td class="govuk-table__cell">18</td>
+                  <td class="govuk-table__cell">117</td>
+                  <td class="govuk-table__cell">111</td>
+                  <td class="govuk-table__cell">6</td>
+                  <td class="govuk-table__cell">0</td>
                   <td class="govuk-table__cell">0</td>
                   <td class="govuk-table__cell">6</td>
-                  <td class="govuk-table__cell">12</td>
                 </tr>
               </tbody>
             </table>
@@ -105,7 +105,7 @@
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">Of the 18 gaps, 9 are missing behaviour, 5 need a decision and 4 break a rule. Highest severity first.</p>
+            <p class="govuk-body">Of the 6 gaps, 2 are missing behaviour and 4 need a decision. Highest severity first.</p>
             <div class="app-scroll">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
@@ -119,51 +119,9 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-019">S019</a></td>
-                  <td class="govuk-table__cell">Admin search offers Assign on an Accepted (or any decided) unassigned row, but the bulk assign it leads to only draws from pending submissions, so the admin lands on &quot;All submissions are assigned&quot; with no explanation. The 21 Oct 2026 decision that decided cases are re-assignable is no longer honoured by the list (Completed is read-only) and the search action is a dead end.<br><span class="govuk-body-s app-muted">Fix: Either only render Assign on search rows whose status is Pending (and show &quot;Not applicable&quot; for decided ones, as closed submissions already do), or let bulk assign accept the selected decided case. Decide which rule stands in the first release.</span></td>
-                  <td class="govuk-table__cell">Contradicts rule</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-044">S044</a></td>
-                  <td class="govuk-table__cell">The basic user's Completed tab lists accepted certificates that someone else decided, with 'Sarah Sheridan' in Assigned to, so it disagrees with the admin's Completed tab and with the case's own 'Accepted by'. The seed allocates the first 6 accepted direct-producer certificates to cs-cw-01 whatever their reviewedBy (certificates-of-compliance.js 784-787), and the basic list puts any allocated Accepted certificate into Completed with the allocation's name (2367-2399) instead of following the rule that an accepted certificate stays with whoever accepted it.<br><span class="govuk-body-s app-muted">Fix: Build the basic user's Completed only from certificates with reviewedBy equal to the basic user (drop the allocation path for Accepted rows, or set allocatedToName to reviewedBy as the admin list does), and seed completed work by picking accepted certificates whose reviewedBy is Sarah Sheridan rather than allocating others' decisions to her.</span></td>
-                  <td class="govuk-table__cell">Contradicts rule</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-068">S068</a></td>
-                  <td class="govuk-table__cell">The basic user's search drops any submission with no live assignee (hideUnassigned), so an accepted certificate that is theirs only because they accepted it (reviewedBy, not allocated) is listed in their Completed tab but cannot be found by their search. Cancelled ones are found because the cancelled row takes its name from the cancellation event.<br><span class="govuk-body-s app-muted">Fix: In buildSearchVars, when hideUnassigned is set, fall back to cert.reviewedBy for an Accepted submission with no allocatedToName, so the search scope matches the Completed tab.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-134">S134</a></td>
-                  <td class="govuk-table__cell">The Assigned to team tab offers Assign and Assign to me, but both are blocked for every row on it because every row is already assigned. Reassigning takes two steps (Unassign, then find the row on Unassigned and Assign) and the buttons that always fail are not explained.<br><span class="govuk-body-s app-muted">Fix: Either drop Assign and Assign to me from the Assigned to team tab (leave Unassign), or let Assign from that tab reassign in one step by unassigning first, with the activity log recording both.</span></td>
-                  <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-135">S135</a></td>
-                  <td class="govuk-table__cell">The admin search offers an Assign action on a Not submitted re-submission that the first-release bulk assign then refuses, a dead end. Nothing in the first release can allocate an owed re-submission, although the team decision says a cancelled certificate returns to the pot for re-allocation.<br><span class="govuk-body-s app-muted">Fix: Either hide Assign on search rows whose status is Not submitted (show a hint like the cancelled record's cell), or scope the bulk pool to the selected ids whatever their status.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-136">S136</a></td>
-                  <td class="govuk-table__cell">Counts from an abandoned bulk assign carry into the next one. With a smaller selection they raise an error the admin did not cause. With a larger one they pass silently and can be confirmed by mistake.<br><span class="govuk-body-s app-muted">Fix: Clear custom-counts (and the stored proposal) when the Assign POST stores a new selection at :2003, so prefill only applies to Change from the review page.</span></td>
-                  <td class="govuk-table__cell">Contradicts rule</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-011">S011</a></td>
                   <td class="govuk-table__cell">Case details do not show who the case is assigned to, so an admin assessing how to allocate has to go back to the list.<br><span class="govuk-body-s app-muted">Fix: Add an &quot;Assigned to&quot; row to the details summary (read-only is enough).</span></td>
                   <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-067">S067</a></td>
-                  <td class="govuk-table__cell">For a certificate the admin accepted while a basic user held it, the two Completed tabs disagree about who it sits with: the admin's says the acceptor (Rachel Adams), the basic user's says the holder (Sarah Sheridan). The rule is that an accepted certificate stays with whoever accepted it.<br><span class="govuk-body-s app-muted">Fix: In the basic user list, set allocatedToName to reviewedBy for every Accepted row in Completed (as line 2419 already does for the reviewedBy branch), so both lists name the acceptor.</span></td>
-                  <td class="govuk-table__cell">Contradicts rule</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -191,39 +149,9 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-106">S106</a></td>
-                  <td class="govuk-table__cell">activeView is never passed to the template, so hasViewParam writes &quot;undefined&quot; into the Clear search link and an empty view field into the search form.<br><span class="govuk-body-s app-muted">Fix: Pass activeView (&quot;future&quot; or &quot;first-release&quot;) from the route, or drop hasViewParam from the certificates config now the view toggle is session-held.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-118">S118</a></td>
                   <td class="govuk-table__cell">The basic user scheme search adds a Recycling obligations column that the basic user scheme list does not show. The code comment says each search matches its own list, but the scheme branch carries an extra column copied from main's search.<br><span class="govuk-body-s app-muted">Fix: Drop Recycling obligations from the scheme branch of searchColumnsFor when obligations is set, or add it to the scheme list, so list and search match.</span></td>
                   <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-123">S123</a></td>
-                  <td class="govuk-table__cell">The v4 default user has no userName, so the account menu falls back to &quot;Syed Raza&quot;. The persona middleware keeps that default because its id and role match the basic-user persona.<br><span class="govuk-body-s app-muted">Fix: Add userName to the default user in app/routes/v4/index.js, or have personaMiddleware replace currentUser when userName is missing.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-127">S127</a></td>
-                  <td class="govuk-table__cell">The stored selection outlives an abandoned assign. Bulk assign opened by URL (or later from the future panel) is silently limited to it, and for the other producer type it wrongly says everything is assigned.<br><span class="govuk-body-s app-muted">Fix: Clear the stored selection when the admin list loads, or ignore it when its producer type differs from the page's.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-131">S131</a></td>
-                  <td class="govuk-table__cell">Confirm always lands on Assigned to team. When everything (or part) went to the admin, the tab shown does not contain it and its count does not change.<br><span class="govuk-body-s app-muted">Fix: Land on Assigned to me when every assigned row went to the admin, or name both tabs in the banner when the assignment was split.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-132">S132</a></td>
-                  <td class="govuk-table__cell">Select all reaches rows on pages the admin cannot see, and nothing says how many are selected until bulk assign step 1.<br><span class="govuk-body-s app-muted">Fix: Show &quot;N selected&quot; next to the buttons, updated as boxes are ticked.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
               </tbody>
@@ -238,16 +166,10 @@
             <p class="govuk-body">These need a decision before they can be built.</p>
             <ol class="govuk-list govuk-list--number">
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-011">S011</a>: Does the admin need to assign from the details page, or is the list enough?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-019">S019</a>: Are decided (Accepted) cases still re-assignable in the first release? If not, the search Assign action should not be offered on them.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-044">S044</a>: Should a basic user's Completed ever list a case another person decided, for example one re-assigned to them after acceptance?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-067">S067</a>: Should a case the admin decided for a basic user show in that basic user's Completed at all, and if so whose name should it carry?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-073">S073</a>: Is &quot;Not applicable&quot; deliberate here?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-079">S079</a>: Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-105">S105</a>: Is the different column order and header in search results accidental or deliberate?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-118">S118</a>: Should a basic user see Recycling obligations for compliance schemes, on the list as well as search, or on neither?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-132">S132</a>: Should select all cover only the visible page, or every page with a count shown?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-134">S134</a>: Should an admin be able to move a case from one basic user to another in one step, or is the explicit Unassign first the intended rule?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-135">S135</a>: Should an owed re-submission be allocatable before it arrives, or only once it is Pending on the Unassigned tab?</li>
             </ol>
           </section>
 
@@ -360,7 +282,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-assign">Assign</h3>
-            <p class="govuk-body">10 scenarios, 6 working, 5 removed.</p>
+            <p class="govuk-body">9 scenarios, 9 working, 6 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Assign scenarios</caption>
@@ -419,8 +341,8 @@
                 <tr class="govuk-table__row" id="CSA-S-019">
                   <td class="govuk-table__cell">S019</td>
                   <td class="govuk-table__cell">Admin assigns a case that has already been decided (Accepted), or assigns from the Accepted tab.</td>
-                  <td class="govuk-table__cell">Rule needs confirming. The code comment says accepted cases are assigned one at a time only, never in bulk; the preassigned journey blocks unassigning accepted work.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Rule needs confirming. The code comment says accepted cases are assigned one at a time only, never in bulk; the preassigned journey blocks unassigning accepted work.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Team decision 2 Nov 2026: allocation actions are not needed in search for this scope, so search no longer offers Assign. Completed stays read-only.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=114872">Open example<span class="govuk-visually-hidden"> for S019</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-020">
@@ -447,8 +369,8 @@
                 <tr class="govuk-table__row" id="CSA-S-128">
                   <td class="govuk-table__cell">S128</td>
                   <td class="govuk-table__cell">Admin search Assign on a pending unassigned row</td>
-                  <td class="govuk-table__cell">Bulk assign shows 1 of 1; Confirm assigns it and lands on Assigned to team with a banner.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Removed 2 Nov 2026: search no longer offers allocation actions. Bulk assign shows 1 of 1; Confirm assigns it and lands on Assigned to team with a banner.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=100032">Open example<span class="govuk-visually-hidden"> for S128</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-129">
@@ -461,22 +383,22 @@
                 <tr class="govuk-table__row" id="CSA-S-131">
                   <td class="govuk-table__cell">S131</td>
                   <td class="govuk-table__cell">Admin user assigns to themselves through bulk assign</td>
-                  <td class="govuk-table__cell">The row goes to Assigned to me, and the page the admin lands on shows where it went.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">The row goes to Assigned to me, and the page the admin lands on shows where it went.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: When every row goes to the admin user, Confirm opens Assigned to me.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S131</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-132">
                   <td class="govuk-table__cell">S132</td>
                   <td class="govuk-table__cell">Select all on Unassigned selects every page, and the admin can see how many before pressing Assign</td>
                   <td class="govuk-table__cell">All 244 are selected and step 1 shows 244 of 244. Before pressing Assign the page says how many are selected, since 194 of them are on other pages.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S132</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-136">
                   <td class="govuk-table__cell">S136</td>
                   <td class="govuk-table__cell">A new Assign after abandoning at the review page starts with the abandoned counts</td>
-                  <td class="govuk-table__cell">A new Assign starts with every To assign input at 0 for the new selection.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">A new Assign starts with every To assign input at 0 for the new selection.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: A new selection, and returning to the list, clears the counts and the proposed split.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S136</span></a></td>
                 </tr>
               </tbody>
@@ -634,7 +556,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-distribute">Distribute</h3>
-            <p class="govuk-body">12 scenarios, 11 working.</p>
+            <p class="govuk-body">12 scenarios, 12 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Distribute scenarios</caption>
@@ -728,8 +650,8 @@
                 <tr class="govuk-table__row" id="CSA-S-127">
                   <td class="govuk-table__cell">S127</td>
                   <td class="govuk-table__cell">Bulk assign opened directly after an abandoned assign keeps the stale selection</td>
-                  <td class="govuk-table__cell">Either the stale selection is cleared when the admin leaves the flow, or the page says it is assigning the earlier selection.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Either the stale selection is cleared when the admin leaves the flow, or the page says it is assigning the earlier selection.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Returning to the list clears the stored selection, so bulk assign opened afterwards draws from the whole pool.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S127</span></a></td>
                 </tr>
               </tbody>
@@ -737,7 +659,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-basic-user-list">Basic user list</h3>
-            <p class="govuk-body">8 scenarios, 7 working.</p>
+            <p class="govuk-body">8 scenarios, 8 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Basic user list scenarios</caption>
@@ -761,8 +683,8 @@
                 <tr class="govuk-table__row" id="CSA-S-044">
                   <td class="govuk-table__cell">S044</td>
                   <td class="govuk-table__cell">The basic user's lists agree with their rows in the admin user's list</td>
-                  <td class="govuk-table__cell">To action = the pending cases held by Sarah on Assigned to team (plus any Not submitted case assigned to her, which has no admin tab). Completed = the Completed rows that name Sarah: accepted by her and cancellations she made.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">To action = the pending cases held by Sarah on Assigned to team (plus any Not submitted case assigned to her, which has no admin tab). Completed = the Completed rows that name Sarah: accepted by her and cancellations she made.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The basic user's Completed tab lists only the certificates they accepted or cancelled, keyed on who decided, not on the allocation.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S044</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-045">
@@ -936,7 +858,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-who-sees-what">Who sees what</h3>
-            <p class="govuk-body">19 scenarios, 14 working.</p>
+            <p class="govuk-body">19 scenarios, 17 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Who sees what scenarios</caption>
@@ -960,15 +882,15 @@
                 <tr class="govuk-table__row" id="CSA-S-067">
                   <td class="govuk-table__cell">S067</td>
                   <td class="govuk-table__cell">Admin user accepts or cancels a case assigned to a basic user</td>
-                  <td class="govuk-table__cell">Accepted case shows in Sarah's Completed (Accepted by Rachel Adams). Cancelled case's re-submission returns to the pot; the cancelled record follows who cancelled it (the admin)</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Accepted case shows in Sarah's Completed (Accepted by Rachel Adams). Cancelled case's re-submission returns to the pot; the cancelled record follows who cancelled it (the admin)<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The basic user's Completed tab is keyed on who decided, so a certificate the admin user accepted shows only in the admin user's Completed tab, under the admin user's name.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S067</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-068">
                   <td class="govuk-table__cell">S068</td>
                   <td class="govuk-table__cell">Each user's search finds only what they should</td>
-                  <td class="govuk-table__cell">Basic user: 0 results for cases not theirs, finds their accepted and cancelled ones. Admin: finds any case with Assigned to and an Assign action that starts bulk assign</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Basic user: 0 results for cases not theirs, finds their accepted and cancelled ones. Admin: finds any case with Assigned to and an Assign action that starts bulk assign<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The basic user's search covers the certificates they decided, and an accepted result names whoever accepted it.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=900153">Open example<span class="govuk-visually-hidden"> for S068</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-069">
@@ -1079,8 +1001,8 @@
                 <tr class="govuk-table__row" id="CSA-S-135">
                   <td class="govuk-table__cell">S135</td>
                   <td class="govuk-table__cell">Admin search offers Assign on the owed re-submission of a cancelled certificate, but bulk assign cannot take it</td>
-                  <td class="govuk-table__cell">Either the row offers no Assign (Not submitted is not work anyone holds, so it has no tab), or Assign leads somewhere that can assign it. A cancelled certificate goes back to the pot for re-allocation.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Either the row offers no Assign (Not submitted is not work anyone holds, so it has no tab), or Assign leads somewhere that can assign it. A cancelled certificate goes back to the pot for re-allocation.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Team decision 2 Nov 2026: what a cancellation leaves is a new certificate, treated as a new submission. It is allocated when it arrives and shows on Unassigned. Search no longer offers Assign, so the dead end is gone.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=101095">Open example<span class="govuk-visually-hidden"> for S135</span></a></td>
                 </tr>
               </tbody>
@@ -1088,7 +1010,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-errors-and-edge-cases">Errors and edge cases</h3>
-            <p class="govuk-body">13 scenarios, 11 working, 1 removed.</p>
+            <p class="govuk-body">13 scenarios, 12 working, 1 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Errors and edge cases scenarios</caption>
@@ -1196,8 +1118,8 @@
                 <tr class="govuk-table__row" id="CSA-S-134">
                   <td class="govuk-table__cell">S134</td>
                   <td class="govuk-table__cell">Admin ticks a row on the Assigned to team tab and presses Assign to move it to a different basic user</td>
-                  <td class="govuk-table__cell">Either the admin can reassign from this tab (the first-release design offers Assign on it), or the tab does not offer an action that always fails</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Either the admin can reassign from this tab (the first-release design offers Assign on it), or the tab does not offer an action that always fails<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Team decision 2 Nov 2026: the Assigned to team tab offers Unassign only. A held row goes back to the pot before anyone else can take it.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S134</span></a></td>
                 </tr>
               </tbody>
@@ -1205,7 +1127,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-first-release-list">First release list</h3>
-            <p class="govuk-body">25 scenarios, 21 working.</p>
+            <p class="govuk-body">25 scenarios, 23 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">First release list scenarios</caption>
@@ -1299,8 +1221,8 @@
                 <tr class="govuk-table__row" id="CSA-S-106">
                   <td class="govuk-table__cell">S106</td>
                   <td class="govuk-table__cell">The &quot;Clear search&quot; link on the admin list carries view=undefined</td>
-                  <td class="govuk-table__cell">A link back to the list on the same tab and producer type, with either no view param or the current one.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">A link back to the list on the same tab and producer type, with either no view param or the current one.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The certificates list no longer carries a view parameter on search, so Clear search links to the list without it.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=Ace">Open example<span class="govuk-visually-hidden"> for S106</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-112">
@@ -1383,8 +1305,8 @@
                 <tr class="govuk-table__row" id="CSA-S-123">
                   <td class="govuk-table__cell">S123</td>
                   <td class="govuk-table__cell">Basic user's header names the signed-in basic user</td>
-                  <td class="govuk-table__cell">Signed in as Sarah Sheridan</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Signed in as Sarah Sheridan<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The persona switch replaces the router's fallback user, which had no display name.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S123</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-124">

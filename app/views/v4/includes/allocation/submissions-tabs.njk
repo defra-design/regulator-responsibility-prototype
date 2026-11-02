@@ -77,14 +77,16 @@
      "Assign to me" does not apply there. For an admin user it keeps every row
      selectable and offers Unassign alone; otherwise it is read-only. #}
   {% set _isMineTab = tab.id == 'mine' %}
+  {# A tab of held rows offers Unassign alone, as "Assigned to me" does. #}
+  {% set _unassignOnly = tab.unassignOnly and not tab.readOnly %}
   {% set _mineOwnUnassign = o.mineActionable or o.mineFormAction %}
   {# A tab the workflow marks readOnly carries no checkboxes or buttons. #}
   {% set _multiSelect = o.multiSelect and not tab.readOnly %}
   {% set _selectable = 'none' if tab.readOnly else (('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable) %}
-  {% set _actionButtonText = null if tab.readOnly else ((o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText) %}
-  {% set _panelFormAction = (o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null %}
-  {% set _secondaryButtonText = null if (_isMineTab or tab.noUnassign) else o.secondaryButtonText %}
-  {% set _tertiaryButtonText = null if _isMineTab else o.tertiaryButtonText %}
+  {% set _actionButtonText = null if tab.readOnly else (o.secondaryButtonText if _unassignOnly else ((o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText)) %}
+  {% set _panelFormAction = o.secondaryButtonFormAction if _unassignOnly else ((o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null) %}
+  {% set _secondaryButtonText = null if (_isMineTab or _unassignOnly or tab.noUnassign) else o.secondaryButtonText %}
+  {% set _tertiaryButtonText = null if (_isMineTab or _unassignOnly) else o.tertiaryButtonText %}
   {% set _phrase = ('selected ' + ((o.wf.caseNoun or 'submissions') + ' assigned to you')) if _isMineTab else ('selected ' + (tab.buttonObject or (tab.captionText | lower))) %}
 
   <div class="govuk-tabs__panel{% if tab.id != o.activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">

@@ -111,7 +111,12 @@ linking to both. Each status tab gains a checkbox column, an
 "Assigned to me" carries a Status column and Unassign. Registration's
 Cancelled tab is a record of cancellations, so it has no allocation controls.
 The whole-lane Download report (CSV) is the admin user's only, except on
-certificates, where the basic user has it too. The basic user's certificates
+certificates, where the basic user has it too. On certificates (team
+decisions, 2 Nov 2026) the tabs follow who holds the work: Unassigned offers
+Assign and Assign to me, Assigned to team and Assigned to me offer Unassign
+only, and Completed is read-only and, for a basic user, holds only what they
+decided. Search shows Assigned to but no allocation actions. A cancellation
+leads to a new certificate, allocated from Unassigned when it arrives. The basic user's certificates
 list also keeps main's figures: Recycling obligations and Percentage met for
 direct producers, Regulation 43 for schemes. The admin list dropped them on
 23 Oct and 2 Nov 2026.

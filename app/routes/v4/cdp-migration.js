@@ -1442,7 +1442,7 @@ function registerCdpMigrationRoutes (router) {
       req.session.data['a21-persona'] = key === 'team-lead' ? 'admin-user' : 'basic-user'
     },
     routeFilter: function (path) {
-      if (/\/(scenario|regulator-index|certificates-hybrid-panel)$/.test(path)) return false
+      if (/\/(scenario|regulator-index)$/.test(path)) return false
       return /\/certificates-of-compliance\/(admin-user|basic-user|distribute-settings|distribute-review)(\/|$)/.test(path)
     }
   })

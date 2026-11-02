@@ -2,8 +2,7 @@
    Search panel — shared across every v3 allocation list.
 
    A moj-search input that submits via GET, with a server-rendered results
-   table. Where the workflow ships a client-side dataset the v4-search module
-   takes over as soon as the user types; without JS the GET fallback stands.
+   table.
 
    The results table renders its cells through the same shared cell macros the
    main list uses, so a status tag or an empty state looks the same in both.
@@ -13,28 +12,19 @@
                        idParam, searchColumns
      pagePath          form action (GET URL of the list page)
      detailBasePath    URL of the detail page
-     dataSourceId      unique id for the input and the inline dataset
+     dataSourceId      unique id for the input
      searchTerm        current search term
      searchResults     server-side filtered rows
      activeTab
    Optional:
      subNavValue       current sub-nav selection, preserved across the search
-     activeView        'all' | 'mine', on workflows whose config sets
-                       hasViewParam
      searchError       true when Search was submitted with an empty box
-     searchData        dataset for the client-side filter
-     searchAllocationActions  add Assigned to / Action columns to the results:
-                       an unassigned case gets Assign (POSTs the single id into
-                       the assign picker), an assigned one gets Unassign
-     searchActionBase  base URL those action forms POST to
+     searchShowAssignedTo  add an Assigned to column to the results
    ============================================================ #}
 
 {% import "v4/includes/allocation/_table-cells.njk" as cells with context %}
 
 {% set _clearHref = pagePath + "?tab=" + activeTab %}
-{% if wf.hasViewParam %}
-  {% set _clearHref = _clearHref + "&view=" + activeView %}
-{% endif %}
 {% if subNavValue and wf.subNav %}
   {% set _clearHref = _clearHref + "&" + wf.subNav.param + "=" + subNavValue %}
 {% endif %}
@@ -55,9 +45,6 @@
        jumping to the tab panel anchor. #}
     <form method="get" action="{{ pagePath }}">
       <input type="hidden" name="tab" value="{{ activeTab }}">
-      {% if wf.hasViewParam %}
-        <input type="hidden" name="view" value="{{ activeView }}">
-      {% endif %}
       {% if subNavValue and wf.subNav %}
         <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
       {% endif %}
@@ -88,12 +75,6 @@
     </form>
   </search>
 
-  {# Inline dataset for the client-side substring search, filtered server-side
-     to the current scope so we only ship what is relevant. #}
-  {% if searchData %}
-    <script type="application/json" id="{{ dataSourceId }}">{{ searchData | dump | safe }}</script>
-  {% endif %}
-
   {# Live results container — the search module overwrites this as soon as the
      user types. Server-rendered fallback below for no-JS. #}
   <div data-results>
@@ -111,9 +92,8 @@
                 {% for col in searchColumns %}
                   <th class="govuk-table__header" scope="col">{{ col.label }}</th>
                 {% endfor %}
-                {% if searchAllocationActions %}
+                {% if searchShowAssignedTo %}
                   <th class="govuk-table__header" scope="col">Assigned to</th>
-                  <th class="govuk-table__header" scope="col">Action</th>
                 {% endif %}
               </tr>
             </thead>
@@ -121,12 +101,10 @@
               {% for row in searchResults %}
                 <tr class="govuk-table__row">
                   {% for col in searchColumns %}{{ cells.renderCell(row, col, detailBasePath, wf) }}{% endfor %}
-                  {% if searchAllocationActions %}
-                    {# A cancelled submission keeps the name of whoever cancelled it —
-                       they were the one working it. The action is a different matter:
-                       it belongs to the producer's live case only, or a producer with
-                       three submissions offers Assign three times, twice on
-                       submissions nobody can work. #}
+                  {% if searchShowAssignedTo %}
+                    {# A cancelled submission keeps the name of whoever cancelled it:
+                       they were the one working it. Only the producer's live case can
+                       be unassigned; closed submissions read Not applicable. #}
                     <td class="govuk-table__cell">
                       {% if row.assignedToName %}
                         {{ row.assignedToName }}
@@ -134,26 +112,6 @@
                         <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
                       {% else %}
                         <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
-                      {% endif %}
-                    </td>
-                    <td class="govuk-table__cell">
-                      {# Single-case action reusing the bulk handlers: Assign feeds one
-                         id into the assign picker; Unassign posts into the inline
-                         unassign handler (no reason screen, banner on return). #}
-                      {% if not row.isLiveSubmission %}
-                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
-                      {% elif row.allocatedTo %}
-                        <form method="post" action="{{ searchActionBase }}/unassign" novalidate>
-                          <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
-                          <input type="hidden" name="selected-orgs" value="{{ row[wf.idField] }}">
-                          <button type="submit" class="v4-link-button">Unassign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
-                        </form>
-                      {% else %}
-                        <form method="post" action="{{ searchActionBase }}/assign-to-basic-user" novalidate>
-                          <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
-                          <input type="hidden" name="selected-orgs" value="{{ row[wf.idField] }}">
-                          <button type="submit" class="v4-link-button">Assign<span class="govuk-visually-hidden"> {{ row[wf.rowLabelField or 'orgName'] }}</span></button>
-                        </form>
                       {% endif %}
                     </td>
                   {% endif %}

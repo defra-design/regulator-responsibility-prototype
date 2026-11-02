@@ -237,7 +237,6 @@ var certificates = {
   searchErrorText: 'Enter an organisation name or ID',
   searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
   searchTableCompact: true,
-  hasViewParam: true,
   subNav: PRODUCER_TYPE_SUB_NAV,
   copy: copy({
     assignBannerSuffix: '',
@@ -358,7 +357,9 @@ var certificates = {
   // Not submitted is not work anyone holds, so it has no tab.
   tabs: [
     { id: 'unassigned', label: 'Unassigned', dataKey: 'unassignedTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'unassigned submission{n_s}', captionText: 'Unassigned submissions', emptyText: 'No unassigned submissions.', noUnassign: true, downloadable: true },
-    { id: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'submission{n_s} assigned to the team', captionText: 'Submissions assigned to the team', buttonObject: 'submissions assigned to the team', emptyText: 'No submissions assigned to the team.', downloadable: true },
+    // Every row here is held, so it goes back to the pot before anyone else
+    // can take it: Unassign is the only action.
+    { id: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'submission{n_s} assigned to the team', captionText: 'Submissions assigned to the team', buttonObject: 'submissions assigned to the team', emptyText: 'No submissions assigned to the team.', downloadable: true, unassignOnly: true },
     { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no submissions assigned to you.' },
     // Accepted or cancelled, with the status tag saying which.
     { id: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed submission{n_s}', captionText: 'Completed submissions', emptyText: 'No completed submissions.', readOnly: true, downloadable: true }

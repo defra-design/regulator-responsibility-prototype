@@ -9,7 +9,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {% if assignError %}Error: {% endif %}Certificates and statements of compliance — Admin user — pEPR – GOV.UK
+  {% if assignError or searchError %}Error: {% endif %}Certificates and statements of compliance — Admin user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -22,7 +22,7 @@
 {% block content %}
   {% set journeyBase = "/" + version + "/certificates-of-compliance/admin-user" %}
   {% set dataSourceId = "team-lead-search-data" %}
-  {% set searchAllocationActions = true %}
+  {% set searchShowAssignedTo = true %}
   {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
   {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/report-download.njk" %}
   {# First release (2 Nov 2026): the admin user assigns from the list itself.

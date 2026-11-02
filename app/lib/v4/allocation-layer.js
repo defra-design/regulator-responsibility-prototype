@@ -107,7 +107,9 @@ function personaMiddleware (urlBase) {
     var persona = data[PERSONA_KEY]
     var user = PERSONAS[persona]
     var current = data.currentUser
-    if (!current || current.id !== user.id || current.role !== user.role) {
+    // The router's fallback user has no userName, so the account menu would
+    // show its default name: replace it with the persona too.
+    if (!current || current.id !== user.id || current.role !== user.role || !current.userName) {
       data.currentUser = Object.assign({}, user)
     }
     res.locals.currentUser = data.currentUser

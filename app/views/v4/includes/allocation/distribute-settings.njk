@@ -26,6 +26,10 @@
     <div class="govuk-grid-column-two-thirds">
 
       <form action="{{ formAction }}" method="post" novalidate>
+        {% if selection %}
+          <input type="hidden" name="_selection" value="{{ selection }}">
+          <input type="hidden" name="_selection-tab" value="{{ selectionTab }}">
+        {% endif %}
 
         {% if teamMembers and teamMembers.length > 0 and unallocatedCount > 0 %}
 

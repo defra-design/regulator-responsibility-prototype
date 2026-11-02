@@ -10,7 +10,7 @@
   "summary": [
    "Allocation on the v4 certificates lists as it stands for the first release: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release\">admin user list</a>, with its tabs by who holds the work, and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
    "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.",
-   "118 scenarios apply to the first release: 100 work and 18 are gaps."
+   "117 scenarios apply to the first release: 111 work and 6 are gaps."
   ],
   "method": [
    "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md, the <a class=\"govuk-link\" href=\"/changes/certificates-list-work-items-only\">first-release change record</a> and the team's recorded decisions.",
@@ -103,7 +103,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Both rows on Unassigned read like any other row (Pending, Unassigned, no marker). The previous cancellations only show as separate Cancelled rows on the Completed tab, with who cancelled them (Custompac: Rachel Thompson; HERO UK FOODS: Emily Chen and Mark Anderson), and in the details Activity.",
-   "notAGap": "The doc does address CSoC and rules out a marker, so the claim that nobody has decided is wrong. Its reason, that CSoC has no re-submissions, conflicts with the prototype's cancel-then-re-submit rows and may need its own gap."
+   "notAGap": "Team decision 2 Nov 2026: what a cancellation leaves is a new certificate, treated as a new submission, not a re-submission. It needs no re-submission marker."
   },
   {
    "id": "CSA-S-005",
@@ -403,10 +403,11 @@
    "lenses": [
     "edges"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=114872 → /v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
-   "observed": "The Completed tab is read-only, so the only way to assign an Accepted case is admin search: the result row for 114872 (Accepted, Unassigned) offers Assign. Pressing it redirects to bulk assign step 1, whose pool is pending-only, so the page reads \"All submissions are assigned — There are no unassigned submissions to distribute.\" Nothing is assigned and nothing says why.",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=Veolia",
+   "observed": "Admin search for an accepted certificate shows it with Assigned to and no Action column. Nothing offers Assign on a decided certificate.",
+   "notAGap": "Team decision, 21 October 2026: decided cases can be assigned and unassigned. The flexibility is fine for now.",
+   "resolvedGap": {
     "type": "contradicts-rule",
     "severity": "medium",
     "gap": "Admin search offers Assign on an Accepted (or any decided) unassigned row, but the bulk assign it leads to only draws from pending submissions, so the admin lands on \"All submissions are assigned\" with no explanation. The 21 Oct 2026 decision that decided cases are re-assignable is no longer honoured by the list (Completed is read-only) and the search action is a dead end.",
@@ -414,7 +415,10 @@
     "suggestedFix": "Either only render Assign on search rows whose status is Pending (and show \"Not applicable\" for decided ones, as closed submissions already do), or let bulk assign accept the selected decided case. Decide which rule stands in the first release.",
     "question": "Are decided (Accepted) cases still re-assignable in the first release? If not, the search Assign action should not be offered on them."
    },
-   "notAGap": "Team decision, 21 October 2026: decided cases can be assigned and unassigned. The flexibility is fine for now."
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Team decision 2 Nov 2026: allocation actions are not needed in search for this scope, so search no longer offers Assign. Completed stays read-only."
+   }
   },
   {
    "id": "CSA-S-020",
@@ -572,7 +576,7 @@
    "journey": "Assign to me and unassign",
    "situation": "Admin unassigns a case the basic user has already decided (Accepted).",
    "preconditions": "Sarah Sheridan holds Accepted cases in her Completed table.",
-   "steps": "Sarah accepts 900128; the admin searches for it and presses Unassign in the Action column (Completed is read-only); Sarah opens her list.",
+   "steps": "Sarah accepts 900128; the admin looks for a way to unassign it from the Completed tab and from search.",
    "expected": "Sarah keeps a record of the cases she completed (CW-03). Either unassigning decided work is blocked, as in the preassigned journey, or the Completed table is keyed on who decided it, as cancelled cases are.",
    "source": "allocation-roles-and-requirements.html CW-03; app/routes/v4/certificates-of-compliance.js lines 2345-2362 (Completed keyed on allocation for Accepted, on reviewedBy for Cancelled); memory project-coc-allocation-preassigned.md",
    "sourceKind": "team-decision",
@@ -581,8 +585,8 @@
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=900128",
-   "observed": "Sarah accepted 900128 (Completed 10→11). The admin's Completed tab shows it as Accepted, Sarah Sheridan, read-only. Admin search for 900128 offers Unassign; pressing it gave \"1 submission unassigned\" (and landed on the Unassigned tab rather than the tab searched from). The Completed row still reads Sarah Sheridan and her Completed list still holds 900128 (11).",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=900128",
+   "observed": "Completed is read-only and search has no allocation actions, so a decided certificate cannot be unassigned. Sarah keeps it in her Completed tab, which is keyed on who decided it.",
    "gap": null,
    "resolvedGap": {
     "type": "contradicts-rule",
@@ -963,16 +967,20 @@
    "lenses": [
     "state-x-page"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed&view=first-release",
-   "observed": "Direct producers: To action 10 = Sarah's 10 rows on Assigned to team. Completed 10 (9 Accepted + Canon Europa NV cancelled), every row saying 'Sarah Sheridan', but the admin's Completed tab names Sarah on only 5 of them; A to Z Catering Supplies (101112), ALPEK POLYESTER (105611), Amberdale Manufacturing (171819), ASSOCIATED INDEPENDENT STORES (106344) and Belmont Packaging (232425) show there as accepted by David Wilson, Rachel Thompson, Mark Anderson, Emily Chen and James Walker, and their details pages say 'Accepted by Mark Anderson' etc. Schemes: To action 6 (5 pending on Assigned to team + REPIC Not submitted). Completed 2, but the admin's Completed names Sarah only on KITE (575859); BEYONDLY LTD (454647) shows there as accepted by Ben Taylor.",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer#completed",
+   "observed": "Sarah's Completed tab drops from 10 to 5 rows, every one decided by Sarah Sheridan. Amberdale, accepted by Mark Anderson, no longer appears.",
+   "resolvedGap": {
     "type": "contradicts-rule",
     "severity": "medium",
     "gap": "The basic user's Completed tab lists accepted certificates that someone else decided, with 'Sarah Sheridan' in Assigned to, so it disagrees with the admin's Completed tab and with the case's own 'Accepted by'. The seed allocates the first 6 accepted direct-producer certificates to cs-cw-01 whatever their reviewedBy (certificates-of-compliance.js 784-787), and the basic list puts any allocated Accepted certificate into Completed with the allocation's name (2367-2399) instead of following the rule that an accepted certificate stays with whoever accepted it.",
     "source": "Team decision 21 Oct 2026: accepted certificate stays with whoever accepted it; brief 2 Nov 2026 'An accepted certificate always shows who accepted it (reviewedBy) in Assigned to, whatever the live allocation says'; CW-03 'completed cases' of the basic user",
     "suggestedFix": "Build the basic user's Completed only from certificates with reviewedBy equal to the basic user (drop the allocation path for Accepted rows, or set allocatedToName to reviewedBy as the admin list does), and seed completed work by picking accepted certificates whose reviewedBy is Sarah Sheridan rather than allocating others' decisions to her.",
     "question": "Should a basic user's Completed ever list a case another person decided, for example one re-assigned to them after acceptance?"
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "The basic user's Completed tab lists only the certificates they accepted or cancelled, keyed on who decided, not on the allocation."
    }
   },
   {
@@ -1395,7 +1403,7 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team&view=first-release (Unassign) then /v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
-   "observed": "Admin unassigned 900128 (Adare SEC Limited) from Assigned to team: banner \"1 submission unassigned\", Assigned to team 60 to 59, Unassigned 244 to 245. Admin search for 900128 reads \"Unassigned\" with an Assign action. Sarah's To action 10 to 9; 900128 in neither of her tabs.",
+   "observed": "Admin unassigned 900128 (Adare SEC Limited) from Assigned to team: banner \"1 submission unassigned\", Assigned to team 60 to 59, Unassigned 244 to 245. Admin search for 900128 reads \"Unassigned\". Sarah's To action 10 to 9; 900128 in neither of her tabs.",
    "gap": null
   },
   {
@@ -1411,16 +1419,20 @@
    "lenses": [
     "journeys"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed then /v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
-   "observed": "Admin accepted 900132 and cancelled 107060, both held by Sarah. Admin Completed 56 to 58: both rows tagged Accepted / Cancelled with Assigned to \"Rachel Adams\". Admin search for 107060 shows the owed re-submission as Not submitted / Unassigned / Assign and the cancelled record with Rachel Adams. Sarah: To action 10 to 8, Completed 10 to 11; 107060 gone from her lists; 900132 in her Completed but its Assigned to cell reads \"Sarah Sheridan\" (route 2400 pushes the live allocation unchanged), while the admin's Completed reads \"Rachel Adams\" (route 998) and her details page says \"Accepted by Rachel Adams\".",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer#completed",
+   "observed": "The two Completed tabs now agree: each certificate sits with whoever decided it.",
+   "resolvedGap": {
     "type": "contradicts-rule",
     "severity": "low",
     "gap": "For a certificate the admin accepted while a basic user held it, the two Completed tabs disagree about who it sits with: the admin's says the acceptor (Rachel Adams), the basic user's says the holder (Sarah Sheridan). The rule is that an accepted certificate stays with whoever accepted it.",
     "source": "app/routes/v4/certificates-of-compliance.js lines 998 and 2400 vs 2419; app/lib/v4/allocation-workflows.js columnsFor comment \"a finished submission sits with whoever decided it\"; team decision 21 Oct 2026 (accepted certificate stays with whoever accepted it)",
     "suggestedFix": "In the basic user list, set allocatedToName to reviewedBy for every Accepted row in Completed (as line 2419 already does for the reviewedBy branch), so both lists name the acceptor.",
     "question": "Should a case the admin decided for a basic user show in that basic user's Completed at all, and if so whose name should it carry?"
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "The basic user's Completed tab is keyed on who decided, so a certificate the admin user accepted shows only in the admin user's Completed tab, under the admin user's name."
    }
   },
   {
@@ -1436,15 +1448,19 @@
    "lenses": [
     "journeys"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&mvp-coc-search=900153",
-   "observed": "Basic: \"0 results for APS Produce Limited\" (Ben Taylor's). Cancelled 105300 (Canon Europa NV, cancelled by Sarah) found, 1 row, with Recycling obligations and Percentage met. Accepted 900153 (LENS-ONLINE LIMITED, accepted by Sarah, listed in her Completed tab) NOT found: \"0 results\" for the name, for \"LENS\" and for 900153. Admin search for APS Produce Limited: core columns plus Assigned to \"Ben Taylor\" and an Unassign action posting to admin-user/unassign; an unassigned result's Assign posts the one id to assign-to-basic-user and lands on distribute-settings \"Assign pending submissions\".",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&mvp-coc-search=LENS",
+   "observed": "Sarah's search for \"LENS\" returns 1 result. A search for Amberdale, accepted by someone else, returns 0.",
+   "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "medium",
     "gap": "The basic user's search drops any submission with no live assignee (hideUnassigned), so an accepted certificate that is theirs only because they accepted it (reviewedBy, not allocated) is listed in their Completed tab but cannot be found by their search. Cancelled ones are found because the cancelled row takes its name from the cancellation event.",
     "source": "app/routes/v4/certificates-of-compliance.js line 1426 (hideUnassigned && !assignedToName) vs lines 2413-2419 (Completed keyed on reviewedBy) and 2436-2441 (mineForSearch includes them, then the row is dropped); memory project-allocation-as-gate-decision.md (basic search scoped to own cases)",
     "suggestedFix": "In buildSearchVars, when hideUnassigned is set, fall back to cert.reviewedBy for an Accepted submission with no allocatedToName, so the search scope matches the Completed tab."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "The basic user's search covers the certificates they decided, and an accepted result names whoever accepted it."
    }
   },
   {
@@ -2223,22 +2239,26 @@
    "lenses": [
     "edges"
    ],
-   "result": "gap",
-   "gap": {
-    "type": "behaviour-missing",
-    "severity": "low",
-    "gap": "activeView is never passed to the template, so hasViewParam writes \"undefined\" into the Clear search link and an empty view field into the search form.",
-    "source": "search-panel.njk lines 36-38, 62-64",
-    "suggestedFix": "Pass activeView (\"future\" or \"first-release\") from the route, or drop hasViewParam from the certificates config now the view toggle is session-held."
-   },
+   "result": "pass",
    "situation": "The \"Clear search\" link on the admin list carries view=undefined",
    "steps": "Search for anything on the admin list; read the Clear search link.",
    "expected": "A link back to the list on the same tab and producer type, with either no view param or the current one.",
    "source": "app/views/v4/includes/allocation/search-panel.njk lines 36-38 (_clearHref adds \"&view=\" + activeView when wf.hasViewParam); app/routes/v4/certificates-of-compliance.js buildSearchVars never sets activeView; app/lib/v4/allocation-workflows.js hasViewParam: true line 240; app/lib/v4/allocation-layer.js futureView line 133",
    "sourceKind": "inferred",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Ace",
-   "observed": "Clear search href: /v4/certificates-of-compliance/admin-user/certificates?tab=unassigned&view=undefined&producer-type=direct-producer. Harmless (futureView ignores any value but future/first-release) but it is a literal \"undefined\" in a URL. The hidden view input in the search form is likewise empty.",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Ace"
+   "observed": "Clear search links to ?tab=unassigned&producer-type=direct-producer.",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=Veolia",
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "activeView is never passed to the template, so hasViewParam writes \"undefined\" into the Clear search link and an empty view field into the search form.",
+    "source": "search-panel.njk lines 36-38, 62-64",
+    "suggestedFix": "Pass activeView (\"future\" or \"first-release\") from the route, or drop hasViewParam from the certificates config now the view toggle is session-held."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "The certificates list no longer carries a view parameter on search, so Clear search links to the list without it."
+   }
   },
   {
    "id": "CSA-S-107",
@@ -2554,14 +2574,7 @@
    "lenses": [
     "edges"
    ],
-   "result": "gap",
-   "gap": {
-    "type": "behaviour-missing",
-    "severity": "low",
-    "gap": "The v4 default user has no userName, so the account menu falls back to \"Syed Raza\". The persona middleware keeps that default because its id and role match the basic-user persona.",
-    "source": "app/routes/v4/index.js:24-30 (default currentUser, no userName); app/lib/v4/allocation-layer.js:110-113 (keeps current when id and role match); app/lib/navigation.js:91 (fallback \"Syed Raza\")",
-    "suggestedFix": "Add userName to the default user in app/routes/v4/index.js, or have personaMiddleware replace currentUser when userName is missing."
-   },
+   "result": "pass",
    "requirementId": "",
    "situation": "Basic user's header names the signed-in basic user",
    "preconditions": "Fresh session, first page opened is the basic user list",
@@ -2569,8 +2582,19 @@
    "expected": "Signed in as Sarah Sheridan",
    "source": "app/lib/v4/allocation-layer.js:58-66 (basic-user persona is Sarah Sheridan)",
    "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
-   "observed": "Header reads \"Signed in as Syed Raza\" on the basic list and basic search, both producer types. Control: opening an admin page first and then the basic list shows \"Signed in as Sarah Sheridan\".",
-   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer"
+   "observed": "A fresh session opening the basic user list first shows \"Signed in as Sarah Sheridan\".",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "The v4 default user has no userName, so the account menu falls back to \"Syed Raza\". The persona middleware keeps that default because its id and role match the basic-user persona.",
+    "source": "app/routes/v4/index.js:24-30 (default currentUser, no userName); app/lib/v4/allocation-layer.js:110-113 (keeps current when id and role match); app/lib/navigation.js:91 (fallback \"Syed Raza\")",
+    "suggestedFix": "Add userName to the default user in app/routes/v4/index.js, or have personaMiddleware replace currentUser when userName is missing."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "The persona switch replaces the router's fallback user, which had no display name."
+   }
   },
   {
    "id": "CSA-S-124",
@@ -2641,15 +2665,19 @@
    "lenses": [
     "journeys"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
-   "observed": "Direct producers: \"3 of 3 left to assign\" from the abandoned selection, with nothing on the page naming which 3. Compliance schemes: \"All submissions are assigned. There are no unassigned submissions to distribute.\" although the schemes Unassigned tab shows 4, because the direct-producer selection filters the scheme pool to nothing.",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=compliance-scheme",
+   "observed": "After abandoning a 3-row selection on direct producers, bulk assign for compliance schemes reads \"4 of 4 left to assign\".",
+   "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "low",
     "gap": "The stored selection outlives an abandoned assign. Bulk assign opened by URL (or later from the future panel) is silently limited to it, and for the other producer type it wrongly says everything is assigned.",
     "source": "app/routes/v4/certificates-of-compliance.js:877, :2003, :3449",
     "suggestedFix": "Clear the stored selection when the admin list loads, or ignore it when its producer type differs from the page's."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Returning to the list clears the stored selection, so bulk assign opened afterwards draws from the whole pool."
    }
   },
   {
@@ -2658,14 +2686,14 @@
    "situation": "Admin search Assign on a pending unassigned row",
    "preconditions": "Admin user, direct producers, COVESTRO UK LIMITED (100032) pending and unassigned",
    "steps": "Search 100032, press Assign on the result, give 1 to Sarah Sheridan, Continue, Confirm.",
-   "expected": "Bulk assign shows 1 of 1; Confirm assigns it and lands on Assigned to team with a banner.",
+   "expected": "Removed 2 Nov 2026: search no longer offers allocation actions. Bulk assign shows 1 of 1; Confirm assigns it and lands on Assigned to team with a banner.",
    "source": "app/routes/v4/certificates-of-compliance.js:1980 assign POST (search posts one id into it); app/routes/v4/certificates-of-compliance.js:3422",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=100032",
    "lenses": [
     "journeys"
    ],
-   "result": "pass",
+   "result": "removed",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "observed": "Result row: COVESTRO UK LIMITED, 100032, Pending, Unassigned, Assign. Step 1: \"1 of 1 left to assign\". After Confirm: Assigned to team tab active, banner \"1 submission assigned\", row shows Sarah Sheridan, counts 243 / 61 / 5 / 56.",
    "gap": null
@@ -2719,15 +2747,19 @@
    "lenses": [
     "journeys"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
-   "observed": "Review lists \"Rachel Adams (you) 1\". After Confirm the row is on Assigned to me (5 to 6), not Assigned to team, but the page lands on Assigned to team (60, unchanged) with banner \"1 submission assigned\", so the assigned row is not on the tab shown.",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
+   "observed": "Giving both selected rows to Rachel Adams (you) lands on tab=mine with \"2 submissions assigned\".",
+   "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "low",
     "gap": "Confirm always lands on Assigned to team. When everything (or part) went to the admin, the tab shown does not contain it and its count does not change.",
     "source": "app/routes/v4/certificates-of-compliance.js:3422",
     "suggestedFix": "Land on Assigned to me when every assigned row went to the admin, or name both tabs in the banner when the assignment was split."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "When every row goes to the admin user, Confirm opens Assigned to me."
    }
   },
   {
@@ -2743,17 +2775,10 @@
    "lenses": [
     "journeys"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "Select-all ticked 244 checkboxes (50 visible, pagination present). No selected count appears on the page; the button names stay \"Assign selected unassigned submissions\". Step 1: \"244 of 244 left to assign\".",
-   "gap": {
-    "type": "behaviour-missing",
-    "severity": "low",
-    "gap": "Select all reaches rows on pages the admin cannot see, and nothing says how many are selected until bulk assign step 1.",
-    "source": "submissions-tabs.njk select-all",
-    "suggestedFix": "Show \"N selected\" next to the buttons, updated as boxes are ticked.",
-    "question": "Should select all cover only the visible page, or every page with a count shown?"
-   }
+   "notAGap": "Team decision 2 Nov 2026: Select all selects every pending submission on the tab, across every page. That is intended."
   },
   {
    "id": "CSA-S-133",
@@ -2788,16 +2813,20 @@
     "rules",
     "state-x-page"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
-   "observed": "Pressing Assign with any row ticked on the Assigned to team tab always returns 'This submission is already assigned.' (summary linking to #select-all-team, inline in the tab). Assign to me on that tab fails the same way. Only Unassign can succeed there, so two of the tab's three buttons are dead ends.",
-   "gap": {
+   "observed": "Assigned to team shows one button, \"Unassign selected submissions assigned to the team\". Unassigning one row gives \"1 submission unassigned\" and stays on the tab.",
+   "resolvedGap": {
     "type": "rule-unclear",
     "severity": "medium",
     "gap": "The Assigned to team tab offers Assign and Assign to me, but both are blocked for every row on it because every row is already assigned. Reassigning takes two steps (Unassign, then find the row on Unassigned and Assign) and the buttons that always fail are not explained.",
     "source": "app/lib/v4/allocation-workflows.js line 138; app/routes/v4/certificates-of-compliance.js lines 1993-1999, 2290-2299",
     "suggestedFix": "Either drop Assign and Assign to me from the Assigned to team tab (leave Unassign), or let Assign from that tab reassign in one step by unassigning first, with the activity log recording both.",
     "question": "Should an admin be able to move a case from one basic user to another in one step, or is the explicit Unassign first the intended rule?"
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Team decision 2 Nov 2026: the Assigned to team tab offers Unassign only. A held row goes back to the pot before anyone else can take it."
    }
   },
   {
@@ -2813,16 +2842,20 @@
    "lenses": [
     "edges"
    ],
-   "result": "gap",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=101095 then POST admin-user/assign-to-basic-user",
-   "observed": "After cancelling 101095 the admin search shows its re-submission as Not submitted / Unassigned with an Assign link-button. Pressing it lands on distribute-settings reading \"All submissions are assigned. There are no unassigned submissions to distribute.\" because the bulk pool holds pending work only. The re-submission cannot be allocated anywhere in the first release.",
-   "gap": {
+   "result": "pass",
+   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=REPIC",
+   "observed": "Admin search shows the Not submitted row with Assigned to and no Action column.",
+   "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "medium",
     "gap": "The admin search offers an Assign action on a Not submitted re-submission that the first-release bulk assign then refuses, a dead end. Nothing in the first release can allocate an owed re-submission, although the team decision says a cancelled certificate returns to the pot for re-allocation.",
     "source": "app/views/v4/includes/allocation/search-panel.njk lines 140-156; app/routes/v4/certificates-of-compliance.js lines 877-894; app/views/v4/includes/allocation/distribute-settings.njk lines 93-94",
     "suggestedFix": "Either hide Assign on search rows whose status is Not submitted (show a hint like the cancelled record's cell), or scope the bulk pool to the selected ids whatever their status.",
     "question": "Should an owed re-submission be allocatable before it arrives, or only once it is Pending on the Unassigned tab?"
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Team decision 2 Nov 2026: what a cancellation leaves is a new certificate, treated as a new submission. It is allocated when it arrives and shows on Unassigned. Search no longer offers Assign, so the dead end is gone."
    }
   },
   {
@@ -2838,15 +2871,19 @@
    "lenses": [
     "journeys"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
-   "observed": "New selection of 2: inputs prefilled Sarah Sheridan 2, James Cooper 1, counter \"0 of 2 left to assign\". Continue gives the error \"You can only assign 2 submissions total\" on counts the admin never entered for this selection. New selection of 5: same prefill, counter \"2 of 5 left to assign\", with no error, so continuing would assign 3 split by the old numbers.",
-   "gap": {
+   "observed": "After abandoning at the review page, a new 2-row Assign opens at \"2 of 2 left to assign\" with every count at 0.",
+   "resolvedGap": {
     "type": "contradicts-rule",
     "severity": "medium",
     "gap": "Counts from an abandoned bulk assign carry into the next one. With a smaller selection they raise an error the admin did not cause. With a larger one they pass silently and can be confirmed by mistake.",
     "source": "app/routes/v4/certificates-of-compliance.js:3296, :3375, :3445",
     "suggestedFix": "Clear custom-counts (and the stored proposal) when the Assign POST stores a new selection at :2003, so prefill only applies to Change from the review page."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "A new selection, and returning to the list, clears the counts and the proposed split."
    }
   }
  ]

@@ -1405,6 +1405,8 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
       // returns that re-submission to the pot, so it reads as unassigned until
       // the team lead re-allocates it.
       var assignedNames = submissions.map(function (submission) {
+        // An accepted submission sits with whoever accepted it.
+        if (submission.status === 'Accepted') return cert.reviewedBy || cert.allocatedToName
         if (submission.status !== 'Cancelled') return cert.allocatedToName
         var cancelEntry = null
         ;(submission.events || []).forEach(function (entry) {
@@ -1436,19 +1438,7 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
       return rows
     }, [])
   }
-  var searchData = scopedCerts.map(function (cert) {
-    var d = deriveDisplayStatus(cert)
-    return {
-      orgId: cert.orgId,
-      orgName: cert.orgName,
-      displayStatus: d.displayStatus,
-      displayStatusClass: d.displayStatusClass,
-      obligationStatus: cert.obligationStatus,
-      reg43Status: cert.reg43Status,
-      type: cert.type
-    }
-  })
-  return { searchTerm: searchTerm, searchError: searchError, searchResults: searchResults, searchData: searchData }
+  return { searchTerm: searchTerm, searchError: searchError, searchResults: searchResults }
 }
 
 // ============================================
@@ -1554,8 +1544,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // GET /allocation/admin-user/certificates
   // ------------------------------------------
-  // Shared renderer for the team-lead list. Used by the live page and the
-  // hybrid-panel variant — `viewName` selects which page template renders.
+  // Renders the team-lead list; `viewName` is the page template.
   function renderTeamLeadCerts (req, res, viewName) {
     applyPersonaForJourney(req, 'team-lead')
     seedAllocationsIfEmpty(req)
@@ -1627,6 +1616,12 @@ function registerM3AllocationRoutes (router) {
     }, 0)
 
     var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
+
+    // Back on the list, no assign is in flight: an abandoned selection or its
+    // counts must not carry into the next bulk assign.
+    delete req.session.data[PENDING_ASSIGN_KEY]
+    delete req.session.data[KEY_PREFIX + 'custom-counts']
+    delete req.session.data[SESSION_KEYS.PROPOSED]
 
     var successBanner = req.session.data[SESSION_KEYS.SUCCESS_BANNER]
     delete req.session.data[SESSION_KEYS.SUCCESS_BANNER]
@@ -1720,179 +1715,6 @@ function registerM3AllocationRoutes (router) {
     renderTeamLeadCerts(req, res, version + ROUTE_ROOT + '/admin-user/certificates')
   })
 
-  // Hybrid panel variant — same data and actions, "two honest stat rows" panel.
-  router.get(ROUTE_ROOT + '/admin-user/certificates-hybrid-panel', function (req, res) {
-    renderTeamLeadCerts(req, res, version + ROUTE_ROOT + '/admin-user/certificates-hybrid-panel')
-  })
-
-  // ------------------------------------------
-  // GET|POST /allocation/admin-user/export-submissions — CSV of one tab's list
-  // ------------------------------------------
-  //
-  // A tab paginates at 50 rows, so a 266-row Pending list takes six pages to
-  // read. The export is that tab in one file: the submissions the tab holds,
-  // in the order the tab shows them, with the columns the tables carry.
-  //
-  // Two ways in, one builder, so the file cannot differ between them:
-  //   GET   the plain link — the tab's default order (also the no-JS path)
-  //   POST  carries `_row-order`, the orgIds in the order the user has sorted
-  //         the table into. The leading underscore keeps prototype-kit's
-  //         autoStoreData from writing the payload into session data.
-  //
-  // Rows come from buildListPageData — the same call the list page renders
-  // from — so which submissions a tab holds, and their default order, cannot
-  // drift from the screen. No tab means the whole producer-type list.
-  function buildTabExport (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    seedAllocationsIfEmpty(req)
-    var currentUser = req.session.data['currentUser'] || {}
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    allCerts = addAllocationData(allCerts, allocations, getTeamMembers())
-
-    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-    var isCs = producerType === 'compliance-scheme'
-    var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
-    var listData = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
-
-    var TABS = {
-      'not-submitted': { data: listData.notSubmittedTab.data, label: 'Not submitted' },
-      pending: { data: listData.pendingTab.data, label: 'Pending' },
-      accepted: { data: listData.acceptedTab.data, label: 'Accepted' }
-    }
-    var tabId = TABS[req.query.tab] ? req.query.tab : 'all-submissions'
-    var certs
-    var tabLabel
-    if (TABS[tabId]) {
-      certs = TABS[tabId].data
-      tabLabel = TABS[tabId].label
-    } else {
-      // Tab order on screen, so the whole-list file reads top to bottom the
-      // way the tabs do.
-      certs = listData.notSubmittedTab.data
-        .concat(listData.pendingTab.data)
-        .concat(listData.acceptedTab.data)
-      tabLabel = 'All'
-    }
-
-    // The table is sortable client-side, so the order on screen is not always
-    // the order it loaded in. `_row-order` carries what the user is actually
-    // looking at. Anything the payload does not name keeps its default
-    // position at the end rather than being dropped — a stale or partial list
-    // must never silently shrink the file.
-    var rowOrder = String((req.body || {})['_row-order'] || '').split(',')
-      .map(function (id) { return id.trim() })
-      .filter(Boolean)
-    if (rowOrder.length) {
-      var rank = {}
-      rowOrder.forEach(function (id, i) {
-        if (!(id in rank)) rank[id] = i
-      })
-      certs = certs.map(function (cert, i) { return { cert: cert, i: i } })
-        .sort(function (a, b) {
-          var ra = rank[String(a.cert.orgId)]
-          var rb = rank[String(b.cert.orgId)]
-          if (ra === undefined && rb === undefined) return a.i - b.i
-          if (ra === undefined) return 1
-          if (rb === undefined) return -1
-          return ra - rb
-        })
-        .map(function (entry) { return entry.cert })
-    }
-
-    function csvEscape (val) {
-      var str = (val === undefined || val === null) ? '' : String(val)
-      // Prevent CSV formula injection by prefixing dangerous characters
-      if (/^[=+\-@\t\r]/.test(str)) {
-        str = "'" + str
-      }
-      // Always quote and escape internal double quotes
-      return '"' + str.replace(/"/g, '""') + '"'
-    }
-
-    function notSubmitted (cert) {
-      return cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late'
-    }
-
-    // Columns mirror the tab's on-screen table, then the contact details the
-    // regulator needs to chase a producer. Two tab-driven differences, both
-    // taken from the tables: Not submitted has no Date submitted column, and
-    // an accepted case needs no chasing so carries no contacts. Compliance
-    // schemes show Regulation 43 in place of Percentage met.
-    var includeDate = tabId !== 'not-submitted'
-    var includeContacts = tabId !== 'accepted'
-
-    var columns = [
-      { label: 'Organisation name', value: function (c) { return c.orgName } },
-      { label: 'Organisation ID', value: function (c) { return c.orgId } }
-    ]
-    if (isCs) {
-      columns.push({
-        label: 'Regulation 43',
-        // A cert that was never submitted has not declared reg 43 — that is
-        // absent data, not a compliance judgement.
-        value: function (c) {
-          if (notSubmitted(c) || !c.reg43Status) return 'No data'
-          return c.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
-        }
-      })
-    }
-    columns.push({
-      label: 'Recycling obligations',
-      value: function (c) { return c.obligationStatus === 'met' ? 'Met' : 'Not met' }
-    })
-    if (!isCs) {
-      columns.push({ label: 'Percentage met', value: function (c) { return c.obligationPercent + '%' } })
-    }
-    if (includeDate) {
-      columns.push({
-        label: 'Date submitted',
-        value: function (c) {
-          if (c.submissionDate) return formatDisplayDate(c.submissionDate)
-          return notSubmitted(c) ? 'Not applicable' : 'No data'
-        }
-      })
-    }
-    columns.push({
-      label: 'Assigned to',
-      value: function (c) { return c.allocatedToName || 'Unassigned' }
-    })
-    if (includeContacts) {
-      columns.push(
-        { label: 'Contact name', value: function (c) { return (c.contact || {}).name || '' } },
-        { label: 'Contact email', value: function (c) { return (c.contact || {}).email || '' } },
-        { label: 'Contact phone', value: function (c) { return (c.contact || {}).phone || '' } }
-      )
-    }
-
-    // Direct producers certify; compliance schemes give a statement.
-    var docLabel = isCs ? 'statement of compliance' : 'certificate of compliance'
-    var downloadedOn = new Date()
-    var titleDate = downloadedOn.toLocaleDateString('en-GB', {
-      weekday: 'long', day: 'numeric', month: 'long'
-    })
-
-    // A title row above the header, so a file opened away from the service
-    // still says which list it is and when it was taken.
-    var rows = [csvEscape(tabLabel + ' ' + docLabel + ' submissions, ' + titleDate)]
-    rows.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
-    certs.forEach(function (cert) {
-      rows.push(columns.map(function (col) { return csvEscape(col.value(cert)) }).join(','))
-    })
-
-    var pad = function (n) { return String(n).padStart(2, '0') }
-    var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) + '-' + downloadedOn.getFullYear()
-    var filename = COMPLIANCE_YEAR + '-' + (isCs ? 'statements' : 'certificates') +
-      '-of-compliance-' + tabId + '-' + fileDate + '.csv'
-
-    res.setHeader('Content-Type', 'text/csv')
-    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
-    res.send(rows.join('\n'))
-  }
-
-  router.get(ROUTE_ROOT + '/admin-user/export-submissions', buildTabExport)
-  router.post(ROUTE_ROOT + '/admin-user/export-submissions', buildTabExport)
-
   // ------------------------------------------
   // GET /allocation/admin-user/certificate-details
   // ------------------------------------------
@@ -1978,6 +1800,7 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
 
   router.post(ROUTE_ROOT + '/admin-user/assign-to-basic-user', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
     var selected = req.body['selected-orgs']
     if (!selected) selected = []
     if (!Array.isArray(selected)) selected = [selected]
@@ -2001,116 +1824,11 @@ function registerM3AllocationRoutes (router) {
     }
 
     req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType, tab: tab }
+    // A new selection starts bulk assign clean: no counts or split left from an
+    // assign that was abandoned before Confirm.
+    delete req.session.data[KEY_PREFIX + 'custom-counts']
+    delete req.session.data[SESSION_KEYS.PROPOSED]
     res.redirect('/' + version + ROUTE_ROOT + '/distribute-settings?producer-type=' + producerType)
-  })
-
-  // Build the locals object used by both the GET picker and the POST
-  // error-path re-render. Returns null if there's nothing pending.
-  function buildAssignPickerLocals (req) {
-    var pending = req.session.data[PENDING_ASSIGN_KEY]
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) return null
-
-    var members = getTeamMembers(pending.producerType)
-    var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var enrichedCerts = addAllocationData(allCerts, allocations, members)
-    // Workload is everything assigned to the person in this producer type, the
-    // total of their row in Team workload.
-    var typeCerts = enrichedCerts.filter(function (c) { return c.type === pending.producerType })
-
-    var selectedCerts = pending.orgIds
-      .map(function (orgId) { return enrichedCerts.find(function (c) { return c.orgId === orgId }) })
-      .filter(Boolean)
-
-    var workload = getWorkloadBreakdown(typeCerts, allocations, members)
-    var workloadById = {}
-    for (var i = 0; i < workload.length; i++) workloadById[workload[i].id] = workload[i]
-    var radioMembers = members.map(function (m) {
-      var w = workloadById[m.id] || { awaitingReview: 0, totalAllocated: 0 }
-      return {
-        id: m.id,
-        name: m.name,
-        region: m.region || null,
-        awaitingReview: w.totalAllocated,
-        totalAllocated: w.totalAllocated
-      }
-    })
-
-    return {
-      wf: WF,
-      selectedRecords: selectedCerts,
-      selectedCount: selectedCerts.length,
-      members: radioMembers,
-      subNavValue: pending.producerType,
-      cancelHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=' + listTabFrom(pending.tab),
-      confirmUrl: '/' + version + ROUTE_ROOT + '/admin-user/assign-to-basic-user/confirm',
-      version: version
-    }
-  }
-
-  router.get(ROUTE_ROOT + '/admin-user/assign-to-basic-user', function (req, res) {
-    applyPersonaForJourney(req, 'team-lead')
-    var locals = buildAssignPickerLocals(req)
-    if (!locals) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
-    }
-    res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
-  })
-
-  router.post(ROUTE_ROOT + '/admin-user/assign-to-basic-user/confirm', function (req, res) {
-    var pending = req.session.data[PENDING_ASSIGN_KEY]
-    var memberId = req.body['assign-to']
-    if (!pending || !pending.orgIds || pending.orgIds.length === 0) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/assign-to-basic-user')
-    }
-
-    var members = getTeamMembers(pending.producerType)
-    var validMember = !!memberId && members.some(function (m) { return m.id === memberId })
-
-    // Missing or invalid caseworker — re-render the picker with an inline
-    // error rather than silently bouncing back to the GET (which dropped
-    // the user with no feedback before).
-    if (!validMember) {
-      var locals = buildAssignPickerLocals(req)
-      if (!locals) {
-        return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/assign-to-basic-user')
-      }
-      locals.errors = {
-        summary: [{ text: 'Select a basic user', href: '#assign-to' }],
-        assignTo: { text: 'Select a basic user' }
-      }
-      return res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
-    }
-
-    var memberName = memberId
-    for (var i = 0; i < members.length; i++) if (members[i].id === memberId) { memberName = members[i].name; break }
-
-    var byName = (req.session.data['currentUser'] || {}).name
-    var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-
-    // Someone may have taken a chosen case while the picker was open. These
-    // are specific cases, so stop and say so rather than take it from them.
-    var taken = pending.orgIds.filter(function (orgId) { return !!allocations[orgId] })
-    if (taken.length > 0) {
-      req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'already-assigned', count: taken.length }
-      delete req.session.data[PENDING_ASSIGN_KEY]
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=' + listTabFrom(pending.tab))
-    }
-
-    pending.orgIds.forEach(function (orgId) {
-      allocations[orgId] = memberId
-      recordAllocationEvent(req, orgId, byName, memberName)
-    })
-    req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
-
-    req.session.data[SESSION_KEYS.SUCCESS_BANNER] = {
-      type: 'assign',
-      count: pending.orgIds.length,
-      memberName: memberName
-    }
-    delete req.session.data[PENDING_ASSIGN_KEY]
-
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + pending.producerType + '&tab=' + listTabFrom(pending.tab))
   })
 
   // ------------------------------------------
@@ -2397,7 +2115,8 @@ function registerM3AllocationRoutes (router) {
           dateSortKey: '9999-99-99-' + cert.orgName
         }))
       } else if (cert.displayStatus === 'Accepted') {
-        mineCompleted.push(cert)
+        // Completed is what this person decided, added below from reviewedBy,
+        // not whatever the allocation says.
       } else {
         mineActive.push(cert)
       }
@@ -2407,11 +2126,9 @@ function registerM3AllocationRoutes (router) {
     // to the pot (so the cert is no longer allocated). Keyed on reviewedBy, not
     // the live allocation, so they still show here once cancelled. Accepted ones
     // they decided stay too, even once unassigned or passed to someone else.
-    var mineIds = {}
-    mineCerts.forEach(function (c) { mineIds[c.orgId] = true })
     typeFilteredCerts.filter(function (c) {
       if (c.reviewedBy !== currentUser.name) return false
-      return c.reviewStatus === 'Cancelled' || (c.reviewStatus === 'Accepted' && !mineIds[c.orgId])
+      return c.reviewStatus === 'Cancelled' || c.reviewStatus === 'Accepted'
     }).forEach(function (cert) {
       var d = deriveDisplayStatus(cert)
       var iso = toIsoDate(cert.submissionDate)
@@ -2432,7 +2149,10 @@ function registerM3AllocationRoutes (router) {
     // they cancelled stays part of that pile even though its re-submission has
     // returned to the pot: the cancelled record is still theirs (keyed on
     // reviewedBy), so it must keep surfacing in their search.
-    var mineForSearch = filterToMine(typeFilteredCerts, currentUser.id)
+    // Like Completed, an accepted certificate is only theirs if they accepted it.
+    var mineForSearch = filterToMine(typeFilteredCerts, currentUser.id).filter(function (c) {
+      return c.reviewStatus !== 'Accepted' || c.reviewedBy === currentUser.name
+    })
     typeFilteredCerts.forEach(function (c) {
       if ((c.reviewStatus === 'Cancelled' || c.reviewStatus === 'Accepted') && c.reviewedBy === currentUser.name &&
           mineForSearch.indexOf(c) === -1) {
@@ -3308,6 +3028,10 @@ function registerM3AllocationRoutes (router) {
       teamMembers: teamMembers,
       unallocatedCount: unallocated.length,
       unallocatedCerts: unallocated,
+      // The rows selected on the list travel with the form, so Continue uses
+      // the selection this page showed even if the session has moved on.
+      selection: (req.session.data[PENDING_ASSIGN_KEY] || {}).orgIds ? req.session.data[PENDING_ASSIGN_KEY].orgIds.join(',') : '',
+      selectionTab: (req.session.data[PENDING_ASSIGN_KEY] || {}).tab || '',
       statusCaption: statusCaption,
       errors: distributeErrors,
       producerType: producerType,
@@ -3321,6 +3045,17 @@ function registerM3AllocationRoutes (router) {
   // POST /m3/distribute-settings
   // ------------------------------------------
   router.post(ROUTE_ROOT + '/distribute-settings', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
+    // Put back the selection the page was showing: going back to the list in
+    // another step clears it, and Continue must not fall back to the whole pool.
+    var shownSelection = String(req.body['_selection'] || '').split(',').filter(Boolean)
+    if (shownSelection.length) {
+      req.session.data[PENDING_ASSIGN_KEY] = {
+        orgIds: shownSelection,
+        producerType: req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'],
+        tab: req.body['_selection-tab'] || ''
+      }
+    }
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var members = getAssignableMembers(req, producerType)
     // Each count must be blank (0) or a whole number. Anything else is an
@@ -3381,6 +3116,7 @@ function registerM3AllocationRoutes (router) {
   // GET /m3/distribute-review
   // ------------------------------------------
   router.get(ROUTE_ROOT + '/distribute-review', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var members = getAssignableMembers(req, producerType)
 
@@ -3417,6 +3153,7 @@ function registerM3AllocationRoutes (router) {
   // POST /m3/distribute-review
   // ------------------------------------------
   router.post(ROUTE_ROOT + '/distribute-review', function (req, res) {
+    applyPersonaForJourney(req, 'team-lead')
     var proposed = req.session.data[SESSION_KEYS.PROPOSED] || {}
     var producerType = req.session.data[KEY_PREFIX + 'bulk-assign-producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=team'
@@ -3440,6 +3177,11 @@ function registerM3AllocationRoutes (router) {
       recordAllocationEvent(req, p.orgId, byName, memberNameFor(req, p.memberId))
     })
     var count = reconciled.plan.length
+    // Everything went to the admin user themselves: show them Assigned to me.
+    var selfId = (req.session.data['currentUser'] || {}).id
+    if (count > 0 && reconciled.plan.every(function (p) { return p.memberId === selfId })) {
+      listUrl = listUrl.replace('&tab=team', '&tab=mine')
+    }
     req.session.data[SESSION_KEYS.ALLOCATIONS] = existing
     delete req.session.data[SESSION_KEYS.PROPOSED]
     delete req.session.data[KEY_PREFIX + 'custom-counts']
