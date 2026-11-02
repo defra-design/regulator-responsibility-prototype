@@ -914,14 +914,6 @@ const DOCS_TYPE_LABELS = {
 const DOCS_AREAS = {
   caseworking: [
     {
-      title: 'Compliance checks',
-      docs: [
-        'regulator-checklist-direct-registrants',
-        'regulator-checklist-small-direct-registrants',
-        'checklist-cross-analysis'
-      ]
-    },
-    {
       title: 'Single producer view',
       docs: [
         'registration-details-design-options'
@@ -964,6 +956,17 @@ const DOCS_AREAS = {
 const DOCS_STREAMS = {
   'certificates-of-compliance': [
     {
+      title: 'Allocation',
+      docs: [
+        'allocation',
+        'admin-user-allocation-sitemap',
+        'basic-user-allocation-sitemap',
+        'v4-csoc-allocation-scenarios-and-gaps',
+        'v4-csoc-allocation-build-readiness',
+        'COC_TRACKER_TEMPLATE'
+      ]
+    },
+    {
       title: 'MVP',
       // Listed first in the stream, ahead of the type tables
       sections: [
@@ -971,6 +974,7 @@ const DOCS_STREAMS = {
       ],
       docs: [
         'ITERATION_1_REQUIREMENTS',
+        'csoc-list-sorting',
         'csoc-scenarios',
         'current-year-history',
         'cancelled-submissions',
@@ -981,17 +985,6 @@ const DOCS_STREAMS = {
         'reporting-design-options',
         'atos_ur_doc',
         'COC_OVERVIEW'
-      ]
-    },
-    {
-      title: 'Allocation',
-      docs: [
-        'allocation',
-        'admin-user-allocation-sitemap',
-        'basic-user-allocation-sitemap',
-        'v4-csoc-allocation-scenarios-and-gaps',
-        'v4-csoc-allocation-build-readiness',
-        'COC_TRACKER_TEMPLATE'
       ]
     }
   ]
@@ -1010,8 +1003,25 @@ const DOCS_CROSS_TOPICS = [
     docs: [
       'allocation-roles-and-requirements',
       'allocation-panel-design-options',
-      'case-notes-timeline-design-options',
       'allocation-across-processes'
+    ]
+  },
+  {
+    slug: 'case-notes',
+    title: 'Case notes',
+    after: 'allocation',
+    docs: [
+      'case-notes-timeline-design-options'
+    ]
+  },
+  {
+    slug: 'compliance-checks',
+    title: 'Compliance checks',
+    after: 'caseworking',
+    docs: [
+      'regulator-checklist-direct-registrants',
+      'regulator-checklist-small-direct-registrants',
+      'checklist-cross-analysis'
     ]
   }
 ];
