@@ -10,7 +10,7 @@
   "summary": [
    "Allocation on the v4 certificates lists as it stands for the first release: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release\">admin user list</a>, with its tabs by who holds the work, and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
    "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.",
-   "117 scenarios apply to the first release: 114 work and 3 are gaps."
+   "117 scenarios apply to the first release: 116 work and 1 are gaps."
   ],
   "method": [
    "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md, the <a class=\"govuk-link\" href=\"/changes/certificates-list-work-items-only\">first-release change record</a> and the team's recorded decisions.",
@@ -246,18 +246,11 @@
     "state-x-page",
     "journeys"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
    "observed": "Admin details for 100032 (assigned in this session) show no assignee and no assign or unassign controls; the summary list keys are Recycling obligations, Submission status, Submitted on, Organisation type, Organisation ID, Company number, Name on account, Email address, Phone number. Who holds the case is only visible on the list and in search results.",
-   "gap": {
-    "type": "behaviour-missing",
-    "severity": "low",
-    "gap": "Case details do not show who the case is assigned to, so an admin assessing how to allocate has to go back to the list.",
-    "source": "app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-05",
-    "suggestedFix": "Add an \"Assigned to\" row to the details summary (read-only is enough).",
-    "question": "Does the admin need to assign from the details page, or is the list enough?"
-   },
-   "requirementId": "CWM-05"
+   "requirementId": "CWM-05",
+   "notAGap": "Team decision 2 Nov 2026: the case page does not need to show who holds the case for this release. The list's Assigned to column and search show it."
   },
   {
    "id": "CSA-S-012",
@@ -1916,15 +1909,19 @@
    "lenses": [
     "edges"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-me (POST)",
-   "observed": "Assign to me with NOPE123: banner '1 submission assigned to you', no tab count changes, the made-up id is written to the allocations store. Assign (bulk) with only NOPE123 opens distribute-settings as 'All submissions are assigned', which is misleading; NOPE123 alongside a real row is dropped by the pool filter ('1 of 1 left to assign'), so bulk assign is only wrong for the dead-end page.",
-   "gap": {
+   "observed": "Posting only \"NOPE-999\" to Assign to me shows \"Select a submission to assign to you\" and assigns nothing. Posting it with 100032 assigns 100032 only: \"1 submission assigned to you\". Assign with only a fake id shows \"Select a submission to assign to a basic user\".",
+   "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "low",
     "gap": "Assign to me accepts any posted id, so a stale or tampered form reports success for a case that does not exist. Bulk assign with only a bogus id lands on 'All submissions are assigned'.",
     "source": "app/routes/v4/certificates-of-compliance.js lines 2300-2310 (assign-to-me writes without an existence check); 1980-2006 (assign POST checks only that the id is not already assigned)",
     "suggestedFix": "In the build, check each posted id exists and is assignable before writing; count only real assignments in the banner."
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Assign and Assign to me keep only ids that are certificates of the producer type. With none left they show the \"Select a submission\" error."
    }
   },
   {

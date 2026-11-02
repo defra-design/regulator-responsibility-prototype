@@ -86,11 +86,11 @@
           <h1 class="govuk-heading-xl">Allocation build readiness (v4)</h1>
 
           <p class="govuk-body">The first release of allocation on the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a> and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>. The admin list has four tabs, grouped by who holds the work (Unassigned, Assigned to team, Assigned to me and Completed) and shows core case information only. The admin user assigns from the list itself through bulk assign. What changed is in the <a class="govuk-link" href="/changes/certificates-list-work-items-only">change record</a>.</p>
-          <p class="govuk-body">Checked on 2 November 2026, and re-checked the same day after the team settled three decisions and the fixes below were made. The allocation panel, Team workload, assign by count and the single-person picker are the future option, shown with <code>?view=future</code>. They were not reviewed. The <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">allocation scenarios and gaps</a> lists every scenario and its result: 117 scenarios apply to the first release, of which 114 work and 3 are gaps.</p>
+          <p class="govuk-body">Checked on 2 November 2026, and re-checked the same day after the team settled three decisions and the fixes below were made. The allocation panel, Team workload, assign by count and the single-person picker are the future option, shown with <code>?view=future</code>. They were not reviewed. The <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">allocation scenarios and gaps</a> lists every scenario and its result: 117 scenarios apply to the first release, of which 116 work and 1 is a gap.</p>
 
           <section id="verdict">
             <h2 class="govuk-heading-l">Verdict</h2>
-            <p class="govuk-body-l"><strong>Ready for build.</strong> The main journeys work and the counts agree on every screen. No accessibility failure was found at level A or AA. Three low gaps are open, and none of them stops the build.</p>
+            <p class="govuk-body-l"><strong>Ready for build.</strong> The main journeys work and the counts agree on every screen. No accessibility failure was found at level A or AA. One low gap is open: the requirements doc needs updating.</p>
             <p class="govuk-body">Settled by the team on 2 November 2026:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Assigned to team offers Unassign only.</strong> Every row there is held, so it goes back to the pot before anyone else can take it (S134).</li>
@@ -131,7 +131,6 @@
                         <li>Every page returns 200. Assign from the list, bulk assign, Assign to me and Unassign work end to end on both producer types. A basic user's decision moves the case to the admin user's Completed tab with their name.</li>
                         <li>Every action on offer can be carried out. Unassigned offers Assign and Assign to me. Assigned to team and Assigned to me offer Unassign. Completed offers nothing.</li>
                         <li>POSTs redirect with the version prefix, and <code>_unchecked</code> is stripped on every checkbox POST.</li>
-                        <li>Open, low: Assign to me accepts an id that does not exist and reports success (S090).</li>
                       </ul>
                     </td>
                   </tr>
@@ -220,8 +219,6 @@
             </ol>
             <h3 class="govuk-heading-m">Nice to have</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Ignore ids that do not exist on Assign to me (S090).</li>
-              <li>Show who holds the case on the case page (S011).</li>
               <li>Escape the person's name in the bulk assign Change link (<code>distribute-review.njk:34</code>), and point the inline list error at the select-all checkbox with <code>aria-describedby</code> (<code>submissions-tabs.njk:101</code>).</li>
               <li>Move error wording out of the routes and into the templates.</li>
             </ul>

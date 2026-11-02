@@ -68,7 +68,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Allocation on the v4 certificates lists as it stands for the first release: the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a>, with its tabs by who holds the work, and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC scenarios and gaps</a>.</p>
             <p class="govuk-body">Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.</p>
-            <p class="govuk-body">117 scenarios apply to the first release: 114 work and 3 are gaps.</p>
+            <p class="govuk-body">117 scenarios apply to the first release: 116 work and 1 are gaps.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
               <thead class="govuk-table__head">
@@ -84,11 +84,11 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">117</td>
-                  <td class="govuk-table__cell">114</td>
-                  <td class="govuk-table__cell">3</td>
+                  <td class="govuk-table__cell">116</td>
+                  <td class="govuk-table__cell">1</td>
                   <td class="govuk-table__cell">0</td>
                   <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">3</td>
+                  <td class="govuk-table__cell">1</td>
                 </tr>
               </tbody>
             </table>
@@ -105,7 +105,7 @@
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">Of the 3 gaps, 2 are missing behaviour and one needs a decision. Highest severity first.</p>
+            <p class="govuk-body">The one gap needs a decision. Highest severity first.</p>
             <div class="app-scroll">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
@@ -119,21 +119,9 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-011">S011</a></td>
-                  <td class="govuk-table__cell">Case details do not show who the case is assigned to, so an admin assessing how to allocate has to go back to the list.<br><span class="govuk-body-s app-muted">Fix: Add an &quot;Assigned to&quot; row to the details summary (read-only is enough).</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-079">S079</a></td>
                   <td class="govuk-table__cell">Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.<br><span class="govuk-body-s app-muted">Fix: Remove the stale sentence; replace MA/CC with current MON/CWM IDs.</span></td>
                   <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-090">S090</a></td>
-                  <td class="govuk-table__cell">Assign to me accepts any posted id, so a stale or tampered form reports success for a case that does not exist. Bulk assign with only a bogus id lands on 'All submissions are assigned'.<br><span class="govuk-body-s app-muted">Fix: In the build, check each posted id exists and is assignable before writing; count only real assignments in the banner.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
               </tbody>
@@ -147,7 +135,6 @@
             <h2 class="govuk-heading-l">Decisions needed</h2>
             <p class="govuk-body">These need a decision before they can be built.</p>
             <ol class="govuk-list govuk-list--number">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-011">S011</a>: Does the admin need to assign from the details page, or is the list enough?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-079">S079</a>: Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.</li>
             </ol>
           </section>
@@ -158,7 +145,7 @@
             <h2 class="govuk-heading-l">Scenarios</h2>
             <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
             <h3 class="govuk-heading-m" id="j-allocation-panel">Allocation panel</h3>
-            <p class="govuk-body">8 scenarios, 7 working, 4 removed.</p>
+            <p class="govuk-body">8 scenarios, 8 working, 4 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Allocation panel scenarios</caption>
@@ -246,7 +233,7 @@
                   <td class="govuk-table__cell">S011</td>
                   <td class="govuk-table__cell">Admin user sees who holds a case from its details page</td>
                   <td class="govuk-table__cell">CWM-05: &quot;to easily view the details of a submission, that I can assess how to allocate it&quot;</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S011</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-012">
@@ -989,7 +976,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-errors-and-edge-cases">Errors and edge cases</h3>
-            <p class="govuk-body">13 scenarios, 12 working, 1 removed.</p>
+            <p class="govuk-body">13 scenarios, 13 working, 1 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Errors and edge cases scenarios</caption>
@@ -1048,8 +1035,8 @@
                 <tr class="govuk-table__row" id="CSA-S-090">
                   <td class="govuk-table__cell">S090</td>
                   <td class="govuk-table__cell">A row id that does not exist is posted to Assign to me (tampered or stale form).</td>
-                  <td class="govuk-table__cell">Rejected: ids not in the data set are ignored and, if none are left, the nothing-selected error shows. No success banner.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Rejected: ids not in the data set are ignored and, if none are left, the nothing-selected error shows. No success banner.<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: Assign and Assign to me keep only ids that are certificates of the producer type. With none left they show the &quot;Select a submission&quot; error.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S090</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-091">

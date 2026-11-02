@@ -1799,6 +1799,16 @@ function registerM3AllocationRoutes (router) {
   // it since 2 Nov 2026.
   // ------------------------------------------
 
+  // Only ids that are certificates of this producer type: a stale or edited
+  // form must not assign a case that does not exist.
+  function onlyKnownCertificates (req, selected, producerType) {
+    var known = {}
+    enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).forEach(function (c) {
+      if (c.type === producerType) known[String(c.orgId)] = true
+    })
+    return selected.filter(function (orgId) { return known[String(orgId)] })
+  }
+
   router.post(ROUTE_ROOT + '/admin-user/assign-to-basic-user', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     var selected = req.body['selected-orgs']
@@ -1808,6 +1818,7 @@ function registerM3AllocationRoutes (router) {
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var tab = listTabFrom(req.body.tab)
     var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=' + tab
+    selected = onlyKnownCertificates(req, selected, producerType)
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -1990,6 +2001,7 @@ function registerM3AllocationRoutes (router) {
     selected = selected.filter(function (v) { return v && v !== '_unchecked' })
     var producerType = req.body['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
     var listUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=' + listTabFrom(req.body.tab)
+    selected = onlyKnownCertificates(req, selected, producerType)
 
     if (selected.length === 0) {
       req.session.data[SESSION_KEYS.ASSIGN_ERROR] = { action: 'assign-me', problem: 'empty' }
