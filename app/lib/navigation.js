@@ -124,14 +124,17 @@ function buildDocsNavigation (req) {
   // <feature>-build-guide) but is listed under Build guides, so it marks that
   // section rather than Notes and thinking.
   const isBuildGuide = /^\/docs\/[^/]+\/requirements\/[^/]+-build-guide$/.test(path)
+  // The patterns page lives in the docs tree too, but has its own nav item.
+  const isPatterns = within('/docs/design-patterns/patterns')
 
   // The change log replaced Bugs here (15 Oct 2026). It is also reached
   // from the footer, and from the Latest changes on each milestone card.
   return [
     { text: 'Prototype', href: '/', current: path === '/' },
-    { text: 'Notes and thinking', href: '/docs', current: within('/docs') && !isBuildGuide },
+    { text: 'Notes and thinking', href: '/docs', current: within('/docs') && !isBuildGuide && !isPatterns },
     { text: 'Change log', href: '/changes', current: within('/changes') },
-    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide }
+    { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide },
+    { text: 'Patterns', href: '/docs/design-patterns/patterns/patterns', current: isPatterns }
   ]
 }
 
