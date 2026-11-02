@@ -10,7 +10,7 @@
   "summary": [
    "Allocation on the v4 certificates lists as it stands for the first release: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release\">admin user list</a>, with its tabs by who holds the work, and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
    "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.",
-   "117 scenarios apply to the first release: 113 work and 4 are gaps."
+   "117 scenarios apply to the first release: 114 work and 3 are gaps."
   ],
   "method": [
    "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md, the <a class=\"govuk-link\" href=\"/changes/certificates-list-work-items-only\">first-release change record</a> and the team's recorded decisions.",
@@ -2480,15 +2480,7 @@
    "lenses": [
     "rules"
    ],
-   "result": "gap",
-   "gap": {
-    "type": "rule-unclear",
-    "severity": "low",
-    "gap": "The basic user scheme search adds a Recycling obligations column that the basic user scheme list does not show. The code comment says each search matches its own list, but the scheme branch carries an extra column copied from main's search.",
-    "source": "app/lib/v4/allocation-workflows.js:336-340; app/data/changes/certificates-list-work-items-only.json",
-    "suggestedFix": "Drop Recycling obligations from the scheme branch of searchColumnsFor when obligations is set, or add it to the scheme list, so list and search match.",
-    "question": "Should a basic user see Recycling obligations for compliance schemes, on the list as well as search, or on neither?"
-   },
+   "result": "pass",
    "requirementId": "",
    "situation": "Basic user search shows the same figures as the basic user list",
    "preconditions": "Fresh session, basic user, both producer types",
@@ -2496,8 +2488,20 @@
    "expected": "Search results carry the figures the basic list carries: Recycling obligations + Percentage met for direct producers, Regulation 43 for schemes",
    "source": "app/data/changes/certificates-list-work-items-only.json (Search results carry the same columns as the list); app/lib/v4/allocation-workflows.js searchColumnsFor (333-345)",
    "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme&mvp-coc-search=BIFFA%20WASTE",
-   "observed": "Direct producers match: search has Recycling obligations and Percentage met. Compliance schemes do not: search shows Regulation 43 and Recycling obligations (BIFFA WASTE SERVICES LIMITED, Not compliant, Not met), but the scheme list shows Regulation 43 only.",
-   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme&mvp-coc-search=BIFFA%20WASTE"
+   "observed": "The basic user's scheme search shows Organisation name, Organisation ID, Submission status, Regulation 43 and Date submitted, the same content as their scheme list.",
+   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme&mvp-coc-search=BIFFA%20WASTE",
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "The basic user scheme search adds a Recycling obligations column that the basic user scheme list does not show. The code comment says each search matches its own list, but the scheme branch carries an extra column copied from main's search.",
+    "source": "app/lib/v4/allocation-workflows.js:336-340; app/data/changes/certificates-list-work-items-only.json",
+    "suggestedFix": "Drop Recycling obligations from the scheme branch of searchColumnsFor when obligations is set, or add it to the scheme list, so list and search match.",
+    "question": "Should a basic user see Recycling obligations for compliance schemes, on the list as well as search, or on neither?"
+   },
+   "fixed": {
+    "date": "2026-11-02",
+    "how": "Team decision 2 Nov 2026: search shows the same content as the submissions list. The basic user's scheme search drops Recycling obligations and keeps Regulation 43."
+   }
   },
   {
    "id": "CSA-S-119",

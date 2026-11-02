@@ -86,11 +86,11 @@
           <h1 class="govuk-heading-xl">Allocation build readiness (v4)</h1>
 
           <p class="govuk-body">The first release of allocation on the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a> and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>. The admin list has four tabs, grouped by who holds the work (Unassigned, Assigned to team, Assigned to me and Completed) and shows core case information only. The admin user assigns from the list itself through bulk assign. What changed is in the <a class="govuk-link" href="/changes/certificates-list-work-items-only">change record</a>.</p>
-          <p class="govuk-body">Checked on 2 November 2026, and re-checked the same day after the team settled three decisions and the fixes below were made. The allocation panel, Team workload, assign by count and the single-person picker are the future option, shown with <code>?view=future</code>. They were not reviewed. The <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">allocation scenarios and gaps</a> lists every scenario and its result: 117 scenarios apply to the first release, of which 113 work and 4 are gaps.</p>
+          <p class="govuk-body">Checked on 2 November 2026, and re-checked the same day after the team settled three decisions and the fixes below were made. The allocation panel, Team workload, assign by count and the single-person picker are the future option, shown with <code>?view=future</code>. They were not reviewed. The <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">allocation scenarios and gaps</a> lists every scenario and its result: 117 scenarios apply to the first release, of which 114 work and 3 are gaps.</p>
 
           <section id="verdict">
             <h2 class="govuk-heading-l">Verdict</h2>
-            <p class="govuk-body-l"><strong>Ready for build.</strong> The main journeys work and the counts agree on every screen. No accessibility failure was found at level A or AA. Four low gaps are open, and none of them stops the build.</p>
+            <p class="govuk-body-l"><strong>Ready for build.</strong> The main journeys work and the counts agree on every screen. No accessibility failure was found at level A or AA. Three low gaps are open, and none of them stops the build.</p>
             <p class="govuk-body">Settled by the team on 2 November 2026:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Assigned to team offers Unassign only.</strong> Every row there is held, so it goes back to the pot before anyone else can take it (S134).</li>
@@ -243,7 +243,7 @@
                 <tbody class="govuk-table__body">
                   <tr class="govuk-table__row"><td class="govuk-table__cell">A. Scope and decisions</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">What is in and out of the first release is recorded in VERSION.md and the change record. The team settled three decisions on 2 November 2026. The ones still open do not stop the build (see <a class="govuk-link" href="#decisions">decisions needed</a>).</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">C. Who uses it</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">Each user's tabs, columns and actions match the design. A basic user can open and decide any case by its address. This follows the team decision of 21 October: every decision is logged against who made it.</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">E. Content</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">All copy is final, with no placeholders. Bulk assign says "Team member", "case" and "distribute" where the list says "basic user", "submission" and "assign". "5 assigned to you" has no noun. The bulk assign titles say "pEPR case management". The list and search both say "Submission status" (decision, 2 November 2026). The basic user's scheme search shows a column their list does not (S118). The content designer's wording suggestions are theirs to make.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">E. Content</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">All copy is final, with no placeholders. Bulk assign says "Team member", "case" and "distribute" where the list says "basic user", "submission" and "assign". "5 assigned to you" has no noun. The bulk assign titles say "pEPR case management". The list and search both say "Submission status" (decision, 2 November 2026). Search shows the same content as the list (S118). The content designer's wording suggestions are theirs to make.</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">F. Feedback and messages</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">Every action shows a banner and updates the tab counts. No action sends a message.</td></tr>
                   <tr class="govuk-table__row"><td class="govuk-table__cell">G. Cross-cutting</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">Download report (Excel) links to the v3 report route. The live service has only a CSV per tab, so the whole-year report is a new route. Tables scroll in their own pane at 320px.</td></tr>
                 </tbody>
@@ -281,10 +281,7 @@
 
           <section id="decisions">
             <h2 class="govuk-heading-l">Decisions needed</h2>
-            <p class="govuk-body">Settled on 2 November 2026: the list and search both say "Submission status"; a date that will come reads "No data", and one that never applies reads "Not applicable"; wording is the content designer's to change. One question is left, and it does not stop the build:</p>
-            <ol class="govuk-list govuk-list--number">
-              <li><strong>Scheme search column.</strong> The basic user's scheme search shows Recycling obligations, which their scheme list does not. Should it? (S118)</li>
-            </ol>
+            <p class="govuk-body">None. Settled on 2 November 2026: the list and search both say "Submission status", and search shows the same content as the list; a date that will come reads "No data", and one that never applies reads "Not applicable"; wording is the content designer's to change.</p>
           </section>
 
 
