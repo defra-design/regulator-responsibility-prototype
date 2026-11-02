@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-22T13:06:18.229Z",
+  "generatedAt": "2026-11-02T10:41:45.265Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -2004,74 +2004,6 @@
             "subject": "[snapshots] extend auto-snapshot coverage to all v3 CoC folders",
             "isoDate": "2026-05-28T13:05:09+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f1b0305ead83ec4f47152c2634b31f5c64cb898a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): populate features arrays across CoC scenario journeys",
-        "body": "Adds initial feature lists to mvp, dashboard, historical-certificates,\nnotifications and allocation scenario journeys so the new \"Features in\nthis version\" section renders with starter content. Non-mvp entries are\nplaceholders to be replaced with research-backed notes.",
-        "date": "2026-04-23",
-        "isoDate": "2026-04-23T10:57:18+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "6e21791d15be47aa9472a5a2a0bffbabc20862cb",
-            "shortSha": "6e21791",
-            "subject": "feat(v3): populate features arrays across CoC scenario journeys",
-            "isoDate": "2026-04-23T10:57:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e21791d15be47aa9472a5a2a0bffbabc20862cb"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): populate scenario documentation across all CoC features",
-        "body": "Fills in journey scenarios, page titles, purposes and requirements for\ndashboard, allocation, notifications and historical-certificates. Fixes\ninvalid JSON trailing comma in mvp/scenarios.json that was preventing the\nscenario interstitial from loading.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T21:16:38+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "5a2b74f55088f5e41a851b6a258edc357e38eb17",
-            "shortSha": "5a2b74f",
-            "subject": "feat(v3): populate scenario documentation across all CoC features",
-            "isoDate": "2026-04-22T21:16:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a2b74f55088f5e41a851b6a258edc357e38eb17"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor: move scenario panel and page-context card to global includes",
-        "body": "Moves scenario-panel.njk and page-context-card.njk from v3/includes/ to\nthe shared app/views/includes/ directory so they can be reused across all\nversions. Extracts SCSS into a standalone _scenarios.scss partial and\nrenames v3-prefixed class names to version-agnostic equivalents.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T21:16:29+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "32aee5260fb89d5ac9796b825e8cfbe761dfaab0",
-            "shortSha": "32aee52",
-            "subject": "refactor: move scenario panel and page-context card to global includes",
-            "isoDate": "2026-04-22T21:16:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/32aee5260fb89d5ac9796b825e8cfbe761dfaab0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): scenario documentation overlay for CoC journeys",
-        "body": "Inspired by the GDS One Login interactive design documentation pattern.\nSurfaces \"what this prototype covers\" context to service teams and PMs\nwithout cluttering user-testing sessions.\n\nTwo surfaces, both data-driven from one scenarios.json per feature folder:\n\n- Journey-level interstitial at /{feature}/scenario — Defra-green full-width\n  panel shown at the start of each CoC flow, listing the named scenarios,\n  user need, in/out of scope, additional considerations, with a Continue\n  button into the journey. The 5 \"View prototype\" buttons on the home index\n  and each feature's entry link now route through this page first.\n\n- Per-page \"Scenario context\" modal — trigger lives in the phase banner,\n  only renders when the current page has populated content in scenarios.json.\n  Uses the project's existing modal component.\n\nAuthoring:\n\n- scripts/scaffold-scenarios.js walks each CoC feature folder on server\n  boot, adds blank entries for every .njk, flags orphans with\n  _status: page-removed. Never overwrites content.\n- Fresh-read middleware (app/routes/v3/scenarios.js) re-reads each\n  scenarios.json on every request, so edits appear on browser refresh\n  with no restart.\n- /docs/V3_SCENARIOS_EDIT_GUIDE explains the JSON shape, field reference,\n  and common tasks for non-technical editors.\n\nMVP is fully seeded (3 scenarios, 5 page entries). The other four features\n(allocation, dashboard, notifications, historical-certificates) have\njourney-level copy plus auto-scaffolded page stubs.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T20:25:58+01:00",
-        "fileCount": 24,
-        "commits": [
-          {
-            "sha": "7d67b2198bafc7f031b8bffb7c81c6795c87a36e",
-            "shortSha": "7d67b21",
-            "subject": "feat(v3): scenario documentation overlay for CoC journeys",
-            "isoDate": "2026-04-22T20:25:58+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d67b2198bafc7f031b8bffb7c81c6795c87a36e"
           }
         ]
       }
@@ -4119,74 +4051,6 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f1b0305ead83ec4f47152c2634b31f5c64cb898a"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): populate features arrays across CoC scenario journeys",
-        "body": "Adds initial feature lists to mvp, dashboard, historical-certificates,\nnotifications and allocation scenario journeys so the new \"Features in\nthis version\" section renders with starter content. Non-mvp entries are\nplaceholders to be replaced with research-backed notes.",
-        "date": "2026-04-23",
-        "isoDate": "2026-04-23T10:57:18+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "6e21791d15be47aa9472a5a2a0bffbabc20862cb",
-            "shortSha": "6e21791",
-            "subject": "feat(v3): populate features arrays across CoC scenario journeys",
-            "isoDate": "2026-04-23T10:57:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e21791d15be47aa9472a5a2a0bffbabc20862cb"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): populate scenario documentation across all CoC features",
-        "body": "Fills in journey scenarios, page titles, purposes and requirements for\ndashboard, allocation, notifications and historical-certificates. Fixes\ninvalid JSON trailing comma in mvp/scenarios.json that was preventing the\nscenario interstitial from loading.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T21:16:38+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "5a2b74f55088f5e41a851b6a258edc357e38eb17",
-            "shortSha": "5a2b74f",
-            "subject": "feat(v3): populate scenario documentation across all CoC features",
-            "isoDate": "2026-04-22T21:16:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a2b74f55088f5e41a851b6a258edc357e38eb17"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor: move scenario panel and page-context card to global includes",
-        "body": "Moves scenario-panel.njk and page-context-card.njk from v3/includes/ to\nthe shared app/views/includes/ directory so they can be reused across all\nversions. Extracts SCSS into a standalone _scenarios.scss partial and\nrenames v3-prefixed class names to version-agnostic equivalents.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T21:16:29+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "32aee5260fb89d5ac9796b825e8cfbe761dfaab0",
-            "shortSha": "32aee52",
-            "subject": "refactor: move scenario panel and page-context card to global includes",
-            "isoDate": "2026-04-22T21:16:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/32aee5260fb89d5ac9796b825e8cfbe761dfaab0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): scenario documentation overlay for CoC journeys",
-        "body": "Inspired by the GDS One Login interactive design documentation pattern.\nSurfaces \"what this prototype covers\" context to service teams and PMs\nwithout cluttering user-testing sessions.\n\nTwo surfaces, both data-driven from one scenarios.json per feature folder:\n\n- Journey-level interstitial at /{feature}/scenario — Defra-green full-width\n  panel shown at the start of each CoC flow, listing the named scenarios,\n  user need, in/out of scope, additional considerations, with a Continue\n  button into the journey. The 5 \"View prototype\" buttons on the home index\n  and each feature's entry link now route through this page first.\n\n- Per-page \"Scenario context\" modal — trigger lives in the phase banner,\n  only renders when the current page has populated content in scenarios.json.\n  Uses the project's existing modal component.\n\nAuthoring:\n\n- scripts/scaffold-scenarios.js walks each CoC feature folder on server\n  boot, adds blank entries for every .njk, flags orphans with\n  _status: page-removed. Never overwrites content.\n- Fresh-read middleware (app/routes/v3/scenarios.js) re-reads each\n  scenarios.json on every request, so edits appear on browser refresh\n  with no restart.\n- /docs/V3_SCENARIOS_EDIT_GUIDE explains the JSON shape, field reference,\n  and common tasks for non-technical editors.\n\nMVP is fully seeded (3 scenarios, 5 page entries). The other four features\n(allocation, dashboard, notifications, historical-certificates) have\njourney-level copy plus auto-scaffolded page stubs.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T20:25:58+01:00",
-        "fileCount": 24,
-        "commits": [
-          {
-            "sha": "7d67b2198bafc7f031b8bffb7c81c6795c87a36e",
-            "shortSha": "7d67b21",
-            "subject": "feat(v3): scenario documentation overlay for CoC journeys",
-            "isoDate": "2026-04-22T20:25:58+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d67b2198bafc7f031b8bffb7c81c6795c87a36e"
-          }
-        ]
       }
     ],
     "caseworking-historical-certificates": [
@@ -4443,108 +4307,6 @@
             "subject": "[workspace] Phase 0: rename mvp/ → main/ as the source of truth",
             "isoDate": "2026-05-28T13:29:21+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f1c94e9b0b1a76c8c11b9771cf440a96dcad7bda"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "chore(v3 historical-certificates): add folder snapshot — 2026-04-28",
-        "body": "Captures the multi-year compliance history journey: search → org view → certificate detail. Surfaces in the variants modal under \"Page iterations\".",
-        "date": "2026-04-28",
-        "isoDate": "2026-04-28T16:41:40+01:00",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "071d74f95f54dfce10ccbad872fc501452367018",
-            "shortSha": "071d74f",
-            "subject": "chore(v3 historical-certificates): add folder snapshot — 2026-04-28",
-            "isoDate": "2026-04-28T16:41:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/071d74f95f54dfce10ccbad872fc501452367018"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3): point historical Continue button at historical regulator index",
-        "body": "The historical-certificates scenario journey now lands on the historical\nregulator index so the regulator can search past years or jump into the\ncurrent year — instead of dumping them straight into the MVP review list.",
-        "date": "2026-04-27",
-        "isoDate": "2026-04-27T15:39:49+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "4e3521fea00b244cc410efb12fd3ebafc0bd112a",
-            "shortSha": "4e3521f",
-            "subject": "fix(v3): point historical Continue button at historical regulator index",
-            "isoDate": "2026-04-27T15:39:49+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4e3521fea00b244cc410efb12fd3ebafc0bd112a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): populate features arrays across CoC scenario journeys",
-        "body": "Adds initial feature lists to mvp, dashboard, historical-certificates,\nnotifications and allocation scenario journeys so the new \"Features in\nthis version\" section renders with starter content. Non-mvp entries are\nplaceholders to be replaced with research-backed notes.",
-        "date": "2026-04-23",
-        "isoDate": "2026-04-23T10:57:18+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "6e21791d15be47aa9472a5a2a0bffbabc20862cb",
-            "shortSha": "6e21791",
-            "subject": "feat(v3): populate features arrays across CoC scenario journeys",
-            "isoDate": "2026-04-23T10:57:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6e21791d15be47aa9472a5a2a0bffbabc20862cb"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): populate scenario documentation across all CoC features",
-        "body": "Fills in journey scenarios, page titles, purposes and requirements for\ndashboard, allocation, notifications and historical-certificates. Fixes\ninvalid JSON trailing comma in mvp/scenarios.json that was preventing the\nscenario interstitial from loading.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T21:16:38+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "5a2b74f55088f5e41a851b6a258edc357e38eb17",
-            "shortSha": "5a2b74f",
-            "subject": "feat(v3): populate scenario documentation across all CoC features",
-            "isoDate": "2026-04-22T21:16:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a2b74f55088f5e41a851b6a258edc357e38eb17"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor: move scenario panel and page-context card to global includes",
-        "body": "Moves scenario-panel.njk and page-context-card.njk from v3/includes/ to\nthe shared app/views/includes/ directory so they can be reused across all\nversions. Extracts SCSS into a standalone _scenarios.scss partial and\nrenames v3-prefixed class names to version-agnostic equivalents.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T21:16:29+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "32aee5260fb89d5ac9796b825e8cfbe761dfaab0",
-            "shortSha": "32aee52",
-            "subject": "refactor: move scenario panel and page-context card to global includes",
-            "isoDate": "2026-04-22T21:16:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/32aee5260fb89d5ac9796b825e8cfbe761dfaab0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v3): scenario documentation overlay for CoC journeys",
-        "body": "Inspired by the GDS One Login interactive design documentation pattern.\nSurfaces \"what this prototype covers\" context to service teams and PMs\nwithout cluttering user-testing sessions.\n\nTwo surfaces, both data-driven from one scenarios.json per feature folder:\n\n- Journey-level interstitial at /{feature}/scenario — Defra-green full-width\n  panel shown at the start of each CoC flow, listing the named scenarios,\n  user need, in/out of scope, additional considerations, with a Continue\n  button into the journey. The 5 \"View prototype\" buttons on the home index\n  and each feature's entry link now route through this page first.\n\n- Per-page \"Scenario context\" modal — trigger lives in the phase banner,\n  only renders when the current page has populated content in scenarios.json.\n  Uses the project's existing modal component.\n\nAuthoring:\n\n- scripts/scaffold-scenarios.js walks each CoC feature folder on server\n  boot, adds blank entries for every .njk, flags orphans with\n  _status: page-removed. Never overwrites content.\n- Fresh-read middleware (app/routes/v3/scenarios.js) re-reads each\n  scenarios.json on every request, so edits appear on browser refresh\n  with no restart.\n- /docs/V3_SCENARIOS_EDIT_GUIDE explains the JSON shape, field reference,\n  and common tasks for non-technical editors.\n\nMVP is fully seeded (3 scenarios, 5 page entries). The other four features\n(allocation, dashboard, notifications, historical-certificates) have\njourney-level copy plus auto-scaffolded page stubs.",
-        "date": "2026-04-22",
-        "isoDate": "2026-04-22T20:25:58+01:00",
-        "fileCount": 24,
-        "commits": [
-          {
-            "sha": "7d67b2198bafc7f031b8bffb7c81c6795c87a36e",
-            "shortSha": "7d67b21",
-            "subject": "feat(v3): scenario documentation overlay for CoC journeys",
-            "isoDate": "2026-04-22T20:25:58+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d67b2198bafc7f031b8bffb7c81c6795c87a36e"
           }
         ]
       }
@@ -5846,6 +5608,157 @@
     ],
     "cdp-migration-option-2-1": [
       {
+        "slug": "certificates-list-work-items-only",
+        "title": "feat(v4): admin user's certificates search results match the list",
+        "body": "Why the admin's search showed Recycling obligations, Percentage met and\nRegulation 43 after the list had dropped them, so a search read\ndifferently from the table it sits above. The basic user's search keeps\nthose figures, as their list does.",
+        "date": "2026-11-02",
+        "isoDate": "2026-11-02T10:36:17Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "26cb8f7957b08bffeb76b49997bba09480b4b8d3",
+            "shortSha": "26cb8f7",
+            "subject": "feat(v4): admin user's certificates search results match the list",
+            "isoDate": "2026-11-02T10:36:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/26cb8f7957b08bffeb76b49997bba09480b4b8d3"
+          },
+          {
+            "sha": "1ed3add0250c4d40b4d69f957c715b875195eb1d",
+            "shortSha": "1ed3add",
+            "subject": "feat(v4): drop Regulation 43 from the admin user's compliance-scheme list",
+            "isoDate": "2026-11-02T10:30:54Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1ed3add0250c4d40b4d69f957c715b875195eb1d"
+          },
+          {
+            "sha": "020b80e464188c347fea655fc3873196499fb4ea",
+            "shortSha": "020b80e",
+            "subject": "feat(v4): Status column on the certificates Unassigned tab",
+            "isoDate": "2026-10-23T14:45:28+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/020b80e464188c347fea655fc3873196499fb4ea"
+          },
+          {
+            "sha": "8ee48633c800bd8fe549a508d2a9fa6c21547ca3",
+            "shortSha": "8ee4863",
+            "subject": "feat(v4): Status column on the certificates Assigned to team tab",
+            "isoDate": "2026-10-23T14:45:15+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8ee48633c800bd8fe549a508d2a9fa6c21547ca3"
+          },
+          {
+            "sha": "e0a70bf1e68a9e24a9ad8ea1b0cc2614bfe81563",
+            "shortSha": "e0a70bf",
+            "subject": "feat(v4): certificates list tabs by who holds the work",
+            "isoDate": "2026-10-23T14:43:25+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e0a70bf1e68a9e24a9ad8ea1b0cc2614bfe81563"
+          },
+          {
+            "sha": "393257721844d060195c636461a0d388b41bcd1e",
+            "shortSha": "3932577",
+            "subject": "feat(v4): drop Not submitted from the certificates Team workload table",
+            "isoDate": "2026-10-23T14:35:04+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/393257721844d060195c636461a0d388b41bcd1e"
+          },
+          {
+            "sha": "3e832af4df875405227d8f07be2288e28b10fc4d",
+            "shortSha": "3e832af",
+            "subject": "feat(v4): accepted certificates stay assigned to whoever accepted them",
+            "isoDate": "2026-10-23T14:35:03+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3e832af4df875405227d8f07be2288e28b10fc4d"
+          },
+          {
+            "sha": "cd9d2c59c6e81dfe931dc09af88624a6e1c377b9",
+            "shortSha": "cd9d2c5",
+            "subject": "feat(v4): certificates list shows only the work that comes in",
+            "isoDate": "2026-10-23T12:10:41+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cd9d2c59c6e81dfe931dc09af88624a6e1c377b9"
+          }
+        ]
+      },
+      {
+        "slug": "basic-user-certificates-list-restored",
+        "title": "feat(v4): basic user's certificates list keeps main's columns and download",
+        "body": "Why the admin list was reshaped to allocate from, and the basic user's\nown-work list followed it by sharing the column set. The basic user\nreviews, so their direct-producer list gets Recycling obligations and\nPercentage met back, as main shows them; the compliance-scheme list stays\nas it is. The Download report (Excel) button now sits above both roles'\nlists instead of the admin's only.",
+        "date": "2026-11-02",
+        "isoDate": "2026-11-02T10:27:10Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "d02d1be59f0ea3f0b87e3023dbc60f48443b9cd2",
+            "shortSha": "d02d1be",
+            "subject": "feat(v4): basic user's certificates list keeps main's columns and download",
+            "isoDate": "2026-11-02T10:27:10Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d02d1be59f0ea3f0b87e3023dbc60f48443b9cd2"
+          }
+        ]
+      },
+      {
+        "slug": "no-assign-from-not-submitted-tab",
+        "title": "feat(v4): no assign actions on the certificates Not submitted tab",
+        "body": "Why nothing has arrived to work on, so the admin user should not be\nassigning those rows from the list. The tab keeps its rows and sort;\nit loses the checkboxes and the Assign, Assign to me and Unassign\nbuttons. Done as a readOnly flag on the tab config so the shared tabs\ncomponent stays one definition for every workflow.",
+        "date": "2026-10-23",
+        "isoDate": "2026-10-23T11:59:32+01:00",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "a5ae5171d2413364136851437c94dd9c9ce9d1fb",
+            "shortSha": "a5ae517",
+            "subject": "feat(v4): no assign actions on the certificates Not submitted tab",
+            "isoDate": "2026-10-23T11:59:32+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a5ae5171d2413364136851437c94dd9c9ce9d1fb"
+          }
+        ]
+      },
+      {
+        "slug": "remove-v4-organisation-details",
+        "title": "feat(v4): remove organisation details submissions",
+        "body": "Why regulators no longer review organisation details submissions and the\nv4 journey never had a dataset, so it only confused readers of the\ncomponent audit. The organisation page under Manage organisation keeps\nits organisation-details name; it is a different thing.",
+        "date": "2026-10-23",
+        "isoDate": "2026-10-23T09:46:30+01:00",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "b1fedf5d31ccc404cc581bb6afd204dafd16fab9",
+            "shortSha": "b1fedf5",
+            "subject": "feat(v4): remove organisation details submissions",
+            "isoDate": "2026-10-23T09:46:30+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b1fedf5d31ccc404cc581bb6afd204dafd16fab9"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(v4): rename .v3-* class prefixes to .v4-* in the v4 Sass and templates",
+        "body": "Why _v4.scss was copied from _v3.scss and kept the .v3-* names, so every v4\nrule read as .v4 .v3-foo. v4 is independent of v3, so its classes now carry\ntheir own prefix. The shared application.js hooks (select-all, live search,\nnote truncation) match both prefixes, so v3 is untouched.\n\nVerified: compiled CSS and the <main> of 153 v4 pages are byte-identical\nbefore and after once v4- is normalised back to v3-.",
+        "date": "2026-10-23",
+        "isoDate": "2026-10-23T09:29:56+01:00",
+        "fileCount": 20,
+        "commits": [
+          {
+            "sha": "eb29a477d68e05f2d61de30d23c99e74c81b1331",
+            "shortSha": "eb29a47",
+            "subject": "refactor(v4): rename .v3-* class prefixes to .v4-* in the v4 Sass and templates",
+            "isoDate": "2026-10-23T09:29:56+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/eb29a477d68e05f2d61de30d23c99e74c81b1331"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): CSoC's Submission history, with case notes, on registration and packaging data",
+        "body": "Why the allocation requirements count case notes and the case's activity\nas met for certificates, but registration and packaging data had no way to\nadd a note.\n\n- The Activity section becomes CSoC's Submission history component on both\n  details pages: every submission and decision with who took it and when,\n  plus an \"Add a note\" form, newest first. A blank note shows \"Enter a\n  note\" at the top and by the field, as on CSoC.\n- Notes are shared by an original and its re-submissions, as the activity\n  is; packaging data notes are per submission.\n- The card listing a producer's other submissions is renamed \"Previous\n  submissions\", so the page does not carry two \"Submission history\"\n  headings.\n- Side by sides, the re-submissions doc and the submission history change\n  record (screenshots retaken) updated to match.",
+        "date": "2026-10-22",
+        "isoDate": "2026-10-22T14:06:51+01:00",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "b16eb55b5d2812ecda2a1d7aad385447414bd83e",
+            "shortSha": "b16eb55",
+            "subject": "feat(v4): CSoC's Submission history, with case notes, on registration and packaging data",
+            "isoDate": "2026-10-22T14:06:51+01:00",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b16eb55b5d2812ecda2a1d7aad385447414bd83e"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "fix(v4): drop the packaging data \"last 6 months\" line; basic users never self-assign",
         "body": "Why regulators named the live service's \"actioned submissions for the last\n6 months\" line, and the cut-off behind it, as out of date and a pain, and\nthis list holds every submission. The line is removed from the packaging\ndata list; the heading keeps the same space above the search.\n\nAlso records, in CLAUDE.md, that basic users never assign themselves work\nor browse unassigned submissions: only the admin user allocates. The\npackaging side by side flags on both now meet.",
@@ -6278,115 +6191,6 @@
             "subject": "feat(v4): regulator index option D, a task dashboard",
             "isoDate": "2026-10-20T16:31:43+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c64a802aa58d0c80e3630dbcbb9807efdaaf4c43"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(cdp): RPD regulators' pain points replace the register data analysis",
-        "body": "The register of producers analysis was the wrong source. The reference for\nv4 CDP work is the consolidated pain points spreadsheet: 45 pain points from\nthe as is review, research round 1 and the baseline survey, reproduced as\nwritten and grouped by their matched user need. The register CSV goes too.",
-        "date": "2026-10-20",
-        "isoDate": "2026-10-20T16:20:27+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "bdc6518cf47f7100274d522812c62e3dfaf48abc",
-            "shortSha": "bdc6518",
-            "subject": "docs(cdp): RPD regulators' pain points replace the register data analysis",
-            "isoDate": "2026-10-20T16:20:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bdc6518cf47f7100274d522812c62e3dfaf48abc"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(cdp): data pain points from the 16 October 2026 register of producers",
-        "body": "Why the CDP move in v4 needs to design for the data the current service\naccepts unchecked: free-text country, regulator only in the registration\nnumber, unvalidated yes/no and postcodes, missing or shared Companies House\nnumbers, and groups of over a thousand rows.\n\n- Research doc listed under CDP move & improve, Option 2.1\n- Register CSV kept beside the March one as the source\n- v4 VERSION.md points builders at it",
-        "date": "2026-10-20",
-        "isoDate": "2026-10-20T14:41:51+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "9c72e236bc3eab1fc72df2964343bab207525566",
-            "shortSha": "9c72e23",
-            "subject": "docs(cdp): data pain points from the 16 October 2026 register of producers",
-            "isoDate": "2026-10-20T14:41:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c72e236bc3eab1fc72df2964343bab207525566"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): port the CSoC scenarios audit fixes to v4 certificates",
-        "body": "Why the v3 gap fixes from the scenarios audit never reached v4's own\ncertificate routes and includes.\n\n- Accept and cancel guarded by status; no double decisions from Back\n- Cancel reason held per producer; check page needs a reason\n- Cancel stays on Pending and Accepted after the deadline\n- Schemes record \"Compliance scheme requested to cancel\"\n- Missing company number shows \"No data\"; \"(opens in new tab)\" visible\n- Unknown ?tab= opens Pending; admin back link keeps producer type and tab\n- Bad previous-year links return to the v4 journey\n- One registerDecisionRoutes replaces four accept/cancel copies",
-        "date": "2026-10-20",
-        "isoDate": "2026-10-20T14:27:43+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "3c3a2cacdbeeafd6e213ba957e1a885ba64971b9",
-            "shortSha": "3c3a2ca",
-            "subject": "fix(v4): port the CSoC scenarios audit fixes to v4 certificates",
-            "isoDate": "2026-10-20T14:27:43+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3c3a2cacdbeeafd6e213ba957e1a885ba64971b9"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style(v4): grey border round allocation and search panels",
-        "body": "Why the grey containers didn't stand out from the page.",
-        "date": "2026-10-20",
-        "isoDate": "2026-10-20T14:27:42+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "010fc3cce85c3b349807aae92a509cb0b07a0381",
-            "shortSha": "010fc3c",
-            "subject": "style(v4): grey border round allocation and search panels",
-            "isoDate": "2026-10-20T14:27:42+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/010fc3cce85c3b349807aae92a509cb0b07a0381"
-          }
-        ]
-      },
-      {
-        "slug": "manage-approved-delegated-people-one-place",
-        "title": "feat(v4): clearer remove and nominate journey on approved and delegated people",
-        "body": "Why regulators couldn't see how to nominate or remove approved people: the\nonly search looked like a filter for the application tabs.\n\n- Grey section \"Remove or nominate an approved or delegated person\" with\n  intro and organisation search; results link to the organisation page\n- Second section headed \"Applications\"; Type column renamed Applications,\n  new Type column shows New (enrolling) or Change (already registered)\n- \"Date submitted\" column, as on the other processes\n- Enrolment team is 4 basic users, 30 pending applications, every one\n  assigned in batches of 10 (teamSize and seedBatch allocation options)",
-        "date": "2026-10-20",
-        "isoDate": "2026-10-20T14:27:41+01:00",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "bfa2b2b653cec54fa35884b5985e52b783bcf0b4",
-            "shortSha": "bfa2b2b",
-            "subject": "feat(v4): clearer remove and nominate journey on approved and delegated people",
-            "isoDate": "2026-10-20T14:27:41+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bfa2b2b653cec54fa35884b5985e52b783bcf0b4"
-          },
-          {
-            "sha": "4cb8395a5f5ad20db2af5c600ae4a51d3d52a2e1",
-            "shortSha": "4cb8395",
-            "subject": "feat(v4): one place to manage approved and delegated people",
-            "isoDate": "2026-10-19T16:50:20+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4cb8395a5f5ad20db2af5c600ae4a51d3d52a2e1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): open the admin certificates list at the top of the page",
-        "body": "Why links carried #pending, so the browser jumped down to the tab panel.\n?tab=pending opens the same tab without scrolling, as v3 did on 14 Oct.",
-        "date": "2026-10-19",
-        "isoDate": "2026-10-19T14:25:17+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "4ec1df11542d802ebc73e4e7264f50854f00b831",
-            "shortSha": "4ec1df1",
-            "subject": "fix(v4): open the admin certificates list at the top of the page",
-            "isoDate": "2026-10-19T14:25:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4ec1df11542d802ebc73e4e7264f50854f00b831"
           }
         ]
       }
