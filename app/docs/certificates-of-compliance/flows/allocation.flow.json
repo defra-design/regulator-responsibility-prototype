@@ -1,285 +1,364 @@
 {
   "title": "CSoC allocation: user flows",
-  "description": "High-level allocation userflows: assigning cases to a basic user, assigning to yourself, unassigning, a basic user working and cancelling a case, and an admin user finding a cancelled submission through search — mapped to the agreed TL and CW requirements.",
+  "description": "First release of allocation on the v4 certificates and statements of compliance list: assigning from the list, assigning to yourself, unassigning, searching, and basic users working their own cases.",
   "topic": "certificates-of-compliance",
   "slug": "allocation",
-  "date": "2026-07-20",
+  "date": "2026-11-02",
+  "tileWidth": 550,
   "scenarios": [
     {
-      "name": "Assign cases to a basic user",
-      "description": "Admin user selects unassigned pending cases and allocates them to a basic user (TL-01, TL-02, TL-05, TL-06, TL-07).",
+      "group": "Admin user",
+      "name": "Assign submissions to basic users",
+      "description": "Select rows on Unassigned, set how many each basic user gets, check and confirm (TL-06, TL-07, TL-09).",
       "steps": [
         {
-          "id": "admin-list",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "All cases",
-          "note": "Two unassigned pending cases selected",
+          "id": "a-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "label": "Unassigned",
           "setup": [
             {
-              "check": "#select-101986-pending"
+              "check": "#select-100032-unassigned"
             },
             {
-              "check": "#select-111491-pending"
+              "check": "#select-111491-unassigned"
+            },
+            {
+              "check": "#select-100844-unassigned"
             }
           ],
           "next": [
             {
-              "click": "main button:text-is(\"Assign\")",
-              "to": "picker",
+              "click": "role=button[name=\"Assign selected unassigned submissions\"]",
+              "to": "a-counts",
               "label": "Assign"
-            }
-          ]
-        },
-        {
-          "id": "picker",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/assign-to-basic-user",
-          "label": "Choose a basic user",
-          "note": "Current caseload shown for each basic user",
-          "setup": [
-            {
-              "check": "input[name=\"assign-to\"]"
             }
           ],
-          "next": [
-            {
-              "click": "button:has-text(\"Confirm\")",
-              "to": "admin-list-assigned",
-              "label": "Confirm"
-            }
-          ]
+          "maxHeight": 1300
         },
         {
-          "id": "admin-list-assigned",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "Cases assigned",
-          "note": "Success banner, cases now show the basic user"
-        }
-      ]
-    },
-    {
-      "name": "Assign cases to multiple basic users",
-      "description": "Admin user assigns a batch from the pending submissions pool, sharing cases across several basic users (TL-05, TL-09).",
-      "steps": [
-        {
-          "id": "bulk-list",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "All cases",
-          "note": "Pending submissions panel shows the unassigned pool",
-          "next": [
-            {
-              "click": "main a[href*=\"distribute-settings\"]",
-              "to": "bulk-settings",
-              "label": "Assign"
-            }
-          ]
-        },
-        {
-          "id": "bulk-settings",
-          "url": "/v3/certificates-of-compliance/allocation/distribute-settings",
-          "label": "Assign pending submissions",
-          "note": "Number of cases entered for three basic users",
+          "id": "a-counts",
+          "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+          "label": "Set how many each basic user gets",
           "setup": [
             {
               "fill": [
-                ":nth-match(input[name^='count-'], 1)",
-                "4"
+                "#count-cs-cw-02",
+                "2"
               ]
             },
             {
               "fill": [
-                ":nth-match(input[name^='count-'], 2)",
-                "4"
-              ]
-            },
-            {
-              "fill": [
-                ":nth-match(input[name^='count-'], 3)",
-                "4"
+                "#count-cs-cw-03",
+                "1"
               ]
             }
           ],
           "next": [
             {
               "click": "main button:has-text(\"Continue\")",
-              "to": "bulk-review",
+              "to": "a-review",
               "label": "Continue"
             }
           ]
         },
         {
-          "id": "bulk-review",
-          "url": "/v3/certificates-of-compliance/allocation/distribute-review",
-          "label": "Review before assigning",
-          "note": "Cases to be assigned per team member",
+          "id": "a-review",
+          "url": "/v4/certificates-of-compliance/distribute-review",
+          "label": "Check the split",
           "next": [
             {
               "click": "main button:has-text(\"Confirm\")",
-              "to": "bulk-assigned",
+              "to": "a-done",
               "label": "Confirm"
             }
           ]
         },
         {
-          "id": "bulk-assigned",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "Cases assigned across the team",
-          "note": "Success banner, team workload updated"
+          "id": "a-done",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
+          "label": "Assigned to team, with a banner",
+          "maxHeight": 1300
         }
       ]
     },
     {
-      "name": "Assign a case to yourself",
-      "description": "Admin user steps in to support the team by taking a case (TL-12).",
+      "group": "Admin user",
+      "name": "Change the numbers before confirming",
+      "description": "Go back from the review to change how many each basic user gets.",
       "steps": [
         {
-          "id": "self-list",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "All cases",
-          "note": "One unassigned pending case selected",
+          "id": "c-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "label": "Unassigned",
           "setup": [
             {
-              "check": "#select-100844-pending"
+              "check": "#select-100032-unassigned"
+            },
+            {
+              "check": "#select-111491-unassigned"
             }
           ],
           "next": [
             {
-              "click": "main button:text-is(\"Assign to me\")",
-              "to": "self-assigned",
+              "click": "role=button[name=\"Assign selected unassigned submissions\"]",
+              "to": "c-counts",
+              "label": "Assign"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "c-counts",
+          "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+          "label": "Set how many each basic user gets",
+          "setup": [
+            {
+              "fill": [
+                "#count-cs-cw-02",
+                "2"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "c-review",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "c-review",
+          "url": "/v4/certificates-of-compliance/distribute-review",
+          "label": "Check the split",
+          "next": [
+            {
+              "click": "main a:has-text(\"Change\")",
+              "to": "c-again",
+              "label": "Change"
+            }
+          ]
+        },
+        {
+          "id": "c-again",
+          "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+          "label": "Numbers kept, ready to change"
+        }
+      ]
+    },
+    {
+      "group": "Admin user",
+      "name": "Assign a submission to yourself",
+      "description": "Assign a submission from Unassigned to yourself (TL-12).",
+      "steps": [
+        {
+          "id": "s-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "label": "Unassigned",
+          "setup": [
+            {
+              "check": "#select-100639-unassigned"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Assign selected unassigned submissions to me\"]",
+              "to": "s-done",
               "label": "Assign to me"
             }
-          ]
+          ],
+          "maxHeight": 1300
         },
         {
-          "id": "self-assigned",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "Case assigned to you",
-          "note": "Success banner, case counted under Assigned to me"
+          "id": "s-done",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
+          "label": "Assigned to you, with a banner",
+          "maxHeight": 1300
         }
       ]
     },
     {
-      "name": "Unassign a case",
-      "description": "Admin user removes an allocation so the case can be reassigned or rebalanced (TL-08).",
+      "group": "Admin user",
+      "name": "Unassign a submission",
+      "description": "Return a submission held by a basic user to Unassigned. On Assigned to team, Unassign is the only action (TL-08).",
       "steps": [
         {
-          "id": "unassign-list",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "All cases",
-          "note": "An assigned case selected on the Assigned to me tab",
+          "id": "u-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=team",
+          "label": "Assigned to team",
           "setup": [
             {
-              "check": "#select-100639-pending"
-            },
-            {
-              "click": "main button:text-is(\"Assign to me\")"
-            },
-            {
-              "goto": "/v3/certificates-of-compliance/allocation/admin-user/certificates"
-            },
-            {
-              "click": "a[href=\"#mine\"]"
-            },
-            {
-              "check": "#select-100639-mine"
+              "check": "#team tbody input[type=checkbox]"
             }
           ],
           "next": [
             {
-              "click": "main button:text-is(\"Unassign\")",
-              "to": "unassigned",
+              "click": "role=button[name=\"Unassign selected submissions assigned to the team\"]",
+              "to": "u-done",
               "label": "Unassign"
             }
-          ]
+          ],
+          "maxHeight": 1300
         },
         {
-          "id": "unassigned",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "Case unassigned",
-          "note": "Success banner, case back in the unassigned pool"
+          "id": "u-done",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
+          "label": "Unassigned, with a banner",
+          "maxHeight": 1300
         }
       ]
     },
     {
-      "name": "Basic user works their caseload",
-      "description": "Basic user opens a case from their queue and adds a timestamped case note (CW-01, CW-02, CW-04).",
+      "group": "Admin user",
+      "name": "Assign with nothing selected",
+      "description": "Select Assign with no rows selected.",
       "steps": [
         {
-          "id": "my-cases",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates",
-          "label": "My cases",
-          "note": "To action and Completed tabs",
+          "id": "e-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "label": "Unassigned",
           "next": [
             {
-              "click": "a[href*=\"basic-user/certificate-details\"]",
-              "to": "case-details",
-              "label": "Open case"
+              "click": "role=button[name=\"Assign selected unassigned submissions\"]",
+              "to": "e-error",
+              "label": "Assign"
             }
-          ]
+          ],
+          "maxHeight": 1300
         },
         {
-          "id": "case-details",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details",
-          "label": "Case details",
-          "note": "Accept and cancel actions, case notes",
+          "id": "e-error",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
+          "label": "Error: select a submission",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin user",
+      "name": "Find a submission",
+      "description": "Search by organisation name, then open the result. Search shows who holds each submission but has no assign actions (TL-03).",
+      "steps": [
+        {
+          "id": "f-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "label": "Unassigned",
+          "setup": [
+            {
+              "fill": [
+                "input[name=\"mvp-coc-search\"]",
+                "Covestro"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.moj-search__button",
+              "to": "f-results",
+              "label": "Search"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "f-results",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=Covestro",
+          "label": "Search results",
+          "next": [
+            {
+              "click": "[data-results] a[href*=\"certificate-details\"]",
+              "to": "f-details",
+              "label": "Open submission"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "f-details",
+          "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+          "label": "Submission details"
+        }
+      ]
+    },
+    {
+      "group": "Basic user",
+      "name": "Work an assigned submission",
+      "description": "Open a submission from To action and add a case note (CW-01, CW-02, CW-04).",
+      "steps": [
+        {
+          "id": "w-list",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+          "label": "To action",
+          "next": [
+            {
+              "click": "#to-action a[href*=\"orgId=900128\"]",
+              "to": "w-details",
+              "label": "Open submission"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "w-details",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
+          "label": "Submission details",
           "setup": [
             {
               "fill": [
                 "textarea[name=\"comment-text\"]",
-                "Spoke to the producer about the glass shortfall. Awaiting evidence before review."
+                "Spoke to the producer about the glass shortfall. Waiting for evidence."
               ]
             }
           ],
           "next": [
             {
               "click": "button:has-text(\"Add note\")",
-              "to": "note-added",
+              "to": "w-noted",
               "label": "Add note"
             }
           ]
         },
         {
-          "id": "note-added",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details",
-          "label": "Case note added",
-          "note": "Note recorded with user and timestamp"
+          "id": "w-noted",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
+          "label": "Case note added"
         }
       ]
     },
     {
-      "name": "Basic user cancels a submission",
-      "description": "Basic user cancels a certificate from their queue; the cancelled submission then appears on the Completed tab (CW-01, CW-03).",
+      "group": "Basic user",
+      "name": "Cancel a certificate",
+      "description": "Cancel a certificate from To action. It moves to Completed under the basic user's name (CW-01, CW-03).",
       "steps": [
         {
-          "id": "cancel-my-cases",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates?producer-type=direct-producer",
+          "id": "x-list",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
           "label": "To action",
-          "note": "A pending case in the basic user's queue",
           "next": [
             {
-              "click": "main a[href*=\"certificate-details?orgId=107643\"]",
-              "to": "cancel-details",
-              "label": "Open case"
+              "click": "#to-action a[href*=\"orgId=900132\"]",
+              "to": "x-details",
+              "label": "Open submission"
             }
-          ]
+          ],
+          "maxHeight": 1300
         },
         {
-          "id": "cancel-details",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=107643",
-          "label": "Case details",
-          "note": "The certificate, ready to accept or cancel",
+          "id": "x-details",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900132",
+          "label": "Submission details",
           "next": [
             {
-              "click": "a[href*=\"cancel-certificate?orgId=107643\"]",
-              "to": "cancel-reason",
+              "click": "a[href*=\"cancel-certificate?orgId=900132\"]",
+              "to": "x-reason",
               "label": "Cancel certificate"
             }
           ]
         },
         {
-          "id": "cancel-reason",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/cancel-certificate?orgId=107643",
+          "id": "x-reason",
+          "url": "/v4/certificates-of-compliance/basic-user/cancel-certificate?orgId=900132",
           "label": "Reason for cancelling",
-          "note": "A reason is selected",
           "setup": [
             {
               "check": "input[name=\"cancel-reason\"]"
@@ -287,84 +366,47 @@
           ],
           "next": [
             {
-              "click": "main button:text-is(\"Continue\")",
-              "to": "cancel-check",
+              "click": "main button:has-text(\"Continue\")",
+              "to": "x-check",
               "label": "Continue"
             }
           ]
         },
         {
-          "id": "cancel-check",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/cancel-certificate-check?orgId=107643",
-          "label": "Confirm and send",
-          "note": "Check the details and the cancellation email before sending",
+          "id": "x-check",
+          "url": "/v4/certificates-of-compliance/basic-user/cancel-certificate-check?orgId=900132",
+          "label": "Check and send",
           "next": [
             {
-              "click": "main button:text-is(\"Confirm and send\")",
-              "to": "cancel-banner",
-              "label": "Confirm and send"
+              "click": "main button.govuk-button",
+              "to": "x-done",
+              "label": "Confirm"
             }
           ]
         },
         {
-          "id": "cancel-banner",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificate-details?orgId=107643",
+          "id": "x-done",
           "label": "Certificate cancelled",
-          "note": "Success banner on the cancelled case",
           "next": [
             {
               "click": "a.govuk-back-link",
-              "to": "cancel-completed",
-              "label": "Back to cases"
+              "to": "x-completed",
+              "label": "Back to submissions"
             }
           ]
         },
         {
-          "id": "cancel-completed",
-          "url": "/v3/certificates-of-compliance/allocation/basic-user/certificates",
+          "id": "x-completed",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
           "label": "Completed",
-          "note": "The cancelled submission recorded on the Completed tab",
           "setup": [
             {
               "click": "a[href=\"#completed\"]"
             }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Admin user finds a cancelled submission",
-      "description": "Admin user searches by organisation name and finds a cancelled submission in the results (TL-04).",
-      "steps": [
-        {
-          "id": "search-list",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates?producer-type=direct-producer&tab=pending",
-          "label": "All cases",
-          "note": "Search by organisation name or ID",
-          "setup": [
-            {
-              "fill": [
-                "input[name=\"mvp-coc-search\"]",
-                "Suncrop"
-              ]
-            }
           ],
-          "next": [
-            {
-              "click": "main button:text-is(\"Search\")",
-              "to": "search-results",
-              "label": "Search"
-            }
-          ]
-        },
-        {
-          "id": "search-results",
-          "url": "/v3/certificates-of-compliance/allocation/admin-user/certificates",
-          "label": "Search results",
-          "note": "The cancelled submission, shown with a Cancelled status"
+          "maxHeight": 1300
         }
       ]
     }
-  ],
-  "tileWidth": 550
+  ]
 }
