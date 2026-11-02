@@ -842,7 +842,7 @@ const DOCS_TOPIC_GROUPS = [
     slug: 'cdp-migration',
     title: 'CDP move & improve',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation'],
+    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation', 'cdp-certificates-of-compliance'],
     // Split by the option a doc is about: 2.1 (v4, since 16 Oct 2026) is
     // listed by filename; everything else is option 2.0 (v3/cdp-migration).
     streams: [
@@ -856,7 +856,13 @@ const DOCS_TOPIC_GROUPS = [
           'cdp-option-2-1-registration-side-by-side',
           'cdp-option-2-1-packaging-data-side-by-side',
           'cdp-option-2-1-approved-people-side-by-side',
-          'resubmissions-display'
+          'resubmissions-display',
+          'allocation',
+          'admin-user-allocation-sitemap',
+          'basic-user-allocation-sitemap',
+          'v4-csoc-allocation-scenarios-and-gaps',
+          'v4-csoc-allocation-build-readiness',
+          'COC_TRACKER_TEMPLATE'
         ],
         // Docs about one journey that live in cdp-across-journeys, filed
         // under that journey's section without moving them (their URLs stay).
@@ -956,17 +962,6 @@ const DOCS_AREAS = {
 const DOCS_STREAMS = {
   'certificates-of-compliance': [
     {
-      title: 'Allocation',
-      docs: [
-        'allocation',
-        'admin-user-allocation-sitemap',
-        'basic-user-allocation-sitemap',
-        'v4-csoc-allocation-scenarios-and-gaps',
-        'v4-csoc-allocation-build-readiness',
-        'COC_TRACKER_TEMPLATE'
-      ]
-    },
-    {
       title: 'MVP',
       // Listed first in the stream, ahead of the type tables
       sections: [
@@ -996,14 +991,27 @@ const DOCS_STREAMS = {
 // Listed by base filename; `after` is the topic it follows in the navigation.
 const DOCS_CROSS_TOPICS = [
   {
+    // CSoC allocation docs, folded into CDP move & improve (see DOCS_TOPIC_GROUPS)
+    slug: 'cdp-certificates-of-compliance',
+    title: 'Certificates of compliance',
+    after: 'cdp-across-journeys',
+    docs: [
+      'allocation',
+      'admin-user-allocation-sitemap',
+      'basic-user-allocation-sitemap',
+      'v4-csoc-allocation-scenarios-and-gaps',
+      'v4-csoc-allocation-build-readiness',
+      'COC_TRACKER_TEMPLATE'
+    ]
+  },
+  {
     slug: 'allocation',
     title: 'Allocation',
     description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
     after: 'certificates-of-compliance',
     docs: [
       'allocation-roles-and-requirements',
-      'allocation-panel-design-options',
-      'allocation-across-processes'
+      'allocation-panel-design-options'
     ]
   },
   {
@@ -1204,6 +1212,14 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
 
   // A doc a cross topic claims is listed there, under its type table.
   const cross = typeSlug !== 'archive' && DOCS_CROSS_TOPIC_OF[file];
+  if (cross && DOCS_TOPIC_GROUP_OF[cross.slug]) {
+    const crossGroup = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === DOCS_TOPIC_GROUP_OF[cross.slug]; });
+    return [
+      { text: 'Notes and thinking', href: '/docs' },
+      { text: crossGroup.title, href: '/docs?topic=' + crossGroup.slug },
+      { text: cross.title, href: '/docs?topic=' + crossGroup.slug }
+    ];
+  }
   if (cross) {
     const typeTitle = DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug);
     return [
