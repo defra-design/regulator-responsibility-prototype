@@ -1681,7 +1681,7 @@ function registerCdpMigrationRoutes (router) {
       { label: 'Reference number', value: function (r) { return r.refNumber } },
       { label: 'Date submitted', value: function (r) { return r.date } },
       { label: 'Relevant year', value: function (r) { return r.year } },
-      { label: 'Status', value: function (r) { return r.registrationStatus } },
+      { label: 'Submission status', value: function (r) { return r.registrationStatus } },
       { label: 'Telephone', value: function (r) { return r.telephone } },
       { label: 'Email', value: function (r) { return r.email } }
     ]
@@ -2337,7 +2337,7 @@ function registerCdpMigrationRoutes (router) {
       { label: 'Organisation type', value: function (r) { return r.typeLabel } },
       { label: 'Date submitted', value: function (r) { return r.date } },
       { label: 'Submission period', value: function (r) { return r.SubmissionPeriod } },
-      { label: 'Status', value: function (r) { return r.packagingStatus } },
+      { label: 'Submission status', value: function (r) { return r.packagingStatus } },
       { label: 'Telephone', value: function (r) { return r.telephone } },
       { label: 'Email', value: function (r) { return r.email } }
     ]

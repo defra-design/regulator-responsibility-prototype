@@ -108,7 +108,7 @@ one view for every section, held in the session until the regulator index
 is visited. The Option 2.1 card on the home page has a details per section
 linking to both. Each status tab gains a checkbox column, an
 "Assigned to" column and the Assign, Assign to me and Unassign buttons.
-"Assigned to me" carries a Status column and Unassign. Registration's
+"Assigned to me" carries a Submission status column and Unassign. Registration's
 Cancelled tab is a record of cancellations, so it has no allocation controls.
 The whole-lane Download report (CSV) is the admin user's only, except on
 certificates, where the basic user has it too. On certificates (team
