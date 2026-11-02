@@ -375,7 +375,7 @@ var certificates = {
   workloadColumns: [
     {
       key: 'pending',
-      label: 'Pending',
+      label: 'Assigned',
       predicate: function (c) {
         return c.submissionStatus !== 'Not submitted' &&
                c.submissionStatus !== 'Late' &&
@@ -384,7 +384,7 @@ var certificates = {
     },
     {
       key: 'accepted',
-      label: 'Accepted',
+      label: 'Completed',
       predicate: function (c) { return c.reviewStatus === 'Accepted' }
     }
   ],
