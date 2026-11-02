@@ -103,7 +103,8 @@ release assigns from the list itself. Selecting submissions and pressing
 Assign goes into bulk assign, with the pool scoped to the selection, so the
 admin user says how many of them each basic user gets. The panel is the
 future option there, shown with `?view=future` on the admin list (and
-hidden again with `?view=first-release`); the home page links to both. Each status tab gains a checkbox column, an
+hidden again with `?view=first-release`); the Option 2.1 card's CSoC details
+on the home page link to both. Each status tab gains a checkbox column, an
 "Assigned to" column and the Assign, Assign to me and Unassign buttons.
 "Assigned to me" carries a Status column and Unassign. Registration's
 Cancelled tab is a record of cancellations, so it has no allocation controls.

@@ -75,9 +75,8 @@
               Iteration 2 - Case allocation
             </h3>
             <ul class="govuk-list govuk-!-margin-bottom-0">
-              <li><a href="/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&view=first-release" class="govuk-link">Admin user</a></li>
+              <li><a href="/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&tab=pending" class="govuk-link">Admin user</a></li>
               <li><a href="/v4/certificates-of-compliance/basic-user/certificates?persona=basic-user" class="govuk-link">Basic user</a></li>
-              <li><a href="/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&view=future" class="govuk-link">Admin user — future option</a><br><span class="govuk-body-s">Pending submissions figures and Team workload above the list, for a later iteration</span></li>
             </ul>
           </div>
 
@@ -372,6 +371,8 @@
             context: {
               summaryText: "CSoC",
               links: [
+                { text: "Admin user list: first release", href: "/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&view=first-release", hint: "Assigning is done from the list: select submissions, press Assign and say how many each basic user gets" },
+                { text: "Admin user list: future option", href: "/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&view=future", hint: "Pending submissions figures and Team workload above the list, for a later iteration" },
                 { text: "Activity timeline example", href: "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100105", hint: "A submission showing every activity type — system events and case notes" },
                 { text: "Admin user screen sitemap", href: "/docs/certificates-of-compliance/audits/admin-user-allocation-sitemap", hint: "Every screen end to end, including success and error states" },
                 { text: "Basic user screen sitemap", href: "/docs/certificates-of-compliance/audits/basic-user-allocation-sitemap", hint: "Every screen end to end, including success and error states" },
