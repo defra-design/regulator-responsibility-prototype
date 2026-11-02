@@ -869,6 +869,7 @@ const DOCS_TOPIC_GROUPS = [
         // Docs about one journey that live in cdp-across-journeys, filed
         // under that journey's section without moving them (their URLs stay).
         sectionOf: {
+          'regulator-index-layout-design-options': 'Homepage',
           'cdp-option-2-1-registration-side-by-side': 'Registration',
           'cdp-option-2-1-packaging-data-side-by-side': 'Packaging data',
           'cdp-option-2-1-approved-people-side-by-side': 'Approved and delegated people',
@@ -1430,10 +1431,13 @@ function groupAreasByStream (group, areas) {
       title: title,
       hideHeading: !!(group.streams.find(function (s) { return s.title === title; }) || {}).hideHeading,
       archived: !!group.archiveFallback && title === group.streamFallback,
-      types: areas.map(function (area) {
+      // A sectionOf title that is not a member folder becomes a section of its own, listed first.
+      types: Object.values(sectionOf).filter(function (t, i, all) {
+        return all.indexOf(t) === i && !areas.some(function (a) { return a.title === t; });
+      }).concat(areas.map(function (area) { return area.title; })).map(function (sectionTitle) {
         return {
-          title: area.title,
-          docs: allDocs.filter(function (x) { return x.section === area.title; }).map(function (x) { return x.doc; })
+          title: sectionTitle,
+          docs: allDocs.filter(function (x) { return x.section === sectionTitle; }).map(function (x) { return x.doc; })
         };
       }).filter(function (t) { return t.docs.length; })
     };
