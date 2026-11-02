@@ -33,4 +33,4 @@ Both are linked from the "Branding and design system exploration" card on the ho
   `app/views/macros/defra-internal/README.md`.
 - Component previews live in `examples/`: `header`, `service-navigation`,
   `header-with-navigation`, `footer` and `typeface`. The implementation doc at
-  `/docs/design-patterns/implementation/defra-internal-components` embeds them.
+  `/docs/design-patterns/requirements/defra-internal-components-build-guide` embeds them.

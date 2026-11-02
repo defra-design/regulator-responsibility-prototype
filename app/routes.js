@@ -884,6 +884,7 @@ const DOCS_TOPIC_GROUPS = [
 
 // Old doc filename -> new filename, for docs whose file was renamed.
 const DOCS_RENAMED = {
+  'defra-internal-components': 'defra-internal-components-build-guide',
   'cdp-option-2-journeys': 'regulator-journeys',
   'submission-history-resubmissions': 'resubmissions-display'
 };
@@ -1298,6 +1299,8 @@ function buildDocsTree () {
             .filter(function (f) { return (f.endsWith('.md') || f.endsWith('.html')) && !f.startsWith('_'); })
             // Build guides are listed at /build-guides, not among the notes
             .filter(function (f) { return !/-build-guide\.html$/.test(f); })
+            // The patterns page is in the docs navigation, not among the notes
+            .filter(function (f) { return !(topic.slug === 'design-patterns' && typeSlug === 'patterns' && f === 'patterns.html'); })
             .map(function (f) { return buildDocEntry(topic.slug, typeSlug, f); })
             .sort(function (a, b) { return b.lastModified - a.lastModified; });
           return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: typeSlug === 'archive' ? docs : pull(typeSlug, docs) };
@@ -1538,7 +1541,9 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
   if (moved) return res.redirect(301, moved.href);
 
   // Renaming a doc's file breaks older links too. Never remove an entry.
-  const renamed = DOCS_RENAMED[file] && findDocByFilename(DOCS_RENAMED[file]);
+  // A build guide is not in the docs tree, so look for it among the guides too.
+  const renamed = DOCS_RENAMED[file] && (findDocByFilename(DOCS_RENAMED[file]) ||
+    findBuildGuides().find(function (g) { return g.href.endsWith('/' + DOCS_RENAMED[file]); }));
   if (renamed) return res.redirect(301, renamed.href);
 
   return res.status(404).render('error', {

@@ -19,7 +19,7 @@ from there without editing anything. The SCSS needs one line added when it
 travels — see "Porting the components into a service" in the implementation doc.
 
 **For handover to engineers:** the implementation doc at
-`/docs/design-patterns/implementation/defra-internal-components` shows each
+`/docs/design-patterns/requirements/defra-internal-components-build-guide` shows each
 component rendered live, with its Nunjucks, params and SCSS. Previews come from
 `app/views/v3/branding/examples/`.
 
