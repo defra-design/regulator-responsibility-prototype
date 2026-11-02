@@ -2413,7 +2413,7 @@ function registerM3AllocationRoutes (router) {
     var search = buildSearchVars(req, mineForSearch, journeyBaseFor('basic-user'), true)
 
     var listLocals = listView.buildListLocals(WF, data, {
-      columns: WF.columnsFor(producerType),
+      columns: WF.columnsFor(producerType, { obligations: true }),
       searchColumns: WF.searchColumnsFor(producerType),
       tabSpecs: WF.ownWorkTabs,
       subNavValue: producerType,

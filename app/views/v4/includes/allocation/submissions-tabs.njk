@@ -33,8 +33,8 @@
      tabDownloadBase   export route; renders a per-tab CSV link when set
      extraTable        optional read-only second table on the "mine" tab
      actionButtonText / secondaryButtonText / tertiaryButtonText (+ FormAction)
-     aboveTabsInclude  optional include rendered above the tabs, on the admin
-                       shape only — a process's own download, say
+     aboveTabsInclude  optional include rendered above the tabs — a process's
+                       own download, say
      extraTabs         optional [{ id, label, count, include }] — tabs a
                        process adds beyond its status tabs, after them. The
                        component renders the tab; the panel comes from the
@@ -230,9 +230,8 @@
 </script>
 {% endif %}
 
-{# Whatever the process puts above its tabs — never on the basic user's
-   own-work view, which is their caseload, not a population to report on. #}
-{% if aboveTabsInclude and not mineOnly %}
+{# Whatever the process puts above its tabs. #}
+{% if aboveTabsInclude %}
   {% include aboveTabsInclude %}
 {% endif %}
 

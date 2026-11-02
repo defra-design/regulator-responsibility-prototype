@@ -23,5 +23,6 @@
   {% set dataSourceId = "caseworker-search-data" %}
   {% set mineOnly = true %}
   {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
+  {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/report-download.njk" %}
   {% include "v4/includes/allocation/list-body.njk" %}
 {% endblock %}

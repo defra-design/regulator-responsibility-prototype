@@ -102,7 +102,10 @@ Assign button and Team workload) sits under the sub-navigation, followed by an
 "Assigned to" column and the Assign, Assign to me and Unassign buttons.
 "Assigned to me" carries a Status column and Unassign. Registration's
 Cancelled tab is a record of cancellations, so it has no allocation controls.
-The whole-lane Download report (CSV) is the admin user's only.
+The whole-lane Download report (CSV) is the admin user's only, except on
+certificates, where the basic user has it too. The basic user's certificates
+list also keeps main's Recycling obligations and Percentage met columns for
+direct producers; the admin list dropped them on 23 Oct 2026.
 
 Everything else on each page is option 2's: the standing Power BI paragraph,
 the search, the sub-navigation lanes, the columns, the sort and the Cancelled

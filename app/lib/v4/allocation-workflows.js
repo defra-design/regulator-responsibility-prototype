@@ -246,9 +246,34 @@ var certificates = {
     mineUnassignLabel: 'Unassign'
   }),
 
-  columnsFor: function (producerType) {
-    // The list shows the work that comes in, not the figures behind it, so
-    // the obligation columns are left to the submission page.
+  // options.obligations — the basic user's own-work list keeps the Recycling
+  // obligations and Percentage met columns for direct producers (as main
+  // shows them); the admin list allocates and leaves those figures to the
+  // submission page.
+  columnsFor: function (producerType, options) {
+    var obligationColumns = (options || {}).obligations && producerType !== 'compliance-scheme'
+      ? [
+        {
+          key: 'obligations',
+          kind: 'binary-tag',
+          label: 'Recycling obligations',
+          ariaSort: true,
+          field: 'obligationStatus',
+          equals: 'met',
+          trueLabel: 'Met',
+          falseLabel: 'Not met',
+          sortValue: { binary: { field: 'obligationStatus', equals: 'met' } }
+        },
+        {
+          key: 'percentage',
+          kind: 'percent',
+          label: 'Percentage met',
+          ariaSort: true,
+          field: 'obligationPercent',
+          sortValue: { fallback: { field: 'obligationPercent' } }
+        }
+      ]
+      : []
     var middle = producerType === 'compliance-scheme'
       ? [
         {
@@ -272,7 +297,7 @@ var certificates = {
           sortValue: { binary: { field: 'reg43Status', equals: 'compliant' } }
         }
       ]
-      : []
+      : obligationColumns
 
     return [
       nameColumn({ hrefField: 'viewUrl' }),
