@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>CSoC allocation build readiness (v4)</title>
-  <meta name="description" content="Whether allocation on the v4 certificates and statements of compliance lists is ready to hand to engineers, gate by gate, with the gaps to close first.">
+  <meta name="description" content="Whether the first release of allocation on the v4 certificates and statements of compliance lists is ready to hand to engineers, gate by gate, with the gaps and decisions to close first.">
   <meta name="artifact-type" content="audit">
-  <meta name="artifact-date" content="2026-10-20">
+  <meta name="artifact-date" content="2026-11-02">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -85,25 +85,22 @@
           <span class="govuk-caption-l">Certificates and statements of compliance</span>
           <h1 class="govuk-heading-xl">Allocation build readiness (v4)</h1>
 
-          <p class="govuk-body">Allocation on the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending">admin user list</a> and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>: assign, assign to me, unassign, assign by count, bulk assign, Team workload, and deciding a case as a basic user. Checked on 20 October 2026, and updated on 21 October 2026 after all five blockers were settled.</p>
-          <p class="govuk-body">Every scenario and its test result is in the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">allocation scenarios and gaps</a>: 94 scenarios, 87 working, 7 gaps.</p>
+          <p class="govuk-body">The first release of allocation on the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a> and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>. The admin list has four tabs, grouped by who holds the work (Unassigned, Assigned to team, Assigned to me and Completed) and shows core case information only. The admin user assigns from the list itself through bulk assign. What changed is in the <a class="govuk-link" href="/changes/certificates-list-work-items-only">change record</a>.</p>
+          <p class="govuk-body">Checked on 2 November 2026. The allocation panel, Team workload, assign by count and the single-person picker are the future option, shown with <code>?view=future</code>. They were not reviewed. The <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps">allocation scenarios and gaps</a> lists every scenario and its result: 118 scenarios apply to the first release, of which 100 work and 18 are gaps.</p>
 
           <section id="verdict">
             <h2 class="govuk-heading-l">Verdict</h2>
-            <p class="govuk-body-l"><strong>No blockers left.</strong> The main journeys work and the counts agree on every screen. The <a class="govuk-link" href="#gaps">should-fix items</a> and the <a class="govuk-link" href="#decisions">decisions needed</a> are still open.</p>
-            <p class="govuk-body">Settled on 21 October 2026:</p>
+            <p class="govuk-body-l"><strong>Not ready: three decisions are needed before build.</strong> The main journeys work and the counts agree on every screen. No accessibility failure was found at level A or AA.</p>
+            <p class="govuk-body">Each blocker needs a rule from the team, not a code fix. The prototype offers actions the first release then refuses:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Basic user deciding any case:</strong> not a blocker. Team decision: it does not need to be that strict, because every decision is logged against who made it (S062).</li>
-              <li><strong>A case taken while assigning:</strong> fixed. Assigning chosen cases stops with the "already assigned" error if any was taken meanwhile. Bulk assign takes the next unassigned case instead. If none are left, the review page says so before Confirm, with a link to change the numbers (S085, S039).</li>
-              <li><strong>Activity record:</strong> fixed. Every assignment is recorded, and times are shown in UK time (S060).</li>
-              <li><strong>Accessibility:</strong> fixed. Focus moves to the table after changing page, and both obligations tables are named by the heading above them.</li>
-              <li><strong>Errors:</strong> fixed on the list, bulk assign and case notes. Each has a summary at the top that links to the field, a message by the field and "Error:" in the title, and bulk assign keeps the numbers entered (S088, S040, S041, S094). One message, for a count that is not a whole number, needs wording.</li>
+              <li><strong>Reassigning held work.</strong> On Assigned to team, Assign and Assign to me both fail, because every row is held. Reassigning takes Unassign, then Assign (S134).</li>
+              <li><strong>Assigning decided work.</strong> Admin search offers Assign on accepted certificates. Bulk assign takes only pending ones, so the admin user sees "All submissions are assigned". The 21 October decision said decided cases can be reassigned. The Completed tab is now read-only (S019).</li>
+              <li><strong>Assigning re-submissions after a cancellation.</strong> A cancelled certificate leaves a re-submission in the pot, but no tab holds it and bulk assign refuses it. Admin search offers Assign on it, which fails in the same way (S135).</li>
             </ul>
           </section>
 
           <section id="gates">
             <h2 class="govuk-heading-l">Gate results</h2>
-            <p class="govuk-body">As found on 20 October 2026. The <a class="govuk-link" href="#verdict">verdict</a> says what has been settled since.</p>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--m">Gate results</caption>
@@ -120,47 +117,45 @@
                     <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
                     <td class="govuk-table__cell">
                       <ul class="govuk-list govuk-list--bullet">
-                        <li>Every page returns 200, and assigning, assigning to yourself, unassigning, assigning by count and bulk assigning all work end to end. An assignment shows in the basic user's To action, and their decision moves the case to Completed and updates the admin user's tabs.</li>
-                        <li>Basic user decisions are not limited to their own cases. <code>isMine</code> is worked out but never used (<code>app/routes/v4/certificates-of-compliance.js:2441</code>), and the accept and cancel routes check status only (<code>:129–139</code>, <code>:212</code>, <code>:239</code>, <code>:276</code>). The other v4 workflows gate this with <code>canDecide</code> (<code>app/lib/v4/allocation-layer.js:324</code>).</li>
-                        <li>Assign confirm (<code>:2028–2068</code>) and bulk assign confirm (<code>:3333–3337</code>) don't re-check that a case is still unassigned.</li>
-                        <li>Unassign has no status check, so an Accepted case can be unassigned and drops out of the basic user's Completed list (<code>:2185–2201</code>). The preassigned journey blocks this (<code>:3118</code>).</li>
-                        <li>"Assign to" on the Compliance schemes Team workload table sends the admin user to the Direct producers list for someone outside the scheme team (<code>:2112–2114</code>).</li>
-                        <li>Every action returns the admin user to the Pending tab, whichever tab they acted on (<code>:1958</code>, <code>:2067</code>, <code>:2178</code>, <code>:2226</code>).</li>
-                        <li>Four POSTs render a page rather than redirect (<code>:219</code>, <code>:245</code>, <code>:2050</code>, <code>:2142</code>).</li>
-                        <li><code>_unchecked</code> is stripped on every checkbox POST.</li>
+                        <li>Every page returns 200. Assign from the list, bulk assign, Assign to me and Unassign work end to end on both producer types. A basic user's decision moves the case to the admin user's Completed tab with their name.</li>
+                        <li>Three actions are offered that the first release cannot carry out: see the <a class="govuk-link" href="#verdict">verdict</a> (S019, S134, S135).</li>
+                        <li>The selection from an abandoned assign stays in the session until Confirm. Bulk assign opened again is limited to it, and on the other producer type it says everything is assigned (S127; <code>app/routes/v4/certificates-of-compliance.js:2003</code>, <code>:3449</code>).</li>
+                        <li>The counts from an abandoned assign fill in the next one. With 5 new rows the counter reads "2 of 5 left to assign", so the admin user can confirm a split they did not choose (S136; stored at <code>:3375</code>, filled in at <code>:3296</code>).</li>
+                        <li>Assigning to yourself through bulk assign lands on Assigned to team, which does not hold the row (S131; <code>:3422</code>).</li>
+                        <li>"Clear search" links to <code>view=undefined</code> (S106).</li>
+                        <li>Assign to me accepts an id that does not exist and reports success (S090; <code>:2263</code>).</li>
+                        <li>Unlinked routes still open when typed into the address bar: the per-tab CSV export, with the old tab names (<code>:1758–1776</code>), the single-person picker (<code>:2009–2114</code>), assign by count (<code>:2126–2212</code>) and the hybrid panel (<code>:1724</code>).</li>
+                        <li>POSTs redirect with the version prefix, and <code>_unchecked</code> is stripped on every checkbox POST (<code>:1984</code>, <code>:2224</code>, <code>:2272</code>).</li>
                       </ul>
                     </td>
                   </tr>
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">2. Error and empty states</td>
-                    <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
+                    <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
                     <td class="govuk-table__cell">
                       <ul class="govuk-list govuk-list--bullet">
-                        <li>The "Who do you want to assign" and assign by count errors follow the pattern: a summary, a message by the field, and "Error:" in the title.</li>
-                        <li>Pressing Assign, Unassign or Assign to me with nothing ticked shows a summary with no link, no message by the field and no "Error:" in the title (<code>app/views/v4/includes/allocation/list-messages.njk:72–78</code>). It sits below the h1 (<code>list-body.njk:46</code>).</li>
-                        <li>Bulk assign errors show a summary only, the numbers entered go back to 0, and the inputs are <code>type="number"</code> (<code>distribute-settings.njk:31–43</code>, <code>:67</code>).</li>
-                        <li>The case note error summary sits under the history heading, not at the top (<code>activity.njk:29–35</code>).</li>
-                        <li>"Assigned to me" has a blank empty state (<code>app/lib/v4/allocation-workflows.js:359</code>). The basic user's empty states, and searches with no results, are fine.</li>
-                        <li>Success banners read "1 submissions assigned" (<code>list-messages.njk:23</code>), and "0 submissions assigned" after confirming bulk assign twice.</li>
+                        <li>The list errors and the bulk assign errors follow the pattern. Each has a summary that links to the field, a message by the field, "Error:" in the title, and keeps the numbers entered.</li>
+                        <li>Every tab has its own empty text. "Assigned to me" for compliance schemes is empty in the seed data.</li>
+                        <li>Searching with an empty box shows the error but leaves "Error:" out of the title (<code>admin-user/certificates.njk:12</code>, <code>basic-user/certificates.njk:11</code>).</li>
+                        <li>Select all ticks all 244 rows across five pages. Nothing says how many are selected until bulk assign (S132).</li>
                       </ul>
                     </td>
                   </tr>
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">3. Requirements and user needs met</td>
                     <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
-                    <td class="govuk-table__cell">13 of 17 agreed requirements are met. TL-05, TL-11, CW-02 and CW-03 are partly met, and "allocation is the gate" isn't met on case pages. See the <a class="govuk-link" href="#requirements">requirements trace</a>.</td>
+                    <td class="govuk-table__cell">16 of 19 agreed requirements are met. TL-05 is partly met, because Team workload is not in the first release. DF-01 and DF-02 are still not met. The basic user's list and the admin user's list name different deciders for some certificates (S044, S067), and the basic user's search misses certificates they accepted (S068). See the <a class="govuk-link" href="#requirements">requirements trace</a>.</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">4. Accessibility (WCAG 2.2 AA)</td>
-                    <td class="govuk-table__cell"><span class="status status--bad">Gap</span></td>
+                    <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
                     <td class="govuk-table__cell">
                       <ul class="govuk-list govuk-list--bullet">
-                        <li>axe found 0 violations on 12 page states. The manual checks found two level A failures.</li>
-                        <li><strong>2.4.3 Focus order (A):</strong> changing page in a list rebuilds the controls and drops focus to the top of the page (<code>app/assets/javascripts/application.js:302–358</code>).</li>
-                        <li><strong>4.1.2 Name, role, value (A):</strong> the two obligations tables on the case page have no caption, so their scroll regions have no name (<code>app/views/v4/includes/detail-materials.njk:59</code>, <code>:149</code>). Adding one needs agreed wording.</li>
-                        <li><strong>Risk, 3.3.1:</strong> bulk assign errors don't mark the input in error.</li>
-                        <li><strong>Risk:</strong> select all ticks rows on every page of the list, with no count of how many are selected.</li>
-                        <li><strong>Passes:</strong> reflow at 320px, tag contrast (7:1 or more), sortable headers by keyboard with <code>aria-sort</code>, and focus moving to the banner and error summary.</li>
+                        <li>axe found 0 violations on 19 page states, including errors, banners, an empty tab and 320px. The manual checks found no level A or AA failure.</li>
+                        <li><strong>Passes:</strong> keyboard operation of tabs, sortable headers, checkboxes and pagination, with focus visible. Focus moves to the error summary and the success banner. Reflow works at 320px. Contrast was measured: hint text 9.03:1, tags 7.14:1 or more.</li>
+                        <li><strong>Risk, 3.3.2 and 4.1.3:</strong> select all has no count or scope (S132).</li>
+                        <li><strong>Best practice:</strong> "Error:" in the search error title. MoJ sets <code>aria-sort="none"</code> on the checkbox header after a sort. The obligations tables on the case page have no caption (<code>detail-materials.njk:60</code>, <code>:150</code>). The bulk assign count inputs use <code>aria-label</code>, not a <code>&lt;label&gt;</code>. The table-cell markup has an inline width.</li>
+                        <li><strong>Not tested:</strong> no screen reader run and no testing with disabled users.</li>
                       </ul>
                     </td>
                   </tr>
@@ -171,7 +166,7 @@
 
           <section id="requirements">
             <h2 class="govuk-heading-l">Requirements trace</h2>
-            <p class="govuk-body">From the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a>, v4's VERSION.md and the team's recorded decisions.</p>
+            <p class="govuk-body">Checked against the first release only, using the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a> and the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">user needs log</a>.</p>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--m">Requirements trace</caption>
@@ -183,89 +178,122 @@
                   </tr>
                 </thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-01</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">To assign and Assigned counts on the panel, and an Assigned to column on every tab</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-02</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Team decision: new work is the unassigned work</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-03</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Admin user case page (<code>:1872</code>)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-04</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Admin user case notes, seen by the basic user (<code>:1923</code>)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-05</td><td class="govuk-table__cell"><span class="status status--warn">Partial</span></td><td class="govuk-table__cell">Team workload exists, but one person's workload is a different number on the panel, the picker, assign by count and bulk assign (S009)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-06</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assign picker and confirm (<code>:1952–2075</code>)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-07</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assign several from the list, and assign by count (<code>:2118</code>)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-08</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Unassign (<code>:2172</code>), recorded on the activity</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-09</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Bulk assign settings, review and confirm (<code>:3206–3355</code>)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-10</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assigned to me tab</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-11</td><td class="govuk-table__cell"><span class="status status--bad">Partial</span></td><td class="govuk-table__cell">Note times are shown in UTC (<code>:359</code>, <code>:563</code>), and no assignment is recorded on the activity (S060)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-12</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assign to me (<code>:2215</code>), and a row for yourself on bulk assign</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">CW-01</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Basic user To action list</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">CW-02</td><td class="govuk-table__cell"><span class="status status--bad">Partial</span></td><td class="govuk-table__cell">Same problem as TL-11</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">CW-03</td><td class="govuk-table__cell"><span class="status status--warn">Partial</span></td><td class="govuk-table__cell">Completed tab works, but an admin user unassigning an Accepted case removes it from the list (S028)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">CW-04</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Basic user case notes (<code>:2476</code>)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">DR-01</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">The admin user role works alone. There is no devolved persona to show it</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">DF-01, DF-02</td><td class="govuk-table__cell">Out of scope</td><td class="govuk-table__cell">Usage measurement isn't part of this work</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">Allocation is the gate</td><td class="govuk-table__cell"><span class="status status--bad">Not met</span></td><td class="govuk-table__cell">Lists and search are limited to the basic user's cases, but case pages and decisions are not (S062). The requirements doc says a case that is not theirs "is not reachable"</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">Allocate within own nation</td><td class="govuk-table__cell"><span class="status status--warn">Partial</span></td><td class="govuk-table__cell">Every assignee is in England, but the pool includes 37 Scottish and Northern Irish producers. The data has no regulator field (S078)</td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">v4 allocation separate from v3; decisions shared</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell"><code>a21-*</code> session keys, and decisions through <code>app/lib/state</code></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">CWM user needs</td><td class="govuk-table__cell"><span class="status status--warn">Partial</span></td><td class="govuk-table__cell">CWM-04, 07, 08, 10, 12, 13, 16, 17, 21, 23, 24 and 26 met; CWM-15 and 19 partly met. CWM-01, 03, 06, 11, 14 and 18 are recorded as deferred</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-01 (CWM-16)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">The Unassigned and Assigned to team tabs, and the Assigned to column (<code>app/lib/v4/allocation-workflows.js:316–321</code>)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-02</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">The Unassigned tab is the new work, as the team decided</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-03 (CWM-05)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">The admin user's case page, with its activity (<code>:1899</code>)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-04, CW-04 (CWM-24)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Case notes for both users (<code>:1950</code>, <code>:2530</code>)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-05 (CWM-15, CWM-17)</td><td class="govuk-table__cell"><span class="status status--warn">Partial</span></td><td class="govuk-table__cell">Team workload is not in the first release. The only figure per person is the Workload column on bulk assign (<code>distribute-settings.njk:60</code>)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-06 (CWM-04)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Tick one row, press Assign and give one person a count of 1. Search results also have Assign on each row</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-07, TL-09 (CWM-07)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assign from the list into bulk assign, with the selection as the pool (<code>:3261–3419</code>)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-08 (CWM-08)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Unassign on Assigned to team and Assigned to me, with no reason asked (<code>:2220</code>)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-10, CW-01 (CWM-21)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assigned to me; the basic user's To action</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-11, CW-02 (CWM-24)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Every assignment, unassignment and note is stamped in UK time (S060)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-12 (CWM-04)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assign to me (<code>:2263</code>), and the admin user's own row on bulk assign</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">CW-03 (CWM-23)</td><td class="govuk-table__cell"><span class="status status--warn">Partial</span></td><td class="govuk-table__cell">The Completed tab is separate. It names the wrong decider on some certificates (S044, S067), and search can't find some of them (S068)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">DR-01</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">The admin user role works alone, with Assign to me</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">DF-01, DF-02</td><td class="govuk-table__cell"><span class="status status--bad">Not met</span></td><td class="govuk-table__cell">Usage measurement is not part of this work</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-02, CWM-12</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Search on both lists, and sortable tables with <code>aria-sort</code></td></tr>
                 </tbody>
               </table>
             </div>
+            <p class="govuk-body">The requirements doc describes more than the first release. Update these parts:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"17 of 19 met" should read 16 met and 1 partial, with TL-05 marked Partial and listed under gaps.</li>
+              <li>"View a summary of allocated/unallocated submissions", "view the current task allocations by individual" and the screenshot caption all describe the panel, which is now the future option.</li>
+              <li>"One case, several at once, or in bulk": in the first release, one case is a bulk assign of one.</li>
+              <li>It still cites the retired CC, MA and CM need IDs, and still describes basic user search as covering the whole pool (S079).</li>
+            </ul>
+            <p class="govuk-body">No requirement covers the basic user's Download report (Excel) button or the obligation figures on their list. Both come from the main certificates design.</p>
           </section>
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Prioritised gaps</h2>
             <h3 class="govuk-heading-m">Blockers</h3>
             <ol class="govuk-list govuk-list--number">
-              <li><strong>Limit basic users to their own cases.</strong> Hide Accept, Cancel and Add a note on a case that isn't theirs, and refuse the POST. In the build, return not found. Use <code>canDecide</code> as the other v4 workflows do.</li>
-              <li><strong>Record every assignment on the activity, and show times in UK time.</strong> Assign, assign to me, assign by count and bulk assign should each write an entry, as unassign does.</li>
-              <li><strong>Re-check on confirm.</strong> On assign and bulk assign, skip any case assigned since the page was built, and say how many were skipped.</li>
-              <li><strong>Fix the two level A accessibility failures.</strong> Move focus to the table after changing page. Add a caption to each obligations table, which needs wording from content design.</li>
-              <li><strong>Follow the error pattern on the list and bulk assign.</strong> Use a summary with a link, a message by the field and "Error:" in the title. Keep the numbers entered, and use <code>novalidate</code> with a text input set to <code>inputmode="numeric"</code>.</li>
+              <li><strong>Settle the three decisions</strong> in the <a class="govuk-link" href="#verdict">verdict</a>, then make each action work or remove it. Offer only what bulk assign accepts.</li>
             </ol>
             <h3 class="govuk-heading-m">Should fix</h3>
-            <p class="govuk-body">Fixed on 21 October 2026: an accepted case stays in the decider's Completed list (S028); the same workload figure everywhere (S009); no Assign link for people outside the producer type's team (S035); actions return to the tab they were taken on (S091); "1 submission assigned"; an empty state on "Assigned to me"; and the admin user's own row on bulk assign reads their name with "(you)". Still open:</p>
             <ol class="govuk-list govuk-list--number">
-              <li>Show who holds the case on the case page (S011).</li>
+              <li>Show the person who decided on the basic user's Completed tab, not the person allocated. Seed the data the same way (S044, S067; <code>:784–787</code>, <code>:2367–2399</code>).</li>
+              <li>Let the basic user's search find a certificate they accepted (S068).</li>
+              <li>Clear the stored selection and the counts entered when Assign stores a new selection, and when the admin user returns to the list (S127, S136; <code>:2003</code>, <code>:1645</code>).</li>
+              <li>After a bulk assign, open the tab the rows went to: Assigned to me when they all went to the admin user (S131).</li>
+              <li>Show how many rows Select all has ticked, or limit it to the rows on screen (S132).</li>
+              <li>Show the basic user's own name in the header, not "Syed Raza" (S123; <code>app/routes/v4/index.js:24</code>).</li>
+              <li>Add "Error:" to the title on the search error.</li>
+              <li>Escape the person's name in the bulk assign Change link (<code>distribute-review.njk:34</code>), and point the inline list error at the select-all checkbox with <code>aria-describedby</code> (<code>submissions-tabs.njk:101</code>).</li>
+              <li>Remove the unlinked routes and the dead search dataset (<code>search-panel.njk:91–95</code>).</li>
             </ol>
             <h3 class="govuk-heading-m">Nice to have</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Validate whole numbers on the server for assign by count and bulk assign, rejecting "1.5", "3abc" and negatives (S033, S041).</li>
-              <li>Keep the numbers entered when going back from bulk assign review (S038).</li>
-              <li>Ignore ids that don't exist on Assign to me (S090).</li>
-              <li>Limit select all to the rows on screen, or show how many are selected.</li>
-              <li>Bring the requirements doc up to date: basic user search is now limited to their own cases, and it still cites the retired MA and CC need IDs (S079).</li>
+              <li>Fix "Clear search" so it no longer carries <code>view=undefined</code> (S106).</li>
+              <li>Ignore ids that do not exist on Assign to me (S090).</li>
+              <li>Show who holds the case on the case page (S011).</li>
+              <li>Bring the requirements doc up to date (S079).</li>
+              <li>Move error wording out of the routes and into the templates (<code>:2079</code>, <code>:3335</code>, <code>:3360</code>).</li>
             </ul>
           </section>
 
           <section id="supporting">
             <h2 class="govuk-heading-l">Supporting coverage</h2>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Scope and decisions:</strong> <span class="status status--warn">Gap</span> The rule that a cancelled certificate's re-submission returns to the pot is decided in v3's allocation README, but isn't recorded in v4's VERSION.md or the 2.1 requirements log, where REG-02 and PKG-01 keep re-submissions with the original caseworker.</li>
-              <li><strong>Who uses it:</strong> <span class="status status--bad">Gap</span> What each user sees on the lists is clear and correct. What a basic user sees on a case that isn't theirs isn't (blocker 1).</li>
-              <li><strong>Content:</strong> <span class="status status--warn">Gap</span> No bracketed placeholders, but 22 copy points from the content review. Mixed terms: assign and allocate, team member and basic user, "Assigned to me" and "To action". Final buttons say "Confirm" rather than what they do. Titles don't match the h1 on bulk assign.</li>
-              <li><strong>Feedback:</strong> <span class="status status--good">Pass</span> Every action shows a success banner that takes focus, and the change shows in the other user's list.</li>
-              <li><strong>Cross-cutting:</strong> <span class="status status--good">Pass</span> Wide tables scroll in their own pane at phone width. The Excel download is the admin user's only.</li>
-              <li><strong>Server-side checks:</strong> <span class="status status--warn">Note</span> The admin user's POSTs don't check the role. In the prototype the persona comes from the address, so this is by design, but the build must check it.</li>
-            </ul>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Supporting coverage</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Dimension</th>
+                    <th scope="col" class="govuk-table__header">Result</th>
+                    <th scope="col" class="govuk-table__header">Findings</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">A. Scope and decisions</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">What is in and out of the first release is recorded in VERSION.md and the change record. Three decisions are open (see <a class="govuk-link" href="#decisions">decisions needed</a>).</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">C. Who uses it</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">Each user's tabs, columns and actions match the design. A basic user can open and decide any case by its address. This follows the team decision of 21 October: every decision is logged against who made it.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">E. Content</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">All copy is final, with no placeholders. Bulk assign says "Team member", "case" and "distribute" where the list says "basic user", "submission" and "assign". "5 assigned to you" has no noun. The bulk assign titles say "pEPR case management". Admin search shows "Submission status" before the date, but the list shows "Status" after it (S105). The basic user's scheme search shows a column their list does not (S118). The wording changes are suggested, not made. They need your agreement.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">F. Feedback and messages</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">Every action shows a banner and updates the tab counts. No action sends a message.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">G. Cross-cutting</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">Download report (Excel) links to the v3 report route. The live service has only a CSV per tab, so the whole-year report is a new route. Tables scroll in their own pane at 320px.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="live-fit">
             <h2 class="govuk-heading-l">Fit to the live front end</h2>
-            <p class="govuk-body">Checked against <code>waste-packaging-regulators-fe</code> at commit <code>c387b78</code>, 7 commits behind its main branch as last fetched. It uses govuk-frontend 6.3.0 (the prototype has 6.5.1) and MoJ Frontend 11.1.0. The live service has no allocation screens yet, so all of them are new build.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Tabs, sorting and paging:</strong> <span class="status status--warn">Gap</span> Live renders one tab panel per request, sorts on the server with <code>appSortingColumnHeader</code> and pages with <code>pagination</code>. "Assigned to me" should be another server tab.</li>
-              <li><strong>Reuse:</strong> <span class="status status--warn">Gap</span> Use live's <code>appSubmissionStatusTag</code>, <code>appStatusTag</code>, <code>appOrganisationLink</code>, the producer sub-navigation partial and the existing download link.</li>
-              <li><strong>Structure:</strong> <span class="status status--warn">Gap</span> These should each be an <code>app*</code> macro and template taking one params object: the selectable rows table, the "left to assign" counter and the cancel button group. Button wording, pluralising, selectability and banner HTML are worked out in templates and belong in the controller and locale files (<code>submissions-tabs.njk:64–91</code>, <code>_table-cells.njk:126–131</code>, <code>list-messages.njk:31–42</code>, <code>distribute-review.njk:32</code>).</li>
-              <li><strong>Components:</strong> <span class="status status--warn">Gap</span> Bulk assign uses a raw <code>type="number"</code> input; use <a class="govuk-link" href="https://design-system.service.gov.uk/components/text-input/#numbers"><code>govukInput</code> with <code>inputmode="numeric"</code></a>. Bulk assign review builds table cells as HTML strings; a <a class="govuk-link" href="https://design-system.service.gov.uk/components/summary-list/">summary list</a> with change links fits. The panel's figures use a heading style on a paragraph.</li>
-              <li><strong>Styles:</strong> <span class="status status--warn">Gap</span> <code>.govuk-tag { max-width: none !important }</code> in <code>_v4.scss</code> overrides every tag. The compact table font size can use <code>govuk-!-font-size-16</code>, which live already has.</li>
-              <li><strong>Live-only work:</strong> <span class="status status--good">N/A</span> Security tokens on every form, locale keys in <code>en.json</code> and <code>cy.json</code>, and explicit imports. These go in the build guide's code, not the prototype.</li>
-            </ul>
+            <p class="govuk-body">Checked against the live service's front-end repository (waste-packaging-regulators-fe) at <code>c387b78</code>. That copy is 30 commits behind its main branch. It uses govuk-frontend 6.3.0. It declares MoJ Frontend 11.1.0 but has 9.0.0 installed. Every GOV.UK component option the prototype uses exists in 6.3.0.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Fit to the live front end</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Area</th>
+                    <th scope="col" class="govuk-table__header">Result</th>
+                    <th scope="col" class="govuk-table__header">Finding</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs, sorting, paging</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">The prototype does these in the browser. The live service does them on the server, with tab links, its sorting-column-header component and its pagination. It loads no tabs or MoJ JavaScript.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Table cells</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">The live service has its own components for these. Use its organisation-link for the name cell, as a row header. Use submission-status-tag for status. Use status-tag for Met, Not met and No data, which already matches.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Selecting rows</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">The prototype hand-builds its checkboxes and select-all, to avoid a clash with sorting. Once sorting is on the server, MoJ multi-select works and replaces them.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Forms</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">Every live POST form carries <code>appCsrfField</code>, and its submit button uses <code>preventDoubleClick</code>. The assign form, the search actions and bulk assign need both. The link-styled buttons in search results are custom CSS: use a secondary <code>govukButton</code>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Copy and filters</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">Live keeps every string in <code>en.json</code> and <code>cy.json</code>, read with <code>t()</code>. Its filters are <code>formatDate</code>, <code>formatCurrency</code> and <code>assign</code>. Prototype filters such as <code>numComma</code> and <code>displayDate</code> become controller work or <code>formatDate</code>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Inline scripts</td><td class="govuk-table__cell"><span class="status status--warn">Gap</span></td><td class="govuk-table__cell">The live service needs a CSP nonce on inline scripts. The bulk assign counter script needs one. The tab-opening script goes once tabs are server links.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Search panel, sub-navigation, banners, error summary</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">These match the live markup closely. The sub-navigation parameter is named differently: <code>producer-type</code> in the prototype, <code>type</code> live.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Report download macro</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">The component folder shape matches the live one. Only the route it links to is new.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Sass</td><td class="govuk-table__cell"><span class="status status--good">Pass</span></td><td class="govuk-table__cell">The compact table style is live's <code>.v3-compact-table</code> under another name. The tag width override and the empty search panel rule are not needed.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="decisions">
             <h2 class="govuk-heading-l">Decisions needed</h2>
-            <p class="govuk-body">Settled on 21 October 2026: workload is everything assigned to a person, broken down by state in Team workload; decided cases can be assigned and unassigned; each regulator's pool holds only the producers in its own nation (EA for England, and so on). Still open:</p>
             <ol class="govuk-list govuk-list--number">
-              <li>Should CSoC re-submissions carry the same marker and "decided by" as registration and packaging re-submissions?</li>
-              <li>On not-submitted rows, should a date not yet set read "No data" or "Not applicable"? This applies across every version.</li>
+              <li><strong>Assigned to team tab.</strong> Should Assign move a held row to someone else in one step? Or should the tab offer only Unassign? (S134)</li>
+              <li><strong>Decided work.</strong> The 21 October decision said decided cases can be reassigned. Does that still hold in the first release, now that Completed is read-only? If not, remove Assign from decided rows in search. (S019)</li>
+              <li><strong>Re-submissions after a cancellation.</strong> A cancellation returns the re-submission to the pot, but no tab holds it. Should the first release show it on Unassigned, or leave it unallocated until it arrives? (S135)</li>
+              <li><strong>Search columns.</strong> Should admin search follow the list's column order and say "Status", or keep main's order and "Submission status"? (S105, S118)</li>
+              <li><strong>Still open from 21 October:</strong> "No data" or "Not applicable" for a date not yet set (S073).</li>
+              <li><strong>CSoC re-submissions.</strong> The <a class="govuk-link" href="/docs/cdp-across-journeys/design-options/resubmissions-display">re-submissions design options</a> rule out a marker because "CSoC has no re-submissions". A cancelled certificate does get re-submitted in the prototype. Does that reasoning still hold? (S004)</li>
             </ol>
           </section>
 

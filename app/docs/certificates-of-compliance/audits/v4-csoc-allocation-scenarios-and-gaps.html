@@ -8,7 +8,7 @@
   <title>CSoC allocation scenarios and gaps (v4)</title>
   <meta name="description" content="Every allocation scenario on the v4 certificates and statements of compliance lists, whether the prototype handles it, and what is missing.">
   <meta name="artifact-type" content="audit">
-  <meta name="artifact-date" content="2026-10-21">
+  <meta name="artifact-date" content="2026-11-02">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -66,8 +66,9 @@
 
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
-            <p class="govuk-body">Allocation on the v4 certificates lists: the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending">admin user list</a> and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC scenarios and gaps</a>.</p>
-            <p class="govuk-body">Checked on 20 October 2026. Re-checked on 21 October 2026: 13 gaps fixed, and three settled by team decisions.</p>
+            <p class="govuk-body">Allocation on the v4 certificates lists as it stands for the first release: the <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">admin user list</a>, with its tabs by who holds the work, and the <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC scenarios and gaps</a>.</p>
+            <p class="govuk-body">Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.</p>
+            <p class="govuk-body">118 scenarios apply to the first release: 100 work and 18 are gaps.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
               <thead class="govuk-table__head">
@@ -82,19 +83,19 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">94</td>
-                  <td class="govuk-table__cell">87</td>
-                  <td class="govuk-table__cell">7</td>
+                  <td class="govuk-table__cell">118</td>
+                  <td class="govuk-table__cell">100</td>
+                  <td class="govuk-table__cell">18</td>
                   <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">7</td>
+                  <td class="govuk-table__cell">6</td>
+                  <td class="govuk-table__cell">12</td>
                 </tr>
               </tbody>
             </table>
             <h3 class="govuk-heading-m">How the list was made</h3>
             <ol class="govuk-list govuk-list--number">
-              <li>Requirements came from the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md and the team's recorded decisions.</li>
-              <li>Four separate reviews listed scenarios: each journey, each allocation state on each page, edge cases, and each requirement and rule.</li>
+              <li>Requirements came from the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a> (TL, CW and DR IDs), the user needs log, v4's VERSION.md, the <a class="govuk-link" href="/changes/certificates-list-work-items-only">first-release change record</a> and the team's recorded decisions.</li>
+              <li>Four separate reviews listed scenarios: each journey, each allocation state on each page, edge cases, and each requirement and rule. The 2 November re-check added scenarios for the first-release tabs, columns and assign flow.</li>
               <li>Each scenario was tried in the running prototype in a fresh session, as the admin user and the basic user.</li>
               <li>A second review tried to disprove each gap. Only those that held up are listed.</li>
             </ol>
@@ -104,7 +105,7 @@
 
           <section id="gaps">
             <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">Of the 7 gaps, 4 are missing behaviour and 3 need a decision. Highest severity first.</p>
+            <p class="govuk-body">Of the 18 gaps, 9 are missing behaviour, 5 need a decision and 4 break a rule. Highest severity first.</p>
             <div class="app-scroll">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
@@ -118,10 +119,40 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-004">S004</a></td>
-                  <td class="govuk-table__cell">The re-submissions design options doc covers registration and packaging data only (line 87). Nobody has decided whether CSoC re-submissions in Pending need a marker or the name of whoever cancelled the original.<br><span class="govuk-body-s app-muted">Fix: Decide whether the re-submissions option applies to CSoC. If it does, add a marker and the previous decider to the row or the picker.</span></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-019">S019</a></td>
+                  <td class="govuk-table__cell">Admin search offers Assign on an Accepted (or any decided) unassigned row, but the bulk assign it leads to only draws from pending submissions, so the admin lands on &quot;All submissions are assigned&quot; with no explanation. The 21 Oct 2026 decision that decided cases are re-assignable is no longer honoured by the list (Completed is read-only) and the search action is a dead end.<br><span class="govuk-body-s app-muted">Fix: Either only render Assign on search rows whose status is Pending (and show &quot;Not applicable&quot; for decided ones, as closed submissions already do), or let bulk assign accept the selected decided case. Decide which rule stands in the first release.</span></td>
+                  <td class="govuk-table__cell">Contradicts rule</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-044">S044</a></td>
+                  <td class="govuk-table__cell">The basic user's Completed tab lists accepted certificates that someone else decided, with 'Sarah Sheridan' in Assigned to, so it disagrees with the admin's Completed tab and with the case's own 'Accepted by'. The seed allocates the first 6 accepted direct-producer certificates to cs-cw-01 whatever their reviewedBy (certificates-of-compliance.js 784-787), and the basic list puts any allocated Accepted certificate into Completed with the allocation's name (2367-2399) instead of following the rule that an accepted certificate stays with whoever accepted it.<br><span class="govuk-body-s app-muted">Fix: Build the basic user's Completed only from certificates with reviewedBy equal to the basic user (drop the allocation path for Accepted rows, or set allocatedToName to reviewedBy as the admin list does), and seed completed work by picking accepted certificates whose reviewedBy is Sarah Sheridan rather than allocating others' decisions to her.</span></td>
+                  <td class="govuk-table__cell">Contradicts rule</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-068">S068</a></td>
+                  <td class="govuk-table__cell">The basic user's search drops any submission with no live assignee (hideUnassigned), so an accepted certificate that is theirs only because they accepted it (reviewedBy, not allocated) is listed in their Completed tab but cannot be found by their search. Cancelled ones are found because the cancelled row takes its name from the cancellation event.<br><span class="govuk-body-s app-muted">Fix: In buildSearchVars, when hideUnassigned is set, fall back to cert.reviewedBy for an Accepted submission with no allocatedToName, so the search scope matches the Completed tab.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-134">S134</a></td>
+                  <td class="govuk-table__cell">The Assigned to team tab offers Assign and Assign to me, but both are blocked for every row on it because every row is already assigned. Reassigning takes two steps (Unassign, then find the row on Unassigned and Assign) and the buttons that always fail are not explained.<br><span class="govuk-body-s app-muted">Fix: Either drop Assign and Assign to me from the Assigned to team tab (leave Unassign), or let Assign from that tab reassign in one step by unassigning first, with the activity log recording both.</span></td>
                   <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-135">S135</a></td>
+                  <td class="govuk-table__cell">The admin search offers an Assign action on a Not submitted re-submission that the first-release bulk assign then refuses, a dead end. Nothing in the first release can allocate an owed re-submission, although the team decision says a cancelled certificate returns to the pot for re-allocation.<br><span class="govuk-body-s app-muted">Fix: Either hide Assign on search rows whose status is Not submitted (show a hint like the cancelled record's cell), or scope the bulk pool to the selected ids whatever their status.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-136">S136</a></td>
+                  <td class="govuk-table__cell">Counts from an abandoned bulk assign carry into the next one. With a smaller selection they raise an error the admin did not cause. With a larger one they pass silently and can be confirmed by mistake.<br><span class="govuk-body-s app-muted">Fix: Clear custom-counts (and the stored proposal) when the Assign POST stores a new selection at :2003, so prefill only applies to Change from the review page.</span></td>
+                  <td class="govuk-table__cell">Contradicts rule</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-011">S011</a></td>
@@ -130,15 +161,9 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-033">S033</a></td>
-                  <td class="govuk-table__cell">Assign by count accepts &quot;1.5&quot; and &quot;3abc&quot; and silently assigns 1 and 3.<br><span class="govuk-body-s app-muted">Fix: Validate the whole input is a whole number (e.g. /^\d+$/) and show &quot;Enter a whole number&quot; otherwise.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-038">S038</a></td>
-                  <td class="govuk-table__cell">Change on the bulk assign review loses the numbers entered and the pool being assigned.<br><span class="govuk-body-s app-muted">Fix: Prefill inputs from the saved custom counts and carry status= in the Change and Back links.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-067">S067</a></td>
+                  <td class="govuk-table__cell">For a certificate the admin accepted while a basic user held it, the two Completed tabs disagree about who it sits with: the admin's says the acceptor (Rachel Adams), the basic user's says the holder (Sarah Sheridan). The rule is that an accepted certificate stays with whoever accepted it.<br><span class="govuk-body-s app-muted">Fix: In the basic user list, set allocatedToName to reviewedBy for every Accepted row in Completed (as line 2419 already does for the reviewedBy branch), so both lists name the acceptor.</span></td>
+                  <td class="govuk-table__cell">Contradicts rule</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
@@ -155,7 +180,49 @@
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-090">S090</a></td>
-                  <td class="govuk-table__cell">Assign to me (and Assign) accept any posted id, so a stale or tampered form reports success for a case that does not exist.<br><span class="govuk-body-s app-muted">Fix: In the build, check each posted id exists and is assignable before writing; count only real assignments in the banner.</span></td>
+                  <td class="govuk-table__cell">Assign to me accepts any posted id, so a stale or tampered form reports success for a case that does not exist. Bulk assign with only a bogus id lands on 'All submissions are assigned'.<br><span class="govuk-body-s app-muted">Fix: In the build, check each posted id exists and is assignable before writing; count only real assignments in the banner.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-105">S105</a></td>
+                  <td class="govuk-table__cell">The change record says search results &quot;carry the same columns as the list&quot;, but the status column comes before the date and is headed &quot;Submission status&quot;, not &quot;Status&quot;. The code says this deliberately mirrors main's search results.<br><span class="govuk-body-s app-muted">Fix: Decide whether search follows the list (Date submitted, Status) or main's search (Submission status, Date submitted), and align one of them.</span></td>
+                  <td class="govuk-table__cell">Rule unclear</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-106">S106</a></td>
+                  <td class="govuk-table__cell">activeView is never passed to the template, so hasViewParam writes &quot;undefined&quot; into the Clear search link and an empty view field into the search form.<br><span class="govuk-body-s app-muted">Fix: Pass activeView (&quot;future&quot; or &quot;first-release&quot;) from the route, or drop hasViewParam from the certificates config now the view toggle is session-held.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-118">S118</a></td>
+                  <td class="govuk-table__cell">The basic user scheme search adds a Recycling obligations column that the basic user scheme list does not show. The code comment says each search matches its own list, but the scheme branch carries an extra column copied from main's search.<br><span class="govuk-body-s app-muted">Fix: Drop Recycling obligations from the scheme branch of searchColumnsFor when obligations is set, or add it to the scheme list, so list and search match.</span></td>
+                  <td class="govuk-table__cell">Rule unclear</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-123">S123</a></td>
+                  <td class="govuk-table__cell">The v4 default user has no userName, so the account menu falls back to &quot;Syed Raza&quot;. The persona middleware keeps that default because its id and role match the basic-user persona.<br><span class="govuk-body-s app-muted">Fix: Add userName to the default user in app/routes/v4/index.js, or have personaMiddleware replace currentUser when userName is missing.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-127">S127</a></td>
+                  <td class="govuk-table__cell">The stored selection outlives an abandoned assign. Bulk assign opened by URL (or later from the future panel) is silently limited to it, and for the other producer type it wrongly says everything is assigned.<br><span class="govuk-body-s app-muted">Fix: Clear the stored selection when the admin list loads, or ignore it when its producer type differs from the page's.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-131">S131</a></td>
+                  <td class="govuk-table__cell">Confirm always lands on Assigned to team. When everything (or part) went to the admin, the tab shown does not contain it and its count does not change.<br><span class="govuk-body-s app-muted">Fix: Land on Assigned to me when every assigned row went to the admin, or name both tabs in the banner when the assignment was split.</span></td>
+                  <td class="govuk-table__cell">Behaviour missing</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#CSA-S-132">S132</a></td>
+                  <td class="govuk-table__cell">Select all reaches rows on pages the admin cannot see, and nothing says how many are selected until bulk assign step 1.<br><span class="govuk-body-s app-muted">Fix: Show &quot;N selected&quot; next to the buttons, updated as boxes are ticked.</span></td>
                   <td class="govuk-table__cell">Behaviour missing</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
                 </tr>
@@ -170,10 +237,17 @@
             <h2 class="govuk-heading-l">Decisions needed</h2>
             <p class="govuk-body">These need a decision before they can be built.</p>
             <ol class="govuk-list govuk-list--number">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-004">S004</a>: Should the re-submission marker and 'decided by' treatment be extended to CSoC re-submissions, which the doc currently leaves out?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-011">S011</a>: Does the admin need to assign from the details page, or is the list enough?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-019">S019</a>: Are decided (Accepted) cases still re-assignable in the first release? If not, the search Assign action should not be offered on them.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-044">S044</a>: Should a basic user's Completed ever list a case another person decided, for example one re-assigned to them after acceptance?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-067">S067</a>: Should a case the admin decided for a basic user show in that basic user's Completed at all, and if so whose name should it carry?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-073">S073</a>: Is &quot;Not applicable&quot; deliberate here?</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-079">S079</a>: Requirements doc is out of date: says basic user search is pool-wide, and cites retired MA/CC need IDs.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-105">S105</a>: Is the different column order and header in search results accidental or deliberate?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-118">S118</a>: Should a basic user see Recycling obligations for compliance schemes, on the list as well as search, or on neither?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-132">S132</a>: Should select all cover only the visible page, or every page with a count shown?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-134">S134</a>: Should an admin be able to move a case from one basic user to another in one step, or is the explicit Unassign first the intended rule?</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSA-S-135">S135</a>: Should an owed re-submission be allocatable before it arrives, or only once it is Pending on the Unassigned tab?</li>
             </ol>
           </section>
 
@@ -183,7 +257,7 @@
             <h2 class="govuk-heading-l">Scenarios</h2>
             <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
             <h3 class="govuk-heading-m" id="j-allocation-panel">Allocation panel</h3>
-            <p class="govuk-body">12 scenarios, 10 working.</p>
+            <p class="govuk-body">8 scenarios, 7 working, 4 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Allocation panel scenarios</caption>
@@ -200,64 +274,64 @@
                 <tr class="govuk-table__row" id="CSA-S-001">
                   <td class="govuk-table__cell">S001</td>
                   <td class="govuk-table__cell">Admin user lands on the list and sees what is left to assign and each basic user's caseload</td>
-                  <td class="govuk-table__cell">Panel shows To assign and Assigned counts that add up to the Pending tab total, an Assign link to bulk assign, and a Team workload row per basic user with Not submitted, Pending, Accepted and an 'Assign to &lt;name&gt;' link, plus an 'Assigned to me' row and a Total row</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Panel shows To assign and Assigned counts that add up to the Pending tab total, an Assign link to bulk assign, and a Team workload row per basic user with Not submitted, Pending, Accepted and an 'Assign to &lt;name&gt;' link, plus an 'Assigned to me' row and a Total row</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S001</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-002">
                   <td class="govuk-table__cell">S002</td>
                   <td class="govuk-table__cell">Direct producers: To assign and Assigned add up to the Pending tab, and the Team workload Pending total matches Assigned</td>
-                  <td class="govuk-table__cell">To assign + Assigned = Pending tab count. Team workload Pending column total (including the 'Assigned to me' row) = Assigned.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): To assign + Assigned = Pending tab count. Team workload Pending column total (including the 'Assigned to me' row) = Assigned.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending">Open example<span class="govuk-visually-hidden"> for S002</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-003">
                   <td class="govuk-table__cell">S003</td>
                   <td class="govuk-table__cell">Compliance schemes: panel, tabs and workload agree</td>
-                  <td class="govuk-table__cell">To assign + Assigned = Pending. Workload Pending total = Assigned. Every person who holds a scheme has a row.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): To assign + Assigned = Pending. Workload Pending total = Assigned. Every person who holds a scheme has a row.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S003</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-004">
                   <td class="govuk-table__cell">S004</td>
                   <td class="govuk-table__cell">A cancelled-then-re-submitted case waiting in Pending can be told apart from an original when assigning</td>
                   <td class="govuk-table__cell">The admin user can tell the row is a re-submission, and can see who cancelled the original so it can go back to the same person (CWM-03).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending">Open example<span class="govuk-visually-hidden"> for S004</span></a></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S004</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-005">
                   <td class="govuk-table__cell">S005</td>
                   <td class="govuk-table__cell">Cancelled tab rows are records only, with no allocation controls</td>
-                  <td class="govuk-table__cell">No checkboxes or Assign buttons. Each row links to the cancelled-submission snapshot (a documented v3 main link).</td>
+                  <td class="govuk-table__cell">No checkboxes or Assign buttons. Each cancelled row links to the cancelled-submission snapshot (a documented v3 main link).</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=cancelled">Open example<span class="govuk-visually-hidden"> for S005</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S005</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-006">
                   <td class="govuk-table__cell">S006</td>
                   <td class="govuk-table__cell">Admin has nothing in &quot;Assigned to me&quot;.</td>
                   <td class="govuk-table__cell">Clear empty state: count of 0 and no empty table or buttons.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=mine#mine">Open example<span class="govuk-visually-hidden"> for S006</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=mine#mine">Open example<span class="govuk-visually-hidden"> for S006</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-007">
                   <td class="govuk-table__cell">S007</td>
                   <td class="govuk-table__cell">Admin user sees which cases are assigned and to whom</td>
                   <td class="govuk-table__cell">TL-01: &quot;The admin user can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-008">
                   <td class="govuk-table__cell">S008</td>
                   <td class="govuk-table__cell">New work is the unassigned work</td>
                   <td class="govuk-table__cell">TL-02: &quot;The admin user can view/differentiate new cases, so they can delegate the work to basic users&quot; - met by team decision &quot;New work is the unassigned work&quot; (6 Jul 2026)</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S008</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S008</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-009">
                   <td class="govuk-table__cell">S009</td>
                   <td class="govuk-table__cell">Admin user checks the workload across basic users</td>
-                  <td class="govuk-table__cell">TL-05: &quot;The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload&quot;<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: Team decision, 21 October 2026: workload is everything assigned to the person, broken down by state in Team workload. The picker, assign by count and bulk assign now all show that total, for the producer type being assigned.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): TL-05: &quot;The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload&quot;<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: Team decision, 21 October 2026: workload is everything assigned to the person, broken down by state in Team workload. The picker, assign by count and bulk assign now all show that total, for the producer type being assigned.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S009</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-010">
@@ -265,7 +339,7 @@
                   <td class="govuk-table__cell">Allocation state kept distinct from review status</td>
                   <td class="govuk-table__cell">&quot;Keep allocation ... and submission/review status ... as separate concerns in the UI. Don't mix allocation metrics and status metrics in the same panel.&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S010</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S010</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-011">
                   <td class="govuk-table__cell">S011</td>
@@ -279,14 +353,14 @@
                   <td class="govuk-table__cell">Known allocation needs not covered</td>
                   <td class="govuk-table__cell">CWM-01 notification of new work; CWM-03 who last worked a producer; CWM-11/CWM-14 priority; CWM-06/CWM-18 area allocation and workload</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S012</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S012</span></a></td>
                 </tr>
               </tbody>
             </table>
             </div>
 
             <h3 class="govuk-heading-m" id="j-assign">Assign</h3>
-            <p class="govuk-body">9 scenarios, 9 working.</p>
+            <p class="govuk-body">10 scenarios, 6 working, 5 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Assign scenarios</caption>
@@ -303,57 +377,57 @@
                 <tr class="govuk-table__row" id="CSA-S-013">
                   <td class="govuk-table__cell">S013</td>
                   <td class="govuk-table__cell">Admin user assigns selected pending rows to a basic user</td>
-                  <td class="govuk-table__cell">Picker page lists the 2 selected rows and every basic user; on Confirm the list returns with a success banner '2 submissions assigned to James Cooper', both rows show James Cooper, To assign drops by 2 and James's Pending count rises by 2</td>
+                  <td class="govuk-table__cell">Assign goes to bulk assign step 1 scoped to the selection (&quot;2 of 2 left to assign&quot;) listing every basic user with their workload; the admin sets how many each gets, Continue shows the review, Confirm returns to the list on the Assigned to team tab with a success banner &quot;2 submissions assigned&quot;, both rows show James Cooper and the Unassigned count drops by 2</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S013</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S013</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-014">
                   <td class="govuk-table__cell">S014</td>
                   <td class="govuk-table__cell">Admin user presses Confirm on the picker without choosing anyone</td>
-                  <td class="govuk-table__cell">Page re-shows with an error summary and inline error 'Select a basic user'; selection kept</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Page re-shows with an error summary and inline error 'Select a basic user'; selection kept</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S014</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-015">
                   <td class="govuk-table__cell">S015</td>
                   <td class="govuk-table__cell">Admin user goes back or cancels from the picker</td>
-                  <td class="govuk-table__cell">Both return to the Pending tab of the same producer type; nothing is assigned</td>
+                  <td class="govuk-table__cell">Back returns to the tab of the same producer type the rows were ticked on; nothing is assigned</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S015</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S015</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-016">
                   <td class="govuk-table__cell">S016</td>
                   <td class="govuk-table__cell">The owed re-submission is assigned again to the person who cancelled</td>
-                  <td class="govuk-table__cell">Basic To action shows 107060 as Not submitted with 'Not applicable' date, linking to the re-submission view. Completed still shows the Cancelled record. Sarah's workload Not submitted +1.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Basic To action shows 107060 as Not submitted with 'Not applicable' date, linking to the re-submission view. Completed still shows the Cancelled record. Sarah's workload Not submitted +1.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S016</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-017">
                   <td class="govuk-table__cell">S017</td>
                   <td class="govuk-table__cell">Assigning an Accepted case lands directly in the basic user's Completed</td>
-                  <td class="govuk-table__cell">It appears in Sarah's Completed, not To action. Workload Accepted for Sarah +1. The panel headline does not change.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): It appears in Sarah's Completed, not To action. Workload Accepted for Sarah +1. The panel headline does not change.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S017</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-018">
                   <td class="govuk-table__cell">S018</td>
                   <td class="govuk-table__cell">Admin reaches the &quot;Who do you want to assign&quot; page and presses Continue without choosing a basic user, or posts an id that is not on the team.</td>
-                  <td class="govuk-table__cell">Page re-renders with an error summary &quot;Select a basic user&quot; linking to #assign-to, an inline error on the radios, and a page title starting &quot;Error:&quot;. Nothing is assigned.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Page re-renders with an error summary &quot;Select a basic user&quot; linking to #assign-to, an inline error on the radios, and a page title starting &quot;Error:&quot;. Nothing is assigned.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S018</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-019">
                   <td class="govuk-table__cell">S019</td>
                   <td class="govuk-table__cell">Admin assigns a case that has already been decided (Accepted), or assigns from the Accepted tab.</td>
                   <td class="govuk-table__cell">Rule needs confirming. The code comment says accepted cases are assigned one at a time only, never in bulk; the preassigned journey blocks unassigning accepted work.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=accepted#accepted">Open example<span class="govuk-visually-hidden"> for S019</span></a></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=114872">Open example<span class="govuk-visually-hidden"> for S019</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-020">
                   <td class="govuk-table__cell">S020</td>
                   <td class="govuk-table__cell">Admin re-posts the assign confirmation with the browser Back button after the assignment was made.</td>
-                  <td class="govuk-table__cell">Nothing is re-assigned; admin is returned to the list.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Nothing is re-assigned; admin is returned to the list.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S020</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-021">
@@ -361,14 +435,56 @@
                   <td class="govuk-table__cell">Admin user assigns several cases to one basic user</td>
                   <td class="govuk-table__cell">TL-07: &quot;The admin user can allocate multiple cases to a specific basic user, so they can direct work to the right person&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-125">
+                  <td class="govuk-table__cell">S125</td>
+                  <td class="govuk-table__cell">Admin user abandons an assign, then selects different rows and assigns again</td>
+                  <td class="govuk-table__cell">Step 1 is scoped to the new selection (2 of 2), not the abandoned one (3).</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S125</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-128">
+                  <td class="govuk-table__cell">S128</td>
+                  <td class="govuk-table__cell">Admin search Assign on a pending unassigned row</td>
+                  <td class="govuk-table__cell">Bulk assign shows 1 of 1; Confirm assigns it and lands on Assigned to team with a banner.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=100032">Open example<span class="govuk-visually-hidden"> for S128</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-129">
+                  <td class="govuk-table__cell">S129</td>
+                  <td class="govuk-table__cell">Assigning compliance-scheme rows is scoped to schemes and the scheme team</td>
+                  <td class="govuk-table__cell">Step 1 shows 2 of 2 and lists the compliance-scheme basic users, not the direct-producer team.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S129</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-131">
+                  <td class="govuk-table__cell">S131</td>
+                  <td class="govuk-table__cell">Admin user assigns to themselves through bulk assign</td>
+                  <td class="govuk-table__cell">The row goes to Assigned to me, and the page the admin lands on shows where it went.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S131</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-132">
+                  <td class="govuk-table__cell">S132</td>
+                  <td class="govuk-table__cell">Select all on Unassigned selects every page, and the admin can see how many before pressing Assign</td>
+                  <td class="govuk-table__cell">All 244 are selected and step 1 shows 244 of 244. Before pressing Assign the page says how many are selected, since 194 of them are on other pages.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S132</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-136">
+                  <td class="govuk-table__cell">S136</td>
+                  <td class="govuk-table__cell">A new Assign after abandoning at the review page starts with the abandoned counts</td>
+                  <td class="govuk-table__cell">A new Assign starts with every To assign input at 0 for the new selection.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S136</span></a></td>
                 </tr>
               </tbody>
             </table>
             </div>
 
             <h3 class="govuk-heading-m" id="j-assign-to-me-and-unassign">Assign to me and unassign</h3>
-            <p class="govuk-body">7 scenarios, 7 working.</p>
+            <p class="govuk-body">8 scenarios, 8 working, 1 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Assign to me and unassign scenarios</caption>
@@ -385,29 +501,29 @@
                 <tr class="govuk-table__row" id="CSA-S-022">
                   <td class="govuk-table__cell">S022</td>
                   <td class="govuk-table__cell">Admin user takes unassigned rows themselves</td>
-                  <td class="govuk-table__cell">Banner '2 submissions assigned to you'; rows move into the 'Assigned to me' tab and the 'Assigned to me' workload row</td>
+                  <td class="govuk-table__cell">Banner '2 submissions assigned to you'; rows move into the 'Assigned to me' tab</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S022</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S022</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-023">
                   <td class="govuk-table__cell">S023</td>
                   <td class="govuk-table__cell">Admin user tries 'Assign to me' on a row someone else holds, or with nothing ticked</td>
                   <td class="govuk-table__cell">No rows: 'Select a submission to assign to you'. Assigned row: blocked with 'You must unassign a submission before you can assign it to yourself'</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S023</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S023</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-024">
                   <td class="govuk-table__cell">S024</td>
                   <td class="govuk-table__cell">Admin user unassigns a mix of assigned and unassigned rows</td>
                   <td class="govuk-table__cell">Only the assigned row is unassigned; banner '1 submission unassigned'; no reason asked; details Activity shows 'Unassigned by Rachel Adams' with date and time</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S024</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S024</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-025">
                   <td class="govuk-table__cell">S025</td>
                   <td class="govuk-table__cell">Admin user assigns a Not submitted case to themselves</td>
-                  <td class="govuk-table__cell">It is on Assigned to me with status Not submitted. The workload 'Assigned to me' row Not submitted +1. The panel headline does not change (pending only). Details show no Accept or Cancel.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): It is on Assigned to me with status Not submitted. The workload 'Assigned to me' row Not submitted +1. The panel headline does not change (pending only). Details show no Accept or Cancel.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=mine">Open example<span class="govuk-visually-hidden"> for S025</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-026">
@@ -415,14 +531,14 @@
                   <td class="govuk-table__cell">Admin presses Assign to me on a row assigned to someone else, or to themselves.</td>
                   <td class="govuk-table__cell">Someone else's: &quot;You must unassign a submission before you can assign it to yourself&quot;. Own: &quot;This submission is already assigned to you.&quot; Nothing changes.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S026</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team#team">Open example<span class="govuk-visually-hidden"> for S026</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-027">
                   <td class="govuk-table__cell">S027</td>
                   <td class="govuk-table__cell">Admin unassigns a row that is already unassigned, and a mix of assigned and unassigned rows.</td>
                   <td class="govuk-table__cell">Alone: error &quot;This submission is already unassigned&quot;. Mixed: the assigned one is unassigned, banner counts only that one (&quot;1 submission unassigned&quot;).</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S027</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team#team">Open example<span class="govuk-visually-hidden"> for S027</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-028">
                   <td class="govuk-table__cell">S028</td>
@@ -431,12 +547,26 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S028</span></a></td>
                 </tr>
+                <tr class="govuk-table__row" id="CSA-S-130">
+                  <td class="govuk-table__cell">S130</td>
+                  <td class="govuk-table__cell">Assign to me from the Unassigned tab</td>
+                  <td class="govuk-table__cell">Rows move to Assigned to me, tab counts update, a banner confirms.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S130</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-133">
+                  <td class="govuk-table__cell">S133</td>
+                  <td class="govuk-table__cell">Unassign from Assigned to me and from Assigned to team</td>
+                  <td class="govuk-table__cell">Rows return to Unassigned, counts update, a banner confirms, the admin stays on the tab they acted from.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=mine&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S133</span></a></td>
+                </tr>
               </tbody>
             </table>
             </div>
 
             <h3 class="govuk-heading-m" id="j-assign-by-count">Assign by count</h3>
-            <p class="govuk-body">7 scenarios, 6 working.</p>
+            <p class="govuk-body">0 scenarios, 0 working, 7 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Assign by count scenarios</caption>
@@ -453,50 +583,50 @@
                 <tr class="govuk-table__row" id="CSA-S-029">
                   <td class="govuk-table__cell">S029</td>
                   <td class="govuk-table__cell">Admin user assigns a number of pending submissions to one basic user from Team workload</td>
-                  <td class="govuk-table__cell">Page says how many are left and Liam's current caseload; on submit, banner '1 submission assigned to Liam Murray' and Liam's Pending goes up by 1</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Page says how many are left and Liam's current caseload; on submit, banner '1 submission assigned to Liam Murray' and Liam's Pending goes up by 1</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S029</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-030">
                   <td class="govuk-table__cell">S030</td>
                   <td class="govuk-table__cell">Admin user enters a bad number on assign by count, or opens it for an unknown person</td>
-                  <td class="govuk-table__cell">Errors: 'Enter how many submissions to assign', 'Enter a number of 1 or more', 'There are only N pending submissions to allocate'; unknown person returns to the list</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Errors: 'Enter how many submissions to assign', 'Enter a number of 1 or more', 'There are only N pending submissions to allocate'; unknown person returns to the list</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S030</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-031">
                   <td class="govuk-table__cell">S031</td>
                   <td class="govuk-table__cell">Assign by count draws from unassigned pending only, and rejects too many</td>
-                  <td class="govuk-table__cell">4 cases are assigned (To assign -4, Hannah +4). 9999 shows 'There are only N pending submissions to allocate', where N = To assign.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): 4 cases are assigned (To assign -4, Hannah +4). 9999 shows 'There are only N pending submissions to allocate', where N = To assign.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-05&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S031</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-032">
                   <td class="govuk-table__cell">S032</td>
                   <td class="govuk-table__cell">Admin enters an empty, zero, negative or non-numeric number on &quot;Assign pending submissions to &lt;name&gt;&quot;.</td>
-                  <td class="govuk-table__cell">Re-render with error summary linking to #assign-count, inline error, entered value kept, title starts &quot;Error:&quot;. Blank: &quot;Enter how many submissions to assign&quot;. 0 or negative: &quot;Enter a number of 1 or more&quot;. Non-numeric: a &quot;must be a number&quot; message per GOV.UK pattern.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Re-render with error summary linking to #assign-count, inline error, entered value kept, title starts &quot;Error:&quot;. Blank: &quot;Enter how many submissions to assign&quot;. 0 or negative: &quot;Enter a number of 1 or more&quot;. Non-numeric: a &quot;must be a number&quot; message per GOV.UK pattern.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02">Open example<span class="govuk-visually-hidden"> for S032</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-033">
                   <td class="govuk-table__cell">S033</td>
                   <td class="govuk-table__cell">Admin enters a decimal or a number with trailing letters.</td>
-                  <td class="govuk-table__cell">Rejected with an error: only whole numbers are accepted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Rejected with an error: only whole numbers are accepted.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02">Open example<span class="govuk-visually-hidden"> for S033</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-034">
                   <td class="govuk-table__cell">S034</td>
                   <td class="govuk-table__cell">Admin asks for more submissions than are unassigned, or opens the page with no or an unknown basic user.</td>
-                  <td class="govuk-table__cell">More than available: error &quot;There are only N pending submissions to allocate&quot;. No or unknown member: returned to the list.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): More than available: error &quot;There are only N pending submissions to allocate&quot;. No or unknown member: returned to the list.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02">Open example<span class="govuk-visually-hidden"> for S034</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-035">
                   <td class="govuk-table__cell">S035</td>
                   <td class="govuk-table__cell">Team workload row action for someone outside the producer type's team</td>
-                  <td class="govuk-table__cell">TL-05/TL-07: each row's action lets the admin assign that person more work, or the action is not offered<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The Assign link no longer shows on a Team workload row for someone outside that producer type's team.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): TL-05/TL-07: each row's action lets the admin assign that person more work, or the action is not offered<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The Assign link no longer shows on a Team workload row for someone outside that producer type's team.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-01&amp;producer-type=compliance-scheme">Open example<span class="govuk-visually-hidden"> for S035</span></a></td>
                 </tr>
               </tbody>
@@ -504,7 +634,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-distribute">Distribute</h3>
-            <p class="govuk-body">7 scenarios, 6 working.</p>
+            <p class="govuk-body">12 scenarios, 11 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Distribute scenarios</caption>
@@ -523,26 +653,26 @@
                   <td class="govuk-table__cell">Admin user bulk assigns pending submissions across several people</td>
                   <td class="govuk-table__cell">Settings shows how many are left to assign and each person's workload; review lists each person and how many they get; Confirm returns to the list with a success banner and the counts updated</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S036</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S036</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-037">
                   <td class="govuk-table__cell">S037</td>
                   <td class="govuk-table__cell">Admin user continues from bulk assign with nothing entered, or more than are available</td>
-                  <td class="govuk-table__cell">Errors 'Assign at least one submission to a basic user' and 'You can only assign N submissions total'</td>
+                  <td class="govuk-table__cell">Errors 'Assign at least one submission to a basic user' and 'You can only assign N submissions total', where N is the number of rows selected</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S037</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-038">
                   <td class="govuk-table__cell">S038</td>
                   <td class="govuk-table__cell">Admin user presses Change or Back on the bulk assign review</td>
-                  <td class="govuk-table__cell">Return to the settings page with the numbers already entered still filled in</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell">Return to the settings page with the numbers already entered still filled in<br><span class="govuk-body-s app-muted">Fixed on 2 November 2026: The settings page prefills each count from the saved counts, so Change and Back from the review come back to what was entered. The pool is the selection held in session, so it no longer depends on a status parameter in the link.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-review">Open example<span class="govuk-visually-hidden"> for S038</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-039">
                   <td class="govuk-table__cell">S039</td>
                   <td class="govuk-table__cell">Cases are assigned elsewhere between the bulk assign review and Confirm</td>
-                  <td class="govuk-table__cell">Confirm should skip or block rows that now have someone, since an assigned case must be unassigned first<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The review page now checks the counts against the pool as it is now. A case taken since the counts were set is swapped for the next unassigned one. If none are left, the review page says how many were already assigned to someone else and how many will be assigned, with a link to change the numbers, before Confirm. If cases are taken after the review page is shown, Confirm goes back to the review with the new numbers. Team decision: bulk assign is about how many, not which cases.</span></td>
+                  <td class="govuk-table__cell">Confirm should skip or block rows that now have someone, since an assigned case must be unassigned first; the admin sees the shortfall before anything is assigned<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The review page now checks the counts against the pool as it is now. A case taken since the counts were set is swapped for the next unassigned one. If none are left, the review page says how many were already assigned to someone else and how many will be assigned, with a link to change the numbers, before Confirm. If cases are taken after the review page is shown, Confirm goes back to the review with the new numbers. Team decision: bulk assign is about how many, not which cases.</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-review">Open example<span class="govuk-visually-hidden"> for S039</span></a></td>
                 </tr>
@@ -551,14 +681,14 @@
                   <td class="govuk-table__cell">Admin continues the bulk assign page with every count 0, or with text instead of numbers. Also when the totals add up to more than are unassigned.</td>
                   <td class="govuk-table__cell">Error summary &quot;Assign at least one submission to a basic user&quot; linking to the first count field, inline error on the count fields, entered values kept, title starts &quot;Error:&quot;.<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The form uses novalidate and text inputs with inputmode numeric. A total that does not add up shows inline above the table in an error group; a count that is not a whole number shows by that field. Values entered are kept, and the title starts with &quot;Error:&quot;.</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?status=pending&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S040</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S040</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-041">
                   <td class="govuk-table__cell">S041</td>
                   <td class="govuk-table__cell">A negative number is typed for one basic user so the total still looks valid.</td>
                   <td class="govuk-table__cell">Negative numbers are rejected with an error on that field.<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The server now rejects any count that is not a whole number of 0 or more, with an error by that field.</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?status=pending&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S041</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S041</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-042">
                   <td class="govuk-table__cell">S042</td>
@@ -567,12 +697,47 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-review">Open example<span class="govuk-visually-hidden"> for S042</span></a></td>
                 </tr>
+                <tr class="govuk-table__row" id="CSA-S-107">
+                  <td class="govuk-table__cell">S107</td>
+                  <td class="govuk-table__cell">Assign from the Unassigned tab goes into bulk assign with the pool scoped to the selection</td>
+                  <td class="govuk-table__cell">Lands on /distribute-settings?producer-type=direct-producer. &quot;3 of 3 left to assign&quot;. One row per assignable person with their workload, the admin included. Back link returns to the list on the Unassigned tab.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S107</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-108">
+                  <td class="govuk-table__cell">S108</td>
+                  <td class="govuk-table__cell">Counts that exceed the selection are refused</td>
+                  <td class="govuk-table__cell">Back on the settings page with &quot;You can only assign 3 submissions total&quot; in the summary and inline.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S108</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-109">
+                  <td class="govuk-table__cell">S109</td>
+                  <td class="govuk-table__cell">Review then Confirm lands on Assigned to team with the &quot;N submissions assigned&quot; banner and the rows now carry the assignees</td>
+                  <td class="govuk-table__cell">Review lists the two people with counts and Change links; Back goes to the settings page. Confirm redirects to the list on tab=team with a success banner &quot;3 submissions assigned&quot;; Unassigned drops by 3, Assigned to team rises by 3; the three rows show their new holder.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-review">Open example<span class="govuk-visually-hidden"> for S109</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-126">
+                  <td class="govuk-table__cell">S126</td>
+                  <td class="govuk-table__cell">Bulk assign opened directly after a completed assign covers the whole unassigned pool</td>
+                  <td class="govuk-table__cell">Step 1 offers every unassigned pending submission, because Confirm clears the stored selection.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S126</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-127">
+                  <td class="govuk-table__cell">S127</td>
+                  <td class="govuk-table__cell">Bulk assign opened directly after an abandoned assign keeps the stale selection</td>
+                  <td class="govuk-table__cell">Either the stale selection is cleared when the admin leaves the flow, or the page says it is assigning the earlier selection.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S127</span></a></td>
+                </tr>
               </tbody>
             </table>
             </div>
 
             <h3 class="govuk-heading-m" id="j-basic-user-list">Basic user list</h3>
-            <p class="govuk-body">8 scenarios, 8 working.</p>
+            <p class="govuk-body">8 scenarios, 7 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Basic user list scenarios</caption>
@@ -591,14 +756,14 @@
                   <td class="govuk-table__cell">Basic user sees cases the admin user just assigned to them</td>
                   <td class="govuk-table__cell">Both rows appear in 'To action' with Status; no assign, unassign or pool tabs; only 'To action' and 'Completed'</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S043</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S043</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-044">
                   <td class="govuk-table__cell">S044</td>
-                  <td class="govuk-table__cell">The basic user's lists agree with their row in the admin user's Team workload</td>
-                  <td class="govuk-table__cell">To action = Not submitted + Pending. Completed = Accepted + cancellations Sarah made.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S044</span></a></td>
+                  <td class="govuk-table__cell">The basic user's lists agree with their rows in the admin user's list</td>
+                  <td class="govuk-table__cell">To action = the pending cases held by Sarah on Assigned to team (plus any Not submitted case assigned to her, which has no admin tab). Completed = the Completed rows that name Sarah: accepted by her and cancellations she made.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S044</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-045">
                   <td class="govuk-table__cell">S045</td>
@@ -612,35 +777,35 @@
                   <td class="govuk-table__cell">A basic user has nothing assigned.</td>
                   <td class="govuk-table__cell">To action tab says &quot;0 submissions to action&quot; and &quot;You have no submissions to action.&quot;; no table of empty rows; Completed still reachable.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S046</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S046</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-047">
                   <td class="govuk-table__cell">S047</td>
                   <td class="govuk-table__cell">Basic user sees only their own caseload</td>
                   <td class="govuk-table__cell">CW-01: &quot;The basic user can view their current caseload, so they know what cases they need to work on&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S047</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S047</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-048">
                   <td class="govuk-table__cell">S048</td>
                   <td class="govuk-table__cell">Basic user sees completed cases separately</td>
                   <td class="govuk-table__cell">CW-03: &quot;The basic user can view completed cases separately from their active workload, so they can refer back to historical cases if needed&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates#completed">Open example<span class="govuk-visually-hidden"> for S048</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer#completed">Open example<span class="govuk-visually-hidden"> for S048</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-049">
                   <td class="govuk-table__cell">S049</td>
                   <td class="govuk-table__cell">Basic user search is scoped to their own cases</td>
                   <td class="govuk-table__cell">&quot;their lists, search and case pages cover only their own cases&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO">Open example<span class="govuk-visually-hidden"> for S049</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=COVESTRO">Open example<span class="govuk-visually-hidden"> for S049</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-050">
                   <td class="govuk-table__cell">S050</td>
                   <td class="govuk-table__cell">What is assigned to me, oldest first, completed separately</td>
                   <td class="govuk-table__cell">CWM-21 &quot;to see what's assigned to me&quot;; CWM-13 &quot;to see the oldest submissions first&quot;; CWM-23 &quot;to see submissions I've completed&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S050</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S050</span></a></td>
                 </tr>
               </tbody>
             </table>
@@ -664,30 +829,30 @@
                 <tr class="govuk-table__row" id="CSA-S-051">
                   <td class="govuk-table__cell">S051</td>
                   <td class="govuk-table__cell">Basic user opens an assigned case and accepts it</td>
-                  <td class="govuk-table__cell">Nothing chosen: 'Select yes or no'. No: back to details unchanged. Yes: details shows 'Certificate accepted', Accepted by Sarah Sheridan; row moves to Completed; admin list shows it on the Accepted tab still assigned to Sarah</td>
+                  <td class="govuk-table__cell">Nothing chosen: 'Select yes or no'. No: back to details unchanged. Yes: details shows 'Certificate accepted', Accepted by Sarah Sheridan; row moves to Completed; admin list shows it on the Completed tab tagged Accepted with Sarah Sheridan in Assigned to</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100639">Open example<span class="govuk-visually-hidden"> for S051</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-052">
                   <td class="govuk-table__cell">S052</td>
                   <td class="govuk-table__cell">Basic user cancels an assigned case</td>
-                  <td class="govuk-table__cell">No reason: error. Confirm: 'Certificate cancelled'; the re-submission returns to the pot (admin Not submitted tab, Unassigned); the cancelled one stays in Sarah's Completed and on admin's Cancelled tab. Second Confirm does nothing</td>
+                  <td class="govuk-table__cell">No reason: error. Confirm: 'Certificate cancelled'; the re-submission returns to the pot as Unassigned (there is no Not submitted tab, so it is reachable through admin search); the cancelled one stays in Sarah's Completed and on the admin's Completed tab tagged Cancelled. Second Confirm does nothing</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/cancel-certificate?orgId=101986">Open example<span class="govuk-visually-hidden"> for S052</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-053">
                   <td class="govuk-table__cell">S053</td>
                   <td class="govuk-table__cell">The basic user accepts their own pending case</td>
-                  <td class="govuk-table__cell">Banner 'Certificate accepted'. The case moves from To action to Completed. Admin workload for Sarah: Pending -1, Accepted +1. Admin Assigned -1.</td>
+                  <td class="govuk-table__cell">Banner 'Certificate accepted'. The case moves from To action to Completed. Admin: Sarah's rows on Assigned to team -1, Completed +1 tagged Accepted with Sarah Sheridan in Assigned to.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S053</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S053</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-054">
                   <td class="govuk-table__cell">S054</td>
                   <td class="govuk-table__cell">The basic user cancels their own case, and the re-submission goes back to the pot</td>
-                  <td class="govuk-table__cell">Basic: To action -1. Completed gets the Cancelled record (kept on reviewedBy). Admin: Not submitted tab +1, with the owed re-submission Unassigned. Cancelled tab +1. Sarah's workload Pending -1. Assigned -1.</td>
+                  <td class="govuk-table__cell">Basic: To action -1. Completed gets the Cancelled record (kept on reviewedBy). Admin: Completed +1 tagged Cancelled with Sarah Sheridan; Sarah's rows on Assigned to team -1; the re-submission is Unassigned (no tab for it, visible through admin search).</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=not-submitted">Open example<span class="govuk-visually-hidden"> for S054</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S054</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-055">
                   <td class="govuk-table__cell">S055</td>
@@ -757,7 +922,7 @@
                   <td class="govuk-table__cell">Re-submission after cancellation vs &quot;keep with the original caseworker&quot;</td>
                   <td class="govuk-table__cell">Consistent rule across journeys, or a recorded reason for the difference</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S064</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S064</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-065">
                   <td class="govuk-table__cell">S065</td>
@@ -771,7 +936,7 @@
             </div>
 
             <h3 class="govuk-heading-m" id="j-who-sees-what">Who sees what</h3>
-            <p class="govuk-body">18 scenarios, 16 working.</p>
+            <p class="govuk-body">19 scenarios, 14 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Who sees what scenarios</caption>
@@ -796,22 +961,22 @@
                   <td class="govuk-table__cell">S067</td>
                   <td class="govuk-table__cell">Admin user accepts or cancels a case assigned to a basic user</td>
                   <td class="govuk-table__cell">Accepted case shows in Sarah's Completed (Accepted by Rachel Adams). Cancelled case's re-submission returns to the pot; the cancelled record follows who cancelled it (the admin)</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates">Open example<span class="govuk-visually-hidden"> for S067</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-068">
                   <td class="govuk-table__cell">S068</td>
                   <td class="govuk-table__cell">Each user's search finds only what they should</td>
-                  <td class="govuk-table__cell">Basic user: 0 results for cases not theirs, finds their accepted and cancelled ones. Admin: finds any case with Assigned to and an Assign action that opens the picker</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=RAJAPACK">Open example<span class="govuk-visually-hidden"> for S068</span></a></td>
+                  <td class="govuk-table__cell">Basic user: 0 results for cases not theirs, finds their accepted and cancelled ones. Admin: finds any case with Assigned to and an Assign action that starts bulk assign</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=900153">Open example<span class="govuk-visually-hidden"> for S068</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-069">
                   <td class="govuk-table__cell">S069</td>
                   <td class="govuk-table__cell">Admin user cancels a case they hold, and one that someone else holds</td>
-                  <td class="govuk-table__cell">Both owed re-submissions are Unassigned on Not submitted. Both cancelled records show under 'Cancelled submissions' on Rachel's Assigned to me, because she cancelled them. Assigned to me -1. James's workload loses the case.</td>
+                  <td class="govuk-table__cell">Both owed re-submissions are Unassigned (they have no tab; the admin search shows them). Both cancelled records show on Completed tagged Cancelled with Rachel Adams as Assigned to, because she cancelled them. Assigned to me -1. James's case leaves Assigned to team.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=mine">Open example<span class="govuk-visually-hidden"> for S069</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S069</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-070">
                   <td class="govuk-table__cell">S070</td>
@@ -832,42 +997,42 @@
                   <td class="govuk-table__cell">The persona is switched mid-journey: ?persona=basic-user on an admin page, or the basic-user list opened in another tab before pressing Assign to me on the admin list.</td>
                   <td class="govuk-table__cell">The path decides the persona: the admin page stays an admin page, and Assign to me assigns to the admin user, not the basic user.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S072</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release&amp;persona=basic-user">Open example<span class="govuk-visually-hidden"> for S072</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-073">
                   <td class="govuk-table__cell">S073</td>
-                  <td class="govuk-table__cell">A not-yet-submitted re-submission shows a blank date in Assigned to me.</td>
+                  <td class="govuk-table__cell">A not-yet-submitted re-submission shows a blank date (now on the admin search results, since Assigned to me holds pending work only).</td>
                   <td class="govuk-table__cell">The empty date reads &quot;No data&quot; (could exist later), not &quot;Not applicable&quot; (never exists).</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=mine#mine">Open example<span class="govuk-visually-hidden"> for S073</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=101095">Open example<span class="govuk-visually-hidden"> for S073</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-074">
                   <td class="govuk-table__cell">S074</td>
                   <td class="govuk-table__cell">Admin user sees their own caseload</td>
                   <td class="govuk-table__cell">TL-10: &quot;The admin user can view their current caseload, so they have an overview of what cases they need to work on&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=mine">Open example<span class="govuk-visually-hidden"> for S074</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=mine">Open example<span class="govuk-visually-hidden"> for S074</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-075">
                   <td class="govuk-table__cell">S075</td>
                   <td class="govuk-table__cell">A devolved regulator works alone in the admin user role</td>
                   <td class="govuk-table__cell">DR-01: &quot;All caseworkers can be assigned the admin user role, so they can continue to work independently with their producers and cases&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S075</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S075</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-076">
                   <td class="govuk-table__cell">S076</td>
                   <td class="govuk-table__cell">Defra measures how often allocation and case notes are used</td>
                   <td class="govuk-table__cell">DF-01 / DF-02: &quot;DEFRA can understand how frequently case allocation [and case notes] is used across EA, NRW, SEPA and NIEA...&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S076</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S076</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-077">
                   <td class="govuk-table__cell">S077</td>
                   <td class="govuk-table__cell">Allocation only within the regulator's own nation - assignees</td>
                   <td class="govuk-table__cell">&quot;A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S077</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S077</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-078">
                   <td class="govuk-table__cell">S078</td>
@@ -895,28 +1060,35 @@
                   <td class="govuk-table__cell">Admin user / Basic user naming</td>
                   <td class="govuk-table__cell">&quot;Admin user&quot; and &quot;Basic user&quot; in UI and URLs; internal keys team-lead/caseworker kept</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S081</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S081</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-082">
                   <td class="govuk-table__cell">S082</td>
                   <td class="govuk-table__cell">v4 allocation state is independent of v3</td>
                   <td class="govuk-table__cell">&quot;Allocation keys are a21*-, so an assignment here never moves a row in the v3 allocation explorations.&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=pending">Open example<span class="govuk-visually-hidden"> for S082</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v3/certificates-of-compliance/allocation/admin-user/certificates?tab=unassigned">Open example<span class="govuk-visually-hidden"> for S082</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-083">
                   <td class="govuk-table__cell">S083</td>
                   <td class="govuk-table__cell">Sortable lists without JavaScript</td>
                   <td class="govuk-table__cell">CWM-12 &quot;to order work by different variables&quot;; doc: &quot;Sortable case lists set aria-sort on every column header&quot;</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S083</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S083</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-135">
+                  <td class="govuk-table__cell">S135</td>
+                  <td class="govuk-table__cell">Admin search offers Assign on the owed re-submission of a cancelled certificate, but bulk assign cannot take it</td>
+                  <td class="govuk-table__cell">Either the row offers no Assign (Not submitted is not work anyone holds, so it has no tab), or Assign leads somewhere that can assign it. A cancelled certificate goes back to the pot for re-allocation.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;mvp-coc-search=101095">Open example<span class="govuk-visually-hidden"> for S135</span></a></td>
                 </tr>
               </tbody>
             </table>
             </div>
 
             <h3 class="govuk-heading-m" id="j-errors-and-edge-cases">Errors and edge cases</h3>
-            <p class="govuk-body">11 scenarios, 10 working.</p>
+            <p class="govuk-body">13 scenarios, 11 working, 1 removed.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Errors and edge cases scenarios</caption>
@@ -935,13 +1107,13 @@
                   <td class="govuk-table__cell">Admin user presses Assign with nothing ticked, or with a row that already has someone</td>
                   <td class="govuk-table__cell">No rows: error 'Select a submission to assign to a basic user'. Any already-assigned row: whole action blocked with an error saying it must be unassigned first; nothing changes</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S084</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S084</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-085">
                   <td class="govuk-table__cell">S085</td>
                   <td class="govuk-table__cell">Someone assigns a row while the admin user is on the picker, then the admin confirms</td>
-                  <td class="govuk-table__cell">Confirm should refuse or warn, because the row is now assigned (an assigned case must be unassigned first)<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: Confirm now re-checks the chosen cases. If any has been assigned since, nothing is assigned and the list shows the existing &quot;already assigned&quot; error. Team decision: specific cases are never taken from someone else.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell">Not in the first release (2 Nov 2026): Confirm should refuse or warn, because the row is now assigned (an assigned case must be unassigned first)<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: Confirm now re-checks the chosen cases. If any has been assigned since, nothing is assigned and the list shows the existing &quot;already assigned&quot; error. Team decision: specific cases are never taken from someone else.</span></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/assign-to-basic-user">Open example<span class="govuk-visually-hidden"> for S085</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-086">
@@ -949,42 +1121,42 @@
                   <td class="govuk-table__cell">Admin user presses Unassign with nothing ticked or only unassigned rows</td>
                   <td class="govuk-table__cell">Errors 'Select a submission to unassign' and 'This submission is already unassigned'</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S086</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S086</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-087">
                   <td class="govuk-table__cell">S087</td>
-                  <td class="govuk-table__cell">Rows on the Cancelled tab open a page in a different prototype version</td>
+                  <td class="govuk-table__cell">Rows on the Completed tab tagged Cancelled open a page in a different prototype version</td>
                   <td class="govuk-table__cell">Open a v4 page so the user stays in this journey</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=pending#cancelled">Open example<span class="govuk-visually-hidden"> for S087</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S087</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-088">
                   <td class="govuk-table__cell">S088</td>
                   <td class="govuk-table__cell">Admin presses Assign, Unassign or Assign to me with no rows ticked.</td>
                   <td class="govuk-table__cell">The list reloads with an error summary at the top whose message links to the checkbox column, and an inline error message next to the checkboxes. Page title starts &quot;Error:&quot;. Messages: &quot;Select a submission to assign to a basic user&quot;, &quot;Select a submission to unassign&quot;, &quot;Select a submission to assign to you&quot;.<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: The error summary sits above the heading and links to the select-all checkbox on the open tab. The same message shows inline, in an error group around that tab's buttons and table. The page title starts with &quot;Error:&quot;.</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S088</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S088</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-089">
                   <td class="govuk-table__cell">S089</td>
                   <td class="govuk-table__cell">The hidden &quot;_unchecked&quot; value the Prototype Kit adds to checkbox groups is the only value posted.</td>
                   <td class="govuk-table__cell">Treated as nothing selected: the nothing-selected error shows; no row named &quot;_unchecked&quot; is assigned.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S089</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S089</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-090">
                   <td class="govuk-table__cell">S090</td>
                   <td class="govuk-table__cell">A row id that does not exist is posted to Assign to me (tampered or stale form).</td>
                   <td class="govuk-table__cell">Rejected: ids not in the data set are ignored and, if none are left, the nothing-selected error shows. No success banner.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S090</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S090</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-091">
                   <td class="govuk-table__cell">S091</td>
-                  <td class="govuk-table__cell">After an action from a tab other than Pending (Accepted, Not submitted, Assigned to me), the admin lands back on a different tab.</td>
+                  <td class="govuk-table__cell">After an action from a tab other than Unassigned (Assigned to team, Assigned to me), the admin lands back on a different tab.</td>
                   <td class="govuk-table__cell">The list returns to the tab the action was taken on, so the success banner or error sits next to the row it concerns.<br><span class="govuk-body-s app-muted">Fixed on 21 October 2026: Each tab's buttons post which tab they are on, so Assign, Assign to me, Unassign and their errors return to that tab.</span></td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=accepted#accepted">Open example<span class="govuk-visually-hidden"> for S091</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S091</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-092">
                   <td class="govuk-table__cell">S092</td>
@@ -998,7 +1170,7 @@
                   <td class="govuk-table__cell">Very long organisation names and phone-width screens.</td>
                   <td class="govuk-table__cell">No horizontal page scroll; every table sits in a moj-scrollable-pane.</td>
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending">Open example<span class="govuk-visually-hidden"> for S093</span></a></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S093</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-094">
                   <td class="govuk-table__cell">S094</td>
@@ -1007,13 +1179,228 @@
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032#case-notes">Open example<span class="govuk-visually-hidden"> for S094</span></a></td>
                 </tr>
+                <tr class="govuk-table__row" id="CSA-S-110">
+                  <td class="govuk-table__cell">S110</td>
+                  <td class="govuk-table__cell">Assign pressed with Assigned to team rows ticked</td>
+                  <td class="govuk-table__cell">No navigation into bulk assign. Error summary &quot;These submissions are already assigned&quot; (one row: &quot;This submission is already assigned.&quot;) linking to the tab's select-all, the same text inline, and the page stays on Assigned to team.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S110</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-111">
+                  <td class="govuk-table__cell">S111</td>
+                  <td class="govuk-table__cell">Assign pressed on Assigned to team with nothing ticked</td>
+                  <td class="govuk-table__cell">&quot;Select a submission to assign to a basic user&quot;, landing back on the Assigned to team tab.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S111</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-134">
+                  <td class="govuk-table__cell">S134</td>
+                  <td class="govuk-table__cell">Admin ticks a row on the Assigned to team tab and presses Assign to move it to a different basic user</td>
+                  <td class="govuk-table__cell">Either the admin can reassign from this tab (the first-release design offers Assign on it), or the tab does not offer an action that always fails</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S134</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-first-release-list">First release list</h3>
+            <p class="govuk-body">25 scenarios, 21 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">First release list scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="CSA-S-095">
+                  <td class="govuk-table__cell">S095</td>
+                  <td class="govuk-table__cell">Unassigned tab holds pending work nobody holds, with Assign and Assign to me but no Unassign</td>
+                  <td class="govuk-table__cell">Columns Organisation name, Organisation ID, Date submitted, Status, Assigned to (every row Unassigned). A checkbox on every row and a select-all. Buttons Assign and Assign to me only; no Unassign. Sorted oldest Date submitted first.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S095</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-096">
+                  <td class="govuk-table__cell">S096</td>
+                  <td class="govuk-table__cell">Assigned to team tab holds pending work held by a basic user, with Assign, Assign to me and Unassign</td>
+                  <td class="govuk-table__cell">Same five columns; Assigned to names a basic user on every row; three buttons; sorted by Assigned to ascending.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=team&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S096</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-097">
+                  <td class="govuk-table__cell">S097</td>
+                  <td class="govuk-table__cell">Assigned to me tab shows the admin user's own pending work with a Status column and Unassign only</td>
+                  <td class="govuk-table__cell">Columns Organisation name, Organisation ID, Date submitted, Status (no Assigned to). Checkboxes and Unassign only. Oldest first.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=mine&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S097</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-098">
+                  <td class="govuk-table__cell">S098</td>
+                  <td class="govuk-table__cell">Completed tab lists every accepted and cancelled submission, tagged, with whoever decided it, and no allocation controls</td>
+                  <td class="govuk-table__cell">46 Accepted + 10 Cancelled = 56. Each row tagged Accepted or Cancelled; Assigned to names the decider (reviewedBy for accepted, the canceller for cancelled); never Unassigned. No checkboxes, no buttons. Newest Date submitted first.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=completed&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S098</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-099">
+                  <td class="govuk-table__cell">S099</td>
+                  <td class="govuk-table__cell">An accepted certificate shows who accepted it even if the live allocation says otherwise</td>
+                  <td class="govuk-table__cell">The name of whoever accepted it (reviewedBy), never Unassigned.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=completed&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S099</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-100">
+                  <td class="govuk-table__cell">S100</td>
+                  <td class="govuk-table__cell">The tab label count, the summary line and the number of rows agree, and a long tab paginates at 50</td>
+                  <td class="govuk-table__cell">Label (244) = summary &quot;244 unassigned submissions&quot; = 244 rows in the DOM; 50 shown per page with pagination controls.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S100</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-101">
+                  <td class="govuk-table__cell">S101</td>
+                  <td class="govuk-table__cell">A tab with nothing in it shows its empty text and no table, buttons or download</td>
+                  <td class="govuk-table__cell">Label &quot;(0)&quot;, summary &quot;0 assigned to you&quot;, the tab's emptyText, no table and no buttons.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;tab=mine&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S101</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-102">
+                  <td class="govuk-table__cell">S102</td>
+                  <td class="govuk-table__cell">No tab offers &quot;Download list (CSV)&quot;; the per-tab export route is dead code with a tab map that predates the new tabs</td>
+                  <td class="govuk-table__cell">The 14 Oct 2026 decision removed the per-tab CSV from every CSoC list; Excel (export-all) is the one download. So no link on any tab. Whatever the export route returns should at least not contradict the screen.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S102</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-103">
+                  <td class="govuk-table__cell">S103</td>
+                  <td class="govuk-table__cell">Admin list, direct producers: the obligation figures are gone</td>
+                  <td class="govuk-table__cell">No Recycling obligations or Percentage met column on any tab.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S103</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-104">
+                  <td class="govuk-table__cell">S104</td>
+                  <td class="govuk-table__cell">Admin list, compliance schemes: Regulation 43 is gone and the four tabs count 4 / 9 / 0 / 7</td>
+                  <td class="govuk-table__cell">Same five columns, no Regulation 43. Counts add up: unassigned + team + mine = pending schemes.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S104</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-105">
+                  <td class="govuk-table__cell">S105</td>
+                  <td class="govuk-table__cell">Admin search results carry the core columns plus Assigned to and Action, with no obligation figures, for both producer types</td>
+                  <td class="govuk-table__cell">Columns Organisation name, Organisation ID, Submission status, Date submitted, Assigned to, Action. No Recycling obligations, Percentage met or Regulation 43. Unassigned live rows offer Assign (one id into assign-to-basic-user); assigned rows offer Unassign; cancelled records read Not applicable.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=Ace">Open example<span class="govuk-visually-hidden"> for S105</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-106">
+                  <td class="govuk-table__cell">S106</td>
+                  <td class="govuk-table__cell">The &quot;Clear search&quot; link on the admin list carries view=undefined</td>
+                  <td class="govuk-table__cell">A link back to the list on the same tab and producer type, with either no view param or the current one.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;mvp-coc-search=Ace">Open example<span class="govuk-visually-hidden"> for S106</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-112">
+                  <td class="govuk-table__cell">S112</td>
+                  <td class="govuk-table__cell">The admin list carries the Download report (Excel) button pointing at the v3 export-all URL</td>
+                  <td class="govuk-table__cell">Link to /v3/certificates-of-compliance/main/export-all?producer-type=&lt;type&gt;.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S112</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-113">
+                  <td class="govuk-table__cell">S113</td>
+                  <td class="govuk-table__cell">The change record's stated numbers match the seed</td>
+                  <td class="govuk-table__cell">They match.</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/changes/certificates-list-work-items-only">Open example<span class="govuk-visually-hidden"> for S113</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-114">
+                  <td class="govuk-table__cell">S114</td>
+                  <td class="govuk-table__cell">Admin user opens the Completed tab for compliance schemes</td>
+                  <td class="govuk-table__cell">Accepted and cancelled both present, tagged, with the decider named. Read-only</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S114</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-115">
+                  <td class="govuk-table__cell">S115</td>
+                  <td class="govuk-table__cell">Each admin tab opens in a sensible default order</td>
+                  <td class="govuk-table__cell">Oldest first for work still to do; newest first for completed work; team tab grouped by holder</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S115</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-116">
+                  <td class="govuk-table__cell">S116</td>
+                  <td class="govuk-table__cell">Basic user list keeps the obligation figures for direct producers</td>
+                  <td class="govuk-table__cell">To action and Completed tabs, no checkboxes, with Recycling obligations and Percentage met columns</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S116</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-117">
+                  <td class="govuk-table__cell">S117</td>
+                  <td class="govuk-table__cell">Basic user list keeps Regulation 43 for compliance schemes</td>
+                  <td class="govuk-table__cell">Regulation 43 column on To action and Completed, no checkboxes</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme">Open example<span class="govuk-visually-hidden"> for S117</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-118">
+                  <td class="govuk-table__cell">S118</td>
+                  <td class="govuk-table__cell">Basic user search shows the same figures as the basic user list</td>
+                  <td class="govuk-table__cell">Search results carry the figures the basic list carries: Recycling obligations + Percentage met for direct producers, Regulation 43 for schemes</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme&amp;mvp-coc-search=BIFFA%20WASTE">Open example<span class="govuk-visually-hidden"> for S118</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-119">
+                  <td class="govuk-table__cell">S119</td>
+                  <td class="govuk-table__cell">Download report (Excel) is offered on admin and basic lists</td>
+                  <td class="govuk-table__cell">A &quot;Download report (Excel)&quot; link to /v3/certificates-of-compliance/main/export-all?producer-type=&lt;type&gt;</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S119</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-120">
+                  <td class="govuk-table__cell">S120</td>
+                  <td class="govuk-table__cell">The future view shows the allocation panel</td>
+                  <td class="govuk-table__cell">Allocation panel (To assign, Assigned, Team workload) is shown</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=future">Open example<span class="govuk-visually-hidden"> for S120</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-121">
+                  <td class="govuk-table__cell">S121</td>
+                  <td class="govuk-table__cell">The first-release view hides the allocation panel</td>
+                  <td class="govuk-table__cell">No allocation panel and no Team workload</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Open example<span class="govuk-visually-hidden"> for S121</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-122">
+                  <td class="govuk-table__cell">S122</td>
+                  <td class="govuk-table__cell">Arriving from the regulator index with no view parameter shows the first release</td>
+                  <td class="govuk-table__cell">First-release view: no allocation panel</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S122</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-123">
+                  <td class="govuk-table__cell">S123</td>
+                  <td class="govuk-table__cell">Basic user's header names the signed-in basic user</td>
+                  <td class="govuk-table__cell">Signed in as Sarah Sheridan</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S123</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="CSA-S-124">
+                  <td class="govuk-table__cell">S124</td>
+                  <td class="govuk-table__cell">A not-submitted scheme held by a basic user has no place on the admin list</td>
+                  <td class="govuk-table__cell">If a basic user holds a not-submitted case, the admin user can see it and reallocate it</td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme">Open example<span class="govuk-visually-hidden"> for S124</span></a></td>
+                </tr>
               </tbody>
             </table>
             </div>
 
           </section>
 
-          <p class="govuk-body-s">Checked against the prototype on 20 October 2026 and again on 21 October 2026. The full list, with steps and sources for each scenario, is in <code>app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json</code>.</p>
+          <p class="govuk-body-s">Checked against the prototype on 20 October 2026, 21 October 2026 and 2 November 2026 (first release). The full list, with steps and sources for each scenario, is in <code>app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json</code>.</p>
 
         </div>
       </div>
