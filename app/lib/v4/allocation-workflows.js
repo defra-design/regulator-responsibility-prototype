@@ -330,8 +330,10 @@ var certificates = {
     ])
   },
 
-  searchColumnsFor: function (producerType) {
-    var middle = producerType === 'compliance-scheme'
+  // options.obligations — as columnsFor: the figures show on the basic
+  // user's search, not the admin's, so each matches its own list.
+  searchColumnsFor: function (producerType, options) {
+    var middle = !(options || {}).obligations ? [] : producerType === 'compliance-scheme'
       ? [
         { key: 'reg43', kind: 'binary-tag', label: 'Regulation 43', field: 'reg43Status', equals: 'compliant', trueLabel: 'Compliant', falseLabel: 'Not compliant', emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] }, emptyText: 'No data' },
         { key: 'obligations', kind: 'binary-tag', label: 'Recycling obligations', field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' }

@@ -2414,7 +2414,7 @@ function registerM3AllocationRoutes (router) {
 
     var listLocals = listView.buildListLocals(WF, data, {
       columns: WF.columnsFor(producerType, { obligations: true }),
-      searchColumns: WF.searchColumnsFor(producerType),
+      searchColumns: WF.searchColumnsFor(producerType, { obligations: true }),
       tabSpecs: WF.ownWorkTabs,
       subNavValue: producerType,
       base: BASE
