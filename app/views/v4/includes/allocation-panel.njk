@@ -6,12 +6,15 @@
    the "All submissions" heading the shared admin list puts between the panel
    and the tabs. Nothing for the basic user, whose list is their own caseload.
 
-   Expects (from cdp-allocation-layer listLocals): a21.isAdmin, wf,
+   First release (2 Nov 2026): not shown. The panel is the future option,
+   rendered only with futureView (?view=future on the list).
+
+   Expects (from cdp-allocation-layer listLocals): a21.isAdmin, futureView, wf,
    allocationStats, caseworkerAllocations, myAllocation, workloadTotals,
    headlineHeading, distributeHref, assignCountBase, showDistributeButton,
    subNavValue
    ============================================================ #}
-{% if a21.isAdmin %}
+{% if a21.isAdmin and futureView %}
   {% include "v4/includes/allocation/allocation-panel--allocation-first.njk" %}
 
   <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">

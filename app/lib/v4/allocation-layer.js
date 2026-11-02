@@ -13,9 +13,10 @@
 //   - the admin user's allocation panel figures and Team workload table
 //   - the admin user's "Assigned to me" tab, and the basic user's own caseload
 //     split into "To action" and "Completed"
-//   - the routes behind the list's buttons: assign to a basic user (pick a
-//     person, then confirm), assign to me, unassign, assign a number of cases
-//     to one person, and bulk distribute
+//   - the routes behind the list's buttons: assign to basic users (the
+//     selection goes into bulk assign: how many each, review, confirm),
+//     assign to me, unassign, assign a number of cases to one person, and
+//     bulk distribute
 //
 // The screens behind those routes, the panel and the workload table are the
 // allocation set in app/views/v4/includes/allocation/, v4's copy of the one
@@ -26,7 +27,15 @@
 // They are the same two people v3's registration, packaging data and enrolment
 // allocation explorations use.
 //
-// Exports: PERSONAS, personaMiddleware, createAllocation
+// First release (2 Nov 2026): the admin lists have no allocation panel (the
+// pending figures, the Assign button and Team workload); the admin user
+// assigns from the list itself. The panel is the future option, shown with
+// ?view=future until ?view=first-release. One key for every v4 section,
+// held in the session so the panel's own flows come back to it; the
+// regulator index clears it.
+//
+// Exports: PERSONAS, personaMiddleware, createAllocation, futureView,
+// LIST_VIEW_KEY
 // ============================================
 
 var teamConfig = require('../../data/team-config.json')
@@ -116,6 +125,13 @@ function personaMiddleware (urlBase) {
 
 function isAdmin (req) {
   return req.session.data[PERSONA_KEY] !== 'basic-user'
+}
+
+var LIST_VIEW_KEY = 'a21-list-view'
+
+function futureView (req) {
+  if (req.query.view === 'future' || req.query.view === 'first-release') req.session.data[LIST_VIEW_KEY] = req.query.view
+  return req.session.data[LIST_VIEW_KEY] === 'future'
 }
 
 // ============================================
@@ -343,6 +359,15 @@ function createAllocation (config) {
     return rows.filter(function (r) { return statusOf(r) === config.poolStatus && !r.allocatedTo })
   }
 
+  // What bulk assign draws from: the rows selected on the list when a
+  // selection is in flight, otherwise the lane's whole unassigned pool.
+  function bulkPool (req, rows) {
+    var pending = req.session.data[keys.PENDING_ASSIGN]
+    var pool = unallocatedPool(rows)
+    if (!pending || !pending.ids || !pending.ids.length) return pool
+    return pool.filter(function (r) { return pending.ids.indexOf(r[config.idField]) !== -1 })
+  }
+
   // ------------------------------------------
   // What a list page needs. `rows` are the lane's rows, already stamped.
   // ------------------------------------------
@@ -353,6 +378,7 @@ function createAllocation (config) {
 
     var locals = {
       allocWf: wf,
+      futureView: futureView(req),
       allocListUrl: listUrl(subNavValue),
       allocActionBase: config.urlBase,
       currentUserId: user.id,
@@ -426,7 +452,8 @@ function createAllocation (config) {
       res.redirect(listUrl(value, encodeURIComponent(tab || 'pending')))
     }
 
-    // Assign to a basic user, step 1: remember the selection.
+    // Assign: remember the selection, then into bulk assign with the
+    // selection as its pool.
     router.post(routeBase + '/assign-to-basic-user', function (req, res) {
       var value = lane(req.body[subNavParam])
       var selected = cleanSelection(req.body['selected-orgs'])
@@ -441,8 +468,11 @@ function createAllocation (config) {
         return backToList(req, res, value, req.body.tab)
       }
       req.session.data[keys.PENDING_ASSIGN] = { ids: selected, lane: value, tab: req.body.tab }
-      res.redirect(config.urlBase + '/assign-to-basic-user')
+      res.redirect(config.urlBase + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(value) : ''))
     })
+
+    // The single-person picker that used to follow (the two routes below) is
+    // kept as a future option; nothing links to it since 2 Nov 2026.
 
     function pickerLocals (req) {
       var pending = req.session.data[keys.PENDING_ASSIGN]
@@ -608,10 +638,10 @@ function createAllocation (config) {
         teamMembers: people.map(function (m, i) {
           return { name: m.name, id: m.id, currentWorkload: load[i] ? load[i].totalAllocated : 0 }
         }),
-        unallocatedCount: unallocatedPool(rows).length,
+        unallocatedCount: bulkPool(req, rows).length,
         statusCaption: config.headlineHeading,
         formAction: config.urlBase + '/distribute-settings',
-        backHref: listUrl(value, 'pending'),
+        backHref: listUrl(value, (req.session.data[keys.PENDING_ASSIGN] || {}).tab || 'pending'),
         version: 'v4'
       })
     })
@@ -623,7 +653,7 @@ function createAllocation (config) {
       var people = team()
       var counts = {}
       people.forEach(function (m) { counts[m.id] = parseInt(req.body['count-' + m.id], 10) || 0 })
-      var pool = unallocatedPool(laneRows(req, bulk.lane))
+      var pool = bulkPool(req, laneRows(req, bulk.lane))
       var proposed = {}
       var i = 0
       people.forEach(function (m) {
@@ -659,6 +689,7 @@ function createAllocation (config) {
       save(req, bag, Object.keys(proposed))
       req.session.data[keys.SUCCESS] = { type: 'distribute', count: Object.keys(proposed).length }
       delete req.session.data[keys.BULK]
+      delete req.session.data[keys.PENDING_ASSIGN]
       backToList(req, res, bulk.lane, 'pending')
     })
   }
@@ -678,6 +709,8 @@ module.exports = {
   PERSONAS: PERSONAS,
   personaMiddleware: personaMiddleware,
   isAdmin: isAdmin,
+  futureView: futureView,
+  LIST_VIEW_KEY: LIST_VIEW_KEY,
   basicUsers: basicUsers,
   createAllocation: createAllocation
 }

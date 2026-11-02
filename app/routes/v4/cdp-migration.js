@@ -1448,11 +1448,11 @@ function registerCdpMigrationRoutes (router) {
   })
   csoc.register(router)
 
-  // The certificates admin list remembers ?view=future (its allocation panel,
-  // the future option) in the session. Coming in through the regulator index
-  // is the first-release journey, so it starts from the first-release view.
+  // The admin lists remember ?view=future (the allocation panel, the future
+  // option) in the session. Coming in through the regulator index is the
+  // first-release journey, so it starts from the first-release view.
   router.get(BASE + '/regulator-index', function (req, res, next) {
-    delete req.session.data['a21-csoc-list-view']
+    delete req.session.data[allocationLayer.LIST_VIEW_KEY]
     next()
   })
 

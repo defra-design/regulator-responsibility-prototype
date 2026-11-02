@@ -98,13 +98,15 @@ Organisation details submissions were removed from v4 on 23 Oct 2026: regulators
 
 On the admin user's list: the allocation panel (To assign, Assigned, the
 Assign button and Team workload) sits under the sub-navigation, followed by an
-"All submissions" heading. Not on certificates since 2 Nov 2026: its first
-release assigns from the list itself. Selecting submissions and pressing
-Assign goes into bulk assign, with the pool scoped to the selection, so the
-admin user says how many of them each basic user gets. The panel is the
-future option there, shown with `?view=future` on the admin list (and
-hidden again with `?view=first-release`); the Option 2.1 card's CSoC details
-on the home page link to both. Each status tab gains a checkbox column, an
+"All submissions" heading. Not in the first release (2 Nov 2026), on any
+section: the admin user assigns from the list itself. Selecting rows and
+pressing Assign goes into bulk assign, with the pool scoped to the
+selection, so the admin user says how many of them each basic user gets,
+reviews the split and confirms. The panel is the future option, shown with
+`?view=future` on an admin list and hidden again with `?view=first-release`;
+one view for every section, held in the session until the regulator index
+is visited. The Option 2.1 card on the home page has a details per section
+linking to both. Each status tab gains a checkbox column, an
 "Assigned to" column and the Assign, Assign to me and Unassign buttons.
 "Assigned to me" carries a Status column and Unassign. Registration's
 Cancelled tab is a record of cancellations, so it has no allocation controls.

@@ -363,7 +363,29 @@
               { text: "Regulator index: task dashboard, basic user", href: "/v4/regulator-index--dashboard?persona=basic-user", hint: "Your own work, a tab per submission type, with completed work at the bottom of each tab" },
               { text: "Regulator index: layout options compared", href: "/docs/cdp-across-journeys/design-options/regulator-index-layout-design-options", hint: "The current layout and the four options side by side" }
             ],
-            context: {
+            contexts: [
+              {
+                summaryText: "Registration",
+                links: [
+                  { text: "Admin user list: first release", href: "/v4/registration/index?persona=admin-user&view=first-release", hint: "Assigning is done from the list: select submissions, press Assign and say how many each basic user gets" },
+                  { text: "Admin user list: future option", href: "/v4/registration/index?persona=admin-user&view=future", hint: "Pending submissions figures and Team workload above the list, for a later iteration" }
+                ]
+              },
+              {
+                summaryText: "Packaging data",
+                links: [
+                  { text: "Admin user list: first release", href: "/v4/packaging-data/index?persona=admin-user&view=first-release", hint: "Assigning is done from the list: select submissions, press Assign and say how many each basic user gets" },
+                  { text: "Admin user list: future option", href: "/v4/packaging-data/index?persona=admin-user&view=future", hint: "Pending submissions figures and Team workload above the list, for a later iteration" }
+                ]
+              },
+              {
+                summaryText: "Approved and delegated people",
+                links: [
+                  { text: "Admin user list: first release", href: "/v4/approved-persons/index?persona=admin-user&view=first-release", hint: "Assigning is done from the list: select applications, press Assign and say how many each basic user gets" },
+                  { text: "Admin user list: future option", href: "/v4/approved-persons/index?persona=admin-user&view=future", hint: "Pending applications figures and Team workload above the list, for a later iteration" }
+                ]
+              },
+              {
               summaryText: "CSoC",
               links: [
                 { text: "Admin user list: first release", href: "/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&view=first-release", hint: "Assigning is done from the list: select submissions, press Assign and say how many each basic user gets" },
@@ -373,7 +395,8 @@
                 { text: "Basic user screen sitemap", href: "/docs/certificates-of-compliance/audits/basic-user-allocation-sitemap", hint: "Every screen end to end, including success and error states" },
                 { text: "View requirements", href: "https://eaflood.atlassian.net/wiki/spaces/EDIA/pages/6529483819/Iteration+3+Regulator+CSoC+Scope+Case+allocation#Ways-of-working---Large-and-small-teams" }
               ]
-            }
+              }
+            ]
           },
           {
             key: "option-2",
@@ -437,10 +460,12 @@
                     }) }}
                   {% endfor %}
 
-                  {% if option.context %}
+                  {# One details per section (contexts), or the one context. #}
+                  {% set _contexts = option.contexts or ([option.context] if option.context else []) %}
+                  {% for context in _contexts %}
                     {% set contextHtml %}
                       <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                        {% for item in option.context.links %}
+                        {% for item in context.links %}
                           <li>
                             <a href="{{ item.href }}" class="govuk-link">{{ item.text }}</a>
                             {% if item.hint %}<br><span class="govuk-body-s">{{ item.hint }}</span>{% endif %}
@@ -449,11 +474,11 @@
                       </ul>
                     {% endset %}
                     {{ govukDetails({
-                      summaryText: option.context.summaryText,
+                      summaryText: context.summaryText,
                       html: contextHtml,
                       classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
                     }) }}
-                  {% endif %}
+                  {% endfor %}
 
                   {# Design variants of the option's pages, as on the other
                      milestone cards. #}

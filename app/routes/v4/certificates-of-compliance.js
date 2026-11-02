@@ -29,6 +29,7 @@ var version = 'v4'
 var workflows = require('../../lib/v4/allocation-workflows')
 var workloadLib = require('../../lib/v4/allocation-workload')
 var listView = require('../../lib/v4/allocation-list-view')
+var allocationLayer = require('../../lib/v4/allocation-layer')
 var certificateState = require('../../lib/state/certificates')
 var WF = workflows.certificates
 // The relevant year the list page is scoped to ("2026 relevant year" in the
@@ -1644,10 +1645,9 @@ function registerM3AllocationRoutes (router) {
     req.session.data[SESSION_KEYS.TAB] = activeTab
 
     // First release has no allocation panel. ?view=future shows it, as the
-    // future option, until ?view=first-release; held in the session so the
-    // panel's own flows come back to it.
-    if (req.query.view === 'future' || req.query.view === 'first-release') req.session.data[KEY_PREFIX + 'list-view'] = req.query.view
-    var futureView = req.session.data[KEY_PREFIX + 'list-view'] === 'future'
+    // future option, until ?view=first-release: the one view every v4
+    // section's admin list shares.
+    var futureView = allocationLayer.futureView(req)
 
     res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: activeTab,
