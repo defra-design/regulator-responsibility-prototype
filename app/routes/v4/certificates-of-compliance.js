@@ -867,6 +867,19 @@ function distributeByCustomCounts (unallocatedOrgIds, teamMembers, customCounts)
 //                    assigning a caseworker to chase/monitor before submission)
 // Accepted is never bulk-assigned (individual only). Returns only certs with
 // no caseworker yet.
+// The submissions selected on the admin list, in flight to bulk assign.
+var PENDING_ASSIGN_KEY = 'team-lead-pending-assignment'
+
+// The pool bulk assign draws from: the submissions selected on the list, when
+// there is a selection in flight, otherwise everything unassigned in the
+// status. Either way only submissions nobody holds yet.
+function bulkAssignPool (req, typeCerts, status) {
+  var pending = req.session.data[PENDING_ASSIGN_KEY]
+  var pool = unallocatedForStatus(typeCerts, status)
+  if (!pending || !pending.orgIds || pending.orgIds.length === 0) return pool
+  return pool.filter(function (c) { return pending.orgIds.indexOf(c.orgId) !== -1 })
+}
+
 function unallocatedForStatus (allCerts, status) {
   return allCerts.filter(function (cert) {
     if (cert.allocatedTo) return false
@@ -892,7 +905,7 @@ function reconcileBulkAssign (req, producerType, members) {
   var typeCerts = addAllocationData(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}), allocations, getTeamMembers())
     .filter(function (c) { return c.type === producerType })
   // Arrays in list order: object keys would sort numeric orgIds.
-  var freeIds = unallocatedForStatus(typeCerts, status).map(function (c) { return c.orgId })
+  var freeIds = bulkAssignPool(req, typeCerts, status).map(function (c) { return c.orgId })
   var spares = freeIds.filter(function (orgId) { return proposed[orgId] === undefined })
   var plan = []
   var perMember = {}
@@ -1630,8 +1643,15 @@ function registerM3AllocationRoutes (router) {
     var activeTab = validTab(req.query.tab) || 'unassigned'
     req.session.data[SESSION_KEYS.TAB] = activeTab
 
+    // First release has no allocation panel. ?view=future shows it, as the
+    // future option, until ?view=first-release; held in the session so the
+    // panel's own flows come back to it.
+    if (req.query.view === 'future' || req.query.view === 'first-release') req.session.data[KEY_PREFIX + 'list-view'] = req.query.view
+    var futureView = req.session.data[KEY_PREFIX + 'list-view'] === 'future'
+
     res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: activeTab,
+      futureView: futureView,
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,
@@ -1944,18 +1964,18 @@ function registerM3AllocationRoutes (router) {
   registerDecisionRoutes(router, 'admin-user', 'team-lead', SESSION_KEYS.ALLOCATIONS)
 
   // ------------------------------------------
-  // Multi-select assign-to-basic-user flow
+  // Multi-select assign flow
   //
-  // Two steps:
-  //   POST /assign-to-basic-user          — stash selected orgs in session,
-  //                                         redirect to the picker GET
-  //   GET  /assign-to-basic-user          — render the caseworker radio picker
-  //   POST /assign-to-basic-user/confirm  — apply allocations, banner, redirect
+  // POST /assign-to-basic-user stashes the selected orgs in session and sends
+  // the admin user into bulk assign (distribute-settings → distribute-review),
+  // whose pool is then the selection: they say how many of the selected
+  // submissions each basic user gets. The session bag survives a refresh and
+  // keeps the POST handler render-free (per CLAUDE.md).
   //
-  // The session bag holds the orgs in flight so the picker can survive a
-  // browser refresh and so the POST handler stays render-free (per CLAUDE.md).
+  // The single-person picker that used to follow (GET /assign-to-basic-user
+  // and its confirm POST) is kept below as a future option; nothing links to
+  // it since 2 Nov 2026.
   // ------------------------------------------
-  var PENDING_ASSIGN_KEY = 'team-lead-pending-assignment'
 
   router.post(ROUTE_ROOT + '/admin-user/assign-to-basic-user', function (req, res) {
     var selected = req.body['selected-orgs']
@@ -1981,7 +2001,7 @@ function registerM3AllocationRoutes (router) {
     }
 
     req.session.data[PENDING_ASSIGN_KEY] = { orgIds: selected, producerType: producerType, tab: tab }
-    res.redirect('/' + version + ROUTE_ROOT + '/admin-user/assign-to-basic-user')
+    res.redirect('/' + version + ROUTE_ROOT + '/distribute-settings?producer-type=' + producerType)
   })
 
   // Build the locals object used by both the GET picker and the POST
@@ -3263,7 +3283,7 @@ function registerM3AllocationRoutes (router) {
     req.session.data[KEY_PREFIX + 'bulk-assign-status'] = status
     var statusCaption = status === 'not-submitted' ? 'Submissions not yet submitted' : 'Pending submissions'
 
-    var unallocated = unallocatedForStatus(typeCerts, status)
+    var unallocated = bulkAssignPool(req, typeCerts, status)
 
     var members = getAssignableMembers(req, producerType)
     var workload = getWorkloadBreakdown(typeCerts, allocations, members)
@@ -3292,7 +3312,7 @@ function registerM3AllocationRoutes (router) {
       errors: distributeErrors,
       producerType: producerType,
       formAction: '/' + version + ROUTE_ROOT + '/distribute-settings',
-      backHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=unassigned',
+      backHref: '/' + version + ROUTE_ROOT + '/admin-user/certificates?producer-type=' + producerType + '&tab=' + listTabFrom((req.session.data[PENDING_ASSIGN_KEY] || {}).tab),
       version: version
     })
   })
@@ -3325,7 +3345,7 @@ function registerM3AllocationRoutes (router) {
     var status = normaliseBulkAssignStatus(req.session.data[KEY_PREFIX + 'bulk-assign-status'])
     var settingsUrl = '/' + version + ROUTE_ROOT + '/distribute-settings?status=' + status + '&producer-type=' + producerType
 
-    var unallocatedOrgIds = unallocatedForStatus(allCerts.filter(function (c) { return c.type === producerType }), status)
+    var unallocatedOrgIds = bulkAssignPool(req, allCerts.filter(function (c) { return c.type === producerType }), status)
       .map(function (c) { return c.orgId })
     var available = unallocatedOrgIds.length
 
@@ -3426,6 +3446,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[KEY_PREFIX + 'bulk-assign-status']
     delete req.session.data[KEY_PREFIX + 'bulk-assign-producer-type']
     delete req.session.data[KEY_PREFIX + 'bulk-assign-shown-shortfall']
+    delete req.session.data[PENDING_ASSIGN_KEY]
 
     req.session.data[SESSION_KEYS.SUCCESS_BANNER] = { type: 'distribute', count: count }
     res.redirect(listUrl)

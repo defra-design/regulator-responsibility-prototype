@@ -22,10 +22,15 @@
 {% block content %}
   {% set journeyBase = "/" + version + "/certificates-of-compliance/admin-user" %}
   {% set dataSourceId = "team-lead-search-data" %}
-  {% set showDistributeButton = true %}
   {% set searchAllocationActions = true %}
   {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
   {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/report-download.njk" %}
-  {% set allocationPanelInclude = "v4/includes/allocation/allocation-panel--allocation-first.njk" %}
+  {# First release (2 Nov 2026): the admin user assigns from the list itself.
+     The allocation panel — To assign, Assigned, the Assign button and Team
+     workload — is the future option, shown with ?view=future. #}
+  {% if futureView %}
+    {% set showDistributeButton = true %}
+    {% set allocationPanelInclude = "v4/includes/allocation/allocation-panel--allocation-first.njk" %}
+  {% endif %}
   {% include "v4/includes/allocation/list-body.njk" %}
 {% endblock %}
