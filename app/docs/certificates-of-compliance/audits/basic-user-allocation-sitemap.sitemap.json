@@ -1,0 +1,249 @@
+{
+  "title": "Basic user allocation: sitemap",
+  "description": "Every page and state the basic user reaches when working their certificates and statements of compliance, first release.",
+  "slug": "basic-user-allocation-sitemap",
+  "intro": "{pageCount} pages and states the basic user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.",
+  "links": [
+    {
+      "text": "User flows, screen by screen",
+      "href": "/docs/certificates-of-compliance/flows/allocation"
+    },
+    {
+      "text": "Admin user allocation: sitemap",
+      "href": "/docs/certificates-of-compliance/audits/admin-user-allocation-sitemap"
+    }
+  ],
+  "mapLabel": "Sitemap of the basic user allocation pages on the v4 certificates list",
+  "legend": {
+    "hub": "Where a task starts",
+    "page": "Page or state",
+    "decision": "Question or check",
+    "outcome": "Result"
+  },
+  "hub": {
+    "id": "list",
+    "title": "To action",
+    "sub": "Their own work only",
+    "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+    "shot": "Basic user|Work an assigned submission|w-list"
+  },
+  "bands": [
+    {
+      "id": "tabs",
+      "title": "Other tabs",
+      "nodes": [
+        {
+          "id": "completed",
+          "type": "page",
+          "col": 0,
+          "row": 0,
+          "title": "Completed",
+          "sub": "What they accepted or cancelled",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+          "shot": "Basic|Completed|b-completed"
+        },
+        {
+          "id": "cs",
+          "type": "page",
+          "col": 1,
+          "row": 0,
+          "title": "Compliance schemes",
+          "sub": "Regulation 43",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme",
+          "shot": "Basic|Compliance schemes|b-cs"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "note",
+      "title": "Add a case note",
+      "nodes": [
+        {
+          "id": "details",
+          "type": "page",
+          "col": 0,
+          "row": 0,
+          "title": "Submission details",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
+          "shot": "Basic user|Work an assigned submission|w-details"
+        },
+        {
+          "id": "noted",
+          "type": "page",
+          "col": 1,
+          "row": 0,
+          "title": "Case note added",
+          "shot": "Basic user|Work an assigned submission|w-noted"
+        },
+        {
+          "id": "note-err",
+          "type": "page",
+          "col": 1,
+          "row": 1,
+          "title": "Error: empty note",
+          "shot": "Basic|Empty case note|cn-err"
+        }
+      ],
+      "edges": [
+        {
+          "from": "details",
+          "to": "noted",
+          "label": "Add note"
+        },
+        {
+          "from": "details",
+          "to": "note-err",
+          "label": "Add note"
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "title": "Accept a certificate",
+      "nodes": [
+        {
+          "id": "a-details",
+          "type": "page",
+          "col": 0,
+          "row": 0,
+          "title": "Submission details",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060",
+          "shot": "Basic|Accept a certificate|ac-details"
+        },
+        {
+          "id": "a-confirm",
+          "type": "decision",
+          "col": 1,
+          "row": 0,
+          "title": "Accept certificate",
+          "shot": "Basic|Accept a certificate|ac-confirm"
+        },
+        {
+          "id": "a-done",
+          "type": "page",
+          "col": 2,
+          "row": 0,
+          "title": "Certificate accepted",
+          "sub": "Moves to Completed",
+          "shot": "Basic|Accept a certificate|ac-done"
+        },
+        {
+          "id": "a-err",
+          "type": "page",
+          "col": 1,
+          "row": 1,
+          "title": "Error: no answer",
+          "shot": "Basic|Accept a certificate|ac-err"
+        }
+      ],
+      "edges": [
+        {
+          "from": "a-details",
+          "to": "a-confirm",
+          "label": "Accept certificate"
+        },
+        {
+          "from": "a-confirm",
+          "to": "a-done",
+          "label": "Continue"
+        },
+        {
+          "from": "a-confirm",
+          "to": "a-err",
+          "label": "Continue",
+          "route": "down"
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "title": "Cancel a certificate",
+      "nodes": [
+        {
+          "id": "c-details",
+          "type": "page",
+          "col": 0,
+          "row": 0,
+          "title": "Submission details",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900132",
+          "shot": "Basic user|Cancel a certificate|x-details"
+        },
+        {
+          "id": "c-reason",
+          "type": "decision",
+          "col": 1,
+          "row": 0,
+          "title": "Reason for cancelling",
+          "shot": "Basic user|Cancel a certificate|x-reason"
+        },
+        {
+          "id": "c-check",
+          "type": "decision",
+          "col": 2,
+          "row": 0,
+          "title": "Check and send",
+          "shot": "Basic user|Cancel a certificate|x-check"
+        },
+        {
+          "id": "c-done",
+          "type": "page",
+          "col": 3,
+          "row": 0,
+          "title": "Certificate cancelled",
+          "sub": "Moves to Completed",
+          "shot": "Basic user|Cancel a certificate|x-done"
+        },
+        {
+          "id": "c-err",
+          "type": "page",
+          "col": 1,
+          "row": 1,
+          "title": "Error: no reason",
+          "shot": "Basic|Cancel with no reason|cr-err"
+        }
+      ],
+      "edges": [
+        {
+          "from": "c-details",
+          "to": "c-reason",
+          "label": "Cancel certificate"
+        },
+        {
+          "from": "c-reason",
+          "to": "c-check",
+          "label": "Continue"
+        },
+        {
+          "from": "c-check",
+          "to": "c-done",
+          "label": "Confirm"
+        },
+        {
+          "from": "c-reason",
+          "to": "c-err",
+          "label": "Continue",
+          "route": "down"
+        }
+      ]
+    }
+  ],
+  "topic": "certificates-of-compliance",
+  "date": "2026-11-02",
+  "views": [
+    {
+      "id": "diagram",
+      "label": "Boxes"
+    },
+    {
+      "id": "shots",
+      "label": "Prototype screenshots",
+      "labelSuffix": ", shown as screenshots"
+    }
+  ],
+  "defaultView": "diagram",
+  "captures": [
+    "../flows/allocation.flow.json",
+    "allocation-sitemaps-extra.flow.json"
+  ]
+}

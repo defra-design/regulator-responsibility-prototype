@@ -1,0 +1,276 @@
+{
+  "title": "Allocation sitemaps: extra screens",
+  "description": "Screens the allocation sitemaps show that no user flow reaches.",
+  "topic": "certificates-of-compliance",
+  "slug": "allocation-sitemaps-extra",
+  "date": "2026-11-02",
+  "tileWidth": 550,
+  "scenarios": [
+    {
+      "group": "Admin",
+      "name": "Assigned to me",
+      "steps": [
+        {
+          "id": "mine",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=mine",
+          "label": "Assigned to me",
+          "setup": [
+            {
+              "click": "a[href=\"#mine\"]"
+            }
+          ],
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin",
+      "name": "Completed",
+      "steps": [
+        {
+          "id": "completed",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=completed",
+          "label": "Completed",
+          "setup": [
+            {
+              "click": "a[href=\"#completed\"]"
+            }
+          ],
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin",
+      "name": "Compliance schemes",
+      "steps": [
+        {
+          "id": "cs",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&view=first-release&tab=unassigned",
+          "label": "Compliance schemes",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin",
+      "name": "Unassign with nothing selected",
+      "steps": [
+        {
+          "id": "ue-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=team",
+          "setup": [
+            {
+              "click": "a[href=\"#team\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Unassign selected submissions assigned to the team\"]",
+              "to": "ue-err"
+            }
+          ]
+        },
+        {
+          "id": "ue-err",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin",
+      "name": "Assign to me with nothing selected",
+      "steps": [
+        {
+          "id": "me-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "next": [
+            {
+              "click": "role=button[name=\"Assign selected unassigned submissions to me\"]",
+              "to": "me-err"
+            }
+          ]
+        },
+        {
+          "id": "me-err",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin",
+      "name": "Search with nothing entered",
+      "steps": [
+        {
+          "id": "se-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "next": [
+            {
+              "click": "main button.moj-search__button",
+              "to": "se-err"
+            }
+          ]
+        },
+        {
+          "id": "se-err",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Admin",
+      "name": "Bulk assign errors",
+      "steps": [
+        {
+          "id": "b-list",
+          "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+          "setup": [
+            {
+              "check": "#select-100032-unassigned"
+            },
+            {
+              "check": "#select-111491-unassigned"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Assign selected unassigned submissions\"]",
+              "to": "b-counts"
+            }
+          ]
+        },
+        {
+          "id": "b-counts",
+          "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+          "setup": [
+            {
+              "fill": [
+                "#count-cs-cw-02",
+                "5"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "b-err"
+            }
+          ]
+        },
+        {
+          "id": "b-err"
+        }
+      ]
+    },
+    {
+      "group": "Basic",
+      "name": "Completed",
+      "steps": [
+        {
+          "id": "b-completed",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+          "label": "Completed",
+          "setup": [
+            {
+              "click": "a[href=\"#completed\"]"
+            }
+          ],
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Basic",
+      "name": "Compliance schemes",
+      "steps": [
+        {
+          "id": "b-cs",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme",
+          "label": "Compliance schemes",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Basic",
+      "name": "Accept a certificate",
+      "steps": [
+        {
+          "id": "ac-details",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060",
+          "next": [
+            {
+              "click": "a[href*=\"accept-certificate?orgId=107060\"]",
+              "to": "ac-confirm"
+            }
+          ]
+        },
+        {
+          "id": "ac-confirm",
+          "url": "/v4/certificates-of-compliance/basic-user/accept-certificate?orgId=107060",
+          "next": [
+            {
+              "click": "main button.govuk-button",
+              "to": "ac-err"
+            }
+          ]
+        },
+        {
+          "id": "ac-err",
+          "setup": [
+            {
+              "check": "main input[type=\"radio\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button",
+              "to": "ac-done"
+            }
+          ]
+        },
+        {
+          "id": "ac-done"
+        }
+      ]
+    },
+    {
+      "group": "Basic",
+      "name": "Cancel with no reason",
+      "steps": [
+        {
+          "id": "cr",
+          "url": "/v4/certificates-of-compliance/basic-user/cancel-certificate?orgId=116153",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "cr-err"
+            }
+          ]
+        },
+        {
+          "id": "cr-err"
+        }
+      ]
+    },
+    {
+      "group": "Basic",
+      "name": "Empty case note",
+      "steps": [
+        {
+          "id": "cn",
+          "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=116153",
+          "next": [
+            {
+              "click": "button:has-text(\"Add note\")",
+              "to": "cn-err"
+            }
+          ]
+        },
+        {
+          "id": "cn-err"
+        }
+      ]
+    }
+  ]
+}
