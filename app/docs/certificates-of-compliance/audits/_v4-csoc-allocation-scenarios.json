@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-02",
+ "generated": "2026-11-03",
  "scope": "v4 CSoC allocation: admin user and basic user lists, assign, assign to me, unassign, assign by count, bulk assign, and deciding a case as a basic user",
  "doc": {
   "title": "CSoC allocation scenarios and gaps (v4)",
@@ -9,7 +9,7 @@
   "idPrefix": "CSA-",
   "summary": [
    "Allocation on the v4 certificates lists as it stands for the first release: the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release\">admin user list</a>, with its tabs by who holds the work, and the <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/basic-user/certificates\">basic user list</a>, and the pages they lead to. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC scenarios and gaps</a>.",
-   "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are marked removed and were not tested.",
+   "Checked on 20 October 2026 and re-checked on 21 October 2026. Re-checked again on 2 November 2026 against the first release: tabs Unassigned, Assigned to team, Assigned to me and Completed; core case information only on the admin list; assigning from the list through bulk assign. Scenarios that only exist in the future option (the allocation panel, Team workload, assign by count and the single-person picker) are not listed.",
    "All 117 scenarios that apply to the first release work. The last gaps were fixed or settled by team decisions on 2 November 2026."
   ],
   "method": [
@@ -31,62 +31,6 @@
   "slug": "v4-csoc-allocation-scenarios-and-gaps"
  },
  "scenarios": [
-  {
-   "id": "CSA-S-001",
-   "journey": "Allocation panel",
-   "situation": "Admin user lands on the list and sees what is left to assign and each basic user's caseload",
-   "preconditions": "Fresh session, admin user, direct producers",
-   "steps": "Open the admin user list",
-   "expected": "Not in the first release (2 Nov 2026): Panel shows To assign and Assigned counts that add up to the Pending tab total, an Assign link to bulk assign, and a Team workload row per basic user with Not submitted, Pending, Accepted and an 'Assign to <name>' link, plus an 'Assigned to me' row and a Total row",
-   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02 (new work is the unassigned work), TL-05; app/routes/v4/certificates-of-compliance.js buildListPageData / GET admin-user/certificates (~1692); app/docs/caseworking/research/_user-needs.json (rendered at /docs/caseworking/research/regulator-user-needs) CWM-15 (Partly), CWM-17",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
-   "lenses": [
-    "journeys",
-    "rules"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=pending",
-   "observed": "Not tested: only rendered with ?view=future (allocation panel, Team workload), which is out of scope for the first release.",
-   "gap": null,
-   "requirementId": "CWM-17"
-  },
-  {
-   "id": "CSA-S-002",
-   "journey": "Allocation panel",
-   "situation": "Direct producers: To assign and Assigned add up to the Pending tab, and the Team workload Pending total matches Assigned",
-   "preconditions": "Fresh session, admin user, direct producers",
-   "steps": "Open the admin list on the Pending tab. Read To assign, Assigned, the Pending tab count and the Team workload Total row.",
-   "expected": "Not in the first release (2 Nov 2026): To assign + Assigned = Pending tab count. Team workload Pending column total (including the 'Assigned to me' row) = Assigned.",
-   "source": "app/routes/v4/certificates-of-compliance.js buildListPageData (line 867, toAllocate/inProgress ~952); allocation-panel--allocation-first.njk header comment",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending",
-   "observed": "Not tested: only rendered with ?view=future (allocation panel, Team workload), which is out of scope for the first release.",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-003",
-   "journey": "Allocation panel",
-   "situation": "Compliance schemes: panel, tabs and workload agree",
-   "preconditions": "Fresh session, admin user, compliance schemes",
-   "steps": "Open the admin list with producer-type=compliance-scheme.",
-   "expected": "Not in the first release (2 Nov 2026): To assign + Assigned = Pending. Workload Pending total = Assigned. Every person who holds a scheme has a row.",
-   "source": "app/routes/v4/certificates-of-compliance.js renderTeamLeadCerts, 'otherHolders' (lines ~1460-1485)",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=pending",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=pending",
-   "observed": "Not tested: only rendered with ?view=future (allocation panel, Team workload), which is out of scope for the first release.",
-   "gap": null
-  },
   {
    "id": "CSA-S-004",
    "journey": "Allocation panel",
@@ -180,39 +124,6 @@
    "requirementId": "TL-02"
   },
   {
-   "id": "CSA-S-009",
-   "journey": "Allocation panel",
-   "situation": "Admin user checks the workload across basic users",
-   "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
-   "steps": "Read the Team workload table; open the Assign picker; open Assign to <name>; open the bulk Assign screen",
-   "expected": "Not in the first release (2 Nov 2026): TL-05: \"The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload\"",
-   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html line 298 (TL-05); app/routes/v4/certificates-of-compliance.js ~1460-1512, buildAssignPickerLocals ~1980, buildAssignCountLocals ~2080, distribute-settings ~3206; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; app/routes/v4/certificates-of-compliance.js buildAssignPickerLocals awaitingReview (~1990-2005), distribute-settings totalAllocated (~3236); app/routes/v4/certificates-of-compliance.js distribute-settings currentWorkload = totalAllocated (line 3240) vs panel per-status columns",
-   "sourceKind": "grounded",
-   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
-   "lenses": [
-    "rules",
-    "journeys",
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?tab=pending#pending",
-   "observed": "Not tested: only rendered with ?view=future (allocation panel, Team workload), which is out of scope for the first release. In the first release the only per-person figure is the Workload column on bulk assign step 1 (reached after selecting rows and pressing Assign): Sarah Sheridan 17, James Cooper 7, Priya Patel 7, … Rachel Adams (you) 7.",
-   "gap": null,
-   "requirementId": "TL-05",
-   "resolvedGap": {
-    "type": "rule-unclear",
-    "severity": "medium",
-    "gap": "Workload figure for one basic user differs across the panel, assign picker, assign-by-count and bulk assign screens, so an admin cannot reliably balance work.",
-    "source": "app/routes/v4/certificates-of-compliance.js buildAssignPickerLocals (no producer-type filter, awaitingReview) vs distribute-settings (totalAllocated) vs panel (per-status columns)",
-    "suggestedFix": "Use one workload measure (pending awaiting review, current producer type) on every allocation screen, labelled the same way.",
-    "question": "Which figure is \"workload\": pending awaiting review, or everything held?"
-   },
-   "fixed": {
-    "date": "2026-10-21",
-    "how": "Team decision, 21 October 2026: workload is everything assigned to the person, broken down by state in Team workload. The picker, assign by count and bulk assign now all show that total, for the producer type being assigned."
-   }
-  },
-  {
    "id": "CSA-S-010",
    "journey": "Allocation panel",
    "situation": "Allocation state kept distinct from review status",
@@ -294,24 +205,6 @@
    "requirementId": "TL-06"
   },
   {
-   "id": "CSA-S-014",
-   "journey": "Assign",
-   "situation": "Admin user presses Confirm on the picker without choosing anyone",
-   "preconditions": "On the picker with rows in flight",
-   "steps": "Press Confirm with no radio chosen",
-   "expected": "Not in the first release (2 Nov 2026): Page re-shows with an error summary and inline error 'Select a basic user'; selection kept",
-   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-to-basic-user/confirm (~2028-2050)",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
-   "observed": "Not tested: the single-person picker is no longer linked. The equivalent on bulk assign step 1 (Continue with every count 0) is covered by the Distribute scenarios.",
-   "gap": null
-  },
-  {
    "id": "CSA-S-015",
    "journey": "Assign",
    "situation": "Admin user goes back or cancels from the picker",
@@ -327,60 +220,6 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "Back link on bulk assign step 1 points to admin-user/certificates?producer-type=direct-producer&tab=unassigned (the tab the rows were ticked on). Following it: counts unchanged (244/60/5/56), 100032 still Unassigned. The selection stays in flight in the session, so reopening distribute-settings by URL still says \"2 of 2 left to assign\"; it is replaced by the next Assign from the list.",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-016",
-   "journey": "Assign",
-   "situation": "The owed re-submission is assigned again to the person who cancelled",
-   "preconditions": "After S-12",
-   "steps": "On Not submitted, tick 107060 and assign it to Sarah Sheridan. Open the basic user list.",
-   "expected": "Not in the first release (2 Nov 2026): Basic To action shows 107060 as Not submitted with 'Not applicable' date, linking to the re-submission view. Completed still shows the Cancelled record. Sarah's workload Not submitted +1.",
-   "source": "app/routes/v4/certificates-of-compliance.js basic-user list 'Cancelled' branch (line 2341); csoc-states.html",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060&resubmissionView=not-submitted",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
-   "observed": "Not tested: there is no Not submitted tab in the first release (or in the future view). Not submitted work is not held by anyone, so the re-submission a cancellation leaves owing cannot be assigned until it arrives as Pending on the Unassigned tab (see CSA-S-004 for the missing re-submission marker).",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-017",
-   "journey": "Assign",
-   "situation": "Assigning an Accepted case lands directly in the basic user's Completed",
-   "preconditions": "Admin user. 100639 Accepted and unassigned",
-   "steps": "On Accepted, tick 100639 and assign it to Sarah. Open the basic user list.",
-   "expected": "Not in the first release (2 Nov 2026): It appears in Sarah's Completed, not To action. Workload Accepted for Sarah +1. The panel headline does not change.",
-   "source": "app/routes/v4/certificates-of-compliance.js buildListPageData acceptedAssigned comment ('individual only'), basic-user split",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates",
-   "observed": "Not tested: the Completed tab is read-only (no checkboxes, no buttons), so an Accepted case cannot be assigned from the list. The only route left is Assign on an admin search result, which dead-ends (CSA-S-019).",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-018",
-   "journey": "Assign",
-   "situation": "Admin reaches the \"Who do you want to assign\" page and presses Continue without choosing a basic user, or posts an id that is not on the team.",
-   "preconditions": "One or more pending rows ticked and Assign pressed.",
-   "steps": "Submit the picker with no radio chosen; then post assign-to=zz-999.",
-   "expected": "Not in the first release (2 Nov 2026): Page re-renders with an error summary \"Select a basic user\" linking to #assign-to, an inline error on the radios, and a page title starting \"Error:\". Nothing is assigned.",
-   "source": "app/routes/v4/certificates-of-compliance.js lines 2028-2050; app/views/v4/includes/allocation/assign-to-basic-user.njk lines 23-66",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
-   "lenses": [
-    "edges"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user/confirm (POST)",
-   "observed": "Not tested: the single-person picker is no longer linked. Count validation on bulk assign step 1 is covered by the Distribute scenarios.",
    "gap": null
   },
   {
@@ -412,24 +251,6 @@
     "date": "2026-11-02",
     "how": "Team decision 2 Nov 2026: allocation actions are not needed in search for this scope, so search no longer offers Assign. Completed stays read-only."
    }
-  },
-  {
-   "id": "CSA-S-020",
-   "journey": "Assign",
-   "situation": "Admin re-posts the assign confirmation with the browser Back button after the assignment was made.",
-   "preconditions": "An assignment just confirmed to James Cooper.",
-   "steps": "Re-post assign-to-basic-user/confirm with a different basic user.",
-   "expected": "Not in the first release (2 Nov 2026): Nothing is re-assigned; admin is returned to the list.",
-   "source": "app/routes/v4/certificates-of-compliance.js lines 2028-2034",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
-   "lenses": [
-    "edges"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user/confirm (POST)",
-   "observed": "Not tested: the single-person picker confirm is no longer linked. Re-posting the bulk assign Confirm is covered by the Distribute scenarios.",
-   "gap": null
   },
   {
    "id": "CSA-S-021",
@@ -511,24 +332,6 @@
    "requirementId": "TL-08"
   },
   {
-   "id": "CSA-S-025",
-   "journey": "Assign to me and unassign",
-   "situation": "Admin user assigns a Not submitted case to themselves",
-   "preconditions": "Admin user. Caledonian Alloys Limited (101452) is Not submitted and unassigned",
-   "steps": "On Not submitted, tick 101452, click Assign to me, then open its details.",
-   "expected": "Not in the first release (2 Nov 2026): It is on Assigned to me with status Not submitted. The workload 'Assigned to me' row Not submitted +1. The panel headline does not change (pending only). Details show no Accept or Cancel.",
-   "source": "app/routes/v4/certificates-of-compliance.js unallocatedForStatus comment; workloadColumns in allocation-workflows.js lines 374-398",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?tab=mine",
-   "observed": "Not tested: there is no Not submitted tab in the first release (or in the future view), so Not submitted work cannot be assigned to anyone.",
-   "gap": null
-  },
-  {
    "id": "CSA-S-026",
    "journey": "Assign to me and unassign",
    "situation": "Admin presses Assign to me on a row assigned to someone else, or to themselves.",
@@ -592,153 +395,6 @@
    "fixed": {
     "date": "2026-10-21",
     "how": "An Accepted case stays in the Completed list of the basic user who accepted it, even once it is unassigned or reassigned, as Cancelled ones already did."
-   }
-  },
-  {
-   "id": "CSA-S-029",
-   "journey": "Assign by count",
-   "situation": "Admin user assigns a number of pending submissions to one basic user from Team workload",
-   "preconditions": "Liam Murray has 5 pending",
-   "steps": "Press 'Assign to Liam Murray', enter 1, press 'Assign submissions'",
-   "expected": "Not in the first release (2 Nov 2026): Page says how many are left and Liam's current caseload; on submit, banner '1 submission assigned to Liam Murray' and Liam's Pending goes up by 1",
-   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06, TL-07; app/routes/v4/certificates-of-compliance.js GET/POST admin-user/assign-count (~2080-2165); app/routes/v4/certificates-of-compliance.js ~2118-2167",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
-   "lenses": [
-    "journeys",
-    "rules"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
-   "observed": "Page: 'You can assign up to 274. Liam Murray currently has 5 active submissions.' Submit gave '1 submission assigned to Liam Murray'; Liam Pending 5→6. Back link and Cancel return to the Pending tab.",
-   "gap": null,
-   "requirementId": "TL-07"
-  },
-  {
-   "id": "CSA-S-030",
-   "journey": "Assign by count",
-   "situation": "Admin user enters a bad number on assign by count, or opens it for an unknown person",
-   "preconditions": "On assign-count for Liam Murray",
-   "steps": "Submit blank, 0, 9999, 'abc'; open ?member=nobody",
-   "expected": "Not in the first release (2 Nov 2026): Errors: 'Enter how many submissions to assign', 'Enter a number of 1 or more', 'There are only N pending submissions to allocate'; unknown person returns to the list",
-   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-count validation (~2129-2140)",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-10&producer-type=direct-producer",
-   "observed": "All three errors shown, typed value kept; 'abc' gives 'Enter how many submissions to assign'; ?member=nobody redirects to the list.",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-031",
-   "journey": "Assign by count",
-   "situation": "Assign by count draws from unassigned pending only, and rejects too many",
-   "preconditions": "Admin user, direct producers",
-   "steps": "From the workload row, Assign to Hannah Lee: enter 4, then try 9999.",
-   "expected": "Not in the first release (2 Nov 2026): 4 cases are assigned (To assign -4, Hannah +4). 9999 shows 'There are only N pending submissions to allocate', where N = To assign.",
-   "source": "app/routes/v4/certificates-of-compliance.js POST admin-user/assign-count (lines 2118-2163)",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-05&producer-type=direct-producer",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-05&producer-type=direct-producer",
-   "observed": "271/69 became 267/73. Hannah 6 to 10. Error: 'There are only 267 pending submissions to allocate'.",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-032",
-   "journey": "Assign by count",
-   "situation": "Admin enters an empty, zero, negative or non-numeric number on \"Assign pending submissions to <name>\".",
-   "preconditions": "Assign-count page for James Cooper.",
-   "steps": "Submit blank, 0, -2, abc.",
-   "expected": "Not in the first release (2 Nov 2026): Re-render with error summary linking to #assign-count, inline error, entered value kept, title starts \"Error:\". Blank: \"Enter how many submissions to assign\". 0 or negative: \"Enter a number of 1 or more\". Non-numeric: a \"must be a number\" message per GOV.UK pattern.",
-   "source": "app/routes/v4/certificates-of-compliance.js lines 2130-2145; app/views/v4/includes/allocation/assign-count.njk lines 18-62",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02",
-   "lenses": [
-    "edges"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count (POST)",
-   "observed": "All four re-render with summary, link, inline error and the value kept. \"abc\" gets \"Enter how many submissions to assign\" (no separate not-a-number message; not raised as a gap).",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-033",
-   "journey": "Assign by count",
-   "situation": "Admin enters a decimal or a number with trailing letters.",
-   "preconditions": "Assign-count page.",
-   "steps": "Submit 1.5 and 3abc.",
-   "expected": "Not in the first release (2 Nov 2026): Rejected with an error: only whole numbers are accepted.",
-   "source": "app/routes/v4/certificates-of-compliance.js lines 2130-2139 (parseInt)",
-   "sourceKind": "inferred",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02",
-   "lenses": [
-    "edges"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count (POST)",
-   "observed": "\"1.5\" assigned 1 submission and \"3abc\" assigned 3, with success banners. parseInt reads the leading digits.",
-   "gap": {
-    "type": "behaviour-missing",
-    "severity": "low",
-    "gap": "Assign by count accepts \"1.5\" and \"3abc\" and silently assigns 1 and 3.",
-    "source": "app/routes/v4/certificates-of-compliance.js lines 2130-2139",
-    "suggestedFix": "Validate the whole input is a whole number (e.g. /^\\d+$/) and show \"Enter a whole number\" otherwise."
-   }
-  },
-  {
-   "id": "CSA-S-034",
-   "journey": "Assign by count",
-   "situation": "Admin asks for more submissions than are unassigned, or opens the page with no or an unknown basic user.",
-   "preconditions": "Assign-count page; pool of about 279 unassigned pending.",
-   "steps": "Submit 99999; open assign-count with no member parameter.",
-   "expected": "Not in the first release (2 Nov 2026): More than available: error \"There are only N pending submissions to allocate\". No or unknown member: returned to the list.",
-   "source": "app/routes/v4/certificates-of-compliance.js lines 2107-2116, 2140-2141",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-02",
-   "lenses": [
-    "edges"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-count",
-   "observed": "99999 shows \"There are only 275 pending submissions to allocate\" with inline error. No member redirects to the admin list (no message).",
-   "gap": null
-  },
-  {
-   "id": "CSA-S-035",
-   "journey": "Assign by count",
-   "situation": "Team workload row action for someone outside the producer type's team",
-   "preconditions": "Compliance schemes sub-nav; Sarah Sheridan (direct-producer team) holds 5 scheme cases",
-   "steps": "Select \"Assign to Sarah Sheridan\" on the Compliance schemes Team workload table",
-   "expected": "Not in the first release (2 Nov 2026): TL-05/TL-07: each row's action lets the admin assign that person more work, or the action is not offered",
-   "source": "app/routes/v4/certificates-of-compliance.js ~1468-1484 (otherHolders added to workload) vs buildAssignCountLocals ~2080 (getTeamMembers(compliance-scheme) only); app/routes/v4/certificates-of-compliance.js buildAssignCountLocals / GET admin-user/assign-count (line 2107) uses getTeamMembers(producerType); allocation-panel--allocation-first.njk renders the link for every row",
-   "sourceKind": "grounded",
-   "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-01&producer-type=compliance-scheme",
-   "lenses": [
-    "rules",
-    "state-x-page"
-   ],
-   "result": "removed",
-   "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/assign-count?member=cs-cw-01&producer-type=compliance-scheme",
-   "observed": "Compliance schemes view: Sarah Sheridan's row has no Assign link; the scheme team's rows do.",
-   "gap": null,
-   "requirementId": "TL-07",
-   "resolvedGap": {
-    "type": "behaviour-missing",
-    "severity": "medium",
-    "gap": "\"Assign to <name>\" on the Compliance schemes workload table is a dead link for holders outside the scheme roster; it bounces to the Direct producers list.",
-    "source": "app/routes/v4/certificates-of-compliance.js ~1468-1484 and ~2107-2116",
-    "suggestedFix": "Hide the row action for holders outside the roster, or let assign-count accept any holder shown in the table."
-   },
-   "fixed": {
-    "date": "2026-10-21",
-    "how": "The Assign link no longer shows on a Team workload row for someone outside that producer type's team."
    }
   },
   {
@@ -1785,35 +1441,6 @@
    "gap": null
   },
   {
-   "id": "CSA-S-085",
-   "journey": "Errors and edge cases",
-   "situation": "Someone assigns a row while the admin user is on the picker, then the admin confirms",
-   "preconditions": "Row 102760 unassigned",
-   "steps": "Select 102760 and open the picker; in the same session press 'Assign to me' on 102760; go back to the picker and confirm Daniel Wright",
-   "expected": "Not in the first release (2 Nov 2026): Confirm should refuse or warn, because the row is now assigned (an assigned case must be unassigned first)",
-   "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html Functional requirements, 'What an allocation is'; app/routes/v4/certificates-of-compliance.js POST /confirm (~2053) writes allocations without re-checking",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/assign-to-basic-user",
-   "observed": "Choosing a case, having it assigned elsewhere, then confirming: back to the list with \"This submission is already assigned.\" The other case chosen is not assigned either.",
-   "gap": null,
-   "resolvedGap": {
-    "type": "contradicts-rule",
-    "severity": "medium",
-    "gap": "The picker's Confirm does not re-check that the selected rows are still unassigned, so it can silently take a case away from someone else.",
-    "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'An assigned case must be unassigned before it can be assigned to someone else'",
-    "suggestedFix": "On Confirm, drop or block rows that now have an assignee and show the same 'already assigned' error as the list."
-   },
-   "fixed": {
-    "date": "2026-10-21",
-    "how": "Confirm now re-checks the chosen cases. If any has been assigned since, nothing is assigned and the list shows the existing \"already assigned\" error. Team decision: specific cases are never taken from someone else."
-   }
-  },
-  {
    "id": "CSA-S-086",
    "journey": "Errors and edge cases",
    "situation": "Admin user presses Unassign with nothing ticked or only unassigned rows",
@@ -2692,24 +2319,6 @@
     "date": "2026-11-02",
     "how": "Returning to the list clears the stored selection, so bulk assign opened afterwards draws from the whole pool."
    }
-  },
-  {
-   "id": "CSA-S-128",
-   "journey": "Assign",
-   "situation": "Admin search Assign on a pending unassigned row",
-   "preconditions": "Admin user, direct producers, COVESTRO UK LIMITED (100032) pending and unassigned",
-   "steps": "Search 100032, press Assign on the result, give 1 to Sarah Sheridan, Continue, Confirm.",
-   "expected": "Removed 2 Nov 2026: search no longer offers allocation actions. Bulk assign shows 1 of 1; Confirm assigns it and lands on Assigned to team with a banner.",
-   "source": "app/routes/v4/certificates-of-compliance.js:1980 assign POST (search posts one id into it); app/routes/v4/certificates-of-compliance.js:3422",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&mvp-coc-search=100032",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "removed",
-   "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
-   "observed": "Result row: COVESTRO UK LIMITED, 100032, Pending, Unassigned, Assign. Step 1: \"1 of 1 left to assign\". After Confirm: Assigned to team tab active, banner \"1 submission assigned\", row shows Sarah Sheridan, counts 243 / 61 / 5 / 56.",
-   "gap": null
   },
   {
    "id": "CSA-S-129",
