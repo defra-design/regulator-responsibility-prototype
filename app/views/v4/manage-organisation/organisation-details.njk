@@ -204,9 +204,38 @@
       { id: "basic-users", label: "Basic users", people: people.basic, empty: "No basic users.", canRemove: false }
     ] %}
 
-    {% set tabItems = [] %}
+    {# Tabs written out rather than govukTabs, whose labels cannot hold HTML:
+       a tab with an application waiting to be accepted or rejected carries
+       an MoJ notification badge, so it shows from whichever tab is open.
+       Every panel is rendered, inactive ones hidden, as govukTabs does. #}
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">Contents</h2>
+      <ul class="govuk-tabs__list">
+        {% for tab in tabDefs %}
+          {# A set inside a for loop does not reach outside it: push instead. #}
+          {% set pending = [] %}
+          {% for person in tab.people %}
+            {% if person.application and person.application.status == "Pending" %}
+              {% set _ = pending.push(person) %}
+            {% endif %}
+          {% endfor %}
+          {% set pendingCount = pending.length %}
+          <li class="govuk-tabs__list-item{% if loop.first %} govuk-tabs__list-item--selected{% endif %}">
+            {# Whitespace trimmed so the link underline stops at the label. #}
+            <a class="govuk-tabs__tab" href="#{{ tab.id }}">
+              {{- tab.label -}}
+              {%- if pendingCount -%}
+                <span class="moj-notification-badge">
+                  <span aria-hidden="true">{{ pendingCount }}</span>
+                  <span class="govuk-visually-hidden">({{ pendingCount }} application{{ "s" if pendingCount != 1 }} waiting for a decision)</span>
+                </span>
+              {%- endif -%}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
     {% for tab in tabDefs %}
-      {% set panelHtml %}
+      <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
         {% if tab.canRemove and nomination %}
           {# Nominated this session: waiting for the nominee to apply. #}
           {{ govukSummaryList({
@@ -294,16 +323,9 @@
         {% elif not (tab.canRemove and nomination) %}
           <p class="govuk-body">{{ tab.empty }}</p>
         {% endif %}
-      {% endset %}
-
-      {% set tabItems = (tabItems.push({
-        label: tab.label,
-        id: tab.id,
-        panel: { html: panelHtml }
-      }), tabItems) %}
+      </div>
     {% endfor %}
-
-    {{ govukTabs({ items: tabItems }) }}
+    </div>
 
   </div>
 </div>
