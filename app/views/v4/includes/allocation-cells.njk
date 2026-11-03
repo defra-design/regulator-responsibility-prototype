@@ -13,7 +13,8 @@
 
    Panel kinds a table can be on. The admin user's tabs follow who holds
    the work, as on certificates (2 Nov 2026):
-     unassigned  active work nobody holds: select, Status, Assigned to,
+     unassigned  active work nobody holds: select, Status (no Assigned to:
+                 every row would say Unassigned),
                  Assign and Assign to me
      team        active work a basic user holds: select, Status, Assigned
                  to, Unassign
@@ -85,7 +86,7 @@
     <th class="govuk-table__header" scope="col" aria-sort="none">{{ typeLabel }}</th>
   {% endif %}
   <th class="govuk-table__header" scope="col" aria-sort="none">Submission status</th>
-  {% if kind not in ['mine', 'own'] %}
+  {% if kind not in ['unassigned', 'mine', 'own'] %}
     <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
   {% endif %}
 {% endmacro %}
@@ -112,7 +113,7 @@
   <td class="govuk-table__cell" data-sort-value="{{ status }}">
     {{ govukTag({ text: status, classes: (statusClass or '') + ' govuk-!-font-size-16' }) }}
   </td>
-  {% if kind not in ['mine', 'own'] %}
+  {% if kind not in ['unassigned', 'mine', 'own'] %}
     <td class="govuk-table__cell" data-sort-value="{{ ('1-' + row.allocatedToName) if row.allocatedToName else '0' }}">
       {%- if row.allocatedToName %}{{ row.allocatedToName }}
       {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>{% endif %}

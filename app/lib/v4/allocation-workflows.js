@@ -347,7 +347,7 @@ var certificates = {
       statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed'], 'Submission status'),
       // Completed keeps the column: a finished submission sits with whoever
       // decided it.
-      assignedToColumn({ omitTabs: ['mine', 'to-action'] })
+      assignedToColumn({ omitTabs: ['unassigned', 'mine', 'to-action'] })
     ])
   },
 

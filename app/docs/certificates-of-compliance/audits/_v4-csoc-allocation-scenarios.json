@@ -1663,11 +1663,11 @@
    "gap": null,
    "situation": "Unassigned tab holds pending work nobody holds, with Assign and Assign to me but no Unassign",
    "steps": "Open the admin list on the Unassigned tab. Read the columns, buttons, checkboxes and default sort.",
-   "expected": "Columns Organisation name, Organisation ID, Date submitted, Status, Assigned to (every row Unassigned). A checkbox on every row and a select-all. Buttons Assign and Assign to me only; no Unassign. Sorted oldest Date submitted first.",
+   "expected": "Columns Organisation name, Organisation ID, Date submitted, Submission status; no Assigned to column (3 Nov 2026). A checkbox on every row and a select-all. Buttons Assign and Assign to me only; no Unassign. Sorted oldest Date submitted first.",
    "source": "app/lib/v4/allocation-workflows.js tabs (unassigned: noUnassign, sortColumn date ascending) lines ~360-366; app/routes/v4/certificates-of-compliance.js buildListPageData lines 982-985; brief \"What changed\" 1; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-02",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release",
-   "observed": "244 rows, 244 checkboxes, select-all present. Headers: [select], Organisation name, Organisation ID, Date submitted, Status, Assigned to. Every row reads Unassigned in Assigned to. Buttons \"Assign selected unassigned submissions\" and \"Assign ... to me\"; no Unassign. aria-sort ascending on Date submitted; first row COVESTRO UK LIMITED 15 December 2026.",
+   "observed": "244 rows, 244 checkboxes, select-all present. Headers: [select], Organisation name, Organisation ID, Date submitted, Status, Assigned to. Every row reads Unassigned in Assigned to. Buttons \"Assign selected unassigned submissions\" and \"Assign ... to me\"; no Unassign. aria-sort ascending on Date submitted; first row COVESTRO UK LIMITED 15 December 2026. Re-checked 3 Nov 2026: the Assigned to column is gone from Unassigned.",
    "requirementId": "CWM-16",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release"
   },

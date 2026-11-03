@@ -148,7 +148,7 @@
               <li>Show the admin user four tabs with counts, opening on Unassigned.</li>
               <li>Put active work (Pending, and Queried on registration) in the first three tabs, by who holds it.</li>
               <li>Unassigned offers Assign and Assign to me. Assigned to team and Assigned to me offer Unassign only. Completed has no checkboxes or buttons.</li>
-              <li>Show Submission status on every tab, and Assigned to on every tab but Assigned to me.</li>
+              <li>Show Submission status on every tab, and Assigned to on Assigned to team and Completed only.</li>
               <li>On Completed, Assigned to names whoever decided the submission.</li>
               <li>Registration's Completed holds Granted, Refused and Cancelled, and decided re-submissions, with a Re-submission status column.</li>
               <li>Keep each list's own columns: registration's reference and relevant year, packaging data's submission period, approved people's applications and application type.</li>
@@ -163,7 +163,7 @@
               <caption class="govuk-table__caption govuk-visually-hidden">Scenarios for the tabs</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What the list shows</th></tr></thead>
               <tbody class="govuk-table__body">
-<tr class="govuk-table__row"><td class="govuk-table__cell">A pending submission nobody holds</td><td class="govuk-table__cell">Unassigned, "Unassigned" in Assigned to</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A pending submission nobody holds</td><td class="govuk-table__cell">Unassigned, with no Assigned to column</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A pending or queried submission a basic user holds</td><td class="govuk-table__cell">Assigned to team, with their name</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A submission the admin user holds</td><td class="govuk-table__cell">Assigned to me, with no Assigned to column</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A queried registration whose holder was unassigned</td><td class="govuk-table__cell">Unassigned, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong>, and it can be assigned like a pending one</td></tr>
@@ -376,8 +376,9 @@
             </details>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/registrations/partials/head.njk</code> (new)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{# Registration columns. Submission status on every tab; Assigned to on all
-   but Assigned to me; Re-submission status on Completed (both personas). #}
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Registration columns. Submission status on every tab; Assigned to on
+   Assigned to team and Completed; Re-submission status on Completed (both
+   personas). #}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationName&#x27;, columnLabel: t(locale, &#x27;registrations.columns.organisationName&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationId&#x27;, columnLabel: t(locale, &#x27;registrations.columns.organisationId&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;ReferenceNumber&#x27;, columnLabel: t(locale, &#x27;registrations.columns.referenceNumber&#x27;), locale: locale, i18n: i18n }) }}
@@ -388,7 +389,7 @@
 {% endif %}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionType&#x27;, columnLabel: t(locale, &#x27;registrations.columns.submissionType&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionStatus&#x27;, columnLabel: t(locale, &#x27;registrations.columns.submissionStatus&#x27;), locale: locale, i18n: i18n }) }}
-{% if isAdmin and activeTab != &#x27;mine&#x27; %}
+{% if isAdmin and activeTab not in [&#x27;unassigned&#x27;, &#x27;mine&#x27;] %}
   {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, &#x27;allocation.columns.assignedTo&#x27;), locale: locale, i18n: i18n }) }}
 {% endif %}</code></pre></div>
             </details>
@@ -419,7 +420,7 @@
     {% endif %}
     &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ t(locale, &#x27;registrations.submissionType.&#x27; ~ item.submissionType) }}&lt;/td&gt;
     &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ appSubmissionStatusTag({ status: item.submissionStatus, locale: locale }) }}&lt;/td&gt;
-    {% if isAdmin and activeTab != &#x27;mine&#x27; %}
+    {% if isAdmin and activeTab not in [&#x27;unassigned&#x27;, &#x27;mine&#x27;] %}
       &lt;td class=&quot;govuk-table__cell&quot;&gt;
         {%- if item.assignedToName %}{{ item.assignedToName }}
         {%- else %}&lt;span class=&quot;govuk-hint govuk-!-margin-bottom-0&quot;&gt;{{ t(locale, &#x27;allocation.unassigned&#x27;) }}&lt;/span&gt;{% endif %}

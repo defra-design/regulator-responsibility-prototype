@@ -57,7 +57,7 @@
    "situation": "Unassigned holds active work nobody holds, with Assign and Assign to me",
    "preconditions": "Admin user",
    "steps": "Open the Unassigned tab",
-   "expected": "Only Pending (and, on registration, Queried) rows with no holder. Columns end Submission status, Assigned to (\"Unassigned\"). Buttons: Assign, Assign to me. No Unassign.",
+   "expected": "Only Pending (and, on registration, Queried) rows with no holder. Columns end Submission status, with no Assigned to column (3 Nov 2026). Buttons: Assign, Assign to me. No Unassign.",
    "source": "app/lib/v4/allocation-layer.js:397; app/views/v4/includes/allocation-cells.njk:34 buttons",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
@@ -66,7 +66,7 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "Registration: 32 rows, all Pending, Assigned to \"Unassigned\". Buttons Assign and Assign to me only. Same on packaging data (17 rows).",
+   "observed": "Registration: rows all Pending, columns end Submission status, no Assigned to. Buttons Assign and Assign to me only. Same on packaging data, approved people and certificates.",
    "gap": null,
    "requirementId": "TL-02"
   },

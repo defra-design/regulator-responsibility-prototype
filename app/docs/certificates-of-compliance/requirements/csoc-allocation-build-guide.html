@@ -159,7 +159,7 @@
                 <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What it shows</th></tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A submission arrives</td><td class="govuk-table__cell">On Unassigned, with "Unassigned" in Assigned to</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A submission arrives</td><td class="govuk-table__cell">On Unassigned, with no Assigned to column</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns it to a basic user</td><td class="govuk-table__cell">Moves to Assigned to team, with their name</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user presses Assign to me</td><td class="govuk-table__cell">Moves to Assigned to me. Banner: "1 submission assigned to you"</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user unassigns a row already assigned</td><td class="govuk-table__cell">Back on Unassigned. Banner: "1 submission unassigned"</td></tr>
@@ -202,7 +202,7 @@
               </figure>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Submission status and Assigned to. On Assigned to me, leave out the Assigned to column.</li>
+              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Submission status and Assigned to. On Unassigned and Assigned to me, leave out the Assigned to column.</li>
               <li>Leave out Recycling obligations, Percentage met and Regulation 43. They stay on the submission page.</li>
               <li>They are for reviewing a submission, not allocating it, and the APIs cannot supply them yet.</li>
               <li>Give the admin user's search results the same information, plus Assigned to, with no assign or unassign actions.</li>
@@ -381,7 +381,7 @@
      Percentage met (Regulation 43 for schemes) #}
   {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.dateSubmitted&#x27;), defaultDirection: &#x27;asc&#x27;, locale: locale, i18n: i18n }) }}
   {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionStatus&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.submissionStatus&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
-  {% if activeTab != &#x27;mine&#x27; %}
+  {% if activeTab not in [&#x27;unassigned&#x27;, &#x27;mine&#x27;] %}
     {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.assignedTo&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
   {% endif %}
 
