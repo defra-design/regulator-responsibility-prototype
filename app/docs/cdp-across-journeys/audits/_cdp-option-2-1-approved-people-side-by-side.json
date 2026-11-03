@@ -5,7 +5,7 @@
   "heading": "Approved and delegated people",
   "intro": [
     "In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
-    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data.",
+    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data.",
     "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Each flag names its source and says whether it is grounded, a team decision or inferred."
   ],
   "summary": {
@@ -18,20 +18,20 @@
       },
       {
         "type": "meets",
-        "text": "The admin user sees each basic user's pending, accepted and rejected applications in a Team workload table, which the current service has no way to show.",
-        "source": "User needs log CWM-15, CWM-17; Allocation requirements TL-05",
+        "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "The admin user can assign chosen applications to a basic user, with each person's current workload shown beside their name.",
-        "source": "User needs log CWM-04; Allocation requirements TL-06, TL-07",
+        "text": "The admin user ticks applications on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "The admin user can share a number of pending applications across the team at once, and review the numbers before confirming.",
-        "source": "User needs log CWM-07; Allocation requirements TL-09",
+        "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
@@ -74,6 +74,12 @@
     "missing": [
       {
         "type": "missing",
+        "text": "Not in the first release: Team workload, each basic user's pending, accepted and rejected applications, and sharing a number of applications at once, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
         "text": "The current service filters the list to approved person or delegated person applications; Option 2.1 has no type filter and says Single or Multiple applications in each row instead.",
         "source": "Current-service screen 03-applications/01-browse/04-list-filtered-delegated-person; app/routes/v4/cdp-migration.js (list comment: no type filter)",
         "sourceKind": "grounded"
@@ -100,7 +106,7 @@
       },
       {
         "type": "change",
-        "text": "The heading above the tabs, the basic user's counts, the allocation error messages and the assign screens say submissions, where these are applications for people.",
+        "text": "The basic user's counts and table captions, the allocation error messages and the assign screens say submissions, where these are applications for people. The admin user's tabs and buttons now say applications.",
         "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
         "sourceKind": "team-decision"
       },
@@ -122,34 +128,34 @@
     {
       "id": "applications",
       "title": "Applications list, admin user",
-      "note": "The current service's Manage applications for approved and delegated people list. In Option 2.1 the list adds allocation, and its tabs differ by persona.",
+      "note": "The current service's Manage applications for approved and delegated people list. In Option 2.1 the admin user's list tabs by who holds the work, and a basic user sees only their own.",
       "pairs": [
         {
-          "id": "admin-pending",
-          "title": "Pending tab, admin user",
-          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. Option 2.1 adds a search for any organisation, the allocation panel, Team workload and status tabs, with one row per request, newest first, and an Assigned to column.",
+          "id": "admin-unassigned",
+          "title": "Unassigned tab, admin user",
+          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. Option 2.1 adds a search for any organisation and tabs by who holds the work, with one row per request, newest first.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
             "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
             "label": "rwd-dev9, from the Option 2 comparison"
           },
           "proposed": {
-            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-pending.png",
-            "alt": "Option 2.1's Manage approved and delegated people page as the admin user. A grey panel headed Remove or nominate an approved or delegated person holds a Search by organisation name or ID box. Below, an Applications heading, a Pending applications panel showing To assign 0 and Assigned 30 with an Assign button, and a Team workload table listing Sarah Sheridan, James Cooper and Priya Patel with 10 pending each, Michael O'Brien with 0, an Assigned to me row and a total, each person with an Assign link. Under an All submissions heading, tabs Assigned to me (0), Pending (30), Accepted (454) and Rejected (0). The Pending tab has Assign, Assign to me and Unassign buttons above a table with a checkbox column and sortable columns Organisation, Date submitted, Type, Applications and Assigned to, newest first from 11 Aug 2026. Each Applications cell says Single application or Multiple applications in bold above the types.",
-            "url": "/v4/approved-persons/index?persona=admin-user",
+            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
+            "alt": "Option 2.1's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and four tabs: Unassigned (5), Assigned to me (0), Assigned to team (25) and Completed (454). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, date submitted, applications (Single or Multiple), application type and submission status.",
+            "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "Every row says who it is assigned to, and the allocation panel counts how many pending applications are still to assign.",
-              "source": "User needs log CWM-16; Allocation requirements TL-01",
+              "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "The admin user sees each basic user's pending, accepted and rejected applications in a Team workload table, which the current service has no way to show.",
-              "source": "User needs log CWM-15, CWM-17; Allocation requirements TL-05",
+              "text": "The admin user ticks applications on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
@@ -178,9 +184,53 @@
             },
             {
               "type": "change",
-              "text": "The heading above the tabs, the basic user's counts, the allocation error messages and the assign screens say submissions, where these are applications for people.",
+              "text": "The basic user's counts and table captions, the allocation error messages and the assign screens say submissions, where these are applications for people. The admin user's tabs and buttons now say applications.",
               "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
               "sourceKind": "team-decision"
+            }
+          ]
+        },
+        {
+          "id": "admin-team",
+          "title": "Assigned to team tab, admin user",
+          "note": "Every pending request someone holds, with who holds it. The admin user can only unassign from here.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
+            "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
+            "label": "rwd-dev9, from the Option 2 comparison"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-assigned-to-team.png",
+            "alt": "The same page on the Assigned to team tab, with an Unassign button above a table with a tick box per row and columns for organisation, date submitted, applications, application type, submission status and assigned to, which names the basic user who holds each request.",
+            "url": "/v4/approved-persons/index?persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "Not in the first release: Team workload, each basic user's pending, accepted and rejected applications, and sharing a number of applications at once, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "admin-completed",
+          "title": "Completed tab, admin user",
+          "note": "The current list shows pending applications only. Option 2.1 keeps accepted and rejected requests in one read-only tab.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-completed.png",
+            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation, date submitted, applications, application type, submission status and assigned to, which names who decided each request.",
+            "url": "/v4/approved-persons/index?persona=admin-user#completed",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "sourceKind": "grounded"
             }
           ]
         }
@@ -193,7 +243,7 @@
         {
           "id": "basic-to-action",
           "title": "To action tab, basic user",
-          "note": "No equivalent in the current service, where everyone sees the whole list. The basic user sees only the applications assigned to them, with no allocation panel and no checkboxes.",
+          "note": "No equivalent in the current service, where everyone sees the whole list. The basic user sees only the applications assigned to them, with no tick boxes or allocation buttons.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
             "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
@@ -201,7 +251,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--basic-to-action.png",
-            "alt": "Option 2.1's list as the basic user. The same Remove or nominate search panel, then an Applications heading and two tabs, To action (10) and Completed (0). The To action tab reads 10 submissions to action, above a table with columns Organisation, Date submitted, Type, Applications and Status, every row tagged Pending, from JOE & THE JUICE UK LTD on 8 Jul 2026 to Hogs Back Brewery Limited on 16 Nov 2025.",
+            "alt": "Option 2.1's Manage applications page for the basic user, Sarah Sheridan. Two tabs, To action (5) and Completed (54). To action says 5 submissions to action above a table, oldest first, with columns for organisation, date submitted, applications, application type and submission status. There are no tick boxes or allocation buttons.",
             "url": "/v4/approved-persons/index?persona=basic-user",
             "persona": "Basic user"
           },
@@ -214,7 +264,7 @@
             },
             {
               "type": "change",
-              "text": "The heading above the tabs, the basic user's counts, the allocation error messages and the assign screens say submissions, where these are applications for people.",
+              "text": "The basic user's counts and table captions, the allocation error messages and the assign screens say submissions, where these are applications for people. The admin user's tabs and buttons now say applications.",
               "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
               "sourceKind": "team-decision"
             }

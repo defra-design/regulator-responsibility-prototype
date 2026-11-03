@@ -5,15 +5,27 @@
   "heading": "Manage packaging data submissions",
   "intro": [
     "Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
-    "Option 2.1 screens were captured from the prototype on 21 October 2026, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data.",
+    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data.",
     "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
       {
         "type": "meets",
-        "text": "The admin user can see assigned and unassigned work, each person’s workload, and assign singly, by number or in bulk, which the current service cannot do at all.",
-        "source": "User needs log, CWM-04, CWM-07, CWM-15, CWM-16; Allocation roles and requirements, TL-01, TL-05 to TL-09",
+        "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The admin user ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
@@ -65,12 +77,19 @@
         "sourceKind": "grounded"
       }
     ],
-    "missing": [],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "Not in the first release: Team workload, each basic user’s caseload by status, and assigning by number, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
+        "sourceKind": "grounded"
+      }
+    ],
     "change": [],
     "explore": [
       {
         "type": "explore",
-        "text": "The current service filters by submission year and period; Option 2.1 has none. Allocation may make this less needed, as each basic user works their own queue, but it may not. Explore a filter pattern that works with the producer type tabs, status tabs and allocation panel.",
+        "text": "The current service filters by submission year and period; Option 2.1 has none. Allocation may make this less needed, as each basic user works their own queue, but it may not. Explore a filter pattern that works with the producer type lanes and the allocation tabs.",
         "source": "Current-service screen ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png; team view 22 October 2026",
         "sourceKind": "grounded"
       },
@@ -86,34 +105,34 @@
     {
       "id": "list",
       "title": "Packaging data list, admin user",
-      "note": "The current service has one unfiltered list with a filter panel. Option 2.1 splits the same work into producer-type lanes and status tabs, and adds allocation for the admin user.",
+      "note": "The current service has one unfiltered list with a filter panel. Option 2.1 splits the same work into producer-type lanes, and tabs by who holds the work for the admin user.",
       "pairs": [
         {
-          "id": "pending-admin",
-          "title": "Pending tab, with the allocation panel and Team workload, admin user",
-          "note": "The current service opens on every type and status, oldest first, with filters. Option 2.1 opens on direct producers’ pending submissions, newest first, under an allocation panel and a Team workload table, with an Assigned to column and Assign, Assign to me and Unassign buttons.",
+          "id": "unassigned-admin",
+          "title": "Unassigned tab, admin user",
+          "note": "The current service opens on every type and status, oldest first, with filters. Option 2.1 opens on direct producers’ unassigned submissions, newest first, with a tick box per row and Assign and Assign to me.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
             "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
             "label": "Current service, reused from the Option 2 side by side"
           },
           "proposed": {
-            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-pending.png",
-            "alt": "Option 2.1’s Manage packaging data submissions page for the admin user, Rachel Adams, with the heading Manage packaging data submissions, the line saying the list shows current pending submissions and actioned submissions for the last 6 months with a log in to Power BI link, a Search by organisation name or ID box, and Direct producers and Compliance schemes sub-navigation. A grey Pending submissions panel shows To assign 35 and Assigned 35 with a green Assign button. A Team workload table lists ten basic users with Pending, Accepted and Rejected counts and an Assign link on each row, then Assigned to me and a Total row. Below a rule, an All submissions heading and a Download report (CSV) button. Then tabs for Assigned to me (0), Pending (70), Accepted (321) and Rejected (13), open on Pending. The Pending panel says 70 pending submissions and has Assign, Assign to me and Unassign buttons above a table with a checkbox column, organisation name, organisation ID, organisation type, date submitted, submission period and Assigned to, where each row names a basic user or says Unassigned. Newest submission first, with pagination to a second page.",
-            "url": "/v4/packaging-data/index?producer-type=direct-producer&tab=pending&persona=admin-user",
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-unassigned.png",
+            "alt": "Option 2.1's Manage packaging data submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane, one of three lanes with Direct producers: Small and Compliance schemes. A Download report (CSV) button sits above four tabs: Unassigned (13), Assigned to me (0), Assigned to team (49) and Completed (319). Unassigned shows the unassigned submissions with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status.",
+            "url": "/v4/packaging-data/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "The admin user can see which pending submissions are assigned and to whom, and how many are left to assign.",
-              "source": "User needs log, CWM-16; Allocation roles and requirements, TL-01",
+              "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "Team workload shows each basic user’s caseload by status, which the current service has no way to show.",
-              "source": "User needs log, CWM-15, CWM-17; Allocation roles and requirements, TL-05; RPD regulators’ pain points (rpd-regulators-pain-points), #8",
+              "text": "The admin user ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
@@ -141,6 +160,54 @@
               "sourceKind": "team-decision"
             }
           ]
+        },
+        {
+          "id": "team-admin",
+          "title": "Assigned to team tab, admin user",
+          "note": "Every pending submission someone holds, with who holds it. The admin user can only unassign from here.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
+            "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
+            "label": "Current service, reused from the Option 2 side by side"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-assigned-to-team.png",
+            "alt": "The same page on the Assigned to team tab, with an Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission period, submission type, submission status and assigned to, which names the basic user who holds each submission.",
+            "url": "/v4/packaging-data/index?persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "Not in the first release: Team workload, each basic user’s caseload by status, and assigning by number, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "completed-admin",
+          "title": "Completed tab, admin user",
+          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Accepted and Rejected submissions in one read-only tab.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-accepted.png",
+            "alt": "The current service's Manage packaging data submissions page filtered to Accepted. The Filter options panel has organisation name and ID, organisation type, submission status with Accepted ticked, submission year and submission period. The table lists twenty rows, oldest first, with organisation and type, organisation ID, submission date and time, submission period and a green ACCEPTED status. Pagination runs to 179 pages.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-completed.png",
+            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation name, organisation ID, date submitted, submission period, submission type, submission status and assigned to, which names who decided each submission.",
+            "url": "/v4/packaging-data/index?persona=admin-user#completed",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "sourceKind": "grounded"
+            }
+          ]
         }
       ]
     },
@@ -152,7 +219,7 @@
         {
           "id": "to-action-basic",
           "title": "To action tab, basic user",
-          "note": "The basic user sees only the pending submissions assigned to them, with a Status column, and no allocation panel or assign buttons.",
+          "note": "The basic user sees only the pending submissions assigned to them, with a Submission status column, and no tick boxes or assign buttons.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
             "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
@@ -160,8 +227,8 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--basic-to-action.png",
-            "alt": "Option 2.1’s Manage packaging data submissions page for the basic user, with the same heading, search and sub-navigation, then two tabs, To action (9) and Completed (0). The To action panel says 9 submissions to action above a table of organisation name, organisation ID, organisation type, date submitted, submission period and a Pending status tag. No checkboxes, allocation panel or assign buttons.",
-            "url": "/v4/packaging-data/index?producer-type=direct-producer&tab=to-action&persona=basic-user",
+            "alt": "Option 2.1's Manage packaging data submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Two tabs, To action (16) and Completed (31). To action lists their submissions, oldest first, with columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status. There are no tick boxes or allocation buttons.",
+            "url": "/v4/packaging-data/index?persona=basic-user",
             "persona": "Basic user"
           },
           "flags": [

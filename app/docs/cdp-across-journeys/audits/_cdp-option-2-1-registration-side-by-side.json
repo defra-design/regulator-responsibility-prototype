@@ -5,27 +5,33 @@
   "heading": "Manage registration submissions",
   "intro": [
     "Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
-    "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations.",
+    "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations.",
     "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), or has a gap the team will explore as a design option first (design exploration). Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
       {
         "type": "meets",
-        "text": "Every list row shows who holds it, and the panel counts what is left to assign.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json",
+        "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "Team workload shows each basic user's caseload by status.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json",
+        "text": "The admin user ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "The admin user can assign ticked submissions, assign by number, bulk assign across the team, assign to themselves and unassign.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json",
+        "text": "Completed holds every decided submission (Granted, Refused, Cancelled), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
@@ -113,12 +119,19 @@
         "sourceKind": "grounded"
       }
     ],
-    "missing": [],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "Not in the first release: Team workload, each basic user's caseload by status, and assigning by number, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
+        "sourceKind": "grounded"
+      }
+    ],
     "change": [],
     "explore": [
       {
         "type": "explore",
-        "text": "Team workload, and a basic user's To action and Completed lists, show one producer type tab at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch tabs. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer tabs or show large and small together.",
+        "text": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
         "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
         "sourceKind": "grounded"
       },
@@ -140,34 +153,34 @@
     {
       "id": "list",
       "title": "Registration list, admin user",
-      "note": "The current service opens unfiltered and filters by status; Option 2.1 opens on one lane and one status tab, with the allocation panel above the tabs.",
+      "note": "The current service opens unfiltered and filters by status; Option 2.1 opens on one lane and tabs by who holds the work: Unassigned, Assigned to me, Assigned to team and Completed.",
       "pairs": [
         {
-          "id": "list-pending",
-          "title": "Pending tab, admin user",
-          "note": "The current service lists every submission newest first with a filter panel and separate submission and resubmission status columns. Option 2.1 puts the allocation panel (Pending submissions to assign and assigned, and Team workload) above status tabs, and adds a tick box and an \"Assigned to\" column to every row.",
+          "id": "list-unassigned",
+          "title": "Unassigned tab, admin user",
+          "note": "The current service lists every submission newest first with a filter panel. Option 2.1 opens on Unassigned: the submissions nobody holds yet, with a tick box per row and Assign and Assign to me above the table. Nothing sits above the tabs but a Download report (CSV) button.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
             "alt": "The current service's Manage registration submissions page as it opens, with nothing filtered. A line says the list shows the current pending submissions and the latest actioned submissions, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status across five checkboxes, resubmission status, and relevant year 2025 to 2027, above Apply filters and Clear filters. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every organisation name is a link with its registration type beneath it — large producer, small producer, or compliance scheme large or small. Every row carries a blue PENDING tag and an empty resubmission status, newest submission first. Pagination runs to 249 pages.",
             "label": "rwd-dev9, used on the Option 2 side-by-side page"
           },
           "proposed": {
-            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-pending.png",
-            "alt": "Option 2.1's Manage registration submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane. Under the Power BI line and the search box sits a grey Pending submissions panel showing 33 to assign and 29 assigned with an Assign button, then a Team workload table listing ten basic users with their queried, pending, granted and refused counts and an Assign link each, an \"Assigned to me\" row and a total. Below a rule, an All submissions heading, a Download report (CSV) button and six tabs: Assigned to me (0), Pending (62), Queried (1), Granted (315), Refused (7) and Cancelled (1). The Pending tab shows 62 pending submissions with Assign, Assign to me and Unassign buttons above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year and assigned to. The first two rows are re-submissions whose references end in -R1. About half the rows say Unassigned; the rest name a basic user. Pagination shows pages 1 and 2.",
-            "url": "/v4/registration/index?persona=admin-user",
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-unassigned.png",
+            "alt": "Option 2.1's Manage registration submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane. Under the Power BI line, the search box and the lanes is a Download report (CSV) button, then four tabs: Unassigned (32), Assigned to me (0), Assigned to team (31) and Completed (323). Unassigned shows 32 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status, newest first. Every row is a Pending first submission. There is no Assigned to column.",
+            "url": "/v4/registration/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "Every row shows who holds it or that it is unassigned, and the panel counts how many pending submissions are still to assign.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json",
+              "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "Team workload shows each basic user's caseload by status, so the admin user can spread work evenly.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json",
+              "text": "The admin user ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
@@ -213,6 +226,66 @@
               "sourceKind": "grounded"
             }
           ]
+        },
+        {
+          "id": "list-assigned-to-team",
+          "title": "Assigned to team tab, admin user",
+          "note": "Every submission someone holds and has not finished, Pending or Queried, with who holds it. The admin user can only unassign from here.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
+            "alt": "The current service's Manage registration submissions page as it opens, with nothing filtered. A line says the list shows the current pending submissions and the latest actioned submissions, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status across five checkboxes, resubmission status, and relevant year 2025 to 2027, above Apply filters and Clear filters. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every organisation name is a link with its registration type beneath it — large producer, small producer, or compliance scheme large or small. Every row carries a blue PENDING tag and an empty resubmission status, newest submission first. Pagination runs to 249 pages.",
+            "label": "rwd-dev9, used on the Option 2 side-by-side page"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-assigned-to-team.png",
+            "alt": "The same page on the Assigned to team tab, showing 31 submissions assigned to the team with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type, submission status and, scrolled off to the right, assigned to. The first two rows are re-submissions whose references end in -R1. All rows are Pending but the last, which is Queried.",
+            "url": "/v4/registration/index?persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "Not in the first release: Team workload, each basic user's caseload by status, and assigning by number, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-completed",
+          "title": "Completed tab, admin user",
+          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Granted, Refused and Cancelled submissions in one read-only tab.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-granted.png",
+            "alt": "The current service's Manage registration submissions page filtered to Granted submissions. The Filter options panel has the Granted submission status box ticked. The table lists twenty rows, newest first, each with a green GRANTED submission status and a blue PENDING resubmission status, with organisation and registration type, organisation ID and reference number, submission date and time and relevant year. Pagination runs to 94 pages.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-completed.png",
+            "alt": "The same page on the Completed tab, showing 323 completed submissions with no tick boxes or buttons. Columns are organisation name, organisation ID, reference number, date submitted, relevant year, re-submission status and submission type, with submission status and assigned to further right. Some rows are re-submissions; some first submissions show a Pending or Accepted re-submission status. Pagination runs to 7 pages.",
+            "url": "/v4/registration/index?persona=admin-user#completed",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Completed holds every decided submission (Granted, Refused, Cancelled), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Completed keeps the Re-submission status column the old Refused and Cancelled tabs had, for both personas, so a decided original still shows that a re-submission is pending.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "sourceKind": "grounded"
+            }
+          ]
         }
       ]
     },
@@ -224,7 +297,7 @@
         {
           "id": "basic-to-action",
           "title": "To action tab, basic user",
-          "note": "The basic user sees only their own caseload: no allocation panel, no download and no allocation buttons.",
+          "note": "The basic user sees only their own caseload: no tick boxes, no download and no allocation buttons.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
             "alt": "The current service's Manage registration submissions page as it opens, with nothing filtered. A line says the list shows the current pending submissions and the latest actioned submissions, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status across five checkboxes, resubmission status, and relevant year 2025 to 2027, above Apply filters and Clear filters. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every organisation name is a link with its registration type beneath it — large producer, small producer, or compliance scheme large or small. Every row carries a blue PENDING tag and an empty resubmission status, newest submission first. Pagination runs to 249 pages.",
@@ -232,7 +305,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--basic--list-to-action.png",
-            "alt": "Option 2.1's Manage registration submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Under the search box and lanes are two tabs, To action (16) and Completed (1). To action lists 16 submissions to action with columns for organisation name, organisation ID, reference number, date submitted, relevant year and status; most are blue Pending tags and one is a Queried tag. There are no tick boxes or allocation buttons.",
+            "alt": "Option 2.1's Manage registration submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Under the search box and lanes are two tabs, To action (9) and Completed (31). To action lists 9 submissions to action, oldest first, with columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status. The first is Queried and the rest Pending; the last is a re-submission. There are no tick boxes or allocation buttons.",
             "url": "/v4/registration/index?persona=basic-user",
             "persona": "Basic user"
           },
@@ -245,7 +318,7 @@
             },
             {
               "type": "explore",
-              "text": "Team workload, and a basic user's To action and Completed lists, show one producer type tab at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch tabs. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer tabs or show large and small together.",
+              "text": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
               "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
               "sourceKind": "grounded"
             },
