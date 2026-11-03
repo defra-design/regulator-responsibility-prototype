@@ -93,11 +93,13 @@
           <nav class="moj-side-navigation" aria-label="Contents">
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#releases">First and future release</a></li>
               <li class="moj-side-navigation__item"><a href="#roles">The two roles</a></li>
               <li class="moj-side-navigation__item"><a href="#current">Current state — what we are building</a></li>
               <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ea-now">Environment Agency — large team</a></li>
               <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#devolved-now">Devolved nations — small team</a></li>
               <li class="moj-side-navigation__item"><a href="#future">Future state — exploration</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#roles-later">Team lead and caseworker roles</a></li>
               <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ea-later">Environment Agency — large team</a></li>
               <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#devolved-later">Devolved nations — large team</a></li>
               <li class="moj-side-navigation__item"><a href="#compare">How the team types compare</a></li>
@@ -124,10 +126,19 @@
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
+            <h2 class="govuk-heading-l" id="releases">First and future release</h2>
+            <p class="govuk-body">Decided 3 November 2026.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong class="govuk-tag govuk-tag--green">First release</strong> Every role gets the same functionality and the simple initial allocation: the admin user's list, with Unassigned, Assigned to me, Assigned to team and Completed tabs. Anyone can assign, assign to themselves and unassign.</li>
+              <li><strong class="govuk-tag govuk-tag--grey">Future release</strong> We create team lead and caseworker roles, so allocation applies only at team lead level. The team lead allocates and sees Team workload; a caseworker works only the cases assigned to them. The admin user and basic user below are how the prototype shows these two roles.</li>
+            </ul>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
             <h2 class="govuk-heading-l" id="roles">The two roles</h2>
 
-            <h3 class="govuk-heading-m">Admin user</h3>
-            <p class="govuk-body">Oversees the queue and shares work out. An admin user can:</p>
+            <h3 class="govuk-heading-m">Admin user <strong class="govuk-tag govuk-tag--green">First release</strong></h3>
+            <p class="govuk-body">Oversees the queue and shares work out. In the first release everyone gets this role. In the future release it becomes the team lead. An admin user can:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>see unassigned work, work assigned to the team, their own work and completed work, each in its own tab</li>
               <li>see who holds each case</li>
@@ -143,8 +154,8 @@
             </figure>
 
             <hr class="govuk-section-break govuk-section-break--m">
-            <h3 class="govuk-heading-m">Basic user</h3>
-            <p class="govuk-body">Works the cases assigned to them. A basic user does not allocate. A basic user can:</p>
+            <h3 class="govuk-heading-m">Basic user <strong class="govuk-tag govuk-tag--grey">Future release</strong></h3>
+            <p class="govuk-body">Works the cases assigned to them. Comes in the future release as the caseworker role; in the first release nobody is limited to it. A basic user does not allocate. A basic user can:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>review a submission assigned to them</li>
               <li>accept or cancel a certificate</li>
@@ -159,17 +170,17 @@
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
             <h2 class="govuk-heading-l" id="current">Current state &mdash; what we are building</h2>
-            <p class="govuk-body">We are building this allocation model now. It uses only the two roles above. The Environment Agency operates as a large team, and the devolved nations as small teams.</p>
+            <p class="govuk-body">We are building the first release now. Every role gets the same functionality: the admin user role above. The Environment Agency operates as a large team, and the devolved nations as small teams.</p>
 
             <hr class="govuk-section-break govuk-section-break--m">
 
             <h3 class="govuk-heading-m" id="ea-now">Environment Agency &mdash; large team <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
-            <p class="govuk-body">The Environment Agency is a large team, so it splits the two roles between different people.</p>
+            <p class="govuk-body">In the first release everyone in the Environment Agency team has the same functionality.</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li>An <strong>admin user</strong> oversees the queue. They select cases and set how many each basic user gets. They can also unassign cases.</li>
-              <li>A <strong>basic user</strong> works the cases assigned to them and reviews each one.</li>
+              <li>Anyone can see the unassigned work, select cases and set how many each person gets, assign cases to themselves and unassign cases.</li>
+              <li>Each person works the cases assigned to them from Assigned to me.</li>
             </ul>
-            <p class="govuk-body">Allocation is the admin user's job. The basic user never sees an unassigned pool &mdash; only their own work.</p>
+            <p class="govuk-body">Splitting the team into a team lead who allocates and caseworkers who only see their own work comes in the <a class="govuk-link" href="#roles-later">future release</a>.</p>
 
             <hr class="govuk-section-break govuk-section-break--m">
 
@@ -187,6 +198,16 @@
             <h2 class="govuk-heading-l" id="future">Future state &mdash; exploration</h2>
 
             <p class="govuk-body">As teams grow and ways of working settle, we may need to add more allocation features. These are early ideas, not commitments.</p>
+
+            <hr class="govuk-section-break govuk-section-break--m">
+
+            <h3 class="govuk-heading-m" id="roles-later">Team lead and caseworker roles <strong class="govuk-tag govuk-tag--grey">Future release</strong></h3>
+            <p class="govuk-body">We create team lead and caseworker roles, so allocation applies only at team lead level.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>A <strong>team lead</strong> oversees the queue. They select cases and set how many each caseworker gets, assign cases to themselves and unassign cases. They see each caseworker's workload in Team workload and can assign by number from the allocation panel.</li>
+              <li>A <strong>caseworker</strong> works the cases assigned to them, in To action and Completed, oldest first. They never see an unassigned pool and never assign work, to themselves or anyone else.</li>
+            </ul>
+            <p class="govuk-body">The prototype shows the team lead as the admin user with the allocation panel (<code>?view=future</code>), and the caseworker as the basic user.</p>
 
             <hr class="govuk-section-break govuk-section-break--m">
 
@@ -234,18 +255,25 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Being built</strong></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td>
                   <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
-                  <td class="govuk-table__cell">Admin user and basic user</td>
-                  <td class="govuk-table__cell">Admin user</td>
-                  <td class="govuk-table__cell">Admin user assigns one or more cases to a basic user, and can bulk assign or unassign</td>
+                  <td class="govuk-table__cell">Admin user, for everyone</td>
+                  <td class="govuk-table__cell">Anyone in the team</td>
+                  <td class="govuk-table__cell">Anyone assigns one or more cases to a person, assigns to themselves, bulk assigns or unassigns</td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Being built</strong></td>
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td>
                   <th scope="row" class="govuk-table__header">Devolved nation, small team</th>
                   <td class="govuk-table__cell">Admin user only</td>
                   <td class="govuk-table__cell">Up to the team</td>
                   <td class="govuk-table__cell">However works best for them &mdash; they may not allocate at all, just find their producers and action the submission</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Future release</strong></td>
+                  <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
+                  <td class="govuk-table__cell">Team lead and caseworker</td>
+                  <td class="govuk-table__cell">Team lead</td>
+                  <td class="govuk-table__cell">Team lead assigns one or more cases to a caseworker, bulk assigns, assigns by number or unassigns, with Team workload</td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td>
@@ -286,32 +314,33 @@
                   <th scope="col" class="govuk-table__header">Role</th>
                   <th scope="col" class="govuk-table__header">Requirement</th>
                   <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Release</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-01</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view/differentiate new cases, so they can delegate the work to basic users</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-03</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view the details of a case, so they can assess urgency, complexity, and prioritise it</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-04</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can add a comment to a case, so they can pass on any required information to the basic user</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-05</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-06</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate an individual case to a specific basic user, so they can direct work to the right person</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-07</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate multiple cases to a specific basic user, so they can direct work to the right person</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-08</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can unassign a case from a basic user, so they can manage workload across the teams</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-09</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate cases in bulk to different basic users, so they can efficiently allocate a larger number of cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-10</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view their current caseload, so they have an overview of what cases they need to work on</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-11</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can see that all case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-12</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can assign a case to themselves, so they can step in to support the team if needed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-01</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can view their current caseload, so they know what cases they need to work on</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-02</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can see that case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-03</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can view completed cases separately from their active workload, so they can refer back to historical cases if needed (implementation detail)</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-04</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can add case notes to the case they are working on, so there is an audit trail of decisions made and other relevant details on a specific case</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DR-01</th><td class="govuk-table__cell">Devolved Regulator</td><td class="govuk-table__cell">All caseworkers can be assigned the admin user role, so they can continue to work independently with their producers and cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-01</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case allocation is used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
-                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-02</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case notes are used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-01</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view a list of cases which are assigned/unassigned, so they can see what cases are allocated to whom</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-02</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view/differentiate new cases, so they can delegate the work to basic users</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-03</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view the details of a case, so they can assess urgency, complexity, and prioritise it</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-04</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can add a comment to a case, so they can pass on any required information to the basic user</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-05</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view an overview of the current case workload across basic users, so they can ensure an even workload</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Future release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-06</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate an individual case to a specific basic user, so they can direct work to the right person</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-07</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate multiple cases to a specific basic user, so they can direct work to the right person</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-08</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can unassign a case from a basic user, so they can manage workload across the teams</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-09</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can allocate cases in bulk to different basic users, so they can efficiently allocate a larger number of cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-10</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can view their current caseload, so they have an overview of what cases they need to work on</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-11</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can see that all case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">TL-12</th><td class="govuk-table__cell">Admin user</td><td class="govuk-table__cell">The admin user can assign a case to themselves, so they can step in to support the team if needed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-01</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can view their current caseload, so they know what cases they need to work on</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong> <strong class="govuk-tag govuk-tag--grey">Future release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-02</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can see that case notes/caseworker actions include a timestamp, so they have an accurate, traceable record of what happened and when</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong> <strong class="govuk-tag govuk-tag--grey">Future release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-03</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can view completed cases separately from their active workload, so they can refer back to historical cases if needed (implementation detail)</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong> <strong class="govuk-tag govuk-tag--grey">Future release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CW-04</th><td class="govuk-table__cell">Basic user</td><td class="govuk-table__cell">The basic user can add case notes to the case they are working on, so there is an audit trail of decisions made and other relevant details on a specific case</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong> <strong class="govuk-tag govuk-tag--grey">Future release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DR-01</th><td class="govuk-table__cell">Devolved Regulator</td><td class="govuk-table__cell">All caseworkers can be assigned the admin user role, so they can continue to work independently with their producers and cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-01</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case allocation is used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell"><span class="govuk-body-s">Not planned</span></td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">DF-02</th><td class="govuk-table__cell">DEFRA</td><td class="govuk-table__cell">DEFRA can understand how frequently case notes are used across EA, NRW, SEPA and NIEA, so they can assess whether the feature is being adopted consistently across agencies</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell"><span class="govuk-body-s">Not planned</span></td></tr>
               </tbody>
             </table>
             <p class="govuk-body">16 of 19 agreed requirements are met in the first release. TL-05 is partly met. The <a class="govuk-link" href="#user-needs">user needs</a> table below shows each requirement and the user need it meets. The gaps are listed next.</p>
-            <p class="govuk-body">A basic user does not allocate. They cannot assign, self-assign or unassign cases. All allocation is done by an admin user.</p>
+            <p class="govuk-body">In the first release everyone has the admin user role, so the CW requirements are met through Assigned to me and Completed. TL-05, Team workload, comes in the future release with the team lead role. From then a caseworker does not allocate: they cannot assign, self-assign or unassign cases, and all allocation is done by the team lead.</p>
             <p class="govuk-body">Earlier versions of this section defined prototype-level functional requirements with AU- and BU- IDs. The agreed business requirements replace them as the source of truth; the build-readiness audits still reference the old IDs.</p>
 
             <h3 class="govuk-heading-m">Gaps</h3>
@@ -356,14 +385,15 @@
 
             <h2 class="govuk-heading-l" id="scope">Scope and decisions</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Allocation controls access (decided 6 July 2026).</strong> A basic user works only the cases an admin user has assigned to them. A basic user's lists and search show only their own work. They can still open a case by its address and decide it; every decision is logged against who made it (decided 21 October 2026).</li>
+              <li><strong>Allocation controls access (decided 6 July 2026; future release, with the caseworker role).</strong> A basic user works only the cases an admin user has assigned to them. A basic user's lists and search show only their own work. They can still open a case by its address and decide it; every decision is logged against who made it (decided 21 October 2026).</li>
               <li><strong>New work is the unassigned work (decided 6 July 2026).</strong> TL-02 is met by the unassigned view: the clear way to see new work is the cases that are not yet assigned, since older work should already be assigned. No separate "new since last visit" indicator is needed.</li>
               <li><strong>Unassigning captures no reason.</strong> Returning a case to the unallocated pool is a routine workload action, not an audited decision.</li>
               <li><strong>Allocation stays within a nation.</strong> A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.</li>
               <li><strong>Open question &mdash; "cancel" wording.</strong> Reject and cancel are the same action in this design; the final term is to be confirmed with stakeholders before build.</li>
+              <li><strong>Every role gets the same functionality in the first release (decided 3 November 2026).</strong> Everyone gets the admin user's list and the simple initial allocation. Team lead and caseworker roles come in a future release, and from then allocation applies only at team lead level.</li>
               <li><strong>First release (decided 2 November 2026).</strong> The admin user's tabs follow who holds the work: Unassigned, Assigned to me, Assigned to team and Completed. Assigned to team offers Unassign only, so a held case goes back to Unassigned before anyone else takes it. Search shows who holds a case but has no assign actions. The allocation panel and Team workload come in a later release.</li>
               <li><strong>A cancellation leads to a new certificate (decided 2 November 2026).</strong> What the producer sends next is a new submission, not a re-submission. It is allocated from Unassigned when it arrives.</li>
-              <li><strong>Completed (decided 2 November 2026).</strong> A basic user's Completed tab holds the cases they accepted or cancelled, whoever they were assigned to.</li>
+              <li><strong>Completed (decided 2 November 2026; future release, with the caseworker role).</strong> A basic user's Completed tab holds the cases they accepted or cancelled, whoever they were assigned to.</li>
               <li><strong>Personas are prototype scaffolding.</strong> The prototype switches roles with session-only personas. The build needs real authentication and role management to distinguish admin users from basic users.</li>
             </ul>
 
@@ -381,7 +411,7 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-15, CWM-17 (TL-05)</td><td class="govuk-table__cell">An overview of the workload across basic users</td><td class="govuk-table__cell">Partly met &mdash; the first release shows each person's workload on bulk assign only. Team workload comes in a later release</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-15, CWM-17 (TL-05)</td><td class="govuk-table__cell">An overview of the workload across basic users</td><td class="govuk-table__cell">Future release &mdash; Team workload comes with the team lead role. The first release shows each person's workload on bulk assign only</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-01</td><td class="govuk-table__cell">Notification of new work coming in</td><td class="govuk-table__cell">Not covered &mdash; the admin user checks the queue</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-11, CWM-14</td><td class="govuk-table__cell">Set and see priority levels on cases</td><td class="govuk-table__cell">Not covered &mdash; the basic user list sorts oldest first instead</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-06</td><td class="govuk-table__cell">Allocate cases to a geographical area</td><td class="govuk-table__cell">Deferred &mdash; explored as a future state for the Environment Agency (see above)</td></tr>
@@ -405,13 +435,20 @@
 
             <h2 class="govuk-heading-l" id="prototype">See it in the prototype</h2>
 
-            <h3 class="govuk-heading-m">Current state <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
+            <h3 class="govuk-heading-m">First release <strong class="govuk-tag govuk-tag--green">First release</strong></h3>
             <ul class="govuk-list">
               <li>
-                <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Admin user</a>
+                <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=first-release">Everyone (admin user)</a>
+              </li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Team lead and caseworker roles <strong class="govuk-tag govuk-tag--grey">Future release</strong></h3>
+            <ul class="govuk-list">
+              <li>
+                <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned&amp;view=future">Team lead (admin user, with Team workload)</a>
               </li>
               <li>
-                <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Basic user</a>
+                <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Caseworker (basic user)</a>
               </li>
             </ul>
 
