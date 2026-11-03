@@ -1255,10 +1255,12 @@ function findOrganisation (orgId) {
 // how the live service's one box is described, and how v1 searched it. The
 // registration list's stricter per-field rules are that list's own decision;
 // they are not carried here.
+// Only the signed-in regulator's own nation, as every v4 pool.
 function searchOrganisations (searchTerm) {
   if (!searchTerm) return []
   var q = String(searchTerm).toLowerCase()
   return organisationList().filter(function (org) {
+    if (!inRegulatorPool(org.orgId)) return false
     return String(org.orgName || '').toLowerCase().indexOf(q) !== -1 ||
       String(org.orgId || '').indexOf(q) !== -1
   })
@@ -2684,7 +2686,8 @@ function registerCdpMigrationRoutes (router) {
   // The organisation, its 4 tabs, and the banner both check pages return to.
   router.get(MO_PAGES + '/organisation-details', function (req, res) {
     var organisation = findOrganisation(req.query.id)
-    if (!organisation) return res.redirect(MO_INDEX_URL)
+    // Another nation's organisation is another regulator's, as in search.
+    if (!organisation || !inRegulatorPool(organisation.orgId)) return res.redirect(MO_INDEX_URL)
 
     // Held for the rest of the journey — the pages after this one are reached
     // without an id in the URL.
