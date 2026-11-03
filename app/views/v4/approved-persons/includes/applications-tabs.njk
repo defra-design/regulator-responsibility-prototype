@@ -121,78 +121,25 @@
 
   <h2 class="govuk-tabs__title">Contents</h2>
 
+  {# The tabs come from the one shared definition (allocationWorkflows
+     adminTabs / ownWorkTabs, via allocationListLocals), so their order and
+     copy are the same on every v4 list. #}
   <ul class="govuk-tabs__list">
-    {% if a21.isAdmin %}
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'unassigned' }}">
-      <a class="govuk-tabs__tab" href="#unassigned" id="tab-unassigned">
-        Unassigned ({{ unassignedTab.count | numComma }})
-      </a>
-    </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
-      <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
-        Assigned to me ({{ mineTab.count | numComma }})
-      </a>
-    </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'team' }}">
-      <a class="govuk-tabs__tab" href="#team" id="tab-team">
-        Assigned to team ({{ teamTab.count | numComma }})
-      </a>
-    </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
-      <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
-        Completed ({{ completedTab.count | numComma }})
-      </a>
-    </li>
-    {% else %}
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'to-action' }}">
-      <a class="govuk-tabs__tab" href="#to-action" id="tab-to-action">
-        To action ({{ toActionTab.count | numComma }})
-      </a>
-    </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
-      <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
-        Completed ({{ completedTab.count | numComma }})
-      </a>
-    </li>
-    {% endif %}
+    {% for t in allocTabs %}
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == t.id }}">
+        <a class="govuk-tabs__tab" href="#{{ t.id }}" id="tab-{{ t.id }}">
+          {{ t.label }} ({{ t.tab.count | numComma }})
+        </a>
+      </li>
+    {% endfor %}
   </ul>
 
-  {% if a21.isAdmin %}
-  {{ renderTabPanel('unassigned', unassignedTab,
-       'unassigned application{n_s}' | replace("{n_s}", "s" if unassignedTab.count != 1 else ""),
-       'Unassigned applications',
-       'No unassigned applications.',
-       activeTab, 'unassigned') }}
-
-  {{ renderTabPanel('mine', mineTab,
-       'assigned to you',
-       'Assigned to you',
-       'You have no applications assigned to you.',
-       activeTab, 'mine') }}
-
-  {{ renderTabPanel('team', teamTab,
-       'application{n_s} assigned to the team' | replace("{n_s}", "s" if teamTab.count != 1 else ""),
-       'Applications assigned to the team',
-       'No applications assigned to the team.',
-       activeTab, 'team') }}
-
-  {{ renderTabPanel('completed', completedTab,
-       'completed application{n_s}' | replace("{n_s}", "s" if completedTab.count != 1 else ""),
-       'Completed applications',
-       'No completed applications.',
-       activeTab, 'completed') }}
-  {% else %}
-  {{ renderTabPanel('to-action', toActionTab,
-       'submission{n_s} to action' | replace("{n_s}", "s" if toActionTab.count != 1 else ""),
-       'Active submissions',
-       'You have no submissions to action.',
-       activeTab, 'own') }}
-
-  {{ renderTabPanel('completed', completedTab,
-       'completed submission{n_s}' | replace("{n_s}", "s" if completedTab.count != 1 else ""),
-       'Completed submissions',
-       'No completed submissions.',
-       activeTab, 'own') }}
-  {% endif %}
+  {% for t in allocTabs %}
+  {{ renderTabPanel(t.id, t.tab,
+       t.summaryText | replace("{n_s}", "s" if t.tab.count != 1 else ""),
+       t.captionText,
+       t.emptyText,
+       activeTab, t.kind) }}
+  {% endfor %}
 
 </div>

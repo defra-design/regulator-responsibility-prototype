@@ -111,6 +111,25 @@ function ownWorkTabs () {
   ]
 }
 
+// The admin user's tabs, by who holds the work: the one definition every v4
+// list reads (certificates through `tabs` below, registration, packaging data
+// and approved people through allocationListLocals), so their order, labels
+// and copy change in one place. `noun` is what a case is called: 'submission'
+// or 'application'. `kind` says which actions the tab offers.
+function adminTabs (noun) {
+  var n = noun || 'submission'
+  var N = n.charAt(0).toUpperCase() + n.slice(1)
+  return [
+    { id: 'unassigned', kind: 'unassigned', label: 'Unassigned', dataKey: 'unassignedTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'unassigned ' + n + '{n_s}', captionText: 'Unassigned ' + n + 's', emptyText: 'No unassigned ' + n + 's.', noUnassign: true, downloadable: true },
+    { id: 'mine', kind: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no ' + n + 's assigned to you.' },
+    // Every row here is held, so it goes back to the pot before anyone else
+    // can take it: Unassign is the only action.
+    { id: 'team', kind: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: n + '{n_s} assigned to the team', captionText: N + 's assigned to the team', buttonObject: n + 's assigned to the team', emptyText: 'No ' + n + 's assigned to the team.', downloadable: true, unassignOnly: true },
+    // Decided work, tagged with its status, with whoever decided it.
+    { id: 'completed', kind: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed ' + n + '{n_s}', captionText: 'Completed ' + n + 's', emptyText: 'No completed ' + n + 's.', readOnly: true, downloadable: true }
+  ]
+}
+
 var PRODUCER_TYPE_SUB_NAV = {
   ariaLabel: 'Filter by producer type',
   param: 'producer-type',
@@ -358,15 +377,7 @@ var certificates = {
 
   // The list is the pending work, split by who holds it, plus what is done.
   // Not submitted is not work anyone holds, so it has no tab.
-  tabs: [
-    { id: 'unassigned', label: 'Unassigned', dataKey: 'unassignedTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'unassigned submission{n_s}', captionText: 'Unassigned submissions', emptyText: 'No unassigned submissions.', noUnassign: true, downloadable: true },
-    { id: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no submissions assigned to you.' },
-    // Every row here is held, so it goes back to the pot before anyone else
-    // can take it: Unassign is the only action.
-    { id: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'assigned-to', sortDir: 'ascending', summaryText: 'submission{n_s} assigned to the team', captionText: 'Submissions assigned to the team', buttonObject: 'submissions assigned to the team', emptyText: 'No submissions assigned to the team.', downloadable: true, unassignOnly: true },
-    // Accepted or cancelled, with the status tag saying which.
-    { id: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed submission{n_s}', captionText: 'Completed submissions', emptyText: 'No completed submissions.', readOnly: true, downloadable: true }
-  ],
+  tabs: adminTabs('submission'),
 
   ownWorkTabs: ownWorkTabs(),
 
@@ -1028,6 +1039,7 @@ module.exports = {
   statusColumn: statusColumn,
   assignedToColumn: assignedToColumn,
   ownWorkTabs: ownWorkTabs,
+  adminTabs: adminTabs,
   copy: copy,
   PRODUCER_TYPE_SUB_NAV: PRODUCER_TYPE_SUB_NAV
 }

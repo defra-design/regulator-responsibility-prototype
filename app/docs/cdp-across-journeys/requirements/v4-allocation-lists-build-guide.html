@@ -195,6 +195,8 @@
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>Assign on Unassigned takes only the ticked rows into bulk assign.</li>
+              <li>The admin user is listed last in bulk assign, so they can take a share themselves.</li>
+              <li>The review shows what will be assigned against the rows as they are now. If someone took some in the meantime, it says how many fewer, before Confirm.</li>
               <li>Bulk assign checks each count is a whole number of 0 or more, that at least one is assigned, and that the total is no more than the rows ticked.</li>
               <li>Confirm lands on Assigned to team with "N submissions assigned".</li>
               <li>Assign to me moves the ticked rows to Assigned to me. Unassign returns them to Unassigned. Each lands back on the tab it came from with its banner.</li>
@@ -220,6 +222,7 @@
 <tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me on a row someone else holds (an out-of-date page)</td><td class="govuk-table__cell">"You must unassign a submission before you can assign it to yourself"</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Assign on a row someone holds (an out-of-date page)</td><td class="govuk-table__cell">"This submission is already assigned."</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Unassign on a row nobody holds (an out-of-date page)</td><td class="govuk-table__cell">"This submission is already unassigned"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Every row goes to the admin user</td><td class="govuk-table__cell">Confirm lands on Assigned to me</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Confirm pressed again after Back</td><td class="govuk-table__cell">Nothing more is assigned; back to the list</td></tr>
               </tbody>
             </table>
@@ -427,7 +430,7 @@
             </details>
             <p class="govuk-body">Packaging data and approved people follow the same shape with their own columns: Organisation type (direct producers only), Date submitted and Submission period for packaging data; Organisation, Date submitted, Applications and Application type for approved people.</p>
             <h3 class="govuk-heading-m">2. Assign submissions from the list</h3>
-            <p class="govuk-body">Use certificates' <code>assign/index.njk</code> and <code>assign/review.njk</code> from the CSoC allocation build guide, moved to a shared route that takes the section's <code>routePrefix</code> and sub-navigation value. The assign POST checks the user is an admin user and drops ids the section does not have.</p>
+            <p class="govuk-body">Use certificates' <code>assign/index.njk</code> and <code>assign/review.njk</code> from the CSoC allocation build guide, moved to a shared route that takes the section's <code>routePrefix</code> and sub-navigation value. In the prototype every list, certificates included, runs the same assign, unassign and bulk assign code (<code>register()</code> in <code>app/lib/v4/allocation-layer.js</code>); build it once in the same way. The assign POST checks the user is an admin user and drops ids the section does not have.</p>
             <h3 class="govuk-heading-m">4. Show basic users their own work</h3>
             <p class="govuk-body">The basic user's list uses the same component and rows with <code>isAdmin: false</code> and two tabs, <code>to-action</code> and <code>completed</code>, as on certificates.</p>
             <h3 class="govuk-heading-m">5. Show who holds each search result</h3>

@@ -176,12 +176,31 @@ function createAllocation (config) {
     return config.teamSize ? all.slice(0, config.teamSize) : all
   }
 
+  // The people who work a lane: a section can have a team per lane
+  // (certificates' compliance schemes have their own four).
+  function teamFor (req, lane) {
+    return config.teamFor ? config.teamFor(req, lane) : team()
+  }
+
+  // A holder's name, from the section's own roster when it has one.
+  function nameOf (id) {
+    return config.nameFor ? config.nameFor(id) : nameFor(id)
+  }
+
+  // Is this row still work? Registration's Pending and Queried, say.
+  function isActive (row) {
+    return config.isActive ? config.isActive(row) : config.activeStatuses.indexOf(statusOf(row)) !== -1
+  }
+
+  // Session keys. A section with keys of its own already (certificates,
+  // whose detail pages and cancel flow read them) passes its prefix.
+  var prefix = config.keyPrefix || ('a21-' + config.key + '-')
   var keys = {
-    ALLOCATIONS: 'a21-' + config.key + '-allocations',
-    SUCCESS: 'a21-' + config.key + '-allocation-success',
-    ERROR: 'a21-' + config.key + '-assign-error',
-    PENDING_ASSIGN: 'a21-' + config.key + '-pending-assignment',
-    BULK: 'a21-' + config.key + '-bulk'
+    ALLOCATIONS: prefix + 'allocations',
+    SUCCESS: prefix + 'allocation-success',
+    ERROR: prefix + 'assign-error',
+    PENDING_ASSIGN: prefix + 'pending-assignment',
+    BULK: prefix + 'bulk'
   }
 
   var subNavParam = config.subNavParam || null
@@ -227,6 +246,7 @@ function createAllocation (config) {
   // the first ten to the basic user persona, the rest round-robin across the
   // others — so there is work to allocate and work already being carried.
   function seed (req) {
+    if (config.seed) return config.seed(req)
     if (req.session.data[keys.ALLOCATIONS]) return
     var people = team()
     var allocations = {}
@@ -346,7 +366,7 @@ function createAllocation (config) {
     var bag = allocations(req)
     return rows.map(function (row) {
       var id = bag[row[config.idField]] || null
-      return Object.assign({}, row, { allocatedTo: id, allocatedToName: id ? nameFor(id) : null })
+      return Object.assign({}, row, { allocatedTo: id, allocatedToName: id ? nameOf(id) : null })
     })
   }
 
@@ -362,7 +382,12 @@ function createAllocation (config) {
   // Every active status, so an unassigned queried registration can be
   // given to someone as well as a pending one.
   function unallocatedPool (rows) {
-    return rows.filter(function (r) { return config.activeStatuses.indexOf(statusOf(r)) !== -1 && !r.allocatedTo })
+    return rows.filter(function (r) { return isActive(r) && !r.allocatedTo })
+  }
+
+  // Each member's caseload in a lane, in the members' order.
+  function workloadFor (req, lane, rows, members) {
+    return config.workloadFor ? config.workloadFor(req, lane, rows, members) : workload(rows, members, allocations(req))
   }
 
   // What bulk assign draws from: the rows selected on the list when a
@@ -385,12 +410,12 @@ function createAllocation (config) {
     // The tabs follow who holds the work, as on certificates (2 Nov 2026):
     // active work by holder, then what is done. A query stays active, with
     // whoever holds it. A done row sits with whoever decided it.
-    var isActive = function (r) { return config.activeStatuses.indexOf(statusOf(r)) !== -1 }
     var active = rows.filter(isActive)
     var done = rows.filter(function (r) { return !isActive(r) }).map(function (r) {
       return Object.assign({}, r, { allocatedToName: r.actionedBy || r.allocatedToName })
     })
-    var mine = active.filter(function (r) { return r.allocatedTo === user.id })
+    var held = byHolder(active, user.id)
+    var mine = held.mine
 
     var locals = {
       allocWf: wf,
@@ -398,8 +423,8 @@ function createAllocation (config) {
       allocListUrl: listUrl(subNavValue),
       allocActionBase: config.urlBase,
       currentUserId: user.id,
-      unassignedTab: tab(active.filter(function (r) { return !r.allocatedTo })),
-      teamTab: tab(active.filter(function (r) { return r.allocatedTo && r.allocatedTo !== user.id })),
+      unassignedTab: tab(held.unassigned),
+      teamTab: tab(held.team),
       mineTab: tab(mine),
       toActionTab: tab(mine),
       // The basic user's Completed holds only what they decided.
@@ -431,9 +456,9 @@ function createAllocation (config) {
       })
     }
 
-    // A visit to the list drops an abandoned bulk assign selection, as on
-    // certificates, so a later Distribute draws from the whole pool.
-    delete req.session.data[keys.PENDING_ASSIGN]
+    // A visit to the list drops an abandoned bulk assign selection and its
+    // counts, so a later bulk assign draws from the whole pool.
+    clearBulk(req)
     locals.allocSuccess = req.session.data[keys.SUCCESS] || null
     delete req.session.data[keys.SUCCESS]
     locals.allocError = req.session.data[keys.ERROR] || null
@@ -448,7 +473,7 @@ function createAllocation (config) {
     var user = req.session.data.currentUser || {}
     var assignee = allocations(req)[id] || null
     return {
-      allocatedToName: assignee ? nameFor(assignee) : null,
+      allocatedToName: assignee ? nameOf(assignee) : null,
       isMine: !!assignee && assignee === user.id,
       // Anyone who can open a case can decide it, a basic user included on a
       // case someone else holds (decided 22 October 2026): people work from
@@ -461,37 +486,80 @@ function createAllocation (config) {
   // ------------------------------------------
   // Routes behind the list's buttons and panel
   // ------------------------------------------
-  function register (router, routeBase) {
+  //
+  // One implementation for every v4 list, certificates included (3 Nov 2026).
+  // What differs between sections is data, passed in config: which team works
+  // a lane (teamFor), how rows are read (rowsFor), what is active work
+  // (isActive), what an assign records (onAllocate), and where the routes
+  // and the list live (actionBase, distributeBase, listUrl).
+  //
+  // routeBase        where assign, unassign, assign to me and assign by
+  //                  count are mounted
+  // distributeBase   where bulk assign's two steps are mounted (defaults to
+  //                  routeBase)
+  function register (router, routeBase, distributeBase) {
+    var dBase = distributeBase || routeBase
+    var dUrl = config.distributeUrlBase || config.urlBase
+    var bulkKeys = {
+      COUNTS: keys.BULK + '-counts',
+      PROPOSED: keys.BULK + '-proposed',
+      LANE: keys.BULK + '-lane',
+      SHOWN: keys.BULK + '-shown-shortfall',
+      ERRORS: keys.ERROR + '-distribute'
+    }
+
+    function enter (req) { if (config.enter) config.enter(req) }
+
     function laneRows (req, value) {
       return stamp(req, config.rowsFor(req, value))
     }
 
+    // The people a lane's work can go to, then the admin user, who can take a
+    // share themselves.
+    function assignable (req, value) {
+      var user = req.session.data.currentUser || {}
+      return teamFor(req, value).concat([{ name: (user.name || 'Unknown user') + ' (you)', id: user.id }])
+    }
+
+    function settingsUrl (value) {
+      return dUrl + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(value) : '')
+    }
+
     // Only the admin user allocates: a basic user who reaches any of these
     // routes (a stale admin page, say) goes back to their own list.
-    router.use(routeBase, function (req, res, next) {
-      var paths = ['/assign-to-basic-user', '/unassign', '/assign-to-me', '/assign-count', '/distribute-settings', '/distribute-review']
-      var hit = paths.some(function (p) { return req.path === p || req.path.indexOf(p + '/') === 0 })
-      if (hit && !isAdmin(req)) return res.redirect(listUrl(lane(req.body && req.body[subNavParam])))
-      next()
-    })
+    function guard (base) {
+      router.use(base, function (req, res, next) {
+        var paths = ['/assign-to-basic-user', '/unassign', '/assign-to-me', '/assign-count', '/distribute-settings', '/distribute-review']
+        var hit = paths.some(function (p) { return req.path === p || req.path.indexOf(p + '/') === 0 })
+        if (hit && !isAdmin(req)) return res.redirect(listUrl(lane(req.body && req.body[subNavParam])))
+        next()
+      })
+    }
+    guard(routeBase)
+    if (dBase !== routeBase) guard(dBase)
 
-    // The ticked ids this section actually has: a stale or tampered form
-    // can post ids that do not exist, and they are dropped.
-    function knownSelection (req) {
+    // The ticked ids this lane actually has: a stale or tampered form can
+    // post ids that do not exist, and they are dropped.
+    function knownSelection (req, value) {
       var known = {}
-      config.allRows(req).forEach(function (r) { known[r[config.idField]] = true })
-      return cleanSelection(req.body['selected-orgs']).filter(function (id) { return known[id] })
+      ;(config.knownRows ? config.knownRows(req, value) : config.allRows(req)).forEach(function (r) { known[String(r[config.idField])] = true })
+      return cleanSelection(req.body['selected-orgs']).filter(function (id) { return known[String(id)] })
     }
 
     function backToList (req, res, value, tab) {
       res.redirect(listUrl(value, encodeURIComponent(tab || 'unassigned')))
     }
 
+    function record (req, id, toName) {
+      if (config.onAllocate) config.onAllocate(req, id, (req.session.data.currentUser || {}).name, toName)
+    }
+
     // Assign: remember the selection, then into bulk assign with the
-    // selection as its pool.
+    // selection as its pool. A new selection starts bulk assign clean.
     router.post(routeBase + '/assign-to-basic-user', function (req, res) {
+      enter(req)
       var value = lane(req.body[subNavParam])
-      var selected = knownSelection(req)
+      var selected = knownSelection(req, value)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -503,69 +571,16 @@ function createAllocation (config) {
         return backToList(req, res, value, req.body.tab)
       }
       req.session.data[keys.PENDING_ASSIGN] = { ids: selected, lane: value, tab: req.body.tab }
-      res.redirect(config.urlBase + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(value) : ''))
-    })
-
-    // The single-person picker that used to follow (the two routes below) is
-    // kept as a future option; nothing links to it since 2 Nov 2026.
-
-    function pickerLocals (req) {
-      var pending = req.session.data[keys.PENDING_ASSIGN]
-      if (!pending || !pending.ids || !pending.ids.length) return null
-      var rows = stamp(req, config.allRows(req))
-      var bag = allocations(req)
-      var load = {}
-      workload(rows, team(), bag).forEach(function (w) { load[w.id] = w })
-      return {
-        wf: wf,
-        selectedRecords: pending.ids.map(function (id) {
-          return rows.filter(function (r) { return r[config.idField] === id })[0]
-        }).filter(Boolean),
-        selectedCount: pending.ids.length,
-        members: team().map(function (m) {
-          var w = load[m.id] || { awaitingReview: 0, totalAllocated: 0 }
-          return { id: m.id, name: m.name, region: m.region || null, awaitingReview: w.awaitingReview, totalAllocated: w.totalAllocated }
-        }),
-        subNavValue: pending.lane,
-        cancelHref: listUrl(pending.lane, pending.tab || 'unassigned'),
-        confirmUrl: config.urlBase + '/assign-to-basic-user/confirm',
-        version: 'v4'
-      }
-    }
-
-    // Step 2: pick the person.
-    router.get(routeBase + '/assign-to-basic-user', function (req, res) {
-      var locals = pickerLocals(req)
-      if (!locals) return res.redirect(listUrl(lane()))
-      res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
-    })
-
-    // Step 3: apply it.
-    router.post(routeBase + '/assign-to-basic-user/confirm', function (req, res) {
-      var pending = req.session.data[keys.PENDING_ASSIGN]
-      if (!pending || !pending.ids || !pending.ids.length) return res.redirect(listUrl(lane()))
-      var memberId = req.body['assign-to']
-      var valid = team().some(function (m) { return m.id === memberId })
-      if (!valid) {
-        var locals = pickerLocals(req)
-        locals.errors = {
-          summary: [{ text: 'Select a basic user', href: '#assign-to' }],
-          assignTo: { text: 'Select a basic user' }
-        }
-        return res.render('v4/includes/allocation/assign-to-basic-user.njk', locals)
-      }
-      var bag = allocations(req)
-      pending.ids.forEach(function (id) { bag[id] = memberId })
-      save(req, bag, pending.ids)
-      req.session.data[keys.SUCCESS] = { type: 'assign', count: pending.ids.length, memberName: nameFor(memberId) }
-      delete req.session.data[keys.PENDING_ASSIGN]
-      backToList(req, res, pending.lane, pending.tab)
+      delete req.session.data[bulkKeys.COUNTS]
+      delete req.session.data[bulkKeys.PROPOSED]
+      res.redirect(settingsUrl(value))
     })
 
     // Unassign: back to the pool.
     router.post(routeBase + '/unassign', function (req, res) {
+      enter(req)
       var value = lane(req.body[subNavParam])
-      var selected = knownSelection(req)
+      var selected = knownSelection(req, value)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'unassign', problem: 'empty' }
@@ -576,7 +591,7 @@ function createAllocation (config) {
         req.session.data[keys.ERROR] = { action: 'unassign', problem: 'already-unassigned', count: selected.length }
         return backToList(req, res, value, req.body.tab)
       }
-      held.forEach(function (id) { bag[id] = '' })
+      held.forEach(function (id) { bag[id] = ''; record(req, id) })
       save(req, bag, held)
       req.session.data[keys.SUCCESS] = { type: 'unassign', count: held.length }
       backToList(req, res, value, req.body.tab)
@@ -584,9 +599,10 @@ function createAllocation (config) {
 
     // Assign to me: only cases nobody holds.
     router.post(routeBase + '/assign-to-me', function (req, res) {
+      enter(req)
       var user = req.session.data.currentUser || {}
       var value = lane(req.body[subNavParam])
-      var selected = knownSelection(req)
+      var selected = knownSelection(req, value)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-me', problem: 'empty' }
@@ -603,25 +619,25 @@ function createAllocation (config) {
         }
         return backToList(req, res, value, req.body.tab)
       }
-      selected.forEach(function (id) { bag[id] = user.id })
+      selected.forEach(function (id) { bag[id] = user.id; record(req, id, user.name) })
       save(req, bag, selected)
       req.session.data[keys.SUCCESS] = { type: 'self-assign', count: selected.length }
       backToList(req, res, value, req.body.tab)
     })
 
-    // Assign a number of pending cases to one person, from the Team workload table.
+    // Assign a number of active cases to one person, from the Team workload
+    // table (the future option).
     function countLocals (req, memberId, value) {
-      var member = team().filter(function (m) { return m.id === memberId })[0]
+      var member = teamFor(req, value).filter(function (m) { return m.id === memberId })[0]
       if (!member) return null
       var rows = laneRows(req, value)
-      var mineNow = workload(rows, [member], allocations(req))[0] || { awaitingReview: 0 }
       return {
         wf: wf,
         memberId: member.id,
         memberName: member.name,
         subNavValue: value,
         poolCount: unallocatedPool(rows).length,
-        currentCaseload: mineNow.awaitingReview,
+        currentCaseload: workloadFor(req, value, rows, [member])[0].totalAllocated || 0,
         formAction: config.urlBase + '/assign-count',
         cancelHref: listUrl(value, 'unassigned'),
         version: 'v4'
@@ -629,6 +645,7 @@ function createAllocation (config) {
     }
 
     router.get(routeBase + '/assign-count', function (req, res) {
+      enter(req)
       var value = lane(req.query[subNavParam])
       var locals = countLocals(req, req.query.member, value)
       if (!locals) return res.redirect(listUrl(value))
@@ -636,6 +653,7 @@ function createAllocation (config) {
     })
 
     router.post(routeBase + '/assign-count', function (req, res) {
+      enter(req)
       var value = lane(req.body[subNavParam])
       var locals = countLocals(req, req.body.member, value)
       if (!locals) return res.redirect(listUrl(value))
@@ -655,54 +673,91 @@ function createAllocation (config) {
       }
       var bag = allocations(req)
       var pool = unallocatedPool(laneRows(req, value)).slice(0, count)
-      pool.forEach(function (r) { bag[r[config.idField]] = locals.memberId })
+      pool.forEach(function (r) { bag[r[config.idField]] = locals.memberId; record(req, r[config.idField], locals.memberName) })
       save(req, bag, pool.map(function (r) { return r[config.idField] }))
       req.session.data[keys.SUCCESS] = { type: 'assign', count: pool.length, memberName: locals.memberName }
       backToList(req, res, value, 'team')
     })
 
-    // Bulk distribute the lane's unassigned pending cases: how many each, then review.
-    router.get(routeBase + '/distribute-settings', function (req, res) {
-      var value = lane(req.query[subNavParam] || (req.session.data[keys.BULK] || {}).lane)
-      req.session.data[keys.BULK] = { lane: value }
+    // Bulk assign is about how many each person gets, not which cases. Matches
+    // the counts set on the settings page against the pool as it is now: each
+    // person keeps their proposed cases that are still unassigned and is
+    // topped up from the rest of the pool. When there is nothing left to top
+    // up from, whoever lost cases gets fewer, and `shortfall` says how many.
+    function reconcile (req, value, members) {
+      var proposed = req.session.data[bulkKeys.PROPOSED] || {}
+      var counts = req.session.data[bulkKeys.COUNTS] || {}
+      var freeIds = bulkPool(req, laneRows(req, value)).map(function (r) { return r[config.idField] })
+      var spares = freeIds.filter(function (id) { return proposed[id] === undefined })
+      var plan = []
+      var perMember = {}
+      var shortfall = 0
+      members.forEach(function (m) {
+        var want = counts[m.id] || 0
+        var got = freeIds.filter(function (id) { return proposed[id] === m.id }).slice(0, want)
+        while (got.length < want && spares.length > 0) got.push(spares.shift())
+        shortfall += want - got.length
+        perMember[m.id] = got.length
+        got.forEach(function (id) { plan.push({ id: id, memberId: m.id, memberName: m.name }) })
+      })
+      return { plan: plan, perMember: perMember, shortfall: shortfall }
+    }
+
+    // Step 1: how many each person gets.
+    router.get(dBase + '/distribute-settings', function (req, res) {
+      enter(req)
+      var value = lane(req.query[subNavParam] || req.session.data[bulkKeys.LANE])
+      req.session.data[bulkKeys.LANE] = value
       var rows = laneRows(req, value)
-      var people = team()
-      var load = workload(rows, people, allocations(req))
-      // One-shot errors and the values entered, set by the POST below.
-      var errors = req.session.data[keys.ERROR + '-distribute'] || null
-      delete req.session.data[keys.ERROR + '-distribute']
-      var values = (errors && errors.values) || {}
+      var members = assignable(req, value)
+      var load = workloadFor(req, value, rows, members)
+      // One-shot errors and the values entered, set by the POST when the
+      // counts did not add up. Otherwise the counts from the review step, so
+      // Change comes back to what was entered.
+      var errors = req.session.data[bulkKeys.ERRORS] || null
+      delete req.session.data[bulkKeys.ERRORS]
+      var values = (errors && errors.values) || req.session.data[bulkKeys.COUNTS] || {}
+      var pending = req.session.data[keys.PENDING_ASSIGN] || {}
       res.render('v4/includes/allocation/distribute-settings.njk', {
         wf: wf,
-        errors: errors,
-        teamMembers: people.map(function (m, i) {
+        teamMembers: members.map(function (m, i) {
           return { name: m.name, id: m.id, currentWorkload: load[i] ? load[i].totalAllocated : 0, value: values[m.id] !== undefined ? values[m.id] : 0 }
         }),
         unallocatedCount: bulkPool(req, rows).length,
+        // The rows selected on the list travel with the form, so Continue
+        // uses the selection this page showed even if the session moved on.
+        selection: pending.ids ? pending.ids.join(',') : '',
+        selectionTab: pending.tab || '',
         statusCaption: config.headlineHeading,
-        formAction: config.urlBase + '/distribute-settings',
-        backHref: listUrl(value, (req.session.data[keys.PENDING_ASSIGN] || {}).tab || 'unassigned'),
+        errors: errors,
+        producerType: value,
+        formAction: dUrl + '/distribute-settings',
+        backHref: listUrl(value, pending.tab || 'unassigned'),
         version: 'v4'
       })
     })
 
-    router.post(routeBase + '/distribute-settings', function (req, res) {
-      var bulk = req.session.data[keys.BULK] || {}
-      // No lane in hand means the settings page was never opened: start again.
-      if (!bulk.lane && subNavParam) return res.redirect(listUrl(lane()))
-      var people = team()
+    router.post(dBase + '/distribute-settings', function (req, res) {
+      enter(req)
+      var value = lane(req.session.data[bulkKeys.LANE])
+      // Put back the selection the page was showing: going back to the list
+      // in another tab clears it, and Continue must not fall back to the
+      // whole pool.
+      var shown = String(req.body._selection || '').split(',').filter(Boolean)
+      if (shown.length) req.session.data[keys.PENDING_ASSIGN] = { ids: shown, lane: value, tab: req.body['_selection-tab'] || '' }
+      var members = assignable(req, value)
       var counts = {}
       var values = {}
       var fieldErrors = {}
-      // As certificates: each count blank (0) or a whole number, at least one
-      // in total, and no more than the pool holds.
-      people.forEach(function (m) {
+      // Each count blank (0) or a whole number, at least one in total, and no
+      // more than the pool holds.
+      members.forEach(function (m) {
         var raw = String(req.body['count-' + m.id] || '').trim()
         values[m.id] = raw
         if (raw !== '' && !/^\d+$/.test(raw)) fieldErrors[m.id] = 'Enter a whole number of 0 or more for ' + m.name
         else counts[m.id] = parseInt(raw, 10) || 0
       })
-      var pool = bulkPool(req, laneRows(req, bulk.lane))
+      var pool = bulkPool(req, laneRows(req, value))
       var total = Object.keys(counts).reduce(function (n, id) { return n + counts[id] }, 0)
       var fieldIds = Object.keys(fieldErrors)
       var groupError = null
@@ -710,53 +765,91 @@ function createAllocation (config) {
       else if (!fieldIds.length && total > pool.length) groupError = 'You can only assign ' + pool.length + ' submission' + (pool.length === 1 ? '' : 's') + ' total'
       if (fieldIds.length || groupError) {
         var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
-        if (groupError) summary.push({ text: groupError, href: '#count-' + people[0].id })
-        req.session.data[keys.ERROR + '-distribute'] = { summary: summary, group: groupError, fields: fieldErrors, values: values }
-        return res.redirect(config.urlBase + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(bulk.lane) : ''))
+        if (groupError) summary.push({ text: groupError, href: '#count-' + members[0].id })
+        req.session.data[bulkKeys.ERRORS] = { summary: summary, group: groupError, fields: fieldErrors, values: values }
+        return res.redirect(settingsUrl(value))
       }
       var proposed = {}
       var i = 0
-      people.forEach(function (m) {
-        for (var n = 0; n < counts[m.id] && i < pool.length; n++, i++) {
-          proposed[pool[i][config.idField]] = m.id
-        }
+      members.forEach(function (m) {
+        for (var n = 0; n < counts[m.id] && i < pool.length; n++, i++) proposed[pool[i][config.idField]] = m.id
       })
-      req.session.data[keys.BULK] = { lane: bulk.lane, counts: counts, proposed: proposed }
-      res.redirect(config.urlBase + '/distribute-review')
+      req.session.data[bulkKeys.PROPOSED] = proposed
+      req.session.data[bulkKeys.COUNTS] = counts
+      res.redirect(dUrl + '/distribute-review')
     })
 
-    router.get(routeBase + '/distribute-review', function (req, res) {
-      var bulk = req.session.data[keys.BULK] || {}
-      if (!bulk.proposed) return res.redirect(listUrl(lane()))
-      var counts = bulk.counts || {}
-      var reviewData = team().map(function (m) { return { name: m.name, casesToAssign: counts[m.id] || 0 } })
+    // Step 2: what will be assigned, against the pool as it is now. A
+    // shortfall shows here, before Confirm, so the counts can be changed.
+    router.get(dBase + '/distribute-review', function (req, res) {
+      enter(req)
+      var value = lane(req.session.data[bulkKeys.LANE])
+      var members = assignable(req, value)
+      var reconciled = reconcile(req, value, members)
+      req.session.data[bulkKeys.SHOWN] = reconciled.shortfall
+      var reviewData = members.map(function (m) { return { name: m.name, casesToAssign: reconciled.perMember[m.id] || 0 } })
       res.render('v4/includes/allocation/distribute-review.njk', {
         wf: wf,
         reviewData: reviewData,
         totalToAssign: reviewData.reduce(function (n, r) { return n + r.casesToAssign }, 0),
-        settingsHref: config.urlBase + '/distribute-settings',
-        formAction: config.urlBase + '/distribute-review',
+        shortfall: reconciled.shortfall,
+        producerType: value,
+        settingsHref: settingsUrl(value),
+        formAction: dUrl + '/distribute-review',
         version: 'v4'
       })
     })
 
-    router.post(routeBase + '/distribute-review', function (req, res) {
-      var bulk = req.session.data[keys.BULK] || {}
-      if (!bulk.proposed) return res.redirect(listUrl(lane()))
-      var proposed = bulk.proposed || {}
+    router.post(dBase + '/distribute-review', function (req, res) {
+      enter(req)
+      var value = lane(req.session.data[bulkKeys.LANE])
+      var proposed = req.session.data[bulkKeys.PROPOSED] || {}
+      var target = 'team'
+      // Confirmed already (Back, then Confirm again): nothing left to assign.
+      if (!Object.keys(proposed).length) return backToList(req, res, value, target)
+      // Someone may have taken cases since the review page was shown. If that
+      // leaves a shortfall the user has not seen, go back to the review.
+      var members = assignable(req, value)
+      var reconciled = reconcile(req, value, members)
+      if (reconciled.shortfall > 0 && reconciled.shortfall !== req.session.data[bulkKeys.SHOWN]) {
+        return res.redirect(dUrl + '/distribute-review')
+      }
       var bag = allocations(req)
-      Object.assign(bag, proposed)
-      save(req, bag, Object.keys(proposed))
-      req.session.data[keys.SUCCESS] = { type: 'distribute', count: Object.keys(proposed).length }
-      delete req.session.data[keys.BULK]
-      delete req.session.data[keys.PENDING_ASSIGN]
-      backToList(req, res, bulk.lane, 'team')
+      reconciled.plan.forEach(function (p) { bag[p.id] = p.memberId; record(req, p.id, nameOf(p.memberId) || p.memberName) })
+      save(req, bag, reconciled.plan.map(function (p) { return p.id }))
+      // Everything went to the admin user themselves: show them Assigned to me.
+      var selfId = (req.session.data.currentUser || {}).id
+      if (reconciled.plan.length && reconciled.plan.every(function (p) { return p.memberId === selfId })) target = 'mine'
+      clearBulk(req)
+      req.session.data[keys.SUCCESS] = { type: 'distribute', count: reconciled.plan.length }
+      backToList(req, res, value, target)
     })
+  }
+
+  // Back on the list, no assign is in flight: an abandoned selection or its
+  // counts must not carry into the next bulk assign.
+  function clearBulk (req) {
+    ;['-counts', '-proposed', '-lane', '-shown-shortfall'].forEach(function (s) { delete req.session.data[keys.BULK + s] })
+    delete req.session.data[keys.PENDING_ASSIGN]
+  }
+
+  // Who holds each active row: the one split every list's tabs are built from.
+  function byHolder (activeRows, userId) {
+    return {
+      unassigned: activeRows.filter(function (r) { return !r.allocatedTo }),
+      team: activeRows.filter(function (r) { return r.allocatedTo && r.allocatedTo !== userId }),
+      mine: activeRows.filter(function (r) { return r.allocatedTo === userId })
+    }
   }
 
   return {
     wf: wf,
+    // What a case is called on the list: 'submission' or 'application'.
+    noun: config.noun || 'submission',
+    keys: keys,
     stamp: stamp,
+    byHolder: byHolder,
+    clearBulk: clearBulk,
     listLocals: listLocals,
     detailLocals: detailLocals,
     ownersByFamily: ownersByFamily,

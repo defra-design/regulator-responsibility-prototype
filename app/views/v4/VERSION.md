@@ -145,6 +145,23 @@ allocation journey's code (`app/routes/v3/allocation.js`), and is now v4's own.
 v4 registers only the admin user and basic user journeys and bulk distribute,
 under its own session keys (`a21-csoc-*`).
 
+## One allocation for every list (3 Nov 2026)
+
+Allocation is built once and every list uses it, so a change is made in one
+place:
+
+| What | Where |
+|------|-------|
+| The admin user's tabs: order, labels, summary, caption and empty text | `adminTabs()` in `app/lib/v4/allocation-workflows.js` (the basic user's: `ownWorkTabs()`) |
+| Who holds what (Unassigned, Assigned to me, Assigned to team) | `byHolder()` in `app/lib/v4/allocation-layer.js` |
+| Assign, Assign to me, Unassign, assign by count, bulk assign and their errors | `register()` in `app/lib/v4/allocation-layer.js` |
+| Buttons, checkboxes and columns per tab | `app/views/v4/includes/allocation-cells.njk` (registration, packaging data, approved people) and `app/views/v4/includes/allocation/` (certificates) |
+
+Each section passes only what is its own: its rows, what counts as active
+work, its team (certificates' compliance schemes have their own four), its
+seed and, on certificates, the activity timeline entry an assign records.
+Bulk assign lets the admin user take a share themselves on every list.
+
 | Persona | List |
 |---------|------|
 | Admin user | `/v4/certificates-of-compliance/admin-user/certificates` |

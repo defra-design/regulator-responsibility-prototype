@@ -1274,6 +1274,24 @@
     "date": "2026-11-03",
     "how": "Team decision, 3 Nov 2026: the column shows on both Completed tabs."
    }
+  },
+  {
+   "id": "VAL-S-062",
+   "journey": "Assign",
+   "situation": "Admin user takes a share of a bulk assign themselves",
+   "preconditions": "Admin user, rows ticked on Unassigned",
+   "steps": "Press Assign, give \"Rachel Adams (you)\" all the rows, review, Confirm",
+   "expected": "The admin user is listed last in bulk assign; when every row goes to them, Confirm lands on Assigned to me.",
+   "source": "app/lib/v4/allocation-layer.js register() (assignable, distribute-review); certificates decision, carried to every list 3 Nov 2026",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&tab=unassigned",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&tab=unassigned",
+   "observed": "Bulk assign lists \"Rachel Adams (you)\" after the basic users on registration, packaging data and approved people, as on certificates. Shared code since 3 Nov 2026.",
+   "gap": null
   }
  ]
 }

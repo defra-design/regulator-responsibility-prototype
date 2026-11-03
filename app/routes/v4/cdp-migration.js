@@ -27,6 +27,7 @@ var allSubmissions = require('../../data/submissions.json')
 var accountUsers = require('../../data/account-users.json')
 var allOrganisations = require('../../data/organisations.json')
 var allocationLayer = require('../../lib/v4/allocation-layer')
+var allocationWorkflows = require('../../lib/v4/allocation-workflows')
 var csocAllocation = require('./certificates-of-compliance')
 
 var version = 'v4'
@@ -181,9 +182,19 @@ function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSor
   // admin user's lists stay newest first, to catch new unallocated work.
   locals.toActionTab = buildTab(locals.toActionTab.data.slice().sort(oldestSort))
   var isAdmin = allocationLayer.isAdmin(req)
+  // The tabs this persona sees, from the one shared definition, each with
+  // its rows: the templates loop over them, so order and copy live there.
+  var tabSpecs = isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs()
+  var OWN_DATA = { 'to-action': 'toActionTab', completed: 'completedTab' }
+  locals.allocTabs = tabSpecs.map(function (spec) {
+    return Object.assign({}, spec, {
+      kind: isAdmin ? spec.kind : 'own',
+      tab: locals[isAdmin ? spec.dataKey : OWN_DATA[spec.id]]
+    })
+  })
   locals.activeTab = normaliseTab(req.query.tab,
-    isAdmin ? ['unassigned', 'team', 'mine', 'completed'] : ['to-action', 'completed'],
-    isAdmin ? 'unassigned' : 'to-action')
+    tabSpecs.map(function (spec) { return spec.id }),
+    tabSpecs[0].id)
   return locals
 }
 
@@ -556,6 +567,7 @@ var apAllocation = allocationLayer.createAllocation({
   workloadColumns: REVIEW_WORKLOAD,
   workloadCaption: 'Caseload by basic user and application status',
   headlineHeading: 'Pending applications',
+  noun: 'application',
   // The enrolment team is much smaller than the other processes', and every
   // pending application is already with someone, in batches of 10.
   teamSize: 4,
