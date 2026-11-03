@@ -146,23 +146,22 @@
       {# Producer-type sub-navigation                                  #}
       {# ============================================================ #}
       {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
+      {# The lanes come from the route (PD_LANES): direct producers by size, as
+         on registration, then compliance schemes. #}
+      {% set _pdSubNavItems = [] %}
+      {% for lane in pdSubNav %}
+        {% set _ = _pdSubNavItems.push({
+          text: lane.label,
+          href: "?producer-type=" + lane.value + "&tab=" + activeTab + _searchSuffix,
+          active: producerType == lane.value
+        }) %}
+      {% endfor %}
       {# MoJ's own sub-navigation macro — globally available, no import needed.
          Renders exactly the markup this block used to spell out. #}
       {{ mojSubNavigation({
         label: "Filter by producer type",
         classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
-        items: [
-          {
-            text: "Direct producers",
-            href: "?producer-type=direct-producer&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'direct-producer'
-          },
-          {
-            text: "Compliance schemes",
-            href: "?producer-type=compliance-scheme&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'compliance-scheme'
-          }
-        ]
+        items: _pdSubNavItems
       }) }}
 
       {% include "v4/includes/allocation-panel.njk" %}

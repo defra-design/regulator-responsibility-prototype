@@ -15,7 +15,9 @@
      pendingTab      { data, count }
      acceptedTab     { data, count }
      rejectedTab     { data, count }
-     producerType    'direct-producer' | 'compliance-scheme'
+     producerType    'large-producer' | 'small-producer' | 'compliance-scheme'
+                     (the size is in the sub-navigation, so no Organisation
+                     type column)
      version
    ============================================================ #}
 
@@ -33,7 +35,6 @@
 
 {# ----- Macro: render one tab panel ----- #}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, producerType, kind) %}
-  {% set isCs = (producerType == 'compliance-scheme') %}
   <div class="govuk-tabs__panel{% if id != activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
@@ -52,9 +53,6 @@
             {{ alloc.headLead(kind, id) }}
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-            {% if not isCs %}
-              <th class="govuk-table__header" scope="col" aria-sort="none">Organisation type</th>
-            {% endif %}
             {# descending must match the route's newest-first sort — MoJ's
                sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'to-action' else 'descending' }}" data-type="date">Date submitted</th>
@@ -68,9 +66,6 @@
               {{ alloc.rowLead(kind, id, sub.refNumber, sub.orgName) }}
               <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a></td>
               <td class="govuk-table__cell">{{ sub.orgId }}</td>
-              {% if not isCs %}
-                <td class="govuk-table__cell" data-sort-value="{{ sub.typeLabel }}">{{ sub.typeLabel }}</td>
-              {% endif %}
               <td class="govuk-table__cell" data-sort-value="{{ sub.submissionDateIso }}">{{ sub.date or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.SubmissionPeriod }}">{{ sub.SubmissionPeriod or '—' }}</td>
               {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, "Re-submission" if sub.isResubmission else "First submission") }}

@@ -152,6 +152,7 @@
               <li>On Completed, Assigned to names whoever decided the submission.</li>
               <li>Registration's Completed holds Granted, Refused and Cancelled, and decided re-submissions, with a Re-submission status column.</li>
               <li>Keep each list's own columns: registration's reference and relevant year, packaging data's submission period, approved people's applications and application type.</li>
+              <li>Packaging data's sub-navigation splits direct producers by size, as registration's does: Direct producers: Large, Direct producers: Small, Compliance schemes. Its list has no Organisation type column. A compliance scheme's packaging data is one submission, so schemes have one lane.</li>
               <li>Download report (CSV) stays on registration and packaging data, for the admin user only.</li>
             </ul>
             <figure class="shot">
@@ -429,7 +430,7 @@
   &lt;/tr&gt;
 {% endfor %}</code></pre></div>
             </details>
-            <p class="govuk-body">Packaging data and approved people follow the same shape with their own columns: Organisation type (direct producers only), Date submitted and Submission period for packaging data; Organisation, Date submitted, Applications and Application type for approved people.</p>
+            <p class="govuk-body">Packaging data and approved people follow the same shape with their own columns: Date submitted and Submission period for packaging data, whose sub-navigation splits direct producers by size (Direct producers: Large, Direct producers: Small, Compliance schemes) instead of an Organisation type column; Organisation, Date submitted, Applications and Application type for approved people.</p>
             <h3 class="govuk-heading-m">2. Assign submissions from the list</h3>
             <p class="govuk-body">Use certificates' <code>assign/index.njk</code> and <code>assign/review.njk</code> from the CSoC allocation build guide, moved to a shared route that takes the section's <code>routePrefix</code> and sub-navigation value. In the prototype every list, certificates included, runs the same assign, unassign and bulk assign code (<code>register()</code> in <code>app/lib/v4/allocation-layer.js</code>); build it once in the same way. The assign POST checks the user is an admin user and drops ids the section does not have.</p>
             <h3 class="govuk-heading-m">4. Show basic users their own work</h3>

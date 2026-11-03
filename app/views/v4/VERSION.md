@@ -46,6 +46,7 @@ anything in the left column changes v4 only.
 | Routes for every section | `app/routes/v4/cdp-migration.js` |
 | Certificates and statements of compliance | `app/routes/v4/certificates-of-compliance.js` |
 | Allocation logic | `app/lib/v4/` (`allocation-layer`, `allocation-workflows`, `allocation-workload`, `allocation-list-view`) |
+| Sketches: journeys built from a FigJam sketch by the `sketch-to-prototype` skill, before they are promoted into a real section | `app/views/v4/sketches/`, `app/routes/v4/sketches.js`, `app/data/flow-sketches/` |
 
 Shared with v3 on purpose, so both show the same organisations and the same
 decisions:
@@ -94,6 +95,8 @@ registered address's postcode. Detail pages still open by address.
 |---------|-----------------|-----------------|-------------|
 | Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled) | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
 | Packaging data | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
+
+Packaging data's sub-navigation has three lanes since 3 Nov 2026: Direct producers: Large, Direct producers: Small (registration's labels, `PD_LANES` in `app/routes/v4/cdp-migration.js`) and Compliance schemes, one lane because a scheme's packaging data is one submission. The list has no Organisation type column; `?producer-type=direct-producer` opens the Large lane.
 | Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
 
 Organisation details submissions were removed from v4 on 23 Oct 2026: regulators no longer review them, and the journey had no dataset. The organisation page under Manage organisation keeps its `organisation-details` name and is unrelated.

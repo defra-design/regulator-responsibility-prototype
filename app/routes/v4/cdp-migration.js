@@ -274,6 +274,30 @@ var SUB_NAV_LABELS = {
   'compliance-scheme-small': 'Compliance schemes: Small'
 }
 
+// Packaging data's lanes: registration's direct producer lanes, by size, and
+// one compliance scheme lane, since a scheme's packaging data is one
+// submission, not a large and a small (decision, 3 Nov 2026). The size is in
+// the sub-navigation, so the list has no Organisation type column.
+var PD_LANES = {
+  'large-producer': SUB_NAV_LABELS['large-producer'],
+  'small-producer': SUB_NAV_LABELS['small-producer'],
+  'compliance-scheme': 'Compliance schemes'
+}
+
+// The lane a packaging data row sits in.
+function pdLaneOf (row) {
+  if (row.typeLabel === 'Large producer') return 'large-producer'
+  if (row.typeLabel === 'Small producer') return 'small-producer'
+  return 'compliance-scheme'
+}
+
+// A sub-navigation value, or an old link's: direct-producer was the one
+// direct producer lane before the size split.
+function pdLane (value) {
+  if (value === 'direct-producer') return 'large-producer'
+  return PD_LANES[value] ? value : 'large-producer'
+}
+
 // Search runs across every lane, not only the one being viewed. A reference
 // number is an exact identifier, so a search scoped to the current lane missed
 // three times out of four and answered "check the spelling" — when the
@@ -513,10 +537,6 @@ var regAllocation = allocationLayer.createAllocation({
 // organisation details: one case per submission (or request), Pending is the
 // pool, and the workload counts the three status tabs. Wording from the
 // packaging data and enrolment allocation explorations.
-function producerTypeLane (value) {
-  return value === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
-}
-
 var REVIEW_WORKLOAD = [
   { key: 'pending', label: 'Pending', status: 'Pending' },
   { key: 'accepted', label: 'Accepted', status: 'Accepted' },
@@ -539,10 +559,10 @@ var pdAllocation = allocationLayer.createAllocation({
   workloadCaption: 'Caseload by basic user and submission status',
   headlineHeading: 'Pending submissions',
   subNavParam: 'producer-type',
-  normaliseSubNav: producerTypeLane,
+  normaliseSubNav: pdLane,
   allRows: function (req) { return withPackagingOverrides(loadPackagingData(), req) },
   rowsFor: function (req, lane) {
-    return withPackagingOverrides(loadPackagingData().filter(function (s) { return s.producerType === lane }), req)
+    return withPackagingOverrides(loadPackagingData().filter(function (s) { return s.lane === lane }), req)
   },
   // Allocated by producer. January to June (H1) goes to whoever holds the
   // registration, so the basic user has both in their queue. July to
@@ -703,6 +723,7 @@ function loadPackagingData () {
       var status = packagingRows.statusOf(s)
       return Object.assign({}, s, {
         producerType: producerTypeFor(s),
+        lane: pdLaneOf(s),
         packagingStatus: status,
         displayStatus: status,
         displayStatusClass: PACKAGING_TAG_CLASSES[status] || '',
@@ -2268,11 +2289,11 @@ function registerCdpMigrationRoutes (router) {
   // Packaging data — Pending / Accepted / Rejected
   // ------------------------------------------
   router.get([BASE + '/packaging-data', BASE + '/packaging-data/index'], function (req, res) {
-    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = pdLane(req.query['producer-type'])
     // Overrides first, so a submission accepted on the details page has already
     // moved tab by the time the tabs are counted.
     var scoped = pdAllocation.stamp(req, withPackagingOverrides(
-      loadPackagingData().filter(function (s) { return s.producerType === producerType }),
+      loadPackagingData().filter(function (s) { return s.lane === producerType }),
       req
     ))
     var sort = newestFirst('submissionDateIso', 'orgName')
@@ -2295,11 +2316,12 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submissionDateIso', 'orgName', true)), {
       decision: decision,
       producerType: producerType,
+      pdSubNav: Object.keys(PD_LANES).map(function (lane) { return { value: lane, label: PD_LANES[lane] } }),
       searchTerm: searchTerm,
       // Across both producer types, as registration's search covers all its
       // lanes, stamped so the admin user sees who holds each result.
       searchResults: ownSearch(req, pdAllocation.stamp(req, filterBy(withPackagingOverrides(loadPackagingData(), req), searchTerm, ['orgName', 'orgId', 'refNumber'])))
-        .map(function (s) { return Object.assign({}, s, { laneLabel: s.producerType === 'compliance-scheme' ? 'Compliance schemes' : 'Direct producers' }) }),
+        .map(function (s) { return Object.assign({}, s, { laneLabel: PD_LANES[s.lane] }) }),
       version: version
     }))
   })
@@ -2314,18 +2336,13 @@ function registerCdpMigrationRoutes (router) {
   // in the lane being read, whatever state each one is in, from the same
   // overridden rows the list renders — so a decision taken in option 2 reads
   // the same in the file as on screen.
-  var PACKAGING_SUB_NAV = {
-    'direct-producer': 'Direct producers',
-    'compliance-scheme': 'Compliance schemes'
-  }
-
   var PACKAGING_TAB_STATUSES = ['Pending', 'Accepted', 'Rejected']
 
   router.get(BASE + '/packaging-data/export-all', function (req, res) {
-    var producerType = req.query['producer-type'] === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
+    var producerType = pdLane(req.query['producer-type'])
 
     var rows = withPackagingOverrides(
-      loadPackagingData().filter(function (s) { return s.producerType === producerType }),
+      loadPackagingData().filter(function (s) { return s.lane === producerType }),
       req
     )
       .filter(function (s) { return PACKAGING_TAB_STATUSES.indexOf(s.packagingStatus) !== -1 })
@@ -2354,7 +2371,7 @@ function registerCdpMigrationRoutes (router) {
 
     // A title row above the header, so a file opened away from the service
     // still says which list it is and when it was taken.
-    var lines = [csvEscape((PACKAGING_SUB_NAV[producerType] || 'Direct producers') +
+    var lines = [csvEscape(PD_LANES[producerType] +
       ' packaging data submissions, ' + titleDate)]
     lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
     rows.forEach(function (row) {
@@ -2388,7 +2405,7 @@ function registerCdpMigrationRoutes (router) {
 
   // Back to the lane and tab the row now sits in, not the one it came from.
   function pdListUrlFor (submission) {
-    return PD_LIST_URL + '?producer-type=' + submission.producerType +
+    return PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission)) +
       (submission.displayStatus && submission.displayStatus !== 'Pending' ? '&tab=completed' : '')
   }
 
