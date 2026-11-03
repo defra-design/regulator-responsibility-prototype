@@ -1,0 +1,1279 @@
+{
+ "generated": "2026-11-03",
+ "scope": "v4 allocation on the registration, packaging data and approved people lists: admin user and basic user tabs, assign, assign to me, unassign, bulk assign, producer-level allocation, deciding, search",
+ "doc": {
+  "title": "Allocation lists scenarios and gaps (v4)",
+  "description": "Every allocation scenario on the v4 registration, packaging data and approved people lists, whether the prototype handles it, and what is missing.",
+  "caption": "Registration, packaging data and approved people",
+  "heading": "Allocation lists scenarios and gaps",
+  "idPrefix": "VAL-",
+  "summary": [
+   "Allocation on the v4 <a class=\"govuk-link\" href=\"/v4/registration/index?persona=admin-user\">registration</a>, <a class=\"govuk-link\" href=\"/v4/packaging-data/index?persona=admin-user\">packaging data</a> and <a class=\"govuk-link\" href=\"/v4/approved-persons/index?persona=admin-user\">approved people</a> lists, for the admin user and the basic user, after they moved to the certificates tabs on 3 November 2026: Unassigned, Assigned to team, Assigned to me and Completed. Certificates have their own <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps\">allocation scenarios and gaps</a>.",
+   "The allocation panel and Team workload are the future option (<code>?view=future</code>) and are not covered.",
+   "The gaps found on 3 November 2026 were fixed or settled by team decisions the same day: queried registrations can be bulk assigned, bulk assign checks its counts, only the admin user can allocate, a basic user's search finds only their own cases, and packaging data January to June follows the registration while July to December is assigned on its own."
+  ],
+  "method": [
+   "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL and CW IDs), the <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log\">Option 2.1 requirements log</a> (REG and PKG IDs), the user needs log, v4's VERSION.md and the team's recorded decisions.",
+   "Scenarios were listed four ways: each journey, each allocation state on each tab, edge cases, and each requirement and rule. The certificates catalogue was the starting point.",
+   "Each scenario was tried in the running prototype in a fresh session, as the admin user and the basic user, with scripted requests and a browser for pagination, select all, phone width and JavaScript off.",
+   "A second review tried to disprove each gap. Only those that held up are listed."
+  ],
+  "footnote": "Checked against the prototype on 3 November 2026, and re-checked after the fixes the same day.",
+  "chrome": {
+   "slot": "<!-- docs-chrome -->",
+   "phaseTag": "Notes and thinking",
+   "backLink": {
+    "href": "/docs",
+    "text": "All notes"
+   },
+   "printHide": ".defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer"
+  },
+  "slug": "v4-allocation-lists-scenarios-and-gaps"
+ },
+ "scenarios": [
+  {
+   "id": "VAL-S-001",
+   "journey": "Admin list tabs",
+   "situation": "Admin user opens a list and sees the work split by who holds it",
+   "preconditions": "Fresh session, admin user",
+   "steps": "Open registration, packaging data and approved people",
+   "expected": "Four tabs in this order: Unassigned, Assigned to team, Assigned to me, Completed, each with its count. The list opens on Unassigned.",
+   "source": "app/views/v4/VERSION.md \"What allocation adds\"; app/routes/v4/cdp-migration.js:175 allocationListLocals; app/lib/v4/allocation-layer.js:376 listLocals; team decision 3 Nov 2026 (follow the certificates list)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "All three lists show Unassigned, Assigned to team, Assigned to me and Completed. Registration (Large) 32 / 31 / 0 / 323, packaging data (direct producers) 18 / 52 / 0 / 334, approved people 5 / 25 / 0 / 454. Each opens on Unassigned.",
+   "gap": null,
+   "requirementId": "TL-01"
+  },
+  {
+   "id": "VAL-S-002",
+   "journey": "Admin list tabs",
+   "situation": "Unassigned holds active work nobody holds, with Assign and Assign to me",
+   "preconditions": "Admin user",
+   "steps": "Open the Unassigned tab",
+   "expected": "Only Pending (and, on registration, Queried) rows with no holder. Columns end Submission status, Assigned to (\"Unassigned\"). Buttons: Assign, Assign to me. No Unassign.",
+   "source": "app/lib/v4/allocation-layer.js:397; app/views/v4/includes/allocation-cells.njk:34 buttons",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "Registration: 32 rows, all Pending, Assigned to \"Unassigned\". Buttons Assign and Assign to me only. Same on packaging data (17 rows).",
+   "gap": null,
+   "requirementId": "TL-02"
+  },
+  {
+   "id": "VAL-S-003",
+   "journey": "Admin list tabs",
+   "situation": "Assigned to team holds active work a basic user holds, with Unassign only",
+   "preconditions": "Admin user",
+   "steps": "Open the Assigned to team tab",
+   "expected": "Pending or Queried rows held by someone other than the admin user, with the holder named. Unassign is the only button.",
+   "source": "app/lib/v4/allocation-layer.js:398; app/views/v4/includes/allocation-cells.njk:34",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "observed": "Registration: 31 rows (30 Pending, 1 Queried), each naming a basic user. Unassign is the only button. Packaging data 53 rows, approved people 30.",
+   "gap": null,
+   "requirementId": "TL-08"
+  },
+  {
+   "id": "VAL-S-004",
+   "journey": "Admin list tabs",
+   "situation": "Assigned to me holds the admin user's own active work",
+   "preconditions": "Admin user has taken a case with Assign to me",
+   "steps": "Open Assigned to me",
+   "expected": "Their own Pending or Queried rows with a Submission status column and no Assigned to column. Unassign only. Decided cases are not here.",
+   "source": "app/lib/v4/allocation-layer.js:399; app/views/v4/includes/allocation-cells.njk:67 headTrail",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=mine",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=mine",
+   "observed": "After Assign to me, the row appears with Submission status \"Pending\" and no Assigned to column; Unassign is the only button. A case the admin user grants leaves this tab for Completed.",
+   "gap": null,
+   "requirementId": "TL-10"
+  },
+  {
+   "id": "VAL-S-005",
+   "journey": "Admin list tabs",
+   "situation": "Completed lists every decided case with whoever decided it, and no allocation controls",
+   "preconditions": "Admin user",
+   "steps": "Open Completed",
+   "expected": "Every decided row, tagged with its status, with the decider in Assigned to. No checkboxes or buttons.",
+   "source": "app/lib/v4/allocation-layer.js:386 done rows take actionedBy; app/routes/v4/cdp-migration.js:602 withStatusOverrides (seeded decider)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "observed": "Registration: 323 rows tagged Granted, Refused, Cancelled or Accepted (a re-submission), each naming its decider (for example \"Liam Murray\"). No checkboxes or buttons. Packaging data 334 (Accepted, Rejected), approved people 454.",
+   "gap": null,
+   "requirementId": "CW-03"
+  },
+  {
+   "id": "VAL-S-006",
+   "journey": "Admin list tabs",
+   "situation": "A case decided in this session shows who decided it",
+   "preconditions": "Admin user",
+   "steps": "Grant a registration held by James Cooper, then open Completed",
+   "expected": "The row moves to Completed with \"Rachel Adams\" in Assigned to.",
+   "source": "app/routes/v4/cdp-migration.js:617 override actionedBy; app/lib/v4/allocation-layer.js:386",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "lenses": [
+    "journeys",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "observed": "Granting R25EP1718192021-R1 (held by James Cooper) moved it to Completed, tagged Accepted, Assigned to \"Rachel Adams\". Completed went from 323 to 324.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-007",
+   "journey": "Admin list tabs",
+   "situation": "Every tab has a Submission status column",
+   "preconditions": "Admin user",
+   "steps": "Open each tab",
+   "expected": "Submission status is a column on all four tabs, as on certificates.",
+   "source": "app/views/v4/includes/allocation-cells.njk:67 headTrail; commit 4cf87372 (decision, 2 Nov 2026)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Submission status is a column on Unassigned, Assigned to team, Assigned to me and Completed on all three lists.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-008",
+   "journey": "Admin list tabs",
+   "situation": "Tab count, summary line and rows agree, and a long tab shows 50 a page",
+   "preconditions": "Admin user",
+   "steps": "Compare the tab label, the summary and the rows; open a long tab",
+   "expected": "The three numbers agree. More than 50 rows paginate.",
+   "source": "app/views/v4/includes/allocation-cells.njk; app/assets/javascripts/application.js PaginatedSortableTable (data-paginate-rows=\"50\")",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "observed": "Registration Completed (323) / \"323 completed submissions\" / 323 rows, 50 visible with pagination. Packaging data Assigned to team 53 / 53 / 53. Approved people Completed 454 / 454 / 454, 50 visible.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-009",
+   "journey": "Admin list tabs",
+   "situation": "A tab with nothing in it shows its empty text and no table or buttons",
+   "preconditions": "Fresh session, admin user",
+   "steps": "Open Assigned to me in a fresh session",
+   "expected": "\"You have no submissions assigned to you.\" / \"You have no applications assigned to you.\" with no table or buttons.",
+   "source": "app/views/v4/registration/includes/submissions-tabs.njk renderTabPanel",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+   "observed": "Assigned to me shows \"You have no submissions assigned to you.\" (registration, packaging data) and \"You have no applications assigned to you.\" (approved people) in a fresh session.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-010",
+   "journey": "Admin list tabs",
+   "situation": "An old link to a status tab opens Unassigned",
+   "preconditions": "Admin user",
+   "steps": "Open the list with ?tab=pending (an old link or bookmark)",
+   "expected": "The list opens on Unassigned, not a blank panel.",
+   "source": "app/routes/v4/cdp-migration.js:190 normaliseTab",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=pending",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=pending",
+   "observed": "?tab=pending opens Unassigned. ?tab=completed opens Completed.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-011",
+   "journey": "Admin list tabs",
+   "situation": "Without JavaScript every tab panel is in the page",
+   "preconditions": "Admin user, JavaScript off",
+   "steps": "Open each list",
+   "expected": "All four panels render; three are hidden until chosen.",
+   "source": "CLAUDE.md \"Tabbed list pages — render every panel\"",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "With JavaScript off, all three lists render unassigned, team (hidden), mine (hidden) and completed (hidden).",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-012",
+   "journey": "Admin list tabs",
+   "situation": "Lists sort by any column and work at phone width",
+   "preconditions": "Admin user",
+   "steps": "Sort a column; open at 375px",
+   "expected": "Sortable headers carry aria-sort. No horizontal page scroll; every table sits in a scrollable pane.",
+   "source": "CLAUDE.md \"Tables — always wrap in the MoJ scrollable pane\"; user need CWM-12",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "edges",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "25 sortable headers on registration, 24 on packaging data, 12 on approved people. At 375px the page is 375px wide and every table is inside a moj-scrollable-pane.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-013",
+   "journey": "Admin list tabs",
+   "situation": "Download report (CSV) on registration and packaging data is the admin user's only",
+   "preconditions": "Admin and basic user",
+   "steps": "Open each list",
+   "expected": "Admin user: \"Download report (CSV)\" above the tabs on registration and packaging data. Basic user: none. Approved people has no download.",
+   "source": "app/views/v4/VERSION.md \"What allocation adds\"; app/views/v4/registration/index.njk (a21.isAdmin)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Admin: CSV button on registration and packaging data; none on approved people. Basic user: no CSV button on any of the three.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-014",
+   "journey": "Admin list tabs",
+   "situation": "The future view still shows the allocation panel",
+   "preconditions": "Admin user",
+   "steps": "Open a list with ?view=future",
+   "expected": "The allocation panel (To assign, Assigned, Team workload) shows above the tabs; the tabs are the same four.",
+   "source": "app/lib/v4/allocation-layer.js futureView; app/views/v4/VERSION.md \"What allocation adds\"",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&view=future",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&view=future",
+   "observed": "?view=future shows To assign and Team workload above the four tabs, on all three lists.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-015",
+   "journey": "Section differences",
+   "situation": "A queried registration is still work, held by whoever queried it",
+   "preconditions": "Basic user holds a Pending registration",
+   "steps": "Query it from its details page",
+   "expected": "It stays in the basic user's To action, tagged Queried. The admin user sees it in Assigned to team under the basic user's name.",
+   "source": "app/routes/v4/cdp-migration.js:471 activeStatuses Pending, Queried; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02; user decision 3 Nov 2026",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "Sarah queried R26EP5118261575: it stayed in her To action tagged Queried, and the admin list showed it in Assigned to team, Queried, \"Sarah Sheridan\".",
+   "gap": null,
+   "requirementId": "REG-02"
+  },
+  {
+   "id": "VAL-S-016",
+   "journey": "Section differences",
+   "situation": "Registration's Completed holds Granted, Refused and Cancelled with Re-submission status",
+   "preconditions": "Admin user",
+   "steps": "Open registration Completed",
+   "expected": "Granted, Refused, Cancelled and decided re-submissions (Accepted, Rejected) together, tagged, with a Re-submission status column showing whether a refused or cancelled producer has re-submitted.",
+   "source": "app/views/v4/registration/includes/submissions-tabs.njk:64; user decision 3 Nov 2026",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "observed": "Completed lists 307 Granted, 7 Refused, 1 Cancelled and 6 Accepted re-submissions, with a Re-submission status column (for example \"Pending\" against a refused submission).",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-017",
+   "journey": "Section differences",
+   "situation": "Packaging data's Completed holds Accepted and Rejected",
+   "preconditions": "Admin user",
+   "steps": "Open packaging data Completed",
+   "expected": "Accepted and Rejected rows, tagged, with the decider.",
+   "source": "app/routes/v4/cdp-migration.js:518 activeStatuses Pending",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=completed",
+   "observed": "334 rows: 321 Accepted, 13 Rejected, each naming its decider.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-018",
+   "journey": "Section differences",
+   "situation": "Approved people's Completed shows who decided each request",
+   "preconditions": "Admin user",
+   "steps": "Open approved people Completed",
+   "expected": "Accepted and Rejected requests with the decider in Assigned to.",
+   "source": "app/routes/v4/cdp-migration.js:968 request actionedBy (decision or seeded decider)",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+   "observed": "454 Accepted requests, each naming a decider (for example \"Sophie Clarke\"). Accepting Target Components Ltd in session showed \"Rachel Adams\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-019",
+   "journey": "Section differences",
+   "situation": "Approved people's list has its own columns",
+   "preconditions": "Admin user",
+   "steps": "Open approved people",
+   "expected": "Organisation, Date submitted, Applications (single or multiple, with types), Application type (New or Change), then Submission status and Assigned to.",
+   "source": "app/views/v4/approved-persons/includes/applications-tabs.njk",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/approved-persons/index?persona=admin-user",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/approved-persons/index?persona=admin-user",
+   "observed": "Columns: Organisation, Date submitted, Applications, Application type, Submission status, Assigned to.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-020",
+   "journey": "Section differences",
+   "situation": "A rejected approved person application shows in Completed",
+   "preconditions": "Admin user",
+   "steps": "Open approved people Completed and look for a Rejected request",
+   "expected": "A Rejected row, tagged red, with whoever rejected it.",
+   "source": "app/routes/v4/cdp-migration.js requestStatus",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+   "observed": "Two delegated person applications are rejected in the data (Waste Management & Recycling Solution Limited and Waste Management Assessment Services Limited); both requests show in Completed tagged Rejected, with their decider.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "no-example-data",
+    "severity": "low",
+    "gap": "No approved person application in the data is rejected, so Completed never shows a Rejected request unless one is rejected in the session.",
+    "source": "app/routes/v4/cdp-migration.js loadRequests; app/lib/data/applications.js",
+    "suggestedFix": "Give one or two applications a Rejected status in the data."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Two delegated people in app/data/submissions.json now have a Rejected application. A snapshot before and after showed only the v3 option 2 approved people counts change (Accepted 532 to 530, Rejected 0 to 2)."
+   }
+  },
+  {
+   "id": "VAL-S-021",
+   "journey": "Section differences",
+   "situation": "Approved people's Unassigned tab has work to assign on arrival",
+   "preconditions": "Fresh session, admin user",
+   "steps": "Open approved people",
+   "expected": "Some pending requests are unassigned, so Assign and Assign to me can be shown.",
+   "source": "app/routes/v4/cdp-migration.js:552 apAllocation seedBatch 10",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/approved-persons/index?persona=admin-user",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/approved-persons/index?persona=admin-user",
+   "observed": "Unassigned (5): the first five pending requests are left unassigned on arrival; the rest are with basic users.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "no-example-data",
+    "severity": "low",
+    "gap": "Every pending approved person request is assigned on arrival, so the Unassigned tab and its Assign buttons cannot be shown without unassigning first.",
+    "source": "app/routes/v4/cdp-migration.js:552 seedBatch: 10",
+    "suggestedFix": "Leave a few pending requests unassigned in the seed."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "apAllocation seeds with seedUnassigned: 5, so five pending requests stay unassigned."
+   }
+  },
+  {
+   "id": "VAL-S-022",
+   "journey": "Assign",
+   "situation": "Admin user assigns selected rows through bulk assign",
+   "preconditions": "Admin user on Unassigned",
+   "steps": "Tick rows, press Assign, set how many each basic user gets, review, Confirm",
+   "expected": "Assign goes into bulk assign with only the ticked rows in the pool (\"3 of 3 left to assign\"). Confirm lands on Assigned to team with \"3 submissions assigned\".",
+   "source": "app/lib/v4/allocation-layer.js:471 assign-to-basic-user; app/lib/v4/allocation-layer.js:366 bulkPool",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "observed": "Ticking 3 packaging data rows and pressing Assign opened \"3 of 3 left to assign\". 2 + 1 then Confirm landed on Assigned to team with \"3 submissions assigned\"; Unassigned 17 to 14, Assigned to team 53 to 56.",
+   "gap": null,
+   "requirementId": "TL-07"
+  },
+  {
+   "id": "VAL-S-023",
+   "journey": "Assign",
+   "situation": "Bulk assign refuses counts it cannot meet",
+   "preconditions": "Bulk assign with 2 rows selected",
+   "steps": "Enter 5 for one basic user; or all 0; or text; or a negative number",
+   "expected": "An error on the page for each: more than the selection, nothing assigned, not a whole number. Nothing moves to review.",
+   "source": "app/lib/v4/allocation-layer.js:663 POST distribute-settings; certificates equivalent app/routes/v4/certificates-of-compliance.js:3059",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "observed": "5 for a selection of 2 returns to the page with \"You can only assign 2 submissions total\"; all 0 gives \"Assign at least one submission to a basic user\"; \"abc\" and -1 give \"Enter a whole number of 0 or more for Sarah Sheridan\". The values entered stay in the boxes.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "medium",
+    "gap": "Bulk assign on these three lists does not check the counts. The review page can promise more than the selection holds, and zero, text and negative counts pass through.",
+    "source": "app/lib/v4/allocation-layer.js:663; certificates validates the same page at app/routes/v4/certificates-of-compliance.js:3059",
+    "suggestedFix": "Port the certificates validation into the shared layer: a whole number of 0 or more for each person, at least one in total, and no more than the selection."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "The shared layer validates the counts as certificates does, with the same messages, and the settings page shows them in the error summary and on the fields."
+   }
+  },
+  {
+   "id": "VAL-S-024",
+   "journey": "Assign",
+   "situation": "An unassigned queried registration can be assigned to a basic user",
+   "preconditions": "A Queried registration is unassigned (its holder was unassigned)",
+   "steps": "Tick it on Unassigned and press Assign",
+   "expected": "Bulk assign opens with the queried row in the pool, and it can be given to a basic user.",
+   "source": "app/lib/v4/allocation-layer.js:360 unallocatedPool (poolStatus Pending only); user decision 3 Nov 2026 (queried is active work)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "state-x-page",
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "Unassigning the queried row put it in Unassigned; Assign opened bulk assign with \"1 of 1 left to assign\", and Confirm gave it to Sarah Sheridan (\"1 submission assigned\").",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "high",
+    "gap": "Bulk assign only draws from Pending, so a queried registration on the Unassigned tab cannot be given to a basic user. Only Assign to me works for it.",
+    "source": "app/lib/v4/allocation-layer.js:360 unallocatedPool",
+    "suggestedFix": "Draw the bulk assign pool from the active statuses (Pending and Queried), not Pending alone."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Bulk assign draws from every active status (Pending and Queried), not Pending alone."
+   }
+  },
+  {
+   "id": "VAL-S-025",
+   "journey": "Assign",
+   "situation": "Admin user abandons bulk assign, then opens it again from the list",
+   "preconditions": "Admin user started bulk assign with a selection",
+   "steps": "Go back to the list, then open bulk assign again (or ?view=future's Assign)",
+   "expected": "The old selection is gone: the pool is the whole unassigned lane.",
+   "source": "app/lib/v4/allocation-layer.js:432 listLocals clears PENDING_ASSIGN",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "observed": "After an abandoned 1-row selection and a visit to the list, bulk assign showed \"15 of 15 left to assign\" (the whole lane).",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-026",
+   "journey": "Assign",
+   "situation": "Confirm is pressed twice",
+   "preconditions": "Bulk assign confirmed",
+   "steps": "Press Back, then Confirm again",
+   "expected": "No second assignment; back to the list.",
+   "source": "app/lib/v4/allocation-layer.js:697 distribute-review returns to the list when nothing is proposed",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "observed": "A second Confirm went straight back to the packaging data list with no banner and nothing assigned.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-027",
+   "journey": "Assign",
+   "situation": "Assign is not offered on rows somebody holds",
+   "preconditions": "Admin user",
+   "steps": "Open Assigned to team; post Assign with a held row (stale form)",
+   "expected": "No Assign button on the tab. A posted held row is refused: \"This submission is already assigned.\"",
+   "source": "app/lib/v4/allocation-layer.js:471 taken check",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "observed": "Assigned to team offers Unassign only. Posting Assign with a held row showed \"There is a problem This submission is already assigned.\"",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-028",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin user takes unassigned rows with Assign to me",
+   "preconditions": "Admin user on Unassigned",
+   "steps": "Tick a row, press Assign to me",
+   "expected": "\"1 submission assigned to you\"; the row moves to Assigned to me.",
+   "source": "app/lib/v4/allocation-layer.js:565",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "\"1 submission assigned to you\"; Unassigned 32 to 31, Assigned to me 0 to 1.",
+   "gap": null,
+   "requirementId": "TL-12"
+  },
+  {
+   "id": "VAL-S-029",
+   "journey": "Assign to me and unassign",
+   "situation": "Admin user unassigns from Assigned to team and from Assigned to me",
+   "preconditions": "Admin user",
+   "steps": "Tick a row on each tab and press Unassign",
+   "expected": "\"1 submission unassigned\"; the row returns to Unassigned. The list stays on the tab the action came from.",
+   "source": "app/lib/v4/allocation-layer.js:545",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "observed": "From Assigned to team: Unassigned 32 to 33, back on the team tab. From Assigned to me: back to Unassigned, back on the mine tab.",
+   "gap": null,
+   "requirementId": "TL-08"
+  },
+  {
+   "id": "VAL-S-030",
+   "journey": "Assign to me and unassign",
+   "situation": "Assign to me on a row someone else holds",
+   "preconditions": "Admin user",
+   "steps": "Post Assign to me with a held row (stale form)",
+   "expected": "\"You must unassign a submission before you can assign it to yourself\"; nothing moves.",
+   "source": "app/lib/v4/allocation-layer.js:565",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "observed": "\"There is a problem You must unassign a submission before you can assign it to yourself\"; counts unchanged.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-031",
+   "journey": "Assign to me and unassign",
+   "situation": "Unassign on a row nobody holds",
+   "preconditions": "Admin user",
+   "steps": "Post Unassign with an unassigned row (stale form)",
+   "expected": "\"This submission is already unassigned\"; nothing moves.",
+   "source": "app/lib/v4/allocation-layer.js:545",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "\"There is a problem This submission is already unassigned\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-032",
+   "journey": "Assign to me and unassign",
+   "situation": "Assign to me on an unassigned queried registration",
+   "preconditions": "Queried registration on Unassigned",
+   "steps": "Tick it, press Assign to me",
+   "expected": "It moves to Assigned to me, still tagged Queried.",
+   "source": "app/lib/v4/allocation-layer.js:565",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "\"1 submission assigned to you\"; the row shows in Assigned to me tagged Queried.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-033",
+   "journey": "Assign to me and unassign",
+   "situation": "Assign to me with a submission that does not exist",
+   "preconditions": "Admin user",
+   "steps": "Post Assign to me with only an unknown id (tampered or stale form)",
+   "expected": "Unknown ids are ignored; with none left, the nothing-selected error shows and no success banner.",
+   "source": "app/lib/v4/allocation-layer.js:565; certificates fix commit 745ee001",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "Posting only \"NOPE-123\" shows \"Select a submission to assign to you\" and assigns nothing.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Assign to me reports success for an id that is not in the list, and stores it.",
+    "source": "app/lib/v4/allocation-layer.js:565; certificates ignores unknown ids (commit 745ee001)",
+    "suggestedFix": "Keep only ids that are in the section's rows before assigning, as certificates does."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Ticked ids are kept only when the section has them, on Assign, Assign to me and Unassign."
+   }
+  },
+  {
+   "id": "VAL-S-034",
+   "journey": "Allocated by producer",
+   "situation": "A re-submission stays with whoever holds the producer",
+   "preconditions": "Producer's original registration held by a basic user",
+   "steps": "A re-submission arrives",
+   "expected": "The re-submission arrives assigned to the same person, in Assigned to team.",
+   "source": "app/routes/v4/cdp-migration.js:488 familyKeyOf orgId; app/lib/v4/allocation-layer.js:287 allocations (a new row takes its producer's holder); app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "observed": "Amberdale Manufacturing's re-submission R25EP1718192021-R1 sits in Assigned to team with James Cooper, who holds the producer.",
+   "gap": null,
+   "requirementId": "REG-02"
+  },
+  {
+   "id": "VAL-S-035",
+   "journey": "Allocated by producer",
+   "situation": "H1 packaging data goes with its registration",
+   "preconditions": "Admin user",
+   "steps": "Unassign a producer's registration, then Assign it to me",
+   "expected": "The producer's January to June (H1) packaging data follows: unassigned with it, then in Assigned to me with it. July to December (H2) stays where it is.",
+   "source": "app/routes/v4/cdp-migration.js:490 afterSave; app/routes/v4/cdp-migration.js:531 familyOwners; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "observed": "Unassigning Amberdale's registration put its packaging data in Unassigned; Assign to me on the registration moved the packaging data to Assigned to me too. Re-checked after the H1/H2 decision: assigning a registration moved its H1 packaging data and left its H2 packaging data in Unassigned.",
+   "gap": null,
+   "requirementId": "REG-01"
+  },
+  {
+   "id": "VAL-S-036",
+   "journey": "Allocated by producer",
+   "situation": "A packaging data re-submission stays with whoever holds that half",
+   "preconditions": "Packaging data producer held by a basic user",
+   "steps": "A re-submission arrives",
+   "expected": "It arrives assigned to whoever holds the producer's packaging data for that half (H1 with the registration, H2 on its own).",
+   "source": "app/routes/v4/cdp-migration.js:530 familyKeyOf orgId; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html PKG-01",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
+   "observed": "Packaging data rows of one producer are held by one person; a new row takes its producer's holder (allocation-layer.js allocations).",
+   "gap": null,
+   "requirementId": "PKG-01"
+  },
+  {
+   "id": "VAL-S-037",
+   "journey": "Allocated by producer",
+   "situation": "A cancelled registration is a record, not held with its producer",
+   "preconditions": "Admin user",
+   "steps": "Open registration Completed and find the Cancelled row",
+   "expected": "It shows its decider and does not move when the producer is assigned or unassigned.",
+   "source": "app/routes/v4/cdp-migration.js:488 familyKeyOf returns null for Cancelled",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "observed": "The Cancelled row sits in Completed with its decider; it is left out of the producer's family.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-038",
+   "journey": "Basic user list",
+   "situation": "Basic user sees only their own work, To action and Completed",
+   "preconditions": "Fresh session, basic user",
+   "steps": "Open each list",
+   "expected": "Two tabs: To action (their active work, oldest first) and Completed. No checkboxes, buttons or Assigned to column.",
+   "source": "app/lib/v4/allocation-layer.js:400; app/routes/v4/cdp-migration.js:175 (oldest first, CWM-13); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "Registration To action (9) / Completed (31), packaging data 16 / 32, approved people 10 / 54. No checkboxes, buttons or Assigned to column.",
+   "gap": null,
+   "requirementId": "CW-01"
+  },
+  {
+   "id": "VAL-S-039",
+   "journey": "Basic user list",
+   "situation": "Basic user's To action includes their queried registrations",
+   "preconditions": "Basic user",
+   "steps": "Open registration To action",
+   "expected": "Pending and Queried rows, tagged.",
+   "source": "app/routes/v4/cdp-migration.js:471 activeStatuses",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "The first To action row is CURIOUS BREWERY, tagged Queried.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-040",
+   "journey": "Basic user list",
+   "situation": "Basic user's Completed holds only what they decided",
+   "preconditions": "Basic user",
+   "steps": "Decide a case; open Completed",
+   "expected": "Cases they decided, whoever holds the producer now. Cases someone else decided are not there.",
+   "source": "app/lib/v4/allocation-layer.js:402 (decider is the user); certificates decision 2 Nov 2026",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "observed": "After Sarah refused R26EP5118261575 it moved from To action to her Completed (31 to 32), tagged Refused.",
+   "gap": null,
+   "requirementId": "CW-03"
+  },
+  {
+   "id": "VAL-S-041",
+   "journey": "Basic user list",
+   "situation": "The basic user's lists agree with the admin user's",
+   "preconditions": "Both personas",
+   "steps": "Compare Sarah's To action with her rows on the admin list",
+   "expected": "Every case in Sarah's To action is under her name on the admin list, and the reverse.",
+   "source": "app/lib/v4/allocation-layer.js:376 listLocals (same rows, same allocation)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Sarah's queried case showed in the admin user's Assigned to team under \"Sarah Sheridan\"; her refusal showed in the admin Completed under \"Sarah Sheridan\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-042",
+   "journey": "Basic user list",
+   "situation": "The header names the basic user",
+   "preconditions": "Fresh session",
+   "steps": "Open a list with ?persona=basic-user",
+   "expected": "\"Sarah Sheridan\" in the header.",
+   "source": "app/lib/v4/allocation-layer.js:98 personaMiddleware",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "The header shows \"Sarah Sheridan\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-043",
+   "journey": "Deciding a case",
+   "situation": "Basic user decides their own case",
+   "preconditions": "Basic user",
+   "steps": "Open a To action case and refuse it",
+   "expected": "The decision is saved; the case moves to their Completed; the admin user sees it in Completed with the basic user's name.",
+   "source": "app/routes/v4/cdp-migration.js refuse-registration-confirm; app/lib/v4/allocation-layer.js:386",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "Refusing R26EP5118261575 returned to its details page; it moved to Sarah's Completed and the admin Completed showed \"Sarah Sheridan\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-044",
+   "journey": "Deciding a case",
+   "situation": "Admin user decides a case a basic user holds",
+   "preconditions": "Admin user",
+   "steps": "Open a case in Assigned to team and grant it",
+   "expected": "Allowed. The case moves to Completed with \"Rachel Adams\".",
+   "source": "app/lib/v4/allocation-layer.js:453 canDecide true (team decision 22 Oct 2026)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "observed": "Granting James Cooper's case moved it to Completed under \"Rachel Adams\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-045",
+   "journey": "Deciding a case",
+   "situation": "Basic user opens and decides a case someone else holds",
+   "preconditions": "Basic user, case held by Priya Patel",
+   "steps": "Open it by its address and accept it",
+   "expected": "Allowed and recorded against the basic user; it shows in their Completed.",
+   "source": "app/lib/v4/allocation-layer.js:453 canDecide true; VERSION.md \"Who you are\" (team decision, 21 Oct 2026)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/packaging-data/index?persona=basic-user",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=basic-user",
+   "observed": "Sarah opened Crediton Dairy Limited (held by Priya Patel), the Accept button was there, and accepting it put it in her Completed (32 to 33).",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-046",
+   "journey": "Deciding a case",
+   "situation": "Packaging data decisions return to the list on Completed",
+   "preconditions": "Admin user",
+   "steps": "Accept or reject a packaging data submission",
+   "expected": "Back on the list, on the Completed tab, with the decision banner.",
+   "source": "app/routes/v4/cdp-migration.js:2361 pdListUrlFor",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "observed": "Accepting returned to /v4/packaging-data/index?producer-type=direct-producer&tab=completed.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-047",
+   "journey": "Deciding a case",
+   "situation": "Registration and approved people decisions return to the case",
+   "preconditions": "Admin user",
+   "steps": "Grant a registration; accept an application",
+   "expected": "Back on the registration details page or the organisation page, with its banner.",
+   "source": "app/routes/v4/cdp-migration.js grant-registration; approved-persons/application-details",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Grant returned to registration-details?ref=…; Accept returned to manage-organisation/organisation-details?id=900107.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-048",
+   "journey": "Search",
+   "situation": "Admin search shows who holds each result, with no allocation actions",
+   "preconditions": "Admin user",
+   "steps": "Search registration and packaging data",
+   "expected": "Results carry an Assigned to column and no Assign or Unassign, as on certificates.",
+   "source": "app/views/v4/registration/index.njk search table; app/views/v4/includes/allocation-cells.njk:109 searchAssigned; certificates decision 2 Nov 2026",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=Limited",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=Limited",
+   "observed": "Registration: 251 results with Organisation name, Organisation ID, Reference number, Producer type, Submission type, Submission status, Assigned to; no buttons. Packaging data the same.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-049",
+   "journey": "Search",
+   "situation": "Basic user search finds only their own cases",
+   "preconditions": "Basic user",
+   "steps": "Search for \"Limited\" on registration",
+   "expected": "Only cases assigned to them or that they decided, as on certificates. On approved people, only the organisations of their own requests.",
+   "source": "app/routes/v4/cdp-migration.js:1631 searchResults (not filtered by user); certificates decision 2 Nov 2026 (basic search holds only their own)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=basic-user&reg-search=Limited",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user&reg-search=Limited",
+   "observed": "Sarah's registration search for \"Limited\" returns 28 results (her own); the admin user's returns 251. Packaging data 37, approved people 39 organisations of her own requests.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "medium",
+    "gap": "A basic user's search covers every submission on these lists, while on certificates it covers only their own cases. The sources disagree: certificates scopes it, but a basic user can open and decide any case by its address (21 Oct 2026).",
+    "source": "app/routes/v4/cdp-migration.js:1631, 2272; certificates commit 04f46d98",
+    "suggestedFix": "Decide whether a basic user's search is scoped to their own cases, as on certificates, then match it on all four lists.",
+    "question": "Should a basic user's search on registration, packaging data and approved people find only their own cases, as on certificates?"
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Team decision, 3 Nov 2026: a basic user's search finds only cases they hold or decided, as on certificates."
+   }
+  },
+  {
+   "id": "VAL-S-050",
+   "journey": "Search",
+   "situation": "Approved people search finds organisations, not requests",
+   "preconditions": "Admin user",
+   "steps": "Search approved people",
+   "expected": "A list of organisations, each opening its organisation page; no Assigned to column.",
+   "source": "app/routes/v4/cdp-migration.js:2078 organisationSearchResults; design option B (19 Oct 2026)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&reg-search=Limited",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&reg-search=Limited",
+   "observed": "335 organisations, columns Organisation and Organisation ID.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-051",
+   "journey": "Search",
+   "situation": "A search with no results",
+   "preconditions": "Either persona",
+   "steps": "Search for \"zzzzqq\"",
+   "expected": "\"0 results for …\", Clear search, and \"Check the spelling, or search for part of the organisation name or ID.\"",
+   "source": "app/views/v4/registration/index.njk",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=zzzzqq",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=zzzzqq",
+   "observed": "\"0 results for \"zzzzqq\". Clear search Check the spelling, or search for part of the organisation name or ID.\"",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-052",
+   "journey": "Who sees what",
+   "situation": "A basic user cannot assign work to themselves",
+   "preconditions": "Basic user, an admin page still open from before switching persona",
+   "steps": "Press Assign to me or Assign on that page",
+   "expected": "Refused: only the admin user allocates.",
+   "source": "CLAUDE.md \"Allocation — basic users never assign themselves work\"; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "rules",
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "With the persona switched to basic user, posting Assign to me returns to the basic user's list with no banner and nothing assigned; opening bulk assign does the same.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "The allocation routes do not check the role, so a basic user can assign work to themselves (or others) from a stale admin form or a crafted request. The basic user's own page never offers the buttons.",
+    "source": "app/lib/v4/allocation-layer.js:471, 545, 565, 644, 663",
+    "suggestedFix": "Refuse assign, assign to me, unassign and bulk assign for a basic user, and send them back to their list."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Every allocation route sends a basic user back to their own list."
+   }
+  },
+  {
+   "id": "VAL-S-053",
+   "journey": "Who sees what",
+   "situation": "Basic user sees no allocation controls",
+   "preconditions": "Basic user",
+   "steps": "Open each list",
+   "expected": "No checkboxes, Assign, Assign to me, Unassign or Assigned to column.",
+   "source": "app/views/v4/*/includes/*-tabs.njk (own kind)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=basic-user",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user",
+   "observed": "None on any of the three lists.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-054",
+   "journey": "Who sees what",
+   "situation": "Only the signed-in regulator's nation",
+   "preconditions": "Environment Agency persona",
+   "steps": "Open each list",
+   "expected": "Only producers in England: no Scottish, Welsh or Northern Irish producers in any tab, count or search.",
+   "source": "app/lib/v4/regulator-nation.js; VERSION.md \"Each regulator's own nation\"",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Rows come from scopedRegistrations / loadPackagingData / loadRequests, each filtered by inRegulatorPool.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-055",
+   "journey": "Who sees what",
+   "situation": "v4 allocation is independent of v3",
+   "preconditions": "Assign in v4",
+   "steps": "Open v3's registration allocation exploration",
+   "expected": "v3's assignments are unchanged (v4 uses a21-* session keys).",
+   "source": "app/lib/v4/allocation-layer.js:179 keys a21-<key>-*; VERSION.md \"Session keys\"",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Allocation keys are a21-registration-allocations, a21-packaging-data-allocations, a21-approved-persons-allocations.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-056",
+   "journey": "Errors and edge cases",
+   "situation": "Assign, Assign to me or Unassign with nothing ticked",
+   "preconditions": "Admin user",
+   "steps": "Press the button with no rows ticked",
+   "expected": "An error summary (\"Select a submission to assign to a basic user\", \"… to assign to you\", \"… to unassign\") linking to the tab's select-all, and the same message next to the checkboxes.",
+   "source": "CLAUDE.md \"Errors: govukErrorSummary at page top + inline errorMessage\"; certificates submissions-tabs.njk renders both",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "The error summary links to #select-all-unassigned and the same message sits next to the checkboxes on that tab, inside an error group.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Allocation errors show in the error summary only; the tab does not repeat the message next to the checkboxes, as certificates does.",
+    "source": "app/views/v4/registration/includes/submissions-tabs.njk renderTabPanel; certificates app/views/v4/includes/allocation/submissions-tabs.njk (_showError)",
+    "suggestedFix": "Wrap the active tab's table in an error form group with the message, as the certificates tabs do."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "The three list templates wrap the active tab's table in an error group with the message, as the certificates tabs do."
+   }
+  },
+  {
+   "id": "VAL-S-057",
+   "journey": "Errors and edge cases",
+   "situation": "The kit's _unchecked value is the only value posted",
+   "preconditions": "Admin user",
+   "steps": "Post a button with only \"_unchecked\"",
+   "expected": "Treated as nothing ticked.",
+   "source": "app/lib/v4/allocation-layer.js:84 cleanSelection",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "observed": "Posting selected-orgs=_unchecked showed the nothing-ticked error for each button.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-058",
+   "journey": "Errors and edge cases",
+   "situation": "Select all ticks every row in the tab",
+   "preconditions": "Admin user",
+   "steps": "Tick Select all on Unassigned",
+   "expected": "Every row in the tab is ticked, including rows on other pages.",
+   "source": "app/assets/javascripts/application.js select-all",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "observed": "Select all ticked 32 rows on registration Unassigned, 17 on packaging data, 30 on approved people Assigned to team.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-059",
+   "journey": "Allocated by producer",
+   "situation": "Packaging data H2 is assigned on its own; H1 follows the registration",
+   "preconditions": "Producer with an active registration and packaging data",
+   "steps": "Assign the registration; then assign packaging data on its own",
+   "expected": "January to June (H1) packaging data moves with the registration. July to December (H2) does not: the admin user assigns it separately. Either can be unassigned and assigned again by hand if it was missed or needs to change.",
+   "source": "app/routes/v4/cdp-migration.js:531 pdAllocation familyKeyOf (H2 keyed apart); team decision 3 Nov 2026",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
+   "lenses": [
+    "rules",
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
+   "observed": "Assigning a registration to the admin user moved its producer's H1 packaging data to Assigned to me and left its H2 packaging data in Unassigned. Packaging data can still be unassigned and assigned on its own.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "medium",
+    "gap": "Assigning registration moves the producer's packaging data with it, but assigning packaging data on its own does not move the registration, so one producer can be held by two people.",
+    "source": "app/routes/v4/cdp-migration.js:490 (registration carries to packaging), app/routes/v4/cdp-migration.js:508-531 (no carry back)",
+    "suggestedFix": "Either carry a packaging data assignment back to registration, or take allocation off the packaging data list and let it follow registration only.",
+    "question": "Can the admin user assign packaging data separately from its registration, or should packaging data always follow whoever holds the registration?"
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Team decision: H1 goes with the registration, H2 is assigned on its own. H2 rows are keyed apart from the registration."
+   }
+  },
+  {
+   "id": "VAL-S-060",
+   "journey": "Basic user list",
+   "situation": "Basic user's To action lists same-date cases A to Z",
+   "preconditions": "Basic user",
+   "steps": "Open packaging data To action",
+   "expected": "Oldest first; cases on the same date by organisation name, A to Z.",
+   "source": "app/routes/v4/cdp-migration.js:183 toActionTab reverses the newest-first sort",
+   "sourceKind": "inferred",
+   "exampleUrl": "/v4/packaging-data/index?persona=basic-user",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/packaging-data/index?persona=basic-user",
+   "observed": "Same-date cases list A to Z: \"Be Modern Limited\" before \"Belmont Packaging\" (27 August 2026).",
+   "gap": null,
+   "resolvedGap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "Reversing the newest-first sort also reverses the A to Z tie-break, so same-date cases list Z to A.",
+    "source": "app/routes/v4/cdp-migration.js:183",
+    "suggestedFix": "Sort To action oldest first with its own A to Z tie-break rather than reversing."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "To action sorts oldest first with its own A to Z tie-break."
+   }
+  },
+  {
+   "id": "VAL-S-061",
+   "journey": "Basic user list",
+   "situation": "Basic user's registration Completed shows Re-submission status",
+   "preconditions": "Basic user",
+   "steps": "Open registration Completed",
+   "expected": "The same Re-submission status column as the admin user's Completed.",
+   "source": "app/views/v4/registration/includes/submissions-tabs.njk:64 (kind completed only)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "observed": "The basic user's registration Completed has the Re-submission status column.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "Only the admin user's Completed shows Re-submission status.",
+    "source": "app/views/v4/registration/includes/submissions-tabs.njk:64",
+    "suggestedFix": "Show the column on the basic user's Completed as well, if they need to follow up refusals.",
+    "question": "Should the basic user's registration Completed tab also show Re-submission status?"
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Team decision, 3 Nov 2026: the column shows on both Completed tabs."
+   }
+  }
+ ]
+}

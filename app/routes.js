@@ -864,6 +864,8 @@ const DOCS_TOPIC_GROUPS = [
           'basic-user-allocation-sitemap',
           'v4-csoc-allocation-scenarios-and-gaps',
           'v4-csoc-allocation-build-readiness',
+          'v4-allocation-lists-scenarios-and-gaps',
+          'v4-allocation-lists-build-readiness',
           'COC_TRACKER_TEMPLATE'
         ],
         // Docs about one journey that live in cdp-across-journeys, filed

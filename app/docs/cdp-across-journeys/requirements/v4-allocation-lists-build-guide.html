@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Allocation lists: build guide</title>
+  <meta name="description" content="Allocation on the registration, packaging data and approved people lists: what changes from production, what each part must do, the scenarios to cover and the front-end code.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-11-03">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    /* Screenshot frame: the image on white inside a light grey keyline, caption below */
+    .shot { margin: 30px 0 40px; }
+    .shot img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 20px; background: #fff; border: 1px solid #b1b4b6; }
+    .shot figcaption { margin-top: 10px; font-size: 16px; color: #505a5f; }
+    .compare .shot { margin: 0; }
+    .compare td { vertical-align: top; width: 50%; }
+    .compare th { width: 50%; }
+
+    /* Table header rows: light grey band */
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+
+    /* Bullet lists that carry tags: room between the tags */
+    .govuk-list li:has(.govuk-tag) { margin-bottom: 15px; }
+
+    /* Code blocks in the Code section */
+    .app-code { margin: 0; padding: 15px; overflow-x: auto; background: #f3f2f1; border: 1px solid #b1b4b6; font-size: 14px; line-height: 1.5; }
+    .app-doc code, .app-doc code * { font-family: monospace; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+        <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#tabs">Split each list by who holds the work</a></li>
+              <li class="moj-side-navigation__item"><a href="#assign">Assign submissions from the list</a></li>
+              <li class="moj-side-navigation__item"><a href="#producer">Keep a producer's work with one person</a></li>
+              <li class="moj-side-navigation__item"><a href="#basic">Show basic users their own work</a></li>
+              <li class="moj-side-navigation__item"><a href="#search">Show who holds each search result</a></li>
+              <li class="moj-side-navigation__item"><a href="#code">Code</a></li>
+              <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Registration, packaging data and approved people</span>
+          <h1 class="govuk-heading-xl">Allocation lists: build guide</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Five changes to the registration, packaging data and approved and delegated people lists. They follow the agreed <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide">certificates allocation</a>.</p>
+            <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split each list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to team, Assigned to me and Completed.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Assign submissions from the list</strong></a><br>The admin user ticks rows and shares them between people in two steps, or takes them, or unassigns them.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#producer"><strong>Keep a producer's work with one person</strong></a><br>A query, a re-submission and the January to June packaging data stay with whoever holds the producer's registration.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#basic"><strong>Show basic users their own work</strong></a><br>A basic user sees only their assigned and decided work.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#search"><strong>Show who holds each search result</strong></a><br>The admin user's search shows Assigned to. A basic user's search finds only their own cases.</li>
+            </ol>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Changes required</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Existing</th><th scope="col" class="govuk-table__header">Proposed</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">One list of every submission, filtered by status</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to team, Assigned to me, Completed. Basic user: To action, Completed</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Select rows, select Assign, set how many each person gets, check and confirm. Assign to me and Unassign as well</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Nothing says who is working on a submission, or who decided it</td><td class="govuk-table__cell">An "Assigned to" column. On Completed it names whoever decided the submission</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A registration query sits under its own "Queried" filter</td><td class="govuk-table__cell">Queried is still work: it stays with whoever holds it, tagged "Queried"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Everyone sees and searches every submission</td><td class="govuk-table__cell">A basic user sees and searches their own work only</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="tabs">
+            <h2 class="govuk-heading-l">1. Split each list by who holds the work</h2>
+            <table class="govuk-table compare">
+              <caption class="govuk-table__caption govuk-visually-hidden">Registration list: before and after</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Existing</th>
+                  <th scope="col" class="govuk-table__header">Proposed</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/live-registration.png" alt="Production registration list: one table of submissions with a Submission status column, filtered by checkboxes above it">
+                <figcaption>One list, filtered by status.</figcaption>
+              </figure></td>
+                  <td class="govuk-table__cell"><figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-unassigned.png" alt="Prototype admin list with four tabs, Unassigned, Assigned to team, Assigned to me and Completed. Unassigned is open, with Assign and Assign to me buttons and a checkbox on each row">
+                <figcaption>Tabs by who holds the work.</figcaption>
+              </figure></td>
+                </tr>
+              </tbody>
+            </table>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-team.png" alt="Assigned to team tab: each row names the basic user who holds it, with an Unassign button">
+                <figcaption>Assigned to team: Unassign only.</figcaption>
+              </figure>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-completed.png" alt="Completed tab on registration: Granted and Accepted rows with Re-submission status and the name of whoever decided each">
+                <figcaption>Completed: read-only.</figcaption>
+              </figure>
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Show the admin user four tabs with counts, opening on Unassigned.</li>
+              <li>Put active work (Pending, and Queried on registration) in the first three tabs, by who holds it.</li>
+              <li>Unassigned offers Assign and Assign to me. Assigned to team and Assigned to me offer Unassign only. Completed has no checkboxes or buttons.</li>
+              <li>Show Submission status on every tab, and Assigned to on every tab but Assigned to me.</li>
+              <li>On Completed, Assigned to names whoever decided the submission.</li>
+              <li>Registration's Completed holds Granted, Refused and Cancelled, and decided re-submissions, with a Re-submission status column.</li>
+              <li>Keep each list's own columns: registration's reference and relevant year, packaging data's submission period, approved people's applications and application type.</li>
+              <li>Download report (CSV) stays on registration and packaging data, for the admin user only.</li>
+            </ul>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-approved-completed.png" alt="Approved people Completed tab with two Accepted requests and one Rejected request, each naming who decided it">
+                <figcaption>Approved people: Accepted and Rejected requests.</figcaption>
+              </figure>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Scenarios for the tabs</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What the list shows</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">A pending submission nobody holds</td><td class="govuk-table__cell">Unassigned, "Unassigned" in Assigned to</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A pending or queried submission a basic user holds</td><td class="govuk-table__cell">Assigned to team, with their name</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A submission the admin user holds</td><td class="govuk-table__cell">Assigned to me, with no Assigned to column</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A queried registration whose holder was unassigned</td><td class="govuk-table__cell">Unassigned, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong>, and it can be assigned like a pending one</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A decided submission</td><td class="govuk-table__cell">Completed, tagged with the decision, naming whoever decided it</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A refused or cancelled registration whose producer has re-submitted</td><td class="govuk-table__cell">Completed, with the re-submission's status in Re-submission status</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A tab with nothing in it</td><td class="govuk-table__cell">Empty text, for example "You have no submissions assigned to you.", with no table or buttons</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">An old link to a status tab (?tab=pending)</td><td class="govuk-table__cell">Unassigned</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">More than 50 rows</td><td class="govuk-table__cell">50 a page, with pagination</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="assign">
+            <h2 class="govuk-heading-l">2. Assign submissions from the list</h2>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-bulk-1.png" alt="Assign pending submissions page: 0 of 3 left to assign, a To assign box per team member with their workload">
+                <figcaption>Step 1: how many each person gets.</figcaption>
+              </figure>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-bulk-2.png" alt="Review what you are assigning: each team member with the number being assigned, a Change link and a Confirm button">
+                <figcaption>Step 2: check and confirm.</figcaption>
+              </figure>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-banner.png" alt="Success banner: 3 submissions assigned">
+                <figcaption>Back on Assigned to team.</figcaption>
+              </figure>
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Assign on Unassigned takes only the ticked rows into bulk assign.</li>
+              <li>Bulk assign checks each count is a whole number of 0 or more, that at least one is assigned, and that the total is no more than the rows ticked.</li>
+              <li>Confirm lands on Assigned to team with "N submissions assigned".</li>
+              <li>Assign to me moves the ticked rows to Assigned to me. Unassign returns them to Unassigned. Each lands back on the tab it came from with its banner.</li>
+              <li>Nothing ticked shows an error summary and the same message next to the checkboxes.</li>
+              <li>Only the admin user can assign, assign to themselves or unassign. A basic user who reaches any of these goes back to their own list.</li>
+              <li>Going back to the list clears an abandoned selection.</li>
+            </ul>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-error.png" alt="Registration list with an error summary, Select a submission to assign to a basic user, and the same message beside the checkboxes on the Unassigned tab">
+                <figcaption>Nothing ticked.</figcaption>
+              </figure>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Scenarios for assigning</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What happens</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">Assign with nothing ticked</td><td class="govuk-table__cell">"Select a submission to assign to a basic user"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me with nothing ticked</td><td class="govuk-table__cell">"Select a submission to assign to you"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Unassign with nothing ticked</td><td class="govuk-table__cell">"Select a submission to unassign"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A count that is not a whole number</td><td class="govuk-table__cell">"Enter a whole number of 0 or more for Sarah Sheridan"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Every count is 0</td><td class="govuk-table__cell">"Assign at least one submission to a basic user"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">More than the rows ticked</td><td class="govuk-table__cell">"You can only assign 2 submissions total"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me on a row someone else holds (an out-of-date page)</td><td class="govuk-table__cell">"You must unassign a submission before you can assign it to yourself"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Assign on a row someone holds (an out-of-date page)</td><td class="govuk-table__cell">"This submission is already assigned."</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Unassign on a row nobody holds (an out-of-date page)</td><td class="govuk-table__cell">"This submission is already unassigned"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Confirm pressed again after Back</td><td class="govuk-table__cell">Nothing more is assigned; back to the list</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="producer">
+            <h2 class="govuk-heading-l">3. Keep a producer's work with one person</h2>
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Allocate registration by producer: assigning or unassigning one of a producer's registrations moves all of them.</li>
+              <li>A query or a re-submission arrives with whoever holds the producer.</li>
+              <li>January to June packaging data goes with the producer's registration when the registration is assigned or unassigned.</li>
+              <li>July to December packaging data is assigned on its own. A producer's original and re-submission stay with one person.</li>
+              <li>The admin user can still unassign packaging data from either half and assign it by hand, if it was missed or needs to change.</li>
+              <li>A cancelled registration is not moved with its producer.</li>
+            </ul>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Scenarios for producer-level allocation</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What happens</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">A re-submission arrives for a producer Sarah Sheridan holds</td><td class="govuk-table__cell">It arrives in Assigned to team with Sarah Sheridan</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns a registration to themselves</td><td class="govuk-table__cell">The producer's January to June packaging data moves to their Assigned to me too</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns a registration</td><td class="govuk-table__cell">The producer's July to December packaging data stays where it is</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">The admin user unassigns packaging data and assigns it to someone else</td><td class="govuk-table__cell">Allowed; the registration stays with its holder</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="basic">
+            <h2 class="govuk-heading-l">4. Show basic users their own work</h2>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-basic.png" alt="Basic user registration list with two tabs, To action and Completed. To action lists their own submissions oldest first, with Submission status and no checkboxes">
+                <figcaption>Basic user: their own work, oldest first.</figcaption>
+              </figure>
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Show two tabs: To action (their active work, oldest first, same-date cases A to Z) and Completed (what they decided).</li>
+              <li>No checkboxes, allocation buttons, Assigned to column or Download report (CSV).</li>
+              <li>Registration's Completed shows Re-submission status, as the admin user's does.</li>
+              <li>A basic user can open and decide any submission by its address. The decision is recorded against them and shows in their Completed.</li>
+            </ul>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Scenarios for the basic user</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What the basic user sees</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns them a submission</td><td class="govuk-table__cell">It appears in To action</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">They query a registration</td><td class="govuk-table__cell">It stays in To action, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">They refuse, grant, accept or reject a submission</td><td class="govuk-table__cell">It moves to Completed</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Someone else decides a submission the basic user held</td><td class="govuk-table__cell">It leaves To action and is not in their Completed</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Nothing assigned</td><td class="govuk-table__cell">"You have no submissions to action."</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="search">
+            <h2 class="govuk-heading-l">5. Show who holds each search result</h2>
+            <figure class="shot">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-search.png" alt="Admin user search results for Amberdale with an Assigned to column and no allocation buttons">
+                <figcaption>Admin user search: Assigned to, no actions.</figcaption>
+              </figure>
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The admin user's registration and packaging data search results add an Assigned to column, with no allocation actions.</li>
+              <li>A basic user's search finds only submissions they hold or decided. On approved people, only the organisations of their own requests.</li>
+              <li>Approved people's search finds organisations and opens the organisation page, as now.</li>
+            </ul>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="code">
+            <h2 class="govuk-heading-l">Code</h2>
+            <p class="govuk-body">Code for the waste-packaging-regulators-fe repository, at commit <code>c387b78</code>, from the prototype on 3 November 2026. The repository has only the certificates journey, so these lists are new pages there. They reuse the allocation built for certificates (see the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide#code">CSoC allocation build guide</a>), lifted into shared components. The copy is the prototype's, word for word.</p>
+            <h3 class="govuk-heading-m">1. Split each list by who holds the work</h3>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/common/components/allocation-tab-panel/macro.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Shared by registration, packaging data, approved people and certificates.
+   Lifted from certificates&#x27; partials/tab-panel.njk with the noun and the
+   rows passed in, so every list allocates the same way. #}
+{% macro appAllocationTabPanel(params) %}
+  {%- include &quot;./template.njk&quot; -%}
+{% endmacro %}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/common/components/allocation-tab-panel/template.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;govuk/components/button/macro.njk&quot; import govukButton %}
+{% from &quot;csrf-field/macro.njk&quot; import appCsrfField %}
+
+{# params: activeTab, items, errors, routePrefix, subNavParam, subNavValue,
+   noun (&#x27;submissions&#x27; | &#x27;applications&#x27;), headHtml, rowsHtml, i18n, locale.
+   Which buttons a tab offers:
+     unassigned   Assign, Assign to me
+     team         Unassign
+     mine         Unassign
+     completed    none, and no checkbox column #}
+{% set tab = params.activeTab %}
+&lt;form method=&quot;post&quot; action=&quot;{{ localeUrl(params.routePrefix ~ &#x27;/assign&#x27;) }}&quot; novalidate&gt;
+  {{ appCsrfField(CSRFToken) }}
+  {% if params.subNavParam %}&lt;input type=&quot;hidden&quot; name=&quot;{{ params.subNavParam }}&quot; value=&quot;{{ params.subNavValue }}&quot;&gt;{% endif %}
+  &lt;input type=&quot;hidden&quot; name=&quot;tab&quot; value=&quot;{{ tab }}&quot;&gt;
+
+  {% if params.errors.selection %}
+    &lt;div class=&quot;govuk-form-group govuk-form-group--error&quot;&gt;
+      &lt;p class=&quot;govuk-error-message&quot; id=&quot;{{ tab }}-selection-error&quot;&gt;
+        &lt;span class=&quot;govuk-visually-hidden&quot;&gt;{{ t(params.locale, &#x27;common.errorPrefix&#x27;) }}&lt;/span&gt; {{ params.errors.selection.text }}
+      &lt;/p&gt;
+  {% endif %}
+
+  {% if params.items.length and tab != &#x27;completed&#x27; %}
+    {% set object = params.i18n.t(&#x27;allocation.buttons.object.&#x27; ~ params.noun ~ &#x27;.&#x27; ~ tab) %}
+    &lt;div class=&quot;govuk-button-group govuk-!-margin-bottom-4&quot;&gt;
+      {% if tab == &#x27;unassigned&#x27; %}
+        {{ govukButton({ html: params.i18n.t(&#x27;allocation.buttons.assign&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ object ~ &#x27;&lt;/span&gt;&#x27;, name: &quot;action&quot;, value: &quot;assign&quot;, preventDoubleClick: true }) }}
+        {{ govukButton({ html: params.i18n.t(&#x27;allocation.buttons.assign&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ object ~ &#x27;&lt;/span&gt; &#x27; ~ params.i18n.t(&#x27;allocation.buttons.toMe&#x27;), name: &quot;action&quot;, value: &quot;assign-to-me&quot;, classes: &quot;govuk-button--secondary&quot;, preventDoubleClick: true }) }}
+      {% else %}
+        {{ govukButton({ html: params.i18n.t(&#x27;allocation.buttons.unassign&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ object ~ &#x27;&lt;/span&gt;&#x27;, name: &quot;action&quot;, value: &quot;unassign&quot;, classes: &quot;govuk-button--secondary&quot;, preventDoubleClick: true }) }}
+      {% endif %}
+    &lt;/div&gt;
+  {% endif %}
+
+  {% if params.items.length %}
+    &lt;table class=&quot;govuk-table app-compact-table&quot;&gt;
+      &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot;&gt;{{ params.i18n.t(&#x27;allocation.captions.&#x27; ~ params.noun ~ &#x27;.&#x27; ~ tab) }}&lt;/caption&gt;
+      &lt;thead class=&quot;govuk-table__head&quot;&gt;&lt;tr class=&quot;govuk-table__row&quot;&gt;
+        {% if tab != &#x27;completed&#x27; %}
+          &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;
+            &lt;div class=&quot;govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox&quot;&gt;
+              &lt;input type=&quot;checkbox&quot; class=&quot;govuk-checkboxes__input&quot; id=&quot;select-all-{{ tab }}&quot;{% if params.errors.selection %} aria-describedby=&quot;{{ tab }}-selection-error&quot;{% endif %}&gt;
+              &lt;label class=&quot;govuk-label govuk-checkboxes__label&quot; for=&quot;select-all-{{ tab }}&quot;&gt;&lt;span class=&quot;govuk-visually-hidden&quot;&gt;{{ params.i18n.t(&#x27;allocation.buttons.selectAll&#x27;) }}&lt;/span&gt;&lt;/label&gt;
+            &lt;/div&gt;
+          &lt;/th&gt;
+        {% endif %}
+        {{ params.headHtml | safe }}
+      &lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody class=&quot;govuk-table__body&quot;&gt;{{ params.rowsHtml | safe }}&lt;/tbody&gt;
+    &lt;/table&gt;
+  {% else %}
+    &lt;p class=&quot;govuk-body&quot;&gt;{{ params.i18n.t(&#x27;allocation.empty.&#x27; ~ params.noun ~ &#x27;.&#x27; ~ tab) }}&lt;/p&gt;
+  {% endif %}
+
+  {% if params.errors.selection %}&lt;/div&gt;{% endif %}
+&lt;/form&gt;</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/registrations/partials/head.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Registration columns. Submission status on every tab; Assigned to on all
+   but Assigned to me; Re-submission status on Completed (both personas). #}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationName&#x27;, columnLabel: t(locale, &#x27;registrations.columns.organisationName&#x27;), locale: locale, i18n: i18n }) }}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationId&#x27;, columnLabel: t(locale, &#x27;registrations.columns.organisationId&#x27;), locale: locale, i18n: i18n }) }}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;ReferenceNumber&#x27;, columnLabel: t(locale, &#x27;registrations.columns.referenceNumber&#x27;), locale: locale, i18n: i18n }) }}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;registrations.columns.dateSubmitted&#x27;), defaultDirection: (&#x27;asc&#x27; if activeTab == &#x27;to-action&#x27; else &#x27;desc&#x27;), locale: locale, i18n: i18n }) }}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;RelevantYear&#x27;, columnLabel: t(locale, &#x27;registrations.columns.relevantYear&#x27;), locale: locale, i18n: i18n }) }}
+{% if activeTab == &#x27;completed&#x27; %}
+  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;ResubmissionStatus&#x27;, columnLabel: t(locale, &#x27;registrations.columns.resubmissionStatus&#x27;), locale: locale, i18n: i18n }) }}
+{% endif %}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionType&#x27;, columnLabel: t(locale, &#x27;registrations.columns.submissionType&#x27;), locale: locale, i18n: i18n }) }}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionStatus&#x27;, columnLabel: t(locale, &#x27;registrations.columns.submissionStatus&#x27;), locale: locale, i18n: i18n }) }}
+{% if isAdmin and activeTab != &#x27;mine&#x27; %}
+  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, &#x27;allocation.columns.assignedTo&#x27;), locale: locale, i18n: i18n }) }}
+{% endif %}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/registrations/partials/rows.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;organisation-link/macro.njk&quot; import appOrganisationLink %}
+{% from &quot;submission-status-tag/macro.njk&quot; import appSubmissionStatusTag %}
+
+{% for item in items %}
+  &lt;tr class=&quot;govuk-table__row&quot;&gt;
+    {% if isAdmin and activeTab != &#x27;completed&#x27; %}
+      &lt;td class=&quot;govuk-table__cell&quot;&gt;
+        &lt;div class=&quot;govuk-checkboxes__item govuk-checkboxes--small&quot;&gt;
+          &lt;input class=&quot;govuk-checkboxes__input&quot; type=&quot;checkbox&quot; name=&quot;selected&quot; id=&quot;select-{{ item.submissionId }}&quot; value=&quot;{{ item.submissionId }}&quot;&gt;
+          &lt;label class=&quot;govuk-label govuk-checkboxes__label&quot; for=&quot;select-{{ item.submissionId }}&quot;&gt;
+            &lt;span class=&quot;govuk-visually-hidden&quot;&gt;{{ i18n.t(&#x27;allocation.buttons.selectRow&#x27;, { organisationName: item.organisationName }) }}&lt;/span&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+      &lt;/td&gt;
+    {% endif %}
+    {{ appOrganisationLink({ name: item.organisationName, href: localeUrl(routePrefix ~ &#x27;/&#x27; ~ item.submissionId) }) }}
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.organisationId }}&lt;/td&gt;
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.referenceNumber }}&lt;/td&gt;
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.dateSubmitted | formatDate }}&lt;/td&gt;
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.relevantYear }}&lt;/td&gt;
+    {% if activeTab == &#x27;completed&#x27; %}
+      &lt;td class=&quot;govuk-table__cell&quot;&gt;{% if item.resubmissionStatus %}{{ appSubmissionStatusTag({ status: item.resubmissionStatus, locale: locale }) }}{% endif %}&lt;/td&gt;
+    {% endif %}
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ t(locale, &#x27;registrations.submissionType.&#x27; ~ item.submissionType) }}&lt;/td&gt;
+    &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ appSubmissionStatusTag({ status: item.submissionStatus, locale: locale }) }}&lt;/td&gt;
+    {% if isAdmin and activeTab != &#x27;mine&#x27; %}
+      &lt;td class=&quot;govuk-table__cell&quot;&gt;
+        {%- if item.assignedToName %}{{ item.assignedToName }}
+        {%- else %}&lt;span class=&quot;govuk-hint govuk-!-margin-bottom-0&quot;&gt;{{ t(locale, &#x27;allocation.unassigned&#x27;) }}&lt;/span&gt;{% endif %}
+      &lt;/td&gt;
+    {% endif %}
+  &lt;/tr&gt;
+{% endfor %}</code></pre></div>
+            </details>
+            <p class="govuk-body">Packaging data and approved people follow the same shape with their own columns: Organisation type (direct producers only), Date submitted and Submission period for packaging data; Organisation, Date submitted, Applications and Application type for approved people.</p>
+            <h3 class="govuk-heading-m">2. Assign submissions from the list</h3>
+            <p class="govuk-body">Use certificates' <code>assign/index.njk</code> and <code>assign/review.njk</code> from the CSoC allocation build guide, moved to a shared route that takes the section's <code>routePrefix</code> and sub-navigation value. The assign POST checks the user is an admin user and drops ids the section does not have.</p>
+            <h3 class="govuk-heading-m">4. Show basic users their own work</h3>
+            <p class="govuk-body">The basic user's list uses the same component and rows with <code>isAdmin: false</code> and two tabs, <code>to-action</code> and <code>completed</code>, as on certificates.</p>
+            <h3 class="govuk-heading-m">5. Show who holds each search result</h3>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/registrations/partials/search-results.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Admin user: add Assigned to after Submission status. No allocation
+   actions. A basic user&#x27;s results are their own cases only (controller). #}
+{% if isAdmin %}
+  &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;{{ t(locale, &#x27;allocation.columns.assignedTo&#x27;) }}&lt;/th&gt;
+{% endif %}
+
+{# in each result row #}
+{% if isAdmin %}
+  &lt;td class=&quot;govuk-table__cell&quot;&gt;
+    {%- if result.assignedToName %}{{ result.assignedToName }}
+    {%- else %}&lt;span class=&quot;govuk-hint govuk-!-margin-bottom-0&quot;&gt;{{ t(locale, &#x27;allocation.unassigned&#x27;) }}&lt;/span&gt;{% endif %}
+  &lt;/td&gt;
+{% endif %}</code></pre></div>
+            </details>
+            <h3 class="govuk-heading-m">Copy and view model</h3>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json and cy.json</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// allocation — new shared namespace. Move certificatesOfCompliance.list&#x27;s
+// allocation keys here so every list reads the same copy, and add the
+// &quot;applications&quot; wording approved people use.
+&quot;allocation&quot;: {
+  &quot;unassigned&quot;: &quot;Unassigned&quot;,
+  &quot;columns&quot;: { &quot;assignedTo&quot;: &quot;Assigned to&quot;, &quot;submissionStatus&quot;: &quot;Submission status&quot; },
+  &quot;tabs&quot;: {
+    &quot;unassigned&quot;: &quot;Unassigned ({{count}})&quot;,
+    &quot;team&quot;: &quot;Assigned to team ({{count}})&quot;,
+    &quot;mine&quot;: &quot;Assigned to me ({{count}})&quot;,
+    &quot;completed&quot;: &quot;Completed ({{count}})&quot;,
+    &quot;toAction&quot;: &quot;To action ({{count}})&quot;
+  },
+  &quot;summary&quot;: {
+    &quot;submissions&quot;: {
+      &quot;unassigned_one&quot;: &quot;unassigned submission&quot;, &quot;unassigned_other&quot;: &quot;unassigned submissions&quot;,
+      &quot;team_one&quot;: &quot;submission assigned to the team&quot;, &quot;team_other&quot;: &quot;submissions assigned to the team&quot;,
+      &quot;mine&quot;: &quot;assigned to you&quot;,
+      &quot;completed_one&quot;: &quot;completed submission&quot;, &quot;completed_other&quot;: &quot;completed submissions&quot;,
+      &quot;toAction_one&quot;: &quot;submission to action&quot;, &quot;toAction_other&quot;: &quot;submissions to action&quot;
+    },
+    &quot;applications&quot;: {
+      &quot;unassigned_one&quot;: &quot;unassigned application&quot;, &quot;unassigned_other&quot;: &quot;unassigned applications&quot;,
+      &quot;team_one&quot;: &quot;application assigned to the team&quot;, &quot;team_other&quot;: &quot;applications assigned to the team&quot;,
+      &quot;mine&quot;: &quot;assigned to you&quot;,
+      &quot;completed_one&quot;: &quot;completed application&quot;, &quot;completed_other&quot;: &quot;completed applications&quot;,
+      &quot;toAction_one&quot;: &quot;submission to action&quot;, &quot;toAction_other&quot;: &quot;submissions to action&quot;
+    }
+  },
+  &quot;captions&quot;: {
+    &quot;submissions&quot;: { &quot;unassigned&quot;: &quot;Unassigned submissions&quot;, &quot;team&quot;: &quot;Submissions assigned to the team&quot;, &quot;mine&quot;: &quot;Assigned to you&quot;, &quot;completed&quot;: &quot;Completed submissions&quot;, &quot;toAction&quot;: &quot;Active submissions&quot; },
+    &quot;applications&quot;: { &quot;unassigned&quot;: &quot;Unassigned applications&quot;, &quot;team&quot;: &quot;Applications assigned to the team&quot;, &quot;mine&quot;: &quot;Assigned to you&quot;, &quot;completed&quot;: &quot;Completed applications&quot;, &quot;toAction&quot;: &quot;Active submissions&quot; }
+  },
+  &quot;empty&quot;: {
+    &quot;submissions&quot;: { &quot;unassigned&quot;: &quot;No unassigned submissions.&quot;, &quot;team&quot;: &quot;No submissions assigned to the team.&quot;, &quot;mine&quot;: &quot;You have no submissions assigned to you.&quot;, &quot;completed&quot;: &quot;No completed submissions.&quot;, &quot;toAction&quot;: &quot;You have no submissions to action.&quot; },
+    &quot;applications&quot;: { &quot;unassigned&quot;: &quot;No unassigned applications.&quot;, &quot;team&quot;: &quot;No applications assigned to the team.&quot;, &quot;mine&quot;: &quot;You have no applications assigned to you.&quot;, &quot;completed&quot;: &quot;No completed applications.&quot;, &quot;toAction&quot;: &quot;You have no submissions to action.&quot; }
+  },
+  &quot;buttons&quot;: {
+    &quot;assign&quot;: &quot;Assign&quot;, &quot;toMe&quot;: &quot;to me&quot;, &quot;unassign&quot;: &quot;Unassign&quot;,
+    &quot;selectAll&quot;: &quot;Select all&quot;, &quot;selectRow&quot;: &quot;Select {{organisationName}}&quot;,
+    &quot;object&quot;: {
+      &quot;submissions&quot;: { &quot;unassigned&quot;: &quot;selected unassigned submissions&quot;, &quot;team&quot;: &quot;selected submissions assigned to the team&quot;, &quot;mine&quot;: &quot;selected submissions assigned to you&quot; },
+      &quot;applications&quot;: { &quot;unassigned&quot;: &quot;selected unassigned applications&quot;, &quot;team&quot;: &quot;selected applications assigned to the team&quot;, &quot;mine&quot;: &quot;selected applications assigned to you&quot; }
+    }
+  }
+  // errors, banners, bulkAssign and bulkAssignReview: as
+  // certificatesOfCompliance.list.allocationErrors / allocationBanners and
+  // certificatesOfCompliance.bulkAssign / bulkAssignReview in the CSoC
+  // allocation build guide, word for word.
+}
+
+// registrations.columns — add
+&quot;resubmissionStatus&quot;: &quot;Re-submission status&quot;
+
+// cy.json: the same keys, each &quot;[Welsh translation needed]&quot;</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>View model the templates read</code> (sample)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>// registration list, admin user, Completed tab
+{
+  isAdmin: true,
+  subNavParam: &#x27;producer-type&#x27;,
+  subNavValue: &#x27;large-producer&#x27;,
+  activeTab: &#x27;completed&#x27;,
+  tabs: [
+    { id: &#x27;unassigned&#x27;, key: &#x27;unassigned&#x27;, count: 32 },
+    { id: &#x27;team&#x27;, key: &#x27;team&#x27;, count: 31 },
+    { id: &#x27;mine&#x27;, key: &#x27;mine&#x27;, count: 0 },
+    { id: &#x27;completed&#x27;, key: &#x27;completed&#x27;, count: 323 }
+  ],
+  noun: &#x27;submissions&#x27;,
+  items: [
+    {
+      submissionId: &#x27;R25EP1718192021&#x27;,
+      organisationName: &#x27;Amberdale Manufacturing Limited&#x27;,
+      organisationId: &#x27;171819&#x27;,
+      referenceNumber: &#x27;R25EP1718192021&#x27;,
+      dateSubmitted: &#x27;2026-09-01&#x27;,
+      relevantYear: 2026,
+      submissionType: &#x27;firstSubmission&#x27;,
+      submissionStatus: &#x27;Granted&#x27;,
+      resubmissionStatus: &#x27;Pending&#x27;,
+      assignedToName: &#x27;James Cooper&#x27;   // on Completed: whoever decided it
+    }
+  ],
+  errors: null,         // or { selection: { text }, summary: [{ text, href: &#x27;#select-all-unassigned&#x27; }] }
+  successBanner: null   // or { text: &#x27;3 submissions assigned&#x27; }
+}
+
+// packaging data list row
+{ submissionId: &#x27;pd-900113-2025-h1&#x27;, organisationName: &#x27;Nutrabolt Distribution United Kingdom Limited&#x27;, organisationId: &#x27;900113&#x27;,
+  organisationType: &#x27;Large producer&#x27;, dateSubmitted: &#x27;2026-09-15&#x27;, submissionPeriod: &#x27;January to June 2025&#x27;,
+  submissionType: &#x27;firstSubmission&#x27;, submissionStatus: &#x27;Pending&#x27;, assignedToName: null }
+
+// approved people list row
+{ submissionId: &#x27;del-9120&#x27;, organisationName: &#x27;Target Components Ltd&#x27;, dateSubmitted: &#x27;2026-08-11&#x27;,
+  applications: { multiple: false, types: [&#x27;Delegated person&#x27;] }, applicationType: &#x27;New&#x27;,
+  submissionStatus: &#x27;Pending&#x27;, assignedToName: &#x27;James Cooper&#x27; }</code></pre></div>
+            </details>
+            <p class="govuk-body">Still to build: the list, assign and search routes and controllers for each section, the allocation store (who holds each submission, by producer for registration and January to June packaging data), the sort and paging on the server, and the Welsh translations.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+<section id="try-it">
+            <h2 class="govuk-heading-l">Try it in the prototype</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Example records</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, registration Unassigned</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Crediton Dairy Limited</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A queried registration a basic user holds</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">CURIOUS BREWERY</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Registration Completed with Re-submission status</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=completed">Amberdale Manufacturing Limited</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data Unassigned</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned">Nutrabolt Distribution United Kingdom Limited</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Approved people Unassigned</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned">Approved people list</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A rejected application in Completed</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user&amp;tab=completed">Waste Management &amp; Recycling Solution Limited</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Admin user search with Assigned to</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;reg-search=Amberdale">Search for Amberdale</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Basic user's own work</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Sarah Sheridan's registration list</a></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Production screenshots come from the Regulators' Service; prototype screenshots are from 3 November 2026. Add <code>?persona=admin-user</code> or <code>?persona=basic-user</code> to any page to switch user. Assignments last for the browser session.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

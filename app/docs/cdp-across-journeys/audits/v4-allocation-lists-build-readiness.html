@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Allocation lists build readiness (v4)</title>
+  <meta name="description" content="Whether allocation on the v4 registration, packaging data and approved people lists is ready to hand to engineers, gate by gate.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-11-03">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    .app-doc code, .app-doc code * { font-family: monospace; }
+
+    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; white-space: nowrap; }
+    .status--good { background: #cce2d8; color: #005a30; }
+    .status--warn { background: #fcd7b3; color: #6e3619; }
+    .status--bad { background: #f6d7d2; color: #942514; }
+
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#verdict">Verdict</a></li>
+              <li class="moj-side-navigation__item"><a href="#gates">Gate results</a></li>
+              <li class="moj-side-navigation__item"><a href="#requirements">Requirements trace</a></li>
+              <li class="moj-side-navigation__item"><a href="#gaps">Prioritised gaps</a></li>
+              <li class="moj-side-navigation__item"><a href="#supporting">Supporting coverage</a></li>
+              <li class="moj-side-navigation__item"><a href="#live-fit">Fit to the live front end</a></li>
+              <li class="moj-side-navigation__item"><a href="#decisions">Decisions needed</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Registration, packaging data and approved people</span>
+          <h1 class="govuk-heading-xl">Allocation lists build readiness (v4)</h1>
+
+          <p class="govuk-body">Allocation on the v4 <a class="govuk-link" href="/v4/registration/index?persona=admin-user">registration</a>, <a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user">packaging data</a> and <a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user">approved people</a> lists, for the admin user and the basic user. Since 3 November 2026 they use the certificates tabs: Unassigned, Assigned to team, Assigned to me and Completed. The admin user assigns from the list through bulk assign.</p>
+          <p class="govuk-body">Checked on 3 November 2026, and re-checked the same day after the fixes and decisions below. The allocation panel and Team workload are the future option (<code>?view=future</code>) and were not reviewed. The <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-lists-scenarios-and-gaps">allocation lists scenarios and gaps</a> lists every scenario and its result: all 61 work.</p>
+
+          <section id="verdict">
+            <h2 class="govuk-heading-l">Verdict</h2>
+            <p class="govuk-body-l"><strong>Ready for build.</strong> Every journey works on all three lists for both personas, the counts agree, and no accessibility failure was found at level A or AA. No gaps are open.</p>
+            <p class="govuk-body">Settled by the team on 3 November 2026:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>A queried registration is still work,</strong> held by whoever queried it, tagged Queried (S015).</li>
+              <li><strong>Registration's Completed holds Granted, Refused and Cancelled,</strong> and keeps the Re-submission status column, for the admin user and the basic user (S016, S061).</li>
+              <li><strong>A basic user's search finds only their own cases,</strong> as on certificates (S049).</li>
+              <li><strong>Packaging data January to June follows the registration; July to December is assigned on its own.</strong> Either can be unassigned and assigned again by hand (S059).</li>
+            </ul>
+            <p class="govuk-body">Fixed the same day:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Bulk assign takes unassigned queried registrations as well as pending ones (S024).</li>
+              <li>Bulk assign checks its counts, with the certificates messages (S023).</li>
+              <li>Only the admin user can allocate: a basic user who reaches an allocation route goes back to their list (S052).</li>
+              <li>Ids that are not in the list are ignored (S033).</li>
+              <li>An allocation error shows next to the checkboxes as well as in the error summary (S056).</li>
+              <li>The basic user's To action lists same-date cases A to Z (S060).</li>
+              <li>Example data: five approved people requests start unassigned, and two applications are rejected (S020, S021).</li>
+            </ul>
+          </section>
+
+          <section id="gates">
+            <h2 class="govuk-heading-l">Gate results</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Gate results</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Gate</th>
+                    <th scope="col" class="govuk-table__header">Result</th>
+                    <th scope="col" class="govuk-table__header">Findings</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">1. All functionality working</td>
+                    <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                    <td class="govuk-table__cell">
+                      <ul class="govuk-list govuk-list--bullet">
+                        <li>Every page returns 200. Assign, bulk assign, Assign to me and Unassign work end to end on all three lists. A decision moves the case to Completed with the decider's name.</li>
+                        <li>Unassigned offers Assign and Assign to me; Assigned to team and Assigned to me offer Unassign; Completed offers nothing.</li>
+                        <li>POSTs redirect with the version prefix and strip <code>_unchecked</code>. Allocation routes refuse a basic user (<code>app/lib/v4/allocation-layer.js</code> <code>register</code>).</li>
+                        <li>Reviewed by route-checker and persona-journey-tracer; their findings are fixed or settled above.</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">2. Error and empty states</td>
+                    <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                    <td class="govuk-table__cell">
+                      <ul class="govuk-list govuk-list--bullet">
+                        <li>Nothing ticked: an error summary linking to the tab's select-all, and the message next to the checkboxes.</li>
+                        <li>Bulk assign: per-field and total errors, values kept.</li>
+                        <li>Empty tabs show their own text with no table or buttons. A search with no results says so and offers Clear search.</li>
+                        <li>Every panel is in the page without JavaScript. At 375px there is no horizontal page scroll.</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">3. Requirements and user needs met</td>
+                    <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                    <td class="govuk-table__cell">Every allocation requirement in scope is met; see the trace below. Case notes on approved people, REG-03 and REG-04 are out of scope.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">4. Accessibility (WCAG 2.2 AA)</td>
+                    <td class="govuk-table__cell"><span class="status status--good">Pass</span></td>
+                    <td class="govuk-table__cell">
+                      <ul class="govuk-list govuk-list--bullet">
+                        <li>axe-core found no violations on the admin and basic lists, search results and the error state.</li>
+                        <li>Focus moves to the error summary. Sortable headers carry <code>aria-sort</code>. Each button's accessible name says which rows it acts on. Status tags carry text. Every checkbox has a label.</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="requirements">
+            <h2 class="govuk-heading-l">Requirements trace</h2>
+            <p class="govuk-body">From the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a>, the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log">Option 2.1 requirements log</a> and the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">user needs log</a>.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Requirements trace</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Result</th>
+                    <th scope="col" class="govuk-table__header">Where</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-01, TL-02 (CWM-16)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Unassigned and Assigned to team tabs (S001, S002, S003)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-03 (CWM-05)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Registration and packaging data details; approved people open the organisation page (design option B)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-06, TL-07, TL-09 (CWM-04, CWM-07)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assign through bulk assign (S022, S024)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-08 (CWM-08)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Unassign on Assigned to team and Assigned to me (S029)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-10, TL-12</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Assigned to me and Assign to me (S004, S028)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">CW-01, CW-03 (CWM-21, CWM-13)</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Basic user's To action, oldest first, and Completed (S038, S040)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-04, TL-11, CW-02, CW-04</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Case notes and timestamps in Submission history on registration and packaging data. Approved people have none: left out of v4 on purpose (VERSION.md)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">TL-05</td><td class="govuk-table__cell"><span class="status status--warn">Out of scope</span></td><td class="govuk-table__cell">Team workload is the future option</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">DR-01</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Any caseworker can hold the admin user role</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">REG-01, REG-02, PKG-01</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Allocated by producer; H1 packaging data follows the registration, H2 is assigned on its own (S034 to S037, S059)</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">REG-03, REG-04</td><td class="govuk-table__cell"><span class="status status--warn">Out of scope</span></td><td class="govuk-table__cell">Not started, as the requirements log says</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-12</td><td class="govuk-table__cell"><span class="status status--good">Met</span></td><td class="govuk-table__cell">Every column sorts (S012)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="gaps">
+            <h2 class="govuk-heading-l">Prioritised gaps</h2>
+            <p class="govuk-body">None open. The 11 gaps found on 3 November 2026 are fixed or settled: see the verdict.</p>
+          </section>
+
+          <section id="supporting">
+            <h2 class="govuk-heading-l">Supporting coverage</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Who uses it:</strong> the admin user allocates; a basic user works their queue, can open and decide any case by its address, and never allocates.</li>
+              <li><strong>Content:</strong> tab, summary, caption and empty text follow the certificates list word for word, with "applications" for approved people. The bulk assign errors are the certificates messages. The basic user's approved people tabs still say "submissions", as before this work.</li>
+              <li><strong>Feedback:</strong> every action shows a success banner or an error summary and lands back on the tab it came from; bulk assign lands on Assigned to team.</li>
+              <li><strong>Outputs:</strong> Download report (CSV) on registration and packaging data is the admin user's only, unchanged.</li>
+            </ul>
+          </section>
+
+          <section id="live-fit">
+            <h2 class="govuk-heading-l">Fit to the live front end</h2>
+            <p class="govuk-body">Checked against waste-packaging-regulators-fe at <code>c387b78</code> (33 commits behind its main branch), govuk-frontend 6.3.0, MoJ Frontend 11.1.0. The live repository has only the certificates journey; registration, packaging data and approved people lists are not in it yet. Every finding in the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-allocation-build-readiness#live-fit">certificates review</a> applies here too: tabs, sorting and paging on the server, the live table-cell components, MoJ multi-select once sorting is on the server, <code>appCsrfField</code> and <code>preventDoubleClick</code> on every form, copy in the locale files, and a CSP nonce on the bulk assign counter. The prototype needs no change for these: they are live plumbing, shown in the build guide's code.</p>
+          </section>
+
+          <section id="decisions">
+            <h2 class="govuk-heading-l">Decisions needed</h2>
+            <p class="govuk-body">None. Settled on 3 November 2026: queried registrations are active work; registration's Completed keeps Re-submission status for both personas; a basic user's search covers their own cases; packaging data H1 follows the registration and H2 is assigned on its own.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
