@@ -5,7 +5,7 @@
   "heading": "Approved and delegated people",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's two filters, organisation name and application type, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
-    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data.",
+    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months.",
     "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
   ],
   "summary": {
@@ -30,8 +30,8 @@
       },
       {
         "type": "meets",
-        "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
         "sourceKind": "grounded"
       },
       {
@@ -91,14 +91,7 @@
         "sourceKind": "team-decision"
       }
     ],
-    "missing": [
-      {
-        "type": "missing",
-        "text": "The current service filters the list to approved person or delegated person applications; Option 2.1 has no type filter and says Single or Multiple applications in each row instead.",
-        "source": "Current-service screen 03-applications/01-browse/04-list-filtered-delegated-person; app/routes/v4/cdp-migration.js (list comment: no type filter)",
-        "sourceKind": "grounded"
-      }
-    ],
+    "missing": [],
     "change": [
       {
         "type": "change",
@@ -119,10 +112,10 @@
         "sourceKind": "team-decision"
       },
       {
-        "type": "change",
-        "text": "The organisation search is not limited to the regulator's nation, so it finds organisations another regulator is responsible for.",
-        "source": "RPD regulators' pain points #30; project-v4-regulator-nation-pools (\"Manage organisation search is not filtered\")",
-        "sourceKind": "inferred"
+        "type": "meets",
+        "text": "The organisation search finds only organisations in the regulator's own nation (England for the Environment Agency), and a link to another nation's organisation goes back to the search.",
+        "source": "RPD regulators' pain points #30; Prototype: organisation search limited to the regulator's nation, built 3 November 2026 (app/lib/v4/regulator-nation.js; team decision 3 November 2026)",
+        "sourceKind": "grounded"
       },
       {
         "type": "change",
@@ -171,7 +164,7 @@
         {
           "id": "filter-type",
           "title": "Application type",
-          "note": "Current: tick approved person or delegated person. Option 2.1: no filter; the Application type column says New or Change and Applications says Single or Multiple.",
+          "note": "Current: tick approved person or delegated person. Option 2.1: no filter; the Application type column says New or Change and Applications says Single or Multiple. Not needed: there is no user need to filter by person type (team decision 3 November 2026).",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/current-service--list-delegated-person.png",
             "alt": "The current service's applications list filtered to Application type: Delegated person.",
@@ -183,14 +176,7 @@
             "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
-          "flags": [
-            {
-              "type": "missing",
-              "text": "The current service filters the list to approved person or delegated person applications; Option 2.1 has no type filter and says Single or Multiple applications in each row instead.",
-              "source": "Current-service screen 03-applications/01-browse/04-list-filtered-delegated-person; app/routes/v4/cdp-migration.js (list comment: no type filter)",
-              "sourceKind": "grounded"
-            }
-          ]
+          "flags": []
         }
       ]
     },
@@ -210,7 +196,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and four tabs: Unassigned (5), Assigned to me (0), Assigned to team (25) and Completed (454). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, date submitted, applications (Single or Multiple), application type and submission status.",
+            "alt": "Option 2.1's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and four tabs: Unassigned (5), Assigned to me (0), Assigned to team (25) and Completed (79). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, date submitted, applications (Single or Multiple), application type and submission status.",
             "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -286,19 +272,19 @@
         {
           "id": "admin-completed",
           "title": "Completed tab, admin user",
-          "note": "The current list shows pending applications only. Option 2.1 keeps accepted and rejected requests in one read-only tab.",
+          "note": "The current list shows pending applications only. Option 2.1 keeps accepted and rejected requests in one read-only tab. It keeps the last 12 months.",
           "current": null,
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-completed.png",
-            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation, date submitted, applications, application type, submission status and assigned to, which names who decided each request.",
+            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation, date submitted, applications, application type, submission status and assigned to, which names who decided each request. Under the count a line reads \"Showing applications from the last 12 months. Find historical applications on the organisation details page\", with the last words a link.",
             "url": "/v4/approved-persons/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
-              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
               "sourceKind": "grounded"
             },
             {
@@ -306,6 +292,12 @@
               "text": "A caseworker's Completed holds only what they decided.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
+            },
+            {
+              "type": "change",
+              "text": "The link to historical applications opens the organisation search, and the organisation details page it leads to lists approved and delegated people, not past applications. For now, older decided applications are only found with the list's own search.",
+              "source": "app/views/v4/manage-organisation/organisation-details.njk (no submissions on the page); Prototype: /v4 list search runs over every submission, not just the last 12 months (app/routes/v4/cdp-migration.js)",
+              "sourceKind": "grounded"
             }
           ]
         }

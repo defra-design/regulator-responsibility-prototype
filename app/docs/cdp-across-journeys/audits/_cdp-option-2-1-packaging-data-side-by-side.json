@@ -5,7 +5,7 @@
   "heading": "Manage packaging data submissions",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
-    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data.",
+    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months.",
     "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
@@ -74,8 +74,8 @@
       },
       {
         "type": "meets",
-        "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "text": "Completed holds decided submissions (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
         "sourceKind": "grounded"
       },
       {
@@ -295,7 +295,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-completed-by-status.png",
-            "alt": "Option 2.1's Completed tab on the Direct producers: Large lane, sorted by Submission status, accepted and rejected submissions grouped, paged 50 at a time.",
+            "alt": "Option 2.1's Completed tab on the Direct producers: Large lane, sorted by Submission status, accepted and rejected submissions grouped, paged 50 at a time. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
             "url": "/v4/packaging-data/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
@@ -462,7 +462,7 @@
         {
           "id": "completed-admin",
           "title": "Completed tab, admin user",
-          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Accepted and Rejected submissions in one read-only tab.",
+          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Accepted and Rejected submissions in one read-only tab. It keeps the last 12 months.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-accepted.png",
             "alt": "The current service's Manage packaging data submissions page filtered to Accepted. The Filter options panel has organisation name and ID, organisation type, submission status with Accepted ticked, submission year and submission period. The table lists twenty rows, oldest first, with organisation and type, organisation ID, submission date and time, submission period and a green ACCEPTED status. Pagination runs to 179 pages.",
@@ -470,15 +470,15 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-completed.png",
-            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation name, organisation ID, date submitted, submission period, submission type, submission status and assigned to, which names who decided each submission.",
+            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation name, organisation ID, date submitted, submission period, submission type, submission status and assigned to, which names who decided each submission. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
             "url": "/v4/packaging-data/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
-              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "text": "Completed holds decided submissions (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
               "sourceKind": "grounded"
             },
             {
@@ -486,6 +486,12 @@
               "text": "A caseworker's Completed holds only what they decided.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
+            },
+            {
+              "type": "change",
+              "text": "The link to historical submissions opens the organisation search, and the organisation details page it leads to lists approved and delegated people, not past submissions. For now, older decided submissions are only found with the list's own search.",
+              "source": "app/views/v4/manage-organisation/organisation-details.njk (no submissions on the page); Prototype: /v4 list search runs over every submission, not just the last 12 months (app/routes/v4/cdp-migration.js)",
+              "sourceKind": "grounded"
             }
           ]
         }

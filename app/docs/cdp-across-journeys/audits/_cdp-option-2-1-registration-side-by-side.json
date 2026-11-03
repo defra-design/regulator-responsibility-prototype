@@ -5,7 +5,7 @@
   "heading": "Manage registration submissions",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
-    "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations.",
+    "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months.",
     "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), has a gap the team will explore as a design option first (design exploration), or comes only with the team lead and caseworker roles (future release). In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
@@ -36,8 +36,8 @@
       },
       {
         "type": "meets",
-        "text": "Completed holds every decided submission (Granted, Refused, Cancelled), read-only, with whoever decided each row in Assigned to.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "text": "Completed holds decided submissions (Granted, Refused, Cancelled) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
         "sourceKind": "grounded"
       },
       {
@@ -343,7 +343,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-completed-by-status.png",
-            "alt": "Option 2.1's Completed tab, 323 completed submissions, sorted by Submission status: accepted re-submissions, then a cancelled one, then granted submissions, paged 50 at a time over 7 pages. The table has scrolled sideways to the sorted column.",
+            "alt": "Option 2.1's Completed tab, 323 completed submissions, sorted by Submission status: accepted re-submissions, then a cancelled one, then granted submissions, paged 50 at a time over 7 pages. The table has scrolled sideways to the sorted column. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
             "url": "/v4/registration/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
@@ -552,7 +552,7 @@
         {
           "id": "list-completed",
           "title": "Completed tab, admin user",
-          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Granted, Refused and Cancelled submissions in one read-only tab.",
+          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Granted, Refused and Cancelled submissions in one read-only tab. It keeps the last 12 months.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-granted.png",
             "alt": "The current service's Manage registration submissions page filtered to Granted submissions. The Filter options panel has the Granted submission status box ticked. The table lists twenty rows, newest first, each with a green GRANTED submission status and a blue PENDING resubmission status, with organisation and registration type, organisation ID and reference number, submission date and time and relevant year. Pagination runs to 94 pages.",
@@ -560,15 +560,15 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-completed.png",
-            "alt": "The same page on the Completed tab, showing 323 completed submissions with no tick boxes or buttons. Columns are organisation name, organisation ID, reference number, date submitted, relevant year, re-submission status and submission type, with submission status and assigned to further right. Some rows are re-submissions; some first submissions show a Pending or Accepted re-submission status. Pagination runs to 7 pages.",
+            "alt": "The same page on the Completed tab, showing 323 completed submissions with no tick boxes or buttons. Columns are organisation name, organisation ID, reference number, date submitted, relevant year, re-submission status and submission type, with submission status and assigned to further right. Some rows are re-submissions; some first submissions show a Pending or Accepted re-submission status. Pagination runs to 7 pages. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
             "url": "/v4/registration/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds every decided submission (Granted, Refused, Cancelled), read-only, with whoever decided each row in Assigned to.",
-              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "text": "Completed holds decided submissions (Granted, Refused, Cancelled) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
               "sourceKind": "grounded"
             },
             {
@@ -582,6 +582,12 @@
               "text": "A caseworker's Completed holds only what they decided.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
+            },
+            {
+              "type": "change",
+              "text": "The link to historical submissions opens the organisation search, and the organisation details page it leads to lists approved and delegated people, not past submissions. For now, older decided submissions are only found with the list's own search.",
+              "source": "app/views/v4/manage-organisation/organisation-details.njk (no submissions on the page); Prototype: /v4 list search runs over every submission, not just the last 12 months (app/routes/v4/cdp-migration.js)",
+              "sourceKind": "grounded"
             }
           ]
         }
