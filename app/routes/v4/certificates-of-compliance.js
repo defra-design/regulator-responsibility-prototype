@@ -1563,7 +1563,8 @@ function registerM3AllocationRoutes (router) {
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
-      base: BASE
+      base: BASE,
+      labels: { completedDescription: 'These are completed submissions for the ' + COMPLIANCE_YEAR + ' relevant year.' }
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
