@@ -102,7 +102,8 @@
                 { text: "Organisation name" },
                 { text: "Organisation ID" },
                 { text: "Producer type" },
-                { text: "Submission type" },
+                { text: "Date submitted" },
+                { text: "Submission period" },
                 { text: "Submission status" }
               ] %}
               {% if a21.isAdmin %}
@@ -116,7 +117,8 @@
                   { html: subNameHtml },
                   { text: sub.orgId },
                   { text: sub.laneLabel },
-                  { text: "Re-submission" if sub.isResubmission else "First submission" },
+                  { text: sub.date or '—' },
+                  { text: sub.SubmissionPeriod or '—' },
                   { html: subStatusHtml }
                 ] %}
                 {% if a21.isAdmin %}
