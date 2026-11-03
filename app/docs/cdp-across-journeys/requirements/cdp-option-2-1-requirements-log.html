@@ -62,6 +62,7 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#submission-history">Submission history</a></li>
+              <li class="moj-side-navigation__item"><a href="#allocation">Allocation</a></li>
               <li class="moj-side-navigation__item"><a href="#single-producer-view">Single producer view</a></li>
               <li class="moj-side-navigation__item"><a href="#registration">Registration</a></li>
               <li class="moj-side-navigation__item"><a href="#packaging-data">Packaging data</a></li>
@@ -130,6 +131,41 @@
                     </td>
                     <td class="govuk-table__cell">A producer can re-submit after each decision, so a period can hold several submissions, and caseworkers need to know which one counts.</td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="allocation">
+            <h2 class="govuk-heading-l">Allocation</h2>
+            <p class="govuk-body">Applies to registration, packaging data, certificates of compliance and approved and delegated people.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Allocation open questions</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Question</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">ALC-Q01</td>
+                    <td class="govuk-table__cell">
+                      <strong>Is the Completed tab a record of recent work, or where caseworkers look at historical submissions?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">With allocation, every list has a Completed tab of decided work, with whoever decided it. It only ever grows, so the admin user's Completed tab on registration, packaging data and approved and delegated people now keeps the last 12 months, and links to the organisation details page for historical submissions. The certificates of compliance Completed tab covers one relevant year. The basic user's Completed tab is not limited for now. Team decision, 3 November 2026.</p>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">To work out:</p>
+                      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+                        <li>where historical submissions live: the organisation details page lists approved and delegated people, not submissions, so today older submissions are only found with each list's own search (see <a class="govuk-link" href="#submission-history">SUB-01</a> and the <a class="govuk-link" href="#single-producer-view">single producer view</a>)</li>
+                        <li>what the 12 months runs from: the prototype uses the date submitted, as rows carry no decision date, so something submitted 13 months ago and decided last week drops off</li>
+                        <li>whether the basic user's Completed tab needs the same limit</li>
+                      </ul>
+                    </td>
+                    <td class="govuk-table__cell">Caseworkers need to see submissions they have completed so they can return to them (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-23</a>), and to see what a producer submitted in previous years to compare their data over time (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-04</a>). One list cannot do both without growing until it is unmanageable.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
                   </tr>
                 </tbody>
               </table>
