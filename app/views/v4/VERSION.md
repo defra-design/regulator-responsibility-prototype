@@ -116,7 +116,11 @@ decided each row in Assigned to. A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and
-Cancelled tabs had. Search shows Assigned to but no allocation actions. On
+Cancelled tabs had, for both personas. Search shows Assigned to but no
+allocation actions, and a basic user's search finds only their own cases.
+Only the admin user can reach the allocation routes. Registration is
+allocated by producer; packaging data January to June follows the
+registration, and July to December is assigned on its own (3 Nov 2026). On
 certificates, a cancellation leads to a new certificate, allocated from
 Unassigned when it arrives. The basic user's certificates
 list also keeps main's figures: Recycling obligations and Percentage met for

@@ -156,11 +156,11 @@ function producerTypeFor (sub) {
 //
 // Ties on the same date fall back to organisation name, A to Z. A row with no
 // date sorts last either way.
-function newestFirst (isoKey, nameKey) {
+function newestFirst (isoKey, nameKey, oldest) {
   return function (a, b) {
     var dateA = a[isoKey] || ''
     var dateB = b[isoKey] || ''
-    if (dateA !== dateB) return dateB.localeCompare(dateA)
+    if (dateA !== dateB) return oldest ? dateA.localeCompare(dateB) : dateB.localeCompare(dateA)
     return String(a[nameKey] || '').localeCompare(String(b[nameKey] || ''))
   }
 }
@@ -172,19 +172,27 @@ function buildTab (data) {
 // 2.1: what allocation adds to a list's locals — the allocation stamp has
 // already been applied to `rows`. The admin user's tab ids, or the basic
 // user's own-work ones, decide which tab can open.
-function allocationListLocals (allocation, req, rows, laneValue, sort) {
+function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSort) {
   var locals = allocation.listLocals(req, rows, laneValue)
   ;['unassignedTab', 'teamTab', 'mineTab', 'toActionTab', 'completedTab'].forEach(function (key) {
     locals[key] = buildTab(locals[key].data.slice().sort(sort))
   })
   // A basic user works their queue oldest first (user need CWM-13); the
   // admin user's lists stay newest first, to catch new unallocated work.
-  locals.toActionTab = buildTab(locals.toActionTab.data.slice().reverse())
+  locals.toActionTab = buildTab(locals.toActionTab.data.slice().sort(oldestSort))
   var isAdmin = allocationLayer.isAdmin(req)
   locals.activeTab = normaliseTab(req.query.tab,
     isAdmin ? ['unassigned', 'team', 'mine', 'completed'] : ['to-action', 'completed'],
     isAdmin ? 'unassigned' : 'to-action')
   return locals
+}
+
+// A basic user's search finds only their own cases, those they hold or
+// decided, as on certificates (team decision, 3 Nov 2026).
+function ownSearch (req, rows) {
+  if (allocationLayer.isAdmin(req)) return rows
+  var user = req.session.data.currentUser || {}
+  return rows.filter(function (r) { return r.allocatedTo === user.id || r.actionedBy === user.name })
 }
 
 function normaliseTab (value, allowed, fallback) {
@@ -525,9 +533,11 @@ var pdAllocation = allocationLayer.createAllocation({
   rowsFor: function (req, lane) {
     return withPackagingOverrides(loadPackagingData().filter(function (s) { return s.producerType === lane }), req)
   },
-  // Allocated by producer, and a producer goes to whoever holds its
-  // registration, so the basic user has both in their queue.
-  familyKeyOf: function (row) { return row.orgId },
+  // Allocated by producer. January to June (H1) goes to whoever holds the
+  // registration, so the basic user has both in their queue. July to
+  // December (H2) is assigned on its own, so its producer key is separate
+  // and registration never moves it (team decision, 3 Nov 2026).
+  familyKeyOf: function (row) { return /^July/.test(row.SubmissionPeriod || '') ? row.orgId + '-H2' : row.orgId },
   familyOwners: function (req) { return regAllocation.ownersByFamily(req) }
 })
 
@@ -550,6 +560,7 @@ var apAllocation = allocationLayer.createAllocation({
   // pending application is already with someone, in batches of 10.
   teamSize: 4,
   seedBatch: 10,
+  seedUnassigned: 5,
   subNavParam: null,
   allRows: function (req) { return loadRequests(req) },
   rowsFor: function (req) { return loadRequests(req) }
@@ -1618,7 +1629,7 @@ function registerCdpMigrationRoutes (router) {
     // not registered ("Not submitted") is not work, nor completed.
     var alloc = allocationListLocals(regAllocation, req, scoped.filter(function (r) {
       return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
-    }), producerType, sort)
+    }), producerType, sort, newestFirst('submissionDateIso', 'orgName', true))
 
     res.render(VIEW + '/registration/index', Object.assign(alloc, {
       producerType: producerType,
@@ -1628,12 +1639,12 @@ function registerCdpMigrationRoutes (router) {
       // An organisation that has not registered carries "Not submitted". It is
       // left out of search, as it is from the tabs, until that status is scoped.
       // Stamped, so the admin user sees who holds each result, as on CSoC.
-      searchResults: regAllocation.stamp(req, searchRegistrations(
+      searchResults: ownSearch(req, regAllocation.stamp(req, searchRegistrations(
         withStatusOverrides(allRegistrations(), req).filter(function (r) {
           return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
         }),
         searchTerm
-      )),
+      ))),
       version: version
     }))
   })
@@ -2072,10 +2083,14 @@ function registerCdpMigrationRoutes (router) {
     var transferred = req.session.data[AP_SESSION.TRANSFER_SUCCESS] || null
     delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
 
-    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort), {
+    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationDateIso', 'organisation', true)), {
       transferred: transferred,
       searchTerm: searchTerm,
-      searchResults: organisationSearchResults(searchTerm),
+      // A basic user's search finds the organisations of their own requests.
+      searchResults: organisationSearchResults(searchTerm).filter(function (org) {
+        if (allocationLayer.isAdmin(req)) return true
+        return ownSearch(req, requests).some(function (r) { return String(r.submissionId) === String(org.submissionId) })
+      }),
       version: version
     }))
   })
@@ -2263,13 +2278,13 @@ function registerCdpMigrationRoutes (router) {
       ? { orgName: decidedRow.orgName, action: acceptedRef ? 'accepted' : 'rejected' }
       : null
 
-    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort), {
+    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submissionDateIso', 'orgName', true)), {
       decision: decision,
       producerType: producerType,
       searchTerm: searchTerm,
       // Across both producer types, as registration's search covers all its
       // lanes, stamped so the admin user sees who holds each result.
-      searchResults: pdAllocation.stamp(req, filterBy(withPackagingOverrides(loadPackagingData(), req), searchTerm, ['orgName', 'orgId', 'refNumber']))
+      searchResults: ownSearch(req, pdAllocation.stamp(req, filterBy(withPackagingOverrides(loadPackagingData(), req), searchTerm, ['orgName', 'orgId', 'refNumber'])))
         .map(function (s) { return Object.assign({}, s, { laneLabel: s.producerType === 'compliance-scheme' ? 'Compliance schemes' : 'Direct producers' }) }),
       version: version
     }))

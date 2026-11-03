@@ -37,6 +37,7 @@
     </p>
 
     {% if tab.data and tab.data.length > 0 %}
+      {{ alloc.errorOpen(kind, id) }}
       {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
       {{ alloc.open(kind) }}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
@@ -61,7 +62,7 @@
             <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
             {# A refusal or cancellation leaves the producer owing a new
                registration, so Completed tracks whether that has arrived yet. #}
-            {% if kind == 'completed' %}
+            {% if id == 'completed' %}
               <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
             {% endif %}
             {{ alloc.headTrail(kind, "Submission type") }}
@@ -77,7 +78,7 @@
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
               <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
-              {% if kind == 'completed' %}
+              {% if id == 'completed' %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
                   {% if reg.resubmissionStatus %}
@@ -92,6 +93,7 @@
       </table>
       </div>
       {{ alloc.close(kind) }}
+      {{ alloc.errorClose(kind, id) }}
 
       {# Visual pagination is layered on by application.js
          (PaginatedSortableTable) — driven by the data-paginate-rows

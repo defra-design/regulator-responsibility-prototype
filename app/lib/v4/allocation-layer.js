@@ -237,6 +237,8 @@ function createAllocation (config) {
     var assigned = 0
     pool.forEach(function (row, i) {
       if (config.seedBatch) {
+        // The first few stay unassigned, so there is work to assign.
+        if (i < (config.seedUnassigned || 0)) return
         allocations[row[config.idField]] = people[Math.floor(i / config.seedBatch) % people.length].id
         return
       }
@@ -357,8 +359,10 @@ function createAllocation (config) {
     })
   }
 
+  // Every active status, so an unassigned queried registration can be
+  // given to someone as well as a pending one.
   function unallocatedPool (rows) {
-    return rows.filter(function (r) { return statusOf(r) === config.poolStatus && !r.allocatedTo })
+    return rows.filter(function (r) { return config.activeStatuses.indexOf(statusOf(r)) !== -1 && !r.allocatedTo })
   }
 
   // What bulk assign draws from: the rows selected on the list when a
@@ -462,6 +466,23 @@ function createAllocation (config) {
       return stamp(req, config.rowsFor(req, value))
     }
 
+    // Only the admin user allocates: a basic user who reaches any of these
+    // routes (a stale admin page, say) goes back to their own list.
+    router.use(routeBase, function (req, res, next) {
+      var paths = ['/assign-to-basic-user', '/unassign', '/assign-to-me', '/assign-count', '/distribute-settings', '/distribute-review']
+      var hit = paths.some(function (p) { return req.path === p || req.path.indexOf(p + '/') === 0 })
+      if (hit && !isAdmin(req)) return res.redirect(listUrl(lane(req.body && req.body[subNavParam])))
+      next()
+    })
+
+    // The ticked ids this section actually has: a stale or tampered form
+    // can post ids that do not exist, and they are dropped.
+    function knownSelection (req) {
+      var known = {}
+      config.allRows(req).forEach(function (r) { known[r[config.idField]] = true })
+      return cleanSelection(req.body['selected-orgs']).filter(function (id) { return known[id] })
+    }
+
     function backToList (req, res, value, tab) {
       res.redirect(listUrl(value, encodeURIComponent(tab || 'unassigned')))
     }
@@ -470,7 +491,7 @@ function createAllocation (config) {
     // selection as its pool.
     router.post(routeBase + '/assign-to-basic-user', function (req, res) {
       var value = lane(req.body[subNavParam])
-      var selected = cleanSelection(req.body['selected-orgs'])
+      var selected = knownSelection(req)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -544,7 +565,7 @@ function createAllocation (config) {
     // Unassign: back to the pool.
     router.post(routeBase + '/unassign', function (req, res) {
       var value = lane(req.body[subNavParam])
-      var selected = cleanSelection(req.body['selected-orgs'])
+      var selected = knownSelection(req)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'unassign', problem: 'empty' }
@@ -565,7 +586,7 @@ function createAllocation (config) {
     router.post(routeBase + '/assign-to-me', function (req, res) {
       var user = req.session.data.currentUser || {}
       var value = lane(req.body[subNavParam])
-      var selected = cleanSelection(req.body['selected-orgs'])
+      var selected = knownSelection(req)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-me', problem: 'empty' }
@@ -647,10 +668,15 @@ function createAllocation (config) {
       var rows = laneRows(req, value)
       var people = team()
       var load = workload(rows, people, allocations(req))
+      // One-shot errors and the values entered, set by the POST below.
+      var errors = req.session.data[keys.ERROR + '-distribute'] || null
+      delete req.session.data[keys.ERROR + '-distribute']
+      var values = (errors && errors.values) || {}
       res.render('v4/includes/allocation/distribute-settings.njk', {
         wf: wf,
+        errors: errors,
         teamMembers: people.map(function (m, i) {
-          return { name: m.name, id: m.id, currentWorkload: load[i] ? load[i].totalAllocated : 0 }
+          return { name: m.name, id: m.id, currentWorkload: load[i] ? load[i].totalAllocated : 0, value: values[m.id] !== undefined ? values[m.id] : 0 }
         }),
         unallocatedCount: bulkPool(req, rows).length,
         statusCaption: config.headlineHeading,
@@ -666,8 +692,28 @@ function createAllocation (config) {
       if (!bulk.lane && subNavParam) return res.redirect(listUrl(lane()))
       var people = team()
       var counts = {}
-      people.forEach(function (m) { counts[m.id] = parseInt(req.body['count-' + m.id], 10) || 0 })
+      var values = {}
+      var fieldErrors = {}
+      // As certificates: each count blank (0) or a whole number, at least one
+      // in total, and no more than the pool holds.
+      people.forEach(function (m) {
+        var raw = String(req.body['count-' + m.id] || '').trim()
+        values[m.id] = raw
+        if (raw !== '' && !/^\d+$/.test(raw)) fieldErrors[m.id] = 'Enter a whole number of 0 or more for ' + m.name
+        else counts[m.id] = parseInt(raw, 10) || 0
+      })
       var pool = bulkPool(req, laneRows(req, bulk.lane))
+      var total = Object.keys(counts).reduce(function (n, id) { return n + counts[id] }, 0)
+      var fieldIds = Object.keys(fieldErrors)
+      var groupError = null
+      if (!fieldIds.length && total < 1) groupError = 'Assign at least one submission to a basic user'
+      else if (!fieldIds.length && total > pool.length) groupError = 'You can only assign ' + pool.length + ' submission' + (pool.length === 1 ? '' : 's') + ' total'
+      if (fieldIds.length || groupError) {
+        var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
+        if (groupError) summary.push({ text: groupError, href: '#count-' + people[0].id })
+        req.session.data[keys.ERROR + '-distribute'] = { summary: summary, group: groupError, fields: fieldErrors, values: values }
+        return res.redirect(config.urlBase + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(bulk.lane) : ''))
+      }
       var proposed = {}
       var i = 0
       people.forEach(function (m) {

@@ -41,6 +41,7 @@
 
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
+      {{ alloc.errorOpen(kind, id) }}
       {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
       {{ alloc.open(kind) }}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
@@ -79,6 +80,7 @@
       </table>
       </div>
       {{ alloc.close(kind) }}
+      {{ alloc.errorClose(kind, id) }}
 
       {# Visual pagination is layered on by application.js
          (PaginatedSortableTable) — driven by the data-paginate-rows
