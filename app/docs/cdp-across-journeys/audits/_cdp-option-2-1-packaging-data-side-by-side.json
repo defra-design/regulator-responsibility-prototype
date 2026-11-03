@@ -4,12 +4,18 @@
   "description": "Every Option 2.1 packaging data screen, for the admin user and the basic user, set against the current service’s screen for the same job.",
   "heading": "Manage packaging data submissions",
   "intro": [
-    "Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
+    "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
     "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data.",
     "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
+      {
+        "type": "meets",
+        "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list (NFR-03).",
+        "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters)",
+        "sourceKind": "grounded"
+      },
       {
         "type": "meets",
         "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
@@ -100,8 +106,8 @@
     "explore": [
       {
         "type": "explore",
-        "text": "The current service filters by submission year and period; Option 2.1 has none. Allocation may make this less needed, as each basic user works their own queue, but it may not. Explore a filter pattern that works with the producer type lanes and the allocation tabs.",
-        "source": "Current-service screen ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png; team view 22 October 2026",
+        "text": "The lanes split direct producers by size, which the current service cannot do, but there is no list of both organisation types together, which the current service gives with both boxes or none. Search is the only view across lanes.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES",
         "sourceKind": "grounded"
       },
       {
@@ -110,9 +116,248 @@
         "source": "Team view 22 October 2026",
         "sourceKind": "team-decision"
       }
+    ],
+    "change": [
+      {
+        "type": "change",
+        "text": "Search matches an organisation ID or reference anywhere inside it, so an ID can bring back the wrong organisations: \"9001\" returns 58 results, including 778899 because its reference R25EP7788990011 contains the digits. Registration's search fixed this (exact ID, reference from its start); packaging data's did not. The box also says \"name or ID\" but matches references.",
+        "source": "Prototype: filterBy in app/routes/v4/cdp-migration.js (registration's fix is searchRegistrations); /v4/packaging-data/index?reg-search=9001",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "Search results have no Submission period or Date submitted column, so a producer's H1 and H2 submissions look alike except for their reference, and the results do not sort or page: \"Limited\" returns every match on one page.",
+        "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/09-list-searched.png (keeps the period column)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "Submission period sorts as text, not by date, so \"January to June 2026\" would sort before \"July to December 2025\", and \"April to June 2024\" before both. The prototype data holds only 2025 periods, which hides it. The current service offers part-year and whole-year periods too (March to June 2023, January to December 2024).",
+        "source": "Prototype: data-sort-value is the period text (app/views/v4/packaging-data/includes/submissions-tabs.njk); ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period list)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers most of the status filter. But Accepted and Rejected share Completed: sorting groups them across all pages, with no Rejected-only list or count. A regulator checking rejected submissions that need a resubmission cannot list them (inferred).",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed",
+        "sourceKind": "inferred"
+      },
+      {
+        "type": "change",
+        "text": "Download report (CSV) gives the whole lane, every status, with contact details, so the file needs filtering in a spreadsheet. The current service's Export sits in the filter panel, beside Apply filters, so it probably exports the filtered list (not verified).",
+        "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link)",
+        "sourceKind": "inferred"
+      }
+    ],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "There is no submission year or submission period filter, only a sortable Submission period column. The active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 45 January to June 2025 submissions and 4 July to December 2025, so separating H1 from H2 work means sorting and scanning, with no count of each. The current service filters by year, then by the periods in that year.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 3 November 2026",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "Filters cannot be combined. The current service applies every group at once, for example compliance schemes, Accepted, 2025 and July to December 2025; Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results ignore the lanes and tabs and offer no filters.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png",
+        "sourceKind": "grounded"
+      }
     ]
   },
   "sections": [
+    {
+      "id": "filters",
+      "title": "Filters and search",
+      "note": "The current service has one list behind a Filter options panel of six groups: organisation name, organisation ID, organisation type, submission status, submission year and submission period, with Apply filters, Export and Clear filters. Option 2.1 has no filter panel. It offers a search box, three lanes and the holder tabs, with sortable columns. Each pair takes one current filter and the Option 2.1 screen that does its job.",
+      "pairs": [
+        {
+          "id": "filter-name",
+          "title": "Organisation name",
+          "note": "Current: the Organisation name filter, a part match. Option 2.1: the one search box, here for \"Limited\".",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-searched.png",
+            "alt": "The current service's Manage packaging data submissions page with LTD in the Organisation name filter, listing matching submissions with organisation and type, organisation ID, submission date and time, submission period and status, twenty to a page.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-search-name.png",
+            "alt": "Option 2.1's Manage packaging data submissions page with Limited in the search box, above one table of results with columns organisation name, organisation ID, reference number, producer type, submission type, submission status and assigned to. There is no submission period column. The screenshot shows the top of the page.",
+            "url": "/v4/packaging-data/index?reg-search=Limited&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Search matches any part of an organisation name and covers every lane, saying which lane each result is in, its status and who holds it.",
+              "source": "Prototype: /v4/packaging-data/index (search across lanes)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "Search results have no Submission period or Date submitted column, so a producer's H1 and H2 submissions look alike except for their reference, and the results do not sort or page: \"Limited\" returns every match on one page.",
+              "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/09-list-searched.png (keeps the period column)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results ignore the lanes and tabs and offer no filters.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-id",
+          "title": "Organisation ID",
+          "note": "Current: a separate Organisation ID box. Option 2.1: the same search box, here for \"9001\".",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-pending.png",
+            "alt": "The current service's packaging data list filtered to Pending, with the Organisation ID box in the Filter options panel.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-search-id.png",
+            "alt": "Option 2.1's packaging data search for 9001: 58 results, the first BIFFA WASTE SERVICES LIMITED, organisation ID 778899, matched through its reference number R25EP7788990011.",
+            "url": "/v4/packaging-data/index?reg-search=9001&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "change",
+              "text": "Search matches an organisation ID or reference anywhere inside it, so an ID can bring back the wrong organisations: \"9001\" returns 58 results, including 778899 because its reference R25EP7788990011 contains the digits. Registration's search fixed this (exact ID, reference from its start); packaging data's did not. The box also says \"name or ID\" but matches references.",
+              "source": "Prototype: filterBy in app/routes/v4/cdp-migration.js (registration's fix is searchRegistrations); /v4/packaging-data/index?reg-search=9001",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-type",
+          "title": "Organisation type",
+          "note": "Current: direct producer or compliance scheme. Option 2.1: three lanes, here Compliance schemes.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-compliance-scheme.png",
+            "alt": "The current service's packaging data list filtered to Organisation type: Compliance scheme.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-lane-schemes.png",
+            "alt": "Option 2.1's packaging data list on the Compliance schemes lane, Assigned to team tab, with who holds each submission.",
+            "url": "/v4/packaging-data/index?producer-type=compliance-scheme&persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Each organisation type is one click, with direct producers split by size, which the current service cannot filter, and a count on each tab.",
+              "source": "Prototype PD_LANES in app/routes/v4/cdp-migration.js; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (no size filter)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "The lanes split direct producers by size, which the current service cannot do, but there is no list of both organisation types together, which the current service gives with both boxes or none. Search is the only view across lanes.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-status",
+          "title": "Submission status",
+          "note": "Current: tick Pending, Accepted or Rejected. Option 2.1: pending work in the holder tabs, decided work in Completed, here sorted by Submission status.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-accepted.png",
+            "alt": "The current service's packaging data list filtered to Accepted, oldest first, 179 pages.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-completed-by-status.png",
+            "alt": "Option 2.1's Completed tab on the Direct producers: Large lane, sorted by Submission status, accepted and rejected submissions grouped, paged 50 at a time.",
+            "url": "/v4/packaging-data/index?persona=admin-user#completed",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "change",
+              "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers most of the status filter. But Accepted and Rejected share Completed: sorting groups them across all pages, with no Rejected-only list or count. A regulator checking rejected submissions that need a resubmission cannot list them (inferred).",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed",
+              "sourceKind": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "filter-year-period",
+          "title": "Submission year and submission period",
+          "note": "Current: tick a year, then the periods in it. Option 2.1: a sortable Submission period column, here on Assigned to team.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-year-2026.png",
+            "alt": "The current service's packaging data list filtered to Submission year 2026. Of twelve submission periods, from January to June 2023 to January to June 2026 including part-year and whole-year periods, only January to June 2026 can be ticked; the rest are greyed out.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-team-by-period.png",
+            "alt": "Option 2.1's Assigned to team tab sorted by Submission period: 45 January to June 2025 submissions, then 4 July to December 2025, in one list.",
+            "url": "/v4/packaging-data/index?persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "There is no submission year or submission period filter, only a sortable Submission period column. The active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 45 January to June 2025 submissions and 4 July to December 2025, so separating H1 from H2 work means sorting and scanning, with no count of each. The current service filters by year, then by the periods in that year.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 3 November 2026",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "Submission period sorts as text, not by date, so \"January to June 2026\" would sort before \"July to December 2025\", and \"April to June 2024\" before both. The prototype data holds only 2025 periods, which hides it. The current service offers part-year and whole-year periods too (March to June 2023, January to December 2024).",
+              "source": "Prototype: data-sort-value is the period text (app/views/v4/packaging-data/includes/submissions-tabs.njk); ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period list)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-combined",
+          "title": "Combining filters, keeping them, and exporting",
+          "note": "Current: every group applies together, stays set, and Export sits beside Apply filters. Option 2.1: lane and tab only, nothing stays set, and a whole-lane download.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-pending.png",
+            "alt": "The current service's Filter options panel with Apply filters, Export and Clear filters under the six filter groups.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-unassigned.png",
+            "alt": "Option 2.1's packaging data list: search, three lanes, a Download report (CSV) button and the four holder tabs. There is no filter panel.",
+            "url": "/v4/packaging-data/index?persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "Filters cannot be combined. The current service applies every group at once, for example compliance schemes, Accepted, 2025 and July to December 2025; Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "Download report (CSV) gives the whole lane, every status, with contact details, so the file needs filtering in a spreadsheet. The current service's Export sits in the filter panel, beside Apply filters, so it probably exports the filtered list (not verified).",
+              "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link)",
+              "sourceKind": "inferred"
+            },
+            {
+              "type": "meets",
+              "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list (NFR-03).",
+              "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters)",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "list",
       "title": "Packaging data list, admin user",

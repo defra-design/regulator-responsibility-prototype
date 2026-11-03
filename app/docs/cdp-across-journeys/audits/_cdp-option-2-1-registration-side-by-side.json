@@ -4,12 +4,24 @@
   "description": "Every registration screen in Option 2.1, for the admin user and the basic user, set against the current live service, with what allocation meets, misses or changes.",
   "heading": "Manage registration submissions",
   "intro": [
-    "Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
+    "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
     "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations.",
     "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), has a gap the team will explore as a design option first (design exploration), or comes only with the team lead and caseworker roles (future release). In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
+      {
+        "type": "meets",
+        "text": "Download report (CSV) gives the whole lane, every status, with the status and contact details in the file, ready to filter in a spreadsheet. The current registration list has no export at all.",
+        "source": "Prototype: /v4/registration/export-all (app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (no Export)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list, which regulators named as a pain point (NFR-03).",
+        "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list)",
+        "sourceKind": "grounded"
+      },
       {
         "type": "meets",
         "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
@@ -136,14 +148,26 @@
     "explore": [
       {
         "type": "explore",
-        "text": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
-        "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
+        "text": "The lanes split registration type by producer size, so there is no list of every compliance scheme, every large producer, or everything at once, which the current service gives by ticking both boxes or none. A scheme's large and small submissions are separate submissions, so the split follows the data. Open question, as for the basic user's lists: whether to show large and small together.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png, 10-list-filtered-large-producer.png; CLAUDE.md status vocabularies (scheme large and small are separate submissions)",
         "sourceKind": "grounded"
       },
       {
         "type": "explore",
-        "text": "The current service filters by relevant year (2025 to 2027); Option 2.1 has no relevant year filter. Relevant year mostly shows which submissions are for older reporting years, so the need to filter by it is weak. Keep a relevant year filter as a design option.",
-        "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-list (filter panel); team view 22 October 2026 that the need is weak",
+        "text": "Nothing counts pending re-submissions. Each re-submission is its own row of active work, marked Re-submission in a sortable Submission type column, but the current service's Resubmission status filter lists them all at once (about 340 on dev9), and the earlier filters analysis named this the one confirmed gap. Explore a count, as part of telling regulators new work has arrived (user need CWM-01).",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Resubmission status, CWM-01); user need CWM-01 in app/docs/caseworking/research/_user-needs.json",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "explore",
+        "text": "There is no Relevant year filter, only a sortable column. Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "explore",
+        "text": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
+        "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
         "sourceKind": "grounded"
       },
       {
@@ -152,9 +176,284 @@
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it",
         "sourceKind": "grounded"
       }
+    ],
+    "change": [
+      {
+        "type": "change",
+        "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows and keeps every list column.",
+        "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png (\"LTD\", 168 pages)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "change",
+        "text": "Completed holds Granted, Refused and Cancelled together. Sorting Submission status groups them across all pages (50 rows a page), but there is no single-status list and no count of each. The current service filters to one or more of them, across every registration type.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/04-list-filtered-granted.png, 05-list-filtered-refused.png, 07-list-filtered-cancelled.png; prototype PaginatedSortableTable in app/assets/javascripts/application.js",
+        "sourceKind": "grounded"
+      }
+    ],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "There is no way to list only Queried or only Pending submissions, or count them. Both sit together in Unassigned, Assigned to me and Assigned to team, so a regulator following up queries sorts Submission status and scans. The current service lists them with one tick. The status tabs that covered this were replaced by the holder tabs on 3 November 2026.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "Filters cannot be combined. The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. Option 2.1 combines only a lane with a holder tab; everything else is sorting one column at a time.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results ignore the lanes and tabs and offer no filters.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (all groups apply together); prototype /v4/registration/index?reg-search=Limited",
+        "sourceKind": "grounded"
+      }
     ]
   },
   "sections": [
+    {
+      "id": "filters",
+      "title": "Filters and search",
+      "note": "The current service has one list behind a Filter options panel of seven groups: organisation name, organisation ID or reference number, registration type, producer size, submission status, resubmission status and relevant year. Option 2.1 has no filter panel. It offers a search box, four lanes and the holder tabs, with sortable columns. Each pair takes one current filter and the Option 2.1 screen that does its job.",
+      "pairs": [
+        {
+          "id": "filter-name",
+          "title": "Organisation name",
+          "note": "Current: the Organisation name filter, a part match (\"LTD\" returns 168 pages). Option 2.1: the one search box, here for \"Limited\".",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-searched.png",
+            "alt": "The current service's Manage registration submissions page with LTD typed in the Organisation name filter and no other filter set. Below the filter panel, a table of twenty pending submissions whose names contain LTD, newest first, paged to 168 pages.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-search-name.png",
+            "alt": "Option 2.1's Manage registration submissions page for the admin user with Limited in the search box. A line says 251 results for \"Limited\" with a Clear search link, above one table with columns organisation name, organisation ID, reference number, producer type, submission type, submission status and assigned to. Rows come from every lane and every status, granted, refused, accepted and pending among them, with no sorting or pagination. The screenshot shows the top of the page.",
+            "url": "/v4/registration/index?reg-search=Limited&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Search matches any part of an organisation name, as the current filter does, and covers all four lanes at once, saying which lane each result is in, its status and who holds it.",
+              "source": "Prototype: searchRegistrations in app/routes/v4/cdp-migration.js; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows and keeps every list column.",
+              "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png (\"LTD\", 168 pages)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results ignore the lanes and tabs and offer no filters.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (all groups apply together); prototype /v4/registration/index?reg-search=Limited",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-id-reference",
+          "title": "Organisation ID or reference number",
+          "note": "Current: one box for either. Option 2.1: the same search box, here for a reference with a re-submission.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
+            "alt": "The current service's Manage registration submissions page as it opens, with the Filter options panel showing the Organisation ID or reference number box, empty, among the seven filter groups, above a table of twenty pending submissions.",
+            "label": "rwd-dev9, used on the Option 2 side-by-side page"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-search-reference.png",
+            "alt": "Option 2.1's registration list with R25EP1011121314 in the search box. Two results: A to Z Catering Supplies Limited's first submission, Granted, and its re-submission R25EP1011121314-R1, Pending, both held by Sarah Sheridan.",
+            "url": "/v4/registration/index?reg-search=R25EP1011121314&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "An organisation ID matches exactly, and a reference matches from its start, so a reference brings back its re-submissions and cancellations beside it and never another organisation that shares a run of digits.",
+              "source": "Prototype: searchRegistrations in app/routes/v4/cdp-migration.js (comment on the 565758 search)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-type-size",
+          "title": "Registration type and producer size",
+          "note": "Current: two checkbox groups, compliance scheme or direct producer, and large or small. Option 2.1: four lanes, here Compliance schemes: Large.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-compliance-scheme.png",
+            "alt": "The current service's registration list filtered to Registration type: Compliance scheme, showing compliance schemes of both sizes together, newest first, twenty to a page.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-lane-scheme-large.png",
+            "alt": "Option 2.1's registration list on the Compliance schemes: Large lane, Assigned to team tab: nine submissions, Pending and Queried, from 2026 and 2027, each with who holds it.",
+            "url": "/v4/registration/index?producer-type=compliance-scheme-large&persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Every combination of registration type and size is one click, with a count on each tab, which the current service never shows.",
+              "source": "Prototype lanes (SUB_NAV_LABELS in app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png (no counts)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "The lanes split registration type by producer size, so there is no list of every compliance scheme, every large producer, or everything at once, which the current service gives by ticking both boxes or none. A scheme's large and small submissions are separate submissions, so the split follows the data. Open question, as for the basic user's lists: whether to show large and small together.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png, 10-list-filtered-large-producer.png; CLAUDE.md status vocabularies (scheme large and small are separate submissions)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-status-active",
+          "title": "Submission status: Pending and Queried",
+          "note": "Current: tick Pending or Queried. Option 2.1: both statuses share the holder tabs, here Assigned to team sorted by Submission status.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-queried.png",
+            "alt": "The current service's registration list filtered to Submission status: Queried, listing only queried submissions.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-team-by-status.png",
+            "alt": "Option 2.1's registration list on the Direct producers: Large lane, Assigned to team tab, sorted by Submission status: pending submissions and the one queried submission in a single list of 31.",
+            "url": "/v4/registration/index?persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "There is no way to list only Queried or only Pending submissions, or count them. Both sit together in Unassigned, Assigned to me and Assigned to team, so a regulator following up queries sorts Submission status and scans. The current service lists them with one tick. The status tabs that covered this were replaced by the holder tabs on 3 November 2026.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it, so it is never lost among decided submissions.",
+              "source": "Prototype: app/views/v4/VERSION.md (3 November 2026)",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-status-decided",
+          "title": "Submission status: Granted, Refused and Cancelled",
+          "note": "Current: tick Granted, Refused or Cancelled. Option 2.1: all three are in Completed, here sorted by Submission status.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-granted.png",
+            "alt": "The current service's registration list filtered to Submission status: Granted, twenty to a page, 94 pages.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-completed-by-status.png",
+            "alt": "Option 2.1's Completed tab, 323 completed submissions, sorted by Submission status: accepted re-submissions, then a cancelled one, then granted submissions, paged 50 at a time over 7 pages. The table has scrolled sideways to the sorted column.",
+            "url": "/v4/registration/index?persona=admin-user#completed",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "change",
+              "text": "Completed holds Granted, Refused and Cancelled together. Sorting Submission status groups them across all pages (50 rows a page), but there is no single-status list and no count of each. The current service filters to one or more of them, across every registration type.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/04-list-filtered-granted.png, 05-list-filtered-refused.png, 07-list-filtered-cancelled.png; prototype PaginatedSortableTable in app/assets/javascripts/application.js",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-resubmission",
+          "title": "Resubmission status",
+          "note": "Current: tick Pending, Accepted or Rejected to list originals by their re-submission's status. Option 2.1: each re-submission is its own row; here two pending ones top Assigned to team.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-resubmission-pending.png",
+            "alt": "The current service's registration list filtered to Resubmission status: Pending. Every row is a granted original with a pending resubmission, 17 pages.",
+            "label": "rwd-dev9, captured 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-assigned-to-team.png",
+            "alt": "Option 2.1's Assigned to team tab with two re-submissions, references ending -R1, at the top, marked Re-submission in the Submission type column.",
+            "url": "/v4/registration/index?persona=admin-user#team",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "A pending re-submission is active work in its own row, with its own status, marked Re-submission in a sortable Submission type column. Completed shows each decided original's Re-submission status.",
+              "source": "Prototype: /v4/registration/index; /changes/submission-type-column",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "Nothing counts pending re-submissions. Each re-submission is its own row of active work, marked Re-submission in a sortable Submission type column, but the current service's Resubmission status filter lists them all at once (about 340 on dev9), and the earlier filters analysis named this the one confirmed gap. Explore a count, as part of telling regulators new work has arrived (user need CWM-01).",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Resubmission status, CWM-01); user need CWM-01 in app/docs/caseworking/research/_user-needs.json",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-year",
+          "title": "Relevant year",
+          "note": "Current: tick 2025, 2026 or 2027. Option 2.1: a sortable Relevant year column, here sorted on Unassigned.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
+            "alt": "The current service's registration list as it opens, with the Relevant year checkboxes, 2025, 2026 and 2027, at the foot of the Filter options panel. No capture of the year filter applied exists.",
+            "label": "rwd-dev9, used on the Option 2 side-by-side page"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-unassigned-by-year.png",
+            "alt": "Option 2.1's Unassigned tab sorted by Relevant year: one 2026 submission, then 31 for 2027.",
+            "url": "/v4/registration/index?persona=admin-user#unassigned",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "explore",
+              "text": "There is no Relevant year filter, only a sortable column. Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "filter-combined",
+          "title": "Combining filters, keeping them, and exporting",
+          "note": "Current: every group applies together and stays set. Option 2.1: lane and tab only, nothing stays set, and a whole-lane download.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
+            "alt": "The current service's Filter options panel with all seven groups above Apply filters and Clear filters. There is no Export on this page.",
+            "label": "rwd-dev9, used on the Option 2 side-by-side page"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-unassigned.png",
+            "alt": "Option 2.1's registration list: search, four lanes, a Download report (CSV) button and the four holder tabs. There is no filter panel.",
+            "url": "/v4/registration/index?persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "Filters cannot be combined. The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. Option 2.1 combines only a lane with a holder tab; everything else is sorting one column at a time.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list, which regulators named as a pain point (NFR-03).",
+              "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list)",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Download report (CSV) gives the whole lane, every status, with the status and contact details in the file, ready to filter in a spreadsheet. The current registration list has no export at all.",
+              "source": "Prototype: /v4/registration/export-all (app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (no Export)",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "list",
       "title": "Registration list, admin user",
@@ -208,8 +507,8 @@
             },
             {
               "type": "explore",
-              "text": "The current service filters by relevant year (2025 to 2027); Option 2.1 has no relevant year filter. Relevant year mostly shows which submissions are for older reporting years, so the need to filter by it is weak. Keep a relevant year filter as a design option.",
-              "source": "Current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-list (filter panel); team view 22 October 2026 that the need is weak",
+              "text": "There is no Relevant year filter, only a sortable column. Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026",
               "sourceKind": "grounded"
             },
             {
