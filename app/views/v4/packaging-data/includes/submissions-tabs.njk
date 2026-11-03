@@ -20,11 +20,14 @@
    ============================================================ #}
 
 {# 2.1: option 2's tabs, word for word, with allocation added through the 2.1
-   allocation cells. The admin user gets "Assigned to me" in front of the
-   status tabs, and each status tab gains a checkbox column, an "Assigned to"
-   column and the Assign, Assign to me and Unassign buttons. The basic user
-   sees their own caseload only: "To action" (Pending) and "Completed".
-   Extra inputs: mineTab, toActionTab, completedTab, a21, allocActionBase. #}
+   allocation cells. The admin user's tabs follow who holds the work, as on
+   certificates: Unassigned (Assign, Assign to me), Assigned to team and
+   Assigned to me (Unassign), then Completed (Accepted, Rejected, read-only, with whoever
+   decided it). The basic user sees their own caseload only: "To action"
+   (Pending) and "Completed" (what they decided). The option 2 notes above
+   describe the tabs before allocation.
+   Extra inputs: unassignedTab, teamTab, mineTab, toActionTab, completedTab,
+   a21, allocActionBase. #}
 
 {% import "v4/includes/allocation-cells.njk" as alloc with context %}
 
@@ -113,24 +116,24 @@
 
   <ul class="govuk-tabs__list">
     {% if a21.isAdmin %}
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'unassigned' }}">
+      <a class="govuk-tabs__tab" href="#unassigned" id="tab-unassigned">
+        Unassigned ({{ unassignedTab.count | numComma }})
+      </a>
+    </li>
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'team' }}">
+      <a class="govuk-tabs__tab" href="#team" id="tab-team">
+        Assigned to team ({{ teamTab.count | numComma }})
+      </a>
+    </li>
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
       <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
         Assigned to me ({{ mineTab.count | numComma }})
       </a>
     </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'pending' }}">
-      <a class="govuk-tabs__tab" href="#pending" id="tab-pending">
-        Pending ({{ pendingTab.count | numComma }})
-      </a>
-    </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'accepted' }}">
-      <a class="govuk-tabs__tab" href="#accepted" id="tab-accepted">
-        Accepted ({{ acceptedTab.count | numComma }})
-      </a>
-    </li>
-    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'rejected' }}">
-      <a class="govuk-tabs__tab" href="#rejected" id="tab-rejected">
-        Rejected ({{ rejectedTab.count | numComma }})
+    <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
+      <a class="govuk-tabs__tab" href="#completed" id="tab-completed">
+        Completed ({{ completedTab.count | numComma }})
       </a>
     </li>
     {% else %}
@@ -148,29 +151,29 @@
   </ul>
 
   {% if a21.isAdmin %}
+  {{ renderTabPanel('unassigned', unassignedTab,
+       'unassigned submission{n_s}' | replace("{n_s}", "s" if unassignedTab.count != 1 else ""),
+       'Unassigned submissions',
+       'No unassigned submissions.',
+       activeTab, producerType, 'unassigned') }}
+
+  {{ renderTabPanel('team', teamTab,
+       'submission{n_s} assigned to the team' | replace("{n_s}", "s" if teamTab.count != 1 else ""),
+       'Submissions assigned to the team',
+       'No submissions assigned to the team.',
+       activeTab, producerType, 'team') }}
+
   {{ renderTabPanel('mine', mineTab,
        'assigned to you',
        'Assigned to you',
-       ' ',
+       'You have no submissions assigned to you.',
        activeTab, producerType, 'mine') }}
 
-  {{ renderTabPanel('pending', pendingTab,
-       'pending submission{n_s}' | replace("{n_s}", "s" if pendingTab.count != 1 else ""),
-       'Pending submissions',
-       'No pending submissions.',
-       activeTab, producerType, 'status') }}
-
-  {{ renderTabPanel('accepted', acceptedTab,
-       'accepted submission{n_s}' | replace("{n_s}", "s" if acceptedTab.count != 1 else ""),
-       'Accepted submissions',
-       'No accepted submissions.',
-       activeTab, producerType, 'status') }}
-
-  {{ renderTabPanel('rejected', rejectedTab,
-       'rejected submission{n_s}' | replace("{n_s}", "s" if rejectedTab.count != 1 else ""),
-       'Rejected submissions',
-       'No rejected submissions.',
-       activeTab, producerType, 'status') }}
+  {{ renderTabPanel('completed', completedTab,
+       'completed submission{n_s}' | replace("{n_s}", "s" if completedTab.count != 1 else ""),
+       'Completed submissions',
+       'No completed submissions.',
+       activeTab, producerType, 'completed') }}
   {% else %}
   {{ renderTabPanel('to-action', toActionTab,
        'submission{n_s} to action' | replace("{n_s}", "s" if toActionTab.count != 1 else ""),

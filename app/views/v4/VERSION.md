@@ -90,9 +90,9 @@ registered address's postcode. Detail pages still open by address.
 
 | Section | Admin user list | Basic user list | Detail page |
 |---------|-----------------|-----------------|-------------|
-| Registration | "Assigned to me", then Pending, Queried, Granted, Refused, Cancelled | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
-| Packaging data | "Assigned to me", then Pending, Accepted, Rejected | To action (Pending), Completed | Accept, Reject gated the same way |
-| Approved and delegated people | "Assigned to me", then Pending, Accepted, Rejected | To action (Pending), Completed | Accept, Reject gated the same way |
+| Registration | Unassigned, Assigned to team, Assigned to me (Pending, Queried), Completed (Granted, Refused, Cancelled) | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
+| Packaging data | Unassigned, Assigned to team, Assigned to me (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
+| Approved and delegated people | Unassigned, Assigned to team, Assigned to me (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
 
 Organisation details submissions were removed from v4 on 23 Oct 2026: regulators no longer review them, and the journey had no dataset. The organisation page under Manage organisation keeps its `organisation-details` name and is unrelated.
 
@@ -106,24 +106,25 @@ reviews the split and confirms. The panel is the future option, shown with
 `?view=future` on an admin list and hidden again with `?view=first-release`;
 one view for every section, held in the session until the regulator index
 is visited. The Option 2.1 card on the home page has a details per section
-linking to both. Each status tab gains a checkbox column, an
-"Assigned to" column and the Assign, Assign to me and Unassign buttons.
-"Assigned to me" carries a Submission status column and Unassign. Registration's
-Cancelled tab is a record of cancellations, so it has no allocation controls.
+linking to both.
 The whole-lane Download report (CSV) is the admin user's only, except on
-certificates, where the basic user has it too. On certificates (team
-decisions, 2 Nov 2026) the tabs follow who holds the work: Unassigned offers
-Assign and Assign to me, Assigned to team and Assigned to me offer Unassign
-only, and Completed is read-only and, for a basic user, holds only what they
-decided. Search shows Assigned to but no allocation actions. A cancellation
-leads to a new certificate, allocated from Unassigned when it arrives. The basic user's certificates
+certificates, where the basic user has it too. On every section (certificates
+2 Nov 2026, the others 3 Nov 2026) the admin user's tabs follow who holds the
+work: Unassigned offers Assign and Assign to me, Assigned to team and
+Assigned to me offer Unassign only, and Completed is read-only, with whoever
+decided each row in Assigned to. A basic user's Completed holds only what
+they decided. Every tab has a Submission status column. A queried
+registration is still work, held by whoever queried it. Registration's
+Completed keeps the Re-submission status column the old Refused and
+Cancelled tabs had. Search shows Assigned to but no allocation actions. On
+certificates, a cancellation leads to a new certificate, allocated from
+Unassigned when it arrives. The basic user's certificates
 list also keeps main's figures: Recycling obligations and Percentage met for
 direct producers, Regulation 43 for schemes. The admin list dropped them on
 23 Oct and 2 Nov 2026.
 
 Everything else on each page is option 2's: the standing Power BI paragraph,
-the search, the sub-navigation lanes, the columns, the sort and the Cancelled
-tab.
+the search, the sub-navigation lanes, the columns and the sort.
 
 Not carried across from the allocation explorations: the activity timeline
 and case notes on the registration, packaging data, approved people and

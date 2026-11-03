@@ -96,7 +96,7 @@
                 { text: "Submission status" }
               ] %}
               {% if a21.isAdmin %}
-                {% set _ = searchHead.push({ text: "Assigned to" }, { text: "Action" }) %}
+                {% set _ = searchHead.push({ text: "Assigned to" }) %}
               {% endif %}
               {% set searchRows = [] %}
               {% for reg in searchResults %}
@@ -114,7 +114,6 @@
                 ] %}
                 {% if a21.isAdmin %}
                   {% set _ = searchRow.push({ html: searchAlloc.searchAssigned(reg) }) %}
-                  {% set _ = searchRow.push({ html: searchAlloc.searchAction(reg, allocActionBase, "producer-type", reg.lane or producerType, reg.orgName) }) %}
                 {% endif %}
                 {% set searchRows = (searchRows.push(searchRow), searchRows) %}
               {% endfor %}

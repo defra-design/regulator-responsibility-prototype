@@ -172,9 +172,9 @@ function buildTab (data) {
 // 2.1: what allocation adds to a list's locals — the allocation stamp has
 // already been applied to `rows`. The admin user's tab ids, or the basic
 // user's own-work ones, decide which tab can open.
-function allocationListLocals (allocation, req, rows, laneValue, statusTabs, sort) {
+function allocationListLocals (allocation, req, rows, laneValue, sort) {
   var locals = allocation.listLocals(req, rows, laneValue)
-  ;['mineTab', 'toActionTab', 'completedTab'].forEach(function (key) {
+  ;['unassignedTab', 'teamTab', 'mineTab', 'toActionTab', 'completedTab'].forEach(function (key) {
     locals[key] = buildTab(locals[key].data.slice().sort(sort))
   })
   // A basic user works their queue oldest first (user need CWM-13); the
@@ -182,8 +182,8 @@ function allocationListLocals (allocation, req, rows, laneValue, statusTabs, sor
   locals.toActionTab = buildTab(locals.toActionTab.data.slice().reverse())
   var isAdmin = allocationLayer.isAdmin(req)
   locals.activeTab = normaliseTab(req.query.tab,
-    isAdmin ? ['mine'].concat(statusTabs) : ['to-action', 'completed'],
-    isAdmin ? 'pending' : 'to-action')
+    isAdmin ? ['unassigned', 'team', 'mine', 'completed'] : ['to-action', 'completed'],
+    isAdmin ? 'unassigned' : 'to-action')
   return locals
 }
 
@@ -574,6 +574,7 @@ function applyStatusOverride (req, refNumber, status, reason) {
 // who merely holds the case, so this is not the holder.
 var REG_DECIDED_STATUSES = ['Queried', 'Granted', 'Refused', 'Accepted', 'Rejected', 'Cancelled']
 var PD_DECIDED_STATUSES = ['Accepted', 'Rejected']
+var PD_TAB_STATUSES = ['Pending', 'Accepted', 'Rejected']
 var seedHash = require('../../lib/data/certificates').previousYearsHash
 var SEED_MONTHS = require('../../lib/data/certificates').MONTH_NAMES
 
@@ -961,7 +962,11 @@ function loadRequests (req) {
         applicationDateIso: latest.iso || toIsoDate(record.date),
         applicationStatus: status,
         displayStatus: status,
-        displayStatusClass: REVIEW_TAG_CLASSES[status] || ''
+        displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
+        // Who decided it, for Completed: the person who did, or a seeded
+        // decider for a decision already in the data, as registration's.
+        actionedBy: people.map(function (p) { return p.actionedBy }).filter(Boolean)[0] ||
+          ((seededDecision({ refNumber: people[0].id, date: latest.text || record.date }, status) || {}).by || null)
       })
       if (bucket === 'open') openIds.push(people[0].id)
     })
@@ -1605,29 +1610,18 @@ function registerCdpMigrationRoutes (router) {
     // allocation stamp says who holds each one.
     var scoped = regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req))
     var sort = newestFirst('submissionDateIso', 'orgName')
-    function tabFor (status) {
-      return buildTab(scoped.filter(function (r) {
-        return r.registrationStatus === status
-      }).sort(sort))
-    }
-
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
     // The admin user's tabs are option 2's with "Assigned to me" in front; the
     // basic user sees their own caseload only.
-    var alloc = allocationListLocals(regAllocation, req, scoped, producerType,
-      ['pending', 'queried', 'granted', 'refused', 'cancelled'], sort)
+    // Only the statuses the list has always shown: an organisation that has
+    // not registered ("Not submitted") is not work, nor completed.
+    var alloc = allocationListLocals(regAllocation, req, scoped.filter(function (r) {
+      return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
+    }), producerType, sort)
 
     res.render(VIEW + '/registration/index', Object.assign(alloc, {
       producerType: producerType,
-      pendingTab: tabFor('Pending'),
-      queriedTab: tabFor('Queried'),
-      grantedTab: tabFor('Granted'),
-      refusedTab: tabFor('Refused'),
-      // Cancelled registrations are historical records that leave a
-      // re-submission in the pot — the same model CSoC uses. The panel carries
-      // a Re-submission status column so a regulator can see who still owes one.
-      cancelledTab: tabFor('Cancelled'),
       searchTerm: searchTerm,
       // Searched across every lane, not only this one — see allRegistrations.
       // Per-field matching rules — see searchRegistrations.
@@ -2072,23 +2066,14 @@ function registerCdpMigrationRoutes (router) {
     var requests = apAllocation.stamp(req, loadRequests(req))
     var sort = newestFirst('applicationDateIso', 'organisation')
 
-    function tabFor (status) {
-      return buildTab(requests.filter(function (r) {
-        return r.applicationStatus === status
-      }).sort(sort))
-    }
-
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
     // Shown once, straight after a transfer.
     var transferred = req.session.data[AP_SESSION.TRANSFER_SUCCESS] || null
     delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
 
-    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, ['pending', 'accepted', 'rejected'], sort), {
+    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort), {
       transferred: transferred,
-      pendingTab: tabFor('Pending'),
-      acceptedTab: tabFor('Accepted'),
-      rejectedTab: tabFor('Rejected'),
       searchTerm: searchTerm,
       searchResults: organisationSearchResults(searchTerm),
       version: version
@@ -2263,12 +2248,6 @@ function registerCdpMigrationRoutes (router) {
     ))
     var sort = newestFirst('submissionDateIso', 'orgName')
 
-    function tabFor (status) {
-      return buildTab(scoped.filter(function (s) {
-        return s.packagingStatus === status
-      }).sort(sort))
-    }
-
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
     // A decision returns here, not to the submission, so the banner is read
@@ -2284,12 +2263,9 @@ function registerCdpMigrationRoutes (router) {
       ? { orgName: decidedRow.orgName, action: acceptedRef ? 'accepted' : 'rejected' }
       : null
 
-    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped, producerType, ['pending', 'accepted', 'rejected'], sort), {
+    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort), {
       decision: decision,
       producerType: producerType,
-      pendingTab: tabFor('Pending'),
-      acceptedTab: tabFor('Accepted'),
-      rejectedTab: tabFor('Rejected'),
       searchTerm: searchTerm,
       // Across both producer types, as registration's search covers all its
       // lanes, stamped so the admin user sees who holds each result.
@@ -2384,7 +2360,7 @@ function registerCdpMigrationRoutes (router) {
   // Back to the lane and tab the row now sits in, not the one it came from.
   function pdListUrlFor (submission) {
     return PD_LIST_URL + '?producer-type=' + submission.producerType +
-      '&tab=' + String(submission.displayStatus || 'Pending').toLowerCase()
+      (submission.displayStatus && submission.displayStatus !== 'Pending' ? '&tab=completed' : '')
   }
 
   var PACKAGING_ACTIVITY_LABELS = {

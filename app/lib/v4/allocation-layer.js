@@ -376,7 +376,17 @@ function createAllocation (config) {
   function listLocals (req, rows, subNavValue) {
     var user = req.session.data.currentUser || {}
     var admin = isAdmin(req)
-    var mine = rows.filter(function (r) { return r.allocatedTo === user.id })
+    var tab = function (data) { return { data: data, count: data.length } }
+
+    // The tabs follow who holds the work, as on certificates (2 Nov 2026):
+    // active work by holder, then what is done. A query stays active, with
+    // whoever holds it. A done row sits with whoever decided it.
+    var isActive = function (r) { return config.activeStatuses.indexOf(statusOf(r)) !== -1 }
+    var active = rows.filter(isActive)
+    var done = rows.filter(function (r) { return !isActive(r) }).map(function (r) {
+      return Object.assign({}, r, { allocatedToName: r.actionedBy || r.allocatedToName })
+    })
+    var mine = active.filter(function (r) { return r.allocatedTo === user.id })
 
     var locals = {
       allocWf: wf,
@@ -384,14 +394,13 @@ function createAllocation (config) {
       allocListUrl: listUrl(subNavValue),
       allocActionBase: config.urlBase,
       currentUserId: user.id,
-      mineTab: { data: mine, count: mine.length }
+      unassignedTab: tab(active.filter(function (r) { return !r.allocatedTo })),
+      teamTab: tab(active.filter(function (r) { return r.allocatedTo && r.allocatedTo !== user.id })),
+      mineTab: tab(mine),
+      toActionTab: tab(mine),
+      // The basic user's Completed holds only what they decided.
+      completedTab: tab(admin ? done : done.filter(function (r) { return r.allocatedToName === user.name }))
     }
-
-    // The basic user's own caseload: work still to do, then work done.
-    var isActive = function (r) { return config.activeStatuses.indexOf(statusOf(r)) !== -1 }
-    locals.toActionTab = { data: mine.filter(isActive), count: mine.filter(isActive).length }
-    var done = mine.filter(function (r) { return !isActive(r) })
-    locals.completedTab = { data: done, count: done.length }
 
     if (admin) {
       var bag = allocations(req)
@@ -418,6 +427,9 @@ function createAllocation (config) {
       })
     }
 
+    // A visit to the list drops an abandoned bulk assign selection, as on
+    // certificates, so a later Distribute draws from the whole pool.
+    delete req.session.data[keys.PENDING_ASSIGN]
     locals.allocSuccess = req.session.data[keys.SUCCESS] || null
     delete req.session.data[keys.SUCCESS]
     locals.allocError = req.session.data[keys.ERROR] || null
@@ -451,7 +463,7 @@ function createAllocation (config) {
     }
 
     function backToList (req, res, value, tab) {
-      res.redirect(listUrl(value, encodeURIComponent(tab || 'pending')))
+      res.redirect(listUrl(value, encodeURIComponent(tab || 'unassigned')))
     }
 
     // Assign: remember the selection, then into bulk assign with the
@@ -494,7 +506,7 @@ function createAllocation (config) {
           return { id: m.id, name: m.name, region: m.region || null, awaitingReview: w.awaitingReview, totalAllocated: w.totalAllocated }
         }),
         subNavValue: pending.lane,
-        cancelHref: listUrl(pending.lane, pending.tab || 'pending'),
+        cancelHref: listUrl(pending.lane, pending.tab || 'unassigned'),
         confirmUrl: config.urlBase + '/assign-to-basic-user/confirm',
         version: 'v4'
       }
@@ -590,7 +602,7 @@ function createAllocation (config) {
         poolCount: unallocatedPool(rows).length,
         currentCaseload: mineNow.awaitingReview,
         formAction: config.urlBase + '/assign-count',
-        cancelHref: listUrl(value, 'pending'),
+        cancelHref: listUrl(value, 'unassigned'),
         version: 'v4'
       }
     }
@@ -625,7 +637,7 @@ function createAllocation (config) {
       pool.forEach(function (r) { bag[r[config.idField]] = locals.memberId })
       save(req, bag, pool.map(function (r) { return r[config.idField] }))
       req.session.data[keys.SUCCESS] = { type: 'assign', count: pool.length, memberName: locals.memberName }
-      backToList(req, res, value, 'pending')
+      backToList(req, res, value, 'team')
     })
 
     // Bulk distribute the lane's unassigned pending cases: how many each, then review.
@@ -643,7 +655,7 @@ function createAllocation (config) {
         unallocatedCount: bulkPool(req, rows).length,
         statusCaption: config.headlineHeading,
         formAction: config.urlBase + '/distribute-settings',
-        backHref: listUrl(value, (req.session.data[keys.PENDING_ASSIGN] || {}).tab || 'pending'),
+        backHref: listUrl(value, (req.session.data[keys.PENDING_ASSIGN] || {}).tab || 'unassigned'),
         version: 'v4'
       })
     })
@@ -692,7 +704,7 @@ function createAllocation (config) {
       req.session.data[keys.SUCCESS] = { type: 'distribute', count: Object.keys(proposed).length }
       delete req.session.data[keys.BULK]
       delete req.session.data[keys.PENDING_ASSIGN]
-      backToList(req, res, bulk.lane, 'pending')
+      backToList(req, res, bulk.lane, 'team')
     })
   }
 
