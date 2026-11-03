@@ -187,7 +187,10 @@ function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSor
   var isAdmin = allocationLayer.isAdmin(req)
   // The tabs this persona sees, from the one shared definition, each with
   // its rows: the templates loop over them, so order and copy live there.
-  var tabSpecs = isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs()
+  // No Completed tab: with allocation it only grows, so it would become
+  // unmanageable (decision, 3 Nov 2026). Decided work is found by search.
+  var tabSpecs = (isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs())
+    .filter(function (spec) { return spec.id !== 'completed' })
   var OWN_DATA = { 'to-action': 'toActionTab', completed: 'completedTab' }
   locals.allocTabs = tabSpecs.map(function (spec) {
     return Object.assign({}, spec, {
@@ -2421,10 +2424,9 @@ function registerCdpMigrationRoutes (router) {
     return PD_DETAILS_BASE + '/submission-details?ref=' + encodeURIComponent(refNumber)
   }
 
-  // Back to the lane and tab the row now sits in, not the one it came from.
+  // Back to the lane the row sits in.
   function pdListUrlFor (submission) {
-    return PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission)) +
-      (submission.displayStatus && submission.displayStatus !== 'Pending' ? '&tab=completed' : '')
+    return PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission))
   }
 
   var PACKAGING_ACTIVITY_LABELS = {
