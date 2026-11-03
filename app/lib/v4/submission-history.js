@@ -102,14 +102,24 @@ function periodWindow (period, year) {
     : [new Date(year + 1, 0, 1), new Date(year + 1, 2, 31)]
 }
 
-function packagingHistory (submission, tagClasses) {
+// family: v4's original and re-submissions for this submission, decisions
+// applied; the others show here as real rows, not seeded ones.
+function packagingHistory (submission, tagClasses, family) {
   var orgId = String(submission.orgId)
   var period = String(submission.SubmissionPeriod || '')
   var year = parseInt((period.match(/(20\d\d)/) || [])[1], 10) || (parseInt(submission.year, 10) - 1)
   var current = new Date(submission.date)
 
   // The submission on the page is left out: its details are already above.
-  var currentYear = []
+  var currentYear = (family || []).filter(function (row) {
+    return row.refNumber !== submission.refNumber
+  }).map(function (row) {
+    return entry({
+      period: row.SubmissionPeriod,
+      resubmission: !!row.isResubmission,
+      status: row.displayStatus || row.packagingStatus
+    }, new Date(row.date), tagClasses)
+  })
 
   // Reporting the second half means the first half of the year is in.
   if (period.indexOf('July to December') === 0 && submission.typeLabel !== 'Small producer') {

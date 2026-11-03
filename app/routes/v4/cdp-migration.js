@@ -89,6 +89,7 @@ var LEGACY_SUB_NAV = {
 var applications = require('../../lib/data/applications')
 var registrations = require('../../lib/data/registrations')
 var packagingRows = require('../../lib/data/packaging')
+var pdSubmissions = require('../../lib/v4/packaging-submissions')
 var decisions = require('../../lib/state/decisions')
 var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
 // Each regulator's pools hold only the producers in its own nation.
@@ -128,6 +129,7 @@ var REVIEW_TAG_CLASSES = {
 // is green, as Granted is on registration.
 var PACKAGING_TAG_CLASSES = {
   'Pending': '',
+  'Queried': 'govuk-tag--purple',
   'Accepted': 'govuk-tag--green',
   'Rejected': 'govuk-tag--red'
 }
@@ -564,8 +566,9 @@ var pdAllocation = allocationLayer.createAllocation({
   nameLabel: 'Organisation name',
   statusField: 'packagingStatus',
   poolStatus: 'Pending',
-  activeStatuses: ['Pending'],
-  workloadColumns: REVIEW_WORKLOAD,
+  // A queried submission stays work, with whoever queried it.
+  activeStatuses: ['Pending', 'Queried'],
+  workloadColumns: [REVIEW_WORKLOAD[0], { key: 'queried', label: 'Queried', status: 'Queried' }, REVIEW_WORKLOAD[1], REVIEW_WORKLOAD[2]],
   workloadCaption: 'Caseload by basic user and submission status',
   headlineHeading: 'Pending submissions',
   subNavParam: 'producer-type',
@@ -626,8 +629,8 @@ function applyStatusOverride (req, refNumber, status, reason) {
 // user, a few days after it was submitted. Activity records actions, never
 // who merely holds the case, so this is not the holder.
 var REG_DECIDED_STATUSES = ['Queried', 'Granted', 'Refused', 'Accepted', 'Rejected', 'Cancelled']
-var PD_DECIDED_STATUSES = ['Accepted', 'Rejected']
-var PD_TAB_STATUSES = ['Pending', 'Accepted', 'Rejected']
+var PD_DECIDED_STATUSES = ['Queried', 'Accepted', 'Rejected']
+var PD_TAB_STATUSES = ['Pending', 'Queried', 'Accepted', 'Rejected']
 var seedHash = require('../../lib/data/certificates').previousYearsHash
 var SEED_MONTHS = require('../../lib/data/certificates').MONTH_NAMES
 
@@ -726,9 +729,11 @@ var ORG_DETAILS_FILES = {
 }
 
 // Rows from lib/data/packaging.js, the same caseworking allocation lists.
+// v4's own packaging submissions: separate from registration, with queries
+// and re-submissions (lib/v4/packaging-submissions.js).
 function loadPackagingData () {
-  return packagingRows.rows()
-    .filter(function (s) { return inRegulatorPool(s.orgId) })
+  return pdSubmissions.build(packagingRows.rows()
+    .filter(function (s) { return inRegulatorPool(s.orgId) }))
     .map(function (s) {
       var status = packagingRows.statusOf(s)
       return Object.assign({}, s, {
@@ -753,7 +758,8 @@ var PD_SESSION = {
   // Shared with option 2 and caseworking allocation (decided 16 Oct 2026).
   STATUS_OVERRIDES: decisions.STORES.packaging,
   ACCEPT_SUCCESS: 'a21p-accept-success',
-  REJECT_SUCCESS: 'a21p-reject-success'
+  REJECT_SUCCESS: 'a21p-reject-success',
+  QUERY_SUCCESS: 'a21p-query-success'
 }
 
 var PD_LIST_URL = '/' + version + BASE + '/packaging-data/index'
@@ -793,6 +799,7 @@ function withPackagingOverrides (rows, req) {
           actionedBy: seeded.by,
           actionVerb: seeded.action,
           actionStamp: seeded.stamp,
+          actionReason: row.queryReason || row.actionReason,
           // A rejection in the data recorded no answer; most ask for one.
           resubmissionRequired: row.resubmissionRequired || (seeded.action === 'Rejected' ? 'yes' : null)
         })
@@ -1475,7 +1482,7 @@ function basicUserQueues (req, csoc) {
     queue('registration', 'Registration', [group(DIRECT,
       mine(regAllocation, withStatusOverrides(directRegistrations, req), 'registrationStatus', ['Pending', 'Queried']))]),
     queue('packaging', 'Packaging', [group(DIRECT,
-      mine(pdAllocation, withPackagingOverrides(loadPackagingData().filter(function (r) { return r.producerType === 'direct-producer' }), req), 'packagingStatus', ['Pending']))]),
+      mine(pdAllocation, withPackagingOverrides(loadPackagingData().filter(function (r) { return r.producerType === 'direct-producer' }), req), 'packagingStatus', ['Pending', 'Queried']))]),
     queue('certificates', 'CSoC', [group(DIRECT,
       csoc.getCaseworkerItems(req, userId, version).filter(function (c) { return c.type === 'direct-producer' }))]),
     queue('people', 'People applications', [group(null,
@@ -2347,7 +2354,7 @@ function registerCdpMigrationRoutes (router) {
   // in the lane being read, whatever state each one is in, from the same
   // overridden rows the list renders — so a decision taken in option 2 reads
   // the same in the file as on screen.
-  var PACKAGING_TAB_STATUSES = ['Pending', 'Accepted', 'Rejected']
+  var PACKAGING_TAB_STATUSES = PD_TAB_STATUSES
 
   router.get(BASE + '/packaging-data/export-all', function (req, res) {
     var producerType = pdLane(req.query['producer-type'])
@@ -2442,8 +2449,12 @@ function registerCdpMigrationRoutes (router) {
 
     var acceptSuccess = req.session.data[PD_SESSION.ACCEPT_SUCCESS] === ref
     var rejectSuccess = req.session.data[PD_SESSION.REJECT_SUCCESS] === ref
+    var querySuccess = req.session.data[PD_SESSION.QUERY_SUCCESS] === ref
     if (acceptSuccess) delete req.session.data[PD_SESSION.ACCEPT_SUCCESS]
     if (rejectSuccess) delete req.session.data[PD_SESSION.REJECT_SUCCESS]
+    if (querySuccess) delete req.session.data[PD_SESSION.QUERY_SUCCESS]
+    // The original and its re-submissions, decisions applied.
+    var family = withPackagingOverrides(pdSubmissions.family(loadPackagingData(), row), req)
 
     res.render(VIEW + '/packaging-data/submission-details', {
       submission: submission,
@@ -2452,7 +2463,7 @@ function registerCdpMigrationRoutes (router) {
       listUrl: pdListUrlFor(submission),
       downloadUrl: '/public/submission-files/packaging-data/' +
         (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
-      history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES),
+      history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES, family),
       // Who took each action and when, as on registration.
       activity: registrationActivity(req, [submission], ref, {
         overrides: getPackagingOverrides(req),
@@ -2465,8 +2476,38 @@ function registerCdpMigrationRoutes (router) {
       activityLabels: PACKAGING_ACTIVITY_LABELS,
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
+      querySuccess: querySuccess,
       version: version
     })
+  })
+
+  // Query: a reason, then back to the submission. A queried submission stays
+  // work, with whoever queried it; the producer answers by re-submitting.
+  router.get(BASE + '/packaging-data/query-submission', function (req, res) {
+    var row = findPackagingByRef(req.query.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+    res.render(VIEW + '/packaging-data/query-submission', {
+      submission: row, ref: row.refNumber, detailsBase: PD_DETAILS_BASE, version: version
+    })
+  })
+
+  router.post(BASE + '/packaging-data/query-submission', function (req, res) {
+    var row = findPackagingByRef(req.body.ref)
+    if (!row) return res.redirect(PD_LIST_URL)
+    var reason = String(req.body['query-reason'] || '').trim()
+    if (!reason) {
+      var errText = '[Error message — no query reason entered]'
+      return res.render(VIEW + '/packaging-data/query-submission', {
+        submission: row,
+        ref: row.refNumber,
+        detailsBase: PD_DETAILS_BASE,
+        errors: { summary: [{ text: errText, href: '#query-reason' }], queryReason: { text: errText } },
+        version: version
+      })
+    }
+    applyPackagingOverride(req, row.refNumber, 'Queried', reason)
+    req.session.data[PD_SESSION.QUERY_SUCCESS] = row.refNumber
+    res.redirect(pdDetailsUrlFor(row.refNumber))
   })
 
   router.get(BASE + '/packaging-data/accept-submission', function (req, res) {
