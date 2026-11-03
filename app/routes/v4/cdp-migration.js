@@ -1466,9 +1466,11 @@ function registerCdpMigrationRoutes (router) {
 
   // The admin lists remember ?view=future (the allocation panel, the future
   // option) in the session. Coming in through the regulator index is the
-  // first-release journey, so it starts from the first-release view.
+  // first-release journey, so it starts from the first-release view, unless
+  // the link asks for the future iteration (?view=future, home page card).
   router.get(BASE + '/regulator-index', function (req, res, next) {
     delete req.session.data[allocationLayer.LIST_VIEW_KEY]
+    allocationLayer.futureView(req)
     next()
   })
 

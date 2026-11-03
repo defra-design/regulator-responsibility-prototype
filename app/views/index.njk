@@ -351,9 +351,14 @@
             heading: "Option 2.1: allocation",
             variantsLabel: "Index page",
             body: "Builds on the work in Option 2 and adds the ability to allocate work.",
-            links: [
-              { text: "Admin user", href: "/v4/regulator-index?persona=admin-user" },
-              { text: "Basic user", href: "/v4/regulator-index?persona=basic-user" }
+            linkGroups: [
+              { heading: "First release", links: [
+                { text: "Admin user", href: "/v4/regulator-index?persona=admin-user" }
+              ] },
+              { heading: "Future iteration", links: [
+                { text: "Admin user", href: "/v4/regulator-index?persona=admin-user&view=future" },
+                { text: "Basic user", href: "/v4/regulator-index?persona=basic-user" }
+              ] }
             ],
             variants: [
               { text: "Regulator index: search and MoJ cards", href: "/v4/regulator-index--search-cards?persona=admin-user", hint: "A search for a producer, then the services as cards grouped by section" },
@@ -458,6 +463,19 @@
                       href: link.href,
                       classes: "govuk-!-margin-bottom-2"
                     }) }}
+                  {% endfor %}
+
+                  {# Links grouped by release: Option 2.1 delivers the admin
+                     user first, then both personas in a later iteration. #}
+                  {% for group in option.linkGroups %}
+                    <h5 class="govuk-heading-s govuk-!-margin-top-4 govuk-!-margin-bottom-2">{{ group.heading }}</h5>
+                    {% for link in group.links %}
+                      {{ govukButton({
+                        text: link.text,
+                        href: link.href,
+                        classes: "govuk-!-margin-bottom-2"
+                      }) }}
+                    {% endfor %}
                   {% endfor %}
 
                   {# One details per section (contexts), or the one context. #}

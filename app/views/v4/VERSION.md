@@ -16,8 +16,10 @@ Changes to Option 2 are no longer ported here, and changes here are not
 ported back.
 
 **Entry points:** `/v4/regulator-index?persona=admin-user` and
-`?persona=basic-user`. Both are on the Option 2.1 card at
-`/?tab=caseworking&section=cdp-migration`. `/v4` redirects to the regulator
+`?persona=basic-user`. The Option 2.1 card at
+`/?tab=caseworking&section=cdp-migration` splits them by release (3 Nov
+2026): the first release delivers the admin user only; a future iteration
+adds the basic user, and its admin user link opens with `?view=future`. `/v4` redirects to the regulator
 index.
 
 **Milestone:** `cdp-migration-option-2-1` in `app/data/milestones.json`.
