@@ -6,32 +6,26 @@
   "intro": [
     "Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
     "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data.",
-    "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Each names its source and whether it is grounded in a source, a team decision, or inferred."
+    "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
       {
         "type": "meets",
-        "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "The admin user ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+        "text": "Anyone ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+        "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
         "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A basic user has their own To action and Completed lists.",
-        "source": "User needs log, CWM-21, CWM-23; Allocation roles and requirements, CW-01, CW-03",
         "sourceKind": "grounded"
       },
       {
@@ -48,7 +42,7 @@
       },
       {
         "type": "meets",
-        "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+        "text": "The lists open newest first, so new work that is not yet allocated is at the top.",
         "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
         "sourceKind": "grounded"
       },
@@ -77,15 +71,32 @@
         "sourceKind": "grounded"
       }
     ],
-    "missing": [
+    "future": [
       {
-        "type": "missing",
-        "text": "Not in the first release: Team workload, each basic user’s caseload by status, and assigning by number, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
-        "sourceKind": "grounded"
+        "type": "future",
+        "text": "A caseworker's Completed holds only what they decided.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "A caseworker has their own To action and Completed lists.",
+        "source": "User needs log, CWM-21, CWM-23; Allocation roles and requirements, CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "A caseworker's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+        "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "Team workload, with each caseworker's caseload by status, and assigning by number come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
       }
     ],
-    "change": [],
     "explore": [
       {
         "type": "explore",
@@ -125,13 +136,13 @@
           "flags": [
             {
               "type": "meets",
-              "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "The admin user ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+              "text": "Anyone ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
@@ -143,9 +154,15 @@
             },
             {
               "type": "meets",
-              "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+              "text": "The lists open newest first, so new work that is not yet allocated is at the top.",
               "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
               "sourceKind": "grounded"
+            },
+            {
+              "type": "future",
+              "text": "A caseworker's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             },
             {
               "type": "meets",
@@ -178,10 +195,10 @@
           },
           "flags": [
             {
-              "type": "missing",
-              "text": "Not in the first release: Team workload, each basic user’s caseload by status, and assigning by number, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
-              "sourceKind": "grounded"
+              "type": "future",
+              "text": "Team workload, with each caseworker's caseload by status, and assigning by number come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             }
           ]
         },
@@ -203,9 +220,15 @@
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+              "text": "Completed holds every decided submission (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
+            },
+            {
+              "type": "future",
+              "text": "A caseworker's Completed holds only what they decided.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             }
           ]
         }
@@ -214,7 +237,7 @@
     {
       "id": "basic-list",
       "title": "Packaging data list, basic user",
-      "note": "The current service shows every regulator the same full list. Option 2.1 shows a basic user only their own cases.",
+      "note": "Future release, with the team lead and caseworker roles: in the first release everyone gets the same list. The current service shows every regulator the same full list. Option 2.1 shows a basic user only their own cases.",
       "pairs": [
         {
           "id": "to-action-basic",
@@ -233,22 +256,22 @@
           },
           "flags": [
             {
-              "type": "meets",
-              "text": "The basic user’s own work is in one place.",
-              "source": "User needs log, CWM-20, CWM-21; Allocation roles and requirements, CW-01",
-              "sourceKind": "grounded"
-            },
-            {
-              "type": "meets",
-              "text": "A basic user works only their own queue: they cannot browse unassigned submissions or assign work to themselves. Only the admin user allocates, as agreed.",
-              "source": "Team decision 22 October 2026",
+              "type": "future",
+              "text": "A caseworker’s own work is in one place.",
+              "source": "User needs log, CWM-20, CWM-21; Allocation roles and requirements, CW-01; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
             },
             {
-              "type": "meets",
-              "text": "A basic user's To action list opens oldest first, so they work on submissions in the right order (user need CWM-13).",
-              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
-              "sourceKind": "grounded"
+              "type": "future",
+              "text": "A caseworker works only their own queue: they cannot browse unassigned submissions or assign work to themselves. Only the team lead allocates.",
+              "source": "Team decision 22 October 2026; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
+            },
+            {
+              "type": "future",
+              "text": "A caseworker's To action list opens oldest first, so they work on submissions in the right order (user need CWM-13).",
+              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             }
           ]
         }

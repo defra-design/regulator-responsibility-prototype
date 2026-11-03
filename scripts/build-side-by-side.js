@@ -6,8 +6,8 @@
 //
 // Each pair shows the current service on the left and Option 2.1 on the right,
 // or a placeholder where one side has no equivalent, then the flags saying
-// whether Option 2.1 meets the need, is missing it, needs changing or needs
-// design exploration. Every
+// whether Option 2.1 meets the need, is missing it, needs changing, needs
+// design exploration or comes in a future release. Every
 // section, and the whole page, has a "Copy to Mural" button: one area with a
 // row per pair (title, both screenshots, the flags as coloured boxes).
 // Never edit the HTML by hand: change the model and rebuild.
@@ -29,7 +29,9 @@ var FLAG = {
   missing: { label: 'Missing', tag: 'govuk-tag--red', mural: '#f6d7d2' },
   change: { label: 'Needs changing', tag: 'govuk-tag--orange', mural: '#fcd7b3' },
   // A gap the team will explore as a design option rather than build as is.
-  explore: { label: 'Design exploration', tag: 'govuk-tag--blue', mural: '#d2e2f1' }
+  explore: { label: 'Design exploration', tag: 'govuk-tag--blue', mural: '#d2e2f1' },
+  // Comes with the team lead and caseworker roles, after the first release.
+  future: { label: 'Future release', tag: 'govuk-tag--grey', mural: '#e5e6e7' }
 }
 
 function esc (s) {
@@ -104,7 +106,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     pairs + '</section>'
 }).join('\n')
 
-var summaryFlags = ['missing', 'change', 'explore', 'meets'].reduce(function (all, key) {
+var summaryFlags = ['missing', 'change', 'explore', 'future', 'meets'].reduce(function (all, key) {
   return all.concat(((model.summary && model.summary[key]) || []).map(function (f) { return Object.assign({ type: key }, f) }))
 }, [])
 

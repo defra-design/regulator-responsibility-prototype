@@ -6,7 +6,7 @@
   "intro": [
     "In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
     "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data.",
-    "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Each flag names its source and says whether it is grounded, a team decision or inferred."
+    "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
   ],
   "summary": {
     "meets": [
@@ -18,33 +18,21 @@
       },
       {
         "type": "meets",
-        "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "The admin user ticks applications on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
+        "text": "Anyone ticks applications on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+        "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
         "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "The basic user sees only their own caseload, split into To action and Completed.",
-        "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Only the admin user and the basic user the application is assigned to see Accept and Reject.",
-        "source": "Allocation requirements CW-01; team decision: allocation is the gate (project-allocation-as-gate-decision)",
-        "sourceKind": "team-decision"
       },
       {
         "type": "meets",
@@ -66,18 +54,50 @@
       },
       {
         "type": "meets",
-        "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+        "text": "The lists open newest first, so new work that is not yet allocated is at the top.",
         "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
         "sourceKind": "grounded"
       }
     ],
-    "missing": [
+    "future": [
       {
-        "type": "missing",
-        "text": "Not in the first release: Team workload, each basic user's pending, accepted and rejected applications, and sharing a number of applications at once, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
-        "sourceKind": "grounded"
+        "type": "future",
+        "text": "A caseworker's Completed holds only what they decided.",
+        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
       },
+      {
+        "type": "future",
+        "text": "A caseworker sees only their own caseload, split into To action and Completed.",
+        "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "Only the team lead and the caseworker the application is assigned to see Accept and Reject.",
+        "source": "Allocation requirements CW-01; team decision: allocation is the gate (project-allocation-as-gate-decision); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "A caseworker's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+        "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "Team workload, with each caseworker's pending, accepted and rejected applications, and sharing a number of applications at once come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "future",
+        "text": "The organisation page does not say who an application is assigned to, so a caseworker who does not hold it sees a pending card with no buttons and no reason why. Needs changing when the roles come in.",
+        "source": "User needs log CWM-16; Option 2.1 screen; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+        "sourceKind": "team-decision"
+      }
+    ],
+    "missing": [
       {
         "type": "missing",
         "text": "The current service filters the list to approved person or delegated person applications; Option 2.1 has no type filter and says Single or Multiple applications in each row instead.",
@@ -90,12 +110,6 @@
         "type": "change",
         "text": "A pending delegated person sits in the second tab, and nothing in the first tab says an application is waiting there.",
         "source": "Option 2.1 screen; organisation-details.njk (applications are shown on the person's own tab)",
-        "sourceKind": "inferred"
-      },
-      {
-        "type": "change",
-        "text": "The organisation page does not say who an application is assigned to, so a basic user sees a pending card with no buttons and no reason why.",
-        "source": "User needs log CWM-16; Option 2.1 screen",
         "sourceKind": "inferred"
       },
       {
@@ -148,21 +162,27 @@
           "flags": [
             {
               "type": "meets",
-              "text": "The admin user's list has four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "The admin user ticks applications on Unassigned and presses Assign to share them across the team: they say how many each basic user gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
+              "text": "Anyone ticks applications on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "The admin user's lists open newest first, so new work that is not yet allocated is at the top; a basic user's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+              "text": "The lists open newest first, so new work that is not yet allocated is at the top.",
               "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
               "sourceKind": "grounded"
+            },
+            {
+              "type": "future",
+              "text": "A caseworker's To action list opens oldest first, so they work in the right order (user need CWM-13).",
+              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             },
             {
               "type": "meets",
@@ -207,10 +227,10 @@
           },
           "flags": [
             {
-              "type": "missing",
-              "text": "Not in the first release: Team workload, each basic user's pending, accepted and rejected applications, and sharing a number of applications at once, comes back with the allocation panel in a future iteration, shown with ?view=future on the admin list. Until then the admin user sees how work is spread only on the Assigned to team tab.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md)",
-              "sourceKind": "grounded"
+              "type": "future",
+              "text": "Team workload, with each caseworker's pending, accepted and rejected applications, and sharing a number of applications at once come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             }
           ]
         },
@@ -228,9 +248,15 @@
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to. A basic user's Completed holds only what they decided.",
+              "text": "Completed holds every decided request (Accepted, Rejected), read-only, with whoever decided each row in Assigned to.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
+            },
+            {
+              "type": "future",
+              "text": "A caseworker's Completed holds only what they decided.",
+              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             }
           ]
         }
@@ -257,10 +283,10 @@
           },
           "flags": [
             {
-              "type": "meets",
-              "text": "The basic user sees only their own caseload, split into To action and Completed.",
-              "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03",
-              "sourceKind": "grounded"
+              "type": "future",
+              "text": "A caseworker sees only their own caseload, split into To action and Completed.",
+              "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "sourceKind": "team-decision"
             },
             {
               "type": "change",
@@ -270,7 +296,8 @@
             }
           ]
         }
-      ]
+      ],
+      "note": "Future release, with the team lead and caseworker roles: in the first release everyone gets the same list. "
     },
     {
       "id": "decide",
