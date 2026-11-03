@@ -2496,7 +2496,7 @@ function registerCdpMigrationRoutes (router) {
     if (!row) return res.redirect(PD_LIST_URL)
     var reason = String(req.body['query-reason'] || '').trim()
     if (!reason) {
-      var errText = '[Error message — no query reason entered]'
+      var errText = 'Enter the reason for querying this submission'
       return res.render(VIEW + '/packaging-data/query-submission', {
         submission: row,
         ref: row.refNumber,

@@ -2,8 +2,8 @@
    Query a packaging data submission — v4.
 
    Built to the shape of registration/query-registration.njk. Packaging
-   data had no query before (team decision, 3 November 2026), so the
-   wording is placeholder until a content designer writes it.
+   data had no query before (team decision, 3 November 2026). Wording
+   from the content designer review, 3 November 2026.
 
    Inputs:
      submission   — the packaging data submission
@@ -15,7 +15,7 @@
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}[Page title] - {{ submission.orgName }} - GOV.UK
+  {{ "Error: " if errors }}Why are you querying this packaging data submission? - {{ submission.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -44,19 +44,19 @@
           id: "query-reason",
           maxlength: 500,
           label: {
-            text: "[Heading — why the submission is being queried]",
+            text: "Why are you querying this packaging data submission?",
             classes: "govuk-label--l",
             isPageHeading: true
           },
           hint: {
-            text: "[Hint — what the organisation is told, and that they answer by re-submitting]"
+            text: "The organisation will be notified by email. They can answer by re-submitting their packaging data."
           },
           errorMessage: errors.queryReason if errors
         }) }}
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "[Button label]"
+            text: "Query submission"
           }) }}
 
           {{ govukButton({

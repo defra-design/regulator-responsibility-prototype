@@ -105,12 +105,13 @@
         </div>
       </div>
     {% elif querySuccess %}
-      {# Registration's query banner, wording carried verbatim. #}
+      {# Registration's query banner, naming packaging data as the accept and
+         reject banners on this page do (content review, 3 November 2026). #}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {% set queryBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s submission has been queried
+              {{ submission.orgName }}'s packaging data submission has been queried
             </h3>
             <p class="govuk-body">The organisation has been notified by email.</p>
           {% endset %}
@@ -243,7 +244,7 @@
       }) %}
       {% if submission.actionReason %}
         {% set _ = baseRows.push({
-          key: { text: "Reason for rejection" if submission.displayStatus == "Rejected" else "Reason" },
+          key: { text: "Reason for rejection" if submission.displayStatus == "Rejected" else "Reason for query" },
           value: { text: submission.actionReason }
         }) %}
       {% endif %}

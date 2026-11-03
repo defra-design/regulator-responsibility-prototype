@@ -3,9 +3,10 @@
 // ============================================
 //
 // Team decision, 3 November 2026: in v4, packaging data is its own process.
-// A producer submits, a regulator can query, accept or reject, and the
-// producer can re-submit at any time; the newest submission supersedes the
-// older ones (the full flow is a requirement still to work out). A query is
+// A producer submits, a regulator can query, accept or reject, and once a
+// submission has been actioned the producer can re-submit, as in every other
+// version; the newest submission supersedes the older ones (the full flow is
+// a requirement still to work out). A query is
 // answered by re-submitting. Every submission, original or re-submission, is
 // Pending, Queried, Accepted or Rejected.
 //
@@ -32,8 +33,6 @@ var CASES = {
   R26EP5657585960: { resubmissions: [{ days: 15, status: 'Pending' }] },
   // Accepted, then an amended report.
   R25EP6263646566: { resubmissions: [{ days: 24, status: 'Pending' }] },
-  // Re-submitted before the original was decided: the newest supersedes it.
-  R26EP4033701777: { resubmissions: [{ days: 9, status: 'Pending' }] },
   // Queried, and the re-submission queried in turn.
   R25EP7071727374: { status: 'Queried', queryReason: 'Glass is reported under the wrong packaging type. Move it to primary packaging and re-submit.', resubmissions: [{ days: 15, status: 'Queried', queryReason: 'Glass is now in primary packaging but the total has doubled. Check for a duplicate row and re-submit.' }] },
   // Rejected, re-submitted and accepted.
