@@ -114,8 +114,8 @@
       },
       {
         "type": "meets",
-        "text": "The admin user's list opens newest first, so new submissions that are not yet allocated are at the top, ready to allocate. Older ones should already be assigned.",
-        "source": "Team decision 22 October 2026",
+        "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
+        "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
         "sourceKind": "team-decision"
       }
     ],
@@ -130,12 +130,6 @@
         "type": "future",
         "text": "A caseworker sees only their own work, split into To action and Completed.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03; user needs CWM-21 and CWM-23 in app/docs/caseworking/research/_user-needs.json; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "A caseworker's To action list opens oldest first, so they work on submissions in the right order (user need CWM-13).",
-        "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
         "sourceKind": "team-decision"
       },
       {
@@ -175,15 +169,21 @@
         "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list. Design exploration needed: surface it on the dashboard, and on the list or work queue, either as a count of new items or a New tag on each row.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it",
         "sourceKind": "grounded"
+      },
+      {
+        "type": "explore",
+        "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+        "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "explore",
+        "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
       }
     ],
     "change": [
-      {
-        "type": "change",
-        "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows and keeps every list column.",
-        "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png (\"LTD\", 168 pages)",
-        "sourceKind": "grounded"
-      },
       {
         "type": "change",
         "text": "Completed holds Granted, Refused and Cancelled together. Sorting Submission status groups them across all pages (50 rows a page), but there is no single-status list and no count of each. The current service filters to one or more of them, across every registration type.",
@@ -202,12 +202,6 @@
         "type": "missing",
         "text": "Filters cannot be combined. The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. Option 2.1 combines only a lane with a holder tab; everything else is sorting one column at a time.",
         "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results ignore the lanes and tabs and offer no filters.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (all groups apply together); prototype /v4/registration/index?reg-search=Limited",
         "sourceKind": "grounded"
       }
     ]
@@ -241,16 +235,16 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows and keeps every list column.",
-              "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png (\"LTD\", 168 pages)",
-              "sourceKind": "grounded"
+              "type": "explore",
+              "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+              "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
             },
             {
-              "type": "missing",
-              "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results ignore the lanes and tabs and offer no filters.",
-              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (all groups apply together); prototype /v4/registration/index?reg-search=Limited",
-              "sourceKind": "grounded"
+              "type": "explore",
+              "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
             }
           ]
         },
@@ -489,9 +483,9 @@
             },
             {
               "type": "meets",
-              "text": "Columns sort, and the list opens newest first.",
-              "source": "User need CWM-12 in app/docs/caseworking/research/_user-needs.json",
-              "sourceKind": "grounded"
+              "text": "Columns sort, and the list opens oldest first.",
+              "source": "Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
             },
             {
               "type": "meets",
@@ -519,14 +513,8 @@
             },
             {
               "type": "meets",
-              "text": "The admin user's list opens newest first, so new submissions that are not yet allocated are at the top, ready to allocate. Older ones should already be assigned.",
-              "source": "Team decision 22 October 2026",
-              "sourceKind": "team-decision"
-            },
-            {
-              "type": "future",
-              "text": "A caseworker's To action list opens oldest first, so they work on submissions in the right order (user need CWM-13).",
-              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
+              "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
               "sourceKind": "team-decision"
             }
           ]

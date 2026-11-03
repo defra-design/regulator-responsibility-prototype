@@ -9,7 +9,51 @@
     "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
+    "explore": [
+      {
+        "type": "explore",
+        "text": "The newest submission for a period supersedes the earlier ones, but what happens to the original once a re-submission arrives (its status, whether it can still be decided, how the pages show it) is still to work out.",
+        "source": "Requirements log SUB-04; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "explore",
+        "text": "The lanes split direct producers by size, which the current service cannot do, but there is no list of both organisation types together, which the current service gives with both boxes or none. Search is the only view across lanes.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "explore",
+        "text": "The details page does not say who the submission is assigned to, so the admin user must go back to the list to find out. Not a need yet, but important to explore: how the page could show who holds the case without implying they have acted on it.",
+        "source": "Team view 22 October 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "explore",
+        "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      }
+    ],
     "meets": [
+      {
+        "type": "meets",
+        "text": "Packaging data is its own process: it no longer carries the producer's registration status, so cancelled registrations no longer show as packaging submissions.",
+        "source": "Prototype: app/lib/v4/packaging-submissions.js; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "Each re-submission is its own row and details page, marked Re-submission, with the earlier submission left as it was. A producer re-submits once a submission has been actioned, as the current service allows, and the Previous submissions card lists the original and its re-submissions.",
+        "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "A regulator can query a packaging data submission, which the current service cannot. The producer answers by re-submitting, and a queried submission stays work with whoever holds it.",
+        "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
       {
         "type": "meets",
         "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list (NFR-03).",
@@ -42,15 +86,15 @@
       },
       {
         "type": "meets",
-        "text": "Packaging data is allocated by producer, and a producer goes to whoever holds its registration, so a re-submission will stay with that basic user. The sample data has no packaging re-submissions yet.",
-        "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html PKG-01",
+        "text": "Packaging data is allocated by producer, and a producer goes to whoever holds its registration, so a re-submission stays with that basic user.",
+        "source": "Prototype: pdAllocation familyKeyOf in app/routes/v4/cdp-migration.js; app/views/v4/VERSION.md",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
-        "text": "The lists open newest first, so new work that is not yet allocated is at the top.",
-        "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
-        "sourceKind": "grounded"
+        "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
+        "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
+        "sourceKind": "team-decision"
       },
       {
         "type": "meets",
@@ -72,8 +116,26 @@
       },
       {
         "type": "meets",
-        "text": "Search works the same way as on registration and CSoC: it covers both producer types, each result links to its submission and says its producer type and submission type, and the admin user sees who holds it with an Assign or Unassign.",
-        "source": "Prototype: /v4/packaging-data/index search, built 22 October 2026; /v4/registration/index and /v4/certificates-of-compliance/admin-user/certificates search",
+        "text": "Search covers every lane; each result links to its submission and gives its producer type, date submitted, submission period and status, and the admin user sees who holds it.",
+        "source": "Prototype: app/views/v4/packaging-data/index.njk",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "An organisation ID matches exactly, so a pasted ID finds only that organisation. Search no longer matches reference numbers, which are registration's only: before, \"9001\" returned 58 organisations through digits inside their references.",
+        "source": "Prototype: searchPackaging in app/routes/v4/cdp-migration.js; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "Search results show Date submitted and Submission period, so one producer's submissions can be told apart. They do not sort or page. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+        "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; Team decision, 3 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "Submission period sorts by date (start year, start month, end month), so January to June 2026 follows July to December 2025, and part-year and whole-year periods such as April to June 2024 fall in place.",
+        "source": "Prototype: periodSortKey in app/routes/v4/cdp-migration.js",
         "sourceKind": "grounded"
       }
     ],
@@ -92,50 +154,12 @@
       },
       {
         "type": "future",
-        "text": "A caseworker's To action list opens oldest first, so they work in the right order (user need CWM-13).",
-        "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
         "text": "Team workload, with each caseworker's caseload by status, and assigning by number come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
         "sourceKind": "team-decision"
       }
     ],
-    "explore": [
-      {
-        "type": "explore",
-        "text": "The lanes split direct producers by size, which the current service cannot do, but there is no list of both organisation types together, which the current service gives with both boxes or none. Search is the only view across lanes.",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "explore",
-        "text": "The details page does not say who the submission is assigned to, so the admin user must go back to the list to find out. Not a need yet, but important to explore: how the page could show who holds the case without implying they have acted on it.",
-        "source": "Team view 22 October 2026",
-        "sourceKind": "team-decision"
-      }
-    ],
     "change": [
-      {
-        "type": "change",
-        "text": "Search matches an organisation ID or reference anywhere inside it, so an ID can bring back the wrong organisations: \"9001\" returns 58 results, including 778899 because its reference R25EP7788990011 contains the digits. Registration's search fixed this (exact ID, reference from its start); packaging data's did not. The box also says \"name or ID\" but matches references.",
-        "source": "Prototype: filterBy in app/routes/v4/cdp-migration.js (registration's fix is searchRegistrations); /v4/packaging-data/index?reg-search=9001",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "change",
-        "text": "Search results have no Submission period or Date submitted column, so a producer's H1 and H2 submissions look alike except for their reference, and the results do not sort or page: \"Limited\" returns every match on one page.",
-        "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/09-list-searched.png (keeps the period column)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "change",
-        "text": "Submission period sorts as text, not by date, so \"January to June 2026\" would sort before \"July to December 2025\", and \"April to June 2024\" before both. The prototype data holds only 2025 periods, which hides it. The current service offers part-year and whole-year periods too (March to June 2023, January to December 2024).",
-        "source": "Prototype: data-sort-value is the period text (app/views/v4/packaging-data/includes/submissions-tabs.njk); ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period list)",
-        "sourceKind": "grounded"
-      },
       {
         "type": "change",
         "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers most of the status filter. But Accepted and Rejected share Completed: sorting groups them across all pages, with no Rejected-only list or count. A regulator checking rejected submissions that need a resubmission cannot list them (inferred).",
@@ -161,12 +185,6 @@
         "text": "Filters cannot be combined. The current service applies every group at once, for example compliance schemes, Accepted, 2025 and July to December 2025; Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time.",
         "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters)",
         "sourceKind": "grounded"
-      },
-      {
-        "type": "missing",
-        "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results ignore the lanes and tabs and offer no filters.",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png",
-        "sourceKind": "grounded"
       }
     ]
   },
@@ -187,7 +205,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-search-name.png",
-            "alt": "Option 2.1's Manage packaging data submissions page with Limited in the search box, above one table of results with columns organisation name, organisation ID, reference number, producer type, submission type, submission status and assigned to. There is no submission period column. The screenshot shows the top of the page.",
+            "alt": "Option 2.1's Manage packaging data submissions page with Limited in the search box, above one table of results with columns organisation name, organisation ID, producer type, date submitted, submission period, submission status and assigned to. The screenshot shows the top of the page.",
             "url": "/v4/packaging-data/index?reg-search=Limited&persona=admin-user",
             "persona": "Admin user"
           },
@@ -199,23 +217,23 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "Search results have no Submission period or Date submitted column, so a producer's H1 and H2 submissions look alike except for their reference, and the results do not sort or page: \"Limited\" returns every match on one page.",
-              "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/09-list-searched.png (keeps the period column)",
-              "sourceKind": "grounded"
+              "type": "meets",
+              "text": "Search results show Date submitted and Submission period, so one producer's submissions can be told apart. They do not sort or page. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+              "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
             },
             {
-              "type": "missing",
-              "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results ignore the lanes and tabs and offer no filters.",
-              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png",
-              "sourceKind": "grounded"
+              "type": "explore",
+              "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
             }
           ]
         },
         {
           "id": "filter-id",
           "title": "Organisation ID",
-          "note": "Current: a separate Organisation ID box. Option 2.1: the same search box, here for \"9001\".",
+          "note": "Current: a separate Organisation ID box. Option 2.1: the same search box, here with a full organisation ID pasted in.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-pending.png",
             "alt": "The current service's packaging data list filtered to Pending, with the Organisation ID box in the Filter options panel.",
@@ -223,16 +241,16 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-search-id.png",
-            "alt": "Option 2.1's packaging data search for 9001: 58 results, the first BIFFA WASTE SERVICES LIMITED, organisation ID 778899, matched through its reference number R25EP7788990011.",
-            "url": "/v4/packaging-data/index?reg-search=9001&persona=admin-user",
+            "alt": "Option 2.1's packaging data search for 900140: one result, Crediton Dairy Limited, with its producer type, date submitted, submission period, status and who holds it.",
+            "url": "/v4/packaging-data/index?reg-search=900140&persona=admin-user",
             "persona": "Admin user"
           },
           "flags": [
             {
-              "type": "change",
-              "text": "Search matches an organisation ID or reference anywhere inside it, so an ID can bring back the wrong organisations: \"9001\" returns 58 results, including 778899 because its reference R25EP7788990011 contains the digits. Registration's search fixed this (exact ID, reference from its start); packaging data's did not. The box also says \"name or ID\" but matches references.",
-              "source": "Prototype: filterBy in app/routes/v4/cdp-migration.js (registration's fix is searchRegistrations); /v4/packaging-data/index?reg-search=9001",
-              "sourceKind": "grounded"
+              "type": "meets",
+              "text": "An organisation ID matches exactly, so a pasted ID finds only that organisation. Search no longer matches reference numbers, which are registration's only: before, \"9001\" returned 58 organisations through digits inside their references.",
+              "source": "Prototype: searchPackaging in app/routes/v4/cdp-migration.js; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
             }
           ]
         },
@@ -313,9 +331,9 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "Submission period sorts as text, not by date, so \"January to June 2026\" would sort before \"July to December 2025\", and \"April to June 2024\" before both. The prototype data holds only 2025 periods, which hides it. The current service offers part-year and whole-year periods too (March to June 2023, January to December 2024).",
-              "source": "Prototype: data-sort-value is the period text (app/views/v4/packaging-data/includes/submissions-tabs.njk); ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period list)",
+              "type": "meets",
+              "text": "Submission period sorts by date (start year, start month, end month), so January to June 2026 follows July to December 2025, and part-year and whole-year periods such as April to June 2024 fall in place.",
+              "source": "Prototype: periodSortKey in app/routes/v4/cdp-migration.js",
               "sourceKind": "grounded"
             }
           ]
@@ -399,9 +417,9 @@
             },
             {
               "type": "meets",
-              "text": "The lists open newest first, so new work that is not yet allocated is at the top.",
-              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js",
-              "sourceKind": "grounded"
+              "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
+              "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
+              "sourceKind": "team-decision"
             },
             {
               "type": "meets",
@@ -413,12 +431,6 @@
               "type": "meets",
               "text": "The pool holds only the Environment Agency’s own (English) producers.",
               "source": "Team decision, 21 Oct 2026 (project-v4-regulator-nation-pools)",
-              "sourceKind": "team-decision"
-            },
-            {
-              "type": "future",
-              "text": "A caseworker's To action list opens oldest first, so they work in the right order (user need CWM-13).",
-              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
             }
           ]
@@ -511,12 +523,6 @@
               "text": "A caseworker works only their own queue: they cannot browse unassigned submissions or assign work to themselves. Only the team lead allocates.",
               "source": "Team decision 22 October 2026; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
-            },
-            {
-              "type": "future",
-              "text": "A caseworker's To action list opens oldest first, so they work on submissions in the right order (user need CWM-13).",
-              "source": "Team decision 22 October 2026; user need CWM-13 in app/docs/caseworking/research/_user-needs.json; prototype allocationListLocals in app/routes/v4/cdp-migration.js; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
             }
           ]
         }
@@ -543,6 +549,30 @@
             "persona": "Admin user"
           },
           "flags": [
+            {
+              "type": "meets",
+              "text": "A regulator can query a packaging data submission, which the current service cannot. The producer answers by re-submitting, and a queried submission stays work with whoever holds it.",
+              "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
+            },
+            {
+              "type": "meets",
+              "text": "Each re-submission is its own row and details page, marked Re-submission, with the earlier submission left as it was. A producer re-submits once a submission has been actioned, as the current service allows, and the Previous submissions card lists the original and its re-submissions.",
+              "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
+            },
+            {
+              "type": "meets",
+              "text": "Packaging data is its own process: it no longer carries the producer's registration status, so cancelled registrations no longer show as packaging submissions.",
+              "source": "Prototype: app/lib/v4/packaging-submissions.js; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
+            },
+            {
+              "type": "explore",
+              "text": "The newest submission for a period supersedes the earlier ones, but what happens to the original once a re-submission arrives (its status, whether it can still be decided, how the pages show it) is still to work out.",
+              "source": "Requirements log SUB-04; Team decision, 3 November 2026",
+              "sourceKind": "team-decision"
+            },
             {
               "type": "meets",
               "text": "The details a caseworker needs to decide, and to judge how to allocate, are all here, as in the current service.",
