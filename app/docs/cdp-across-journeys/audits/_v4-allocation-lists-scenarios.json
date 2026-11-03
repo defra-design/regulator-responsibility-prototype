@@ -8,7 +8,7 @@
   "heading": "Allocation lists scenarios and gaps",
   "idPrefix": "VAL-",
   "summary": [
-   "Allocation on the v4 <a class=\"govuk-link\" href=\"/v4/registration/index?persona=admin-user\">registration</a>, <a class=\"govuk-link\" href=\"/v4/packaging-data/index?persona=admin-user\">packaging data</a> and <a class=\"govuk-link\" href=\"/v4/approved-persons/index?persona=admin-user\">approved people</a> lists, for the admin user and the basic user, after they moved to the certificates tabs on 3 November 2026: Unassigned, Assigned to team, Assigned to me and Completed. Certificates have their own <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps\">allocation scenarios and gaps</a>.",
+   "Allocation on the v4 <a class=\"govuk-link\" href=\"/v4/registration/index?persona=admin-user\">registration</a>, <a class=\"govuk-link\" href=\"/v4/packaging-data/index?persona=admin-user\">packaging data</a> and <a class=\"govuk-link\" href=\"/v4/approved-persons/index?persona=admin-user\">approved people</a> lists, for the admin user and the basic user, after they moved to the certificates tabs on 3 November 2026: Unassigned, Assigned to me, Assigned to team and Completed. Certificates have their own <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/v4-csoc-allocation-scenarios-and-gaps\">allocation scenarios and gaps</a>.",
    "The allocation panel and Team workload are the future option (<code>?view=future</code>) and are not covered.",
    "The gaps found on 3 November 2026 were fixed or settled by team decisions the same day: queried registrations can be bulk assigned, bulk assign checks its counts, only the admin user can allocate, a basic user's search finds only their own cases, and packaging data January to June follows the registration while July to December is assigned on its own."
   ],
@@ -37,7 +37,7 @@
    "situation": "Admin user opens a list and sees the work split by who holds it",
    "preconditions": "Fresh session, admin user",
    "steps": "Open registration, packaging data and approved people",
-   "expected": "Four tabs in this order: Unassigned, Assigned to team, Assigned to me, Completed, each with its count. The list opens on Unassigned.",
+   "expected": "Four tabs in this order: Unassigned, Assigned to me, Assigned to team, Completed, each with its count. The list opens on Unassigned.",
    "source": "app/views/v4/VERSION.md \"What allocation adds\"; app/routes/v4/cdp-migration.js:175 allocationListLocals; app/lib/v4/allocation-layer.js:376 listLocals; team decision 3 Nov 2026 (follow the certificates list)",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
@@ -47,7 +47,7 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "All three lists show Unassigned, Assigned to team, Assigned to me and Completed. Registration (Large) 32 / 31 / 0 / 323, packaging data (direct producers) 18 / 52 / 0 / 334, approved people 5 / 25 / 0 / 454. Each opens on Unassigned.",
+   "observed": "All three lists show Unassigned, Assigned to me, Assigned to team and Completed. Registration (Large) 32 / 31 / 0 / 323, packaging data (direct producers) 18 / 52 / 0 / 334, approved people 5 / 25 / 0 / 454. Each opens on Unassigned.",
    "gap": null,
    "requirementId": "TL-01"
   },
@@ -161,7 +161,7 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Submission status is a column on Unassigned, Assigned to team, Assigned to me and Completed on all three lists.",
+   "observed": "Submission status is a column on Unassigned, Assigned to me, Assigned to team and Completed on all three lists.",
    "gap": null
   },
   {

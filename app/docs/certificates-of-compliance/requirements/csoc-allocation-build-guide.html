@@ -90,7 +90,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Four changes for the first release of allocation, for direct producers and compliance schemes. The admin user shares out work. A basic user works what they are given.</p>
             <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split the list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to team, Assigned to me and Completed.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split the list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to me, Assigned to team and Completed.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The admin user's list and search stop showing Recycling obligations and Percentage met, and show Submission status and Assigned to.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Assign submissions from the list</strong></a><br>The admin user ticks rows and shares them between people in two steps.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#basic"><strong>Show basic users their own work</strong></a><br>A basic user sees only what is assigned to them, and what they decided.</li>
@@ -101,7 +101,7 @@
                 <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Existing</th><th scope="col" class="govuk-table__header">Proposed</th></tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs: Pending, Accepted, Not submitted</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to team, Assigned to me, Completed. Basic user: To action, Completed</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs: Pending, Accepted, Not submitted</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to me, Assigned to team, Completed. Basic user: To action, Completed</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Every row shows Recycling obligations and Percentage met, or Regulation 43 for schemes</td><td class="govuk-table__cell">The admin user sees Organisation name, Organisation ID, Date submitted, Submission status and Assigned to</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Select rows, select Assign, set how many each person gets, check and confirm</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">A "Download list (CSV)" link in each tab</td><td class="govuk-table__cell">Removed. The "Download report (Excel)" button above the tabs is the only download</td></tr>
@@ -129,7 +129,7 @@
                 <figcaption>Tabs by submission status.</figcaption>
               </figure></td>
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-unassigned.png" alt="Prototype admin list with four tabs, Unassigned, Assigned to team, Assigned to me and Completed. The Unassigned tab is open with Assign and Assign to me buttons and a checkbox on each row">
+                <img src="/public/images/docs/v4-csoc-allocation-build/proto-unassigned.png" alt="Prototype admin list with four tabs, Unassigned, Assigned to me, Assigned to team and Completed. The Unassigned tab is open with Assign and Assign to me buttons and a checkbox on each row">
                 <figcaption>Tabs by who holds the work, Unassigned open.</figcaption>
               </figure></td>
                 </tr>
@@ -666,8 +666,8 @@
   activeTab: &#x27;unassigned&#x27;,
   tabs: [
     { id: &#x27;unassigned&#x27;, key: &#x27;unassigned&#x27;, count: 244 },
-    { id: &#x27;team&#x27;, key: &#x27;team&#x27;, count: 60 },
     { id: &#x27;mine&#x27;, key: &#x27;mine&#x27;, count: 5 },
+    { id: &#x27;team&#x27;, key: &#x27;team&#x27;, count: 60 },
     { id: &#x27;completed&#x27;, key: &#x27;completed&#x27;, count: 56 }
   ],
   showSelect: true,

@@ -92,9 +92,9 @@ registered address's postcode. Detail pages still open by address.
 
 | Section | Admin user list | Basic user list | Detail page |
 |---------|-----------------|-----------------|-------------|
-| Registration | Unassigned, Assigned to team, Assigned to me (Pending, Queried), Completed (Granted, Refused, Cancelled) | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
-| Packaging data | Unassigned, Assigned to team, Assigned to me (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
-| Approved and delegated people | Unassigned, Assigned to team, Assigned to me (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
+| Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled) | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
+| Packaging data | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
+| Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
 
 Organisation details submissions were removed from v4 on 23 Oct 2026: regulators no longer review them, and the journey had no dataset. The organisation page under Manage organisation keeps its `organisation-details` name and is unrelated.
 

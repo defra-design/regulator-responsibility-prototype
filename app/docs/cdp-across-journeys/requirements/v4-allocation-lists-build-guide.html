@@ -91,7 +91,7 @@
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Five changes to the registration, packaging data and approved and delegated people lists. They follow the agreed <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide">certificates allocation</a>.</p>
             <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split each list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to team, Assigned to me and Completed.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split each list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to me, Assigned to team and Completed.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Assign submissions from the list</strong></a><br>The admin user ticks rows and shares them between people in two steps, or takes them, or unassigns them.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#producer"><strong>Keep a producer's work with one person</strong></a><br>A query, a re-submission and the January to June packaging data stay with whoever holds the producer's registration.</li>
               <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#basic"><strong>Show basic users their own work</strong></a><br>A basic user sees only their assigned and decided work.</li>
@@ -101,7 +101,7 @@
               <caption class="govuk-table__caption govuk-table__caption--m">Changes required</caption>
               <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Existing</th><th scope="col" class="govuk-table__header">Proposed</th></tr></thead>
               <tbody class="govuk-table__body">
-<tr class="govuk-table__row"><td class="govuk-table__cell">One list of every submission, filtered by status</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to team, Assigned to me, Completed. Basic user: To action, Completed</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">One list of every submission, filtered by status</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to me, Assigned to team, Completed. Basic user: To action, Completed</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Select rows, select Assign, set how many each person gets, check and confirm. Assign to me and Unassign as well</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Nothing says who is working on a submission, or who decided it</td><td class="govuk-table__cell">An "Assigned to" column. On Completed it names whoever decided the submission</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A registration query sits under its own "Queried" filter</td><td class="govuk-table__cell">Queried is still work: it stays with whoever holds it, tagged "Queried"</td></tr>
@@ -129,7 +129,7 @@
                 <figcaption>One list, filtered by status.</figcaption>
               </figure></td>
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-allocation-lists-build/proto-unassigned.png" alt="Prototype admin list with four tabs, Unassigned, Assigned to team, Assigned to me and Completed. Unassigned is open, with Assign and Assign to me buttons and a checkbox on each row">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-unassigned.png" alt="Prototype admin list with four tabs, Unassigned, Assigned to me, Assigned to team and Completed. Unassigned is open, with Assign and Assign to me buttons and a checkbox on each row">
                 <figcaption>Tabs by who holds the work.</figcaption>
               </figure></td>
                 </tr>
@@ -516,8 +516,8 @@
   activeTab: &#x27;completed&#x27;,
   tabs: [
     { id: &#x27;unassigned&#x27;, key: &#x27;unassigned&#x27;, count: 32 },
-    { id: &#x27;team&#x27;, key: &#x27;team&#x27;, count: 31 },
     { id: &#x27;mine&#x27;, key: &#x27;mine&#x27;, count: 0 },
+    { id: &#x27;team&#x27;, key: &#x27;team&#x27;, count: 31 },
     { id: &#x27;completed&#x27;, key: &#x27;completed&#x27;, count: 323 }
   ],
   noun: &#x27;submissions&#x27;,

@@ -136,14 +136,14 @@
           Unassigned ({{ unassignedTab.count | numComma }})
         </a>
       </li>
-      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'team' }}">
-        <a class="govuk-tabs__tab" href="#team" id="tab-team">
-          Assigned to team ({{ teamTab.count | numComma }})
-        </a>
-      </li>
       <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'mine' }}">
         <a class="govuk-tabs__tab" href="#mine" id="tab-mine">
           Assigned to me ({{ mineTab.count | numComma }})
+        </a>
+      </li>
+      <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'team' }}">
+        <a class="govuk-tabs__tab" href="#team" id="tab-team">
+          Assigned to team ({{ teamTab.count | numComma }})
         </a>
       </li>
       <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if activeTab == 'completed' }}">
@@ -172,17 +172,17 @@
        'No unassigned submissions.',
        activeTab, producerType, 'unassigned') }}
 
-  {{ renderTabPanel('team', teamTab,
-       'submission{n_s} assigned to the team' | replace("{n_s}", "s" if teamTab.count != 1 else ""),
-       'Submissions assigned to the team',
-       'No submissions assigned to the team.',
-       activeTab, producerType, 'team') }}
-
   {{ renderTabPanel('mine', mineTab,
        'assigned to you',
        'Assigned to you',
        'You have no submissions assigned to you.',
        activeTab, producerType, 'mine') }}
+
+  {{ renderTabPanel('team', teamTab,
+       'submission{n_s} assigned to the team' | replace("{n_s}", "s" if teamTab.count != 1 else ""),
+       'Submissions assigned to the team',
+       'No submissions assigned to the team.',
+       activeTab, producerType, 'team') }}
 
   {{ renderTabPanel('completed', completedTab,
        'completed submission{n_s}' | replace("{n_s}", "s" if completedTab.count != 1 else ""),
