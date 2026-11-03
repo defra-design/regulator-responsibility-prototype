@@ -106,7 +106,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     pairs + '</section>'
 }).join('\n')
 
-var summaryFlags = ['missing', 'change', 'explore', 'future', 'meets'].reduce(function (all, key) {
+var summaryFlags = ['missing', 'change', 'explore', 'meets', 'future'].reduce(function (all, key) {
   return all.concat(((model.summary && model.summary[key]) || []).map(function (f) { return Object.assign({ type: key }, f) }))
 }, [])
 
