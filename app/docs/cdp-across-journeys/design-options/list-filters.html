@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Compact list filters</title>
+  <meta name="description" content="Three ways to add compact filters to the Option 2.1 registration, packaging data and approved people lists, tested against the gaps found comparing them with the current service">
+  <meta name="artifact-type" content="design-options">
+  <meta name="artifact-date" content="2026-11-03">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+
+    /* Mock-up frame: white padding inside a light grey keyline */
+    .mock { border: 1px solid #b1b4b6; background: #fff; padding: 20px; margin-bottom: 20px; }
+    .mock .govuk-table { margin-bottom: 0; font-size: 16px; }
+    .mock .govuk-tag { white-space: nowrap; }
+
+    /* Screenshot frame: white padding inside a light grey keyline */
+    .shot { border: 1px solid #b1b4b6; background: #fff; padding: 20px; margin: 0 0 10px; }
+    .shot img { display: block; max-width: 100%; height: auto; }
+    .shot-caption { font-size: 16px; color: #505a5f; margin: 0 0 30px; }
+    .cover-yes { color: #005a30; font-weight: 700; }
+    .cover-part { color: #b35900; font-weight: 700; }
+    .cover-no { color: #d4351c; font-weight: 700; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#context">Context</a></li>
+              <li class="moj-side-navigation__item"><a href="#gaps">The gaps to close</a></li>
+              <li class="moj-side-navigation__item"><a href="#needs">User needs in play</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-1">Option 1: one filter above the tabs</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2">Option 2: quick filter links in each tab</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-3">Option 3: a filter bar in each tab</a></li>
+              <li class="moj-side-navigation__item"><a href="#compare">How the options compare</a></li>
+              <li class="moj-side-navigation__item"><a href="#open">Open questions</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Across the journeys</span>
+          <h1 class="govuk-heading-xl">Compact list filters</h1>
+
+          <section id="context">
+            <h2 class="govuk-heading-l">Context</h2>
+            <p class="govuk-body">The goal is to see whether compact filters can help regulators on the Option 2.1 lists, without bringing back the current service's full filter panel.</p>
+            <p class="govuk-body">Today each list has a search box, lanes by producer type and four tabs by who holds the work: Unassigned, Assigned to me, Assigned to team and Completed. Every column sorts. There are no filters. The current service has one list behind a Filter options panel: seven groups on registration, six on packaging data and two on approved people. Comparing the two, filter by filter, is in the side-by-side docs for <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration</a>, <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-packaging-data-side-by-side#filters">packaging data</a> and <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-approved-people-side-by-side#filters">approved people</a>.</p>
+            <p class="govuk-body">Search, lanes and the holder tabs already cover organisation name, organisation ID, reference number, registration type and producer size. These options cover what is left.</p>
+            <p class="govuk-body">The mock-ups are the real v4 pages with each option's filter added, using the prototype's own data, so the counts and rows are real. Button and link wording is the current service's or the MoJ filter pattern's, to be confirmed by a content designer.</p>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/today-registration.png" alt="Option 2.1 Manage registration submissions, Compliance schemes: Large lane, Assigned to team tab, as it is today: 9 submissions, pending and queried, from 2026 and 2027, in one list with no filters."></div>
+              <figcaption class="shot-caption">Today: registration, Compliance schemes: Large, Assigned to team. Pending and queried submissions from two relevant years share one list.</figcaption>
+            </figure>
+          </section>
+
+          <section id="gaps">
+            <h2 class="govuk-heading-l">The gaps to close</h2>
+            <p class="govuk-body">From the side-by-side docs, the things the current service's filters do that Option 2.1 cannot. Search sorting, paging and narrowing are left out: the main use of search is finding an exact ID or name, pasted in (team decision, 3 November 2026).</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Filter gaps on the Option 2.1 lists</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Gap</th><th scope="col" class="govuk-table__header">Found in</th></tr></thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Registration: list only Pending or only Queried, with a count</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Registration: split Completed into Granted, Refused and Cancelled</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Registration: one relevant year at a time</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Registration: count pending re-submissions</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data: one submission period at a time (H1 or H2)</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-packaging-data-side-by-side#filters">packaging data side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data: Rejected only, Queried only</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-packaging-data-side-by-side#filters">packaging data side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data: a download of the filtered list</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-packaging-data-side-by-side#filters">packaging data side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Combine filters, for example status and year</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration side by side</a></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Approved people: approved or delegated person</td><td class="govuk-table__cell"><a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-approved-people-side-by-side#filters">approved people side by side</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="needs">
+            <h2 class="govuk-heading-l">User needs in play</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-12</a>: to order work by different variables, so that I can effectively oversee the work</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-13</a>: to see the oldest submissions first, so that I work on them in the right order</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-20</a>: to see and sort my work in one place, so I can work efficiently</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-05</a>: to see how a producer is progressing with submissions within a relevant year, so I can nudge them towards compliance if needed</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">NFR-03</a>: to see the details of the query I've made, so I know the data I get is what I need. Its pain point: "complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions."</li>
+            </ul>
+            <p class="govuk-body">No user need asks for a filter as such. NFR-03 is why every option shows what is filtered and how to clear it, and why none keeps a filter set between visits.</p>
+          </section>
+
+          <section id="option-1">
+            <h2 class="govuk-heading-l">Option 1: one filter above the tabs</h2>
+            <p class="govuk-body">A Show filters button above the tabs opens a compact panel: one small checkbox group per filter, side by side, with Apply filters and Clear filters. It is the MoJ filter pattern laid out across the page rather than down the side.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>One filter for the whole list: every tab's count follows it, so the tabs say how much of the filtered work is unassigned, assigned or completed.</li>
+              <li>The selected filters show as tags under the button, each one removable, with Clear filters, even when the panel is closed.</li>
+              <li>The status group lists every status in the list, from Pending to Cancelled, because it covers every tab.</li>
+              <li>Download report (CSV) can follow the filter, so the file is what is on screen.</li>
+            </ul>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-1-open.png" alt="Option 1 on registration, Compliance schemes: Large. Under Download report (CSV), a Hide filters button and a grey panel with two checkbox groups side by side: Submission status (Cancelled, Granted, Pending ticked, Queried, Refused) and Relevant year (2026 ticked, 2027), then Apply filters and Clear filters. Selected filters Pending and 2026 show as tags. The tabs read Unassigned (0), Assigned to me (0), Assigned to team (4), Completed (0), and Assigned to team lists 4 pending 2026 submissions."></div>
+              <figcaption class="shot-caption">Option 1, open: registration filtered to Pending and 2026. Every tab recounts: 4 assigned to the team, none completed.</figcaption>
+            </figure>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-1-closed.png" alt="Option 1 on packaging data, Direct producers: Large, with the panel closed: a Show filters button, then Selected filters: July to December 2025 as a tag with Clear filters. The tabs read Unassigned (1), Assigned to me (0), Assigned to team (5), Completed (310), and Assigned to team lists 5 pending July to December 2025 submissions."></div>
+              <figcaption class="shot-caption">Option 1, closed: packaging data filtered to July to December 2025. The tag keeps the filter visible.</figcaption>
+            </figure>
+          </section>
+
+          <section id="option-2">
+            <h2 class="govuk-heading-l">Option 2: quick filter links in each tab</h2>
+            <p class="govuk-body">Inside each tab, under its count, one line of links per filter: All, then each value with its count. The chosen value is bold. Lines combine, one value per line.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Each tab shows only the values it holds, with counts: Pending and Queried on Assigned to team, Accepted and Rejected on Completed.</li>
+              <li>The smallest addition: two lines of text, no panel and no Apply button.</li>
+              <li>One value per filter at a time, so not Pending and Queried together, which All covers on a work tab.</li>
+              <li>The filter belongs to the tab, so the download stays the whole lane.</li>
+            </ul>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-2-registration.png" alt="Option 2 on registration, Compliance schemes: Large, Assigned to team. Under "2 submissions assigned to the team", two lines: Submission status: All · Pending (7) · Queried (2) in bold; Relevant year: All in bold · 2026 (6) · 2027 (3). The table lists the 2 queried submissions."></div>
+              <figcaption class="shot-caption">Option 2: registration Assigned to team, Queried only. The counts say what each choice will show before it is chosen.</figcaption>
+            </figure>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-2-packaging.png" alt="Option 2 on packaging data, Direct producers: Large, Completed. Under "5 completed submissions": Submission status: All · Accepted (311) · Rejected (7) in bold; Submission period: All · January to June 2025 (8) in bold · July to December 2025 (310). The table lists 5 rejected January to June 2025 submissions."></div>
+              <figcaption class="shot-caption">Option 2: packaging data Completed, Rejected and January to June 2025.</figcaption>
+            </figure>
+          </section>
+
+          <section id="option-3">
+            <h2 class="govuk-heading-l">Option 3: a filter bar in each tab</h2>
+            <p class="govuk-body">Inside each tab, above the table, a grey bar with one small inline checkbox group per filter and Apply filters and Clear filters.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Each tab shows only the values it holds, as in option 2, and more than one value can be ticked, for example Pending and Queried.</li>
+              <li>Always visible, so what is filtered is never hidden.</li>
+              <li>The filter belongs to the tab, so the download stays the whole lane, and moving tab starts unfiltered.</li>
+              <li>Adds the most height to every tab.</li>
+            </ul>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-3-registration.png" alt="Option 3 on registration, Compliance schemes: Large, Assigned to team. A grey bar under the count holds Submission status (Pending ticked, Queried) and Relevant year (2026 ticked, 2027) side by side, with Apply filters and Clear filters, above the Unassign button and a table of 4 pending 2026 submissions."></div>
+              <figcaption class="shot-caption">Option 3: registration Assigned to team, Pending and 2026.</figcaption>
+            </figure>
+            <figure class="govuk-!-margin-0">
+              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-3-packaging.png" alt="Option 3 on packaging data, Direct producers: Large, Assigned to team. The grey bar holds Submission status (Pending, Queried) and Submission period (January to June 2025, July to December 2025 ticked), above a table of 5 July to December 2025 submissions."></div>
+              <figcaption class="shot-caption">Option 3: packaging data Assigned to team, July to December 2025.</figcaption>
+            </figure>
+          </section>
+
+          <section id="compare">
+            <h2 class="govuk-heading-l">How the options compare</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Each gap against each option</caption>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Gap</th><th scope="col" class="govuk-table__header">Option 1: above the tabs</th><th scope="col" class="govuk-table__header">Option 2: quick links</th><th scope="col" class="govuk-table__header">Option 3: filter bar</th></tr></thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Registration: list only Pending or only Queried, with a count</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — on every tab at once</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — counts beside each status</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Registration: split Completed into Granted, Refused and Cancelled</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — with counts</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Registration: one relevant year at a time</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — with counts</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Registration: count pending re-submissions</th><td class="govuk-table__cell"><span class="cover-part">Partly</span> — needs a Submission type group</td><td class="govuk-table__cell"><span class="cover-part">Partly</span> — needs a Submission type line</td><td class="govuk-table__cell"><span class="cover-part">Partly</span> — needs a Submission type group</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Packaging data: one submission period at a time (H1 or H2)</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — with counts</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Packaging data: Rejected only, Queried only</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — with counts</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Packaging data: a download of the filtered list</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span> — one filter, one file</td><td class="govuk-table__cell"><span class="cover-no">No</span> — filters are per tab</td><td class="govuk-table__cell"><span class="cover-no">No</span> — filters are per tab</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Combine filters, for example status and year</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-part">Partly</span> — one value per group</td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Approved people: approved or delegated person</th><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td><td class="govuk-table__cell"><span class="cover-yes">Covers</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">Which filters each list gets is the same whichever option is chosen: submission status and relevant year on registration, submission status and submission period on packaging data, application type on approved people. Submission type (first submission or re-submission) would close the re-submissions gap in any of them.</p>
+          </section>
+
+          <section id="open">
+            <h2 class="govuk-heading-l">Open questions</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Does a regulator want one filter for the whole list (option 1) or a filter per tab (options 2 and 3)? This decides whether the tab counts follow the filter.</li>
+              <li>Should Download report (CSV) follow the filter? Only option 1 makes that simple.</li>
+              <li>Should Submission type be a filter, so pending re-submissions can be listed and counted?</li>
+              <li>Filters do not stay set between visits in any option (NFR-03). Is that right for a regulator working one period over several days?</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
