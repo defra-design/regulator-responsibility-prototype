@@ -35,6 +35,10 @@
     <p class="govuk-body-l govuk-!-margin-bottom-4">
       <strong>{{ tab.count }}</strong> {{ summaryText | replace("{n}", tab.count) | safe }}
     </p>
+    {# The admin's Completed keeps 12 months, set in the route (3 Nov 2026). #}
+    {% if kind == 'completed' %}
+      <p class="govuk-body">Showing submissions made in the last 12 months. To find older submissions, search by organisation name or ID.</p>
+    {% endif %}
 
     {% if tab.data and tab.data.length > 0 %}
       {{ alloc.errorOpen(kind, id) }}

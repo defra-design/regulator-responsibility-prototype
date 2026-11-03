@@ -183,14 +183,21 @@ function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSor
   ;['unassignedTab', 'teamTab', 'mineTab', 'toActionTab'].forEach(function (key) {
     locals[key] = buildTab(locals[key].data.slice().sort(oldestSort))
   })
-  locals.completedTab = buildTab(locals.completedTab.data.slice().sort(sort))
   var isAdmin = allocationLayer.isAdmin(req)
+  // The admin's Completed only ever grows, so it keeps the last 12 months
+  // (decision, 3 Nov 2026); older work is found by search. Rows carry no
+  // decision date, so the window runs on the date submitted. The basic
+  // user's own Completed is not capped, for now.
+  var cutoff = new Date()
+  cutoff.setFullYear(cutoff.getFullYear() - 1)
+  cutoff = toIsoDate(cutoff)
+  var completed = locals.completedTab.data.filter(function (r) {
+    return !isAdmin || (r.submissionDateIso || r.applicationDateIso || '') >= cutoff
+  })
+  locals.completedTab = buildTab(completed.slice().sort(sort))
   // The tabs this persona sees, from the one shared definition, each with
   // its rows: the templates loop over them, so order and copy live there.
-  // No Completed tab: with allocation it only grows, so it would become
-  // unmanageable (decision, 3 Nov 2026). Decided work is found by search.
-  var tabSpecs = (isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs())
-    .filter(function (spec) { return spec.id !== 'completed' })
+  var tabSpecs = isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs()
   var OWN_DATA = { 'to-action': 'toActionTab', completed: 'completedTab' }
   locals.allocTabs = tabSpecs.map(function (spec) {
     return Object.assign({}, spec, {
@@ -2424,9 +2431,10 @@ function registerCdpMigrationRoutes (router) {
     return PD_DETAILS_BASE + '/submission-details?ref=' + encodeURIComponent(refNumber)
   }
 
-  // Back to the lane the row sits in.
+  // Back to the lane and tab the row now sits in, not the one it came from.
   function pdListUrlFor (submission) {
-    return PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission))
+    return PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission)) +
+      (submission.displayStatus && submission.displayStatus !== 'Pending' ? '&tab=completed' : '')
   }
 
   var PACKAGING_ACTIVITY_LABELS = {
