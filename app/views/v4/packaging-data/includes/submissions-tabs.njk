@@ -53,9 +53,9 @@
             {{ alloc.headLead(kind, id) }}
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation name</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
-            {# descending must match the route's newest-first sort — MoJ's
-               sortable table honours aria-sort on init, it does not re-sort. #}
-            <th class="govuk-table__header" scope="col" aria-sort="{{ 'ascending' if id == 'to-action' else 'descending' }}" data-type="date">Date submitted</th>
+            {# Must match the route's sort: work tabs oldest first, Completed newest
+               first. MoJ's sortable table honours aria-sort on init, it does not re-sort. #}
+            <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'completed' else 'ascending' }}" data-type="date">Date submitted</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
             {{ alloc.headTrail(kind, "Submission type") }}
           </tr>
@@ -67,7 +67,7 @@
               <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a></td>
               <td class="govuk-table__cell">{{ sub.orgId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.submissionDateIso }}">{{ sub.date or '—' }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ sub.SubmissionPeriod }}">{{ sub.SubmissionPeriod or '—' }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.periodSortKey }}">{{ sub.SubmissionPeriod or '—' }}</td>
               {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, "Re-submission" if sub.isResubmission else "First submission") }}
             </tr>
           {% endfor %}

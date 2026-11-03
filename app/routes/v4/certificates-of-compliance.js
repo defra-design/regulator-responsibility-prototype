@@ -915,8 +915,10 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   // The list tabs: pending work split by who holds it, then what is done.
   var held = alloc.byHolder(pending, currentUserId)
   var unassigned = held.unassigned
-  var team = held.team
-  var mine = held.mine.sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
+  // Every work tab oldest first (team decision 3 Nov 2026).
+  var byDate = function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) }
+  var team = held.team.sort(byDate)
+  var mine = held.mine.sort(byDate)
 
   var accepted = allCerts.filter(function (c) {
     return c.reviewStatus === 'Accepted'

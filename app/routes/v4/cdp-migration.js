@@ -175,12 +175,13 @@ function buildTab (data) {
 // user's own-work ones, decide which tab can open.
 function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSort) {
   var locals = allocation.listLocals(req, rows, laneValue)
-  ;['unassignedTab', 'teamTab', 'mineTab', 'toActionTab', 'completedTab'].forEach(function (key) {
-    locals[key] = buildTab(locals[key].data.slice().sort(sort))
+  // Every work tab opens oldest first, so the oldest work is assigned and
+  // worked first (user need CWM-13; team decision 3 Nov 2026). Completed is a
+  // record, newest first.
+  ;['unassignedTab', 'teamTab', 'mineTab', 'toActionTab'].forEach(function (key) {
+    locals[key] = buildTab(locals[key].data.slice().sort(oldestSort))
   })
-  // A basic user works their queue oldest first (user need CWM-13); the
-  // admin user's lists stay newest first, to catch new unallocated work.
-  locals.toActionTab = buildTab(locals.toActionTab.data.slice().sort(oldestSort))
+  locals.completedTab = buildTab(locals.completedTab.data.slice().sort(sort))
   var isAdmin = allocationLayer.isAdmin(req)
   // The tabs this persona sees, from the one shared definition, each with
   // its rows: the templates loop over them, so order and copy live there.
@@ -210,14 +211,15 @@ function normaliseTab (value, allowed, fallback) {
   return allowed.indexOf(value) !== -1 ? value : fallback
 }
 
-// Substring match on the fields the section's search results table shows.
-function filterBy (records, searchTerm, fields) {
+// Packaging data search: a name is a part match, an organisation ID exact.
+// No reference number: references are registration's (team decision 3 Nov 2026).
+// Part-matching the ID found 778899 for "9001" through its reference.
+function searchPackaging (rows, searchTerm) {
   if (!searchTerm) return []
   var q = searchTerm.toLowerCase()
-  return records.filter(function (record) {
-    return fields.some(function (field) {
-      return String(record[field] || '').toLowerCase().indexOf(q) !== -1
-    })
+  return rows.filter(function (row) {
+    return String(row.orgName || '').toLowerCase().indexOf(q) !== -1 ||
+      String(row.orgId || '').toLowerCase() === q
   })
 }
 
@@ -237,6 +239,17 @@ function loadRegistrations () {
         submissionDateIso: toIsoDate(s.date)
       })
     })
+}
+
+// "July to December 2025" → "2025-07-12": start year, start month, end month,
+// so periods sort by date, not alphabetically (January 2026 after July 2025).
+var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july',
+  'august', 'september', 'october', 'november', 'december']
+function periodSortKey (period) {
+  var m = /^(\w+) to (\w+) (\d{4})$/.exec(String(period || '').trim())
+  if (!m) return ''
+  var pad = function (name) { return String(MONTHS.indexOf(name.toLowerCase()) + 1).padStart(2, '0') }
+  return m[3] + '-' + pad(m[1]) + '-' + pad(m[2])
 }
 
 // A scheme registers twice — once covering its large producers, once its
@@ -326,9 +339,6 @@ function allRegistrations () {
 // R25EP4567823456-C2, which is the row a reader wants beside it.
 //
 // An organisation name stays a substring: that is how anyone searches a name.
-//
-// filterBy is left alone — approved persons and packaging data share it, and
-// neither carries a reference number for this to bite on.
 function searchRegistrations (rows, searchTerm) {
   if (!searchTerm) return []
   var q = searchTerm.toLowerCase()
@@ -727,7 +737,8 @@ function loadPackagingData () {
         packagingStatus: status,
         displayStatus: status,
         displayStatusClass: PACKAGING_TAG_CLASSES[status] || '',
-        submissionDateIso: toIsoDate(s.date)
+        submissionDateIso: toIsoDate(s.date),
+        periodSortKey: periodSortKey(s.SubmissionPeriod)
       })
     })
 }
@@ -2320,7 +2331,7 @@ function registerCdpMigrationRoutes (router) {
       searchTerm: searchTerm,
       // Across both producer types, as registration's search covers all its
       // lanes, stamped so the admin user sees who holds each result.
-      searchResults: ownSearch(req, pdAllocation.stamp(req, filterBy(withPackagingOverrides(loadPackagingData(), req), searchTerm, ['orgName', 'orgId', 'refNumber'])))
+      searchResults: ownSearch(req, pdAllocation.stamp(req, searchPackaging(withPackagingOverrides(loadPackagingData(), req), searchTerm)))
         .map(function (s) { return Object.assign({}, s, { laneLabel: PD_LANES[s.lane] }) }),
       version: version
     }))

@@ -93,14 +93,14 @@
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
                  no array filters, so .push() is the way. #}
-              {# The same shape as registration's and CSoC's results: the name
+              {# The same shape as registration's and CSoC's results, without the
+                 reference number, which is registration's only: the name
                  opens the submission, and the admin user sees who holds it.
                  No allocation actions, as on certificates. #}
               {% import "v4/includes/allocation-cells.njk" as searchAlloc with context %}
               {% set searchHead = [
                 { text: "Organisation name" },
                 { text: "Organisation ID" },
-                { text: "Reference number" },
                 { text: "Producer type" },
                 { text: "Submission type" },
                 { text: "Submission status" }
@@ -115,7 +115,6 @@
                 {% set searchRow = [
                   { html: subNameHtml },
                   { text: sub.orgId },
-                  { text: sub.refNumber },
                   { text: sub.laneLabel },
                   { text: "Re-submission" if sub.isResubmission else "First submission" },
                   { html: subStatusHtml }
