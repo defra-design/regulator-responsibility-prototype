@@ -57,6 +57,12 @@
         "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
         "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
         "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "A tab with an application waiting to be accepted or rejected carries a red MoJ notification badge with the count, so a pending delegated person in the second tab shows from the first.",
+        "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
+        "sourceKind": "grounded"
       }
     ],
     "future": [
@@ -93,12 +99,6 @@
     ],
     "missing": [],
     "change": [
-      {
-        "type": "change",
-        "text": "A pending delegated person sits in the second tab, and nothing in the first tab says an application is waiting there.",
-        "source": "Option 2.1 screen; organisation-details.njk (applications are shown on the person's own tab)",
-        "sourceKind": "inferred"
-      },
       {
         "type": "change",
         "text": "The nominee list offers the applicant who has just been rejected as approved person.",
@@ -356,16 +356,16 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--org-single-delegated.png",
-            "alt": "Option 2.1's organisation page for Target Components Ltd as the admin user, with the same summary list and four tabs. The Approved person tab shows the organisation's accepted approved person with a Remove link; the pending delegated person is in the Delegated persons tab.",
+            "alt": "Option 2.1's organisation page for Target Components Ltd as the admin user, with the same summary list and four tabs. The Approved person tab shows the organisation's accepted approved person with a Remove link; the pending delegated person is in the Delegated persons tab, whose label carries a red notification badge reading 1.",
             "url": "/v4/manage-organisation/organisation-details?id=900107&persona=admin-user",
             "persona": "Admin user"
           },
           "flags": [
             {
-              "type": "change",
-              "text": "A pending delegated person sits in the second tab, and nothing in the first tab says an application is waiting there.",
-              "source": "Option 2.1 screen; organisation-details.njk (applications are shown on the person's own tab)",
-              "sourceKind": "inferred"
+              "type": "meets",
+              "text": "A tab with an application waiting to be accepted or rejected carries a red MoJ notification badge with the count, so a pending delegated person in the second tab shows from the first.",
+              "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
+              "sourceKind": "grounded"
             }
           ]
         }
