@@ -5,7 +5,7 @@
   "heading": "Manage packaging data submissions",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
-    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months.",
+    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The list and details screens were captured again on 4 November 2026, after the work tabs moved to oldest first and the details page gained Submission history.",
     "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
@@ -44,7 +44,7 @@
       },
       {
         "type": "meets",
-        "text": "Each re-submission is its own row and details page, marked Re-submission, with the earlier submission left as it was. A producer re-submits once a submission has been actioned, as the current service allows, and the Previous submissions card lists the original and its re-submissions.",
+        "text": "Each re-submission is its own row and details page, marked Re-submission, with the earlier submission left as it was. A producer re-submits once a submission has been actioned, as the current service allows.",
         "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026",
         "sourceKind": "team-decision"
       },
@@ -384,7 +384,7 @@
         {
           "id": "unassigned-admin",
           "title": "Unassigned tab, admin user",
-          "note": "The current service opens on every type and status, oldest first, with filters. Option 2.1 opens on direct producers’ unassigned submissions, newest first, with a tick box per row and Assign and Assign to me.",
+          "note": "The current service opens on every type and status, oldest first, with filters. Option 2.1 opens on direct producers’ unassigned submissions, oldest first, with a tick box per row and Assign and Assign to me.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
             "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
@@ -392,7 +392,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's Manage packaging data submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane, one of three lanes with Direct producers: Small and Compliance schemes. A Download report (CSV) button sits above four tabs: Unassigned (13), Assigned to me (0), Assigned to team (49) and Completed (319). Unassigned shows the unassigned submissions with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status.",
+            "alt": "Option 2.1's Manage packaging data submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane, one of three lanes with Direct producers: Small and Compliance schemes. A Download report (CSV) button sits above four tabs: Unassigned (11), Assigned to me (0), Assigned to team (54) and Completed (318). Unassigned shows the unassigned submissions with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status.",
             "url": "/v4/packaging-data/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -542,7 +542,7 @@
         {
           "id": "details-pending-admin",
           "title": "Pending submission, admin user",
-          "note": "Same fields and order. The status moves from a tag in the card header to the first row, the cannot-resubmit line becomes warning text, and nothing says who the submission is assigned to.",
+          "note": "Same fields and order, with a submission type row added. The status moves from a tag in the card header to the first row, the cannot-resubmit line becomes warning text, a Query button sits between Accept and Reject, and nothing says who the submission is assigned to.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png",
             "alt": "The current service's packaging data submission details page for VALPAK LIMITED, under the caption Manage packaging data submissions. Above the card sit organisation type Compliance scheme, organisation ID 101601, and a Packaging data heading saying that to view a summary of the packaging data and any previous submissions, log in to Power BI. A card headed Submission details - January to June 2024 submission period carries a PENDING tag on the right of its header and lists time and date of submission 12:51pm on 04 September 2024, submitted by CSFirstName CSLastName, account role Approved Person, telephone, email, and a packaging data row naming POM_CS_VALPAK_2024P1.csv with a Download link. Below the card a grey-bar inset says the organisation cannot resubmit until this submission has been actioned, followed by Accept and Reject buttons and a Go back to all submissions link.",
@@ -550,7 +550,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-details-pending.png",
-            "alt": "Option 2.1’s packaging data submission details page for Beckenham Optical Limited, captioned Manage packaging data submissions. Above the card, organisation type Large producer, organisation ID 900134 and the Power BI sentence. A card headed Submission details - January to June 2025 submission period lists Status Pending, time and date of submission 3:04pm on 16 September 2026, submitted by Ben Lindsay, account role Delegated Person, telephone, email and a packaging data file 900134-2025_large_H1_producer_POM.csv with a Download link. Below, warning text saying Beckenham Optical Limited cannot resubmit until this submission has been actioned, Accept and Reject buttons, and a Go back to all submissions link.",
+            "alt": "Option 2.1’s packaging data submission details page for Beckenham Optical Limited, captioned Manage packaging data submissions. Above the card, organisation type Large producer, organisation ID 900134 and the Power BI sentence. A card headed Submission details - January to June 2025 submission period lists submission type First submission, submission status Pending, time and date of submission 3:04pm on 16 September 2026, submitted by Ben Lindsay, account role Delegated Person, telephone, email and a packaging data file 900134-2025_large_H1_producer_POM.csv with a Download link. Then a Submission history section with an Add a note box and one entry, Packaging data submitted on 16 September 2026. Below, warning text saying Beckenham Optical Limited cannot resubmit until this submission has been actioned, Accept, Query and Reject buttons, and a Go back to all submissions link.",
             "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948&persona=admin-user",
             "persona": "Admin user"
           },
@@ -563,7 +563,7 @@
             },
             {
               "type": "meets",
-              "text": "Each re-submission is its own row and details page, marked Re-submission, with the earlier submission left as it was. A producer re-submits once a submission has been actioned, as the current service allows, and the Previous submissions card lists the original and its re-submissions.",
+              "text": "Each re-submission is its own row and details page, marked Re-submission, with the earlier submission left as it was. A producer re-submits once a submission has been actioned, as the current service allows.",
               "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026",
               "sourceKind": "team-decision"
             },
@@ -599,8 +599,8 @@
             },
             {
               "type": "meets",
-              "text": "Previous submissions show on the details page in a Previous submissions card, the same one registration uses: every other submission for the producer, newest first, by submission period, with its submission type, status and a download.",
-              "source": "Prototype: /v4/packaging-data/submission-details, built 21 and 22 October 2026 (/changes/submission-history-on-details)",
+              "text": "Previous submissions are hidden on the details page for now, as they are not ready to build: as in the current service, the Power BI line points to earlier submissions. The card’s design is kept in the Previous submissions build guide (/docs/cdp-across-journeys/requirements/v4-previous-submissions-build-guide).",
+              "source": "Prototype: showPreviousSubmissions flag, commit 1afdb582, 4 November 2026; /docs/cdp-across-journeys/requirements/v4-previous-submissions-build-guide",
               "sourceKind": "grounded"
             }
           ]

@@ -22,6 +22,9 @@ if (!modelPath) {
 }
 var model = JSON.parse(fs.readFileSync(modelPath, 'utf8'))
 var outPath = path.join(path.dirname(modelPath), model.slug + '.html')
+// What the left column is: the current service unless the model names something else (CSoC has no live screens, so it sets v3 main).
+var LEFT = model.currentLabel || "Current service"
+var LEFT_INLINE = model.currentLabelInline || "the current service"
 var exportClient = fs.readFileSync(path.join(__dirname, '..', '.claude', 'skills', '_shared', 'doc-export-client.js'), 'utf8')
 
 var FLAG = {
@@ -95,7 +98,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     return '<div class="sbs-pair" id="' + esc(s.id + '--' + p.id) + '">' +
       '<h3 class="govuk-heading-m">' + esc(p.title) + '</h3>' +
       '<div class="govuk-grid-row compare">' +
-      '<div class="govuk-grid-column-one-half">' + side('Current service', p.current, 'No equivalent in the current service') + '</div>' +
+      '<div class="govuk-grid-column-one-half">' + side(LEFT, p.current, 'No equivalent in ' + LEFT_INLINE) + '</div>' +
       '<div class="govuk-grid-column-one-half">' + side('Option 2.1', p.proposed, 'No equivalent in Option 2.1') + '</div>' +
       '</div>' + flagTable(p.flags, p.title + ': flags') + '</div>'
   }).join('\n')
@@ -197,9 +200,9 @@ ${navItems}
           </nav>
         </div>
         <div class="govuk-grid-column-three-quarters">
-          <span class="govuk-caption-l">Option 2.1 and the current service</span>
+          <span class="govuk-caption-l">Option 2.1 and ${esc(LEFT_INLINE)}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
-          <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in the current service.</p>
+          <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in ${esc(LEFT_INLINE)}.</p>
           <section id="how">
             <h2 class="govuk-heading-l">How to read this</h2>
             ${model.intro && model.intro[1] ? '<p class="govuk-body">' + esc(model.intro[1]) + '</p>' : ''}
@@ -244,10 +247,10 @@ ${exportClient}
         s.pairs.forEach(function (p) {
           queue = queue.then(function () {
             widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: COL_W * 2 + GAP, h: 50, size: 32, lines: [{ text: p.title, bold: true }] }))
-            widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Current service', bold: true }] }))
+            widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: ${JSON.stringify(LEFT)}, bold: true }] }))
             widgets.push(M.text({ id: nid(), order: n, now: now, x: COL_W + GAP, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Option 2.1' + (p.persona ? ', ' + p.persona.toLowerCase() : ''), bold: true }] }))
             var top = y + 100
-            return shot(p.current, 0, top, 'No equivalent in the current service').then(function (h1) {
+            return shot(p.current, 0, top, ${JSON.stringify("No equivalent in " + LEFT_INLINE)}).then(function (h1) {
               return shot(p.proposed, COL_W + GAP, top, 'No equivalent in Option 2.1').then(function (h2) {
                 var fy = top + Math.max(h1, h2) + 30
                 p.flags.forEach(function (f) {

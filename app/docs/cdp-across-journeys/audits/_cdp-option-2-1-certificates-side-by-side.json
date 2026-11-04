@@ -1,0 +1,386 @@
+{
+  "slug": "cdp-option-2-1-certificates-side-by-side",
+  "title": "View certificates and statements of compliance: Option 2.1 and the current design side by side",
+  "description": "Every certificates and statements of compliance screen with allocation in Option 2.1, for the admin user and the basic user, set against the current design in v3 main.",
+  "heading": "View certificates and statements of compliance",
+  "currentLabel": "Current design (v3 main)",
+  "currentLabelInline": "the current design (v3 main)",
+  "intro": [
+    "The main job of this page is to compare v3 main’s certificates and statements of compliance (CSoC) design with Option 2.1's allocation, and find any gaps. The current service on rwd-dev9 has no certificates screens. So the left of each pair is v3 main, the agreed design that the CSoC allocation build guide treats as the existing production list. Each pair puts a v3 main screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where v3 main has no screen that does the job, it says so.",
+    "Both sides were captured from the prototype on 4 November 2026, 1280 pixels wide, in a fresh session: v3 main at /v3/certificates-of-compliance/main and Option 2.1 at /v4/certificates-of-compliance, with the admin user on the first-release view. v3 main is signed in as Sarah Sheridan, its default. The two use the same data and decisions, but Option 2.1 lists only the signed-in regulator’s nation, so its counts are lower.",
+    "Flags say whether Option 2.1 meets a need v3 main meets today (meets), cannot do something v3 main does (missing), does it in a way that needs changing (change), has a gap the team will explore first (design exploration), or comes only with the team lead and caseworker roles (future release). Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
+  ],
+  "summary": {
+    "meets": [
+      {
+        "type": "meets",
+        "text": "The admin user can share out work from the list: tick rows, Assign, set how many each person gets, check and confirm. v3 main has no way to share out work.",
+        "source": "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html, section 3; user needs CWM-04 and CWM-07 in app/docs/caseworking/research/_user-needs.json",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The work tabs open oldest first, so the oldest certificates are assigned and worked first. v3 main opens newest first.",
+        "source": "User need CWM-13 in app/docs/caseworking/research/_user-needs.json; team decision 3 November 2026 (all v4 work tabs oldest first)",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "The details page is the same for both personas and keeps v3 main's certificate, obligations and previous years, with Accept certificate and Cancel certificate.",
+        "source": "Prototype: /v4/certificates-of-compliance/admin-user/certificate-details and basic-user/certificate-details, compared on 4 November 2026; user needs CWM-05 and CWM-25",
+        "sourceKind": "grounded"
+      }
+    ],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "There is no Not submitted tab. v3 main lists producers who have not submitted a certificate; Option 2.1's admin tabs hold only submitted work.",
+        "source": "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html, section 1 (\"Do not show Not submitted as a tab\")",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "The admin user's list and search drop Recycling obligations, Percentage met and, for schemes, Regulation 43, so non-compliance cannot be spotted from the list. They stay on the details page.",
+        "source": "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html, section 2 (they are for reviewing, not allocating, and the APIs cannot supply them yet)",
+        "sourceKind": "grounded"
+      }
+    ],
+    "change": [
+      {
+        "type": "change",
+        "text": "Cancelled certificates move from their own tab into Completed, with a Cancelled tag. v3 main's Cancelled tab shows the date cancelled, who cancelled it, the reason and the re-submission status; Completed shows only who decided it.",
+        "source": "Prototype: v3 main Cancelled tab columns and v4 Completed tab, 4 November 2026; csoc-allocation-build-guide.html section 1",
+        "sourceKind": "grounded"
+      }
+    ],
+    "future": [
+      {
+        "type": "future",
+        "text": "A basic user sees only their own work, as To action and Completed. In the first release the admin user is the only role delivered.",
+        "source": "app/views/v4/VERSION.md (Option 2.1 card splits the first release from the future iteration, 3 November 2026); user needs CWM-21 and CWM-23",
+        "sourceKind": "team-decision"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "list",
+      "title": "Certificates list, admin user",
+      "note": "v3 main tabs the list by submission status. In Option 2.1 the admin user's list tabs by who holds the work.",
+      "pairs": [
+        {
+          "id": "list-unassigned",
+          "title": "Opening tab, direct producers",
+          "note": "v3 main opens on Pending, newest first, with Recycling obligations and Percentage met. Option 2.1 opens on Unassigned, oldest first. Each row has a tick box, and Submission status replaces the obligation columns. Assign and Assign to me sit above the table.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--list-pending.png",
+            "alt": "v3 main's View certificates and statements of compliance page, captioned 2026 relevant year. A search by organisation name or ID, Direct producers and Compliance schemes sub-navigation, a Download report (Excel) button, then four tabs: Pending (344), Accepted (57), Cancelled (10) and Not submitted (29). Pending lists 344 pending submissions with columns for organisation name, organisation ID, recycling obligations as a Met or Not met tag, percentage met and date submitted, newest first from 31 January 2027, then pagination.",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificates"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--list-unassigned.png",
+            "alt": "Option 2.1's View certificates and statements of compliance page for the admin user, Rachel Adams, with the same caption, search, sub-navigation and Download report (Excel) button. Four tabs: Unassigned (244), Assigned to me (5), Assigned to team (60) and Completed (56). Unassigned shows 244 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status, oldest first from 15 December 2026, every row Pending, then pagination.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Unassigned shows the work nobody holds yet, so the admin user can share it out from the list.",
+              "source": "csoc-allocation-build-guide.html sections 1 and 3; user needs CWM-04, CWM-07 and CWM-16",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "Recycling obligations and Percentage met are not on the admin user's list. They stay on the details page.",
+              "source": "csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-assigned-to-me",
+          "title": "Assigned to me tab",
+          "note": "v3 main has no assignment. Option 2.1 gives the admin user their own pending work, with Unassign.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--list-assigned-to-me.png",
+            "alt": "The same page on the Assigned to me tab, showing 5 assigned to you with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user sees what is assigned to them in one place.",
+              "source": "User needs CWM-20 and CWM-21; csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-assigned-to-team",
+          "title": "Assigned to team tab",
+          "note": "v3 main has no assignment. Option 2.1 lists every pending certificate someone holds, with who holds it.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--list-assigned-to-team.png",
+            "alt": "The same page on the Assigned to team tab, showing 60 submissions assigned to the team with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission status and assigned to, which names the person who holds each one.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user sees which certificates are assigned, and to whom, and can unassign without a reason.",
+              "source": "User needs CWM-08 and CWM-16; csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-completed",
+          "title": "Completed tab against Accepted",
+          "note": "v3 main splits decided certificates into Accepted and Cancelled. Option 2.1 puts both in Completed, with a tag and who decided each one.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--list-accepted.png",
+            "alt": "v3 main's list on the Accepted tab, showing 57 accepted submissions with columns for organisation name, organisation ID, recycling obligations, percentage met and date submitted.",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificates#accepted"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--list-completed.png",
+            "alt": "Option 2.1's list on the Completed tab, showing 56 completed submissions and the line These are completed submissions for the 2026 relevant year. The table has no tick boxes or buttons, and columns for organisation name, organisation ID, date submitted, submission status as a teal Accepted or yellow Cancelled tag, and assigned to.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Completed shows who decided each certificate.",
+              "source": "User need CWM-23; csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "change",
+              "text": "Cancelled certificates lose the date cancelled, cancelled by, reason and re-submission status columns that v3 main's Cancelled tab shows.",
+              "source": "Prototype: v3 main Cancelled tab and v4 Completed tab, 4 November 2026",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "There is no Not submitted tab.",
+              "source": "csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-schemes",
+          "title": "Compliance schemes",
+          "note": "v3 main shows Regulation 43 and Recycling obligations for schemes. Option 2.1 shows the same core columns as direct producers.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--list-schemes.png",
+            "alt": "v3 main's list on Compliance schemes, Pending tab, showing 17 pending submissions with columns for organisation name, organisation ID, Regulation 43, recycling obligations and date submitted. Tabs: Pending (17), Accepted (5), Cancelled (3) and Not submitted (2).",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--list-schemes.png",
+            "alt": "Option 2.1's list on Compliance schemes for the admin user. Tabs: Unassigned (4), Assigned to me (0), Assigned to team (9) and Completed (7). Unassigned shows 4 unassigned submissions with Assign and Assign to me above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=unassigned&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "Regulation 43 and Recycling obligations are not on the admin user's scheme list.",
+              "source": "csoc-allocation-build-guide.html section 2; commit 1ed3add0, 2 November 2026",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assign",
+      "title": "Bulk assign, admin user",
+      "note": "v3 main has no way to share out work. Option 2.1 does it in two steps from the rows ticked on Unassigned.",
+      "pairs": [
+        {
+          "id": "assign-numbers",
+          "title": "Set how many each person gets",
+          "note": "Three rows ticked on Unassigned, then Assign.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--bulk-assign-numbers.png",
+            "alt": "Option 2.1's Assign pending submissions page, saying 3 of 3 left to assign. A table lists each team member with their workload and a To assign box set to 0: Sarah Sheridan 17, James Cooper 7, Priya Patel 7 and seven more, then Rachel Adams (you) 7. A green Continue button.",
+            "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user assigns several certificates at once, seeing each person's current workload.",
+              "source": "User needs CWM-07 and CWM-17; csoc-allocation-build-guide.html section 3",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "assign-check",
+          "title": "Check and confirm",
+          "note": "Sarah Sheridan gets two and James Cooper gets one.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--bulk-assign-check.png",
+            "alt": "Option 2.1's Review what you are assigning page. A Proposed bulk assignment table lists Sarah Sheridan being assigned 2 and James Cooper 1, each with a Change link, and a green Confirm button.",
+            "url": "/v4/certificates-of-compliance/distribute-review",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The split is checked before it is confirmed, with a Change link back to the numbers.",
+              "source": "csoc-allocation-build-guide.html section 3",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Search, admin user",
+      "note": "Both show results above the list. Option 2.1 swaps the obligation columns for Assigned to.",
+      "pairs": [
+        {
+          "id": "search-name",
+          "title": "Search by organisation name",
+          "note": "Search for Ace.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--search.png",
+            "alt": "v3 main's list with Ace in the search box and 2 results for Ace with a Clear search link. The results table has columns for organisation name, organisation ID, submission status, recycling obligations, percentage met and date submitted: NP Aerospace Limited, Pending, Met, 100%, and Ace Casual Ltd, Pending, Not met, 96%, both 20 December 2026.",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificates?mvp-coc-search=Ace"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--search.png",
+            "alt": "Option 2.1's list with Ace in the search box and 2 results for Ace with a Clear search link. The results table has columns for organisation name, organisation ID, submission status, date submitted and assigned to: NP Aerospace Limited, Pending, Unassigned, and Ace Casual Ltd, Pending, Sarah Sheridan, both 20 December 2026. The tabs follow below.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=Ace&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Search results say who holds each certificate, with no assign or unassign actions.",
+              "source": "csoc-allocation-build-guide.html section 2; user need CWM-16",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "Recycling obligations and Percentage met are not in the admin user's search results.",
+              "source": "csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-list",
+      "title": "Certificates list, basic user",
+      "note": "A basic user sees only their own work. Future release: the first release delivers the admin user only.",
+      "pairs": [
+        {
+          "id": "basic-to-action",
+          "title": "To action tab",
+          "note": "v3 main shows every certificate. Option 2.1 shows the basic user only what is assigned to them, with v3 main's obligation columns kept and no allocation controls.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--list-pending.png",
+            "alt": "v3 main's list on the Pending tab, showing all 344 pending submissions with recycling obligations and percentage met.",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificates"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--basic--list-to-action.png",
+            "alt": "Option 2.1's list for the basic user, Sarah Sheridan, with two tabs: To action (10) and Completed (5). To action shows 10 submissions to action with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted and submission status. No tick boxes or buttons.",
+            "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&persona=basic-user",
+            "persona": "Basic user"
+          },
+          "flags": [
+            {
+              "type": "future",
+              "text": "A basic user sees only their own work, as To action and Completed.",
+              "source": "csoc-allocation-build-guide.html section 4; user needs CWM-21 and CWM-23; app/views/v4/VERSION.md (first release is the admin user only)",
+              "sourceKind": "team-decision"
+            }
+          ]
+        },
+        {
+          "id": "basic-completed",
+          "title": "Completed tab",
+          "note": "What the basic user decided, with who decided it.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--list-accepted.png",
+            "alt": "v3 main's list on the Accepted tab, showing all 57 accepted submissions.",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificates#accepted"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--basic--list-completed.png",
+            "alt": "Option 2.1's list for the basic user on the Completed tab, showing 5 completed submissions with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted, submission status and assigned to.",
+            "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&persona=basic-user#completed",
+            "persona": "Basic user"
+          },
+          "flags": [
+            {
+              "type": "future",
+              "text": "A basic user's Completed holds what they decided, not what is assigned to them.",
+              "source": "csoc-allocation-build-guide.html section 4",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "Certificate details",
+      "note": "The same page for both personas.",
+      "pairs": [
+        {
+          "id": "details-pending",
+          "title": "Pending certificate",
+          "note": "Same organisation, Adare SEC Limited. Option 2.1 keeps v3 main's certificate, drops the Current year section and adds Submission history. Nothing says who it is assigned to.",
+          "current": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/main--details-pending.png",
+            "alt": "v3 main's 2026 certificate of compliance for Adare SEC Limited: recycling obligations Not met, submission status Pending, submitted on 17 December 2026, organisation and contact details, the declaration, a recycling obligations table by material in tonnes with steel not met, a glass breakdown, a Current year section saying No previous submissions, a Previous years table for 2025, 2024 and 2023, and Accept certificate and Cancel certificate buttons.",
+            "label": "Prototype: /v3/certificates-of-compliance/main/certificate-details?orgId=900128"
+          },
+          "proposed": {
+            "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/option-2-1--admin--details-pending.png",
+            "alt": "Option 2.1's certificate for the same organisation, viewed by the admin user, with the same certificate, declaration, obligations tables and Previous years table. There is no Current year section. Below Previous years, a Submission history section with an Add a note box, an Add note button and No data, then Accept certificate and Cancel certificate buttons.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900128&persona=admin-user",
+            "persona": "Admin and basic user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The details page keeps the certificate, obligations and Previous years figures v3 main shows, including the obligations the admin user's list drops.",
+              "source": "Prototype: both pages, 4 November 2026; csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Submission history records notes and decisions with who took them.",
+              "source": "User need CWM-25; Prototype: /v4/certificates-of-compliance/admin-user/certificate-details",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "The page does not say who the certificate is assigned to, or offer assign or unassign.",
+              "source": "Prototype: /v4/certificates-of-compliance/admin-user/certificate-details, 4 November 2026 (no assignment shown); inferred from user need CWM-16",
+              "sourceKind": "inferred"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

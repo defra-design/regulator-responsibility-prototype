@@ -8,7 +8,7 @@
   <title>Approved and delegated people: Option 2.1 and the current service side by side</title>
   <meta name="description" content="Every screen of Option 2.1's approved and delegated people section, for the admin user and the basic user, set against the current service's two workflows.">
   <meta name="artifact-type" content="comparison">
-  <meta name="artifact-date" content="2026-11-03">
+  <meta name="artifact-date" content="2026-11-04">
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
   <style>
@@ -68,7 +68,7 @@
           <p class="govuk-body-l">7 screens side by side, 1 of them with no equivalent in the current service.</p>
           <section id="how">
             <h2 class="govuk-heading-l">How to read this</h2>
-            <p class="govuk-body">The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months.</p>
+            <p class="govuk-body">The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The Assigned to team screen was captured again on 4 November 2026, after the work tabs moved to oldest first.</p>
             <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the whole page to Mural</button>
           </section>
           <section id="summary">
@@ -98,14 +98,16 @@
  *   mural.text / shape / photo / arrow — one Mural widget each
  *   mural.inArea(widgets, now)   — wrap them all in one Mural area
  *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
- *   mural.decodeImage / cropAndScale
+ *   mural.decodeImage / cropAndScale / toDataUri
  *   mural.wireButton(btn, buildHtml, plainText)
  */
 (function () {
   // ---- Download as PNG ----
   // Serialise with explicit scaled pixel dimensions so every browser
   // rasterises the SVG (and the screenshots inside it) at full resolution.
-  // Every image is a data URI, so the canvas never taints.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
   var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
   var MAX_AREA = 100e6 // and very large areas, depending on the browser
 
@@ -125,8 +127,15 @@
       clone.insertBefore(style, clone.firstChild)
     }
     var img = new Image()
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
-    return img.decode().then(function () {
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
       var canvas = document.createElement('canvas')
       canvas.width = cw
       canvas.height = ch
@@ -299,6 +308,20 @@
     return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
   }
 
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
   // Decoding several 2560px-wide retina screenshots at once can fail with
   // EncodingError under memory pressure — decode with a retry, and callers
   // process images one at a time rather than in parallel.
@@ -319,7 +342,7 @@
       var srcW = img.naturalWidth
       var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
       if (srcW <= maxW && srcH >= img.naturalHeight) {
-        return { uri: href, w: srcW, h: img.naturalHeight }
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
       }
       var w = Math.min(srcW, maxW)
       var h = Math.round(srcH * (w / srcW))
@@ -359,7 +382,7 @@
     downloadSvgAsPng: downloadSvgAsPng,
     mural: {
       setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
-      decodeImage: decodeImage, cropAndScale: cropAndScale, wireButton: wireButton
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
     }
   }
 })()
@@ -392,10 +415,10 @@
         s.pairs.forEach(function (p) {
           queue = queue.then(function () {
             widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: COL_W * 2 + GAP, h: 50, size: 32, lines: [{ text: p.title, bold: true }] }))
-            widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Current service', bold: true }] }))
+            widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: "Current service", bold: true }] }))
             widgets.push(M.text({ id: nid(), order: n, now: now, x: COL_W + GAP, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Option 2.1' + (p.persona ? ', ' + p.persona.toLowerCase() : ''), bold: true }] }))
             var top = y + 100
-            return shot(p.current, 0, top, 'No equivalent in the current service').then(function (h1) {
+            return shot(p.current, 0, top, "No equivalent in the current service").then(function (h1) {
               return shot(p.proposed, COL_W + GAP, top, 'No equivalent in Option 2.1').then(function (h2) {
                 var fy = top + Math.max(h1, h2) + 30
                 p.flags.forEach(function (f) {

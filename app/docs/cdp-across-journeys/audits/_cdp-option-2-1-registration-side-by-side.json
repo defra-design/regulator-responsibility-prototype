@@ -5,7 +5,7 @@
   "heading": "Manage registration submissions",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
-    "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months.",
+    "The current-service screens were captured from rwd-dev9 on 28 September 2026, or reused from the Option 2 side-by-side page. The Option 2.1 screens were captured from the prototype at /v4/registration on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide, in a fresh session, and show its sample data rather than the same organisations. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The list and details screens were captured again on 4 November 2026, after the work tabs moved to oldest first and the details page gained Submission history.",
     "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), has a gap the team will explore as a design option first (design exploration), or comes only with the team lead and caseworker roles (future release). In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
@@ -359,7 +359,7 @@
         {
           "id": "filter-resubmission",
           "title": "Resubmission status",
-          "note": "Current: tick Pending, Accepted or Rejected to list originals by their re-submission's status. Option 2.1: each re-submission is its own row; here two pending ones top Assigned to team.",
+          "note": "Current: tick Pending, Accepted or Rejected to list originals by their re-submission's status. Option 2.1: each re-submission is its own row; here two pending ones end Assigned to team.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-resubmission-pending.png",
             "alt": "The current service's registration list filtered to Resubmission status: Pending. Every row is a granted original with a pending resubmission, 17 pages.",
@@ -367,7 +367,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-assigned-to-team.png",
-            "alt": "Option 2.1's Assigned to team tab with two re-submissions, references ending -R1, at the top, marked Re-submission in the Submission type column.",
+            "alt": "Option 2.1's Assigned to team tab with two re-submissions, references ending -R1, at the bottom, oldest first, marked Re-submission in the Submission type column.",
             "url": "/v4/registration/index?persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -464,7 +464,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-unassigned.png",
-            "alt": "Option 2.1's Manage registration submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane. Under the Power BI line, the search box and the lanes is a Download report (CSV) button, then four tabs: Unassigned (32), Assigned to me (0), Assigned to team (31) and Completed (323). Unassigned shows 32 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status, newest first. Every row is a Pending first submission. There is no Assigned to column.",
+            "alt": "Option 2.1's Manage registration submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane. Under the Power BI line, the search box and the lanes is a Download report (CSV) button, then four tabs: Unassigned (32), Assigned to me (0), Assigned to team (31) and Completed (323). Unassigned shows 32 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status, oldest first. Every row is a Pending first submission. There is no Assigned to column.",
             "url": "/v4/registration/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -530,7 +530,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-assigned-to-team.png",
-            "alt": "The same page on the Assigned to team tab, showing 31 submissions assigned to the team with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type, submission status and, scrolled off to the right, assigned to. The first two rows are re-submissions whose references end in -R1. All rows are Pending but the last, which is Queried.",
+            "alt": "The same page on the Assigned to team tab, showing 31 submissions assigned to the team with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type, submission status and, scrolled off to the right, assigned to. The last two rows are re-submissions whose references end in -R1. All rows are Pending but the first, which is Queried.",
             "url": "/v4/registration/index?persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -651,7 +651,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--details-pending.png",
-            "alt": "Option 2.1's registration details for Beckenham Optical Limited, viewed by the admin user, captioned Manage registration submissions. A summary list gives registration type, organisation ID, application reference R26EP9045344948, registered address on one line, Companies House number with a register link, and the Power BI line. A Submission details card shows a blue Pending status, submitted time and date, submitted on time Yes, submitted by, account role, telephone, email, declared by and an organisation details file with a Download link. Then a Payment details card with an offline payment input, Producer comments and Regulator comments cards, and green Grant registration, grey Query registration and red Refuse registration buttons, above a Go back to all submissions link. Nothing says who the submission is assigned to.",
+            "alt": "Option 2.1's registration details for Beckenham Optical Limited, viewed by the admin user, captioned Manage registration submissions. A summary list gives registration type, organisation ID, application reference R26EP9045344948, registered address on one line, Companies House number with a register link, and the Power BI line. A Submission details card shows submission type First submission, a blue Pending submission status, submitted time and date, submitted on time Yes, submitted by, account role, telephone, email, declared by and an organisation details file with a Download link. Then a Payment details card with an offline payment input, Producer comments and Regulator comments cards, a Submission history section with an Add a note box and one entry, Registration submitted on 16 September 2026, and green Grant registration, grey Query registration and red Refuse registration buttons, above a Go back to all submissions link. Nothing says who the submission is assigned to.",
             "url": "/v4/registration/registration-details?ref=R26EP9045344948&persona=admin-user",
             "persona": "Admin user"
           },
