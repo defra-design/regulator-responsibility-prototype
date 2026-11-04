@@ -49,8 +49,8 @@ In this repo models and pages live in the docs library instead:
 `scripts/data-states/<area>.js`. `model-data-states.config.json` gives the
 page the docs chrome. The worked example is CSoC:
 `app/docs/certificates-of-compliance/reference/csoc-states.model.json` and
-`scripts/data-states/csoc.js`. New docs in `caseworking` need an area in
-`DOCS_AREAS` in `app/routes.js`.
+`scripts/data-states/csoc.js`. Place a new doc in `DOCS_SECTIONS` in `app/routes.js`; if the
+feature already has a states doc, update it rather than adding another.
 <!-- /repo-only -->
 
 The model says where its adapter and page are (`adapter`, `output`, both

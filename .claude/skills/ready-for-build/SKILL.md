@@ -111,7 +111,7 @@ the two drift apart.
 
 Save both in the project's docs area; ask where if it has none.
 <!-- repo-only -->
-Here: `app/docs/<topic>/audits/`, served at `/docs/<topic>/audits/<feature>-scenarios-and-gaps`. A caseworking doc must be added to an area in `DOCS_AREAS` in `app/routes.js`. Worked example: `app/docs/certificates-of-compliance/audits/_csoc-scenarios.json`.
+Here: `app/docs/<topic>/audits/`, served at `/docs/<topic>/audits/<feature>-scenarios-and-gaps`. If the feature already has one, update it rather than writing a second. List it under its section in `DOCS_SECTIONS` in `app/routes.js` (in that section's `docs`, never its `key` — it is evidence for the build guide, not a first read). Worked example: `app/docs/certificates-of-compliance/audits/_csoc-scenarios.json`.
 <!-- /repo-only -->
 
 If a catalogue for the feature already exists, re-check it (below) rather
@@ -419,7 +419,7 @@ the prototype runs. Show the list of changes and get a yes before making them.
 
 - **Full review** → write it to a file. Ask the user where to save it. If they have no preference, use `build-readiness/<feature>-build-readiness.md` in the project. Use plain headings, with the verdict in bold at the top.
 <!-- repo-only -->
-  Here it goes in the docs library instead: copy `app/docs/_template.html` to `app/docs/<topic>/audits/<feature>-build-readiness.html`, and give the user the `/docs/<topic>/audits/<feature>-build-readiness` URL. (Follows the project's "human-facing deliverables → docs library" rule; obey the docs house style — no callout boxes, plain headings, a bold statement block for the verdict.)
+  Here it goes in the docs library instead: copy `app/docs/_template.html` to `app/docs/<topic>/audits/<feature>-build-readiness.html`, and give the user the `/docs/<topic>/audits/<feature>-build-readiness` URL. (It is a point-in-time verdict: archive it to `app/docs/<topic>/archive/` once its gaps close and the build guide is handed over. Follows the project's "human-facing deliverables → docs library" rule; obey the docs house style — no callout boxes, plain headings, a bold statement block for the verdict.)
 <!-- /repo-only -->
 - **Scenarios and gaps** → the catalogue and its doc (see "Scenarios and gaps"). Link the doc from the review.
 - **Quick check** → a short chat summary is fine.

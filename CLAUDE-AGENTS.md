@@ -14,23 +14,30 @@ All of it — markdown reference docs **and** rich HTML artefacts (plans, flow m
 app/docs/<topic>/<type>/
 ```
 
-- **Topics** (top-level folders): `certificates-of-compliance`, `caseworking`, `shared`. Add a new topic by adding it to `DOCS_TOPICS` in `app/routes.js`.
-- **Types** (sub-folders, display order): `overview`, `requirements`, `design-options`, `audits`, `research`, `reference`, `guidance`.
+- **Topic folders** (top-level): `shared`, `cdp-across-journeys`, `certificates-of-compliance`, `caseworking`, `design-patterns`, plus the frozen Option 2.0 journey folders that now hold only `archive/`. **Don't add a topic or type folder without asking the user** — a new folder is how the library sprawled.
+- **Type folders** (second level): use one that already exists in the topic (`overview`, `requirements`, `design-options`, `audits`, `flows`, `research`, `reference`, `guidance`, `plans`, `archive`). The type no longer drives the index; it just keeps files tidy.
 
-Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw and tagged "Interactive" on the index). The `/docs` index scans the tree on every request, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
+Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw). The `/docs` index scans the tree on every request, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
 
-**How the index groups them.** By default a topic groups topic → type. A topic listed in `DOCS_AREAS` in `app/routes.js` instead groups by **work area** — what the work is about, not which folder the file sits in — because people arrive asking "what do we have on compliance checks", not "what design options do we have". Caseworking works this way. Each area lists docs by base filename, in the order given; **a doc missing from the map still shows, under "Not yet placed in a work area"** — so add new caseworking docs to an area. Folders stay as they are: the area map is a display layer over them.
+**How the index groups them.** One map decides everything: `DOCS_SECTIONS` in `app/routes.js` — six sections by the question people arrive with (Users, rules and how teams work · CDP move & improve · Allocation · Certificates of compliance · Caseworking · Design system and prototype how-to). `DOCS_FOLDERS` gives each folder a default section; a section's `docs` list claims a doc from another folder; its `key` list is what shows first, and everything else sits under "More in this section", newest first by `artifact-date`. `DOCS_START_HERE` pins a handful of docs at the top. Folders stay as they are: the map is a display layer, so URLs never change when a doc is re-sectioned.
 
-**Archiving a doc.** Move it into `app/docs/<topic>/archive/`, then update the links that point at it (`grep -rn` the slug). Archived docs are pulled out of the normal grouping and listed in a details component at the foot of the index. A stale link to the doc's old type folder 301-redirects to the archive copy, so nothing hard-breaks if a reference is missed.
+**Rules — keep the library small:**
+1. **Update before you create.** Before writing a doc, open the section's key docs and the area's running doc (the CDP requirements log, the area's design-options doc, the checklist, the requirements) and add to it. Start a new doc only for a genuinely new question.
+2. **Point-in-time work doesn't go in the library.** Before/after audits, consistency and drift checks, QA and review outputs go in a change record (`record-a-change`) or stay in chat. `ready-for-build` output (scenarios and gaps, build readiness) is evidence for the build guide, never a key doc; archive the build-readiness verdict once its gaps close.
+3. **Superseded means archived, in the same commit.** When an option, version or feature is replaced or archived in the prototype, or a doc is merged into another, move the old doc to `<topic>/archive/` (or delete it if nothing links to it and it can be regenerated) and link to it from whatever replaced it. A merged doc's old name goes in `DOCS_RENAMED` (value may carry `#section`) so its URL keeps working.
+4. **Place it.** A doc in a new place, or one that should be a key doc, goes in `DOCS_SECTIONS` in the same commit — don't leave it to land by folder default by accident.
+5. **Date and describe it.** Every HTML doc carries `<meta name="artifact-date">` (bump it on a real change) and a `<meta name="description">` saying the question it answers. "Recently updated" and the section order read the date, not file time.
+
+**Archiving a doc.** Move it into `app/docs/<topic>/archive/`, then update the links that point at it (`grep -rn` the slug). Archived docs all list in one Archive details at the foot of the index. A stale link to the doc's old type folder 301-redirects to the archive copy, and a doc moved to another topic is found by filename, so nothing hard-breaks if a reference is missed.
 
 ### When to write a rich HTML artefact
 
 For a deliverable that benefits from layout — an implementation plan, journey/flow map, design-option comparison, prototype audit, QA/test report — write a **self-contained HTML artefact**. Per Anthropic's *"the unreasonable effectiveness of HTML"*: laid-out HTML makes intentions visible (tables, status colours, decision callouts) so the user can see what's about to be built before any code is written.
 
-1. Copy `app/docs/_template.html` into the right `app/docs/<topic>/<type>/` folder with a descriptive name (e.g. `app/docs/certificates-of-compliance/design-options/allocation-reassign.html`).
+1. Check rule 1 above first — is there a running doc to add to? If not, copy `app/docs/_template.html` into the right `app/docs/<topic>/<type>/` folder with a descriptive name (e.g. `app/docs/certificates-of-compliance/design-options/allocation-reassign.html`).
 2. Fill the head tags — `<title>`, `<meta name="description">`, `<meta name="artifact-type">`, `<meta name="artifact-date">` (today, `YYYY-MM-DD`).
 3. Use the built-in callouts (`callout--decision`, `callout--warn`, `callout--good`, `callout--bad`) to make decisions, open questions, and risks explicit.
-4. Keep it **self-contained** — inline CSS, base64 images, no external deps — so it renders anywhere and is shareable as a single file.
+4. Keep it **self-contained** — inline CSS, no external deps. Images go in `app/assets/images/docs/<slug>/` and are referenced by URL, never inlined as base64: an inlined screenshot set makes a 30 MB doc and adds it to git history on every regeneration.
 
 ### Design options docs — house style
 
