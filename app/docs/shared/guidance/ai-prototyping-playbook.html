@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>Working effectively with AI on GOV.UK prototypes</title>
-  <meta name="description" content="Presentation-style playbook: practical ways of working with AI coding assistants on GOV.UK prototypes, drawn from 12 months on this prototype.">
+  <meta name="description" content="Presentation-style playbook: six ways of working with an AI coding assistant on a GOV.UK prototype, drawn from 12 months on this prototype.">
   <meta name="artifact-type" content="guide">
-  <meta name="artifact-date" content="2026-10-01">
+  <meta name="artifact-date" content="2026-11-04">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -47,7 +47,7 @@
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .pb-present-btn, .moj-side-navigation { display: none; }
       .pb-slide { page-break-inside: avoid; }
     }
-  </style>
+    </style>
 </head>
 <body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
@@ -76,14 +76,12 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#opening">Opening</a></li>
-              <li class="moj-side-navigation__item"><a href="#two-ways-of-working-small-changes-and-big-concepts">Two ways of working: small changes and big concepts</a></li>
-              <li class="moj-side-navigation__item"><a href="#give-the-ai-your-team-s-context">Give the AI your team&#39;s context</a></li>
-              <li class="moj-side-navigation__item"><a href="#prove-it-don-t-claim-it">Prove it, don&#39;t claim it</a></li>
+              <li class="moj-side-navigation__item"><a href="#give-clear-instructions">Give clear instructions</a></li>
+              <li class="moj-side-navigation__item"><a href="#give-the-ai-your-team-s-context">Give the AI your team’s context</a></li>
+              <li class="moj-side-navigation__item"><a href="#prove-it-don-t-claim-it">Prove it, don’t claim it</a></li>
+              <li class="moj-side-navigation__item"><a href="#reviewers-and-automatic-checks">Reviewers and automatic checks</a></li>
               <li class="moj-side-navigation__item"><a href="#teach-it-once">Teach it once</a></li>
-              <li class="moj-side-navigation__item"><a href="#protect-design-intent">Protect design intent</a></li>
-              <li class="moj-side-navigation__item"><a href="#evidence-not-invention">Evidence, not invention</a></li>
-              <li class="moj-side-navigation__item"><a href="#scaling-your-checks">Scaling your checks</a></li>
-              <li class="moj-side-navigation__item"><a href="#share-the-work-with-people-who-don-t-read-code">Share the work with people who don&#39;t read code</a></li>
+              <li class="moj-side-navigation__item"><a href="#share-the-work-with-people-who-don-t-read-code">Share the work with people who don’t read code</a></li>
               <li class="moj-side-navigation__item"><a href="#closing">Closing</a></li>
             </ol>
           </nav>
@@ -95,31 +93,36 @@
             <span class="govuk-caption-l">Playbook</span>
             <h1 class="govuk-heading-xl">Working effectively with AI on GOV.UK prototypes</h1>
             <p class="govuk-body-l">Practical ways of working from 12 months of AI-assisted prototyping on a regulator service</p>
-            <p class="govuk-body">29 slides in 10 sections. Each slide has a key message, an example from this prototype and one thing to try.</p>
+            <p class="govuk-body">Six ways of working with an artificial intelligence (AI) coding assistant, with an example from this prototype and one thing to try on each slide. New to AI? Start with <a class="govuk-link" href="/docs/shared/guidance/ai-prototyping-getting-started">Getting started with AI on a GOV.UK prototype</a>.</p>
             <button type="button" class="govuk-button govuk-button--secondary pb-present-btn" id="pb-present" hidden>Present</button>
           </div>
 
           <section id="opening" class="pb-section">
-            <p class="govuk-caption-m">Section 1 of 10</p>
+            <p class="govuk-caption-m">Section 1 of 8</p>
             <h2 class="govuk-heading-l">Opening</h2>
 
             <article class="pb-slide" id="slide-1" aria-labelledby="slide-1-h">
-              <p class="pb-slide__count">1 / 29</p>
+              <p class="pb-slide__count">1 / 18</p>
               <h3 class="govuk-heading-l pb-slide__heading" id="slide-1-h">Why this matters</h3>
               <p class="govuk-body-l pb-slide__message">AI makes building fast, so the real work is staying in control of what gets built.</p>
               <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Pages, routes and data take minutes instead of days</li>
+                <li>An AI coding assistant writes code from plain instructions, so pages and data take minutes instead of days</li>
                 <li>Mistakes come just as fast and look just as polished</li>
-                <li>The problem: keeping design and content decisions with people</li>
+                <li>The challenge: keeping design and content decisions with people</li>
               </ul>
               <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>One prototype, about 3,400 commits in 12 months, built mostly with an AI coding assistant.</dd></div>
+                <div><dt>In this prototype</dt><dd>One prototype, about 3,900 changes saved in its history in 12 months, built mostly with an AI coding assistant.</dd></div>
                 <div><dt>Try this</dt><dd>Note the last 3 times AI gave you something wrong that looked right.</dd></div>
               </dl>
             </article>
+          </section>
+
+          <section id="give-clear-instructions" class="pb-section">
+            <p class="govuk-caption-m">Section 2 of 8</p>
+            <h2 class="govuk-heading-l">Give clear instructions</h2>
 
             <article class="pb-slide" id="slide-2" aria-labelledby="slide-2-h">
-              <p class="pb-slide__count">2 / 29</p>
+              <p class="pb-slide__count">2 / 18</p>
               <h3 class="govuk-heading-l pb-slide__heading" id="slide-2-h">The shift in your role</h3>
               <p class="govuk-body-l pb-slide__message">You move from typing code to directing, checking and deciding.</p>
               <ul class="govuk-list govuk-list--bullet pb-slide__points">
@@ -128,14 +131,269 @@
                 <li>Decide: design, content and sign-off stay with people</li>
               </ul>
               <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>The designer rarely writes Nunjucks by hand now, but reviews every rendered page and decides every copy change.</dd></div>
+                <div><dt>In this prototype</dt><dd>The designer rarely writes page code by hand now, but reviews every page and decides every copy change.</dd></div>
                 <div><dt>Try this</dt><dd>For your next task, write the brief before you open the AI.</dd></div>
               </dl>
             </article>
 
             <article class="pb-slide" id="slide-3" aria-labelledby="slide-3-h">
-              <p class="pb-slide__count">3 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-3-h">You don&#39;t need all of this</h3>
+              <p class="pb-slide__count">3 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-3-h">Small changes and big changes need different instructions</h3>
+              <p class="govuk-body-l pb-slide__message">How you ask the AI depends on the size of the work.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Small change: say exactly what to change, where, and to what value</li>
+                <li>Big change: write a brief covering purpose, users, data and research</li>
+                <li>Big changes are built in their own area, away from the main prototype</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>‘Sort the Cancelled tab by organisation name by default’ was one request, one change, one saved version.</dd></div>
+                <div><dt>Try this</dt><dd>Before you ask the AI for anything, decide whether it is a small change or a big one.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-4" aria-labelledby="slide-4-h">
+              <p class="pb-slide__count">4 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-4-h">For big changes, write a brief first</h3>
+              <p class="govuk-body-l pb-slide__message">For a new feature, tell the AI what it must do and why, as you would brief a colleague.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>What it must do, who it is for, and which research and user needs it answers</li>
+                <li>Where it sits in the journey, and what data it needs to show</li>
+                <li>Ask it for one to three questions when the brief is unclear</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>‘Compare data across reporting periods’ was briefed with the problem statement and compliance checks research. It became 4 comparison modes and 3 ways in.</dd></div>
+                <div><dt>Try this</dt><dd>Before your next big feature, write a brief covering what it does, who it is for, where it sits and what data it needs.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="give-the-ai-your-team-s-context" class="pb-section">
+            <p class="govuk-caption-m">Section 3 of 8</p>
+            <h2 class="govuk-heading-l">Give the AI your team’s context</h2>
+
+            <article class="pb-slide" id="slide-5" aria-labelledby="slide-5-h">
+              <p class="pb-slide__count">5 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-5-h">A short rules file, read every time</h3>
+              <p class="govuk-body-l pb-slide__message">Write your conventions down once so the AI starts each task like a team member.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>One short file of rules that are always true</li>
+                <li>Detail goes in separate reference files, and in notes for each folder</li>
+                <li>The AI reads a folder’s notes before it works in that folder</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>The rules file, CLAUDE.md, opens with ‘Keep it lean’ and points to separate files for each area.</dd></div>
+                <div><dt>Try this</dt><dd>Write a one-page rules file for your prototype: tools, building blocks, folder layout.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-6" aria-labelledby="slide-6-h">
+              <p class="pb-slide__count">6 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-6-h">The AI never changes copy on its own</h3>
+              <p class="govuk-body-l pb-slide__message">This is the one rule the other ways of working depend on.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Do not reword, even an apparent typo: flag it instead</li>
+                <li>New pages start with placeholders, such as [Heading] and [Hint]</li>
+                <li>A content designer writes the final words</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>The change-copy-everywhere skill (a saved routine) asks what to change, how far it reaches and which copies, before any edit.</dd></div>
+                <div><dt>Try this</dt><dd>Add a ‘never change copy without permission’ rule to your rules file today.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-7" aria-labelledby="slide-7-h">
+              <p class="pb-slide__count">7 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-7-h">Write the rules your data must follow</h3>
+              <p class="govuk-body-l pb-slide__message">Write the business rules down, so sample data and screens never contradict each other.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>List every status, and any combinations that can never appear together</li>
+                <li>Write rules as ‘if this, then always that’</li>
+                <li>Check the sample data against the rules, and turn gaps into open questions</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Overall obligation ‘Met’ means every material row is ‘Met’. Registration and certificate statuses use separate lists and are never mixed.</dd></div>
+                <div><dt>Try this</dt><dd>List the statuses in your service and one rule that must always hold.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="prove-it-don-t-claim-it" class="pb-section">
+            <p class="govuk-caption-m">Section 4 of 8</p>
+            <h2 class="govuk-heading-l">Prove it, don’t claim it</h2>
+
+            <article class="pb-slide" id="slide-8" aria-labelledby="slide-8-h">
+              <p class="pb-slide__count">8 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-8-h">Check the pages people will see, not the code</h3>
+              <p class="govuk-body-l pb-slide__message">The risk is the change you did not mean to make.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Capture each page before and after the change, then compare them</li>
+                <li>Check every role and status, not just the common path</li>
+                <li>Open each page in the right state: the right role, record and tab</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>A change to shared code that should look the same: 36 page and status captures, 26 raw differences, only 5 real changes, all intended.</dd></div>
+                <div><dt>Try this</dt><dd>Next time you change shared code, ask the AI to compare the pages before and after, and show you.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-9" aria-labelledby="slide-9-h">
+              <p class="pb-slide__count">9 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-9-h">Check surprising results before you believe them</h3>
+              <p class="govuk-body-l pb-slide__message">The worst AI mistakes are confident ones, so check before you believe.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Check surprising results a second way before you report them</li>
+                <li>‘It worked’ needs proof in the running prototype</li>
+                <li>Write down the mistakes that keep catching you out</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Missing tools led to 4 false conclusions in one session, including ‘the folder is empty’ when it held 19 files.</dd></div>
+                <div><dt>Try this</dt><dd>When the AI reports something surprising, ask it to check another way.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-10" aria-labelledby="slide-10-h">
+              <p class="pb-slide__count">10 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-10-h">Tag every claim to its source</h3>
+              <p class="govuk-body-l pb-slide__message">AI fills gaps with plausible detail, so show where you are assuming.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Grounded claims link to research or guidance</li>
+                <li>Inferred claims are assumptions, and are labelled as such</li>
+                <li>The prototype is never its own evidence</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>A journey map: 145 items grounded, 32 inferred, 96 AI-generated. The AI wrote ‘exports four reports’ where research said ‘pulls data into spreadsheets’.</dd></div>
+                <div><dt>Try this</dt><dd>Ask the AI to mark every claim in your next document as grounded or inferred.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="reviewers-and-automatic-checks" class="pb-section">
+            <p class="govuk-caption-m">Section 5 of 8</p>
+            <h2 class="govuk-heading-l">Reviewers and automatic checks</h2>
+
+            <article class="pb-slide" id="slide-11" aria-labelledby="slide-11-h">
+              <p class="pb-slide__count">11 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-11-h">Specialist reviewers</h3>
+              <p class="govuk-body-l pb-slide__message">Role-based reviewers give a solo designer a content, design and testing check.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Each reviewer has one job, and can read but not edit</li>
+                <li>Check each finding against the source before you act on it</li>
+                <li>Accessibility still needs manual testing and real users</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>An independent security review found 5 serious issues the AI’s own check missed. The re-check found 5 more.</dd></div>
+                <div><dt>Try this</dt><dd>Write a short brief for one AI reviewer covering the skill you most often lack.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-12" aria-labelledby="slide-12-h">
+              <p class="pb-slide__count">12 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-12-h">Reviews that run on their own</h3>
+              <p class="govuk-body-l pb-slide__message">Checks you have to remember to run are checks you will skip.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Editing a page template starts a design and content review</li>
+                <li>Changing a page’s route, or web address, starts a route check</li>
+                <li>An automatic check, called a hook, stops broken code being saved to the project history</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>A table in the agents guide says which change starts which review. A check also runs each time work is saved, to confirm page routes still load.</dd></div>
+                <div><dt>Try this</dt><dd>Pick one check and make it run automatically on every change.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="teach-it-once" class="pb-section">
+            <p class="govuk-caption-m">Section 6 of 8</p>
+            <h2 class="govuk-heading-l">Teach it once</h2>
+
+            <article class="pb-slide" id="slide-13" aria-labelledby="slide-13-h">
+              <p class="pb-slide__count">13 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-13-h">Turn every correction into a rule</h3>
+              <p class="govuk-body-l pb-slide__message">A correction you only make in chat will be needed again next week.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Each correction becomes a saved note, then a rule, then a saved routine called a skill</li>
+                <li>Write the reason for each rule, and the real mistake behind it</li>
+                <li>Record reversals too, with the date</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>A copy change reached 3 of 6 files and the old copy stayed for 2 months. That note became a ‘search every file’ rule.</dd></div>
+                <div><dt>Try this</dt><dd>Start a correction log: each time you correct the AI, add one line.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-14" aria-labelledby="slide-14-h">
+              <p class="pb-slide__count">14 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-14-h">Turn repeat bugs and tasks into rules</h3>
+              <p class="govuk-body-l pb-slide__message">Tool traps catch the AI again and again until someone writes them down.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Each repeated bug becomes a short rule, with one working and one broken example</li>
+                <li>A repeated process becomes written steps, so it runs the same way every time</li>
+                <li>Most traps in the GOV.UK Prototype Kit apply to every team</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Checkbox forms add a hidden blank value that must be removed. The page template language has no built-in list helpers.</dd></div>
+                <div><dt>Try this</dt><dd>Add the last tool bug that cost you an hour to your rules file.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="share-the-work-with-people-who-don-t-read-code" class="pb-section">
+            <p class="govuk-caption-m">Section 7 of 8</p>
+            <h2 class="govuk-heading-l">Share the work with people who don’t read code</h2>
+
+            <article class="pb-slide" id="slide-15" aria-labelledby="slide-15-h">
+              <p class="pb-slide__count">15 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-15-h">Change records explain what changed and why</h3>
+              <p class="govuk-body-l pb-slide__message">Business analysts need to see what changed and why, without reading code or clicking through.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>A short ‘why’, the pages changed, and before and after screenshots</li>
+                <li>The ‘before’ screenshot is rebuilt from the project history afterwards</li>
+                <li>The AI offers a record once, at the end of bigger work</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>About 100 change records at /changes, each linked to the user needs it meets, such as CWM-08 (a user need ID).</dd></div>
+                <div><dt>Try this</dt><dd>Write a ‘why’ line at the top of your next saved change.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-16" aria-labelledby="slide-16-h">
+              <p class="pb-slide__count">16 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-16-h">Keep documents in step with the prototype</h3>
+              <p class="govuk-body-l pb-slide__message">The same habits make a prototype easier to hand to engineers.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Build diagrams from one source file, so they never go out of date</li>
+                <li>Write decisions and their reasons down, not only in the code</li>
+                <li>Check readiness before handover, using four checks</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>The ready-for-build routine runs four checks: everything works, error and empty states exist, user needs are met, accessibility is in place.</dd></div>
+                <div><dt>Try this</dt><dd>Before your next handover, list what engineers will ask and check you can answer it.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="closing" class="pb-section">
+            <p class="govuk-caption-m">Section 8 of 8</p>
+            <h2 class="govuk-heading-l">Closing</h2>
+
+            <article class="pb-slide" id="slide-17" aria-labelledby="slide-17-h">
+              <p class="pb-slide__count">17 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-17-h">Rules you must keep</h3>
+              <p class="govuk-body-l pb-slide__message">Speed is only useful if people stay in charge of what matters.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Copy: the AI never changes copy without permission</li>
+                <li>Data: no passwords in chat, and never change live records</li>
+                <li>Sign-off: people approve design, copy and handover to delivery</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Capturing the live service once changed a record on a shared development environment, so that method was withdrawn. People now sign in themselves, never through chat.</dd></div>
+                <div><dt>Try this</dt><dd>Agree with your team which decisions the AI is never allowed to make.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-18" aria-labelledby="slide-18-h">
+              <p class="pb-slide__count">18 / 18</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-18-h">You don’t need all of this</h3>
               <p class="govuk-body-l pb-slide__message">Most of the value comes from three simple things you can start this week.</p>
               <ul class="govuk-list govuk-list--bullet pb-slide__points">
                 <li>A one-page rules file</li>
@@ -143,479 +401,8 @@
                 <li>A habit of asking for proof</li>
               </ul>
               <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>18 specialist reviewers and about 106 saved notes grew over a year. None of it was there on day one.</dd></div>
-                <div><dt>Try this</dt><dd>Pick one of the three to start on Monday.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="two-ways-of-working-small-changes-and-big-concepts" class="pb-section">
-            <p class="govuk-caption-m">Section 2 of 10</p>
-            <h2 class="govuk-heading-l">Two ways of working: small changes and big concepts</h2>
-
-            <article class="pb-slide" id="slide-4" aria-labelledby="slide-4-h">
-              <p class="pb-slide__count">4 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-4-h">Two modes: small changes and big concepts</h3>
-              <p class="govuk-body-l pb-slide__message">How you prompt depends on the size of the work.</p>
-              <table class="govuk-table pb-slide__compare">
-                <caption class="govuk-table__caption govuk-visually-hidden">Small changes compared with big concepts</caption>
-                <thead class="govuk-table__head">
-                  <tr class="govuk-table__row">
-                    <td class="govuk-table__header"></td>
-                    <th scope="col" class="govuk-table__header">Small changes</th>
-                    <th scope="col" class="govuk-table__header">Big concepts</th>
-                  </tr>
-                </thead>
-                <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header">Size</th>
-                    <td class="govuk-table__cell">One page or component</td>
-                    <td class="govuk-table__cell">A new feature or journey</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header">What you give</th>
-                    <td class="govuk-table__cell">The exact change and where</td>
-                    <td class="govuk-table__cell">A brief: purpose, users, data, research</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header">What the AI does</th>
-                    <td class="govuk-table__cell">Applies exactly what you asked</td>
-                    <td class="govuk-table__cell">Asks questions, offers options, then builds</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header">Where it’s built</th>
-                    <td class="govuk-table__cell">In place</td>
-                    <td class="govuk-table__cell">In its own folder, away from the main prototype</td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header">Done when</th>
-                    <td class="govuk-table__cell">You’ve checked it in the browser</td>
-                    <td class="govuk-table__cell">It’s reviewed against user needs and ready for feedback</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Most days are small changes. A few times a month, a brief starts a whole new concept.</dd></div>
-                <div><dt>Try this</dt><dd>Before you prompt, decide which mode you’re in.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-5" aria-labelledby="slide-5-h">
-              <p class="pb-slide__count">5 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-5-h">Small changes: be exact</h3>
-              <p class="govuk-body-l pb-slide__message">Say exactly what to change. The AI applies it without interpreting.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Name the page, the element and the value: ‘h3’, not ‘smaller’</li>
-                <li>Keep rounds of feedback on one change together</li>
-                <li>Commit once, when the change is finished</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>‘Sort the Cancelled tab by organisation name by default’ was one prompt, one change, one commit.</dd></div>
-                <div><dt>Try this</dt><dd>Give your next tweak as an exact value and location.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-6" aria-labelledby="slide-6-h">
-              <p class="pb-slide__count">6 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-6-h">Big concepts: write a brief, not a prompt</h3>
-              <p class="govuk-body-l pb-slide__message">For a new concept, tell the AI what it needs to do and why, as you would brief a colleague.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>What it must do, and who it’s for</li>
-                <li>Where it sits in the journey</li>
-                <li>What data it needs to show</li>
-                <li>Which research and user needs it answers</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>‘Compare data across reporting periods’ was briefed with the problem statement and compliance checks research. It became 4 comparison modes and 3 ways in, built in its own folder.</dd></div>
-                <div><dt>Try this</dt><dd>Before your next big feature, write a brief with those four headings.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="give-the-ai-your-team-s-context" class="pb-section">
-            <p class="govuk-caption-m">Section 3 of 10</p>
-            <h2 class="govuk-heading-l">Give the AI your team&#39;s context</h2>
-
-            <article class="pb-slide" id="slide-7" aria-labelledby="slide-7-h">
-              <p class="pb-slide__count">7 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-7-h">A short rules file, read every time</h3>
-              <p class="govuk-body-l pb-slide__message">Write your conventions down once so the AI starts each task like a team member.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>One short file of rules that are always true</li>
-                <li>Detail pushed down into reference files and folder READMEs</li>
-                <li>The AI reads the folder README before working there</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>CLAUDE.md opens with &#39;Keep it lean&#39; and points to CLAUDE-REFERENCE.md, CLAUDE-AGENTS.md, a VERSION.md per version and a README per feature folder.</dd></div>
-                <div><dt>Try this</dt><dd>Write a one-page rules file for your prototype: tech stack, components, folder layout.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-8" aria-labelledby="slide-8-h">
-              <p class="pb-slide__count">8 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-8-h">The AI never changes copy on its own</h3>
-              <p class="govuk-body-l pb-slide__message">This is the one rule the rest of the practices depend on.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Do not reword, even an apparent typo: flag it instead</li>
-                <li>Carry copy across exactly when moving code</li>
-                <li>Copy changes go through one controlled process</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>The change-copy-everywhere skill asks what to change, how far it reaches and which copies, before any edit.</dd></div>
-                <div><dt>Try this</dt><dd>Add a &#39;never change copy without permission&#39; rule to your rules file today.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-9" aria-labelledby="slide-9-h">
-              <p class="pb-slide__count">9 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-9-h">Write domain rules the AI must enforce</h3>
-              <p class="govuk-body-l pb-slide__message">State the business rules plainly so mock data and screens never contradict each other.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>List your statuses and which can never appear together</li>
-                <li>Write rules as &#39;if this, then always that&#39;</li>
-                <li>Expert users spot impossible data straight away</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Overall obligation &#39;Met&#39; means every material row is &#39;Met&#39;. Registration and certificate statuses use separate lists and are never mixed.</dd></div>
-                <div><dt>Try this</dt><dd>List the statuses in your service and one rule that must always hold.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="prove-it-don-t-claim-it" class="pb-section">
-            <p class="govuk-caption-m">Section 4 of 10</p>
-            <h2 class="govuk-heading-l">Prove it, don&#39;t claim it</h2>
-
-            <article class="pb-slide" id="slide-10" aria-labelledby="slide-10-h">
-              <p class="pb-slide__count">10 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-10-h">Compare the rendered page, not the code</h3>
-              <p class="govuk-body-l pb-slide__message">The risk is the change you did not mean to make.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Capture rendered pages before and after</li>
-                <li>Check every role and status, not just the common path</li>
-                <li>Filter out code noise to see what changed for users</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>A shared-component refactor: 36 page and status captures, 26 raw differences, only 5 real changes, all intended.</dd></div>
-                <div><dt>Try this</dt><dd>Next refactor, ask the AI to compare the rendered pages and show you.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-11" aria-labelledby="slide-11-h">
-              <p class="pb-slide__count">11 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-11-h">Open every affected page</h3>
-              <p class="govuk-body-l pb-slide__message">Seeing the page in the right state beats any summary.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Open each page with the right role, record and tab</li>
-                <li>List the links so you can check them yourself</li>
-                <li>Look at every screenshot before reporting</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>After each change the AI opens the affected pages and prints a table of links in the terminal.</dd></div>
-                <div><dt>Try this</dt><dd>Ask for &#39;a list of every page this touched, with links&#39;.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-12" aria-labelledby="slide-12-h">
-              <p class="pb-slide__count">12 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-12-h">Success that isn&#39;t success</h3>
-              <p class="govuk-body-l pb-slide__message">The worst AI mistakes are confident ones, so check before you believe.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Check surprising results a second way before reporting</li>
-                <li>&#39;It worked&#39; needs proof in the real tool</li>
-                <li>Name the patterns that fool you</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Missing command-line tools led to 4 false conclusions in one session, including &#39;the folder is empty&#39; when it held 19 files.</dd></div>
-                <div><dt>Try this</dt><dd>When the AI reports something surprising, ask it to check another way.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="teach-it-once" class="pb-section">
-            <p class="govuk-caption-m">Section 5 of 10</p>
-            <h2 class="govuk-heading-l">Teach it once</h2>
-
-            <article class="pb-slide" id="slide-13" aria-labelledby="slide-13-h">
-              <p class="pb-slide__count">13 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-13-h">Turn every correction into a rule</h3>
-              <p class="govuk-body-l pb-slide__message">A correction you only make in chat will be needed again next week.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Each correction becomes a saved note, then a rule, then a skill</li>
-                <li>Each step makes the lesson harder to forget</li>
-                <li>Record reversals too, with the date</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>About 106 saved notes, 34 of them corrections. &#39;Cancelled&#39; status was removed in August and brought back in September, and both are recorded.</dd></div>
-                <div><dt>Try this</dt><dd>Start a correction log: each time you correct the AI, add one line.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-14" aria-labelledby="slide-14-h">
-              <p class="pb-slide__count">14 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-14-h">Write down the why and what happened</h3>
-              <p class="govuk-body-l pb-slide__message">A rule with its reason gets applied better in tricky cases.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Rule, why it exists, how to apply it</li>
-                <li>Include the real incident behind it</li>
-                <li>Short notes beat long policies</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>A copy change reached 3 of 6 files and the old copy stayed for 2 months. That note became a &#39;search every file&#39; rule, then a skill.</dd></div>
-                <div><dt>Try this</dt><dd>Add a &#39;why&#39; line to the three rules you care about most.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-15" aria-labelledby="slide-15-h">
-              <p class="pb-slide__count">15 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-15-h">Turn repeat bugs into hard rules</h3>
-              <p class="govuk-body-l pb-slide__message">Framework traps catch the AI again and again until they are written down.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Each repeated bug becomes a short hard rule</li>
-                <li>Point to one working example and one broken one</li>
-                <li>Most Prototype Kit traps apply to every team</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Strip the hidden &#39;_unchecked&#39; value from checkbox posts. Nunjucks has no array filters. Two MoJ modules cannot share one data-module.</dd></div>
-                <div><dt>Try this</dt><dd>Add the last framework bug that cost you an hour to your rules file.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="protect-design-intent" class="pb-section">
-            <p class="govuk-caption-m">Section 6 of 10</p>
-            <h2 class="govuk-heading-l">Protect design intent</h2>
-
-            <article class="pb-slide" id="slide-16" aria-labelledby="slide-16-h">
-              <p class="pb-slide__count">16 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-16-h">Placeholders, not invented copy</h3>
-              <p class="govuk-body-l pb-slide__message">Invented copy looks finished, so nobody notices it until it is wrong.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>New pages start with [Heading], [Hint], [Button label]</li>
-                <li>Gaps are visible and easy to search for</li>
-                <li>The content designer fills them in</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>A change record for a new workload page showed &#39;[My name]&#39; until the content designer wrote the label.</dd></div>
-                <div><dt>Try this</dt><dd>Search your prototype for copy nobody wrote on purpose.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-17" aria-labelledby="slide-17-h">
-              <p class="pb-slide__count">17 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-17-h">Ask before you guess</h3>
-              <p class="govuk-body-l pb-slide__message">One short question saves far more time than fixing a confident wrong build.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Ask 1 to 3 questions when the brief is unclear</li>
-                <li>Confirm the model before any big refactor</li>
-                <li>Measure differences, then ask: accidental or deliberate?</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>The allocation model changed about four times in one session. The AI once started rebuilding test data for the wrong model.</dd></div>
-                <div><dt>Try this</dt><dd>Tell the AI: &#39;Before building, ask me up to three questions.&#39;</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="evidence-not-invention" class="pb-section">
-            <p class="govuk-caption-m">Section 7 of 10</p>
-            <h2 class="govuk-heading-l">Evidence, not invention</h2>
-
-            <article class="pb-slide" id="slide-18" aria-labelledby="slide-18-h">
-              <p class="pb-slide__count">18 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-18-h">Tag every claim to its source</h3>
-              <p class="govuk-body-l pb-slide__message">AI fills gaps with plausible detail, so show where you are assuming.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Grounded claims link to research or guidance</li>
-                <li>Inferred claims are assumptions, and are labelled</li>
-                <li>The prototype is never its own evidence</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Journey map model: 145 items grounded, 32 inferred, 96 AI-generated. An agent wrote &#39;exports four reports&#39; when research said &#39;pulls data into spreadsheets&#39;.</dd></div>
-                <div><dt>Try this</dt><dd>Ask the AI to mark every claim in your next doc as grounded or inferred.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-19" aria-labelledby="slide-19-h">
-              <p class="pb-slide__count">19 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-19-h">Model your data rules before you render</h3>
-              <p class="govuk-body-l pb-slide__message">Treat prototype data as a deliberate set of scenarios, not random records.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>List every status, change and rule, with sources</li>
-                <li>Check the prototype&#39;s data against the model</li>
-                <li>Gaps become open questions, not invented data</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>The model-data-states skill checks certificate data, shows which rules fail and which record shows each scenario.</dd></div>
-                <div><dt>Try this</dt><dd>For your next research session, list the scenarios and find a record for each.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="scaling-your-checks" class="pb-section">
-            <p class="govuk-caption-m">Section 8 of 10</p>
-            <h2 class="govuk-heading-l">Scaling your checks</h2>
-
-            <article class="pb-slide" id="slide-20" aria-labelledby="slide-20-h">
-              <p class="pb-slide__count">20 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-20-h">Specialist reviewers</h3>
-              <p class="govuk-body-l pb-slide__message">Role-based reviewers give a solo designer a content, design and QA eye.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>An agent is a specialist AI reviewer with one job</li>
-                <li>Reviewers can read but not edit</li>
-                <li>Accessibility still needs manual testing and real users</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>18 agents. content-designer checks copy, design-reviewer checks patterns and states, route-checker checks routes and data.</dd></div>
-                <div><dt>Try this</dt><dd>Write one reviewer brief for the discipline you most often lack.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-21" aria-labelledby="slide-21-h">
-              <p class="pb-slide__count">21 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-21-h">Reviews that run on their own</h3>
-              <p class="govuk-body-l pb-slide__message">Checks you have to remember to run are checks you will skip.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Editing a template starts design and content review</li>
-                <li>Editing a route starts a route check</li>
-                <li>An automatic check (a hook) blocks broken code from being committed</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>A table in CLAUDE-AGENTS.md says which change starts which review, plus a hook that checks routes compile on every commit.</dd></div>
-                <div><dt>Try this</dt><dd>Pick one check and make it run automatically on every change.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-22" aria-labelledby="slide-22-h">
-              <p class="pb-slide__count">22 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-22-h">Review the reviewers</h3>
-              <p class="govuk-body-l pb-slide__message">Agents get things wrong too, so check findings before acting on them.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Check each finding against the source</li>
-                <li>Get an independent second review for security</li>
-                <li>Combine findings into one prioritised list</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>An independent security review found 5 serious issues the AI&#39;s own check missed. The re-check found 5 more.</dd></div>
-                <div><dt>Try this</dt><dd>Before your next show and tell, run a reviewer panel and sort the findings yourself.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="share-the-work-with-people-who-don-t-read-code" class="pb-section">
-            <p class="govuk-caption-m">Section 9 of 10</p>
-            <h2 class="govuk-heading-l">Share the work with people who don&#39;t read code</h2>
-
-            <article class="pb-slide" id="slide-23" aria-labelledby="slide-23-h">
-              <p class="pb-slide__count">23 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-23-h">Change records instead of pull requests</h3>
-              <p class="govuk-body-l pb-slide__message">Business analysts need to see what changed and why, without git or clicking through.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>A short why, pages touched, before and after screenshots</li>
-                <li>Before shot rebuilt from git afterwards</li>
-                <li>Offered once at the end of bigger work</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>About 100 change records at /changes in the prototype, each linked to the user needs it meets, like CWM-08.</dd></div>
-                <div><dt>Try this</dt><dd>Write a &#39;why&#39; line at the top of your next commit message.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-24" aria-labelledby="slide-24-h">
-              <p class="pb-slide__count">24 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-24-h">Diagrams built from the prototype</h3>
-              <p class="govuk-body-l pb-slide__message">Generate flows and maps from a source file so they never go out of date.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Screenshot lanes captured from the running prototype</li>
-                <li>Edit the source file, rebuild the diagram</li>
-                <li>Export to PNG, Mural or Confluence</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Userflow and sitemap diagrams, and 8 journey maps generated from one JSON file: &#39;never edit the HTML&#39;.</dd></div>
-                <div><dt>Try this</dt><dd>Replace one hand-made flow diagram with a generated one.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-25" aria-labelledby="slide-25-h">
-              <p class="pb-slide__count">25 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-25-h">Package workflows as skills</h3>
-              <p class="govuk-body-l pb-slide__message">A repeated process written as a skill runs the same way every time, for anyone.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Trigger phrases, steps, scripts and a quick test</li>
-                <li>Fix a mistake once, in the skill</li>
-                <li>Generic skills shared with other kit teams</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>5 shared plugins, including accessibility-review, which notes a clean automated run finds only about a third of issues.</dd></div>
-                <div><dt>Try this</dt><dd>Pick a task you have done three times and write it as steps.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-26" aria-labelledby="slide-26-h">
-              <p class="pb-slide__count">26 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-26-h">When you hand over to delivery</h3>
-              <p class="govuk-body-l pb-slide__message">The same habits make a prototype easier to hand to engineers.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Decisions and reasons are written down, not buried in code</li>
-                <li>Data rules and states are modelled and checked</li>
-                <li>A readiness check before handover</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>The ready-for-build skill checks 4 gates: everything works, error and empty states exist, user needs are met, accessibility is in place.</dd></div>
-                <div><dt>Try this</dt><dd>Before your next handover, list what engineers will ask and check you can answer it.</dd></div>
-              </dl>
-            </article>
-          </section>
-
-          <section id="closing" class="pb-section">
-            <p class="govuk-caption-m">Section 10 of 10</p>
-            <h2 class="govuk-heading-l">Closing</h2>
-
-            <article class="pb-slide" id="slide-27" aria-labelledby="slide-27-h">
-              <p class="pb-slide__count">27 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-27-h">What we&#39;d like to learn</h3>
-              <p class="govuk-body-l pb-slide__message">This worked for one team, so test it in yours and share what you find.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Does the copy rule stop copy errors reaching research?</li>
-                <li>How many real mistakes do reviewer agents catch?</li>
-                <li>Does tagging claims slow down or speed up research prep?</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Every practice here came from one prototype and one designer. It has not yet been tried across teams.</dd></div>
-                <div><dt>Try this</dt><dd>Choose one question and track it for a month.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-28" aria-labelledby="slide-28-h">
-              <p class="pb-slide__count">28 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-28-h">Your first week</h3>
-              <p class="govuk-body-l pb-slide__message">Start small: context, one rule and one habit of proof.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Day 1: write a one-page rules file</li>
-                <li>Day 2: add the copy and placeholder rules</li>
-                <li>Day 3: start a correction log</li>
-                <li>After that: ask for proof on every change</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Every practice in this deck started as one line in a rules file after something went wrong.</dd></div>
-                <div><dt>Try this</dt><dd>Book 30 minutes this week to write your rules file.</dd></div>
-              </dl>
-            </article>
-
-            <article class="pb-slide" id="slide-29" aria-labelledby="slide-29-h">
-              <p class="pb-slide__count">29 / 29</p>
-              <h3 class="govuk-heading-l pb-slide__heading" id="slide-29-h">Rules you must keep</h3>
-              <p class="govuk-body-l pb-slide__message">Speed is only useful if people stay in charge of what matters.</p>
-              <ul class="govuk-list govuk-list--bullet pb-slide__points">
-                <li>Copy: the AI never changes copy without permission</li>
-                <li>Truth: check plausible output against real sources</li>
-                <li>Data: no passwords in chat, never change live records</li>
-                <li>Sign-off: people approve design, copy and handover to delivery</li>
-              </ul>
-              <dl class="pb-slide__meta">
-                <div><dt>In this prototype</dt><dd>Capturing the live service once changed a record on the shared dev environment, so that mode was withdrawn. People now sign in themselves, never through chat.</dd></div>
-                <div><dt>Try this</dt><dd>Agree with your team which decisions the AI is never allowed to make.</dd></div>
+                <div><dt>In this prototype</dt><dd>Every way of working here came from one prototype and one designer. It has not yet been tried across teams.</dd></div>
+                <div><dt>Try this</dt><dd>Pick one of the three to start on Monday, then share what you find.</dd></div>
               </dl>
             </article>
           </section>

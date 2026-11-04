@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Getting started with AI on a GOV.UK prototype</title>
+  <meta name="description" content="Demo deck for teams new to AI: set up Claude Code on a GOV.UK Prototype Kit prototype, give it the right background, build a first flow, and use it for analysis.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-11-04">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .pb-section { margin-bottom: 60px; }
+    .pb-slide { border: 1px solid #b1b4b6; border-top: 8px solid #1d70b8; padding: 30px 36px 20px; margin: 0 0 30px; background: #fff; min-height: 380px; position: relative; }
+    .pb-slide__count { position: absolute; top: 14px; right: 18px; margin: 0; color: #505a5f; font-size: 16px; }
+    .pb-slide__heading { margin-bottom: 10px; padding-right: 60px; }
+    .pb-slide__message { color: #0b0c0c; font-weight: 700; margin-bottom: 20px; }
+    .pb-slide__meta { margin: 20px 0; display: grid; gap: 12px; }
+    .pb-slide__meta div { border-left: 4px solid #b1b4b6; padding-left: 14px; }
+    .pb-slide__meta div + div { border-left-color: #00703c; }
+    .pb-slide__meta dt { font-weight: 700; margin-bottom: 2px; }
+    .pb-slide__meta dd { margin: 0; }
+    .pb-cover { border-top: 8px solid #0b0c0c; padding-top: 20px; margin-bottom: 40px; }
+    .pb-present-btn { margin-bottom: 30px; }
+
+    /* Present mode: one slide fills the screen, arrow keys move */
+    body.pb-presenting { overflow: hidden; }
+    body.pb-presenting .pb-slide { display: none; }
+    body.pb-presenting .pb-slide.is-current { display: block; position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 6vh 8vw; overflow: auto; border: 0; border-top: 12px solid #1d70b8; }
+    body.pb-presenting .pb-slide.is-current .pb-slide__heading { font-size: 56px; }
+    body.pb-presenting .pb-slide.is-current .pb-slide__message { font-size: 32px; }
+    body.pb-presenting .pb-slide.is-current .pb-slide__points li,
+    body.pb-presenting .pb-slide.is-current .pb-slide__compare,
+    body.pb-presenting .pb-slide.is-current .pb-slide__meta { font-size: 24px; }
+    .pb-exit { display: none; }
+    body.pb-presenting .pb-exit { display: block; position: fixed; bottom: 16px; right: 20px; z-index: 1001; margin: 0; color: #505a5f; font-size: 16px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, .pb-present-btn, .moj-side-navigation { display: none; }
+      .pb-slide { page-break-inside: avoid; }
+    }
+  
+    .pb-slide .x-code { margin-bottom: 20px; }
+    .pb-slide__code { white-space: pre-wrap; font-size: 16px; }
+    body.pb-presenting .pb-slide.is-current .pb-slide__code { font-size: 22px; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; Notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#what-this-demo-covers">What this demo covers</a></li>
+              <li class="moj-side-navigation__item"><a href="#1-set-up">1. Set up</a></li>
+              <li class="moj-side-navigation__item"><a href="#2-get-started">2. Get started</a></li>
+              <li class="moj-side-navigation__item"><a href="#3-fundamentals-claude-md-and-gov-uk-knowledge">3. Fundamentals: CLAUDE.md and GOV.UK knowledge</a></li>
+              <li class="moj-side-navigation__item"><a href="#4-get-project-context">4. Get project context</a></li>
+              <li class="moj-side-navigation__item"><a href="#5-get-gov-uk-prototype-kit-context">5. Get GOV.UK Prototype Kit context</a></li>
+              <li class="moj-side-navigation__item"><a href="#6-build-a-first-flow">6. Build a first flow</a></li>
+              <li class="moj-side-navigation__item"><a href="#7-build-a-useful-data-set">7. Build a useful data set</a></li>
+              <li class="moj-side-navigation__item"><a href="#8-stop-claude-making-up-content">8. Stop Claude making up content</a></li>
+              <li class="moj-side-navigation__item"><a href="#9-routes-and-errors">9. Routes and errors</a></li>
+              <li class="moj-side-navigation__item"><a href="#10-design-with-states">10. Design with states</a></li>
+              <li class="moj-side-navigation__item"><a href="#11-use-it-for-analysis">11. Use it for analysis</a></li>
+              <li class="moj-side-navigation__item"><a href="#closing">Closing</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <div class="pb-cover">
+            <span class="govuk-caption-l">Demo</span>
+            <h1 class="govuk-heading-xl">Getting started with AI on a GOV.UK prototype</h1>
+            <p class="govuk-body-l">From an empty folder to a working prototype, with an artificial intelligence (AI) coding assistant</p>
+            <p class="govuk-body">Most slides have something to type into Claude Code, an example from this prototype and what to show live. For the habits behind it, see ‘<a class="govuk-link" href="/docs/shared/guidance/ai-prototyping-playbook">Working effectively with AI on GOV.UK prototypes</a>’.</p>
+            <button type="button" class="govuk-button govuk-button--secondary pb-present-btn" id="pb-present" hidden>Present</button>
+          </div>
+
+          <section id="what-this-demo-covers" class="pb-section">
+            <p class="govuk-caption-m">Section 1 of 13</p>
+            <h2 class="govuk-heading-l">What this demo covers</h2>
+
+            <article class="pb-slide" id="slide-1" aria-labelledby="slide-1-h">
+              <p class="pb-slide__count">1 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-1-h">What an AI coding assistant does</h3>
+              <p class="govuk-body-l pb-slide__message">You describe what you want in plain English. It writes the code, and you check the result.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>It builds pages, form handling and sample data, often in minutes</li>
+                <li>It only knows what you tell it, so giving it the right background is most of the work</li>
+                <li>People still decide design, content and sign-off</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>One prototype, about 3,900 changes saved in its history in 12 months, built mostly with Claude Code, an AI coding assistant.</dd></div>
+                <div><dt>Show in the demo</dt><dd>The prototype home page, then the Notes and thinking library at /docs.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="1-set-up" class="pb-section">
+            <p class="govuk-caption-m">Section 2 of 13</p>
+            <h2 class="govuk-heading-l">1. Set up</h2>
+
+            <article class="pb-slide" id="slide-2" aria-labelledby="slide-2-h">
+              <p class="pb-slide__count">2 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-2-h">Set up in four commands</h3>
+              <p class="govuk-body-l pb-slide__message">You need Node.js, the GOV.UK Prototype Kit and Claude Code.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Install Node.js 20 or later (the tool that runs the prototype)</li>
+                <li>Create a prototype, or open an existing one, and run it</li>
+                <li>Install Claude Code and start it in the prototype’s folder</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Commands</div>
+                <pre class="pb-slide__code" tabindex="0"><code>npx govuk-prototype-kit create my-prototype   # new prototype
+cd my-prototype &amp;&amp; npm run dev                 # open http://localhost:3000
+npm install -g @anthropic-ai/claude-code       # install Claude Code once
+claude                                         # start it in the prototype folder</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>The project’s setup notes ask for Node.js 20 or later. The prototype runs on Prototype Kit 13 with GOV.UK Frontend 6, MoJ Frontend 11 and DWP Frontend 4.</dd></div>
+                <div><dt>Show in the demo</dt><dd>A terminal running npm run dev, then http://localhost:3000 in a web browser.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="2-get-started" class="pb-section">
+            <p class="govuk-caption-m">Section 3 of 13</p>
+            <h2 class="govuk-heading-l">2. Get started</h2>
+
+            <article class="pb-slide" id="slide-3" aria-labelledby="slide-3-h">
+              <p class="pb-slide__count">3 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-3-h">Start with questions, not building</h3>
+              <p class="govuk-body-l pb-slide__message">Start by asking Claude to explain the project. Do not ask it to change any pages yet.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Ask how the folders are organised and how a page is shown on screen</li>
+                <li>Run /init to create a rules file called CLAUDE.md, which Claude reads first</li>
+                <li>Tell it to ask you questions before it builds anything</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Before we change anything: read this project and explain in plain English what it is, how the folders are organised and how a page gets shown. Then run /init to draft a CLAUDE.md, and ask me questions about anything you can’t work out from the code.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>The rules file tells Claude to ask 1 to 3 short questions when a feature is unclear.</dd></div>
+                <div><dt>Show in the demo</dt><dd>Run the prompt live and read its answer together. If the live answer is slow, show a saved one.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="3-fundamentals-claude-md-and-gov-uk-knowledge" class="pb-section">
+            <p class="govuk-caption-m">Section 4 of 13</p>
+            <h2 class="govuk-heading-l">3. Fundamentals: CLAUDE.md and GOV.UK knowledge</h2>
+
+            <article class="pb-slide" id="slide-4" aria-labelledby="slide-4-h">
+              <p class="pb-slide__count">4 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-4-h">CLAUDE.md: the rules file</h3>
+              <p class="govuk-body-l pb-slide__message">Claude reads CLAUDE.md at the start of every conversation, so put the rules that are always true there.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Keep it short, and point to longer reference files for detail</li>
+                <li>Write rules plainly: ‘always’, ‘never’, ‘if this, then that’</li>
+                <li>Add a rule each time you correct the same mistake twice</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">From this prototype’s CLAUDE.md</div>
+                <pre class="pb-slide__code" tabindex="0"><code>This file is the primary context Claude loads on every turn. Keep it lean. Detailed patterns live in:
+- CLAUDE-REFERENCE.md — code patterns, utility classes, Sass mixins, components, data schema…
+- CLAUDE-AGENTS.md — quality-agent triggers and pipeline, dev workflow, PR sharing.
+- app/views/{version}/VERSION.md — what each version explores…</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>CLAUDE.md is about 300 lines. It opens with ‘Keep it lean’ and sends detail to two reference files and a notes file for each version.</dd></div>
+                <div><dt>Show in the demo</dt><dd>Open CLAUDE.md and scroll through its headings.</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-5" aria-labelledby="slide-5-h">
+              <p class="pb-slide__count">5 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-5-h">Bring the design systems in</h3>
+              <p class="govuk-body-l pb-slide__message">Give Claude the GOV.UK, Ministry of Justice (MoJ) and Department for Work and Pensions (DWP) design systems as reference notes, so it uses the official building blocks.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Save component guidance as reference files in the project</li>
+                <li>Let it read the live Design System websites</li>
+                <li>Write down where your service needs to differ from GOV.UK guidance</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Fetch the GOV.UK Design System and MoJ Design System component lists, then write a reference note in app/docs saying when we should use an MoJ component instead of a GOV.UK one for internal case staff tools. Add a one-line pointer to it in CLAUDE.md.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Reference notes for MoJ Frontend and DWP Frontend, and a rule for internal power users: ‘Efficiency over simplicity… Do not follow the one-thing-per-page pattern.’</dd></div>
+                <div><dt>Show in the demo</dt><dd>The ‘GOV.UK design principles’ section of CLAUDE.md.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="4-get-project-context" class="pb-section">
+            <p class="govuk-caption-m">Section 5 of 13</p>
+            <h2 class="govuk-heading-l">4. Get project context</h2>
+
+            <article class="pb-slide" id="slide-6" aria-labelledby="slide-6-h">
+              <p class="pb-slide__count">6 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-6-h">Give it your project’s background</h3>
+              <p class="govuk-body-l pb-slide__message">Claude only knows what you give it: regulations, guidance, research and user needs.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Save policy and guidance as text files in the project</li>
+                <li>Keep user needs in one list, each with a fixed reference, such as CWM-08</li>
+                <li>Add a short notes file to each folder saying what that area is for</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Here’s our user needs spreadsheet. Save it as a data file in app/docs, give each need a fixed ID, and build a readable page from it. Add a line to CLAUDE.md telling you to quote these IDs whenever you say what a page meets.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>The full text of the 2024 packaging regulations and GOV.UK guidance sit in app/docs/shared/guidance. The user needs log gives every need an ID, such as CWM-08 (casework management).</dd></div>
+                <div><dt>Show in the demo</dt><dd>The user needs log at /docs/caseworking/research/regulator-user-needs.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="5-get-gov-uk-prototype-kit-context" class="pb-section">
+            <p class="govuk-caption-m">Section 6 of 13</p>
+            <h2 class="govuk-heading-l">5. Get GOV.UK Prototype Kit context</h2>
+
+            <article class="pb-slide" id="slide-7" aria-labelledby="slide-7-h">
+              <p class="pb-slide__count">7 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-7-h">Record the Prototype Kit’s common mistakes once</h3>
+              <p class="govuk-body-l pb-slide__message">Write each Prototype Kit quirk down once, so Claude stops repeating the same bug.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Design components work on every page without extra setup</li>
+                <li>Checkbox answers include a hidden extra value that must be removed</li>
+                <li>When sending people to another page, give the full address, including the version folder</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Something’s wrong: my checkbox count says 3 when I only ticked 2. Find out why, fix it in the code that handles the form, and then add a rule to CLAUDE.md so you never make this mistake again.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>A ‘Hard rules’ section in CLAUDE.md lists the Prototype Kit’s common mistakes, each with the fix.</dd></div>
+                <div><dt>Show in the demo</dt><dd>The ‘Hard rules’ section of CLAUDE.md.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="6-build-a-first-flow" class="pb-section">
+            <p class="govuk-caption-m">Section 7 of 13</p>
+            <h2 class="govuk-heading-l">6. Build a first flow</h2>
+
+            <article class="pb-slide" id="slide-8" aria-labelledby="slide-8-h">
+              <p class="pb-slide__count">8 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-8-h">Start with a three-page flow</h3>
+              <p class="govuk-body-l pb-slide__message">A flow is a set of connected pages. Start small: a question, check your answers and confirmation.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Name the folder and the pages you want</li>
+                <li>Ask for placeholder text, such as [Heading], to fill in later</li>
+                <li>Ask for the web address so you can try it</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>In app/views/v1, create 3 pages: a question asking for a name, a check your answers page, and a confirmation page. Use placeholder text like [Heading]. Show me the web address to try it.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>‘Nominate a new approved person’: name, email, check answers and confirmation, with the form handling in one code file.</dd></div>
+                <div><dt>Show in the demo</dt><dd>/v1/change-org-and-approved-persons/new-ap-name</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-9" aria-labelledby="slide-9-h">
+              <p class="pb-slide__count">9 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-9-h">Keep files and styles organised</h3>
+              <p class="govuk-body-l pb-slide__message">A predictable folder layout means Claude puts things in the right place.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Pages, form handling and styles each have their own folder</li>
+                <li>Each version has its own pages, form handling, layout and styles</li>
+                <li>Use existing GOV.UK styles before writing your own</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Folder layout</div>
+                <pre class="pb-slide__code" tabindex="0"><code>app/views/v1/            pages
+app/routes/v1/           form handling and which page comes next
+app/views/layouts/       page layout for each version
+app/assets/sass/_v1.scss styles for v1 only
+app/data/                sample data
+app/docs/                notes, research and guidance</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Each version’s styles sit under their own name, so a change to one version does not affect another.</dd></div>
+                <div><dt>Show in the demo</dt><dd>The app folder in the code editor.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="7-build-a-useful-data-set" class="pb-section">
+            <p class="govuk-caption-m">Section 8 of 13</p>
+            <h2 class="govuk-heading-l">7. Build a useful data set</h2>
+
+            <article class="pb-slide" id="slide-10" aria-labelledby="slide-10-h">
+              <p class="pb-slide__count">10 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-10-h">Make sample data realistic</h3>
+              <p class="govuk-body-l pb-slide__message">Realistic sample data shows real situations. Random data hides them.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Keep data in data files, not typed into pages</li>
+                <li>Write the business rules the data must follow</li>
+                <li>Run a check that tests the data against the rules</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Add 10 realistic producers to app/data/certificates.json: 3 Met, 4 Not met, 3 Not submitted. Follow the obligation-status rules in CLAUDE.md, use realistic UK company names, then run npm run check:data and fix anything that fails.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Rule: an overall status of ‘Met’ means every material row is ‘Met’. npm run check:data tests the sample data against 15 rules like this.</dd></div>
+                <div><dt>Show in the demo</dt><dd>Run npm run check:data in the terminal.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="8-stop-claude-making-up-content" class="pb-section">
+            <p class="govuk-caption-m">Section 9 of 13</p>
+            <h2 class="govuk-heading-l">8. Stop Claude making up content</h2>
+
+            <article class="pb-slide" id="slide-11" aria-labelledby="slide-11-h">
+              <p class="pb-slide__count">11 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-11-h">Leave gaps, not made-up copy</h3>
+              <p class="govuk-body-l pb-slide__message">AI writes plausible copy that looks finished. Make it leave gaps you can see.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Never change wording without permission, not even a typo</li>
+                <li>New pages use placeholders, such as [Heading] and [Button label]</li>
+                <li>A content designer, not the AI, writes the final words</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Add a rule to CLAUDE.md: never change any user-facing wording unless I ask for that exact change, and use [Heading]-style placeholders on new pages. Then create a content-designer reviewer that checks copy against the GOV.UK style guide and suggests changes without editing files.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>CLAUDE.md: ‘NEVER change content without explicit permission — this is critical.’ An AI content reviewer suggests changes but never edits.</dd></div>
+                <div><dt>Show in the demo</dt><dd>Search the prototype for [Heading] to find copy still to be written.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="9-routes-and-errors" class="pb-section">
+            <p class="govuk-caption-m">Section 10 of 13</p>
+            <h2 class="govuk-heading-l">9. Routes and errors</h2>
+
+            <article class="pb-slide" id="slide-12" aria-labelledby="slide-12-h">
+              <p class="pb-slide__count">12 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-12-h">Check answers and show errors the GOV.UK way</h3>
+              <p class="govuk-body-l pb-slide__message">A route is the code that handles a form. Keep checks there and all the HTML in the page template.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Routes check answers and decide which page comes next</li>
+                <li>Page templates hold all the HTML</li>
+                <li>Errors: a summary at the top and a message next to each field</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Add checks to my name page. If it’s empty, show the GOV.UK error summary and a message next to the field, keep the answer they typed, and add ‘Error:’ to the page title. Do the checks in the route and keep all the HTML in the template.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>An empty email shows ‘There is a problem’ at the top, a message next to the field and ‘Error:’ in the page title. An AI reviewer checks route files after every change.</dd></div>
+                <div><dt>Show in the demo</dt><dd>Open /v1/change-org-and-approved-persons/new-ap-email, leave the email box empty and select Continue.</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="10-design-with-states" class="pb-section">
+            <p class="govuk-caption-m">Section 11 of 13</p>
+            <h2 class="govuk-heading-l">10. Design with states</h2>
+
+            <article class="pb-slide" id="slide-13" aria-labelledby="slide-13-h">
+              <p class="pb-slide__count">13 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-13-h">Design for every status</h3>
+              <p class="govuk-body-l pb-slide__message">Real records have many statuses. Design each one, not just the common path.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>List every status and what moves a record between them</li>
+                <li>Have a sample record for each status, and a link to open it</li>
+                <li>Empty values: ‘No data’ if a value will come, ‘Not applicable’ if it never will</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>List every status a submission can have and the actions that move it between them, and quote the regulation or guidance for each one. Then check our sample data has at least one record with each status, and give me a link to open each one.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>A status model links each certificate status to a regulation and checks the data has a record for each. Adding ?persona=admin-user or ?persona=basic-user to a page shows each user’s view.</dd></div>
+                <div><dt>Show in the demo</dt><dd>/docs/certificates-of-compliance/reference/csoc-states</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="11-use-it-for-analysis" class="pb-section">
+            <p class="govuk-caption-m">Section 12 of 13</p>
+            <h2 class="govuk-heading-l">11. Use it for analysis</h2>
+
+            <article class="pb-slide" id="slide-14" aria-labelledby="slide-14-h">
+              <p class="pb-slide__count">14 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-14-h">Compare designs with pain points and user needs</h3>
+              <p class="govuk-body-l pb-slide__message">The same assistant can analyse research, not just build pages.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Copy pain points word for word, then match each to a user need</li>
+                <li>Compare a design with them: fixed, left as is, or made worse</li>
+                <li>Label every claim as sourced, inferred or found by the AI</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Here’s our pain points spreadsheet. Copy each pain point word for word, match each to a user need ID from our log, then compare the current registration list page with them: which does it fix, which does it leave, which does it make worse? Label anything you have inferred.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>45 regulator pain points, each matched to a user need, with design options compared against them side by side. A journey map labels 145 items as sourced, 32 as inferred and 96 as found by the AI.</dd></div>
+                <div><dt>Show in the demo</dt><dd>/docs/cdp-across-journeys/research/rpd-regulators-pain-points</dd></div>
+              </dl>
+            </article>
+
+            <article class="pb-slide" id="slide-15" aria-labelledby="slide-15-h">
+              <p class="pb-slide__count">15 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-15-h">Use it for policy, research and business analysis</h3>
+              <p class="govuk-body-l pb-slide__message">Base rules on the regulations, and give analysts what changed and why.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Quote each regulation with its number, and mark anything it does not say as inferred</li>
+                <li>Turn research write-ups into a journey map, with every item linked to its source</li>
+                <li>Break a journey into numbered requirements, and record each change with before and after screenshots</li>
+              </ul>
+              <div class="x-code x-code--standalone">
+                <div class="x-code__bar">Type this into Claude Code</div>
+                <pre class="pb-slide__code" tabindex="0"><code>Using the regulations in app/docs/shared/guidance, list the rules that govern a refused registration: deadlines, notices, fees and appeals. Quote each one with its regulation number, and mark anything the regulations don’t state as inferred.</code></pre>
+              </div>
+              <dl class="pb-slide__meta">
+                <div><dt>In this prototype</dt><dd>Re-submission rules quote regulation 28(3)(b) and regulation 31(c) from the regulations text. About 100 change records at /changes give business analysts the reason for each change, the pages changed and screenshots.</dd></div>
+                <div><dt>Show in the demo</dt><dd>/changes, then the journey map at /docs/caseworking/flows/direct-registration-journey-map</dd></div>
+              </dl>
+            </article>
+          </section>
+
+          <section id="closing" class="pb-section">
+            <p class="govuk-caption-m">Section 13 of 13</p>
+            <h2 class="govuk-heading-l">Closing</h2>
+
+            <article class="pb-slide" id="slide-16" aria-labelledby="slide-16-h">
+              <p class="pb-slide__count">16 / 16</p>
+              <h3 class="govuk-heading-l pb-slide__heading" id="slide-16-h">Rules to keep</h3>
+              <p class="govuk-body-l pb-slide__message">Speed only helps if people stay in charge of the decisions.</p>
+              <ul class="govuk-list govuk-list--bullet pb-slide__points">
+                <li>Claude should not change copy without permission. Check that it does not</li>
+                <li>Check every change in the browser, not in the AI’s summary</li>
+                <li>People sign off design and content and hand over to the delivery team</li>
+              </ul>
+              <dl class="pb-slide__meta">
+                <div><dt>Start this week</dt><dd>Write a one-page rules file (CLAUDE.md), add the copy rule, and build one small flow with placeholder text.</dd></div>
+                <div><dt>Next</dt><dd>‘Working effectively with AI on GOV.UK prototypes’, at /docs/shared/guidance/ai-prototyping-playbook.</dd></div>
+              </dl>
+            </article>
+          </section>
+          <p class="pb-exit" aria-live="polite">Use the arrow keys to move. Press Escape to exit.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('pb-present')
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.pb-slide'))
+      var i = 0
+      btn.hidden = false
+      function show (n) {
+        slides[i].classList.remove('is-current')
+        i = Math.max(0, Math.min(slides.length - 1, n))
+        slides[i].classList.add('is-current')
+        slides[i].setAttribute('tabindex', '-1')
+        slides[i].focus()
+      }
+      function stop () {
+        document.body.classList.remove('pb-presenting')
+        slides[i].classList.remove('is-current')
+        slides[i].scrollIntoView()
+        document.removeEventListener('keydown', onKey)
+      }
+      function onKey (e) {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1) }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1) }
+        else if (e.key === 'Escape') { stop() }
+      }
+      btn.addEventListener('click', function () {
+        document.body.classList.add('pb-presenting')
+        document.addEventListener('keydown', onKey)
+        show(0)
+      })
+    })()
+  </script>
+
+</body>
+</html>
