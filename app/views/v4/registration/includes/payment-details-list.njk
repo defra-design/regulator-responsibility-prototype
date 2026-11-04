@@ -89,7 +89,9 @@
   {{ govukSummaryList({ rows: paymentRows }) }}
 {% endif %}
 
-<div class="govuk-!-margin-top-7">
+{# No action: the form posts back to this page, ?ref included, and the kit
+   stores the amount in the session. Without the form the button did nothing. #}
+<form class="govuk-!-margin-top-7" method="post" novalidate>
   {# The hint is held to two-thirds so its line length stays readable across
      the full width of the card, and the amount field is sized to what it
      holds — ten characters covers the largest total on any of these pages —
@@ -114,4 +116,4 @@
   {{ govukButton({
     text: "Submit offline payment"
   }) }}
-</div>
+</form>

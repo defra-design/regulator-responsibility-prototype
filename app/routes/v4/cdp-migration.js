@@ -512,9 +512,7 @@ var REG_SESSION = {
   GRANT_SUCCESS: 'a21r-grant-success',
   QUERY_SUCCESS: 'a21r-query-success',
   REFUSE_SUCCESS: 'a21r-refuse-success',
-  CANCEL_SUCCESS: 'a21r-cancel-success',
-  // The refusal reason, held between the reason page and the confirm page.
-  REFUSE_REASON: 'a21r-refuse-reason'
+  CANCEL_SUCCESS: 'a21r-cancel-success'
 }
 
 var REG_LIST_URL = '/' + version + BASE + '/registration/index'
@@ -2038,8 +2036,7 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/registration/refuse-registration', function (req, res) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
-    // Back from the confirm page keeps the reason already written.
-    renderDecision(res, 'refuse-registration', match, null, { reason: heldRefuseReason(req, match.record.refNumber) })
+    renderDecision(res, 'refuse-registration', match)
   })
 
   router.post(BASE + '/registration/refuse-registration', function (req, res) {
@@ -2055,9 +2052,11 @@ function registerCdpMigrationRoutes (router) {
       })
     }
 
-    // A yes/no confirmation follows, as on the current service.
-    req.session.data[REG_SESSION.REFUSE_REASON] = { ref: match.record.refNumber, reason: reason }
-    res.redirect(REG_DETAILS_BASE + '/refuse-registration-confirm?ref=' + encodeURIComponent(match.record.refNumber))
+    // Writing the reason is the confirmation, so no yes/no page follows
+    // (4 Nov 2026: the same for every refuse and reject in v4).
+    applyStatusOverride(req, match.record.refNumber, 'Refused', reason)
+    req.session.data[REG_SESSION.REFUSE_SUCCESS] = match.record.refNumber
+    res.redirect(detailsUrlFor(match.record.refNumber))
   })
 
   // Cancel — a granted original only, as on the live service: one reason
@@ -2092,44 +2091,6 @@ function registerCdpMigrationRoutes (router) {
     applyStatusOverride(req, match.record.refNumber, 'Cancelled', reason)
     req.session.data[REG_SESSION.CANCEL_SUCCESS] = match.record.refNumber
     res.redirect(detailsUrlFor(match.record.refNumber))
-  })
-
-  function heldRefuseReason (req, ref) {
-    var held = req.session.data[REG_SESSION.REFUSE_REASON]
-    return held && held.ref === ref ? held.reason : null
-  }
-
-  router.get(BASE + '/registration/refuse-registration-confirm', function (req, res) {
-    var match = findRegistrationByRef(req.query.ref)
-    if (!match) return res.redirect(REG_LIST_URL)
-    // Without a reason there is nothing to confirm: start again.
-    if (!heldRefuseReason(req, match.record.refNumber)) {
-      return res.redirect(REG_DETAILS_BASE + '/refuse-registration?ref=' + encodeURIComponent(match.record.refNumber))
-    }
-    renderDecision(res, 'refuse-registration-confirm', match)
-  })
-
-  router.post(BASE + '/registration/refuse-registration-confirm', function (req, res) {
-    var match = findRegistrationByRef(req.body.ref)
-    if (!match) return res.redirect(REG_LIST_URL)
-    var ref = match.record.refNumber
-    var reason = heldRefuseReason(req, ref)
-    if (!reason) return res.redirect(REG_DETAILS_BASE + '/refuse-registration?ref=' + encodeURIComponent(ref))
-    var choice = req.body['confirm-refuse']
-
-    if (choice !== 'yes' && choice !== 'no') {
-      var errText = 'Select yes or no'
-      return renderDecision(res, 'refuse-registration-confirm', match, {
-        summary: [{ text: errText, href: '#confirm-refuse' }],
-        confirmRefuse: { text: errText }
-      })
-    }
-    delete req.session.data[REG_SESSION.REFUSE_REASON]
-    if (choice === 'no') return res.redirect(detailsUrlFor(ref))
-
-    applyStatusOverride(req, ref, 'Refused', reason)
-    req.session.data[REG_SESSION.REFUSE_SUCCESS] = ref
-    res.redirect(detailsUrlFor(ref))
   })
 
   // ------------------------------------------
@@ -2211,14 +2172,47 @@ function registerCdpMigrationRoutes (router) {
     res.redirect(orgUrlFor(request.submissionId))
   })
 
-  router.post(BASE + '/approved-persons/application-details', function (req, res) {
+  // Accept asks yes or no first, as every v4 accept and grant does
+  // (4 Nov 2026). Reject needs no such page: its written reason confirms it.
+  function renderAccept (res, person, record, extra) {
+    res.render(VIEW + '/approved-persons/accept-application', Object.assign({
+      person: person,
+      organisation: record,
+      detailsBase: AP_DETAILS_BASE,
+      version: version
+    }, extra || {}))
+  }
+
+  router.get(BASE + '/approved-persons/accept-application', function (req, res) {
+    var record = findApplicationRecord(req.query.id)
+    if (!record) return res.redirect(AP_LIST_URL)
+    var person = findPerson(record, req.query.id)
+    if (!person) return res.redirect(AP_LIST_URL)
+    if (heldBack(person.id, req) || cannotDecide(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
+    renderAccept(res, person, record)
+  })
+
+  router.post(BASE + '/approved-persons/accept-application', function (req, res) {
     var personId = req.body.id
     var record = findApplicationRecord(personId)
     if (!record) return res.redirect(AP_LIST_URL)
+    var person = findPerson(record, personId)
+    if (!person) return res.redirect(AP_LIST_URL)
 
     // The page offers no Accept on a delegated person while the approved
     // person is pending, and the route holds to the same rule.
     if (heldBack(personId, req) || cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
+
+    var choice = req.body['confirm-accept']
+    if (choice !== 'yes' && choice !== 'no') {
+      // The same message as the other v4 accept and grant pages.
+      var errText = 'Select yes or no'
+      return renderAccept(res, person, record, {
+        errors: { confirmAccept: { text: errText } },
+        errorList: [{ text: errText, href: '#confirm-accept' }]
+      })
+    }
+    if (choice === 'no') return res.redirect(apDetailsUrlFor(personId))
 
     applyApplicationOverride(req, personId, 'Accepted')
     req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId

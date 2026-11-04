@@ -301,11 +301,10 @@
 
                     {# Only the admin user, or the basic user the request is assigned to. #}
                     {% if app.canDecide %}
-                      <form class="form" method="post" action="{{ detailsBase }}/application-details">
-                        <input type="hidden" name="id" value="{{ person.id }}">
                         <div class="govuk-button-group govuk-!-margin-top-6 govuk-!-margin-bottom-0">
                           {{ govukButton({
-                            html: 'Accept<span class="govuk-visually-hidden"> ' + person.name + '</span>'
+                            html: 'Accept<span class="govuk-visually-hidden"> ' + person.name + '</span>',
+                            href: detailsBase + "/accept-application?id=" + person.id
                           }) }}
                           {{ govukButton({
                             html: 'Reject<span class="govuk-visually-hidden"> ' + person.name + '</span>',
@@ -313,7 +312,6 @@
                             href: detailsBase + "/reject-application?id=" + person.id
                           }) }}
                         </div>
-                      </form>
                     {% endif %}
                   {% endif %}
                 {% endif %}

@@ -59,14 +59,10 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Query registration"
+            text: "Continue"
           }) }}
 
-          {{ govukButton({
-            text: "Cancel",
-            href: detailsBase + "/registration-details?ref=" + ref,
-            classes: "govuk-button--secondary"
-          }) }}
+          <a class="govuk-link" href="{{ detailsBase }}/registration-details?ref={{ ref }}">Cancel</a>
         </div>
 
       </form>

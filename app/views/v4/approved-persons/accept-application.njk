@@ -1,0 +1,70 @@
+{# ============================================================
+   Accept an approved or delegated person's application.
+   The yes/no confirmation every v4 accept and grant asks (4 Nov 2026),
+   built from packaging-data/accept-submission.njk and named for the
+   person as reject-application.njk is.
+
+   Inputs:
+     person        — the person applying
+     organisation  — the record they sit on
+     detailsBase   — "/v4/approved-persons"
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  {{ "Error: " if errorList }}Accept application - {{ organisation.orgName }} - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = detailsBase + "/application-details?id=" + person.id %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      {% if errorList %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="accept-application">
+        <input type="hidden" name="id" value="{{ person.id }}">
+
+        {{ govukRadios({
+          name: "confirm-accept",
+          fieldset: {
+            legend: {
+              text: "Are you sure you want to accept " ~ person.name ~ "'s application?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ],
+          errorMessage: errors.confirmAccept if errors
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+
+      </form>
+
+    </div>
+  </div>
+{% endblock %}
