@@ -667,26 +667,34 @@
         </div>
         {% endset %}
 
-        {% set experimentCaseworkingHtml %}
-        {# ── Casework ────────────────────────────────── #}
+
+        {% set experimentDesignSystemHtml %}
+        {# ── Branding / design system exploration ────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-            End to end caseworking exploration
-          </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">Exploring how we pull together design concepts into 1 place</p>
+              Branding and design system exploration
+            </h3>
+          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
 
-          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-            <li>
-              <a href="/v3/caseworking/casework?view=team-lead" class="govuk-link">Team lead</a>
-            </li>
-            <li>
-              <a href="/v3/caseworking/casework?view=caseworker" class="govuk-link">Caseworker</a>
-            </li>
-          </ul>
+          {{ govukButton({
+              text: "View GDS version",
+              href: "/v3/branding/regulator-index-gds",
+              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
 
-          {{ milestoneChanges(changesByMilestone, "caseworking-end-to-end") }}
+          {{ govukButton({
+              text: "View Defra version",
+              href: "/v3/branding/regulator-index-defra",
+              classes: "govuk-!-margin-bottom-0",
+              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
+            }) }}
+
+          {{ milestoneChanges(changesByMilestone, "design-system-branding") }}
         </div>
+        {% endset %}
 
+        {% set experimentArchiveHtml %}
         {# ── Dashboards ─────────────────────────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -727,35 +735,7 @@
 
           {{ milestoneChanges(changesByMilestone, "caseworking-dashboards") }}
         </div>
-        {% endset %}
 
-        {% set experimentDesignSystemHtml %}
-        {# ── Branding / design system exploration ────── #}
-        <div class="index__card--milestone govuk-!-margin-top-4">
-          <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
-              Branding and design system exploration
-            </h3>
-          <p class="govuk-body govuk-!-margin-bottom-4">[Description — exploring the new GOV.UK brand and a rebranded header on the regulator index. Experimental, not yet validated.]</p>
-
-          {{ govukButton({
-              text: "View GDS version",
-              href: "/v3/branding/regulator-index-gds",
-              classes: "govuk-!-margin-bottom-0 govuk-!-margin-right-2",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-
-          {{ govukButton({
-              text: "View Defra version",
-              href: "/v3/branding/regulator-index-defra",
-              classes: "govuk-!-margin-bottom-0",
-              attributes: { style: "background-color: #505a5f; box-shadow: 0 2px 0 #383f43;" }
-            }) }}
-
-          {{ milestoneChanges(changesByMilestone, "design-system-branding") }}
-        </div>
-        {% endset %}
-
-        {% set experimentArchiveHtml %}
         {# ── View historical compliance years ─────────── #}
         <div class="index__card--milestone govuk-!-margin-top-4">
           <h3 class="govuk-heading-m govuk-!-margin-bottom-2">
@@ -929,9 +909,6 @@
 
         <h2 class="govuk-heading-l govuk-!-margin-top-8">Allocation</h2>
         {{ experimentAllocationHtml | safe }}
-
-        <h2 class="govuk-heading-l govuk-!-margin-top-8">Caseworking</h2>
-        {{ experimentCaseworkingHtml | safe }}
 
         <h2 class="govuk-heading-l govuk-!-margin-top-8">Design system</h2>
         {{ experimentDesignSystemHtml | safe }}

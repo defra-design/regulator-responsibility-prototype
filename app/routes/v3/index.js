@@ -28,7 +28,6 @@ const { registerM3AllocationRoutes } = require('./allocation');
 const { registerOrgSingleViewRoutes } = require('./org-single-view');
 const { registerOrgSingleViewPocRoutes } = require('./org-single-view-poc');
 const { registerScenariosRoutes } = require('./scenarios');
-const { registerCaseworkRoutes } = require('./casework');
 const { registerDataComparisonRoutes } = require('./data-comparison');
 const { registerComplianceCheckingRoutes } = require('./compliance-checking');
 const { registerBasicUserHomepageRoutes } = require('./basic-user-homepage');
@@ -63,7 +62,7 @@ router.use(function (req, res, next) {
   // region. The Defra-branded header reads this to show who is signed in;
   // unbranded pages ignore it.
   //
-  // Personas set by the allocation and casework journeys already carry a
+  // Personas set by the allocation journeys already carry a
   // `region`, so prefer theirs; fall back to looking the id up in team-config
   // for the plainer users that only store { id, name, role, team }.
   const sessionUser = req.session.data['currentUser']
@@ -115,7 +114,6 @@ registerM2NotificationRoutes(router);
 registerM3AllocationRoutes(router);
 registerOrgSingleViewRoutes(router);
 registerOrgSingleViewPocRoutes(router);
-registerCaseworkRoutes(router);
 registerDataComparisonRoutes(router);
 registerComplianceCheckingRoutes(router);
 registerBasicUserHomepageRoutes(router);
