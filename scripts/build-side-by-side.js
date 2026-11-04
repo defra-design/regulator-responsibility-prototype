@@ -9,7 +9,7 @@
 // whether Option 2.1 meets the need, is missing it, needs changing, needs
 // design exploration or comes in a future release. Every
 // section, and the whole page, has a "Copy to Mural" button: one area with a
-// row per pair (title, both screenshots, the flags as coloured boxes).
+// row per pair (title and both screenshots; the flags stay on the page).
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -25,15 +25,15 @@ var outPath = path.join(path.dirname(modelPath), model.slug + '.html')
 var exportClient = fs.readFileSync(path.join(__dirname, '..', '.claude', 'skills', '_shared', 'doc-export-client.js'), 'utf8')
 
 var FLAG = {
-  meets: { label: 'Meets', tag: 'govuk-tag--green', mural: '#cce2d8' },
-  missing: { label: 'Missing', tag: 'govuk-tag--red', mural: '#f6d7d2' },
-  change: { label: 'Needs changing', tag: 'govuk-tag--orange', mural: '#fcd7b3' },
+  meets: { label: 'Meets', tag: 'govuk-tag--green' },
+  missing: { label: 'Missing', tag: 'govuk-tag--red' },
+  change: { label: 'Needs changing', tag: 'govuk-tag--orange' },
   // A gap the team will explore as a design option rather than build as is.
-  explore: { label: 'Design exploration', tag: 'govuk-tag--blue', mural: '#d2e2f1' },
+  explore: { label: 'Design exploration', tag: 'govuk-tag--blue' },
   // A need the team has not yet agreed exists, so it is neither met nor missing.
-  question: { label: 'Open question', tag: 'govuk-tag--purple', mural: '#dbd5e9' },
+  question: { label: 'Open question', tag: 'govuk-tag--purple' },
   // Comes with the team lead and caseworker roles, after the first release.
-  future: { label: 'Future release', tag: 'govuk-tag--grey', mural: '#e5e6e7' }
+  future: { label: 'Future release', tag: 'govuk-tag--grey' }
 }
 
 function esc (s) {
@@ -116,7 +116,7 @@ var navItems = [['how', 'How to read this'], ['summary', 'What we found']]
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
 
-// What the Mural export reads: per pair, its title, both images, the flags.
+// What the Mural export reads: per pair, its title and both images.
 var muralModel = (model.sections || []).map(function (s) {
   return {
     id: s.id,
@@ -126,8 +126,7 @@ var muralModel = (model.sections || []).map(function (s) {
         title: p.title,
         current: p.current ? safeUrl(p.current.src) : null,
         proposed: p.proposed ? safeUrl(p.proposed.src) : null,
-        persona: p.proposed && p.proposed.persona ? p.proposed.persona : '',
-        flags: (p.flags || []).map(function (f) { return { colour: FLAG[f.type].mural, label: FLAG[f.type].label, text: f.text } })
+        persona: p.proposed && p.proposed.persona ? p.proposed.persona : ''
       }
     })
   }
@@ -232,7 +231,7 @@ ${exportClient}
     var MAX_SHOT_PIXELS = 2560 * 12000
 
     // One row per pair: title, then the two screenshots (or placeholders)
-    // side by side, then a coloured box per flag under them.
+    // side by side. The flags stay on the page, not in Mural.
     function buildRows (sections) {
       var now = Date.now()
       var widgets = []
@@ -253,13 +252,7 @@ ${exportClient}
             var top = y + 100
             return shot(p.current, 0, top, 'No equivalent in the current service').then(function (h1) {
               return shot(p.proposed, COL_W + GAP, top, 'No equivalent in Option 2.1').then(function (h2) {
-                var fy = top + Math.max(h1, h2) + 30
-                p.flags.forEach(function (f) {
-                  var h = 40 + Math.ceil(f.text.length / 70) * 30
-                  widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: fy, w: COL_W * 2 + GAP, h: h, size: 22, bg: f.colour, lines: [{ text: f.label, bold: true }, { text: f.text }] }))
-                  fy += h + 16
-                })
-                y = fy + 120
+                y = top + Math.max(h1, h2) + 150
               })
             })
           })
