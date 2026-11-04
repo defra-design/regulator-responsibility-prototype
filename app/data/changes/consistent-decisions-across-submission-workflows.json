@@ -1,0 +1,44 @@
+{
+  "slug": "consistent-decisions-across-submission-workflows",
+  "title": "Make decisions work the same way across submission workflows",
+  "type": "change",
+  "categories": ["logic", "content", "visual"],
+  "date": "2026-11-04",
+  "why": "Each workflow confirmed decisions differently: refusing a registration asked for a reason and then a Yes or No, while an approved person was accepted in one click with no confirmation at all.\n\n**The rule now**\n\n- Accept or grant asks \"Are you sure…?\" with Yes and No first.\n- Query, refuse and reject ask for a reason, and the decision is made as soon as it is submitted. Writing the reason is the confirmation, so no Yes or No page follows.\n- The same in registration, packaging data and approved people.\n\n**What changed**\n\n- Registration: refusing an original, or rejecting a re-submission, no longer has a Yes or No page after the reason.\n- Approved people: Accept now opens its own page, \"Are you sure you want to accept [name]'s application?\". No returns to the organisation without deciding.\n- The query buttons say Continue, not \"Query registration\" or \"Query submission\".\n- Cancel on every decision page is a link, not a grey button.\n\n**Also**\n\n- The approved people reject heading names the application: \"Why are you rejecting [name]'s application?\"\n- Packaging data reject still asks \"Do you require a resubmission?\". It is a separate question, not a confirmation.\n- Reject application's button still says \"Reject application\"; the other reason pages say Continue.\n- The registration query page's hint is still placeholder copy, \"[Hint — what the organisation is told when a registration is queried]\".",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": [],
+  "pages": [
+    { "label": "Query registration", "url": "/v4/registration/query-registration?ref=R26EP7283535957" },
+    { "label": "Refuse registration", "url": "/v4/registration/refuse-registration?ref=R26EP7283535957" },
+    { "label": "Query packaging data", "url": "/v4/packaging-data/query-submission?ref=R26EP6282668590" },
+    {
+      "label": "Accept an approved person's application (new page)",
+      "url": "/v4/approved-persons/accept-application?id=app-8209",
+      "image": "changes/consistent-decisions-across-submission-workflows/after--accept-application.png",
+      "alt": "A page headed Are you sure you want to accept James Wright's application?, with Yes and No radios and a Continue button."
+    },
+    { "label": "Reject an approved person's application", "url": "/v4/approved-persons/reject-application?id=app-8209" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Query registration",
+      "before": "changes/consistent-decisions-across-submission-workflows/before--query-registration.png",
+      "after": "changes/consistent-decisions-across-submission-workflows/after--query-registration.png"
+    },
+    {
+      "label": "Refuse registration",
+      "before": "changes/consistent-decisions-across-submission-workflows/before--refuse-registration.png",
+      "after": "changes/consistent-decisions-across-submission-workflows/after--refuse-registration.png"
+    },
+    {
+      "label": "Query packaging data",
+      "before": "changes/consistent-decisions-across-submission-workflows/before--query-packaging-data.png",
+      "after": "changes/consistent-decisions-across-submission-workflows/after--query-packaging-data.png"
+    },
+    {
+      "label": "Reject application",
+      "before": "changes/consistent-decisions-across-submission-workflows/before--reject-application.png",
+      "after": "changes/consistent-decisions-across-submission-workflows/after--reject-application.png"
+    }
+  ]
+}
