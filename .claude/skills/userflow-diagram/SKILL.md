@@ -126,7 +126,7 @@ Then branch:
   URL as the hub. Work out the workflows (bands) by following the links out
   of the root page. The sitemap reuses this skill's `capture-flow.js` for its
   screenshot view. Reference build:
-  `/docs/cdp-across-journeys/flows/cdp-option-2-sitemap`.
+  `/docs/cdp-across-journeys/archive/cdp-option-2-sitemap`.
 <!-- /repo-only -->
 - **All user flows**, where no sitemap skill is installed → one flow with a
   `group` per workflow (see manifest rules), each workflow's paths as its

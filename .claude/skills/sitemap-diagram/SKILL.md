@@ -28,8 +28,8 @@ skills: it uses that skill's screen capture, settings and page header. Below,
 `<skill>/../userflow-diagram`.
 
 <!-- repo-only -->
-Reference build: `/docs/cdp-across-journeys/flows/cdp-option-2-sitemap`. Its model,
-`app/docs/cdp-across-journeys/flows/cdp-option-2-sitemap.sitemap.json`, is the worked
+Reference build: `/docs/cdp-across-journeys/archive/cdp-option-2-sitemap`. Its model,
+`app/docs/cdp-across-journeys/archive/cdp-option-2-sitemap.sitemap.json`, is the worked
 example. Copy its shape.
 <!-- /repo-only -->
 
