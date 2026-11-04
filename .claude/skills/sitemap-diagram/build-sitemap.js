@@ -384,15 +384,18 @@ function renderSvg (view, images) {
 // current-service screenshots (retina, assorted window widths) go through
 // the same path.
 // ---------------------------------------------------------------------------
-async function buildImages () {
+// `have`: tiles already reused from a previous build, so only the rest (e.g. a
+// `live` path newly added to the model) are made from their files.
+async function buildImages (have) {
+  have = have || {}
   const g = VIEWS.shots
   const sources = {}
-  function addShot (key) { if (key && !sources[key]) sources[key] = shots[key] ? shots[key].file : null }
+  function addShot (key) { if (key && !have[key] && !sources[key]) sources[key] = shots[key] ? shots[key].file : null }
   // Live screens must come from inside the project: they're built into a page
   // the project commits, and captures of a live service kept elsewhere can
   // show real people's details.
   function addLive (rel) {
-    if (!rel || sources[rel]) return
+    if (!rel || have[rel] || sources[rel]) return
     const file = path.resolve(ROOT, rel)
     const fromRoot = fs.existsSync(file) ? path.relative(fs.realpathSync(ROOT), fs.realpathSync(file)) : '..'
     const inside = !fromRoot.startsWith('..') && !path.isAbsolute(fromRoot)
@@ -775,7 +778,8 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
   const muralModels = {}
   for (const m of SECTIONS) {
     model = m
-    const images = !needsImages ? {} : REUSE_HTML ? reuseImages() : await buildImages()
+    const reused = needsImages && REUSE_HTML ? reuseImages() : {}
+    const images = !needsImages ? {} : Object.assign(await buildImages(reused), reused)
     svgs[m.prefix] = {}
     muralModels[m.prefix] = {}
     activeViews.forEach(function (v) { svgs[m.prefix][v] = renderSvg(v, v === 'diagram' ? {} : images) })
