@@ -46,7 +46,6 @@ anything in the left column changes v4 only.
 | Routes for every section | `app/routes/v4/cdp-migration.js` |
 | Certificates and statements of compliance | `app/routes/v4/certificates-of-compliance.js` |
 | Allocation logic | `app/lib/v4/` (`allocation-layer`, `allocation-workflows`, `allocation-workload`, `allocation-list-view`) |
-| Sketches: journeys built from a FigJam sketch by the `sketch-to-prototype` skill, before they are promoted into a real section | `app/views/v4/sketches/`, `app/routes/v4/sketches.js`, `app/data/flow-sketches/` |
 
 Shared with v3 on purpose, so both show the same organisations and the same
 decisions:
