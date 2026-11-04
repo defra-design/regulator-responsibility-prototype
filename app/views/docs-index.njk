@@ -31,14 +31,14 @@
             { text: doc.description, classes: "govuk-body-s" }
           ]), rows) %}
         {% endfor %}
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-          {{ govukTable({
-            caption: caption,
-            captionClasses: "govuk-visually-hidden",
-            classes: "govuk-!-margin-bottom-0 govuk-body-s",
-            rows: rows
-          }) }}
-        </div>
+        {# No moj-scrollable-pane: two text columns that wrap, so the table
+           never needs to scroll sideways inside the tab panel. #}
+        {{ govukTable({
+          caption: caption,
+          captionClasses: "govuk-visually-hidden",
+          classes: "govuk-!-margin-bottom-0 govuk-body-s",
+          rows: rows
+        }) }}
       {% endmacro %}
 
       {% macro panel(title, description, docs) %}
