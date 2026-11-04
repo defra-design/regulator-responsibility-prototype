@@ -6,7 +6,7 @@
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
     "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The list and details screens were captured again on 4 November 2026, after the work tabs moved to oldest first and the details page gained Submission history.",
-    "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
+    "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Open question: the team has not yet agreed the need exists. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
     "explore": [
@@ -137,6 +137,16 @@
         "text": "Submission period sorts by date (start year, start month, end month), so January to June 2026 follows July to December 2025, and part-year and whole-year periods such as April to June 2024 fall in place.",
         "source": "Prototype: periodSortKey in app/routes/v4/cdp-migration.js",
         "sourceKind": "grounded"
+      },
+      {
+        "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers the status filter. Accepted and Rejected share Completed: sorting by Submission status groups the rejected ones together, so a regulator checking rejected submissions that need a re-submission can list them that way.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed; team decision 4 November 2026 (sorting is enough to list rejected submissions)",
+        "sourceKind": "team-decision"
+      },
+      {
+        "text": "Download report (CSV) is a report of every submission in the lane, in one file: unassigned, assigned and completed, with status and contact details. That is its job, for reporting, rather than a copy of the list on screen.",
+        "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link); team decision 4 November 2026 (the download is one report of all submissions, for reporting, on packaging data, registration and approved people)",
+        "sourceKind": "team-decision"
       }
     ],
     "future": [
@@ -159,31 +169,16 @@
         "sourceKind": "team-decision"
       }
     ],
-    "change": [
+    "missing": [],
+    "question": [
       {
-        "type": "change",
-        "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers most of the status filter. But Accepted and Rejected share Completed: sorting groups them across all pages, with no Rejected-only list or count. A regulator checking rejected submissions that need a resubmission cannot list them (inferred).",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed",
-        "sourceKind": "inferred"
-      },
-      {
-        "type": "change",
-        "text": "Download report (CSV) gives the whole lane, every status, with contact details, so the file needs filtering in a spreadsheet. The current service's Export sits in the filter panel, beside Apply filters, so it probably exports the filtered list (not verified).",
-        "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link)",
-        "sourceKind": "inferred"
-      }
-    ],
-    "missing": [
-      {
-        "type": "missing",
-        "text": "There is no submission year or submission period filter, only a sortable Submission period column. The active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 45 January to June 2025 submissions and 4 July to December 2025, so separating H1 from H2 work means sorting and scanning, with no count of each. The current service filters by year, then by the periods in that year.",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 3 November 2026",
+        "text": "Do regulators need to filter by submission year or submission period? Option 2.1 has no such filter, only a sortable Submission period column, and the active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 49 January to June 2025 submissions and 5 July to December 2025. The current service filters by year, then by the periods in that year. But if work is allocated and each person then works their own queue in any order, the period may not matter: their submissions are already in their work queue.",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
         "sourceKind": "grounded"
       },
       {
-        "type": "missing",
-        "text": "Filters cannot be combined. The current service applies every group at once, for example compliance schemes, Accepted, 2025 and July to December 2025; Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time.",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters)",
+        "text": "Do regulators still need filters, and if so, which ones? The current service applies every filter group at once, for example compliance schemes, Accepted, 2025 and July to December 2025. Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time. Now that work is allocated and organised into lanes and holder tabs, a caseworker works through their own queue, so finding submissions by filter may matter less. If some filters are still needed, which of the current groups are they: organisation name, organisation ID, organisation type, submission status, submission year or submission period?",
+        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026",
         "sourceKind": "grounded"
       }
     ]
@@ -301,10 +296,10 @@
           },
           "flags": [
             {
-              "type": "change",
-              "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers most of the status filter. But Accepted and Rejected share Completed: sorting groups them across all pages, with no Rejected-only list or count. A regulator checking rejected submissions that need a resubmission cannot list them (inferred).",
-              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed",
-              "sourceKind": "inferred"
+              "type": "meets",
+              "text": "Pending work is in Unassigned, Assigned to me and Assigned to team, and decided work in Completed, which covers the status filter. Accepted and Rejected share Completed: sorting by Submission status groups the rejected ones together, so a regulator checking rejected submissions that need a re-submission can list them that way.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed; team decision 4 November 2026 (sorting is enough to list rejected submissions)",
+              "sourceKind": "team-decision"
             }
           ]
         },
@@ -319,15 +314,15 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-team-by-period.png",
-            "alt": "Option 2.1's Assigned to team tab sorted by Submission period: 45 January to June 2025 submissions, then 4 July to December 2025, in one list.",
+            "alt": "Option 2.1's Assigned to team tab sorted by Submission period: 49 January to June 2025 submissions, then 5 July to December 2025, in one list.",
             "url": "/v4/packaging-data/index?persona=admin-user#team",
             "persona": "Admin user"
           },
           "flags": [
             {
-              "type": "missing",
-              "text": "There is no submission year or submission period filter, only a sortable Submission period column. The active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 45 January to June 2025 submissions and 4 July to December 2025, so separating H1 from H2 work means sorting and scanning, with no count of each. The current service filters by year, then by the periods in that year.",
-              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 3 November 2026",
+              "type": "question",
+              "text": "Do regulators need to filter by submission year or submission period? Option 2.1 has no such filter, only a sortable Submission period column, and the active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 49 January to June 2025 submissions and 5 July to December 2025. The current service filters by year, then by the periods in that year. But if work is allocated and each person then works their own queue in any order, the period may not matter: their submissions are already in their work queue.",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
               "sourceKind": "grounded"
             },
             {
@@ -355,16 +350,16 @@
           },
           "flags": [
             {
-              "type": "missing",
-              "text": "Filters cannot be combined. The current service applies every group at once, for example compliance schemes, Accepted, 2025 and July to December 2025; Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time.",
-              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters)",
+              "type": "question",
+              "text": "Do regulators still need filters, and if so, which ones? The current service applies every filter group at once, for example compliance schemes, Accepted, 2025 and July to December 2025. Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time. Now that work is allocated and organised into lanes and holder tabs, a caseworker works through their own queue, so finding submissions by filter may matter less. If some filters are still needed, which of the current groups are they: organisation name, organisation ID, organisation type, submission status, submission year or submission period?",
+              "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026",
               "sourceKind": "grounded"
             },
             {
-              "type": "change",
-              "text": "Download report (CSV) gives the whole lane, every status, with contact details, so the file needs filtering in a spreadsheet. The current service's Export sits in the filter panel, beside Apply filters, so it probably exports the filtered list (not verified).",
-              "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link)",
-              "sourceKind": "inferred"
+              "type": "meets",
+              "text": "Download report (CSV) is a report of every submission in the lane, in one file: unassigned, assigned and completed, with status and contact details. That is its job, for reporting, rather than a copy of the list on screen.",
+              "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link); team decision 4 November 2026 (the download is one report of all submissions, for reporting, on packaging data, registration and approved people)",
+              "sourceKind": "team-decision"
             },
             {
               "type": "meets",

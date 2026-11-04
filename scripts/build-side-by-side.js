@@ -30,6 +30,8 @@ var FLAG = {
   change: { label: 'Needs changing', tag: 'govuk-tag--orange', mural: '#fcd7b3' },
   // A gap the team will explore as a design option rather than build as is.
   explore: { label: 'Design exploration', tag: 'govuk-tag--blue', mural: '#d2e2f1' },
+  // A need the team has not yet agreed exists, so it is neither met nor missing.
+  question: { label: 'Open question', tag: 'govuk-tag--purple', mural: '#dbd5e9' },
   // Comes with the team lead and caseworker roles, after the first release.
   future: { label: 'Future release', tag: 'govuk-tag--grey', mural: '#e5e6e7' }
 }
@@ -106,7 +108,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     pairs + '</section>'
 }).join('\n')
 
-var summaryFlags = ['missing', 'change', 'explore', 'meets', 'future'].reduce(function (all, key) {
+var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future'].reduce(function (all, key) {
   return all.concat(((model.summary && model.summary[key]) || []).map(function (f) { return Object.assign({ type: key }, f) }))
 }, [])
 
