@@ -839,10 +839,10 @@
           {{ milestoneChanges(changesByMilestone, "caseworking-compliance-workflows") }}
         </div>
 
-        <hr class="govuk-section-break govuk-section-break--l">
-
+        {# ── Caseworking experiment (v2) ─────────────── #}
+        <div class="index__card--milestone govuk-!-margin-top-4">
         {% if caseworkingVersion %}
-          <h2 class="govuk-heading-m govuk-!-margin-top-4">{{ caseworkingVersion.name }}</h2>
+          <h2 class="govuk-heading-m">{{ caseworkingVersion.name }}</h2>
           {% if caseworkingVersion.description %}
             <p class="govuk-body govuk-!-margin-bottom-1">{{ caseworkingVersion.description }}</p>
           {% endif %}
@@ -913,9 +913,11 @@
           {% endset %}
           {{ govukDetails({
             summaryText: "View archived pages",
-            html: archivedHtml
+            html: archivedHtml,
+            classes: "govuk-!-margin-bottom-0"
           }) }}
         {% endif %}
+        </div>
         {% endset %}
 
         {# A heading per topic rather than an accordion — the cards below each
