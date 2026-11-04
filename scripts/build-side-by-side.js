@@ -22,9 +22,6 @@ if (!modelPath) {
 }
 var model = JSON.parse(fs.readFileSync(modelPath, 'utf8'))
 var outPath = path.join(path.dirname(modelPath), model.slug + '.html')
-// What the left column is: the current service unless the model names something else (CSoC has no live screens, so it sets v3 main).
-var LEFT = model.currentLabel || "Current service"
-var LEFT_INLINE = model.currentLabelInline || "the current service"
 var exportClient = fs.readFileSync(path.join(__dirname, '..', '.claude', 'skills', '_shared', 'doc-export-client.js'), 'utf8')
 
 var FLAG = {
@@ -98,7 +95,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     return '<div class="sbs-pair" id="' + esc(s.id + '--' + p.id) + '">' +
       '<h3 class="govuk-heading-m">' + esc(p.title) + '</h3>' +
       '<div class="govuk-grid-row compare">' +
-      '<div class="govuk-grid-column-one-half">' + side(LEFT, p.current, 'No equivalent in ' + LEFT_INLINE) + '</div>' +
+      '<div class="govuk-grid-column-one-half">' + side('Current service', p.current, 'No equivalent in the current service') + '</div>' +
       '<div class="govuk-grid-column-one-half">' + side('Option 2.1', p.proposed, 'No equivalent in Option 2.1') + '</div>' +
       '</div>' + flagTable(p.flags, p.title + ': flags') + '</div>'
   }).join('\n')
@@ -200,9 +197,9 @@ ${navItems}
           </nav>
         </div>
         <div class="govuk-grid-column-three-quarters">
-          <span class="govuk-caption-l">Option 2.1 and ${esc(LEFT_INLINE)}</span>
+          <span class="govuk-caption-l">Option 2.1 and the current service</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
-          <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in ${esc(LEFT_INLINE)}.</p>
+          <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in the current service.</p>
           <section id="how">
             <h2 class="govuk-heading-l">How to read this</h2>
             ${model.intro && model.intro[1] ? '<p class="govuk-body">' + esc(model.intro[1]) + '</p>' : ''}
@@ -226,9 +223,11 @@ ${exportClient}
     var M = window.DocExport.mural
     var COL_W = 640
     var GAP = 60
-    // Pixel budget per screenshot: a very tall one is exported narrower,
-    // never cropped, so the paste stays small enough for the clipboard.
-    var MAX_SHOT_PIXELS = 800 * 4000
+    // Screenshots go to Mural at full retina width (2560px from a 2x capture),
+    // so they stay sharp when zoomed in. A very tall one is exported a little
+    // narrower, never cropped, so one shot stays within a canvas and the paste.
+    var MAX_SHOT_WIDTH = 2560
+    var MAX_SHOT_PIXELS = 2560 * 12000
 
     // One row per pair: title, then the two screenshots (or placeholders)
     // side by side, then a coloured box per flag under them.
@@ -247,10 +246,10 @@ ${exportClient}
         s.pairs.forEach(function (p) {
           queue = queue.then(function () {
             widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: COL_W * 2 + GAP, h: 50, size: 32, lines: [{ text: p.title, bold: true }] }))
-            widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: ${JSON.stringify(LEFT)}, bold: true }] }))
+            widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Current service', bold: true }] }))
             widgets.push(M.text({ id: nid(), order: n, now: now, x: COL_W + GAP, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Option 2.1' + (p.persona ? ', ' + p.persona.toLowerCase() : ''), bold: true }] }))
             var top = y + 100
-            return shot(p.current, 0, top, ${JSON.stringify("No equivalent in " + LEFT_INLINE)}).then(function (h1) {
+            return shot(p.current, 0, top, 'No equivalent in the current service').then(function (h1) {
               return shot(p.proposed, COL_W + GAP, top, 'No equivalent in Option 2.1').then(function (h2) {
                 var fy = top + Math.max(h1, h2) + 30
                 p.flags.forEach(function (f) {
@@ -274,7 +273,7 @@ ${exportClient}
           // The whole screenshot, full height, as JPEG: PNG data for a whole
           // page of screenshots is too big to paste.
           var frameH = Math.round(COL_W * img.naturalHeight / img.naturalWidth)
-          var w = Math.min(800, img.naturalWidth)
+          var w = Math.min(MAX_SHOT_WIDTH, img.naturalWidth)
           var h = Math.round(img.naturalHeight * w / img.naturalWidth)
           var scale = Math.min(1, Math.sqrt(MAX_SHOT_PIXELS / (w * h)))
           w = Math.round(w * scale); h = Math.round(h * scale)
@@ -283,7 +282,7 @@ ${exportClient}
           var ctx = c.getContext('2d')
           ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
           ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, 0, 0, w, h)
-          var image = { uri: c.toDataURL('image/jpeg', 0.85), w: w, h: h }
+          var image = { uri: c.toDataURL('image/jpeg', 0.9), w: w, h: h }
           c.width = 0; c.height = 0
           widgets.push(M.photo({ id: nid(), order: n, now: now, x: x, y: top, w: COL_W, h: frameH, image: image }))
           return frameH
