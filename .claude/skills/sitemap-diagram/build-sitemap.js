@@ -19,6 +19,10 @@
  * where there is no equivalent screen. A view is only drawn when the model
  * lists it in `views`.
  *
+ * A model with `sections` draws one map per section on the same page (e.g.
+ * one per persona). Each section has an `id` and a `heading`, and its own
+ * hub and bands, plus any of title, intro, mapLabel, legend and footnote.
+ *
  * Usage (dev server running):
  *   node <skills>/userflow-diagram/capture-flow.js <journeys.flow.json> <scratch>/shots
  *   node <skills>/sitemap-diagram/build-sitemap.js <model.sitemap.json> <scratch>/shots [<more captureDirs>...]
@@ -53,8 +57,14 @@ if (!MODEL || !/\.sitemap\.json$/.test(MODEL)) {
   console.error('Usage: node build-sitemap.js <model.sitemap.json> [<captureDir>...] [--reuse-images <doc.html>]')
   process.exit(1)
 }
-const model = JSON.parse(fs.readFileSync(MODEL, 'utf8'))
-const OUT = path.join(path.dirname(MODEL), model.slug + '.html')
+const DOC = JSON.parse(fs.readFileSync(MODEL, 'utf8'))
+// The map being drawn. Layout, SVG, images and Mural read it, so the page
+// is drawn one section at a time with this pointed at each in turn.
+let model = DOC
+const SECTIONS = DOC.sections
+  ? DOC.sections.map(function (sec) { return Object.assign({}, DOC, { links: [], intro: '', footnote: '' }, sec, { prefix: sec.id + '-' }) })
+  : [Object.assign({}, DOC, { prefix: '' })]
+const OUT = path.join(path.dirname(MODEL), DOC.slug + '.html')
 const DOC_URL = project.urlFor(model)
 
 // Views in the order their maps sit in the page; the model's `views` array
@@ -68,8 +78,11 @@ const radioViews = (model.views || []).map(function (v) { return v.id }).filter(
 const defaultView = model.defaultView || activeViews[0]
 // IDs go into attributes, selectors and a page script: letters, numbers, _ and - only
 const SAFE_ID = /^[A-Za-z0-9_-]+$/
-;[model.hub].concat(model.bands).concat([].concat.apply([], model.bands.map(function (b) { return b.nodes }))).forEach(function (x) {
-  if (!SAFE_ID.test(String(x.id))) throw new Error('id "' + x.id + '" may use letters, numbers, _ and - only')
+SECTIONS.forEach(function (m) {
+  ;[m, m.hub].concat(m.bands).concat([].concat.apply([], m.bands.map(function (b) { return b.nodes }))).forEach(function (x) {
+    if (x === m && !m.prefix) return
+    if (!SAFE_ID.test(String(x.id))) throw new Error('id "' + x.id + '" may use letters, numbers, _ and - only')
+  })
 })
 const storageKey = SAFE_ID.test(model.storageKey || '') ? model.storageKey : 'sm-view-' + String(model.slug).replace(/[^A-Za-z0-9_-]/g, '-')
 
@@ -292,7 +305,7 @@ function tileNode (n, g, images, isIndex, view) {
   const titleClass = 'sm-title' + (outcome ? ' sm-title--good' : '')
   parts.push('<text x="' + n.x + '" y="' + r1(n.y + 16) + '" class="' + titleClass + '">' + esc(n.title) + '</text>')
   if (img) {
-    parts.push('<image x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + img.h + '" preserveAspectRatio="none" data-node="' + n.uid + '" href="' + img.dataUri + '"/>')
+    parts.push('<image x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + img.h + '" preserveAspectRatio="none" data-node="' + n.uid + '" href="' + img.src + '"/>')
     if (img.cropped) {
       parts.push('<rect x="' + n.x + '" y="' + r1(tileY + img.h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"/>')
     }
@@ -331,7 +344,7 @@ function renderSvg (view, images) {
   const g = L.g
   const out = []
   out.push('<svg xmlns="http://www.w3.org/2000/svg" width="' + L.width + '" height="' + L.height + '" viewBox="0 0 ' + L.width + ' ' + L.height +
-    '" role="img" aria-labelledby="sm-title-' + view + '"><title id="sm-title-' + view + '">' + esc(model.mapLabel || model.title) +
+    '" role="img" aria-labelledby="sm-title-' + model.prefix + view + '"><title id="sm-title-' + model.prefix + view + '">' + esc(model.mapLabel || model.title) +
     esc(viewConfig[view].labelSuffix || '') + '</title>')
   out.push('<defs>' +
     '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + COLOURS.blue + '"/></marker>' +
@@ -413,7 +426,7 @@ async function buildImages () {
         img.src = args.src
       })
     }, { src: src, cropRatio: CROP_H / 1280, outW: g.nodeW * 2 })
-    images[key] = { dataUri: r.dataUri, h: Math.round(r.cropH * (g.nodeW / r.natW)), cropped: r.natH > r.cropH }
+    images[key] = { src: project.saveImage(model, Buffer.from(r.dataUri.split(',')[1], 'base64')), h: Math.round(r.cropH * (g.nodeW / r.natW)), cropped: r.natH > r.cropH }
   }
   await browser.close()
   return images
@@ -485,7 +498,7 @@ function reuseImages () {
   const html = fs.readFileSync(REUSE_HTML, 'utf8')
   const images = {}
   activeViews.filter(function (v) { return v !== 'diagram' }).forEach(function (view) {
-    const start = html.indexOf('id="sm-map-' + view + '"')
+    const start = html.indexOf('id="sm-map-' + model.prefix + view + '"')
     if (start < 0) return
     const svg = html.slice(start, html.indexOf('</svg>', start))
     const L = layout(view)
@@ -498,7 +511,9 @@ function reuseImages () {
       const m = svg.match(new RegExp('<image x="' + n.x + '" y="' + tileY + '"[^>]*? height="([\\d.]+)"[^>]*? href="([^"]+)"'))
       if (!m) { console.warn('  ! no tile in ' + path.basename(REUSE_HTML) + ' for "' + key + '"'); return }
       const h = Number(m[1])
-      images[key] = { dataUri: m[2], h: h, cropped: svg.indexOf('y="' + r1(tileY + h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"') >= 0 }
+      // a doc built before screenshots were files carries them as data URIs
+      const src = /^data:/.test(m[2]) ? project.saveImage(model, Buffer.from(m[2].split(',')[1], 'base64')) : m[2]
+      images[key] = { src: src, h: h, cropped: svg.indexOf('y="' + r1(tileY + h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"') >= 0 }
     })
   })
   return images
@@ -507,8 +522,52 @@ function reuseImages () {
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
+function countPages (m) {
+  return m.bands.reduce(function (n, b) { return n + b.nodes.filter(function (x) { return x.type !== 'outcome' }).length }, 0)
+}
+function introHtml (m, pageCount, cls) {
+  return (m.intro ? '      <p class="' + cls + '">' + escText(m.intro.replace('{pageCount}', pageCount)) + '</p>\n' : '') +
+    ((m.links || []).length ? '      <p class="govuk-body">' + m.links.map(function (l) { return '<a class="govuk-link" href="' + esc(project.safeHref(l.href)) + '">' + escText(l.text) + '</a>' }).join(' &middot; ') + '</p>\n' : '')
+}
+
+// One map with its controls. A plain model's map is "The map"; a section's
+// is headed by its own heading and intro, and its IDs carry its prefix.
+function sectionHtml (m, svgs, muralModels) {
+  const P = m.prefix
+  return `      <section id="${P ? esc(m.id) : 'map'}" class="sm-bleed" data-sm-section="${P}">
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">${P ? escText(m.heading) : 'The map'}</h2>
+${P ? introHtml(m, countPages(m), 'govuk-body') : ''}        <div class="sm-controls">
+          <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
+              <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
+${radioViews.map(function (v) {
+    return `                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-${P}${v}" name="sm-view${P ? '-' + m.id : ''}" type="radio" value="${v}"${v === defaultView ? ' checked' : ''}>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-${P}${v}">${escText(viewConfig[v].label)}</label>
+                </div>
+`
+  }).join('')}              </div>
+            </fieldset>
+          </div>
+          <ul class="sm-legend">
+${LEGEND_ORDER.filter(function (k) { return m.legend && m.legend[k] }).map(function (k) {
+    return '            <li><span class="sm-key sm-key--' + k + '"></span>' + escText(m.legend[k]) + '</li>\n'
+  }).join('')}          </ul>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="${esc(DOC.slug + (P ? '-' + m.id : ''))}">Download as PNG</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
+        </div>
+${activeViews.map(function (v) {
+    return '        <div class="sm-scroll" id="sm-map-' + P + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n' +
+      '        <script type="application/json" data-mural-model="' + P + v + '">' + JSON.stringify(muralModels[v]).replace(/</g, '\\u003c') + '</script>\n'
+  }).join('')}${m.footnote ? '        <p class="govuk-body govuk-!-font-size-16">' + escText(m.footnote) + '</p>' : ''}
+      </section>
+`
+}
+
 function renderHtml (svgs, muralModels) {
-  const pageCount = model.bands.reduce(function (n, b) { return n + b.nodes.filter(function (x) { return x.type !== 'outcome' }).length }, 0)
+  const model = DOC
+  const pageCount = SECTIONS.reduce(function (n, m) { return n + countPages(m) }, 0)
   return `<!DOCTYPE html>
 <html lang="en" class="govuk-template">
 <head>
@@ -580,36 +639,8 @@ ${SM.chrome ? '  ' + SM.chrome + '\n' : project.pageHeader(esc)}
 
     <main class="govuk-main-wrapper" id="main-content">
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">${esc(model.title)}</h1>
-${model.intro ? '      <p class="govuk-body-l">' + escText(model.intro.replace('{pageCount}', pageCount)) + '</p>\n' : ''}${(model.links || []).length ? '      <p class="govuk-body">' + model.links.map(function (l) { return '<a class="govuk-link" href="' + esc(project.safeHref(l.href)) + '">' + escText(l.text) + '</a>' }).join(' &middot; ') + '</p>\n' : ''}
-      <section id="map" class="sm-bleed">
-        <h2 class="govuk-heading-l govuk-!-margin-top-6">The map</h2>
-        <div class="sm-controls">
-          <div class="govuk-form-group">
-            <fieldset class="govuk-fieldset">
-              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
-              <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
-${radioViews.map(function (v) {
-    return `                <div class="govuk-radios__item">
-                  <input class="govuk-radios__input" id="sm-view-${v}" name="sm-view" type="radio" value="${v}"${v === defaultView ? ' checked' : ''}>
-                  <label class="govuk-label govuk-radios__label" for="sm-view-${v}">${escText(viewConfig[v].label)}</label>
-                </div>
-`
-  }).join('')}              </div>
-            </fieldset>
-          </div>
-          <ul class="sm-legend">
-${LEGEND_ORDER.filter(function (k) { return model.legend && model.legend[k] }).map(function (k) {
-    return '            <li><span class="sm-key sm-key--' + k + '"></span>' + escText(model.legend[k]) + '</li>\n'
-  }).join('')}          </ul>
-          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="${esc(model.slug)}">Download as PNG</button>
-          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
-        </div>
-${activeViews.map(function (v) {
-    return '        <div class="sm-scroll" id="sm-map-' + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n' +
-      '        <script type="application/json" data-mural-model="' + v + '">' + JSON.stringify(muralModels[v]).replace(/</g, '\\u003c') + '</script>\n'
-  }).join('')}${model.footnote ? '        <p class="govuk-body govuk-!-font-size-16">' + escText(model.footnote) + '</p>' : ''}
-      </section>
-
+${introHtml(model, pageCount, 'govuk-body-l')}
+${SECTIONS.map(function (m) { return sectionHtml(m, svgs[m.prefix], muralModels[m.prefix]) }).join('\n')}
     </main>
   </div>
 
@@ -617,31 +648,33 @@ ${activeViews.map(function (v) {
 ${DOC_EXPORT_JS}
 ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.config.mural).replace(/</g, '\\u003c') + ')\n' : ''}  </script>
   <script>
-    (function () {
+    // One set of controls per map; a plain sitemap has one, with no prefix
+    ${JSON.stringify(SECTIONS.map(function (m) { return m.prefix })).replace(/"/g, "'")}.forEach(function (P) {
+      var root = document.querySelector('[data-sm-section="' + P + '"]')
       var views = ${JSON.stringify(activeViews).replace(/"/g, "'").replace(/,/g, ', ')}
-      var radios = document.querySelectorAll('input[name="sm-view"]')
+      var radios = root.querySelectorAll('input[type="radio"]')
       function show (view) {
-        views.forEach(function (v) { document.getElementById('sm-map-' + v).hidden = v !== view })
-        try { localStorage.setItem('${storageKey}', view) } catch (e) {}
+        views.forEach(function (v) { document.getElementById('sm-map-' + P + v).hidden = v !== view })
+        try { localStorage.setItem('${storageKey}' + P, view) } catch (e) {}
       }
       var saved = null
-      try { saved = localStorage.getItem('${storageKey}') } catch (e) {}
+      try { saved = localStorage.getItem('${storageKey}' + P) } catch (e) {}
       for (var i = 0; i < radios.length; i++) {
         radios[i].addEventListener('change', function () { show(this.value) })
         if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
       }
 
       function viewShowing () {
-        return views.filter(function (v) { return !document.getElementById('sm-map-' + v).hidden })[0] || views[0]
+        return views.filter(function (v) { return !document.getElementById('sm-map-' + P + v).hidden })[0] || views[0]
       }
 
       // Download as PNG: the view that is showing. Tiles are embedded at 2x,
       // so a larger scale adds nothing.
       var SVG_CSS = ${JSON.stringify(SVG_CSS.join(' '))}
-      var btn = document.querySelector('[data-sm-download]')
+      var btn = root.querySelector('[data-sm-download]')
       btn.addEventListener('click', function () {
         var view = viewShowing()
-        DocExport.downloadSvgAsPng(document.querySelector('#sm-map-' + view + ' svg'), {
+        DocExport.downloadSvgAsPng(document.querySelector('#sm-map-' + P + view + ' svg'), {
           filename: btn.getAttribute('data-filename') + '-' + view + '.png', maxScale: 2, css: SVG_CSS
         })
       })
@@ -663,7 +696,7 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
 
       function buildMuralPayload (view) {
         if (muralCache[view]) return Promise.resolve(muralCache[view])
-        var model = JSON.parse(document.querySelector('script[data-mural-model="' + view + '"]').textContent)
+        var model = JSON.parse(document.querySelector('script[data-mural-model="' + P + view + '"]').textContent)
         var S = MURAL_SCALE
         var now = Date.now()
         var widgets = []
@@ -680,9 +713,9 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
         return model.nodes.reduce(function (chain, n) {
           return chain.then(function (sizes) {
             if (!n.img) { sizes.push(null); return sizes }
-            var href = document.querySelector('#sm-map-' + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
-            return M.decodeImage(href, 0).then(function (img) {
-              sizes.push({ uri: href, w: img.naturalWidth, h: img.naturalHeight })
+            var href = document.querySelector('#sm-map-' + P + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return Promise.all([M.decodeImage(href, 0), M.toDataUri(href)]).then(function (r) {
+              sizes.push({ uri: r[1], w: r[0].naturalWidth, h: r[0].naturalHeight })
               return sizes
             })
           })
@@ -728,8 +761,8 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
         })
       }
 
-      M.wireButton(document.querySelector('[data-sm-mural]'), function () { return buildMuralPayload(viewShowing()) }, 'Sitemap — paste into Mural')
-    })()
+      M.wireButton(root.querySelector('[data-sm-mural]'), function () { return buildMuralPayload(viewShowing()) }, 'Sitemap — paste into Mural')
+    })
   </script>
 </body>
 </html>
@@ -738,12 +771,19 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
 
 ;(async () => {
   const needsImages = activeViews.some(function (v) { return v !== 'diagram' })
-  const images = !needsImages ? {} : REUSE_HTML ? reuseImages() : await buildImages()
   const svgs = {}
-  activeViews.forEach(function (v) { svgs[v] = renderSvg(v, v === 'diagram' ? {} : images) })
   const muralModels = {}
-  activeViews.forEach(function (v) { muralModels[v] = muralModel(v, v === 'diagram' ? {} : images) })
+  for (const m of SECTIONS) {
+    model = m
+    const images = !needsImages ? {} : REUSE_HTML ? reuseImages() : await buildImages()
+    svgs[m.prefix] = {}
+    muralModels[m.prefix] = {}
+    activeViews.forEach(function (v) { svgs[m.prefix][v] = renderSvg(v, v === 'diagram' ? {} : images) })
+    activeViews.forEach(function (v) { muralModels[m.prefix][v] = muralModel(v, v === 'diagram' ? {} : images) })
+  }
+  model = DOC
   const html = renderHtml(svgs, muralModels)
   fs.writeFileSync(OUT, html)
+  project.pruneImages(DOC, html)
   console.log('Wrote ' + path.relative(ROOT, OUT) + ' (' + Math.round(html.length / 1024) + ' KB) → ' + DOC_URL)
 })().catch(function (err) { console.error(err); process.exit(1) })

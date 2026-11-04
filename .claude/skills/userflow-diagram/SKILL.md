@@ -305,8 +305,9 @@ element. Spot-check one or two PNGs (Read them) to confirm the intended state.
 ```
 node <skill>/build-flow-diagram.js <scratchDir>/flow-capture.json
 ```
-Writes `<out>` (self-contained — screenshots embedded as data URIs) and
-prints `<url>`.
+Writes `<out>` and prints `<url>`. Screenshots are written as files to the
+`images` setting (default `app/assets/images/docs/<slug>/`, named by content
+so an unchanged screen keeps its file) and linked, never inlined.
 
 ### 5. Verify visually
 Screenshot the served doc and **read the image**: check arrows start at the
@@ -366,7 +367,8 @@ Mural pastes by reading `text/html` containing
 `<murally hiddenContent="mly://<base64 widget JSON>">`. Verified live:
 text widgets arrive editable, `startRefId`/`endRefId` bind arrows to widgets,
 and `PhotoWidget.photoURL` accepts **data URIs** and external URLs — so the
-button is fully self-contained. Screenshots are cut to the tile's shape
+button reads each screenshot file into a data URI and the paste is
+self-contained. Screenshots are cut to the tile's shape
 (Mural doesn't crop a PhotoWidget, so a full-length page would be squashed)
 and downscaled to 1280px wide at copy time to keep payloads sensible
 (~2–3MB per scenario). A heading above the screens carries the journey
@@ -394,8 +396,9 @@ Caveats:
 ## Notes & caveats
 
 - **PNG export is client-side, zero-dependency**: the inline SVG is serialised
-  and rasterised at up to 4× onto a canvas. It never taints because every
-  image is a data URI. Don't add html2canvas or CDN scripts. The export
+  and rasterised at up to 4× onto a canvas. Each screenshot file is read into
+  a data URI first (an SVG drawn as an image can't load files); they are
+  same-origin, so the canvas never taints. Don't add html2canvas or CDN scripts. The export
   automatically lowers its scale when a diagram would exceed the browser's
   ~32k px canvas side limit, so downloads degrade gracefully instead of
   failing — but split very long flows into more scenarios anyway for

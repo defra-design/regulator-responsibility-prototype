@@ -81,6 +81,7 @@ function check (ok, what) {
 
   const built = execFileSync('node', [path.join(SKILL, 'build-sitemap.js'), path.join(flowsDir, 'smoke-sitemap.sitemap.json'), shots], { cwd: KIT, encoding: 'utf8' })
   check(/\/public\/flows\/smoke-sitemap\.html/.test(built) && !/no screen for/.test(built), 'built app/assets/flows/smoke-sitemap.html with every screen found')
+  check(!/data:image\/png/.test(fs.readFileSync(path.join(flowsDir, 'smoke-sitemap.html'), 'utf8')), 'screenshots are files, not inlined')
 
   const { chromium } = createRequire(path.join(KIT, 'package.json'))('playwright')
   const browser = await chromium.launch()
@@ -108,7 +109,7 @@ function check (ok, what) {
       return {
         blank: j.muralId === '' && j.canvasLink === '' && j.widgets.every(function (w) { return w.owner === '' }),
         area: j.widgets[0].type === 'murally.widget.ClusterWidget',
-        photos: j.widgets.filter(function (w) { return /PhotoWidget$/.test(w.type) }).length,
+        photos: j.widgets.filter(function (w) { return /PhotoWidget$/.test(w.type) && /^data:image\//.test(w.properties.photoURL) }).length,
         arrows: arrows.length,
         attached: arrows.every(function (a) { return ids.has(a.properties.startRefId) && ids.has(a.properties.endRefId) })
       }

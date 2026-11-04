@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
  * build-flow-diagram.js — turn a captured userflow (flow-capture.json +
- * screenshots from capture-flow.js) into ONE self-contained HTML doc for the
- * prototype to serve: each scenario rendered as an inline SVG lane of screens with
+ * screenshots from capture-flow.js) into ONE HTML doc for the prototype to
+ * serve, with its screenshots written as files beside it (see project.js): each scenario rendered as an inline SVG lane of screens with
  * arrows drawn from the actual button on each screenshot to the next screen,
  * a label above every screen, and client-side "Download PNG" buttons (no
- * external libraries — the SVG is serialised and rasterised onto a canvas;
- * every image is a data URI so the canvas never taints).
+ * external libraries — the SVG is serialised and rasterised onto a canvas,
+ * reading each same-origin screenshot into a data URI first).
  *
  * Usage:
  *   node build-flow-diagram.js <shotsDir>/flow-capture.json [outHtml]
@@ -86,9 +86,8 @@ function wrap (text, fontSize, maxWidth, maxLines) {
   return lines
 }
 
-function dataUri (file) {
-  const buf = fs.readFileSync(path.join(shotsDir, file))
-  return 'data:image/png;base64,' + buf.toString('base64')
+function imageUrl (file) {
+  return project.saveImage(flow, fs.readFileSync(path.join(shotsDir, file)))
 }
 
 // ---- build one scenario SVG ----
@@ -181,7 +180,7 @@ function buildScenarioSvg (scenario, sIndex) {
     parts.push('<clipPath id="' + clipId + '"><rect x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + st._tileH + '"/></clipPath>')
     const href = st.capturedUrl || st.url
     if (href) parts.push('<a href="' + esc(project.safeHref(href)) + '" target="_blank" rel="noopener">')
-    parts.push('<image x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + ((st.shotH || st.pageH) * st._scale) + '" clip-path="url(#' + clipId + ')" preserveAspectRatio="xMidYMin meet" href="' + dataUri(st.image) + '"/>')
+    parts.push('<image x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + ((st.shotH || st.pageH) * st._scale) + '" clip-path="url(#' + clipId + ')" preserveAspectRatio="xMidYMin meet" href="' + imageUrl(st.image) + '"/>')
     if (href) parts.push('</a>')
     parts.push('<rect x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + st._tileH + '" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>')
     if (st._cropH < st.pageH) {
@@ -617,6 +616,8 @@ const htmlOut = html.replace('</body>', fpScript + '</body>')
 
 fs.mkdirSync(path.dirname(outHtml), { recursive: true })
 fs.writeFileSync(outHtml, htmlOut)
+// only for the doc itself: a build written elsewhere would prune the doc's images
+if (!process.argv[3]) project.pruneImages(flow, htmlOut)
 const relOut = path.relative(repoRoot, outHtml)
 const urlPath = project.urlFor(flow)
 console.log('Wrote ' + relOut + ' (' + Math.round(fs.statSync(outHtml).size / 1024) + ' KB)')

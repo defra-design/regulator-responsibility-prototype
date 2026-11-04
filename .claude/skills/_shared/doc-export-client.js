@@ -9,14 +9,16 @@
  *   mural.text / shape / photo / arrow — one Mural widget each
  *   mural.inArea(widgets, now)   — wrap them all in one Mural area
  *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
- *   mural.decodeImage / cropAndScale
+ *   mural.decodeImage / cropAndScale / toDataUri
  *   mural.wireButton(btn, buildHtml, plainText)
  */
 (function () {
   // ---- Download as PNG ----
   // Serialise with explicit scaled pixel dimensions so every browser
   // rasterises the SVG (and the screenshots inside it) at full resolution.
-  // Every image is a data URI, so the canvas never taints.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
   var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
   var MAX_AREA = 100e6 // and very large areas, depending on the browser
 
@@ -36,8 +38,15 @@
       clone.insertBefore(style, clone.firstChild)
     }
     var img = new Image()
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
-    return img.decode().then(function () {
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
       var canvas = document.createElement('canvas')
       canvas.width = cw
       canvas.height = ch
@@ -210,6 +219,20 @@
     return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
   }
 
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
   // Decoding several 2560px-wide retina screenshots at once can fail with
   // EncodingError under memory pressure — decode with a retry, and callers
   // process images one at a time rather than in parallel.
@@ -230,7 +253,7 @@
       var srcW = img.naturalWidth
       var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
       if (srcW <= maxW && srcH >= img.naturalHeight) {
-        return { uri: href, w: srcW, h: img.naturalHeight }
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
       }
       var w = Math.min(srcW, maxW)
       var h = Math.round(srcH * (w / srcW))
@@ -270,7 +293,7 @@
     downloadSvgAsPng: downloadSvgAsPng,
     mural: {
       setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
-      decodeImage: decodeImage, cropAndScale: cropAndScale, wireButton: wireButton
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
     }
   }
 })()

@@ -90,6 +90,9 @@ function check (ok, what) {
   const built = run('build-flow-diagram.js', [path.join(shots, 'flow-capture.json')])
   check(/\/public\/flows\/smoke-test\.html/.test(built) && fs.existsSync(path.join(flowsDir, 'smoke-test.html')),
     'built app/assets/flows/smoke-test.html, served at /public/flows/smoke-test.html')
+  const builtHtml = fs.readFileSync(path.join(flowsDir, 'smoke-test.html'), 'utf8')
+  check(!/data:image\/png/.test(builtHtml) && (builtHtml.match(/href="\/public\/images\/docs\/smoke-test\/[0-9a-f]{16}\.png"/g) || []).length === 4,
+    'screenshots are files in app/assets/images/docs/smoke-test, not inlined')
 
   const { chromium } = createRequire(path.join(KIT, 'package.json'))('playwright')
   const browser = await chromium.launch()
@@ -114,14 +117,14 @@ function check (ok, what) {
     return {
       blank: j.muralId === '' && j.canvasLink === '' && j.widgets.every(function (w) { return w.owner === '' }),
       area: j.widgets[0].type === 'murally.widget.ClusterWidget' && j.widgets.slice(1).every(function (w) { return w.properties.parentId === j.widgets[0].id }),
-      photos: j.widgets.filter(function (w) { return /PhotoWidget$/.test(w.type) }).length,
+      photos: j.widgets.filter(function (w) { return /PhotoWidget$/.test(w.type) && /^data:image\//.test(w.properties.photoURL) }).length,
       arrows: arrows.length,
       attached: arrows.every(function (a) { return ids.has(a.properties.startRefId) && ids.has(a.properties.endRefId) })
     }
   })
   check(mural.blank, 'Copy to Mural carries blank Mural IDs')
   check(mural.area, 'Copy to Mural puts everything inside one area')
-  check(mural.photos === 4 && mural.arrows === 3 && mural.attached, 'Copy to Mural has 4 screenshots and 3 attached arrows')
+  check(mural.photos === 4 && mural.arrows === 3 && mural.attached, 'Copy to Mural has 4 screenshots (as data URIs) and 3 attached arrows')
 
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-download-svg]')])
   check(/\.png$/.test(download.suggestedFilename()), 'Download as PNG gives a PNG')

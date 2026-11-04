@@ -813,8 +813,6 @@ const DOCS_SECTIONS = [
     key: ['allocation-roles-and-requirements', 'allocation', 'allocation-panel-design-options'],
     docs: [
       'allocation-sitemap',
-      'admin-user-allocation-sitemap',
-      'basic-user-allocation-sitemap',
       'v4-csoc-allocation-scenarios-and-gaps',
       'v4-csoc-allocation-build-readiness',
       'v4-allocation-lists-scenarios-and-gaps',
@@ -865,7 +863,9 @@ const DOCS_RENAMED = {
   'registration-list-filters': 'list-filters#option-2-0',
   'regulator-checklist-small-direct-registrants': 'regulator-checklist-direct-registrants#small-direct-registrants',
   'csoc-list-sorting': 'ITERATION_1_REQUIREMENTS#list-sorting',
-  'direct-registrants-workflow': 'problem-statement-supporting-regulators#direct-registrants-capability-map'
+  'direct-registrants-workflow': 'problem-statement-supporting-regulators#direct-registrants-capability-map',
+  'admin-user-allocation-sitemap': 'allocation-sitemap#admin-user',
+  'basic-user-allocation-sitemap': 'allocation-sitemap#basic-user'
 };
 
 // doc filename -> section slug, for docs a section claims by name.

@@ -217,7 +217,9 @@ userflow-diagram, whose SKILL.md documents the Mural clipboard format.
 ## Notes
 - Geometry lives in the `VIEWS` constant in `build-sitemap.js`. Tiles are 260px
   wide, cropped to the top 1000 CSS px of a 1280px-wide page.
-- Every image is embedded as a data URI, downscaled to twice the tile width,
-  so a 35-page map with two image views comes to about 6–7MB.
+- Every tile is written as a PNG file, downscaled to twice the tile width, to
+  the `images` setting (default `app/assets/images/docs/<slug>/`, named by
+  content so an unchanged screen keeps its file) and linked from the page —
+  never inlined. A rebuild removes the tiles the page no longer links.
 - Needs `playwright` in the project, loaded from there wherever the skill is
   installed. Run the script from the project root.

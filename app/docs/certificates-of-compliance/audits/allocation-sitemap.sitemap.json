@@ -1,0 +1,489 @@
+{
+  "title": "Allocation: sitemap",
+  "description": "Every page and state the admin user and the basic user reach when allocating and working certificates and statements of compliance, first release.",
+  "slug": "allocation-sitemap",
+  "changes": [
+    "certificates-list-work-items-only"
+  ],
+  "links": [
+    {
+      "text": "User flows, screen by screen",
+      "href": "/docs/certificates-of-compliance/flows/allocation"
+    }
+  ],
+  "legend": {
+    "hub": "Where a task starts",
+    "page": "Page or state",
+    "decision": "Question or check"
+  },
+  "topic": "certificates-of-compliance",
+  "date": "2026-11-02",
+  "views": [
+    {
+      "id": "diagram",
+      "label": "Boxes"
+    },
+    {
+      "id": "shots",
+      "label": "Prototype screenshots",
+      "labelSuffix": ", shown as screenshots"
+    }
+  ],
+  "defaultView": "diagram",
+  "captures": [
+    "../flows/allocation.flow.json",
+    "allocation-sitemaps-extra.flow.json"
+  ],
+  "sections": [
+    {
+      "id": "admin-user",
+      "heading": "Admin user",
+      "title": "Admin user allocation: sitemap",
+      "intro": "{pageCount} pages and states the admin user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.",
+      "mapLabel": "Sitemap of the admin user allocation pages on the v4 certificates list",
+      "hub": {
+        "id": "list",
+        "title": "Unassigned",
+        "sub": "Direct producers",
+        "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
+        "shot": "Admin user|Assign submissions to basic users|a-list"
+      },
+      "bands": [
+        {
+          "id": "tabs",
+          "title": "Other tabs",
+          "nodes": [
+            {
+              "id": "team",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Assigned to team",
+              "sub": "Unassign only",
+              "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=team",
+              "shot": "Admin user|Unassign a submission|u-list"
+            },
+            {
+              "id": "mine",
+              "type": "page",
+              "col": 1,
+              "row": 0,
+              "title": "Assigned to me",
+              "sub": "Unassign only",
+              "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=mine",
+              "shot": "Admin|Assigned to me|mine"
+            },
+            {
+              "id": "completed",
+              "type": "page",
+              "col": 2,
+              "row": 0,
+              "title": "Completed",
+              "sub": "Read-only",
+              "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=completed",
+              "shot": "Admin|Completed|completed"
+            },
+            {
+              "id": "cs",
+              "type": "page",
+              "col": 3,
+              "row": 0,
+              "title": "Compliance schemes",
+              "sub": "The same four tabs",
+              "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&view=first-release&tab=unassigned",
+              "shot": "Admin|Compliance schemes|cs"
+            }
+          ],
+          "edges": []
+        },
+        {
+          "id": "assign",
+          "title": "Assign submissions",
+          "nodes": [
+            {
+              "id": "counts",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Set how many each basic user gets",
+              "sub": "Bulk assign, step 1",
+              "shot": "Admin user|Assign submissions to basic users|a-counts"
+            },
+            {
+              "id": "review",
+              "type": "decision",
+              "col": 1,
+              "row": 0,
+              "title": "Check the split",
+              "sub": "Bulk assign, step 2",
+              "shot": "Admin user|Assign submissions to basic users|a-review"
+            },
+            {
+              "id": "assigned",
+              "type": "page",
+              "col": 2,
+              "row": 0,
+              "title": "Assigned to team",
+              "sub": "Banner: submissions assigned",
+              "shot": "Admin user|Assign submissions to basic users|a-done"
+            },
+            {
+              "id": "counts-err",
+              "type": "page",
+              "col": 0,
+              "row": 1,
+              "title": "Error: too many",
+              "sub": "Entered numbers kept",
+              "shot": "Admin|Bulk assign errors|b-err"
+            }
+          ],
+          "edges": [
+            {
+              "from": "counts",
+              "to": "review",
+              "label": "Continue"
+            },
+            {
+              "from": "review",
+              "to": "assigned",
+              "label": "Confirm"
+            },
+            {
+              "from": "review",
+              "to": "counts",
+              "label": "Change",
+              "route": "under"
+            },
+            {
+              "from": "counts",
+              "to": "counts-err",
+              "label": "Continue",
+              "route": "down"
+            }
+          ]
+        },
+        {
+          "id": "self",
+          "title": "Assign to me",
+          "nodes": [
+            {
+              "id": "self-done",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Unassigned",
+              "sub": "Banner: assigned to you",
+              "shot": "Admin user|Assign a submission to yourself|s-done"
+            }
+          ],
+          "edges": []
+        },
+        {
+          "id": "unassign",
+          "title": "Unassign from Assigned to team or Assigned to me",
+          "nodes": [
+            {
+              "id": "un-done",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Assigned to team",
+              "sub": "Banner: submission unassigned",
+              "shot": "Admin user|Unassign a submission|u-done"
+            }
+          ],
+          "edges": []
+        },
+        {
+          "id": "errors",
+          "title": "Nothing selected",
+          "nodes": [
+            {
+              "id": "e-assign",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Error: assign",
+              "sub": "Select a submission to assign to a basic user",
+              "shot": "Admin user|Assign with nothing selected|e-error"
+            },
+            {
+              "id": "e-me",
+              "type": "page",
+              "col": 1,
+              "row": 0,
+              "title": "Error: assign to me",
+              "sub": "Select a submission to assign to you",
+              "shot": "Admin|Assign to me with nothing selected|me-err"
+            },
+            {
+              "id": "e-un",
+              "type": "page",
+              "col": 2,
+              "row": 0,
+              "title": "Error: unassign",
+              "sub": "Select a submission to unassign",
+              "shot": "Admin|Unassign with nothing selected|ue-err"
+            }
+          ],
+          "edges": []
+        },
+        {
+          "id": "search",
+          "title": "Search",
+          "nodes": [
+            {
+              "id": "results",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Search results",
+              "sub": "Assigned to, no actions",
+              "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned&mvp-coc-search=Covestro",
+              "shot": "Admin user|Find a submission|f-results"
+            },
+            {
+              "id": "details",
+              "type": "page",
+              "col": 1,
+              "row": 0,
+              "title": "Submission details",
+              "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+              "shot": "Admin user|Find a submission|f-details"
+            },
+            {
+              "id": "search-err",
+              "type": "page",
+              "col": 0,
+              "row": 1,
+              "title": "Error: nothing entered",
+              "shot": "Admin|Search with nothing entered|se-err"
+            }
+          ],
+          "edges": [
+            {
+              "from": "results",
+              "to": "details",
+              "label": "Organisation name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-user",
+      "heading": "Basic user",
+      "title": "Basic user allocation: sitemap",
+      "intro": "{pageCount} pages and states the basic user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.",
+      "mapLabel": "Sitemap of the basic user allocation pages on the v4 certificates list",
+      "hub": {
+        "id": "list",
+        "title": "To action",
+        "sub": "Their own work only",
+        "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+        "shot": "Basic user|Work an assigned submission|w-list"
+      },
+      "bands": [
+        {
+          "id": "tabs",
+          "title": "Other tabs",
+          "nodes": [
+            {
+              "id": "completed",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Completed",
+              "sub": "What they accepted or cancelled",
+              "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+              "shot": "Basic|Completed|b-completed"
+            },
+            {
+              "id": "cs",
+              "type": "page",
+              "col": 1,
+              "row": 0,
+              "title": "Compliance schemes",
+              "sub": "Regulation 43 column",
+              "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme",
+              "shot": "Basic|Compliance schemes|b-cs"
+            }
+          ],
+          "edges": []
+        },
+        {
+          "id": "note",
+          "title": "Add a case note",
+          "nodes": [
+            {
+              "id": "details",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Submission details",
+              "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
+              "shot": "Basic user|Work an assigned submission|w-details"
+            },
+            {
+              "id": "noted",
+              "type": "page",
+              "col": 1,
+              "row": 0,
+              "title": "Case note added",
+              "shot": "Basic user|Work an assigned submission|w-noted"
+            },
+            {
+              "id": "note-err",
+              "type": "page",
+              "col": 1,
+              "row": 1,
+              "title": "Error: empty note",
+              "shot": "Basic|Empty case note|cn-err"
+            }
+          ],
+          "edges": [
+            {
+              "from": "details",
+              "to": "noted",
+              "label": "Add note"
+            },
+            {
+              "from": "details",
+              "to": "note-err",
+              "label": "Add note"
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "title": "Accept a certificate",
+          "nodes": [
+            {
+              "id": "a-details",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Submission details",
+              "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060",
+              "shot": "Basic|Accept a certificate|ac-details"
+            },
+            {
+              "id": "a-confirm",
+              "type": "decision",
+              "col": 1,
+              "row": 0,
+              "title": "Accept certificate",
+              "shot": "Basic|Accept a certificate|ac-confirm"
+            },
+            {
+              "id": "a-done",
+              "type": "page",
+              "col": 2,
+              "row": 0,
+              "title": "Certificate accepted",
+              "sub": "Moves to Completed",
+              "shot": "Basic|Accept a certificate|ac-done"
+            },
+            {
+              "id": "a-err",
+              "type": "page",
+              "col": 1,
+              "row": 1,
+              "title": "Error: no answer",
+              "shot": "Basic|Accept a certificate|ac-err"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a-details",
+              "to": "a-confirm",
+              "label": "Accept certificate"
+            },
+            {
+              "from": "a-confirm",
+              "to": "a-done",
+              "label": "Continue"
+            },
+            {
+              "from": "a-confirm",
+              "to": "a-err",
+              "label": "Continue",
+              "route": "down"
+            }
+          ]
+        },
+        {
+          "id": "cancel",
+          "title": "Cancel a certificate",
+          "nodes": [
+            {
+              "id": "c-details",
+              "type": "page",
+              "col": 0,
+              "row": 0,
+              "title": "Submission details",
+              "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900132",
+              "shot": "Basic user|Cancel a certificate|x-details"
+            },
+            {
+              "id": "c-reason",
+              "type": "decision",
+              "col": 1,
+              "row": 0,
+              "title": "Reason for cancelling",
+              "shot": "Basic user|Cancel a certificate|x-reason"
+            },
+            {
+              "id": "c-check",
+              "type": "decision",
+              "col": 2,
+              "row": 0,
+              "title": "Check and send",
+              "shot": "Basic user|Cancel a certificate|x-check"
+            },
+            {
+              "id": "c-done",
+              "type": "page",
+              "col": 3,
+              "row": 0,
+              "title": "Certificate cancelled",
+              "sub": "Moves to Completed",
+              "shot": "Basic user|Cancel a certificate|x-done"
+            },
+            {
+              "id": "c-err",
+              "type": "page",
+              "col": 1,
+              "row": 1,
+              "title": "Error: no reason",
+              "shot": "Basic|Cancel with no reason|cr-err"
+            }
+          ],
+          "edges": [
+            {
+              "from": "c-details",
+              "to": "c-reason",
+              "label": "Cancel certificate"
+            },
+            {
+              "from": "c-reason",
+              "to": "c-check",
+              "label": "Continue"
+            },
+            {
+              "from": "c-check",
+              "to": "c-done",
+              "label": "Confirm"
+            },
+            {
+              "from": "c-reason",
+              "to": "c-err",
+              "label": "Continue",
+              "route": "down"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,10 @@ const DEFAULTS = {
   hostedPrototype: null, // the address of a prototype hosted online, to allow capturing it
   out: 'app/assets/flows/{slug}.html', // where a built diagram is written
   url: '/public/flows/{slug}.html', // where the prototype serves it
+  // Screenshots are written as files here and linked from the page, never
+  // inlined, so a rebuild only adds the screens that changed to git
+  images: 'app/assets/images/docs/{slug}',
+  imagesUrl: '/public/images/docs/{slug}',
   serviceName: 'Userflow diagrams', // header of the diagram page
   homeHref: '/',
   homeLabel: 'Prototype',
@@ -63,7 +67,29 @@ function safeHref (u) {
   return /^(https?:\/\/|\/(?!\/)|#|\.{1,2}\/)/i.test(s) || /^[\w-]+(\.html)?([?#].*)?$/.test(s) ? s : '#'
 }
 
+// Write a screenshot into the doc's image folder, named by its content so an
+// unchanged screen keeps its file, and return the URL the page links it by.
+const IMAGE_NAME = /^[0-9a-f]{16}\.png$/
+function saveImage (flow, buf) {
+  const dir = path.join(root, fill(config.images, flow))
+  const name = require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 16) + '.png'
+  fs.mkdirSync(dir, { recursive: true })
+  if (!fs.existsSync(path.join(dir, name))) fs.writeFileSync(path.join(dir, name), buf)
+  return fill(config.imagesUrl, flow) + '/' + name
+}
+// Remove the content-named screenshots the doc no longer links (other files
+// in the folder are left alone).
+function pruneImages (flow, html) {
+  const dir = path.join(root, fill(config.images, flow))
+  if (!fs.existsSync(dir)) return
+  fs.readdirSync(dir).forEach(function (f) {
+    if (IMAGE_NAME.test(f) && !html.includes('/' + f)) fs.unlinkSync(path.join(dir, f))
+  })
+}
+
 module.exports = {
+  saveImage: saveImage,
+  pruneImages: pruneImages,
   root: root,
   config: config,
   safeHref: safeHref,

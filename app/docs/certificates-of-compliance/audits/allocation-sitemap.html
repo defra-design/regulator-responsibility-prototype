@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Allocation: sitemap</title>
+  <meta name="description" content="Every page and state the admin user and the basic user reach when allocating and working certificates and statements of compliance, first release.">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-11-02">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .sm-bleed { width: 100vw; margin-left: calc(50% - 50vw); padding: 0 30px; box-sizing: border-box; }
+    .sm-scroll { overflow-x: auto; border: 1px solid #b1b4b6; background: #ffffff; margin-bottom: 10px; }
+    .sm-scroll svg { display: block; }
+    .sm-band { font: 700 19px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
+    .sm-title { font: 700 15px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
+    .sm-title--inv { fill: #ffffff; }
+    .sm-title--good { fill: #005a30; }
+    .sm-sub { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #505a5f; }
+    .sm-sub--inv { fill: #ffffff; }
+    .sm-elabel { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
+    .sm-link:hover rect:first-of-type, .sm-link:focus rect:first-of-type { stroke: #0b0c0c; stroke-width: 3; }
+    .sm-link--tile:hover rect, .sm-link--tile:focus rect { stroke: #0b0c0c; stroke-width: 3; }
+    .sm-link--tile:hover text:first-of-type, .sm-link--tile:focus text:first-of-type { text-decoration: underline; }
+    .sm-link:focus { outline: none; }
+    .sm-scroll a, .sm-scroll a text { text-decoration: none !important; }
+    .sm-link:focus rect:first-of-type { fill: #ffdd00; }
+    .sm-link--tile:focus rect { fill: none; }
+
+    .sm-controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 40px; margin-bottom: 10px; }
+    .sm-controls .govuk-form-group { margin-bottom: 0; }
+    .sm-legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 16px; }
+    .sm-legend li { display: flex; align-items: center; gap: 8px; }
+    .sm-key { display: inline-block; width: 34px; height: 20px; box-sizing: border-box; background: #fff; }
+    .sm-key--hub { border: 3px solid #1d70b8; }
+    .sm-key--page { border: 1.5px solid #0b0c0c; }
+    .sm-key--decision { border: 1.5px solid #0b0c0c; border-left: 6px solid #f47738; }
+    .sm-key--outcome { border: 1.5px solid #00703c; background: #cce2d8; border-radius: 10px; }
+    .sm-key--external { border: 1.5px dashed #505a5f; }
+
+    table.govuk-table { font-size: 16px; }
+    table.govuk-table td, table.govuk-table th { vertical-align: top; }
+    .doc-scroll { overflow-x: auto; }
+
+    @media print {
+      body > header, body > footer, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .sm-controls .govuk-form-group, .sm-download, .sm-mural { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Allocation: sitemap</h1>
+      <p class="govuk-body"><a class="govuk-link" href="/docs/certificates-of-compliance/flows/allocation">User flows, screen by screen</a></p>
+
+      <section id="admin-user" class="sm-bleed" data-sm-section="admin-user-">
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">Admin user</h2>
+      <p class="govuk-body">16 pages and states the admin user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.</p>
+        <div class="sm-controls">
+          <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
+              <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-admin-user-diagram" name="sm-view-admin-user" type="radio" value="diagram" checked>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-admin-user-diagram">Boxes</label>
+                </div>
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-admin-user-shots" name="sm-view-admin-user" type="radio" value="shots">
+                  <label class="govuk-label govuk-radios__label" for="sm-view-admin-user-shots">Prototype screenshots</label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+          <ul class="sm-legend">
+            <li><span class="sm-key sm-key--hub"></span>Where a task starts</li>
+            <li><span class="sm-key sm-key--page"></span>Page or state</li>
+            <li><span class="sm-key sm-key--decision"></span>Question or check</li>
+          </ul>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="allocation-sitemap-admin-user">Download as PNG</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
+        </div>
+        <div class="sm-scroll" id="sm-map-admin-user-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1320" viewBox="0 0 1720 1320" role="img" aria-labelledby="sm-title-admin-user-diagram"><title id="sm-title-admin-user-diagram">Sitemap of the admin user allocation pages on the v4 certificates list</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
+<rect x="376" y="20" width="1334" height="146" rx="6" fill="#f3f2f1"/>
+<text x="394" y="52" class="sm-band">Other tabs</text>
+<rect x="376" y="196" width="1334" height="288" rx="6" fill="#f3f2f1"/>
+<text x="394" y="228" class="sm-band">Assign submissions</text>
+<rect x="376" y="514" width="1334" height="146" rx="6" fill="#f3f2f1"/>
+<text x="394" y="546" class="sm-band">Assign to me</text>
+<rect x="376" y="690" width="1334" height="146" rx="6" fill="#f3f2f1"/>
+<text x="394" y="722" class="sm-band">Unassign from Assigned to team or Assigned to me</text>
+<rect x="376" y="866" width="1334" height="146" rx="6" fill="#f3f2f1"/>
+<text x="394" y="898" class="sm-band">Nothing selected</text>
+<rect x="376" y="1042" width="1334" height="258" rx="6" fill="#f3f2f1"/>
+<text x="394" y="1074" class="sm-band">Search</text>
+<path d="M230,660 C315,660 315,118 398,118" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,660 C315,660 315,294 398,294" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,660 C315,660 315,612 398,612" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,660 C315,660 315,788 398,788" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,660 C315,660 315,964 398,964" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,660 C315,660 315,1140 398,1140" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,294 C656,294 656,294 758,294" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,294 C1016,294 1016,294 1118,294" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M860,334 L860,462 Q860,470 868,470 L492,470 Q500,470 500,462 L500,336" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M500,334 L500,364" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,1140 C656,1140 656,1140 758,1140" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned" class="sm-link"><title>Unassigned</title><rect x="30" y="620" width="200" height="80" rx="4" fill="#1d70b8" stroke="#1d70b8" stroke-width="2"/><text x="48" y="655.5" class="sm-title sm-title--inv">Unassigned</text><text x="48" y="673.5" class="sm-sub sm-sub--inv">Direct producers</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=team" class="sm-link"><title>Assigned to team</title><rect x="400" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="113.5" class="sm-title">Assigned to team</text><text x="418" y="131.5" class="sm-sub">Unassign only</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=mine" class="sm-link"><title>Assigned to me</title><rect x="760" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="113.5" class="sm-title">Assigned to me</text><text x="778" y="131.5" class="sm-sub">Unassign only</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=completed" class="sm-link"><title>Completed</title><rect x="1120" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="113.5" class="sm-title">Completed</text><text x="1138" y="131.5" class="sm-sub">Read-only</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;view=first-release&amp;tab=unassigned" class="sm-link"><title>Compliance schemes</title><rect x="1480" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="113.5" class="sm-title">Compliance schemes</text><text x="1498" y="131.5" class="sm-sub">The same four tabs</text></a>
+<rect x="400" y="254" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="281" class="sm-title">Set how many each</text><text x="418" y="298" class="sm-title">basic user gets</text><text x="418" y="316" class="sm-sub">Bulk assign, step 1</text>
+<rect x="760" y="254" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="760" y="254" width="6" height="80" fill="#f47738"/><text x="778" y="289.5" class="sm-title">Check the split</text><text x="778" y="307.5" class="sm-sub">Bulk assign, step 2</text>
+<rect x="1120" y="254" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="289.5" class="sm-title">Assigned to team</text><text x="1138" y="307.5" class="sm-sub">Banner: submissions assigned</text>
+<rect x="400" y="366" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="401.5" class="sm-title">Error: too many</text><text x="418" y="419.5" class="sm-sub">Entered numbers kept</text>
+<rect x="400" y="572" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="607.5" class="sm-title">Unassigned</text><text x="418" y="625.5" class="sm-sub">Banner: assigned to you</text>
+<rect x="400" y="748" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="776.5" class="sm-title">Assigned to team</text><text x="418" y="794.5" class="sm-sub">Banner: submission</text><text x="418" y="808.5" class="sm-sub">unassigned</text>
+<rect x="400" y="924" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="952.5" class="sm-title">Error: assign</text><text x="418" y="970.5" class="sm-sub">Select a submission to</text><text x="418" y="984.5" class="sm-sub">assign to a basic user</text>
+<rect x="760" y="924" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="952.5" class="sm-title">Error: assign to me</text><text x="778" y="970.5" class="sm-sub">Select a submission to</text><text x="778" y="984.5" class="sm-sub">assign to you</text>
+<rect x="1120" y="924" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="952.5" class="sm-title">Error: unassign</text><text x="1138" y="970.5" class="sm-sub">Select a submission to</text><text x="1138" y="984.5" class="sm-sub">unassign</text>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned&amp;mvp-coc-search=Covestro" class="sm-link"><title>Search results</title><rect x="400" y="1100" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="1135.5" class="sm-title">Search results</text><text x="418" y="1153.5" class="sm-sub">Assigned to, no actions</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032" class="sm-link"><title>Submission details</title><rect x="760" y="1100" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="1144.5" class="sm-title">Submission details</text></a>
+<rect x="400" y="1212" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="1248" class="sm-title">Error: nothing</text><text x="418" y="1265" class="sm-title">entered</text>
+<rect x="647.4" y="283" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="298" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1010.6" y="283" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="298" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="654.8" y="459" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="680" y="474" class="sm-elabel" text-anchor="middle">Change</text>
+<rect x="512" y="339" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="543.6" y="354" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="618.6" y="1129" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="1144" class="sm-elabel" text-anchor="middle">Organisation name</text>
+</svg>
+        </div>
+        <script type="application/json" data-mural-model="admin-user-diagram">{"title":"Admin user allocation: sitemap","viewLabel":"Boxes","tiles":false,"left":30,"top":20,"bands":[{"title":"Other tabs","x":394,"y":30},{"title":"Assign submissions","x":394,"y":206},{"title":"Assign to me","x":394,"y":524},{"title":"Unassign from Assigned to team or Assigned to me","x":394,"y":700},{"title":"Nothing selected","x":394,"y":876},{"title":"Search","x":394,"y":1052}],"nodes":[{"uid":"hub","type":"index","title":"Unassigned","sub":"Direct producers","labelY":620,"img":false,"note":"","x":30,"y":620,"w":200,"h":80},{"uid":"0:team","type":"page","title":"Assigned to team","sub":"Unassign only","labelY":78,"img":false,"note":"","x":400,"y":78,"w":200,"h":80},{"uid":"0:mine","type":"page","title":"Assigned to me","sub":"Unassign only","labelY":78,"img":false,"note":"","x":760,"y":78,"w":200,"h":80},{"uid":"0:completed","type":"page","title":"Completed","sub":"Read-only","labelY":78,"img":false,"note":"","x":1120,"y":78,"w":200,"h":80},{"uid":"0:cs","type":"page","title":"Compliance schemes","sub":"The same four tabs","labelY":78,"img":false,"note":"","x":1480,"y":78,"w":200,"h":80},{"uid":"1:counts","type":"page","title":"Set how many each basic user gets","sub":"Bulk assign, step 1","labelY":254,"img":false,"note":"","x":400,"y":254,"w":200,"h":80},{"uid":"1:review","type":"decision","title":"Check the split","sub":"Bulk assign, step 2","labelY":254,"img":false,"note":"","x":760,"y":254,"w":200,"h":80},{"uid":"1:assigned","type":"page","title":"Assigned to team","sub":"Banner: submissions assigned","labelY":254,"img":false,"note":"","x":1120,"y":254,"w":200,"h":80},{"uid":"1:counts-err","type":"page","title":"Error: too many","sub":"Entered numbers kept","labelY":366,"img":false,"note":"","x":400,"y":366,"w":200,"h":80},{"uid":"2:self-done","type":"page","title":"Unassigned","sub":"Banner: assigned to you","labelY":572,"img":false,"note":"","x":400,"y":572,"w":200,"h":80},{"uid":"3:un-done","type":"page","title":"Assigned to team","sub":"Banner: submission unassigned","labelY":748,"img":false,"note":"","x":400,"y":748,"w":200,"h":80},{"uid":"4:e-assign","type":"page","title":"Error: assign","sub":"Select a submission to assign to a basic user","labelY":924,"img":false,"note":"","x":400,"y":924,"w":200,"h":80},{"uid":"4:e-me","type":"page","title":"Error: assign to me","sub":"Select a submission to assign to you","labelY":924,"img":false,"note":"","x":760,"y":924,"w":200,"h":80},{"uid":"4:e-un","type":"page","title":"Error: unassign","sub":"Select a submission to unassign","labelY":924,"img":false,"note":"","x":1120,"y":924,"w":200,"h":80},{"uid":"5:results","type":"page","title":"Search results","sub":"Assigned to, no actions","labelY":1100,"img":false,"note":"","x":400,"y":1100,"w":200,"h":80},{"uid":"5:details","type":"page","title":"Submission details","sub":"","labelY":1100,"img":false,"note":"","x":760,"y":1100,"w":200,"h":80},{"uid":"5:search-err","type":"page","title":"Error: nothing entered","sub":"","labelY":1212,"img":false,"note":"","x":400,"y":1212,"w":200,"h":80}],"arrows":[{"from":"hub","to":"0:team","label":"","dashed":false,"points":[{"x":400,"y":118},{"x":315,"y":118},{"x":315,"y":660},{"x":230,"y":660}]},{"from":"hub","to":"1:counts","label":"","dashed":false,"points":[{"x":400,"y":294},{"x":315,"y":294},{"x":315,"y":660},{"x":230,"y":660}]},{"from":"1:counts","to":"1:review","label":"Continue","dashed":false,"points":[{"x":760,"y":294},{"x":680,"y":294},{"x":680,"y":294},{"x":600,"y":294}]},{"from":"1:review","to":"1:assigned","label":"Confirm","dashed":false,"points":[{"x":1120,"y":294},{"x":1040,"y":294},{"x":1040,"y":294},{"x":960,"y":294}]},{"from":"1:review","to":"1:counts","label":"Change","dashed":false,"points":[{"x":500,"y":334},{"x":500,"y":470},{"x":860,"y":470},{"x":860,"y":334}]},{"from":"1:counts","to":"1:counts-err","label":"Continue","dashed":false,"points":[{"x":500,"y":366},{"x":500,"y":350},{"x":500,"y":350},{"x":500,"y":334}]},{"from":"hub","to":"2:self-done","label":"","dashed":false,"points":[{"x":400,"y":612},{"x":315,"y":612},{"x":315,"y":660},{"x":230,"y":660}]},{"from":"hub","to":"3:un-done","label":"","dashed":false,"points":[{"x":400,"y":788},{"x":315,"y":788},{"x":315,"y":660},{"x":230,"y":660}]},{"from":"hub","to":"4:e-assign","label":"","dashed":false,"points":[{"x":400,"y":964},{"x":315,"y":964},{"x":315,"y":660},{"x":230,"y":660}]},{"from":"hub","to":"5:results","label":"","dashed":false,"points":[{"x":400,"y":1140},{"x":315,"y":1140},{"x":315,"y":660},{"x":230,"y":660}]},{"from":"5:results","to":"5:details","label":"Organisation name","dashed":false,"points":[{"x":760,"y":1140},{"x":680,"y":1140},{"x":680,"y":1140},{"x":600,"y":1140}]}]}</script>
+        <div class="sm-scroll" id="sm-map-admin-user-shots" hidden>
+<svg xmlns="http://www.w3.org/2000/svg" width="1990" height="2824" viewBox="0 0 1990 2824" role="img" aria-labelledby="sm-title-admin-user-shots"><title id="sm-title-admin-user-shots">Sitemap of the admin user allocation pages on the v4 certificates list, shown as screenshots</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
+<rect x="436" y="20" width="1544" height="331" rx="6" fill="#f3f2f1"/>
+<text x="454" y="52" class="sm-band">Other tabs</text>
+<rect x="436" y="381" width="1544" height="670" rx="6" fill="#f3f2f1"/>
+<text x="454" y="413" class="sm-band">Assign submissions</text>
+<rect x="436" y="1081" width="1544" height="331" rx="6" fill="#f3f2f1"/>
+<text x="454" y="1113" class="sm-band">Assign to me</text>
+<rect x="436" y="1442" width="1544" height="331" rx="6" fill="#f3f2f1"/>
+<text x="454" y="1474" class="sm-band">Unassign from Assigned to team or Assigned to me</text>
+<rect x="436" y="1803" width="1544" height="331" rx="6" fill="#f3f2f1"/>
+<text x="454" y="1835" class="sm-band">Nothing selected</text>
+<rect x="436" y="2164" width="1544" height="640" rx="6" fill="#f3f2f1"/>
+<text x="454" y="2196" class="sm-band">Search</text>
+<path d="M290,1412 C375,1412 375,210.5 458,210.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1412 C375,1412 375,571.5 458,571.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1412 C375,1412 375,1271.5 458,1271.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1412 C375,1412 375,1632.5 458,1632.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1412 C375,1412 375,1993.5 458,1993.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1412 C375,1412 375,2354.5 458,2354.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,571.5 C776,571.5 776,571.5 868,571.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,571.5 C1186,571.5 1186,571.5 1278,571.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1000,704 L1000,1029 Q1000,1037 1008,1037 L582,1037 Q590,1037 590,1029 L590,706" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M590,704 L590,746" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,2354.5 C776,2354.5 776,2354.5 868,2354.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned" class="sm-link sm-link--tile"><title>Unassigned</title><text x="30" y="1295.5" class="sm-title">Unassigned</text><image x="30" y="1305.5" width="260" height="203" preserveAspectRatio="none" data-node="hub" href="/public/images/docs/allocation-sitemap/0d997dbdc2cc50b2.png"/><rect x="30" y="1480.5" width="260" height="28" fill="url(#fade)"/><rect x="30" y="1305.5" width="260" height="203" fill="none" stroke="#1d70b8" stroke-width="3"/><text x="30" y="1523.5" class="sm-sub">Direct producers</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=team" class="sm-link sm-link--tile"><title>Assigned to team</title><text x="460" y="94" class="sm-title">Assigned to team</text><image x="460" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:team" href="/public/images/docs/allocation-sitemap/77be688f546a5d1a.png"/><rect x="460" y="279" width="260" height="28" fill="url(#fade)"/><rect x="460" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="322" class="sm-sub">Unassign only</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=mine" class="sm-link sm-link--tile"><title>Assigned to me</title><text x="870" y="94" class="sm-title">Assigned to me</text><image x="870" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:mine" href="/public/images/docs/allocation-sitemap/794df3d4a6f82eab.png"/><rect x="870" y="279" width="260" height="28" fill="url(#fade)"/><rect x="870" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="870" y="322" class="sm-sub">Unassign only</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=completed" class="sm-link sm-link--tile"><title>Completed</title><text x="1280" y="94" class="sm-title">Completed</text><image x="1280" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:completed" href="/public/images/docs/allocation-sitemap/59ccc51fef218abf.png"/><rect x="1280" y="279" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="1280" y="322" class="sm-sub">Read-only</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;view=first-release&amp;tab=unassigned" class="sm-link sm-link--tile"><title>Compliance schemes</title><text x="1690" y="94" class="sm-title">Compliance schemes</text><image x="1690" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:cs" href="/public/images/docs/allocation-sitemap/f2c138c4d37c3473.png"/><rect x="1690" y="279" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="1690" y="322" class="sm-sub">The same four tabs</text></a>
+<text x="460" y="455" class="sm-title">Set how many each basic user gets</text><image x="460" y="465" width="260" height="203" preserveAspectRatio="none" data-node="1:counts" href="/public/images/docs/allocation-sitemap/27baa76e5e846a4e.png"/><rect x="460" y="640" width="260" height="28" fill="url(#fade)"/><rect x="460" y="465" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="683" class="sm-sub">Bulk assign, step 1</text>
+<text x="870" y="455" class="sm-title">Check the split</text><image x="870" y="465" width="260" height="184" preserveAspectRatio="none" data-node="1:review" href="/public/images/docs/allocation-sitemap/591c7f74e0db4ad6.png"/><rect x="870" y="465" width="260" height="184" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="870" y="465" width="6" height="184" fill="#f47738"/><text x="870" y="664" class="sm-sub">Bulk assign, step 2</text>
+<text x="1280" y="455" class="sm-title">Assigned to team</text><image x="1280" y="465" width="260" height="203" preserveAspectRatio="none" data-node="1:assigned" href="/public/images/docs/allocation-sitemap/65ca5e821e25813c.png"/><rect x="1280" y="640" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="465" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="1280" y="683" class="sm-sub">Banner: submissions assigned</text>
+<text x="460" y="764" class="sm-title">Error: too many</text><image x="460" y="774" width="260" height="203" preserveAspectRatio="none" data-node="1:counts-err" href="/public/images/docs/allocation-sitemap/7acaaaebda61c252.png"/><rect x="460" y="949" width="260" height="28" fill="url(#fade)"/><rect x="460" y="774" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="992" class="sm-sub">Entered numbers kept</text>
+<text x="460" y="1155" class="sm-title">Unassigned</text><image x="460" y="1165" width="260" height="203" preserveAspectRatio="none" data-node="2:self-done" href="/public/images/docs/allocation-sitemap/0c2ffb9c88e730b3.png"/><rect x="460" y="1340" width="260" height="28" fill="url(#fade)"/><rect x="460" y="1165" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="1383" class="sm-sub">Banner: assigned to you</text>
+<text x="460" y="1516" class="sm-title">Assigned to team</text><image x="460" y="1526" width="260" height="203" preserveAspectRatio="none" data-node="3:un-done" href="/public/images/docs/allocation-sitemap/dbe8d519b0f004eb.png"/><rect x="460" y="1701" width="260" height="28" fill="url(#fade)"/><rect x="460" y="1526" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="1744" class="sm-sub">Banner: submission unassigned</text>
+<text x="460" y="1877" class="sm-title">Error: assign</text><image x="460" y="1887" width="260" height="203" preserveAspectRatio="none" data-node="4:e-assign" href="/public/images/docs/allocation-sitemap/90ff6c750be52b2a.png"/><rect x="460" y="2062" width="260" height="28" fill="url(#fade)"/><rect x="460" y="1887" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="2105" class="sm-sub">Select a submission to assign to a basic</text><text x="460" y="2119" class="sm-sub">user</text>
+<text x="870" y="1877" class="sm-title">Error: assign to me</text><image x="870" y="1887" width="260" height="203" preserveAspectRatio="none" data-node="4:e-me" href="/public/images/docs/allocation-sitemap/a6af99ca84006295.png"/><rect x="870" y="2062" width="260" height="28" fill="url(#fade)"/><rect x="870" y="1887" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="870" y="2105" class="sm-sub">Select a submission to assign to you</text>
+<text x="1280" y="1877" class="sm-title">Error: unassign</text><image x="1280" y="1887" width="260" height="203" preserveAspectRatio="none" data-node="4:e-un" href="/public/images/docs/allocation-sitemap/d70fc15f9158080e.png"/><rect x="1280" y="2062" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="1887" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="1280" y="2105" class="sm-sub">Select a submission to unassign</text>
+<a href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned&amp;mvp-coc-search=Covestro" class="sm-link sm-link--tile"><title>Search results</title><text x="460" y="2238" class="sm-title">Search results</text><image x="460" y="2248" width="260" height="203" preserveAspectRatio="none" data-node="5:results" href="/public/images/docs/allocation-sitemap/5718f542631e36e0.png"/><rect x="460" y="2423" width="260" height="28" fill="url(#fade)"/><rect x="460" y="2248" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="2466" class="sm-sub">Assigned to, no actions</text></a>
+<a href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032" class="sm-link sm-link--tile"><title>Submission details</title><text x="870" y="2238" class="sm-title">Submission details</text><image x="870" y="2248" width="260" height="203" preserveAspectRatio="none" data-node="5:details" href="/public/images/docs/allocation-sitemap/7a89031edf6fd8fa.png"/><rect x="870" y="2423" width="260" height="28" fill="url(#fade)"/><rect x="870" y="2248" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="460" y="2547" class="sm-title">Error: nothing entered</text><image x="460" y="2557" width="260" height="203" preserveAspectRatio="none" data-node="5:search-err" href="/public/images/docs/allocation-sitemap/10b9af673079c553.png"/><rect x="460" y="2732" width="260" height="28" fill="url(#fade)"/><rect x="460" y="2557" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="762.4" y="560.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="575.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1175.6" y="560.5" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="575.5" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="769.8" y="1026" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="795" y="1041" class="sm-elabel" text-anchor="middle">Change</text>
+<rect x="602" y="715" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="633.6" y="730" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="733.6" y="2343.5" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="2358.5" class="sm-elabel" text-anchor="middle">Organisation name</text>
+</svg>
+        </div>
+        <script type="application/json" data-mural-model="admin-user-shots">{"title":"Admin user allocation: sitemap","viewLabel":"Prototype screenshots","tiles":true,"left":30,"top":20,"bands":[{"title":"Other tabs","x":454,"y":30},{"title":"Assign submissions","x":454,"y":391},{"title":"Assign to me","x":454,"y":1091},{"title":"Unassign from Assigned to team or Assigned to me","x":454,"y":1452},{"title":"Nothing selected","x":454,"y":1813},{"title":"Search","x":454,"y":2174}],"nodes":[{"uid":"hub","type":"index","title":"Unassigned","sub":"Direct producers","labelY":1279.5,"img":true,"note":"","x":30,"y":1305.5,"w":260,"h":203},{"uid":"0:team","type":"page","title":"Assigned to team","sub":"Unassign only","labelY":78,"img":true,"note":"","x":460,"y":104,"w":260,"h":203},{"uid":"0:mine","type":"page","title":"Assigned to me","sub":"Unassign only","labelY":78,"img":true,"note":"","x":870,"y":104,"w":260,"h":203},{"uid":"0:completed","type":"page","title":"Completed","sub":"Read-only","labelY":78,"img":true,"note":"","x":1280,"y":104,"w":260,"h":203},{"uid":"0:cs","type":"page","title":"Compliance schemes","sub":"The same four tabs","labelY":78,"img":true,"note":"","x":1690,"y":104,"w":260,"h":203},{"uid":"1:counts","type":"page","title":"Set how many each basic user gets","sub":"Bulk assign, step 1","labelY":439,"img":true,"note":"","x":460,"y":465,"w":260,"h":203},{"uid":"1:review","type":"decision","title":"Check the split","sub":"Bulk assign, step 2","labelY":439,"img":true,"note":"","x":870,"y":465,"w":260,"h":184},{"uid":"1:assigned","type":"page","title":"Assigned to team","sub":"Banner: submissions assigned","labelY":439,"img":true,"note":"","x":1280,"y":465,"w":260,"h":203},{"uid":"1:counts-err","type":"page","title":"Error: too many","sub":"Entered numbers kept","labelY":748,"img":true,"note":"","x":460,"y":774,"w":260,"h":203},{"uid":"2:self-done","type":"page","title":"Unassigned","sub":"Banner: assigned to you","labelY":1139,"img":true,"note":"","x":460,"y":1165,"w":260,"h":203},{"uid":"3:un-done","type":"page","title":"Assigned to team","sub":"Banner: submission unassigned","labelY":1500,"img":true,"note":"","x":460,"y":1526,"w":260,"h":203},{"uid":"4:e-assign","type":"page","title":"Error: assign","sub":"Select a submission to assign to a basic user","labelY":1861,"img":true,"note":"","x":460,"y":1887,"w":260,"h":203},{"uid":"4:e-me","type":"page","title":"Error: assign to me","sub":"Select a submission to assign to you","labelY":1861,"img":true,"note":"","x":870,"y":1887,"w":260,"h":203},{"uid":"4:e-un","type":"page","title":"Error: unassign","sub":"Select a submission to unassign","labelY":1861,"img":true,"note":"","x":1280,"y":1887,"w":260,"h":203},{"uid":"5:results","type":"page","title":"Search results","sub":"Assigned to, no actions","labelY":2222,"img":true,"note":"","x":460,"y":2248,"w":260,"h":203},{"uid":"5:details","type":"page","title":"Submission details","sub":"","labelY":2222,"img":true,"note":"","x":870,"y":2248,"w":260,"h":203},{"uid":"5:search-err","type":"page","title":"Error: nothing entered","sub":"","labelY":2531,"img":true,"note":"","x":460,"y":2557,"w":260,"h":203}],"arrows":[{"from":"hub","to":"0:team","label":"","dashed":false,"points":[{"x":460,"y":205.5},{"x":375,"y":205.5},{"x":375,"y":1407},{"x":290,"y":1407}]},{"from":"hub","to":"1:counts","label":"","dashed":false,"points":[{"x":460,"y":566.5},{"x":375,"y":566.5},{"x":375,"y":1407},{"x":290,"y":1407}]},{"from":"1:counts","to":"1:review","label":"Continue","dashed":false,"points":[{"x":870,"y":557},{"x":795,"y":557},{"x":795,"y":566.5},{"x":720,"y":566.5}]},{"from":"1:review","to":"1:assigned","label":"Confirm","dashed":false,"points":[{"x":1280,"y":566.5},{"x":1205,"y":566.5},{"x":1205,"y":557},{"x":1130,"y":557}]},{"from":"1:review","to":"1:counts","label":"Change","dashed":false,"points":[{"x":590,"y":668},{"x":590,"y":1037},{"x":1000,"y":1037},{"x":1000,"y":649}]},{"from":"1:counts","to":"1:counts-err","label":"Continue","dashed":false,"points":[{"x":590,"y":774},{"x":590,"y":721},{"x":590,"y":721},{"x":590,"y":668}]},{"from":"hub","to":"2:self-done","label":"","dashed":false,"points":[{"x":460,"y":1266.5},{"x":375,"y":1266.5},{"x":375,"y":1407},{"x":290,"y":1407}]},{"from":"hub","to":"3:un-done","label":"","dashed":false,"points":[{"x":460,"y":1627.5},{"x":375,"y":1627.5},{"x":375,"y":1407},{"x":290,"y":1407}]},{"from":"hub","to":"4:e-assign","label":"","dashed":false,"points":[{"x":460,"y":1988.5},{"x":375,"y":1988.5},{"x":375,"y":1407},{"x":290,"y":1407}]},{"from":"hub","to":"5:results","label":"","dashed":false,"points":[{"x":460,"y":2349.5},{"x":375,"y":2349.5},{"x":375,"y":1407},{"x":290,"y":1407}]},{"from":"5:results","to":"5:details","label":"Organisation name","dashed":false,"points":[{"x":870,"y":2349.5},{"x":795,"y":2349.5},{"x":795,"y":2349.5},{"x":720,"y":2349.5}]}]}</script>
+
+      </section>
+
+      <section id="basic-user" class="sm-bleed" data-sm-section="basic-user-">
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">Basic user</h2>
+      <p class="govuk-body">14 pages and states the basic user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.</p>
+        <div class="sm-controls">
+          <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
+              <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-basic-user-diagram" name="sm-view-basic-user" type="radio" value="diagram" checked>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-basic-user-diagram">Boxes</label>
+                </div>
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-basic-user-shots" name="sm-view-basic-user" type="radio" value="shots">
+                  <label class="govuk-label govuk-radios__label" for="sm-view-basic-user-shots">Prototype screenshots</label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+          <ul class="sm-legend">
+            <li><span class="sm-key sm-key--hub"></span>Where a task starts</li>
+            <li><span class="sm-key sm-key--page"></span>Page or state</li>
+            <li><span class="sm-key sm-key--decision"></span>Question or check</li>
+          </ul>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="allocation-sitemap-basic-user">Download as PNG</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
+        </div>
+        <div class="sm-scroll" id="sm-map-basic-user-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1050" viewBox="0 0 1720 1050" role="img" aria-labelledby="sm-title-basic-user-diagram"><title id="sm-title-basic-user-diagram">Sitemap of the basic user allocation pages on the v4 certificates list</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
+<rect x="376" y="20" width="1334" height="146" rx="6" fill="#f3f2f1"/>
+<text x="394" y="52" class="sm-band">Other tabs</text>
+<rect x="376" y="196" width="1334" height="258" rx="6" fill="#f3f2f1"/>
+<text x="394" y="228" class="sm-band">Add a case note</text>
+<rect x="376" y="484" width="1334" height="258" rx="6" fill="#f3f2f1"/>
+<text x="394" y="516" class="sm-band">Accept a certificate</text>
+<rect x="376" y="772" width="1334" height="258" rx="6" fill="#f3f2f1"/>
+<text x="394" y="804" class="sm-band">Cancel a certificate</text>
+<path d="M230,525 C315,525 315,118 398,118" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,525 C315,525 315,294 398,294" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,525 C315,525 315,582 398,582" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,525 C315,525 315,870 398,870" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,294 C656,294 656,294 758,294" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,294 C656,294 656,406 758,406" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,582 C656,582 656,582 758,582" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,582 C1016,582 1016,582 1118,582" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M860,622 L860,652" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,870 C656,870 656,870 758,870" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,870 C1016,870 1016,870 1118,870" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,870 C1376,870 1376,870 1478,870" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M860,910 L860,940" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<a href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer" class="sm-link"><title>To action</title><rect x="30" y="485" width="200" height="80" rx="4" fill="#1d70b8" stroke="#1d70b8" stroke-width="2"/><text x="48" y="520.5" class="sm-title sm-title--inv">To action</text><text x="48" y="538.5" class="sm-sub sm-sub--inv">Their own work only</text></a>
+<a href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer" class="sm-link"><title>Completed</title><rect x="400" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="106.5" class="sm-title">Completed</text><text x="418" y="124.5" class="sm-sub">What they accepted or</text><text x="418" y="138.5" class="sm-sub">cancelled</text></a>
+<a href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme" class="sm-link"><title>Compliance schemes</title><rect x="760" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="113.5" class="sm-title">Compliance schemes</text><text x="778" y="131.5" class="sm-sub">Regulation 43 column</text></a>
+<a href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128" class="sm-link"><title>Submission details</title><rect x="400" y="254" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="298.5" class="sm-title">Submission details</text></a>
+<rect x="760" y="254" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="298.5" class="sm-title">Case note added</text>
+<rect x="760" y="366" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="410.5" class="sm-title">Error: empty note</text>
+<a href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060" class="sm-link"><title>Submission details</title><rect x="400" y="542" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="586.5" class="sm-title">Submission details</text></a>
+<rect x="760" y="542" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="760" y="542" width="6" height="80" fill="#f47738"/><text x="778" y="586.5" class="sm-title">Accept certificate</text>
+<rect x="1120" y="542" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="577.5" class="sm-title">Certificate accepted</text><text x="1138" y="595.5" class="sm-sub">Moves to Completed</text>
+<rect x="760" y="654" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="698.5" class="sm-title">Error: no answer</text>
+<a href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900132" class="sm-link"><title>Submission details</title><rect x="400" y="830" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="418" y="874.5" class="sm-title">Submission details</text></a>
+<rect x="760" y="830" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="760" y="830" width="6" height="80" fill="#f47738"/><text x="778" y="866" class="sm-title">Reason for</text><text x="778" y="883" class="sm-title">cancelling</text>
+<rect x="1120" y="830" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1120" y="830" width="6" height="80" fill="#f47738"/><text x="1138" y="874.5" class="sm-title">Check and send</text>
+<rect x="1480" y="830" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="857" class="sm-title">Certificate</text><text x="1498" y="874" class="sm-title">cancelled</text><text x="1498" y="892" class="sm-sub">Moves to Completed</text>
+<rect x="760" y="942" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="986.5" class="sm-title">Error: no reason</text>
+<rect x="647.4" y="283" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="298" class="sm-elabel" text-anchor="middle">Add note</text>
+<rect x="684.8" y="395" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="716.4" y="410" class="sm-elabel" text-anchor="middle">Add note</text>
+<rect x="615.4" y="571" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="586" class="sm-elabel" text-anchor="middle">Accept certificate</text>
+<rect x="1007.4" y="571" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="586" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="872" y="627" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="903.6" y="642" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="615.4" y="859" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="874" class="sm-elabel" text-anchor="middle">Cancel certificate</text>
+<rect x="1007.4" y="859" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="874" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1370.6" y="859" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="874" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="872" y="915" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="903.6" y="930" class="sm-elabel" text-anchor="middle">Continue</text>
+</svg>
+        </div>
+        <script type="application/json" data-mural-model="basic-user-diagram">{"title":"Basic user allocation: sitemap","viewLabel":"Boxes","tiles":false,"left":30,"top":20,"bands":[{"title":"Other tabs","x":394,"y":30},{"title":"Add a case note","x":394,"y":206},{"title":"Accept a certificate","x":394,"y":494},{"title":"Cancel a certificate","x":394,"y":782}],"nodes":[{"uid":"hub","type":"index","title":"To action","sub":"Their own work only","labelY":485,"img":false,"note":"","x":30,"y":485,"w":200,"h":80},{"uid":"0:completed","type":"page","title":"Completed","sub":"What they accepted or cancelled","labelY":78,"img":false,"note":"","x":400,"y":78,"w":200,"h":80},{"uid":"0:cs","type":"page","title":"Compliance schemes","sub":"Regulation 43 column","labelY":78,"img":false,"note":"","x":760,"y":78,"w":200,"h":80},{"uid":"1:details","type":"page","title":"Submission details","sub":"","labelY":254,"img":false,"note":"","x":400,"y":254,"w":200,"h":80},{"uid":"1:noted","type":"page","title":"Case note added","sub":"","labelY":254,"img":false,"note":"","x":760,"y":254,"w":200,"h":80},{"uid":"1:note-err","type":"page","title":"Error: empty note","sub":"","labelY":366,"img":false,"note":"","x":760,"y":366,"w":200,"h":80},{"uid":"2:a-details","type":"page","title":"Submission details","sub":"","labelY":542,"img":false,"note":"","x":400,"y":542,"w":200,"h":80},{"uid":"2:a-confirm","type":"decision","title":"Accept certificate","sub":"","labelY":542,"img":false,"note":"","x":760,"y":542,"w":200,"h":80},{"uid":"2:a-done","type":"page","title":"Certificate accepted","sub":"Moves to Completed","labelY":542,"img":false,"note":"","x":1120,"y":542,"w":200,"h":80},{"uid":"2:a-err","type":"page","title":"Error: no answer","sub":"","labelY":654,"img":false,"note":"","x":760,"y":654,"w":200,"h":80},{"uid":"3:c-details","type":"page","title":"Submission details","sub":"","labelY":830,"img":false,"note":"","x":400,"y":830,"w":200,"h":80},{"uid":"3:c-reason","type":"decision","title":"Reason for cancelling","sub":"","labelY":830,"img":false,"note":"","x":760,"y":830,"w":200,"h":80},{"uid":"3:c-check","type":"decision","title":"Check and send","sub":"","labelY":830,"img":false,"note":"","x":1120,"y":830,"w":200,"h":80},{"uid":"3:c-done","type":"page","title":"Certificate cancelled","sub":"Moves to Completed","labelY":830,"img":false,"note":"","x":1480,"y":830,"w":200,"h":80},{"uid":"3:c-err","type":"page","title":"Error: no reason","sub":"","labelY":942,"img":false,"note":"","x":760,"y":942,"w":200,"h":80}],"arrows":[{"from":"hub","to":"0:completed","label":"","dashed":false,"points":[{"x":400,"y":118},{"x":315,"y":118},{"x":315,"y":525},{"x":230,"y":525}]},{"from":"hub","to":"1:details","label":"","dashed":false,"points":[{"x":400,"y":294},{"x":315,"y":294},{"x":315,"y":525},{"x":230,"y":525}]},{"from":"1:details","to":"1:noted","label":"Add note","dashed":false,"points":[{"x":760,"y":294},{"x":680,"y":294},{"x":680,"y":294},{"x":600,"y":294}]},{"from":"1:details","to":"1:note-err","label":"Add note","dashed":false,"points":[{"x":760,"y":406},{"x":680,"y":406},{"x":680,"y":294},{"x":600,"y":294}]},{"from":"hub","to":"2:a-details","label":"","dashed":false,"points":[{"x":400,"y":582},{"x":315,"y":582},{"x":315,"y":525},{"x":230,"y":525}]},{"from":"2:a-details","to":"2:a-confirm","label":"Accept certificate","dashed":false,"points":[{"x":760,"y":582},{"x":680,"y":582},{"x":680,"y":582},{"x":600,"y":582}]},{"from":"2:a-confirm","to":"2:a-done","label":"Continue","dashed":false,"points":[{"x":1120,"y":582},{"x":1040,"y":582},{"x":1040,"y":582},{"x":960,"y":582}]},{"from":"2:a-confirm","to":"2:a-err","label":"Continue","dashed":false,"points":[{"x":860,"y":654},{"x":860,"y":638},{"x":860,"y":638},{"x":860,"y":622}]},{"from":"hub","to":"3:c-details","label":"","dashed":false,"points":[{"x":400,"y":870},{"x":315,"y":870},{"x":315,"y":525},{"x":230,"y":525}]},{"from":"3:c-details","to":"3:c-reason","label":"Cancel certificate","dashed":false,"points":[{"x":760,"y":870},{"x":680,"y":870},{"x":680,"y":870},{"x":600,"y":870}]},{"from":"3:c-reason","to":"3:c-check","label":"Continue","dashed":false,"points":[{"x":1120,"y":870},{"x":1040,"y":870},{"x":1040,"y":870},{"x":960,"y":870}]},{"from":"3:c-check","to":"3:c-done","label":"Confirm","dashed":false,"points":[{"x":1480,"y":870},{"x":1400,"y":870},{"x":1400,"y":870},{"x":1320,"y":870}]},{"from":"3:c-reason","to":"3:c-err","label":"Continue","dashed":false,"points":[{"x":860,"y":942},{"x":860,"y":926},{"x":860,"y":926},{"x":860,"y":910}]}]}</script>
+        <div class="sm-scroll" id="sm-map-basic-user-shots" hidden>
+<svg xmlns="http://www.w3.org/2000/svg" width="1990" height="2381" viewBox="0 0 1990 2381" role="img" aria-labelledby="sm-title-basic-user-shots"><title id="sm-title-basic-user-shots">Sitemap of the basic user allocation pages on the v4 certificates list, shown as screenshots</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
+<rect x="436" y="20" width="1544" height="331" rx="6" fill="#f3f2f1"/>
+<text x="454" y="52" class="sm-band">Other tabs</text>
+<rect x="436" y="381" width="1544" height="640" rx="6" fill="#f3f2f1"/>
+<text x="454" y="413" class="sm-band">Add a case note</text>
+<rect x="436" y="1051" width="1544" height="640" rx="6" fill="#f3f2f1"/>
+<text x="454" y="1083" class="sm-band">Accept a certificate</text>
+<rect x="436" y="1721" width="1544" height="640" rx="6" fill="#f3f2f1"/>
+<text x="454" y="1753" class="sm-band">Cancel a certificate</text>
+<path d="M290,1190.5 C375,1190.5 375,210.5 458,210.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1190.5 C375,1190.5 375,571.5 458,571.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1190.5 C375,1190.5 375,1241.5 458,1241.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1190.5 C375,1190.5 375,1911.5 458,1911.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,571.5 C776,571.5 776,571.5 868,571.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,571.5 C776,571.5 776,880.5 868,880.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,1241.5 C776,1241.5 776,1241.5 868,1241.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,1241.5 C1186,1241.5 1186,1241.5 1278,1241.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1000,1374 L1000,1416" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,1911.5 C776,1911.5 776,1911.5 868,1911.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,1911.5 C1186,1911.5 1186,1911.5 1278,1911.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,1911.5 C1596,1911.5 1596,1911.5 1688,1911.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1000,2044 L1000,2086" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<a href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer" class="sm-link sm-link--tile"><title>To action</title><text x="30" y="1074" class="sm-title">To action</text><image x="30" y="1084" width="260" height="203" preserveAspectRatio="none" data-node="hub" href="/public/images/docs/allocation-sitemap/e52ff0597af80c31.png"/><rect x="30" y="1259" width="260" height="28" fill="url(#fade)"/><rect x="30" y="1084" width="260" height="203" fill="none" stroke="#1d70b8" stroke-width="3"/><text x="30" y="1302" class="sm-sub">Their own work only</text></a>
+<a href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer" class="sm-link sm-link--tile"><title>Completed</title><text x="460" y="94" class="sm-title">Completed</text><image x="460" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:completed" href="/public/images/docs/allocation-sitemap/155400663febe839.png"/><rect x="460" y="279" width="260" height="28" fill="url(#fade)"/><rect x="460" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="460" y="322" class="sm-sub">What they accepted or cancelled</text></a>
+<a href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme" class="sm-link sm-link--tile"><title>Compliance schemes</title><text x="870" y="94" class="sm-title">Compliance schemes</text><image x="870" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:cs" href="/public/images/docs/allocation-sitemap/300c4b9f256a3908.png"/><rect x="870" y="279" width="260" height="28" fill="url(#fade)"/><rect x="870" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="870" y="322" class="sm-sub">Regulation 43 column</text></a>
+<a href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128" class="sm-link sm-link--tile"><title>Submission details</title><text x="460" y="455" class="sm-title">Submission details</text><image x="460" y="465" width="260" height="203" preserveAspectRatio="none" data-node="1:details" href="/public/images/docs/allocation-sitemap/996c360629d344a2.png"/><rect x="460" y="640" width="260" height="28" fill="url(#fade)"/><rect x="460" y="465" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="870" y="455" class="sm-title">Case note added</text><image x="870" y="465" width="260" height="203" preserveAspectRatio="none" data-node="1:noted" href="/public/images/docs/allocation-sitemap/73f2e52b42a79220.png"/><rect x="870" y="640" width="260" height="28" fill="url(#fade)"/><rect x="870" y="465" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="870" y="764" class="sm-title">Error: empty note</text><image x="870" y="774" width="260" height="203" preserveAspectRatio="none" data-node="1:note-err" href="/public/images/docs/allocation-sitemap/743321c5b6dca7ac.png"/><rect x="870" y="949" width="260" height="28" fill="url(#fade)"/><rect x="870" y="774" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=107060" class="sm-link sm-link--tile"><title>Submission details</title><text x="460" y="1125" class="sm-title">Submission details</text><image x="460" y="1135" width="260" height="203" preserveAspectRatio="none" data-node="2:a-details" href="/public/images/docs/allocation-sitemap/b21131ae120d5056.png"/><rect x="460" y="1310" width="260" height="28" fill="url(#fade)"/><rect x="460" y="1135" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="870" y="1125" class="sm-title">Accept certificate</text><image x="870" y="1135" width="260" height="189" preserveAspectRatio="none" data-node="2:a-confirm" href="/public/images/docs/allocation-sitemap/e41621d9df230b73.png"/><rect x="870" y="1135" width="260" height="189" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="870" y="1135" width="6" height="189" fill="#f47738"/>
+<text x="1280" y="1125" class="sm-title">Certificate accepted</text><image x="1280" y="1135" width="260" height="203" preserveAspectRatio="none" data-node="2:a-done" href="/public/images/docs/allocation-sitemap/be3b1727e6979805.png"/><rect x="1280" y="1310" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="1135" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="1280" y="1353" class="sm-sub">Moves to Completed</text>
+<text x="870" y="1434" class="sm-title">Error: no answer</text><image x="870" y="1444" width="260" height="203" preserveAspectRatio="none" data-node="2:a-err" href="/public/images/docs/allocation-sitemap/de5193ff5a694490.png"/><rect x="870" y="1619" width="260" height="28" fill="url(#fade)"/><rect x="870" y="1444" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900132" class="sm-link sm-link--tile"><title>Submission details</title><text x="460" y="1795" class="sm-title">Submission details</text><image x="460" y="1805" width="260" height="203" preserveAspectRatio="none" data-node="3:c-details" href="/public/images/docs/allocation-sitemap/6197e47446b36920.png"/><rect x="460" y="1980" width="260" height="28" fill="url(#fade)"/><rect x="460" y="1805" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="870" y="1795" class="sm-title">Reason for cancelling</text><image x="870" y="1805" width="260" height="203" preserveAspectRatio="none" data-node="3:c-reason" href="/public/images/docs/allocation-sitemap/1af8d7517a724ebf.png"/><rect x="870" y="1980" width="260" height="28" fill="url(#fade)"/><rect x="870" y="1805" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="870" y="1805" width="6" height="203" fill="#f47738"/>
+<text x="1280" y="1795" class="sm-title">Check and send</text><image x="1280" y="1805" width="260" height="203" preserveAspectRatio="none" data-node="3:c-check" href="/public/images/docs/allocation-sitemap/0774f99c62c64620.png"/><rect x="1280" y="1980" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="1805" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1280" y="1805" width="6" height="203" fill="#f47738"/>
+<text x="1690" y="1795" class="sm-title">Certificate cancelled</text><image x="1690" y="1805" width="260" height="203" preserveAspectRatio="none" data-node="3:c-done" href="/public/images/docs/allocation-sitemap/9f210575266d0ccb.png"/><rect x="1690" y="1980" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="1805" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><text x="1690" y="2023" class="sm-sub">Moves to Completed</text>
+<text x="870" y="2104" class="sm-title">Error: no reason</text><image x="870" y="2114" width="260" height="203" preserveAspectRatio="none" data-node="3:c-err" href="/public/images/docs/allocation-sitemap/f0bea4974b741512.png"/><rect x="870" y="2289" width="260" height="28" fill="url(#fade)"/><rect x="870" y="2114" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="762.4" y="560.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="575.5" class="sm-elabel" text-anchor="middle">Add note</text>
+<rect x="794.8" y="869.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="826.4" y="884.5" class="sm-elabel" text-anchor="middle">Add note</text>
+<rect x="730.4" y="1230.5" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="1245.5" class="sm-elabel" text-anchor="middle">Accept certificate</text>
+<rect x="1172.4" y="1230.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="1245.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1012" y="1385" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1043.6" y="1400" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="730.4" y="1900.5" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="1915.5" class="sm-elabel" text-anchor="middle">Cancel certificate</text>
+<rect x="1172.4" y="1900.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="1915.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1585.6" y="1900.5" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="1915.5" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="1012" y="2055" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1043.6" y="2070" class="sm-elabel" text-anchor="middle">Continue</text>
+</svg>
+        </div>
+        <script type="application/json" data-mural-model="basic-user-shots">{"title":"Basic user allocation: sitemap","viewLabel":"Prototype screenshots","tiles":true,"left":30,"top":20,"bands":[{"title":"Other tabs","x":454,"y":30},{"title":"Add a case note","x":454,"y":391},{"title":"Accept a certificate","x":454,"y":1061},{"title":"Cancel a certificate","x":454,"y":1731}],"nodes":[{"uid":"hub","type":"index","title":"To action","sub":"Their own work only","labelY":1058,"img":true,"note":"","x":30,"y":1084,"w":260,"h":203},{"uid":"0:completed","type":"page","title":"Completed","sub":"What they accepted or cancelled","labelY":78,"img":true,"note":"","x":460,"y":104,"w":260,"h":203},{"uid":"0:cs","type":"page","title":"Compliance schemes","sub":"Regulation 43 column","labelY":78,"img":true,"note":"","x":870,"y":104,"w":260,"h":203},{"uid":"1:details","type":"page","title":"Submission details","sub":"","labelY":439,"img":true,"note":"","x":460,"y":465,"w":260,"h":203},{"uid":"1:noted","type":"page","title":"Case note added","sub":"","labelY":439,"img":true,"note":"","x":870,"y":465,"w":260,"h":203},{"uid":"1:note-err","type":"page","title":"Error: empty note","sub":"","labelY":748,"img":true,"note":"","x":870,"y":774,"w":260,"h":203},{"uid":"2:a-details","type":"page","title":"Submission details","sub":"","labelY":1109,"img":true,"note":"","x":460,"y":1135,"w":260,"h":203},{"uid":"2:a-confirm","type":"decision","title":"Accept certificate","sub":"","labelY":1109,"img":true,"note":"","x":870,"y":1135,"w":260,"h":189},{"uid":"2:a-done","type":"page","title":"Certificate accepted","sub":"Moves to Completed","labelY":1109,"img":true,"note":"","x":1280,"y":1135,"w":260,"h":203},{"uid":"2:a-err","type":"page","title":"Error: no answer","sub":"","labelY":1418,"img":true,"note":"","x":870,"y":1444,"w":260,"h":203},{"uid":"3:c-details","type":"page","title":"Submission details","sub":"","labelY":1779,"img":true,"note":"","x":460,"y":1805,"w":260,"h":203},{"uid":"3:c-reason","type":"decision","title":"Reason for cancelling","sub":"","labelY":1779,"img":true,"note":"","x":870,"y":1805,"w":260,"h":203},{"uid":"3:c-check","type":"decision","title":"Check and send","sub":"","labelY":1779,"img":true,"note":"","x":1280,"y":1805,"w":260,"h":203},{"uid":"3:c-done","type":"page","title":"Certificate cancelled","sub":"Moves to Completed","labelY":1779,"img":true,"note":"","x":1690,"y":1805,"w":260,"h":203},{"uid":"3:c-err","type":"page","title":"Error: no reason","sub":"","labelY":2088,"img":true,"note":"","x":870,"y":2114,"w":260,"h":203}],"arrows":[{"from":"hub","to":"0:completed","label":"","dashed":false,"points":[{"x":460,"y":205.5},{"x":375,"y":205.5},{"x":375,"y":1185.5},{"x":290,"y":1185.5}]},{"from":"hub","to":"1:details","label":"","dashed":false,"points":[{"x":460,"y":566.5},{"x":375,"y":566.5},{"x":375,"y":1185.5},{"x":290,"y":1185.5}]},{"from":"1:details","to":"1:noted","label":"Add note","dashed":false,"points":[{"x":870,"y":566.5},{"x":795,"y":566.5},{"x":795,"y":566.5},{"x":720,"y":566.5}]},{"from":"1:details","to":"1:note-err","label":"Add note","dashed":false,"points":[{"x":870,"y":875.5},{"x":795,"y":875.5},{"x":795,"y":566.5},{"x":720,"y":566.5}]},{"from":"hub","to":"2:a-details","label":"","dashed":false,"points":[{"x":460,"y":1236.5},{"x":375,"y":1236.5},{"x":375,"y":1185.5},{"x":290,"y":1185.5}]},{"from":"2:a-details","to":"2:a-confirm","label":"Accept certificate","dashed":false,"points":[{"x":870,"y":1229.5},{"x":795,"y":1229.5},{"x":795,"y":1236.5},{"x":720,"y":1236.5}]},{"from":"2:a-confirm","to":"2:a-done","label":"Continue","dashed":false,"points":[{"x":1280,"y":1236.5},{"x":1205,"y":1236.5},{"x":1205,"y":1229.5},{"x":1130,"y":1229.5}]},{"from":"2:a-confirm","to":"2:a-err","label":"Continue","dashed":false,"points":[{"x":1000,"y":1444},{"x":1000,"y":1384},{"x":1000,"y":1384},{"x":1000,"y":1324}]},{"from":"hub","to":"3:c-details","label":"","dashed":false,"points":[{"x":460,"y":1906.5},{"x":375,"y":1906.5},{"x":375,"y":1185.5},{"x":290,"y":1185.5}]},{"from":"3:c-details","to":"3:c-reason","label":"Cancel certificate","dashed":false,"points":[{"x":870,"y":1906.5},{"x":795,"y":1906.5},{"x":795,"y":1906.5},{"x":720,"y":1906.5}]},{"from":"3:c-reason","to":"3:c-check","label":"Continue","dashed":false,"points":[{"x":1280,"y":1906.5},{"x":1205,"y":1906.5},{"x":1205,"y":1906.5},{"x":1130,"y":1906.5}]},{"from":"3:c-check","to":"3:c-done","label":"Confirm","dashed":false,"points":[{"x":1690,"y":1906.5},{"x":1615,"y":1906.5},{"x":1615,"y":1906.5},{"x":1540,"y":1906.5}]},{"from":"3:c-reason","to":"3:c-err","label":"Continue","dashed":false,"points":[{"x":1000,"y":2114},{"x":1000,"y":2061},{"x":1000,"y":2061},{"x":1000,"y":2008}]}]}</script>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+/*
+ * doc-export-client.js — the browser side of "Download as PNG" and
+ * "Copy to Mural", shared by the diagram skills.
+ * Each builder inlines this file into the page it writes (the docs are
+ * self-contained), so a fix here reaches a doc the next time it is built.
+ *
+ * Exposes window.DocExport:
+ *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
+ *   mural.text / shape / photo / arrow — one Mural widget each
+ *   mural.inArea(widgets, now)   — wrap them all in one Mural area
+ *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
+ *   mural.decodeImage / cropAndScale / toDataUri
+ *   mural.wireButton(btn, buildHtml, plainText)
+ */
+(function () {
+  // ---- Download as PNG ----
+  // Serialise with explicit scaled pixel dimensions so every browser
+  // rasterises the SVG (and the screenshots inside it) at full resolution.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
+  var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+  var MAX_AREA = 100e6 // and very large areas, depending on the browser
+
+  function downloadSvgAsPng (svgEl, opts) {
+    var w = svgEl.viewBox.baseVal.width
+    var h = svgEl.viewBox.baseVal.height
+    var scale = Math.min(opts.maxScale || 2, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+    var cw = Math.round(w * scale)
+    var ch = Math.round(h * scale)
+    var clone = svgEl.cloneNode(true)
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    clone.setAttribute('width', cw)
+    clone.setAttribute('height', ch)
+    if (opts.css) {
+      var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+      style.textContent = opts.css
+      clone.insertBefore(style, clone.firstChild)
+    }
+    var img = new Image()
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
+      var canvas = document.createElement('canvas')
+      canvas.width = cw
+      canvas.height = ch
+      var ctx = canvas.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, cw, ch)
+      ctx.drawImage(img, 0, 0, cw, ch)
+      canvas.toBlob(function (blob) {
+        var a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = opts.filename
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+      }, 'image/png')
+    })
+  }
+
+  // ---- Copy to Mural ----
+  // Writes Mural's own clipboard format (reverse-engineered 9 Jul 2026 by
+  // copying a mixed selection out of Mural and inspecting the clipboard):
+  // text/html containing <murally hiddenContent="mly://<base64 widget JSON>">.
+  // Verified by pasting a synthesized payload into a live board: text
+  // widgets arrive editable, arrows arrive bound to their widgets via
+  // startRefId/endRefId, and PhotoWidgets render from data-URI photoURLs.
+  // The arrowHEAD renders at the START end, so startRefId = the target.
+  // Mural does not crop a PhotoWidget: send the image already cut to the
+  // frame's shape, or it is squashed to fit.
+  //
+  // Provenance a real Mural copy carries. Empty strings paste fine; a
+  // project sets its own with the `mural` setting, and a page can swap them
+  // with setIds(). (They are not secrets: muralId and canvasLink appear in
+  // every board URL.)
+  var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
+  var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
+  var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+
+  function setIds (ids) {
+    if ('owner' in ids) MURAL_OWNER = ids.owner
+    if ('muralId' in ids) MURAL_SOURCE_ID = ids.muralId
+    if ('canvasLink' in ids) MURAL_SOURCE_LINK = ids.canvasLink
+  }
+
+  function baseProps (now) {
+    return {
+      appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null
+    }
+  }
+
+  function esc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+
+  function widget (type, o, props) {
+    return {
+      height: o.h, id: o.id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+      stackingOrder: o.order, type: type, width: o.w, x: o.x, y: o.y, properties: props
+    }
+  }
+
+  // A text box. lines: [{ text, bold }], one <div> each. textType must be
+  // 'stickyNote' — only a live paste proves another value works.
+  function text (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
+    props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = '<html v="1">' + o.lines.map(function (l) {
+      return '<div>' + (l.bold ? '<b><span>' + esc(l.text) + '</span></b>' : '<span>' + esc(l.text) + '</span>') + '</div>'
+    }).join('') + '</html>'
+    props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
+    props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
+    return widget('murally.widget.TextWidget', o, props)
+  }
+
+  // An empty rectangle outline, as copied from a board (30 Sep 2026). Unlike
+  // an empty text box, Mural keeps the height it is given.
+  function shape (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = 'center'; props.fontSize = 24; props.color = ''
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = ''; props.htmlText = '<html v="1"><div><br></div></html>'
+    props.background = o.bg || 'rgba(255,255,255,0)'
+    props.shapeType = 'rectangle'; props.strokeSize = o.thick; props.strokeColor = o.border
+    props.strokeStyle = 'solid'; props.verticalAlign = 'middle'
+    return widget('murally.widget.ShapeWidget', o, props)
+  }
+
+  // A screenshot. image: { uri, w, h } — already cut to the frame's shape.
+  function photo (o) {
+    var props = baseProps(o.now)
+    props.aspectRatio = o.w / o.h
+    props.border = true; props.contentPrivate = false; props.footer = ''
+    props.link = null; props.mask = null
+    props.naturalHeight = o.image.h; props.naturalWidth = o.image.w
+    props.photoURL = o.image.uri
+    props.privateImage = false; props.scanning = false; props.showCaption = true
+    props.tags = []; props.thumbURL = ''
+    return widget('murally.widget.PhotoWidget', o, props)
+  }
+
+  // An arrow bound to two widgets. points: board px, TARGET end first, as
+  // Mural draws it. The caller lays out the orthogonal elbows. Solid
+  // arrowhead on the target, solid circle on the source; tip counts the tips.
+  // An unfixed bound arrow is re-routed by Mural around the widgets it joins;
+  // fixed keeps the elbows given, so it draws over them and stays bound
+  // (live paste test, 30 Sep 2026).
+  function arrow (o) {
+    var xs = o.points.map(function (p) { return p.x })
+    var ys = o.points.map(function (p) { return p.y })
+    var bx = Math.min.apply(null, xs); var by = Math.min.apply(null, ys)
+    var props = baseProps(o.now)
+    props.title = o.label || ''
+    props.arrowType = 2
+    props.startRefId = o.toId
+    props.endRefId = o.fromId
+    props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+    props.tip = 2
+    props.points = o.points.map(function (p) { return { x: p.x - bx, y: p.y - by } })
+    props.stackable = true
+    props.strategy = { fixed: !!o.fixed, type: 'orthogonal' }
+    props.strokeColor = o.color
+    props.strokeStyle = o.dashed ? 'dashed' : 'solid'
+    props.strokeWidth = 3
+    return widget('murally.widget.arrow', {
+      id: o.id, order: o.order, x: bx, y: by,
+      w: Math.max(1, Math.max.apply(null, xs) - bx), h: Math.max(1, Math.max.apply(null, ys) - by)
+    }, props)
+  }
+
+  // Put every widget inside one Mural area (a ClusterWidget), styled as a
+  // user set one up by hand: light grey, black border. Copied from a real
+  // area (28 Sep 2026): children carry parentId = the area's id. That copy
+  // had the area at 0,0, so it can't show whether children are placed on
+  // the board or relative to the area — the area goes at 0,0 here too, which
+  // makes both readings the same.
+  var AREA_PAD = 120
+
+  function inArea (widgets, now) {
+    var minX = Infinity; var minY = Infinity; var maxX = -Infinity; var maxY = -Infinity
+    widgets.forEach(function (w) {
+      minX = Math.min(minX, w.x); minY = Math.min(minY, w.y)
+      maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height)
+    })
+    var id = 'area-' + now
+    var dx = AREA_PAD - minX; var dy = AREA_PAD - minY
+    widgets.forEach(function (w) {
+      w.x += dx; w.y += dy
+      w.properties.parentId = id
+    })
+    var props = baseProps(now)
+    props.strokeColor = '#000000'; props.strokeWidth = 3; props.strokeStyle = 'solid'
+    props.background = '#f7f7f7'
+    props.showTitle = false; props.titleFontSize = 36; props.layout = 'free'; props.group = false
+    return [widget('murally.widget.ClusterWidget', {
+      id: id, order: 0, x: 0, y: 0, w: maxX - minX + AREA_PAD * 2, h: maxY - minY + AREA_PAD * 2
+    }, props)].concat(widgets)
+  }
+
+  function clipboardHtml (widgets) {
+    var payload = {
+      canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
+      muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
+    }
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+    return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
+  }
+
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
+  // Decoding several 2560px-wide retina screenshots at once can fail with
+  // EncodingError under memory pressure — decode with a retry, and callers
+  // process images one at a time rather than in parallel.
+  function decodeImage (href, attempt) {
+    var img = new Image()
+    img.src = href
+    return img.decode().then(function () { return img }).catch(function (err) {
+      if (attempt >= 2) throw err
+      return new Promise(function (resolve) { setTimeout(resolve, 400) })
+        .then(function () { return decodeImage(href, (attempt || 0) + 1) })
+    })
+  }
+
+  // Cut a screenshot to the frame's shape (from the top, as the SVG clip
+  // does) and downscale it to maxW for payload size.
+  function cropAndScale (href, frameW, frameH, maxW) {
+    return decodeImage(href, 0).then(function (img) {
+      var srcW = img.naturalWidth
+      var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
+      if (srcW <= maxW && srcH >= img.naturalHeight) {
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
+      }
+      var w = Math.min(srcW, maxW)
+      var h = Math.round(srcH * (w / srcW))
+      var c = document.createElement('canvas')
+      c.width = w; c.height = h
+      var ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(img, 0, 0, srcW, srcH, 0, 0, w, h)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0 // release canvas memory before the next image
+      return { uri: uri, w: w, h: h }
+    })
+  }
+
+  // buildHtml() returns a promise of the clipboard HTML (cache it there).
+  function wireButton (btn, buildHtml, plainText) {
+    var original = btn.textContent
+    btn.addEventListener('click', function () {
+      btn.textContent = 'Preparing…'
+      buildHtml().then(function (html) {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plainText], { type: 'text/plain' })
+        })])
+      }).then(function () {
+        btn.textContent = 'Copied — paste into Mural'
+        setTimeout(function () { btn.textContent = original }, 4000)
+      }).catch(function (err) {
+        btn.textContent = 'Copy failed — click again'
+        console.error('Copy to Mural failed:', err)
+        setTimeout(function () { btn.textContent = original }, 4000)
+      })
+    })
+  }
+
+  window.DocExport = {
+    downloadSvgAsPng: downloadSvgAsPng,
+    mural: {
+      setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
+    }
+  }
+})()
+
+  </script>
+  <script>
+    // One set of controls per map; a plain sitemap has one, with no prefix
+    ['admin-user-','basic-user-'].forEach(function (P) {
+      var root = document.querySelector('[data-sm-section="' + P + '"]')
+      var views = ['diagram', 'shots']
+      var radios = root.querySelectorAll('input[type="radio"]')
+      function show (view) {
+        views.forEach(function (v) { document.getElementById('sm-map-' + P + v).hidden = v !== view })
+        try { localStorage.setItem('sm-view-allocation-sitemap' + P, view) } catch (e) {}
+      }
+      var saved = null
+      try { saved = localStorage.getItem('sm-view-allocation-sitemap' + P) } catch (e) {}
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].addEventListener('change', function () { show(this.value) })
+        if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
+      }
+
+      function viewShowing () {
+        return views.filter(function (v) { return !document.getElementById('sm-map-' + P + v).hidden })[0] || views[0]
+      }
+
+      // Download as PNG: the view that is showing. Tiles are embedded at 2x,
+      // so a larger scale adds nothing.
+      var SVG_CSS = ".sm-band { font: 700 19px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; } .sm-title { font: 700 15px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; } .sm-title--inv { fill: #ffffff; } .sm-title--good { fill: #005a30; } .sm-sub { font: 400 12.5px \"GDS Transport\", arial, sans-serif; fill: #505a5f; } .sm-sub--inv { fill: #ffffff; } .sm-elabel { font: 400 12.5px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; }"
+      var btn = root.querySelector('[data-sm-download]')
+      btn.addEventListener('click', function () {
+        var view = viewShowing()
+        DocExport.downloadSvgAsPng(document.querySelector('#sm-map-' + P + view + ' svg'), {
+          filename: btn.getAttribute('data-filename') + '-' + view + '.png', maxScale: 2, css: SVG_CSS
+        })
+      })
+
+      // Copy to Mural: the view that is showing. The clipboard format and each
+      // widget's proven properties live in doc-export-client.js;
+      // this lays out the map.
+      var M = DocExport.mural
+      var MURAL_SCALE = 2 // SVG CSS px -> Mural board px; tiles are embedded at 2x
+      var MURAL_BOX = {
+        index: { bg: 'rgba(29,112,184,1)', border: '#1d70b8', thick: 2 },
+        hub: { bg: 'rgba(255,255,255,1)', border: '#1d70b8', thick: 6 },
+        page: { bg: 'rgba(255,255,255,1)', border: '#0b0c0c', thick: 2 },
+        decision: { bg: 'rgba(255,255,255,1)', border: '#f47738', thick: 4 },
+        outcome: { bg: 'rgba(204,226,216,1)', border: '#00703c', thick: 2 },
+        external: { bg: 'rgba(255,255,255,1)', border: '#505a5f', thick: 2 }
+      }
+      var muralCache = {}
+
+      function buildMuralPayload (view) {
+        if (muralCache[view]) return Promise.resolve(muralCache[view])
+        var model = JSON.parse(document.querySelector('script[data-mural-model="' + P + view + '"]').textContent)
+        var S = MURAL_SCALE
+        var now = Date.now()
+        var widgets = []
+        var ids = {}
+        var order = 100
+        function textWidget (id, x, y, w, h, lines, o) {
+          widgets.push(M.text({
+            id: id, now: now, order: order++, x: x, y: y, w: w, h: h, lines: lines,
+            size: o.size, align: o.align, bg: o.bg, border: o.border, thick: o.thick
+          }))
+        }
+
+        // One image at a time, to keep memory flat
+        return model.nodes.reduce(function (chain, n) {
+          return chain.then(function (sizes) {
+            if (!n.img) { sizes.push(null); return sizes }
+            var href = document.querySelector('#sm-map-' + P + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return Promise.all([M.decodeImage(href, 0), M.toDataUri(href)]).then(function (r) {
+              sizes.push({ uri: r[1], w: r[0].naturalWidth, h: r[0].naturalHeight })
+              return sizes
+            })
+          })
+        }, Promise.resolve([])).then(function (sizes) {
+          // Map title, then the view, above everything
+          textWidget('h-' + now, model.left * S, model.top * S - 260, 2400, 200,
+            [{ text: model.title, bold: true }, { text: model.viewLabel }], { size: 64 })
+          model.bands.forEach(function (b, i) {
+            textWidget('b' + i + '-' + now, b.x * S, b.y * S, 1600, 70, [{ text: b.title, bold: true }], { size: 40 })
+          })
+
+          model.nodes.forEach(function (n, i) {
+            var id = 'n' + i + '-' + now
+            ids[n.uid] = id
+            var x = n.x * S; var y = n.y * S; var w = n.w * S; var h = n.h * S
+            if (!model.tiles) {
+              var box = MURAL_BOX[n.type] || MURAL_BOX.page
+              var lines = [{ text: n.title, bold: true }]
+              if (n.sub) lines.push({ text: n.sub })
+              textWidget(id, x, y, w, h, lines, { size: 24, bg: box.bg, border: box.border, thick: box.thick, align: n.type === 'outcome' ? 'center' : 'left' })
+              return
+            }
+            textWidget('l' + i + '-' + now, x, n.labelY * S, w, (n.y - n.labelY) * S, [{ text: n.title, bold: true }], { size: 26 })
+            if (sizes[i]) {
+              widgets.push(M.photo({ id: id, now: now, order: order++, x: x, y: y, w: w, h: h, image: sizes[i] }))
+            } else {
+              textWidget(id, x, y, w, h, [{ text: n.note }], { size: 24, align: 'center', bg: 'rgba(243,242,241,1)', border: '#b1b4b6', thick: 2 })
+            }
+            if (n.sub) textWidget('s' + i + '-' + now, x, y + h + 8, w, 64, [{ text: n.sub }], { size: 20 })
+          })
+
+          model.arrows.forEach(function (a, i) {
+            widgets.push(M.arrow({
+              id: 'a' + i + '-' + now, now: now, order: 1000 + i,
+              points: a.points.map(function (p) { return { x: p.x * S, y: p.y * S } }),
+              fromId: ids[a.from], toId: ids[a.to], label: a.label, dashed: a.dashed,
+              color: a.dashed ? '#505a5f' : '#1d70b8'
+            }))
+          })
+
+          muralCache[view] = M.clipboardHtml(M.inArea(widgets, now))
+          return muralCache[view]
+        })
+      }
+
+      M.wireButton(root.querySelector('[data-sm-mural]'), function () { return buildMuralPayload(viewShowing()) }, 'Sitemap — paste into Mural')
+    })
+  </script>
+</body>
+</html>
