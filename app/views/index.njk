@@ -333,16 +333,6 @@
            and "concept" is an idea, shown muted and with nothing to click. #}
         {% set cdpOptions = [
           {
-            key: "option-1",
-            state: "concept",
-            status: "Not viable",
-            statusClass: "govuk-tag--red",
-            heading: "Option 1: lift and shift",
-            body: "Reproduces the current look with custom CSS and code. A non-starter: nothing in the Azure front end is portable, so we would rebuild every page regardless.",
-            links: [],
-            hideChanges: true
-          },
-          {
             key: "option-2-1",
             state: "current",
             status: "In progress",
@@ -419,25 +409,17 @@
               { text: "Registration list: do we need filters?", href: "/docs/cdp-across-journeys/design-options/list-filters#option-2-0", hint: "One-page note comparing the filter variants with tabs, sort and search, with a recommendation" }
             ],
             hideChanges: true
-          },
-          {
-            key: "option-3",
-            state: "concept",
-            status: "Not viable",
-            statusClass: "govuk-tag--red",
-            heading: "Option 3: transformation",
-            body: "Adds caseworking functionality, starting with allocation. Initial research and design are complete.",
-            links: []
           }
         ] %}
 
         {# Option 2.1's `context` was the certificates of compliance tab's
            Iteration 2 card, which now keeps only its exploration links. #}
 
-        {# The viable option first, then the ones ruled out. #}
+        {# The viable option first, then the archive: option 2, which 2.1
+           builds on. Options 1 and 3 were dropped from the page. #}
         {% set cdpSections = [
           { heading: "Viable option", viable: true },
-          { heading: "Not viable options", viable: false }
+          { heading: "Archive", viable: false }
         ] %}
 
         {% for section in cdpSections %}
