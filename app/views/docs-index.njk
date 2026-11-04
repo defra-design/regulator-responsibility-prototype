@@ -27,7 +27,7 @@
         {% for doc in docs %}
           {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
           {% set rows = (rows.push([
-            { html: docCell, classes: "govuk-!-width-one-third" },
+            { html: docCell, classes: "govuk-!-width-one-third govuk-body-s" },
             { text: doc.description, classes: "govuk-body-s" }
           ]), rows) %}
         {% endfor %}
@@ -43,7 +43,7 @@
 
       {% macro panel(title, description, docs) %}
         <h2 class="govuk-heading-m">{{ title }}</h2>
-        {% if description %}<p class="govuk-body govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
+        {% if description %}<p class="govuk-body-s govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
         {{ docTable(title, docs) }}
       {% endmacro %}
 
