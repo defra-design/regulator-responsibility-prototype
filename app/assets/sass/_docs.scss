@@ -213,8 +213,12 @@
 // Body text and tables across the docs library
 // -----------------------------------------------------------------------------
 // Docs are dense reference material, read by scanning rather than reading
-// through, so body text, lists and every table run at 16px instead of the 19px
-// GDS default. Lead paragraphs (govuk-body-l) and headings keep their size.
+// through, so all running text — body, lead paragraphs, lists and every table —
+// runs at 16px instead of the 19px GDS default. Headings keep their size.
+// A site-wide rule sizes every bare <p> at 19px, hence `p:not([class])`; a
+// <p> with a class of its own is a diagram label or caption and keeps its size. `.lead` to
+// `.quote` are lead and quote styles some docs define for
+// themselves; this outranks them (two classes against one).
 //
 // docs-chrome.js puts `docs-page` on the <body> of every artefact it serves, so
 // one rule reaches all of the self-contained HTML; the Markdown path is covered
@@ -222,13 +226,21 @@
 // not `defra-internal`, which the prototype's own pages wear as well.
 .docs-page {
 
+  p:not([class]),
   .govuk-body,
   .govuk-body-m,
+  .govuk-body-l,
   .govuk-list,
   .govuk-details__summary-text,
   .govuk-details__text,
   .govuk-inset-text,
-  .govuk-summary-list {
+  .govuk-summary-list,
+  .lead,
+  p.lede,
+  .key-statement p,
+  .gds-inset p,
+  .pb,
+  .quote {
     @include govuk-font-size($size: 16);
   }
 
@@ -248,6 +260,7 @@
   // A component example shows the real pattern at its real size, so text and
   // tables inside one keep the GDS default.
   .x-example {
+    p:not([class]),
     .govuk-body,
     .govuk-body-m,
     .govuk-list,
@@ -256,6 +269,10 @@
     .govuk-inset-text,
     .govuk-summary-list {
       @include govuk-font-size($size: 19);
+    }
+
+    .govuk-body-l {
+      @include govuk-font-size($size: 24);
     }
 
     .govuk-table,
