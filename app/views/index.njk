@@ -344,7 +344,9 @@
             linkGroups: [
               { heading: "First release", links: [
                 { text: "Admin user", href: "/v4/regulator-index?persona=admin-user" }
-              ] },
+              ] }
+            ],
+            laterLinkGroups: [
               { heading: "Future iteration", links: [
                 { text: "Admin user", href: "/v4/regulator-index?persona=admin-user&view=future" },
                 { text: "Basic user", href: "/v4/regulator-index?persona=basic-user" }
@@ -499,6 +501,18 @@
                       classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
                     }) }}
                   {% endif %}
+
+                  {% for group in option.laterLinkGroups %}
+                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">{{ group.heading }}</h5>
+                    {% for link in group.links %}
+                      {{ govukButton({
+                        text: link.text,
+                        href: link.href,
+                        classes: "govuk-!-margin-bottom-2"
+                      }) }}
+                    {% endfor %}
+                  {% endfor %}
 
 
                 </div>
