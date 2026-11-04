@@ -35,6 +35,7 @@
           {% endif %}
           {% set rows = (rows.push(row), rows) %}
         {% endfor %}
+        {% if rows.length %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
             caption: caption,
@@ -43,11 +44,14 @@
             rows: rows
           }) }}
         </div>
+        {% endif %}
       {% endmacro %}
 
-      {{ docTable("Start here", startHere) }}
+      <h2 class="govuk-heading-m">Start here</h2>
+      {{ docTable("Start here", startHere, "govuk-visually-hidden") }}
 
-      {{ docTable("Recently updated", recent, null, true) }}
+      <h2 class="govuk-heading-m">Recently updated</h2>
+      {{ docTable("Recently updated", recent, "govuk-visually-hidden", true) }}
 
       {% macro sectionBody(section) %}
         {{ docTable(section.title, section.key, "govuk-visually-hidden") }}
