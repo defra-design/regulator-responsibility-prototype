@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Previous submissions: build guide</title>
+  <meta name="description" content="The Previous submissions component on the registration and packaging data details pages: what it shows, its two variants, the scenarios to cover and the front-end code. Hidden in the prototype for now.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-11-04">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    /* Screenshot frame: the image on white inside a light grey keyline, caption below */
+    .shot { margin: 30px 0 40px; }
+    .shot img { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 20px; background: #fff; border: 1px solid #b1b4b6; }
+    .shot figcaption { margin-top: 10px; font-size: 16px; color: #505a5f; }
+
+    /* Table header rows: light grey band */
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+
+    /* Code blocks in the Code section */
+    .app-code { margin: 0; padding: 15px; overflow-x: auto; background: #f3f2f1; border: 1px solid #b1b4b6; font-size: 14px; line-height: 1.5; }
+    .app-doc code, .app-doc code * { font-family: monospace; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#list">List a producer's previous submissions</a></li>
+              <li class="moj-side-navigation__item"><a href="#code">Code</a></li>
+              <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Registration and packaging data</span>
+          <h1 class="govuk-heading-xl">Previous submissions: build guide</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">One component for the registration and packaging data details pages. It is hidden in the prototype for now (4 November 2026) and is not ready to build yet. This guide records how it works so it can be shown again.</p>
+            <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#list"><strong>List a producer's previous submissions</strong></a><br>A "Previous submissions" card under Submission details lists the producer's other submissions, newest first, with a download for each.</li>
+            </ol>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Changes required</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Existing</th><th scope="col" class="govuk-table__header">Proposed</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">To see other submissions, the page sends the caseworker to Power BI</td><td class="govuk-table__cell">A Previous submissions card lists the producer's other submissions, newest first. Each row shows "First submission" or "Re-submission", its status and a Download link</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="list">
+            <h2 class="govuk-heading-l">1. List a producer's previous submissions</h2>
+            <figure class="shot">
+              <img src="/public/images/docs/v4-previous-submissions-build/registration.png" alt="Previous submissions card on registration details: columns Relevant year, Producer registration number, Date submitted, Submission type, Submission status and a Download link. Five rows from 2026 back to 2024, each Granted or Accepted">
+              <figcaption>Registration: one row per submission, by relevant year and producer registration number.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/public/images/docs/v4-previous-submissions-build/packaging-data.png" alt="Previous submissions card on packaging data details: columns Submission period, Date submitted, Submission type, Submission status and a Download link. Six rows from July to December 2024 back to January to June 2022, all Accepted">
+              <figcaption>Packaging data: one row per submission period.</figcaption>
+            </figure>
+            <h3 class="govuk-heading-m">What it needs to do</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Sit in its own summary card titled "Previous submissions", straight after the Submission details card.</li>
+              <li>Show one list, newest first: the producer's other submissions from the current year, re-submissions included, then earlier years.</li>
+              <li>Leave out the submission on the page, because its details are already shown above.</li>
+              <li>Registration columns: Relevant year, Producer registration number, Date submitted, Submission type, Submission status, and a Download link.</li>
+              <li>Packaging data columns: Submission period, Date submitted, Submission type, Submission status, and a Download link.</li>
+              <li>Show the submission type as "First submission" or "Re-submission".</li>
+              <li>Show a registration re-submission with its original's producer registration number.</li>
+              <li>Show the submission status as a tag, in the same colours as the list pages.</li>
+              <li>Give each Download link visually hidden text naming its row, for example "Download for January to June 2024". Registration rows use the producer registration number instead.</li>
+              <li>When there is nothing to list, show "No data" in the card, with no table.</li>
+              <li>Wrap the table in a scrollable pane. Keep its caption, "Previous submissions", for screen readers only.</li>
+            </ul>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Scenarios for Previous submissions</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What the card shows</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">A re-submission is open on the page</td><td class="govuk-table__cell">The original it replaces, as a First submission row, and any other re-submissions</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">An original is open and the producer has since re-submitted</td><td class="govuk-table__cell">The re-submission, as a Re-submission row with its own status</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data for July to December is open</td><td class="govuk-table__cell">January to June of the same year, then earlier years</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A small producer's packaging data</td><td class="govuk-table__cell">One January to December row a year</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">An amended report for last year's packaging data is pending</td><td class="govuk-table__cell">A Re-submission row for last year's period, tagged Pending</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A producer with no other submissions</td><td class="govuk-table__cell">"No data", with no table</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="code">
+            <h2 class="govuk-heading-l">Code</h2>
+            <p class="govuk-body">This code goes in the waste-packaging-regulators-fe repository at commit <code>c387b78</code>. The repository has no registration or packaging data details pages yet, so this is a new shared component. The copy matches the prototype on 4 November 2026 word for word.</p>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/common/components/previous-submissions/macro.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% macro appPreviousSubmissions(params) %}
+  {%- include &quot;./template.njk&quot; -%}
+{% endmacro %}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/common/components/previous-submissions/template.njk</code> (new)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;govuk/components/table/macro.njk&quot; import govukTable %}
+{% from &quot;govuk/components/tag/macro.njk&quot; import govukTag %}
+
+{# params
+     rows           newest first; each { year, ref, period, date, resubmission,
+                    status, statusColour, downloadHref }
+     showReference  true for registration: Relevant year and Producer
+                    registration number. Otherwise Submission period
+     locale #}
+{% set locale = params.locale | default(&#x27;en&#x27;) %}
+{% set k = &#x27;common.previousSubmissions.&#x27; %}
+
+{% set head = [{ text: t(locale, k ~ &#x27;relevantYear&#x27;) }, { text: t(locale, k ~ &#x27;registrationNumber&#x27;) }]
+  if params.showReference else [{ text: t(locale, k ~ &#x27;submissionPeriod&#x27;) }] %}
+{% set head = (head.push(
+  { text: t(locale, k ~ &#x27;dateSubmitted&#x27;) },
+  { text: t(locale, k ~ &#x27;submissionType&#x27;) },
+  { text: t(locale, k ~ &#x27;submissionStatus&#x27;) },
+  { html: &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt;&#x27; ~ t(locale, k ~ &#x27;download&#x27;) ~ &#x27;&lt;/span&gt;&#x27; }
+), head) %}
+
+&lt;div class=&quot;govuk-summary-card&quot;&gt;
+  &lt;div class=&quot;govuk-summary-card__title-wrapper&quot;&gt;
+    &lt;h2 class=&quot;govuk-summary-card__title&quot;&gt;{{ t(locale, k ~ &#x27;title&#x27;) }}&lt;/h2&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;govuk-summary-card__content&quot;&gt;
+    {% if params.rows and params.rows.length %}
+      {% set rows = [] %}
+      {% for entry in params.rows %}
+        {% set label = entry.ref if params.showReference else entry.period %}
+        {% set row = [{ text: entry.year }, { text: entry.ref }] if params.showReference else [{ text: entry.period }] %}
+        {% set row = (row.push(
+          { text: entry.date },
+          { text: t(locale, k ~ (&#x27;resubmission&#x27; if entry.resubmission else &#x27;firstSubmission&#x27;)) },
+          { html: govukTag({ text: entry.status, classes: &#x27;govuk-tag--&#x27; ~ entry.statusColour }) },
+          { html: &#x27;&lt;a class=&quot;govuk-link govuk-link--no-visited-state&quot; href=&quot;&#x27; ~ entry.downloadHref ~ &#x27;&quot; download&gt;&#x27;
+              ~ t(locale, k ~ &#x27;download&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ t(locale, k ~ &#x27;for&#x27;) ~ &#x27; &#x27; ~ label ~ &#x27;&lt;/span&gt;&lt;/a&gt;&#x27; }
+        ), row) %}
+        {% set rows = (rows.push(row), rows) %}
+      {% endfor %}
+      &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; tabindex=&quot;0&quot;&gt;
+        {{ govukTable({
+          caption: t(locale, k ~ &#x27;title&#x27;),
+          captionClasses: &#x27;govuk-visually-hidden&#x27;,
+          firstCellIsHeader: true,
+          head: head,
+          rows: rows
+        }) }}
+      &lt;/div&gt;
+    {% else %}
+      &lt;p class=&quot;govuk-body&quot;&gt;{{ t(locale, &#x27;compliance.common.noData&#x27;) }}&lt;/p&gt;
+    {% endif %}
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json</code>: add under <code>common</code></span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>&quot;previousSubmissions&quot;: {
+  &quot;title&quot;: &quot;Previous submissions&quot;,
+  &quot;relevantYear&quot;: &quot;Relevant year&quot;,
+  &quot;registrationNumber&quot;: &quot;Producer registration number&quot;,
+  &quot;submissionPeriod&quot;: &quot;Submission period&quot;,
+  &quot;dateSubmitted&quot;: &quot;Date submitted&quot;,
+  &quot;submissionType&quot;: &quot;Submission type&quot;,
+  &quot;submissionStatus&quot;: &quot;Submission status&quot;,
+  &quot;firstSubmission&quot;: &quot;First submission&quot;,
+  &quot;resubmission&quot;: &quot;Re-submission&quot;,
+  &quot;download&quot;: &quot;Download&quot;,
+  &quot;for&quot;: &quot;for&quot;
+}</code></pre></div>
+            </details>
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Using it on the two details pages</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;previous-submissions/macro.njk&quot; import appPreviousSubmissions %}
+
+{# Registration details, after the Submission details card #}
+{{ appPreviousSubmissions({ rows: previousSubmissions, showReference: true, locale: locale }) }}
+
+{# Packaging data details, after the Submission details card #}
+{{ appPreviousSubmissions({ rows: previousSubmissions, locale: locale }) }}</code></pre></div>
+            </details>
+            <p class="govuk-body">The controller builds <code>previousSubmissions</code>: the producer's submissions without the one on the page, newest first. Each row needs its own <code>downloadHref</code>. In the prototype every row downloads the same sample file, because prototype records do not store their own file.</p>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="try-it">
+            <h2 class="govuk-heading-l">Try it in the prototype</h2>
+            <p class="govuk-body">The component is hidden in the prototype. To see it, set <code>showPreviousSubmissions</code> to <code>true</code> in <code>app/views/v4/macros/submission-history/template.njk</code>.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Example records</caption>
+              <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">Example</th></tr></thead>
+              <tbody class="govuk-table__body">
+<tr class="govuk-table__row"><td class="govuk-table__cell">Registration, with re-submissions in earlier years</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/registration-details?ref=R26EP6653701782">Registration details for R26EP6653701782</a></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Packaging data, six earlier periods</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/submission-details?ref=R26EP6653701782">Packaging data details for R26EP6653701782</a></td></tr>
+              </tbody>
+            </table>
+            <p class="govuk-body">Screenshots are from the prototype on 4 November 2026, taken before the component was hidden.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

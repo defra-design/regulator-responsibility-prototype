@@ -14,6 +14,11 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
+{# Hidden for now on both pages (4 Nov 2026); set to true to show it again.
+   Documented in cdp-across-journeys/requirements/v4-previous-submissions-build-guide. #}
+{% set showPreviousSubmissions = false %}
+{% if showPreviousSubmissions %}
+
 {% set _head = [{ text: "Relevant year" }, { text: "Producer registration number" }] if params.showReference else [{ text: "Submission period" }] %}
 {% set _head = (_head.push(
   { text: "Date submitted" },
@@ -64,3 +69,4 @@
     {{ historyHtml | safe }}
   </div>
 </div>
+{% endif %}
