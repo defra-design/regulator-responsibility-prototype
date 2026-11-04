@@ -607,3 +607,74 @@
     display: none;
   }
 }
+
+// Notes and thinking index: the section tabs stay on one row that scrolls
+// sideways (docs-tabs.js adds the previous and next buttons) rather than
+// wrapping onto a second row as sections are added. The row's bottom line is an
+// inset shadow, not the list's border, so the open tab can still cover it while
+// the list clips its overflow.
+.app-docs-tabs__scroll {
+  display: none;
+}
+
+.govuk-frontend-supported .app-docs-tabs {
+  @include govuk-media-query($from: tablet) {
+    .app-docs-tabs__row {
+      display: flex;
+      align-items: flex-end;
+      box-shadow: inset 0 -1px 0 govuk-functional-colour(border);
+    }
+
+    .govuk-tabs__list {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: flex-end;
+      position: relative; // offsetParent for docs-tabs.js
+      min-width: 0;
+      padding: govuk-spacing(1) 0 1px; // room for the open tab's raised top and the line
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-bottom: 0;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .govuk-tabs__list-item {
+      flex: 0 0 auto;
+      float: none;
+      white-space: nowrap;
+    }
+
+    .app-docs-tabs__scroll {
+      @include govuk-font($size: 27, $weight: bold, $line-height: 1);
+      display: block;
+      flex: 0 0 auto;
+      width: govuk-spacing(6);
+      height: 44px;
+      margin-bottom: 1px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: govuk-functional-colour(link);
+      cursor: pointer;
+
+      &:focus {
+        @include govuk-focused-text;
+      }
+
+      &[aria-disabled="true"] {
+        color: govuk-functional-colour(border);
+        cursor: default;
+      }
+    }
+  }
+}
+
+@include govuk-media-query($media-type: print) {
+  .app-docs-tabs__scroll {
+    display: none !important;
+  }
+}

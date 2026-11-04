@@ -18,76 +18,57 @@
       {# Said once, here, rather than repeated on all 92 docs: the tag on each
          page is the reminder, this is the explanation behind it. Held to two
          thirds because the grid column below it is full width. #}
-      <p class="govuk-body-l govuk-!-width-two-thirds">These notes have been written to support the creation of prototype concepts and help make sense of product direction and strategy. None of this work is signed off or approved by the team. Think of this as a place to store ideas and thinking rather than final documentation.</p>
+      <p class="govuk-body-s govuk-!-width-two-thirds">These notes have been written to support the creation of prototype concepts and help make sense of product direction and strategy. None of this work is signed off or approved by the team. Think of this as a place to store ideas and thinking rather than final documentation.</p>
 
       {# Where each doc is listed is decided in one place: DOCS_SECTIONS in
          app/routes.js. #}
-      {% macro docTable(caption, docs, captionClasses, showDate) %}
+      {% macro docTable(caption, docs) %}
         {% set rows = [] %}
         {% for doc in docs %}
           {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
-          {% set row = [
+          {% set rows = (rows.push([
             { html: docCell, classes: "govuk-!-width-one-third" },
             { text: doc.description, classes: "govuk-body-s" }
-          ] %}
-          {% if showDate %}
-            {% set row = (row.push({ text: doc.date | displayDate, classes: "govuk-body-s" }), row) %}
-          {% endif %}
-          {% set rows = (rows.push(row), rows) %}
+          ]), rows) %}
         {% endfor %}
-        {% if rows.length %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
             caption: caption,
-            captionClasses: captionClasses or "govuk-table__caption--m",
-            classes: "govuk-!-margin-bottom-6 govuk-body-s",
+            captionClasses: "govuk-visually-hidden",
+            classes: "govuk-!-margin-bottom-0 govuk-body-s",
             rows: rows
           }) }}
         </div>
-        {% endif %}
       {% endmacro %}
 
-      <h2 class="govuk-heading-m">Start here</h2>
-      {{ docTable("Start here", startHere, "govuk-visually-hidden") }}
-
-      <h2 class="govuk-heading-m">Recently updated</h2>
-      {{ docTable("Recently updated", recent, "govuk-visually-hidden", true) }}
-
-      {% macro sectionBody(section) %}
-        {{ docTable(section.title, section.key, "govuk-visually-hidden") }}
-        {% if section.more.length %}
-          {{ govukDetails({
-            summaryText: "More in this section (" + section.more.length + ")",
-            html: docTable(section.title + ": more", section.more, "govuk-visually-hidden")
-          }) }}
-        {% endif %}
+      {% macro panel(title, description, docs) %}
+        <h2 class="govuk-heading-m">{{ title }}</h2>
+        {% if description %}<p class="govuk-body govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
+        {{ docTable(title, docs) }}
       {% endmacro %}
 
-      {# ?topic= opens that section, which keeps older links and the
-         breadcrumbs on each doc working. #}
-      {% set sectionItems = [] %}
+      {# One tab per section, every doc in view. The tab row scrolls sideways
+         (app-docs-tabs in _docs.scss) so it never wraps however many sections
+         there are. /docs#<slug> opens a tab; breadcrumbs and ?topic= use it. #}
+      {% set tabItems = [] %}
       {% for section in sections %}
-        {% set sectionItems = (sectionItems.push({
-          heading: { text: section.title },
-          summary: { text: section.description } if section.description else undefined,
-          content: { html: sectionBody(section) },
-          expanded: section.slug == activeTopic
-        }), sectionItems) %}
+        {% set tabItems = (tabItems.push({
+          label: section.title,
+          id: section.slug,
+          panel: { html: panel(section.title, section.description, section.docs) }
+        }), tabItems) %}
       {% endfor %}
-      {{ govukAccordion({
-        id: "docs-topics",
-        classes: "govuk-!-margin-top-6 govuk-!-margin-bottom-6",
-        items: sectionItems
-      }) }}
-
       {% if archive.length %}
-        {{ govukDetails({
-          summaryText: "Archive (" + archive.length + " documents)",
-          html: docTable("Archived documents", archive, "govuk-visually-hidden"),
-          attributes: { id: "docs-archive" },
-          classes: "govuk-!-margin-bottom-9"
-        }) }}
+        {% set tabItems = (tabItems.push({
+          label: "Archive",
+          id: "archive",
+          panel: { html: panel("Archive", null, archive) }
+        }), tabItems) %}
       {% endif %}
+      {{ govukTabs({
+        classes: "app-docs-tabs govuk-!-margin-bottom-9",
+        items: tabItems
+      }) }}
 
       {{ govukButton({
         text: "Back to prototype",
@@ -96,4 +77,9 @@
       }) }}
     </div>
   </div>
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="/public/javascripts/docs-tabs.js"></script>
 {% endblock %}

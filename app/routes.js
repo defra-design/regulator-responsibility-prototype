@@ -790,7 +790,7 @@ const DOCS_FOLDERS = {
 // The index sections, in display order. This is the ONE place that decides
 // where a doc is listed: `key` docs show first, in the order given; `docs`
 // claims docs whose folder belongs to another section; every other doc in a
-// folder falls to its folder's section (above), under "More in this section".
+// folder falls to its folder's section (above), after the key docs, newest first.
 // Listed by base filename, which is unique across app/docs.
 const DOCS_SECTIONS = [
   {
@@ -839,15 +839,6 @@ const DOCS_SECTIONS = [
     key: ['shared-design-system', 'component-audit-prototype', 'ai-prototyping-getting-started'],
     docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'DWP_FRONTEND', 'MOJ_FRONTEND', 'SCREENSHOT', 'V3_SCENARIOS_EDIT_GUIDE']
   }
-];
-
-// Pinned at the top of the index, ahead of the sections.
-const DOCS_START_HERE = [
-  'regulator-user-needs',
-  'cdp-option-2-1-requirements-log',
-  'allocation-roles-and-requirements',
-  'COC_OVERVIEW',
-  'epr-regs'
 ];
 
 // Old ?topic= slugs (the folder-per-topic index) -> the section that now holds them.
@@ -962,16 +953,16 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
     return [{ text: 'Build guides', href: '/build-guides' }];
   }
   const crumbs = [{ text: 'Notes and thinking', href: '/docs' }];
-  if (typeSlug === 'archive') return crumbs.concat({ text: 'Archive', href: '/docs#docs-archive' });
+  if (typeSlug === 'archive') return crumbs.concat({ text: 'Archive', href: '/docs#archive' });
   const section = DOCS_SECTIONS.find(function (s) { return s.slug === docSectionSlug(topicSlug, file); });
-  if (section) crumbs.push({ text: section.title, href: '/docs?topic=' + section.slug });
+  if (section) crumbs.push({ text: section.title, href: '/docs#' + section.slug });
   return crumbs;
 }
 
 /**
- * Everything the docs index shows: start here, recently updated, each section
- * (key docs, then the rest newest first) and the archive. Runs on each request
- * so new files appear without a restart.
+ * Everything the docs index shows: each section's docs (key docs, then the
+ * rest newest first) and the archive. Runs on each request so new files appear
+ * without a restart.
  */
 function buildDocsIndex () {
   const all = listDocFiles().map(function (f) { return buildDocEntry(f.topic, f.type, f.file); });
@@ -982,17 +973,15 @@ function buildDocsIndex () {
   const newestFirst = function (a, b) { return (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title); };
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
-    startHere: DOCS_START_HERE.map(byName).filter(Boolean),
-    recent: live.filter(function (d) { return d.date; }).sort(newestFirst).slice(0, 6),
     sections: DOCS_SECTIONS.map(function (s) {
       return {
         slug: s.slug,
         title: s.title,
         description: s.description,
-        key: s.key.map(byName).filter(Boolean),
-        more: live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst)
+        docs: s.key.map(byName).filter(Boolean).concat(
+          live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst))
       };
-    }).filter(function (s) { return s.key.length + s.more.length; }),
+    }).filter(function (s) { return s.docs.length; }),
     archive: all.filter(function (d) { return d.archived; }).sort(newestFirst)
   };
 }
@@ -1017,17 +1006,20 @@ function findRenamedDoc (filename) {
 }
 
 /**
- * Documentation index: start here, recently updated, one accordion section
- * per DOCS_SECTIONS entry, and the archive.
+ * Documentation index: one tab per DOCS_SECTIONS entry, then the archive.
  *
  * Route: GET /docs
  */
 router.get('/docs', function (req, res) {
   try {
-    const index = buildDocsIndex();
+    // ?topic= is the old way in: send it to that section's tab, which the tabs
+    // component opens from the URL fragment.
     const q = req.query.topic;
-    const activeTopic = DOCS_SECTIONS.some(function (s) { return s.slug === q; }) ? q : (DOCS_TOPIC_ALIASES[q] || null);
-    res.render('docs-index', Object.assign(index, { activeTopic: activeTopic }));
+    if (q) {
+      const slug = DOCS_SECTIONS.some(function (s) { return s.slug === q; }) ? q : DOCS_TOPIC_ALIASES[q];
+      return res.redirect('/docs' + (slug ? '#' + slug : ''));
+    }
+    res.render('docs-index', buildDocsIndex());
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });
