@@ -20,7 +20,7 @@ def esc(s): return html.escape(s, quote=True)
 # ---- sources ------------------------------------------------------------------
 NEEDS = '/docs/caseworking/research/regulator-user-needs'
 GAPS = '/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS'
-CAP = '/docs/caseworking/product/direct-registrants-workflow'
+CAP = '/docs/caseworking/problem-statements/problem-statement-supporting-regulators#direct-registrants-capability-map'
 PMAP = '/docs/shared/overview/regulator-process-map'
 
 SRC = {

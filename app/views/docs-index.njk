@@ -20,97 +20,70 @@
          thirds because the grid column below it is full width. #}
       <p class="govuk-body-l govuk-!-width-two-thirds">These notes have been written to support the creation of prototype concepts and help make sense of product direction and strategy. None of this work is signed off or approved by the team. Think of this as a place to store ideas and thinking rather than final documentation.</p>
 
-      {% macro docTable(caption, docs, anchor) %}
+      {# Where each doc is listed is decided in one place: DOCS_SECTIONS in
+         app/routes.js. #}
+      {% macro docTable(caption, docs, captionClasses, showDate) %}
         {% set rows = [] %}
         {% for doc in docs %}
           {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
-          {% set rows = (rows.push([
+          {% set row = [
             { html: docCell, classes: "govuk-!-width-one-third" },
             { text: doc.description, classes: "govuk-body-s" }
-          ]), rows) %}
+          ] %}
+          {% if showDate %}
+            {% set row = (row.push({ text: doc.date | displayDate, classes: "govuk-body-s" }), row) %}
+          {% endif %}
+          {% set rows = (rows.push(row), rows) %}
         {% endfor %}
-        {{ govukTable({
-          caption: caption,
-          captionClasses: "govuk-table__caption--m",
-          classes: "govuk-!-margin-bottom-9 govuk-body-s",
-          attributes: { id: anchor } if anchor else {},
-          rows: rows
-        }) }}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: caption,
+            captionClasses: captionClasses or "govuk-table__caption--m",
+            classes: "govuk-!-margin-bottom-6 govuk-body-s",
+            rows: rows
+          }) }}
+        </div>
       {% endmacro %}
 
-      {# One accordion section per topic, so new topics don't crowd a row of
-         tabs. ?topic= opens that topic, which keeps older links and the
+      {{ docTable("Start here", startHere) }}
+
+      {{ docTable("Recently updated", recent, null, true) }}
+
+      {% macro sectionBody(section) %}
+        {{ docTable(section.title, section.key, "govuk-visually-hidden") }}
+        {% if section.more.length %}
+          {{ govukDetails({
+            summaryText: "More in this section (" + section.more.length + ")",
+            html: docTable(section.title + ": more", section.more, "govuk-visually-hidden")
+          }) }}
+        {% endif %}
+      {% endmacro %}
+
+      {# ?topic= opens that section, which keeps older links and the
          breadcrumbs on each doc working. #}
-      {% macro topicBody(topic) %}
-
-          {# Topics with a work-area map group by what the work is about; the
-             rest fall back to grouping by type sub-folder. #}
-          {% if topic.streams %}
-            {# Topics with a stream map put each stream under its own heading,
-               with the type tables beneath it. #}
-            {% for stream in topic.streams %}
-              {% if stream.archived %}
-                {# A superseded stream collapses into an archive details. #}
-                {% set _count = 0 %}
-                {% set streamHtml %}
-                  {% for type in stream.types %}
-                    {% set _count = _count + type.docs.length %}
-                    {{ docTable(type.title, type.docs, docsAnchor(topic.slug + ' ' + stream.title + ' ' + type.title)) }}
-                  {% endfor %}
-                {% endset %}
-                {{ govukDetails({
-                  summaryText: stream.title + " archive (" + _count + " documents)",
-                  html: streamHtml,
-                  attributes: { id: docsAnchor(topic.slug + " " + stream.title) }
-                }) }}
-              {% else %}
-                {% if not stream.hideHeading %}
-                  <h3 class="govuk-heading-l" id="{{ docsAnchor(topic.slug + " " + stream.title) }}">{{ stream.title }}</h3>
-                {% endif %}
-                {% for type in stream.types %}
-                  {{ docTable(type.title, type.docs, docsAnchor(topic.slug + ' ' + stream.title + ' ' + type.title)) }}
-                {% endfor %}
-              {% endif %}
-            {% endfor %}
-          {% elif topic.areas %}
-            {% for area in topic.areas %}
-              {{ docTable(area.title, area.docs, docsAnchor(topic.slug + " " + area.title)) }}
-            {% endfor %}
-          {% else %}
-            {% for type in topic.types %}
-              {% if type.slug != 'archive' %}
-                {{ docTable(type.title, type.docs, docsAnchor(topic.slug + " " + type.title)) }}
-              {% endif %}
-            {% endfor %}
-          {% endif %}
-
-          {% if topic.archive.length %}
-            {% set archiveHtml %}
-              {{ docTable("Archived documents", topic.archive) }}
-            {% endset %}
-            {{ govukDetails({
-              summaryText: "Archive (" + topic.archive.length + " documents)",
-              html: archiveHtml,
-              classes: "govuk-!-margin-top-6"
-            }) }}
-          {% endif %}
-
-      {% endmacro %}
-
-      {% set topicItems = [] %}
-      {% for topic in topics %}
-        {% set topicItems = (topicItems.push({
-          heading: { text: topic.title },
-          summary: { text: topic.description } if topic.description else undefined,
-          content: { html: topicBody(topic) },
-          expanded: topic.slug == activeTopic
-        }), topicItems) %}
+      {% set sectionItems = [] %}
+      {% for section in sections %}
+        {% set sectionItems = (sectionItems.push({
+          heading: { text: section.title },
+          summary: { text: section.description } if section.description else undefined,
+          content: { html: sectionBody(section) },
+          expanded: section.slug == activeTopic
+        }), sectionItems) %}
       {% endfor %}
       {{ govukAccordion({
         id: "docs-topics",
-        classes: "govuk-!-margin-bottom-9",
-        items: topicItems
+        classes: "govuk-!-margin-top-6 govuk-!-margin-bottom-6",
+        items: sectionItems
       }) }}
+
+      {% if archive.length %}
+        {{ govukDetails({
+          summaryText: "Archive (" + archive.length + " documents)",
+          html: docTable("Archived documents", archive, "govuk-visually-hidden"),
+          attributes: { id: "docs-archive" },
+          classes: "govuk-!-margin-bottom-9"
+        }) }}
+      {% endif %}
 
       {{ govukButton({
         text: "Back to prototype",

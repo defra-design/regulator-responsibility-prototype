@@ -770,342 +770,112 @@ router.post('/flow-recorder/stop', function (req, res) {
 const docsDir = path.join(__dirname, 'docs');
 const SAFE_DOC_SEGMENT = /^[a-zA-Z0-9_-]+$/;
 
-// Topics in display order. Folders not listed here (Archive, screenshots) are
-// ignored by the index. Add a topic here to surface it.
-const DOCS_TOPICS = [
-  // First, so the CDP move & improve group (which sits where its first
-  // member does) leads the index.
-  {
-    slug: 'cdp-across-journeys',
-    title: 'Across the journeys',
-    description: 'Comparisons and thinking that span every CDP journey rather than sitting inside one of them.'
-  },
-  {
-    slug: 'certificates-of-compliance',
-    title: 'Certificates of compliance',
-    description: 'Requirements, design options, audits, research and reference for the certificates of compliance work (v3).'
-  },
-  {
-    slug: 'caseworking',
-    title: 'Caseworking',
-    description: 'Overview, data audits, research and reference for the caseworking prototype.'
-  },
-  {
-    slug: 'registration',
-    title: 'Registration',
-    description: 'Design options and thinking for the registration journeys.'
-  },
-  {
-    slug: 'packaging-data',
-    title: 'Packaging data',
-    description: 'Audits and thinking for the packaging data submission journeys.'
-  },
-  {
-    slug: 'approved-persons',
-    title: 'Approved and delegated people',
-    description: 'Audits and thinking for the applications for approved and delegated people.'
-  },
-  {
-    slug: 'manage-account',
-    title: 'Manage your account',
-    description: 'Audits and thinking for the regulator account and team member journeys.'
-  },
-  {
-    slug: 'organisation-details',
-    title: 'Organisation details',
-    description: 'Audits and thinking for the organisation details submissions journey.'
-  },
-  {
-    slug: 'manage-organisation',
-    title: 'Manage organisation and their approved person',
-    description: 'Audits and thinking for the manage organisation and approved person journey.'
-  },
-  {
-    slug: 'design-patterns',
-    title: 'Design patterns',
-    description: 'The pattern library — experimental design patterns for circular economy regulator caseworking services, and the Defra internal branding components they are built from.'
-  },
-  {
-    slug: 'shared',
-    title: 'Shared',
-    description: 'Cross-cutting guidance, frontend references and prototype-wide documentation.'
-  }
-];
+// Every folder under app/docs that the index scans, and the section its docs
+// list under. Folders keep their own /docs/<topic>/<type>/<file> URLs; the
+// section is presentation only. A folder not named here is not listed.
+const DOCS_FOLDERS = {
+  shared: 'users-and-rules',
+  'cdp-across-journeys': 'cdp-migration',
+  registration: 'cdp-migration',
+  'packaging-data': 'cdp-migration',
+  'approved-persons': 'cdp-migration',
+  'manage-account': 'cdp-migration',
+  'organisation-details': 'cdp-migration',
+  'manage-organisation': 'cdp-migration',
+  'certificates-of-compliance': 'certificates-of-compliance',
+  caseworking: 'caseworking',
+  'design-patterns': 'design-patterns'
+};
 
-// Topics that read as one item in the index navigation. Several folders on
-// disk, one entry in the nav, and each folder becomes a section inside it in
-// the order given here. Presentation only: every member keeps its own folder
-// and its own /docs/<topic>/<type>/<file> URLs, so nothing that links to a doc
-// has to change. A member listed here stops appearing as a top-level item.
-const DOCS_TOPIC_GROUPS = [
+// The index sections, in display order. This is the ONE place that decides
+// where a doc is listed: `key` docs show first, in the order given; `docs`
+// claims docs whose folder belongs to another section; every other doc in a
+// folder falls to its folder's section (above), under "More in this section".
+// Listed by base filename, which is unique across app/docs.
+const DOCS_SECTIONS = [
+  {
+    slug: 'users-and-rules',
+    title: 'Users, rules and how teams work',
+    description: 'User needs, pain points, the regulations and guidance, and how the regulator teams work today.',
+    key: ['regulator-user-needs', 'rpd-regulators-pain-points', 'epr-regs', 'CW_REGULATOR_TEAMS', 'regulator-process-map'],
+    docs: ['regulator-user-needs', 'rpd-regulators-pain-points', 'CW_REGULATOR_TEAMS', 'direct-registration-journey-map']
+  },
   {
     slug: 'cdp-migration',
     title: 'CDP move & improve',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    members: ['cdp-across-journeys', 'registration', 'packaging-data', 'approved-persons', 'manage-account', 'organisation-details', 'manage-organisation', 'cdp-certificates-of-compliance'],
-    // Split by the option a doc is about: 2.1 (v4, since 16 Oct 2026) is
-    // listed by filename; everything else is option 2.0 (v3/cdp-migration).
-    streams: [
-      {
-        title: 'Option 2.1',
-        // Its sections sit straight under the group, with no stream heading
-        hideHeading: true,
-        docs: [
-          'cdp-option-2-1-requirements-log',
-          'regulator-index-layout-design-options',
-          'manage-people-design-options',
-          'rpd-regulators-pain-points',
-          'cdp-option-2-1-registration-side-by-side',
-          'cdp-option-2-1-packaging-data-side-by-side',
-          'cdp-option-2-1-approved-people-side-by-side',
-          'resubmissions-display',
-          'allocation',
-          'admin-user-allocation-sitemap',
-          'basic-user-allocation-sitemap',
-          'v4-csoc-allocation-scenarios-and-gaps',
-          'v4-csoc-allocation-build-readiness',
-          'v4-allocation-lists-scenarios-and-gaps',
-          'v4-allocation-lists-build-readiness',
-          'COC_TRACKER_TEMPLATE'
-        ],
-        // Docs about one journey that live in cdp-across-journeys, filed
-        // under that journey's section without moving them (their URLs stay).
-        sectionOf: {
-          'regulator-index-layout-design-options': 'Homepage',
-          'cdp-option-2-1-registration-side-by-side': 'Registration',
-          'cdp-option-2-1-packaging-data-side-by-side': 'Packaging data',
-          'cdp-option-2-1-approved-people-side-by-side': 'Approved and delegated people',
-          'manage-people-design-options': 'Approved and delegated people'
-        }
-      }
-    ],
-    streamFallback: 'Option 2.0',
-    // Option 2.0 is superseded by 2.1, so its docs sit in a closed details.
-    archiveFallback: true
-  }
-];
-
-// Old doc filename -> new filename, for docs whose file was renamed.
-const DOCS_RENAMED = {
-  'defra-internal-components': 'defra-internal-components-build-guide',
-  'cdp-option-2-journeys': 'regulator-journeys',
-  'submission-history-resubmissions': 'resubmissions-display'
-};
-
-// member slug -> group slug, built once from the list above.
-const DOCS_TOPIC_GROUP_OF = {};
-DOCS_TOPIC_GROUPS.forEach(function (group) {
-  group.members.forEach(function (slug) { DOCS_TOPIC_GROUP_OF[slug] = group.slug; });
-});
-
-// Type sub-folders in display order. Unknown types fall to the end, and
-// 'archive' (retired docs) always sorts last of all.
-const DOCS_TYPE_LABELS = {
-  overview: 'Overview',
-  patterns: 'Patterns',
-  product: 'Product',
-  'problem-statements': 'Problem statements',
-  requirements: 'Requirements',
-  'design-options': 'Design options',
-  implementation: 'Implementation',
-  audits: 'Audits',
-  research: 'Research',
-  'compliance-checks': 'Compliance checks',
-  reference: 'Reference',
-  guidance: 'Guidance',
-  archive: 'Archive'
-};
-
-// Work areas, in display order. Where a topic appears here the index groups its
-// docs by the area of work they belong to rather than by the type sub-folder
-// they happen to sit in — someone arrives asking "what do we have on compliance
-// checks", not "what design options do we have". Docs are listed by base
-// filename and render in the order given. Anything the map does not claim falls
-// into a trailing group, so a new doc is never invisible; archived docs are
-// pulled out separately and shown in a details at the foot of the page.
-const DOCS_AREAS = {
-  caseworking: [
-    {
-      title: 'Single producer view',
-      docs: [
-        'registration-details-design-options'
-      ]
-    },
-    {
-      title: 'How the teams work today',
-      docs: [
-        'CW_REGULATOR_TEAMS',
-        'direct-registration-journey-map'
-      ]
-    },
-    {
-      title: 'Capability mapping by team',
-      docs: [
-        'direct-registrants-workflow'
-      ]
-    },
-    {
-      title: 'Product direction',
-      docs: [
-        'problem-statement-supporting-regulators'
-      ]
-    },
-    {
-      title: 'User needs and data',
-      docs: [
-        'regulator-user-needs',
-        'CW_GREY_IT_FEATURE_GAPS',
-        'CW_DATA_SETS'
-      ]
-    }
-  ]
-};
-
-// Streams of work, in display order. Where a topic appears here the index puts
-// each stream under its own heading, with the usual type tables beneath it, so
-// the split between streams is the first thing you see. Docs are listed by base
-// filename; anything not claimed falls into a trailing stream.
-const DOCS_STREAMS = {
-  'certificates-of-compliance': [
-    {
-      title: 'MVP',
-      // Listed first in the stream, ahead of the type tables
-      sections: [
-        { title: 'Audits', docs: ['csoc-states', 'csoc-scenarios-and-gaps', 'csoc-scenarios'] }
-      ],
-      docs: [
-        'ITERATION_1_REQUIREMENTS',
-        'csoc-list-sorting',
-        'csoc-scenarios',
-        'current-year-history',
-        'cancelled-submissions',
-        'csoc-states',
-        'csoc-scenarios-and-gaps',
-        'cancelled-submission-logic',
-        'mvp-screen-sitemap',
-        'reporting-design-options',
-        'atos_ur_doc',
-        'COC_OVERVIEW'
-      ]
-    }
-  ]
-};
-
-// Topics that cut across the folders. Each is its own item in the index
-// navigation, holding the docs named here wherever their files live: the files
-// stay in their folders and keep their URLs, and only the index moves them.
-// Listed by base filename; `after` is the topic it follows in the navigation.
-const DOCS_CROSS_TOPICS = [
-  {
-    // CSoC allocation docs, folded into CDP move & improve (see DOCS_TOPIC_GROUPS)
-    slug: 'cdp-certificates-of-compliance',
-    title: 'Certificates of compliance',
-    after: 'cdp-across-journeys',
-    docs: [
-      'allocation',
-      'admin-user-allocation-sitemap',
-      'basic-user-allocation-sitemap',
-      'v4-csoc-allocation-scenarios-and-gaps',
-      'v4-csoc-allocation-build-readiness',
-      'COC_TRACKER_TEMPLATE'
-    ]
+    key: ['cdp-option-2-1-requirements-log', 'resubmissions-display', 'list-filters', 'regulator-index-layout-design-options', 'manage-people-design-options']
   },
   {
     slug: 'allocation',
     title: 'Allocation',
     description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
-    after: 'certificates-of-compliance',
+    key: ['allocation-roles-and-requirements', 'allocation', 'allocation-panel-design-options'],
     docs: [
-      'allocation-roles-and-requirements',
-      'allocation-panel-design-options'
+      'allocation-sitemap',
+      'admin-user-allocation-sitemap',
+      'basic-user-allocation-sitemap',
+      'v4-csoc-allocation-scenarios-and-gaps',
+      'v4-csoc-allocation-build-readiness',
+      'v4-allocation-lists-scenarios-and-gaps',
+      'v4-allocation-lists-build-readiness'
     ]
   },
   {
-    slug: 'case-notes',
-    title: 'Case notes',
-    after: 'allocation',
-    docs: [
-      'case-notes-timeline-design-options'
-    ]
+    slug: 'certificates-of-compliance',
+    title: 'Certificates of compliance',
+    description: 'Requirements, design options, audits, research and reference for the certificates of compliance work (v3).',
+    key: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'csoc-states', 'csoc-scenarios']
   },
   {
-    slug: 'compliance-checks',
-    title: 'Compliance checks',
-    after: 'caseworking',
-    docs: [
-      'regulator-checklist-direct-registrants',
-      'regulator-checklist-small-direct-registrants',
-      'checklist-cross-analysis'
-    ]
+    slug: 'caseworking',
+    title: 'Caseworking',
+    description: 'Overview, data audits, research and reference for the caseworking prototype.',
+    key: ['problem-statement-supporting-regulators', 'regulator-checklist-direct-registrants', 'registration-details-design-options'],
+    docs: ['case-notes-timeline-design-options']
+  },
+  {
+    slug: 'design-patterns',
+    title: 'Design system and prototype how-to',
+    description: 'The shared design system and component audit, frontend references, and guides to prototyping here.',
+    key: ['shared-design-system', 'component-audit-prototype', 'ai-prototyping-getting-started'],
+    docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'DWP_FRONTEND', 'MOJ_FRONTEND', 'SCREENSHOT', 'V3_SCENARIOS_EDIT_GUIDE']
   }
 ];
 
-// doc filename -> cross topic, built once from the list above.
-const DOCS_CROSS_TOPIC_OF = {};
-DOCS_CROSS_TOPICS.forEach(function (cross) {
-  cross.docs.forEach(function (name) { DOCS_CROSS_TOPIC_OF[name] = cross; });
+// Pinned at the top of the index, ahead of the sections.
+const DOCS_START_HERE = [
+  'regulator-user-needs',
+  'cdp-option-2-1-requirements-log',
+  'allocation-roles-and-requirements',
+  'COC_OVERVIEW',
+  'epr-regs'
+];
+
+// Old ?topic= slugs (the folder-per-topic index) -> the section that now holds them.
+const DOCS_TOPIC_ALIASES = Object.assign({ 'case-notes': 'caseworking', 'compliance-checks': 'caseworking' }, DOCS_FOLDERS);
+
+// Old doc filename -> new filename, for docs whose file was renamed or merged
+// into another. Never remove an entry.
+const DOCS_RENAMED = {
+  'defra-internal-components': 'defra-internal-components-build-guide',
+  'cdp-option-2-journeys': 'regulator-journeys',
+  'submission-history-resubmissions': 'resubmissions-display',
+  // Merged into another doc on 4 Nov 2026
+  'registration-list-filters': 'list-filters#option-2-0',
+  'regulator-checklist-small-direct-registrants': 'regulator-checklist-direct-registrants#small-direct-registrants',
+  'csoc-list-sorting': 'ITERATION_1_REQUIREMENTS#list-sorting',
+  'direct-registrants-workflow': 'problem-statement-supporting-regulators#direct-registrants-capability-map'
+};
+
+// doc filename -> section slug, for docs a section claims by name.
+const DOCS_SECTION_OF = {};
+DOCS_SECTIONS.forEach(function (s) {
+  s.key.concat(s.docs || []).forEach(function (name) { DOCS_SECTION_OF[name] = s.slug; });
 });
 
-/**
- * Split a topic's type groups by stream, using DOCS_STREAMS. Each stream keeps
- * the type tables, in type order, holding only its own docs. Archived docs are
- * left out — they are listed separately. Returns null for a topic with no
- * stream map.
- */
-function groupTopicByStream (topicSlug, types) {
-  const map = DOCS_STREAMS[topicSlug];
-  if (!map) return null;
-  const streamOf = {};
-  map.forEach(function (stream) {
-    stream.docs.forEach(function (name) { streamOf[name] = stream.title; });
-  });
-  const fallback = 'Not yet placed in a stream';
-  const titles = map.map(function (s) { return s.title; }).concat(fallback);
-  const live = [];
-  types.forEach(function (t) {
-    if (t.slug !== 'archive') t.docs.forEach(function (d) { live.push(d); });
-  });
-  return titles.map(function (title) {
-    const stream = map.find(function (s) { return s.title === title; });
-    // A stream's own sections claim their docs before the type tables do
-    const sections = ((stream && stream.sections) || []).map(function (section) {
-      return {
-        slug: null,
-        title: section.title,
-        docs: section.docs
-          .map(function (name) { return live.find(function (d) { return d.filename === name; }); })
-          .filter(Boolean)
-      };
-    });
-    const inSection = {};
-    sections.forEach(function (s) { s.docs.forEach(function (d) { inSection[d.filename] = true; }); });
-    const streamTypes = types
-      .filter(function (t) { return t.slug !== 'archive'; })
-      .map(function (t) {
-        return {
-          slug: t.slug,
-          title: t.title,
-          docs: t.docs.filter(function (d) {
-            return !inSection[d.filename] && (streamOf[d.filename] || fallback) === title;
-          })
-        };
-      });
-    // A section titled like a type table joins that table, its docs first
-    const merged = sections.filter(function (s) {
-      const type = streamTypes.find(function (t) { return t.title === s.title; });
-      if (type) type.docs = s.docs.concat(type.docs);
-      return !type;
-    });
-    return { title: title, types: merged.concat(streamTypes).filter(function (t) { return t.docs.length; }) };
-  }).filter(function (s) { return s.types.length; });
-}
-
-/**
- * The section of a stream a doc sits in, if the stream lists it in one.
- */
-function docStreamSection (stream, file) {
-  const section = ((stream && stream.sections) || []).find(function (s) { return s.docs.indexOf(file) !== -1; });
-  return section ? section.title : null;
+function docSectionSlug (topicSlug, file) {
+  return DOCS_SECTION_OF[file] || DOCS_FOLDERS[topicSlug];
 }
 
 function humaniseSlug (slug) {
@@ -1113,13 +883,25 @@ function humaniseSlug (slug) {
 }
 
 /**
- * Sort rank for a type sub-folder: listed types keep their declared order,
- * unknown types fall to the end, archive sits below everything.
+ * Every doc file on disk under the scanned folders, without reading them:
+ * { topic, type, base, file, href }. Partials (_*.html) are skipped.
  */
-function docsTypeRank (slug, typeOrder) {
-  if (slug === 'archive') return 999;
-  const i = typeOrder.indexOf(slug);
-  return i === -1 ? 99 : i;
+function listDocFiles () {
+  const out = [];
+  Object.keys(DOCS_FOLDERS).forEach(function (topicSlug) {
+    const topicPath = path.join(docsDir, topicSlug);
+    if (!fs.existsSync(topicPath)) return;
+    fs.readdirSync(topicPath).forEach(function (typeSlug) {
+      const typePath = path.join(topicPath, typeSlug);
+      if (!SAFE_DOC_SEGMENT.test(typeSlug) || !fs.statSync(typePath).isDirectory()) return;
+      fs.readdirSync(typePath).forEach(function (f) {
+        if (!/\.(md|html)$/.test(f) || f.startsWith('_')) return;
+        const base = f.replace(/\.(md|html)$/, '');
+        out.push({ topic: topicSlug, type: typeSlug, base: base, file: f, href: '/docs/' + topicSlug + '/' + typeSlug + '/' + base });
+      });
+    });
+  });
+  return out;
 }
 
 /**
@@ -1130,9 +912,9 @@ function buildDocEntry (topicSlug, typeSlug, file) {
   const isHtml = file.endsWith('.html');
   const base = file.replace(/\.(md|html)$/, '');
   const content = fs.readFileSync(fullPath, 'utf8');
-  const stats = fs.statSync(fullPath);
   let title;
   let description = null;
+  let date = null;
   if (isHtml) {
     const t = content.match(/<title>([\s\S]*?)<\/title>/i);
     title = t ? t[1].trim() : humaniseSlug(base);
@@ -1141,6 +923,9 @@ function buildDocEntry (topicSlug, typeSlug, file) {
     // Environment Agency's checklists" — was cut off mid-sentence on the card.
     const d = content.match(/<meta\s+name=["']description["']\s+content=(["'])([\s\S]*?)\1/i);
     description = d ? d[2] : null;
+    // The doc's own date, not the file's: mtime resets on every clone and deploy.
+    const when = content.match(/<meta\s+name=["']artifact-date["']\s+content=["'](\d{4}-\d{2}-\d{2})["']/i);
+    date = when ? when[1] : null;
   } else {
     const t = content.match(/^#\s+(.+)$/m);
     title = t ? t[1] : humaniseSlug(base);
@@ -1162,319 +947,87 @@ function buildDocEntry (topicSlug, typeSlug, file) {
     description: description,
     format: isHtml ? 'html' : 'md',
     href: '/docs/' + topicSlug + '/' + typeSlug + '/' + base,
-    lastModified: stats.mtime
+    date: date,
+    archived: typeSlug === 'archive',
+    section: docSectionSlug(topicSlug, base)
   };
 }
 
 /**
- * Regroup a topic's docs by work area, using the DOCS_AREAS map. Archived docs
- * are excluded — they are listed separately. Returns null for a topic with no
- * area map, so it keeps the by-type grouping.
- */
-function groupTopicByArea (topicSlug, types) {
-  const map = DOCS_AREAS[topicSlug];
-  if (!map) return null;
-  const live = [];
-  types.forEach(function (t) {
-    if (t.slug === 'archive') return;
-    t.docs.forEach(function (d) { live.push(d); });
-  });
-  const claimed = {};
-  const areas = map.map(function (area) {
-    const docs = area.docs
-      .map(function (name) {
-        return live.find(function (d) { return d.filename === name; });
-      })
-      .filter(Boolean);
-    docs.forEach(function (d) { claimed[d.filename] = true; });
-    return { title: area.title, docs: docs };
-  }).filter(function (a) { return a.docs.length; });
-  const unplaced = live.filter(function (d) { return !claimed[d.filename]; });
-  if (unplaced.length) {
-    areas.push({ title: 'Not yet placed in a work area', docs: unplaced });
-  }
-  return areas;
-}
-
-/**
- * The id a section of the docs index carries, so a breadcrumb can link to it.
- */
-function docsAnchor (title) {
-  return 'section-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-/**
- * Breadcrumbs for one doc: where the docs index lists it. Mirrors the index's
- * grouping (topic group, work area or type sub-folder) without scanning the
- * tree, so it costs nothing per request. A build guide is listed under Build
- * guides, so that is where its trail starts.
+ * Breadcrumbs for one doc: where the docs index lists it. Costs no scan.
+ * A build guide is listed under Build guides, so that is where its trail starts.
  */
 function docBreadcrumbs (topicSlug, typeSlug, file) {
   if (typeSlug === 'requirements' && /-build-guide$/.test(file)) {
     return [{ text: 'Build guides', href: '/build-guides' }];
   }
-  const topic = DOCS_TOPICS.find(function (t) { return t.slug === topicSlug; });
-  if (!topic) return [{ text: 'Notes and thinking', href: '/docs' }];
-
-  // A doc a cross topic claims is listed there, under its type table.
-  const cross = typeSlug !== 'archive' && DOCS_CROSS_TOPIC_OF[file];
-  if (cross && DOCS_TOPIC_GROUP_OF[cross.slug]) {
-    const crossGroup = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === DOCS_TOPIC_GROUP_OF[cross.slug]; });
-    return [
-      { text: 'Notes and thinking', href: '/docs' },
-      { text: crossGroup.title, href: '/docs?topic=' + crossGroup.slug },
-      { text: cross.title, href: '/docs?topic=' + crossGroup.slug }
-    ];
-  }
-  if (cross) {
-    const typeTitle = DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug);
-    return [
-      { text: 'Notes and thinking', href: '/docs' },
-      { text: cross.title, href: '/docs?topic=' + cross.slug },
-      { text: typeTitle, href: '/docs?topic=' + cross.slug + '#' + docsAnchor(cross.slug + ' ' + typeTitle) }
-    ];
-  }
-
-  const group = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === DOCS_TOPIC_GROUP_OF[topicSlug]; });
-  const tab = group || topic;
-  const tabHref = '/docs?topic=' + tab.slug;
-
-  let section;
-  if (typeSlug === 'archive') {
-    section = null;
-  } else if (group) {
-    section = topic.title;
-  } else if (DOCS_AREAS[topicSlug]) {
-    const area = DOCS_AREAS[topicSlug].find(function (a) { return a.docs.indexOf(file) !== -1; });
-    section = area ? area.title : 'Not yet placed in a work area';
-  } else {
-    section = DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug);
-  }
-
-  const crumbs = [
-    { text: 'Notes and thinking', href: '/docs' },
-    { text: tab.title, href: tabHref }
-  ];
-  if (section && DOCS_STREAMS[topicSlug]) {
-    const stream = DOCS_STREAMS[topicSlug].find(function (s) { return s.docs.indexOf(file) !== -1; });
-    const streamTitle = stream ? stream.title : 'Not yet placed in a stream';
-    crumbs.push({ text: streamTitle, href: tabHref + '#' + docsAnchor(tab.slug + ' ' + streamTitle) });
-    const within = docStreamSection(stream, file) || section;
-    crumbs.push({ text: within, href: tabHref + '#' + docsAnchor(tab.slug + ' ' + streamTitle + ' ' + within) });
-    return crumbs;
-  }
-  if (section) crumbs.push({ text: section, href: tabHref + '#' + docsAnchor(tab.slug + ' ' + section) });
-  else crumbs.push({ text: 'Archive', href: tabHref });
+  const crumbs = [{ text: 'Notes and thinking', href: '/docs' }];
+  if (typeSlug === 'archive') return crumbs.concat({ text: 'Archive', href: '/docs#docs-archive' });
+  const section = DOCS_SECTIONS.find(function (s) { return s.slug === docSectionSlug(topicSlug, file); });
+  if (section) crumbs.push({ text: section.title, href: '/docs?topic=' + section.slug });
   return crumbs;
 }
 
 /**
- * Scan app/docs/<topic>/<type>/ and build the topic -> type -> docs tree.
- * Runs on each request so new files appear without a restart.
+ * Everything the docs index shows: start here, recently updated, each section
+ * (key docs, then the rest newest first) and the archive. Runs on each request
+ * so new files appear without a restart.
  */
-function buildDocsTree () {
-  const typeOrder = Object.keys(DOCS_TYPE_LABELS);
-  // Docs claimed by a cross topic, keyed by its slug then type slug. They are
-  // taken out of their folder's topic as the tree is scanned, so no topic
-  // lists a doc twice.
-  const pulled = {};
-  function pull (typeSlug, docs) {
-    return docs.filter(function (doc) {
-      const cross = DOCS_CROSS_TOPIC_OF[doc.filename];
-      if (!cross) return true;
-      pulled[cross.slug] = pulled[cross.slug] || {};
-      pulled[cross.slug][typeSlug] = pulled[cross.slug][typeSlug] || [];
-      pulled[cross.slug][typeSlug].push(doc);
-      return false;
-    });
-  }
-  const built = DOCS_TOPICS.map(function (topic) {
-    const topicPath = path.join(docsDir, topic.slug);
-    let types = [];
-    if (fs.existsSync(topicPath)) {
-      types = fs.readdirSync(topicPath)
-        .filter(function (t) {
-          return SAFE_DOC_SEGMENT.test(t) && fs.statSync(path.join(topicPath, t)).isDirectory();
-        })
-        .map(function (typeSlug) {
-          const typePath = path.join(topicPath, typeSlug);
-          const docs = fs.readdirSync(typePath)
-            .filter(function (f) { return (f.endsWith('.md') || f.endsWith('.html')) && !f.startsWith('_'); })
-            // Build guides are listed at /build-guides, not among the notes
-            .filter(function (f) { return !/-build-guide\.html$/.test(f); })
-            // The patterns page is in the docs navigation, not among the notes
-            .filter(function (f) { return !(topic.slug === 'design-patterns' && typeSlug === 'patterns' && f === 'patterns.html'); })
-            .map(function (f) { return buildDocEntry(topic.slug, typeSlug, f); })
-            .sort(function (a, b) { return b.lastModified - a.lastModified; });
-          return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: typeSlug === 'archive' ? docs : pull(typeSlug, docs) };
-        })
-        .filter(function (t) { return t.docs.length; })
-        .sort(function (a, b) {
-          return docsTypeRank(a.slug, typeOrder) - docsTypeRank(b.slug, typeOrder);
-        });
-    }
-    const docCount = types.reduce(function (n, t) { return n + t.docs.length; }, 0);
-    const archived = types.find(function (t) { return t.slug === 'archive'; });
-    return {
-      slug: topic.slug,
-      title: topic.title,
-      description: topic.description,
-      types: types,
-      areas: groupTopicByArea(topic.slug, types),
-      streams: groupTopicByStream(topic.slug, types),
-      archive: archived ? archived.docs : [],
-      docCount: docCount
-    };
-  }).filter(function (t) { return t.docCount; });
-
-  // Each cross topic becomes one item, its docs in type tables in type order,
-  // placed after the topic it names.
-  DOCS_CROSS_TOPICS.forEach(function (cross) {
-    const byType = pulled[cross.slug] || {};
-    const types = Object.keys(byType)
-      .map(function (typeSlug) {
-        return { slug: typeSlug, title: DOCS_TYPE_LABELS[typeSlug] || humaniseSlug(typeSlug), docs: byType[typeSlug] };
-      })
-      .sort(function (a, b) { return docsTypeRank(a.slug, typeOrder) - docsTypeRank(b.slug, typeOrder); });
-    const docCount = types.reduce(function (n, t) { return n + t.docs.length; }, 0);
-    if (!docCount) return;
-    const item = {
-      slug: cross.slug,
-      title: cross.title,
-      description: cross.description,
-      types: types,
-      areas: null,
-      streams: null,
-      archive: [],
-      docCount: docCount
-    };
-    const at = built.findIndex(function (t) { return t.slug === cross.after; });
-    built.splice(at === -1 ? built.length : at + 1, 0, item);
+function buildDocsIndex () {
+  const all = listDocFiles().map(function (f) { return buildDocEntry(f.topic, f.type, f.file); });
+  const live = all.filter(function (d) {
+    // Build guides are listed at /build-guides; the patterns page is in the docs nav
+    return !d.archived && !/-build-guide$/.test(d.filename) && d.href !== '/docs/design-patterns/patterns/patterns';
   });
-
-  return foldTopicGroups(built);
+  const newestFirst = function (a, b) { return (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title); };
+  const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
+  return {
+    startHere: DOCS_START_HERE.map(byName).filter(Boolean),
+    recent: live.filter(function (d) { return d.date; }).sort(newestFirst).slice(0, 6),
+    sections: DOCS_SECTIONS.map(function (s) {
+      return {
+        slug: s.slug,
+        title: s.title,
+        description: s.description,
+        key: s.key.map(byName).filter(Boolean),
+        more: live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst)
+      };
+    }).filter(function (s) { return s.key.length + s.more.length; }),
+    archive: all.filter(function (d) { return d.archived; }).sort(newestFirst)
+  };
 }
 
 /**
- * Fold the members of a topic group into one synthetic topic, so several
- * folders read as a single item in the index navigation. The group takes the
- * position of its first member, each member becomes one section inside it, and
- * members with no docs are left out. Members keep their own folders and URLs —
- * this only changes how the index lists them.
- */
-function foldTopicGroups (topics) {
-  const out = [];
-  const done = {};
-  topics.forEach(function (topic) {
-    const groupSlug = DOCS_TOPIC_GROUP_OF[topic.slug];
-    if (!groupSlug) {
-      out.push(topic);
-      return;
-    }
-    if (done[groupSlug]) return;
-    done[groupSlug] = true;
-
-    const group = DOCS_TOPIC_GROUPS.find(function (g) { return g.slug === groupSlug; });
-    const members = group.members
-      .map(function (slug) {
-        return topics.find(function (t) { return t.slug === slug; });
-      })
-      .filter(Boolean);
-
-    // One section per member, its type sub-folders flattened into a single
-    // list so the section reads as "everything we have on registration".
-    const areas = members.map(function (member) {
-      const docs = [];
-      member.types.forEach(function (type) {
-        if (type.slug === 'archive') return;
-        type.docs.forEach(function (doc) { docs.push(doc); });
-      });
-      return { title: member.title, docs: docs };
-    }).filter(function (area) { return area.docs.length; });
-
-    const archive = [];
-    members.forEach(function (member) {
-      member.archive.forEach(function (doc) { archive.push(doc); });
-    });
-
-    out.push({
-      slug: group.slug,
-      title: group.title,
-      description: group.description,
-      types: [],
-      areas: areas,
-      streams: group.streams ? groupAreasByStream(group, areas) : null,
-      archive: archive,
-      docCount: members.reduce(function (n, member) { return n + member.docCount; }, 0)
-    });
-  });
-  return out;
-}
-
-/**
- * Split a group's member sections by stream: each stream heading holds the
- * member sections again, with only its own docs. Docs no stream lists go to
- * the group's fallback stream.
- */
-function groupAreasByStream (group, areas) {
-  const streamOf = {};
-  group.streams.forEach(function (stream) {
-    stream.docs.forEach(function (name) { streamOf[name] = stream.title; });
-  });
-  const titles = group.streams.map(function (s) { return s.title; }).concat(group.streamFallback);
-  return titles.map(function (title) {
-    const sectionOf = (group.streams.find(function (s) { return s.title === title; }) || {}).sectionOf || {};
-    const inStream = function (d) { return (streamOf[d.filename] || group.streamFallback) === title; };
-    const allDocs = [];
-    areas.forEach(function (area) {
-      area.docs.filter(inStream).forEach(function (d) { allDocs.push({ doc: d, section: sectionOf[d.filename] || area.title }); });
-    });
-    return {
-      title: title,
-      hideHeading: !!(group.streams.find(function (s) { return s.title === title; }) || {}).hideHeading,
-      archived: !!group.archiveFallback && title === group.streamFallback,
-      // A sectionOf title that is not a member folder becomes a section of its own, listed first.
-      types: Object.values(sectionOf).filter(function (t, i, all) {
-        return all.indexOf(t) === i && !areas.some(function (a) { return a.title === t; });
-      }).concat(areas.map(function (area) { return area.title; })).map(function (sectionTitle) {
-        return {
-          title: sectionTitle,
-          docs: allDocs.filter(function (x) { return x.section === sectionTitle; }).map(function (x) { return x.doc; })
-        };
-      }).filter(function (t) { return t.docs.length; })
-    };
-  }).filter(function (s) { return s.types.length; });
-}
-
-/**
- * Find a doc anywhere in the tree by its base filename (for legacy redirects).
+ * Find a doc anywhere on disk by its base filename (for legacy redirects).
+ * Filenames are unique across app/docs.
  */
 function findDocByFilename (filename) {
-  const tree = buildDocsTree();
-  // A grouped topic keeps its docs in areas, not types, and archived docs sit
-  // apart from both, so search all three.
-  for (let i = 0; i < tree.length; i++) {
-    const lists = tree[i].types.concat(tree[i].areas || []).map(function (t) { return t.docs; });
-    lists.push(tree[i].archive || []);
-    for (let j = 0; j < lists.length; j++) {
-      const hit = lists[j].find(function (d) { return d.filename === filename; });
-      if (hit) return hit;
-    }
-  }
-  return null;
+  return listDocFiles().find(function (d) { return d.base === filename; }) || null;
 }
 
 /**
- * Documentation index - topics, each with type sub-groups listing both
- * markdown docs and HTML artefacts.
+ * Where a renamed or merged doc now lives, with the section it was merged
+ * into: DOCS_RENAMED values may carry a #fragment. Returns an href or null.
+ */
+function findRenamedDoc (filename) {
+  const to = DOCS_RENAMED[filename];
+  if (!to) return null;
+  const hit = findDocByFilename(to.split('#')[0]);
+  return hit ? hit.href + (to.indexOf('#') === -1 ? '' : '#' + to.split('#')[1]) : null;
+}
+
+/**
+ * Documentation index: start here, recently updated, one accordion section
+ * per DOCS_SECTIONS entry, and the archive.
  *
  * Route: GET /docs
  */
 router.get('/docs', function (req, res) {
   try {
-    const topics = buildDocsTree();
-    const active = topics.find(function (t) { return t.slug === req.query.topic; });
-    res.render('docs-index', { topics: topics, activeTopic: active ? active.slug : null, docsAnchor: docsAnchor });
+    const index = buildDocsIndex();
+    const q = req.query.topic;
+    const activeTopic = DOCS_SECTIONS.some(function (s) { return s.slug === q; }) ? q : (DOCS_TOPIC_ALIASES[q] || null);
+    res.render('docs-index', Object.assign(index, { activeTopic: activeTopic }));
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });
@@ -1547,10 +1100,8 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
   if (moved) return res.redirect(301, moved.href);
 
   // Renaming a doc's file breaks older links too. Never remove an entry.
-  // A build guide is not in the docs tree, so look for it among the guides too.
-  const renamed = DOCS_RENAMED[file] && (findDocByFilename(DOCS_RENAMED[file]) ||
-    findBuildGuides().find(function (g) { return g.href.endsWith('/' + DOCS_RENAMED[file]); }));
-  if (renamed) return res.redirect(301, renamed.href);
+  const renamed = findRenamedDoc(file);
+  if (renamed) return res.redirect(301, renamed);
 
   return res.status(404).render('error', {
     error: 'Page not found',
@@ -1612,8 +1163,9 @@ router.get('/docs/:filename', function (req, res) {
     return res.status(400).send('Invalid filename');
   }
   const hit = findDocByFilename(filename);
-  if (hit) {
-    return res.redirect(301, hit.href);
+  const target = hit ? hit.href : findRenamedDoc(filename);
+  if (target) {
+    return res.redirect(301, target);
   }
   return res.status(404).render('error', {
     error: 'Page not found',

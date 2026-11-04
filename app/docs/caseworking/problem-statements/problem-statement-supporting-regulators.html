@@ -8,7 +8,7 @@
   <title>Supporting the work of regulators: problem statement</title>
   <meta name="description" content="The top-level problem statement for the regulator capability, framing the rest around caseworking and risk identification.">
   <meta name="artifact-type" content="report">
-  <meta name="artifact-date" content="2026-07-03">
+  <meta name="artifact-date" content="2026-11-04">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -60,6 +60,7 @@
               <li class="moj-side-navigation__item"><a href="#2-risk-and-compliance-identification">2. Risk and compliance identification</a></li>
               <li class="moj-side-navigation__item"><a href="#why-it-matters">Why it matters</a></li>
               <li class="moj-side-navigation__item"><a href="#the-opportunity">The opportunity</a></li>
+              <li class="moj-side-navigation__item"><a href="#direct-registrants-capability-map">Direct registrants: capability map</a></li>
               <li class="moj-side-navigation__item"><a href="#where-the-evidence-comes-from">Where the evidence comes from</a></li>
             </ol>
           </nav>
@@ -144,6 +145,27 @@
 
           <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
+          <h2 class="govuk-heading-l" id="direct-registrants-capability-map">Direct registrants: capability map</h2>
+
+        </div>
+      </div>
+
+      <!-- Merged from caseworking/product/direct-registrants-workflow.html. The diagram and its
+           styles are the shared partial _casework-model-diagram.html, injected client-side into [data-include]. -->
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <div data-include="/docs/caseworking/product/_casework-model-diagram"></div>
+
+        </div>
+      </div>
+
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <p class="govuk-body govuk-!-margin-top-6">Each label maps to a <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user need</a>. Only the submission-data feed and actioning run in the service today. This mapping was created to help visualise design thinking. It isn't an agreed deliverable.</p>
+
+          <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
           <section>
             <h2 class="govuk-heading-m" id="where-the-evidence-comes-from">Where the evidence comes from</h2>
             <p class="govuk-body">Every quote above is taken from research with regulators at the Environment Agency (EA) and the Northern Ireland Environment Agency (NIEA). The two sources are:</p>
@@ -163,5 +185,14 @@
     </main>
   </div>
 
+  <script>
+    // Inject any shared HTML partials referenced by [data-include].
+    document.querySelectorAll('[data-include]').forEach(function (el) {
+      fetch(el.getAttribute('data-include'))
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
+        .then(function (html) { el.innerHTML = html; })
+        .catch(function () {});
+    });
+  </script>
 </body>
 </html>
