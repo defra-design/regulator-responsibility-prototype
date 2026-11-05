@@ -35,7 +35,7 @@
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
               {% if activeTab == 'caseworking' and caseworkingSection == 'cdp-migration' %}aria-current="page"{% endif %}
-              href="/?tab=caseworking&section=cdp-migration">CDP migration</a>
+              href="/?tab=caseworking&section=cdp-migration">Move to CDP</a>
           </li>
           <li class="moj-sub-navigation__item">
             <a class="moj-sub-navigation__link"
@@ -318,7 +318,7 @@
 
         {% if caseworkingSection == 'cdp-migration' %}
 
-        <h2 class="govuk-heading-l govuk-!-margin-top-4">CDP migration</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-4">Move to CDP</h2>
         <p class="govuk-body">Documenting how we transition regulator services from Azure to CDP.</p>
 
         {# ── Design options ──────────────────────────── #}
@@ -338,9 +338,9 @@
             status: "In progress",
             statusClass: "govuk-tag--blue",
             viable: true,
-            heading: "Option 2.1: allocation",
+            heading: "Caseworking in CDP",
             variantsLabel: "Index page",
-            body: "Builds on the work in Option 2 and adds the ability to allocate work.",
+            body: "Baseline the existing system in CDP whilst enabling caseworking with the ability to allocate cases.",
             linkGroups: [
               { heading: "First release", links: [
                 { text: "Admin user", href: "/v4/regulator-index?persona=admin-user" }
