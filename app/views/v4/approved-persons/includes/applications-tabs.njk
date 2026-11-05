@@ -61,6 +61,7 @@
           <tr class="govuk-table__row">
             {{ alloc.headLead(kind, id) }}
             <th class="govuk-table__header govuk-!-width-one-quarter" scope="col" aria-sort="none">Organisation</th>
+            <th class="govuk-table__header" scope="col" aria-sort="none">Organisation ID</th>
             {# Must match the route's sort: work tabs oldest first, Completed newest
                first. MoJ's sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'completed' else 'ascending' }}" data-type="date">Date submitted</th>
@@ -73,6 +74,7 @@
             <tr class="govuk-table__row">
               {{ alloc.rowLead(kind, id, app.id, app.organisation) }}
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}">{{ app.organisation }}</a></td>
+              <td class="govuk-table__cell">{{ app.submissionId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationDateIso }}">{{ app.applicationDate or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">
                 {# Whether the request holds one application or several, so a
