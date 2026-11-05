@@ -28,6 +28,7 @@ Every feature request must be able to answer these clearly. Ask them in order:
 - Describe the problem in one sentence from the user's perspective
 - Is this a usability problem, a data problem, a workflow problem, or a compliance problem?
 - Have we seen evidence of this problem? (research sessions, support queries, analytics)
+- If the request proposes AI or automation: is it the right tool, or would a rule or existing technology do the job? Let the need lead, not the technology (GDS AI Playbook, summary at `app/docs/shared/guidance/ai-playbook.md`)
 
 ### 3. Who is it for?
 - Which user group? (information management staff, data analysts, compliance officers)
@@ -46,7 +47,7 @@ Every feature request must be able to answer these clearly. Ask them in order:
 - **Ask 2-3 questions at a time**, not all four blocks at once
 - **Build on answers** — if question 1 reveals the problem clearly, skip to question 3
 - **Accept "I don't know yet"** — that's useful information. Flag it as an open question rather than blocking progress
-- **Read existing docs first** — check `app/docs/shared/guidance/PEPR_GUIDANCE.md`, `app/docs/shared/guidance/PEPR_REGULATIONS.md`, `app/docs/caseworking/reference/CW_USER-JOURNEYS.md`, and the `app/docs/<topic>/requirements/` folders before asking things the project already answers
+- **Read existing docs first** — check `app/docs/shared/guidance/PEPR_GUIDANCE.md`, `app/docs/shared/guidance/PEPR_REGULATIONS.md`, `app/docs/shared/guidance/ai-playbook.md` (when AI or automation is involved), `app/docs/caseworking/reference/CW_USER-JOURNEYS.md`, and the `app/docs/<topic>/requirements/` folders before asking things the project already answers
 
 ## What you produce
 

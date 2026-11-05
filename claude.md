@@ -45,6 +45,7 @@ This is a **GOV.UK Prototype Kit** application for exploring solutions that supp
 - Certificates of compliance: `app/docs/certificates-of-compliance/`
 - MoJ Frontend v11 components: `app/docs/shared/reference/MOJ_FRONTEND.md`
 - DWP Frontend v4 components and patterns: `app/docs/shared/reference/DWP_FRONTEND.md`
+- GDS AI Playbook (Feb 2025) summary: `app/docs/shared/guidance/ai-playbook.md`. Apply it whenever a design proposes AI, auto-flagging or auto-accept: start from the need; a decision with legal effect (grant, refuse, accept, reject, cancel) stays with a human, and automation only supports it (playbook p.73; whether UK GDPR Art 22 applies is for legal to confirm); show automated output as a finding to check, with its reason.
 
 **Key domain timing (pEPR annual cycle):** Spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
 - **Year Y−1 (data year):** Producer collects and reports packaging data. H1 due 1 Oct (Y−1), H2 due ~1 Apr (Y).
@@ -297,6 +298,7 @@ When starting agent-heavy work, use a sub-agent to audit all route files for bro
 ## Reminders
 
 - **Never commit sensitive data** to the repository.
+- **Check every package before adding it** — confirm it exists on npm and is the real one, not a hallucinated name (AI Playbook p.94).
 - **Prefer GOV.UK components** over custom HTML.
 - **Keep it simple** — prototype, don't over-engineer.
 - **Use real-looking data** for realistic testing.

@@ -19,6 +19,7 @@ This prototype supports regulators (Environment Agency, Natural Resources Wales,
 **Domain references available:**
 - `app/docs/shared/guidance/PEPR_GUIDANCE.md` — submission rules, reporting frequencies, key dates
 - `app/docs/shared/guidance/PEPR_REGULATIONS.md` — statutory instrument governing pEPR
+- `app/docs/shared/guidance/ai-playbook.md` — GDS AI Playbook summary: read when a feature involves AI, auto-flagging or auto-accept
 - `app/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS.md` — CoC functional requirements
 - `app/docs/caseworking/reference/CW_USER-JOURNEYS.md` — existing user journeys
 - `app/data/submissions.json` — current data structure
@@ -81,6 +82,7 @@ After the user answers, do not just accept everything at face value:
 - **Challenge assumptions** — "You said all users can do X, but the regulations say only approved persons can. Should we check role?"
 - **Spot gaps** — "You've described the happy path, but what happens if the organisation has no approved person?"
 - **Cross-reference regulations** — Check `PEPR_REGULATIONS.md` and `PEPR_GUIDANCE.md` to validate that the feature aligns with regulatory requirements
+- **Human decision point** — If the feature automates a check, flag or decision, ask where the human decides, what they see to decide, and how they override the system. The AI Playbook says services that affect legal rights must only use AI to support a human decision (p.73 of the PDF, summarised in `app/docs/shared/guidance/ai-playbook.md`). Capture it as a business rule.
 - **Identify dependencies** — "This needs the organisation's producer class, which isn't in the current data model"
 
 Ask follow-up questions in focused batches until you have enough clarity to write requirements.

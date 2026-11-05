@@ -99,6 +99,13 @@ Review against the 14 points of the Service Standard:
   - User satisfaction
   - Drop-off points
 
+### 11. AI and automation
+When a feature proposes AI, auto-flagging, auto-accept or any automated judgement, check it against the GDS AI Playbook (summary: `app/docs/shared/guidance/ai-playbook.md`):
+- Is it led by a user need or pain point, not by what the technology can do? Would a rule or established technology do the job just as well?
+- Registration, packaging data and certificate decisions change a producer's legal position. Automation may support the caseworker's decision but must not make it: the AI Playbook says services that affect legal rights must only use AI to support a human decision (p.73). Flag any design where a decision with legal effect happens with no meaningful human review
+- Can the caseworker see why the system made its judgement, check it and override it?
+- What happens to the service if the automation is wrong or switched off?
+
 ## Context: this prototype
 
 This is a prototype for UK regulator agencies handling producer and compliance scheme registration and packaging data. The primary user groups are:

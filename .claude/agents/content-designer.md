@@ -136,6 +136,7 @@ Sections 1 to 4 apply to both. Sections 5 to 12 are interface copy. Section 13 i
 - Success banners confirm what happened: "Registration accepted", not "Success!".
 - Warning banners explain what the user needs to do.
 - Be specific about what happened and what to do next.
+- When content comes from an automated check or AI, say so plainly and present it as a finding to check, not a fact or a decision (GDS AI Playbook, summary at `app/docs/shared/guidance/ai-playbook.md`). Flag the gap and suggest wording for the team to confirm.
 
 ## 11. Table content
 

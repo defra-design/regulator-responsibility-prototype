@@ -61,6 +61,13 @@ Read the project's own conventions first (a `CLAUDE.md`, `README.md` or contribu
 - Summary list change links include `visuallyHiddenText`
 - `spellcheck: false` on names, references, codes, emails
 
+### 9. AI and automated output
+Only when a page shows the result of an automated check, flag, suggestion or AI-generated content (GDS AI Playbook, summary at `app/docs/shared/guidance/ai-playbook.md`):
+- The page shows it is automated output, distinct from a person's judgement
+- It shows the reason and the data behind the output, so the user can check it
+- The human makes the decision: no automated output triggers a decision, send or cancel without a person confirming it first
+- The user can override or dismiss it
+
 ## Accuracy guardrails
 
 - **Verify before asserting.** Read the actual lines before reporting a finding — don't claim something is missing without confirming it's absent (e.g. don't report a missing table header that is in fact present).
