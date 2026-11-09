@@ -109,7 +109,7 @@
                 {% endif %}
               {% endif %}
               {% if includeDateColumn %}
-                <td class="govuk-table__cell" data-sort-value="{{ cert.submissionDate | isoDate }}">
+                <td class="govuk-table__cell" data-sort-value="{{ cert.submittedAt or (cert.submissionDate | isoDate) }}">
                   {% if cert.submissionDate %}{{ cert.submissionDate | displayDate }}{% else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">No data</span>{% endif %}
                 </td>
               {% endif %}

@@ -290,6 +290,14 @@ function enrichCertificates (sessionOverrides, opts) {
       submissionTime = ('0' + hours).slice(-2) + ':' + ('0' + minutes).slice(-2)
     }
 
+    // Day and time as one sortable value (YYYY-MM-DDTHH:MM), standing in for
+    // the live service's created timestamp. Pages still show submissionDate.
+    var day = cert.submissionDate ? new Date(cert.submissionDate) : null
+    var submittedAt = day && !isNaN(day.getTime())
+      ? day.getFullYear() + '-' + ('0' + (day.getMonth() + 1)).slice(-2) + '-' + ('0' + day.getDate()).slice(-2) +
+        'T' + (submissionTime || '00:00')
+      : null
+
     // Reg 43(3)(c) is the recycling obligation, so a compliance scheme
     // that hasn't met its recycling obligations cannot be compliant with
     // reg 43 overall — cascade the failure regardless of the source value.
@@ -303,6 +311,7 @@ function enrichCertificates (sessionOverrides, opts) {
       obligationPercent: obligationPercent,
       breakdown: breakdown,
       submissionTime: submissionTime,
+      submittedAt: submittedAt,
       reg43Status: reg43Status
     })
   })

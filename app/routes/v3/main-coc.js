@@ -134,10 +134,10 @@ function heldCancelReason (req, cert) {
 
 var helpers = {}
 
-// Newest first, then organisation name A–Z: dates are day-only, so most rows
-// share one, and the live service breaks the tie by name.
+// Newest date and time first, then organisation name A–Z on an exact tie, as
+// the live service sorts on its created timestamp. Undated rows go last.
 function byNewestThenName (a, b) {
-  return (new Date(b.submissionDate) - new Date(a.submissionDate)) ||
+  return String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')) ||
     String(a.orgName).localeCompare(String(b.orgName))
 }
 
@@ -2621,4 +2621,4 @@ function registerMainCocRoutes (router) {
 
 // enrichCertificates and closeV2Period are exported for scripts/data-states,
 // which checks the data the pages show rather than the raw JSON.
-module.exports = { registerMainCocRoutes, helpers, enrichCertificates, closeV2Period, buildPreviousCertificates, getHistoricalDate, getHistoricalRef }
+module.exports = { registerMainCocRoutes, helpers, byNewestThenName, enrichCertificates, closeV2Period, buildPreviousCertificates, getHistoricalDate, getHistoricalRef }
