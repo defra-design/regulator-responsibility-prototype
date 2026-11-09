@@ -260,6 +260,64 @@ window.GOVUKPrototypeKit.documentReady(() => {
   });
 
   // --------------------------------------------
+  // Sortable table: first direction and tiebreak
+  // REUSABLE: opt in on any moj-sortable-table.
+  //   <th data-sort-first="descending">  first click on the column sorts descending
+  //   <table data-sort-tiebreak="0">     tied rows A–Z by that column's text
+  //
+  // Why: MoJ always starts a column ascending and leaves tied rows in their
+  // previous order. The live CoC list starts Date submitted newest first and
+  // breaks every tie by organisation name. This runs in the capture phase, so
+  // it goes before MoJ's own click handler; MoJ's stable sort then keeps the
+  // A–Z order within ties, whichever direction it sorts.
+  // --------------------------------------------
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('table[data-module="moj-sortable-table"] thead th > button')
+    if (!button) return
+    var heading = button.parentElement
+    var table = heading.closest('table')
+
+    // MoJ sorts a 'none' or 'descending' column ascending, so marking it
+    // ascending makes this click sort it descending.
+    if (heading.getAttribute('data-sort-first') === 'descending' && heading.getAttribute('aria-sort') === 'none') {
+      heading.setAttribute('aria-sort', 'ascending')
+    }
+
+    var column = table.getAttribute('data-sort-tiebreak')
+    if (column === null) return
+    var tbody = table.querySelector('tbody')
+    var text = function (row) { return (row.cells[column] ? row.cells[column].textContent : '').trim() }
+    Array.from(tbody.rows)
+      .sort(function (a, b) { return text(a).localeCompare(text(b)) })
+      .forEach(function (row) { tbody.appendChild(row) })
+  }, true)
+
+  // Remember each table's sort for the browser session, as the live CoC list
+  // does per tab and producer type. Opt in: <table data-sort-remember="<key>">.
+  // Bubble phase, so MoJ has already set the new aria-sort.
+  function sortStorageKey (table) {
+    return 'sort:' + window.location.pathname + ':' + table.getAttribute('data-sort-remember')
+  }
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('table[data-sort-remember] thead th > button')
+    if (!button) return
+    var heading = button.parentElement
+    try {
+      window.sessionStorage.setItem(sortStorageKey(heading.closest('table')), heading.cellIndex + ':' + heading.getAttribute('aria-sort'))
+    } catch (err) {}
+  })
+  document.querySelectorAll('table[data-sort-remember]').forEach(function (table) {
+    var saved
+    try { saved = window.sessionStorage.getItem(sortStorageKey(table)) } catch (err) {}
+    if (!saved || !table.tHead) return
+    var parts = saved.split(':')
+    var heading = table.tHead.rows[0].cells[parts[0]]
+    var button = heading && heading.querySelector('button')
+    // At most two clicks reach either direction.
+    for (var i = 0; button && i < 2 && heading.getAttribute('aria-sort') !== parts[1]; i++) button.click()
+  })
+
+  // --------------------------------------------
   // Paginated Sortable Table
   // Adds visual pagination on top of MoJ's sortable-table component.
   //

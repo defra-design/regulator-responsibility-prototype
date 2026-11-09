@@ -134,6 +134,26 @@ function heldCancelReason (req, cert) {
 
 var helpers = {}
 
+// Newest first, then organisation name A–Z: dates are day-only, so most rows
+// share one, and the live service breaks the tie by name.
+function byNewestThenName (a, b) {
+  return (new Date(b.submissionDate) - new Date(a.submissionDate)) ||
+    String(a.orgName).localeCompare(String(b.orgName))
+}
+
+// Not submitted, in the live service's order: lowest percentage met first, or
+// Not met first for schemes (they show no percentage), then name A–Z, then ID.
+function notSubmittedOrder (isCs) {
+  return function (a, b) {
+    var primary = isCs
+      ? (a.obligationStatus === 'met') - (b.obligationStatus === 'met')
+      : (a.obligationPercent || 0) - (b.obligationPercent || 0)
+    return primary ||
+      String(a.orgName).localeCompare(String(b.orgName)) ||
+      String(a.orgId).localeCompare(String(b.orgId))
+  }
+}
+
 function registerMainCocRoutes (router) {
   helpers.getSimplifiedTabsData = getSimplifiedTabsData
   helpers.buildCancellationsTab = buildCancellationsTab
@@ -289,15 +309,11 @@ function registerMainCocRoutes (router) {
       return cert.submissionStatus !== 'Not submitted' &&
              cert.submissionStatus !== 'Late' &&
              cert.reviewStatus === 'Pending'
-    }).sort(function (a, b) {
-      return new Date(b.submissionDate) - new Date(a.submissionDate)
-    })
+    }).sort(byNewestThenName)
 
     var acceptedData = allCerts.filter(function (cert) {
       return cert.reviewStatus === 'Accepted'
-    }).sort(function (a, b) {
-      return new Date(b.submissionDate) - new Date(a.submissionDate)
-    })
+    }).sort(byNewestThenName)
 
     // Cancelled certs belong here because a cancellation leaves the producer
     // owing a new submission. The row represents that new submission, not the
@@ -316,9 +332,7 @@ function registerMainCocRoutes (router) {
         // cancelled submission, not to the one this row is waiting for.
         reg43Status: null
       })
-    }).sort(function (a, b) {
-      return (a.obligationPercent || 0) - (b.obligationPercent || 0)
-    })
+    }).sort(notSubmittedOrder(producerType === 'compliance-scheme'))
 
     // Cancelled tab — exploration view of cancelled submissions so regulators
     // can track producers who'll need to resubmit. Each cert is decorated with a synthesised resubmission
@@ -2055,19 +2069,19 @@ function registerMainCocRoutes (router) {
         filter: function (c) {
           return c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late' && c.reviewStatus === 'Pending'
         },
-        sort: byNewest
+        sort: byNewestThenName
       },
       accepted: {
         label: 'Accepted',
         filter: function (c) { return c.reviewStatus === 'Accepted' },
-        sort: byNewest
+        sort: byNewestThenName
       },
       'not-submitted': {
         label: 'Not submitted',
         filter: function (c) {
           return c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late' || c.reviewStatus === 'Cancelled'
         },
-        sort: function (a, b) { return (a.obligationPercent || 0) - (b.obligationPercent || 0) }
+        sort: notSubmittedOrder(isCs)
       },
       cancelled: {
         label: 'Cancelled',
