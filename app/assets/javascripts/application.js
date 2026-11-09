@@ -357,6 +357,27 @@ window.GOVUKPrototypeKit.documentReady(() => {
       renderControls()
     }
 
+    // Every page number, or with data-paginate-ellipsis the live CoC list's
+    // rule (waste-packaging-regulators-fe pagination/template.njk): from 7
+    // pages, the first, the last and the current page's neighbours, with an
+    // ellipsis (null) for each gap.
+    function pageNumbers (total) {
+      var pages = []
+      var i
+      if (!table.hasAttribute('data-paginate-ellipsis') || total < 7) {
+        for (i = 1; i <= total; i++) pages.push(i)
+        return pages
+      }
+      pages.push(1)
+      pages.push(currentPage < 5 ? 2 : null)
+      for (i = currentPage - 1; i <= currentPage + 1; i++) {
+        if (i > 2 && i < total) pages.push(i)
+      }
+      if (currentPage < total - 2) pages.push(currentPage === total - 3 ? total - 1 : null)
+      pages.push(total)
+      return pages
+    }
+
     function renderControls () {
       var total = totalPages()
       if (total <= 1) {
@@ -375,7 +396,11 @@ window.GOVUKPrototypeKit.documentReady(() => {
       }
 
       html += '<ul class="govuk-pagination__list">'
-      for (var i = 1; i <= total; i++) {
+      pageNumbers(total).forEach(function (i) {
+        if (i === null) {
+          html += '<li class="govuk-pagination__item govuk-pagination__item--ellipsis">&ctdot;</li>'
+          return
+        }
         var isCurrent = (i === currentPage)
         html +=
           '<li class="govuk-pagination__item' + (isCurrent ? ' govuk-pagination__item--current' : '') + '">' +
@@ -384,7 +409,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
           ' aria-label="Page ' + i + '">' +
           i +
           '</a></li>'
-      }
+      })
       html += '</ul>'
 
       if (currentPage < total) {

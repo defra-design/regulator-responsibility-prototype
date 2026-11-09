@@ -141,13 +141,18 @@ function byNewestThenName (a, b) {
     String(a.orgName).localeCompare(String(b.orgName))
 }
 
+// A missing percentage shows No data and sorts lowest, as the table does.
+function percentOrLowest (cert) {
+  return typeof cert.obligationPercent === 'number' ? cert.obligationPercent : -1
+}
+
 // Not submitted, in the live service's order: lowest percentage met first, or
 // Not met first for schemes (they show no percentage), then name A–Z, then ID.
 function notSubmittedOrder (isCs) {
   return function (a, b) {
     var primary = isCs
       ? (a.obligationStatus === 'met') - (b.obligationStatus === 'met')
-      : (a.obligationPercent || 0) - (b.obligationPercent || 0)
+      : percentOrLowest(a) - percentOrLowest(b)
     return primary ||
       String(a.orgName).localeCompare(String(b.orgName)) ||
       String(a.orgId).localeCompare(String(b.orgId))
