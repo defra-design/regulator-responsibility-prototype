@@ -71,7 +71,8 @@
 
   {% if params.tab.data and params.tab.data.length > 0 %}
     <div class="moj-scrollable-pane" role="region" tabindex="0">
-    <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+    {# data-sort-tiebreak="0": tied rows go A–Z by organisation name, as the other tabs do. #}
+    <table class="govuk-table v3-compact-table" data-module="moj-sortable-table" data-paginate-rows="50" data-sort-tiebreak="0">
       <caption class="govuk-table__caption govuk-visually-hidden">Cancelled submissions, with who cancelled each one, why, and the status of the submission sent to replace it</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
