@@ -2,9 +2,13 @@
 /**
  * Block wording changes nobody agreed.
  *
- * Reads the staged diff of every .njk template, pulls out user-facing
- * wording (text between tags, and text/html/label-style macro params), and
- * cancels out wording that was only moved. Anything left — wording added or
+ * Reads the staged diff of templates (.njk), and JS and JSON under app/,
+ * pulls out user-facing wording, and cancels out wording
+ * that was only moved. Wording is text between tags in a template, and in any
+ * file the value of a key ending in label, text, title, heading, caption,
+ * hint, legend, message, html, description, summary or placeholder
+ * (text:, captionText:, pageTitle =, "label": …). Data keys such as status,
+ * name or orgName are left alone, so mock data is not treated as copy. Anything left — wording added or
  * removed — must appear in the Content section of an open brief
  * (briefs/*.md, status not done, or a brief staged in this commit).
  *
@@ -21,17 +25,22 @@ const path = require('path')
 const { execSync } = require('child_process')
 
 const ROOT = path.join(__dirname, '..')
-// shortcut: .njk only — wording in route files (error messages) and JSON data is not checked yet
-const COPY_KEYS = 'text|html|titleText|label|hint|caption|legend|summaryText|descriptionText|heading|errorMessage|placeholder'
-const PARAM_RE = new RegExp('\\b(?:' + COPY_KEYS + ')\\s*:\\s*(["\'])((?:(?!\\1).)*)\\1', 'g')
+// shortcut: in JS and JSON only keys ending in a copy word count (label, text, title…); wording under other keys (type:, name:) is not checked
+const COPY_KEY = '\\b\\w*?(?:label|text|title|heading|caption|hint|legend|message|html|description|summary|placeholder)'
+const PARAM_RE = new RegExp(COPY_KEY + '["\']?\\s*[:=]\\s*(["\'`])((?:\\\\.|(?!\\1).)*)\\1', 'gi')
+// Diffed paths: wording in generated files and change records is not prototype copy.
+const PATHS = "'*.njk' 'app/*.js' 'app/*.json' ':(exclude)*.min.js' ':(exclude)app/data/changelog.json' ':(exclude)app/data/changes/*' ':(exclude)app/docs/*'"
+const isCode = file => /\.(js|json)$/.test(file)
+const unescape = s => s.replace(/\\u([0-9a-fA-F]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\n/g, ' ').replace(/\\(.)/g, '$1')
 
 const norm = s => s.replace(/\s+/g, ' ').trim()
 
-// Wording on one line of a template.
-function fragments (line) {
+// Wording on one line; code (JS, JSON) only has wording under copy keys.
+function fragments (line, code) {
   const out = []
   let m
-  while ((m = PARAM_RE.exec(line))) out.push(m[2])
+  while ((m = PARAM_RE.exec(line))) out.push(unescape(m[2]).replace(/\$\{[^}]*\}/g, ' '))
+  if (code) return clean(out)
   const text = line
     .replace(/\{#[\s\S]*?(#\}|$)/g, ' ')
     .replace(/\{%[\s\S]*?(%\}|$)/g, ' ')
@@ -39,6 +48,10 @@ function fragments (line) {
     .replace(/<[^>]*>?/g, ' ')
     .replace(/^[^<]*>/, ' ')
   if (!/^\s*\w+\s*:\s*\S/.test(line)) out.push(text) // a macro param line's wording comes from PARAM_RE
+  return clean(out)
+}
+
+function clean (out) {
   return out
     .map(f => norm(f.replace(/\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|<[^>]*>/g, ' ')))
     .filter(f => /[A-Za-z]{2}/.test(f))
@@ -47,8 +60,9 @@ function fragments (line) {
     .filter(f => !/^(?:&\w+;|\s)+$/.test(f))
 }
 
-// The part of a line outside comments, <script> and <style>; st carries an open block to the next line.
-function visible (line, st) {
+// The part of a line outside comments (and, in templates, <script> and <style>); st carries an open block to the next line.
+const OPENERS = { njk: /\{#|<!--|<script\b|<style\b/i, code: /\/\*|(?:^|[\s;,{(])\/\// }
+function visible (line, st, code) {
   let out = ''
   let i = 0
   while (i < line.length) {
@@ -59,10 +73,11 @@ function visible (line, st) {
       st.in = null
       continue
     }
-    const m = /\{#|<!--|<script\b|<style\b/i.exec(line.slice(i))
+    const m = OPENERS[code ? 'code' : 'njk'].exec(line.slice(i))
     if (!m) return out + line.slice(i)
     out += line.slice(i, i + m.index)
-    st.in = { '{#': '#}', '<!--': '-->' }[m[0]] || '</' + m[0].slice(1).toLowerCase() + '>'
+    if (m[0].endsWith('//')) return out + m[0].slice(0, -2) // a line comment runs to the end of the line
+    st.in = { '{#': '#}', '<!--': '-->', '/*': '*/' }[m[0]] || '</' + m[0].slice(1).toLowerCase() + '>'
     i += m.index + m[0].length
   }
   return out
@@ -74,14 +89,15 @@ function netChanges (diff) {
   const count = {}
   let before = {}
   let after = {}
+  let code = false
   for (const line of diff.split('\n')) {
-    if (line.startsWith('diff --git')) { before = {}; after = {}; continue }
-    if (/^(\+\+\+|---|@@|index |new file|deleted file|\\)/.test(line)) continue
+    if (line.startsWith('diff --git')) { before = {}; after = {}; code = isCode(line); continue }
+    if (/^(\+\+\+|---|@@|index |new file|deleted file|similarity|rename |\\)/.test(line)) continue
     const body = line.slice(1)
-    if (line[0] === ' ') { visible(body, before); visible(body, after); continue }
+    if (line[0] === ' ') { visible(body, before, code); visible(body, after, code); continue }
     const sign = line[0] === '+' ? 1 : line[0] === '-' ? -1 : 0
     if (!sign) continue
-    for (const f of fragments(visible(body, sign > 0 ? after : before))) count[f] = (count[f] || 0) + sign
+    for (const f of fragments(visible(body, sign > 0 ? after : before, code), code)) count[f] = (count[f] || 0) + sign
   }
   const added = []
   const removed = []
@@ -118,10 +134,12 @@ function readHookCommand () {
 
 if (require.main === module) {
   const command = readHookCommand()
+  // The hook's `if` filter lets through commands it cannot parse, so check this really is a commit.
+  if (command && !/\bgit\s+commit\b/.test(command)) process.exit(0)
   if (/Copy-from-user:\s*\S/.test(command)) process.exit(0)
   const git = args => execSync('git ' + args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
   const stagedFiles = git('diff --cached --name-only').split('\n')
-  const diff = git("diff --cached -U100000 -- '*.njk'")
+  const diff = git('diff --cached -U100000 -- ' + PATHS)
   const { added, removed } = unagreed(diff, agreedCopy(stagedFiles))
   if (!added.length && !removed.length) process.exit(0)
   const list = (title, xs) => xs.length ? title + '\n' + xs.map(x => '  "' + x + '"').join('\n') + '\n' : ''

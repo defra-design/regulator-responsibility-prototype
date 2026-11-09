@@ -13,7 +13,7 @@
           },
           {
             "type": "command",
-            "command": "out=$(cd \"$CLAUDE_PROJECT_DIR\" && npm test 2>&1) || { echo \"$out\" | tail -40 >&2; echo 'npm test failed. Fix the code, not the test (unless the user agrees the test is wrong), then commit.' >&2; exit 2; }",
+            "command": "grep -qE 'git[[:space:]]+commit' || exit 0; out=$(cd \"$CLAUDE_PROJECT_DIR\" && npm test 2>&1) || { echo \"$out\" | tail -40 >&2; echo 'npm test failed. Fix the code, not the test (unless the user agrees the test is wrong), then commit.' >&2; exit 2; }",
             "if": "Bash(git commit:*)",
             "timeout": 180,
             "statusMessage": "Running npm test before commit..."

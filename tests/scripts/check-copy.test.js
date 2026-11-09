@@ -48,3 +48,27 @@ describe('check-copy comments and scripts', () => {
     expect(netChanges(diff)).toEqual({ added: ['Real wording'], removed: [] })
   })
 })
+
+describe('check-copy JS and JSON', () => {
+  test('wording under copy keys counts; data, comparisons and comments do not', () => {
+    expect(fragments("  errors.push({ text: 'Enter a first name', href: '#first-name' })", true)).toEqual(['Enter a first name'])
+    expect(fragments("    captionText: 'Unassigned submissions',", true)).toEqual(['Unassigned submissions'])
+    expect(fragments("  var pageTitle = 'Assign submissions'", true)).toEqual(['Assign submissions'])
+    expect(fragments('    "label": "Compliance Schemes",', true)).toEqual(['Compliance Schemes'])
+    expect(fragments("  hint: 'You\\'re changing this'", true)).toEqual(["You're changing this"])
+    expect(fragments("  if (cert.reviewStatus === 'Pending') return", true)).toEqual([])
+    expect(fragments("  status: 'Not submitted',", true)).toEqual([])
+    expect(fragments('    "orgName": "Premier Packaging Ltd",', true)).toEqual([])
+  })
+
+  test('JS comments are ignored', () => {
+    const diff = [
+      'diff --git a/app/lib/x.js b/app/lib/x.js',
+      "+  // text: 'Old idea'",
+      "+  /* label: 'Also not copy'",
+      '+  */',
+      "+  label: 'Real label', // was 'Thing'"
+    ].join('\n')
+    expect(netChanges(diff)).toEqual({ added: ['Real label'], removed: [] })
+  })
+})
