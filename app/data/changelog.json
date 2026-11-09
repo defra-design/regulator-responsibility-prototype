@@ -1,9 +1,60 @@
 {
-  "generatedAt": "2026-11-04T12:56:34.478Z",
+  "generatedAt": "2026-11-09T13:23:53.184Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "fix(coc): 20 rows a page and the live service's page links on the certificates list",
+        "body": "Why the live service shows 20 rows a page with a shortened run of page\nlinks; the prototype showed 50 with every page number (7 at 20 a page\nwould have been 18 links).\n\n- Pending, Accepted and Not submitted show 20 rows a page. From 7 pages,\n  the links follow the live service's rule: first, last, the current\n  page's neighbours, and an ellipsis for each gap. Opt-in\n  (data-paginate-ellipsis), so other paginated tables, v4 included, keep\n  every page number and their page size.\n- A missing percentage shows No data and sorts lowest, in the tabs and\n  the search results. Every certificate has a percentage today, so\n  nothing shows it yet; the live service shows a dash here.\n\nCopy-from-user: chat, 9 Nov 2026 (\"if something is missing, put as no data\")",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T13:22:04Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "56463f8949226ec078bfd78bac1539669fb33614",
+            "shortSha": "56463f8",
+            "subject": "fix(coc): 20 rows a page and the live service's page links on the certificates list",
+            "isoDate": "2026-11-09T13:22:04Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/56463f8949226ec078bfd78bac1539669fb33614"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(coc): sort Date submitted by time, as the live service does",
+        "body": "Why the live service sorts Date submitted on the full time a submission\nwas created, so organisation name A–Z only breaks an exact-time tie. The\nprototype sorted on the day only, so every same-day submission tied and\nwent A–Z, a different order within almost every day.\n\n- Each certificate gets one sortable day + time value from its existing\n  submission date and time. Pages still show the day only.\n- Pending and Accepted sort by it, newest first, on load and on click;\n  exact ties go A–Z by name.\n- 140 submission times that shared a day and minute with another move by\n  a minute or two, so no two submissions share one, as with the live\n  service's full timestamps. Those times show on detail pages in v3 and\n  v4 (shared data); no wording changes.\n- The download stays A–Z by name, as the live service's does.\n\nBrief: briefs/2026-11-09-date-submitted-sort-by-time.md",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T13:00:37Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "87a4bd4d920fc7f0b1b401e19a81fe21e75469df",
+            "shortSha": "87a4bd4",
+            "subject": "fix(coc): sort Date submitted by time, as the live service does",
+            "isoDate": "2026-11-09T13:00:37Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/87a4bd4d920fc7f0b1b401e19a81fe21e75469df"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(coc): match the certificates list sort to the live service",
+        "body": "Why the list sorted in a different order from waste-packaging-regulators-fe,\nand tied rows (most rows share a submission day) came out in data-file\norder rather than A–Z.\n\n- Default order: Pending and Accepted newest first, then name A–Z. Not\n  submitted lowest percentage met first (direct producers) or Not met first\n  (schemes, with the arrow now on Recycling obligations), then name A–Z,\n  then ID. The export uses the same comparators.\n- Clicking a column: Date submitted starts newest first, and every tie is\n  broken by organisation name A–Z, in either direction (opt-in\n  data-sort-first and data-sort-tiebreak hooks on moj-sortable-table).\n- The sort is remembered per tab and producer type for the browser\n  session, as the live service does (data-sort-remember).\n- Schemes show Recycling obligations before Regulation 43, in the tabs\n  and the search results, as the live service does. Wording unchanged.\n\nv3 Option 2 shares the helper and macro, so it follows main.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T12:40:00Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "464c6ca37ae329742d3527f1ce67cc7237becc09",
+            "shortSha": "464c6ca",
+            "subject": "fix(coc): match the certificates list sort to the live service",
+            "isoDate": "2026-11-09T12:40:00Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/464c6ca37ae329742d3527f1ce67cc7237becc09"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(coc): close 24 of the 30 gaps in the CSoC scenarios audit",
@@ -460,57 +511,6 @@
             "subject": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
             "isoDate": "2026-10-07T09:43:18+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dad945906918d4387a30e09d95ecdcf574871029"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(coc): say \"Cancelled date\" everywhere, as production does",
-        "body": "Why production labels the cancellation date \"Cancelled date\". The prototype\nsaid \"Date cancelled\" on the cancelled submission page, the Cancelled tab\ncolumn, the archived report's history table, the Excel report's cancellation\nblocks and the Cancelled tab CSV. All now read \"Cancelled date\", matching the\nreport tables and auto-accept page that already did. The build guide's\nwording and screenshots are updated to match.",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T09:39:55+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "1fc9813a532dedfc064de49425ceca7d849074ce",
-            "shortSha": "1fc9813",
-            "subject": "feat(coc): say \"Cancelled date\" everywhere, as production does",
-            "isoDate": "2026-10-07T09:39:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1fc9813a532dedfc064de49425ceca7d849074ce"
-          }
-        ]
-      },
-      {
-        "slug": "one-submission-status-row",
-        "title": "feat(coc): label the status row \"Submission status\" on cancelled and historical pages",
-        "body": "Why production labels it \"Submission status\", and the live certificate page\nalready did since July. The cancelled submission page and the historical\ncertificate details still said \"Certificate status\" or \"Statement status\".\nBoth are now \"Submission status\" across main, CDP migration and the\nauto-accept exploration. The build guide's screenshot and open question are\nupdated to match.",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T09:09:34+01:00",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "16fc5f8aee82d0694b850beb9180d120e4e8c79b",
-            "shortSha": "16fc5f8",
-            "subject": "feat(coc): label the status row \"Submission status\" on cancelled and historical pages",
-            "isoDate": "2026-10-07T09:09:34+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/16fc5f8aee82d0694b850beb9180d120e4e8c79b"
-          }
-        ]
-      },
-      {
-        "slug": "per-tab-csv-downloads-restored",
-        "title": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
-        "body": "Why regulators use each tab's \"Download list (CSV)\" to take new submissions\ninto their own systems. The single Excel report doesn't do that job, so the\nlinks come back beside it on every tab of the main and CDP migration lists,\nfor direct producers and compliance schemes. Allocation stays without them.\n\nThe files match the live service's own: a quoted title row with the date\nand time, the tab's columns only, quotes only where needed, rows A to Z by\norganisation name, and a timestamped filename. The Cancelled tab gets a\nfile of its own, one row per cancellation, matching the tab.\n\nAlso retires the certificates--v2 list variant, its route and its index\nlink.",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T08:25:51+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "6228f6938bf716279decd71d15c4f736e0c8cb65",
-            "shortSha": "6228f69",
-            "subject": "feat(coc): bring back per-tab CSV downloads, matched to the live service",
-            "isoDate": "2026-10-07T08:25:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6228f6938bf716279decd71d15c4f736e0c8cb65"
           }
         ]
       }
@@ -2558,6 +2558,23 @@
     "caseworking-submission-allocation": [
       {
         "slug": null,
+        "title": "chore(caseworking): delete the end to end caseworking exploration",
+        "body": "Why it was never taken forward. Removes its index card and milestone,\nits six pages (v3/caseworking/casework), routes, the casework-engine,\n-queue and -allocation libs and their tests, the casework-poc data and\nits generator, and _casework.scss. case-management.js stays: the v2\nroutes use it. The Dashboards card moves to Archive on the Experiments\ntab, so the Caseworking heading there, now empty, goes too.",
+        "date": "2026-11-04",
+        "isoDate": "2026-11-04T17:33:57Z",
+        "fileCount": 24,
+        "commits": [
+          {
+            "sha": "f4f888abd82e6043c730018f27169a9a9f3cb8ac",
+            "shortSha": "f4f888a",
+            "subject": "chore(caseworking): delete the end to end caseworking exploration",
+            "isoDate": "2026-11-04T17:33:57Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f4f888abd82e6043c730018f27169a9a9f3cb8ac"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(packaging): one source for packaging data rows",
         "body": "Why caseworking packaging allocation and CDP migration options 2 and\n2.1 each kept a copy of which records are packaging submissions and how\ntheir status is read. app/lib/data/packaging.js now holds both; each\njourney adds its own display on top.\n\nChecked: packaging pages identical in the snapshot comparison;\ncheck:journeys passes.",
         "date": "2026-10-16",
@@ -3228,535 +3245,6 @@
             "subject": "by-process homepage: align CoC and packaging tabs with source listings",
             "isoDate": "2026-07-09T17:06:21+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/06a6a65b992ef2e7d8dfa76bff63c4468f5a9181"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "case to submission etc",
-        "body": "",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T15:08:12+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "3965697e9295b7a5a7dc9c91d33e3f76bb4237de",
-            "shortSha": "3965697",
-            "subject": "case to submission etc",
-            "isoDate": "2026-07-07T15:08:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3965697e9295b7a5a7dc9c91d33e3f76bb4237de"
-          }
-        ]
-      }
-    ],
-    "caseworking-end-to-end": [
-      {
-        "slug": "moj-scrollable-pane-tables",
-        "title": "refactor(v3): MoJ scrollable pane around every table",
-        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
-        "date": "2026-10-08",
-        "isoDate": "2026-10-08T10:41:53+01:00",
-        "fileCount": 127,
-        "commits": [
-          {
-            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
-            "shortSha": "de4664c",
-            "subject": "refactor(v3): MoJ scrollable pane around every table",
-            "isoDate": "2026-10-08T10:41:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
-        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
-        "date": "2026-10-08",
-        "isoDate": "2026-10-08T10:36:10+01:00",
-        "fileCount": 126,
-        "commits": [
-          {
-            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
-            "shortSha": "4663e57",
-            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
-            "isoDate": "2026-10-08T10:36:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
-          }
-        ]
-      },
-      {
-        "slug": "tables-small-text-until-tablet",
-        "title": "style(v3): 14px table text below the tablet breakpoint",
-        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
-        "date": "2026-10-08",
-        "isoDate": "2026-10-08T10:30:06+01:00",
-        "fileCount": 126,
-        "commits": [
-          {
-            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
-            "shortSha": "7aed78a",
-            "subject": "style(v3): 14px table text below the tablet breakpoint",
-            "isoDate": "2026-10-08T10:30:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
-        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T09:43:35+01:00",
-        "fileCount": 79,
-        "commits": [
-          {
-            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
-            "shortSha": "7d14190",
-            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
-            "isoDate": "2026-10-07T09:43:35+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs: rename the single producer view area and align the term in comments",
-        "body": "Why \"organisation single view\" was the older name for the same thing, and\nthe view is about one producer. Renames the docs index area, the redesign\nrequirements doc title and body, and the code comments that used the old\nterm.\n\nDeliberately untouched: the three prototype page titles on the producer\nview pages, and every filename, route and JSON key — this is a language\nchange in the docs library, not a rename.",
-        "date": "2026-08-06",
-        "isoDate": "2026-08-06T09:02:22+01:00",
-        "fileCount": 19,
-        "commits": [
-          {
-            "sha": "bc1c720f82ffe256652f8aa8060493a945b91ee4",
-            "shortSha": "bc1c720",
-            "subject": "docs: rename the single producer view area and align the term in comments",
-            "isoDate": "2026-08-06T09:02:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bc1c720f82ffe256652f8aa8060493a945b91ee4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
-        "body": "",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T14:09:32+01:00",
-        "fileCount": 17,
-        "commits": [
-          {
-            "sha": "d974acd57ecd519c88562756ec839574dfd9411a",
-            "shortSha": "d974acd",
-            "subject": "Use govuk-hint instead of custom app-empty-state for secondary text colour",
-            "isoDate": "2026-07-10T14:09:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d974acd57ecd519c88562756ec839574dfd9411a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(33-03): render raw MoJ sortable queue table with deep-link cells",
-        "body": "- Raw <table data-module=\"moj-sortable-table\"> (one module, no batch select)\n- Producer/Process/Task type/Severity/Assigned to/Open/Review columns\n- data-sort-value on every sortable cell; severity 1/0/-1, aria-sort default\n- Severity the only colour-coded column (primary anchor); [Auto-approved] fallback\n- Open + Review carry org-named govuk-visually-hidden suffix (QUEUE-04)\n- Always a visually-hidden caption",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T14:57:14+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "5e9c83eb1577fe20f13f8331b0c8ebc7a1ed5f29",
-            "shortSha": "5e9c83e",
-            "subject": "feat(33-03): render raw MoJ sortable queue table with deep-link cells",
-            "isoDate": "2026-07-07T14:57:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5e9c83eb1577fe20f13f8331b0c8ebc7a1ed5f29"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(33-03): build caseworker queue page shell — header, banner, filter, empty state",
-        "body": "- Minimal caseworker header (caption + H1), no team-lead nav\n- Just-actioned govukNotificationBanner flash block (QUEUE-06)\n- ?process= filter inset with clear-filter link (QUEUE-05)\n- 25-row slice cap + count hint; .app-empty-state empty branch\n- Dropped the batch-assign form, multi-select, checkbox and error surface",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T14:55:40+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "62e71ce1de8c800f5528487ddd4fc713b7196415",
-            "shortSha": "62e71ce",
-            "subject": "feat(33-03): build caseworker queue page shell — header, banner, filter, empty state",
-            "isoDate": "2026-07-07T14:55:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/62e71ce1de8c800f5528487ddd4fc713b7196415"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(33-02): add queue route, caseworker entry redirect, and mark-actioned stub",
-        "body": "- GET /caseworking/casework/queue renders caseworker.njk under caseworker persona\n- ?view=caseworker redirects to the queue (version-prefixed)\n- mark-actioned STUB whitelists ?case= via filterKnownKeys before session write (T-33-01)\n- Version-prefixed redirect back to the queue (D-11, Phase 35 replaces the round-trip)",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T14:49:58+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "c0172a89861948c004f79e67b51af6b070050d74",
-            "shortSha": "c0172a8",
-            "subject": "feat(33-02): add queue route, caseworker entry redirect, and mark-actioned stub",
-            "isoDate": "2026-07-07T14:49:58+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c0172a89861948c004f79e67b51af6b070050d74"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(33-02): add getQueueData builder and cw-actioned/action-flash session keys",
-        "body": "- Add ACTIONED + ACTION_FLASH keys to SESSION_KEYS\n- getQueueData composes casework-queue.buildQueue/filterByProcess (no inline reimpl)\n- Whitelist ?process= against PROCESS_META keys (T-33-01)\n- Row shape carries taskLabel + same-origin reviewHref/openHref (QUEUE-02/04)\n- Read-then-delete the one-shot action flash",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T14:47:40+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "a5302389e774b2a21dc8300f2bf1707f227fe1b8",
-            "shortSha": "a530238",
-            "subject": "feat(33-02): add getQueueData builder and cw-actioned/action-flash session keys",
-            "isoDate": "2026-07-07T14:47:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a5302389e774b2a21dc8300f2bf1707f227fe1b8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(33-01): add pure casework-queue lib",
-        "body": "- New app/lib/casework-queue.js mirroring casework-allocation.js pure-lib style\n- Exports filterAssignedTo, excludeActioned, sortSeverityFirst, filterByProcess, taskLabelFor, reviewSectionFor, buildQueue\n- Severity-first sort (red before amber), process-order tie-break; immutable inputs\n- TASK_LABELS bracketed placeholders; REVIEW_SECTION with approved-person -> approved-persons plural",
-        "date": "2026-07-07",
-        "isoDate": "2026-07-07T14:41:15+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "a8e05a9e8a4a5d61a8dee3cb938a26b343b6bf72",
-            "shortSha": "a8e05a9",
-            "subject": "feat(33-01): add pure casework-queue lib",
-            "isoDate": "2026-07-07T14:41:15+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a8e05a9e8a4a5d61a8dee3cb938a26b343b6bf72"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(caseworking): nest org-single-view iterations under producer-view/",
-        "body": "Moves org-single-view -> producer-view/version-1 and org-single-view-poc\n-> producer-view/version-2 so the two deliberate iterations of the same\ndesign area live in one folder, matching how the index presents them.\nURLs move to /v3/caseworking/producer-view/version-{1,2}; route files and\nthe version-2 mock data file stay put per the caseworking consolidation\nprecedent. All inbound links, render paths, docs and provenance comments\nupdated.",
-        "date": "2026-07-02",
-        "isoDate": "2026-07-02T20:57:29+01:00",
-        "fileCount": 50,
-        "commits": [
-          {
-            "sha": "76d3c6839ade24c16d4ff5eb5fb5b38749f7beae",
-            "shortSha": "76d3c68",
-            "subject": "refactor(caseworking): nest org-single-view iterations under producer-view/",
-            "isoDate": "2026-07-02T20:57:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/76d3c6839ade24c16d4ff5eb5fb5b38749f7beae"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(32-02): extend cases.njk with banner, multi-select, assign/change link, toolbar",
-        "body": "- Banner block above caption: error summary on empty selection, success\n  notification banner on assign/unassign (text not html, T-32-03)\n- Batch form wraps toolbar + moj-multi-select div around govukTable\n- Toolbar: always-visible [Assign selected] button above table\n- Checkbox column: name=selected-cases, value=case.key (Pitfall 1: not orgId)\n- Assign/Change link col: toggles on assigneeName == '[Unassigned]' (D-07)\n- Standalone moj-multi-select div (no moj-sortable-table clash, T-32-05)\n- All existing bracketed strings carried verbatim (CLAUDE.md, Pitfall 5)",
-        "date": "2026-07-01",
-        "isoDate": "2026-07-01T12:42:28+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "ba8f5d9461e8dc2830eefe39626c72e334741431",
-            "shortSha": "ba8f5d9",
-            "subject": "feat(32-02): extend cases.njk with banner, multi-select, assign/change link, toolbar",
-            "isoDate": "2026-07-01T12:42:28+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ba8f5d9461e8dc2830eefe39626c72e334741431"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(32-02): add caseworker picker page assign.njk",
-        "body": "- Extends v3 layout; casework div wrapper; two-thirds column\n- govukRadios with .push() pattern per MOCK_CASEWORKERS roster\n- Pre-selects currentCaseworkerId; isReassign gates Unassign option (D-06)\n- govukErrorSummary above form for POST validation re-render\n- All copy bracketed placeholders per CLAUDE.md",
-        "date": "2026-07-01",
-        "isoDate": "2026-07-01T12:41:13+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "75da7e08c74c3a1f481a631e889ee82f409279fd",
-            "shortSha": "75da7e0",
-            "subject": "feat(32-02): add caseworker picker page assign.njk",
-            "isoDate": "2026-07-01T12:41:13+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/75da7e08c74c3a1f481a631e889ee82f409279fd"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(32-01): wire assign/unassign/batch routes + flash into casework.js",
-        "body": "- Add ASSIGN_PENDING, ASSIGN_FLASH, ASSIGN_ERROR to SESSION_KEYS (all cw- prefixed)\n- Require casework-allocation lib inside handlers (no re-implementation of logic)\n- POST /caseworking/casework/assign-selected: strip sentinel, whitelist keys (T-32-02),\n  stash in ASSIGN_PENDING, redirect to picker GET\n- GET /caseworking/casework/assign: validate ?case= query param, build picker locals\n  via pickerLocalsFor(), render assign.njk with caseworkers, cancelHref, version\n- POST /caseworking/casework/assign: commit assign or unassign using pure lib funcs;\n  whitelist assign-to field (T-32-01); re-render picker with inline error if invalid;\n  persist updated map, clear ASSIGN_PENDING, set one-shot ASSIGN_FLASH, redirect\n- getCasesData: read-then-delete ASSIGN_FLASH and ASSIGN_ERROR, surface as\n  successBanner and assignError in returned locals\n- No HTML strings built in routes; no CoC/allocation imports (E2E-03)",
-        "date": "2026-07-01",
-        "isoDate": "2026-07-01T12:34:42+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "e7cf174437ce59f0961f011294d43cce368b1b3e",
-            "shortSha": "e7cf174",
-            "subject": "feat(32-01): wire assign/unassign/batch routes + flash into casework.js",
-            "isoDate": "2026-07-01T12:34:42+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e7cf174437ce59f0961f011294d43cce368b1b3e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(31): define --stop2/--stop3 so 2-slice doughnut hover is safe (WR-01)",
-        "body": "",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:43:53+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "ffa134a66840f8072fae28bd0e76728b69b37e99",
-            "shortSha": "ffa134a",
-            "subject": "fix(31): define --stop2/--stop3 so 2-slice doughnut hover is safe (WR-01)",
-            "isoDate": "2026-06-18T11:43:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ffa134a66840f8072fae28bd0e76728b69b37e99"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(31): seed non-flagged open cases so workload columns differ (WR-03)",
-        "body": "",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:43:28+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "66483a910aeea6458bd15ea8783b7b800e416b33",
-            "shortSha": "66483a9",
-            "subject": "fix(31): seed non-flagged open cases so workload columns differ (WR-03)",
-            "isoDate": "2026-06-18T11:43:28+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/66483a910aeea6458bd15ea8783b7b800e416b33"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(31): drill per-process flagged link to the flagged subset (WR-02)",
-        "body": "",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:42:23+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "92550467968471b3ac0f763727ed0ec8118a0b3f",
-            "shortSha": "9255046",
-            "subject": "fix(31): drill per-process flagged link to the flagged subset (WR-02)",
-            "isoDate": "2026-06-18T11:42:23+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/92550467968471b3ac0f763727ed0ec8118a0b3f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(31): render process label not raw token in case tables (WR-04)",
-        "body": "",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:42:09+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "e436e127f2501373c88c89315d4195323dd74d62",
-            "shortSha": "e436e12",
-            "subject": "fix(31): render process label not raw token in case tables (WR-04)",
-            "isoDate": "2026-06-18T11:42:09+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e436e127f2501373c88c89315d4195323dd74d62"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-05): add lightweight filtered case list (cases.njk)",
-        "body": "- Dashboard figures drill into it via ?process=/?severity=/?split=\n- 6-column govukTable: producer, process, reason, severity, assigned-to, action\n- Severity tag and assignee in separate columns (D-02)\n- Each row deep-links OUT to org single view via case.openHref (D-04)\n- Active filter summary with clear-filter link; empty state; 25-cap with truncation hint\n- Casework shell nav with Cases active; all copy bracketed placeholders",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:17:49+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "4b3340f6125d514e8df7f2b2f38383c258e8cd25",
-            "shortSha": "4b3340f",
-            "subject": "feat(31-05): add lightweight filtered case list (cases.njk)",
-            "isoDate": "2026-06-18T11:17:49+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4b3340f6125d514e8df7f2b2f38383c258e8cd25"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-04): add Variant B dashboard (doughnut chart) and its include",
-        "body": "- dashboard--charts.njk: Variant B page, identical structure to dashboard.njk\n  with [Chart view] marked aria-current=page and the doughnut include swapped\n  in for the headline-cards include; shared do-next/workload includes unchanged\n- dashboard-doughnut.njk: two-slice (auto/flagged) headline block reusing the\n  existing app-full-doughnut JS contract (data-module/data-slices/data-total),\n  the .v3-full-doughnut* + .v3-chart-legend* classes from _v3.scss, a single\n  --stop1 ring var, green/red legend swatches, and a visually-hidden SR table\n- Centre shows 160; slices auto 149 (green #00703c) / flagged 11 (red #d4351c)\n- All copy bracketed placeholder tokens; no {% from %} imports; no new JS",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:12:48+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "18caf309e3cf3a92fd7026d62d70f84819cb7e48",
-            "shortSha": "18caf30",
-            "subject": "feat(31-04): add Variant B dashboard (doughnut chart) and its include",
-            "isoDate": "2026-06-18T11:12:48+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/18caf309e3cf3a92fd7026d62d70f84819cb7e48"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(31-04): wrap Variant A dashboard content in .casework scope",
-        "body": "- _casework.scss scopes its rules under .casework (mirroring .v3 in _v3.scss)\n- The v3 layout body class is 'v3', not 'casework', so without a .casework\n  ancestor the casework-stat-card classes stay unstyled\n- Add a class=\"casework\" wrapper around the dashboard content block so the\n  Plan 31-04 styles apply to Variant A's stat cards (no copy changes)",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:11:32+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "8b135a422ce3c814ec1e0a778a8a30be1f3e1fd2",
-            "shortSha": "8b135a4",
-            "subject": "fix(31-04): wrap Variant A dashboard content in .casework scope",
-            "isoDate": "2026-06-18T11:11:32+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8b135a422ce3c814ec1e0a778a8a30be1f3e1fd2"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-03): add Variant A headline cards + per-process table",
-        "body": "- Auto-vs-flagged stat cards: 11 flagged / 149 auto, both 'of 160' denominator (D-10)\n- Per-process govukTable: packaging 6, registration 1, approved-person 2, certificate 2\n- Each row drills into /caseworking/casework/cases?process=<token>; flagged card links to ?split=flagged\n- casework-stat-card / casework-big-stat classes (SCSS lands in Plan 31-04); rows via .push()\n- numComma on all numeric output; all new copy bracketed placeholders",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:05:10+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "b512d4a2ab3b3a85f09587a15c2d3553e4edbd6c",
-            "shortSha": "b512d4a",
-            "subject": "feat(31-03): add Variant A headline cards + per-process table",
-            "isoDate": "2026-06-18T11:05:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b512d4a2ab3b3a85f09587a15c2d3553e4edbd6c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-03): add Variant A team-lead dashboard page scaffold",
-        "body": "- New dashboard.njk: extends v3 layout, back link, caption + h1\n- Includes casework-shell (Dashboard active), do-next list, workload panel\n- Variant toggle (Cards view active / Chart view) above the headline block\n- All new copy bracketed placeholder tokens",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T11:04:12+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "dfc9d611b8469631e25ac09dc8b7b2a8e1d6ff67",
-            "shortSha": "dfc9d61",
-            "subject": "feat(31-03): add Variant A team-lead dashboard page scaffold",
-            "isoDate": "2026-06-18T11:04:12+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dfc9d611b8469631e25ac09dc8b7b2a8e1d6ff67"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-02): add do-next-list and workload-panel dashboard includes",
-        "body": "- do-next-list: 6-column govukTable (producer, process, reason, severity tag,\n  assignee, open link); severity tag and assignee in separate columns (D-02);\n  open link deep-links out via case.openHref; inset-text empty state\n- workload-panel: 3-column govukTable per caseworker (name, open, flagged),\n  numComma on counts\n- Both shared below the headline block by both dashboard variants (D-06)\n- Pure includes (no extends/block/macro imports); rows built with .push();\n  all copy bracketed placeholders",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T10:59:31+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "ac23e08eab95e55ddf66cf8a670be142e6f93d21",
-            "shortSha": "ac23e08",
-            "subject": "feat(31-02): add do-next-list and workload-panel dashboard includes",
-            "isoDate": "2026-06-18T10:59:31+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ac23e08eab95e55ddf66cf8a670be142e6f93d21"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-02): add casework-shell include (header + Dashboard/Cases nav)",
-        "body": "- Minimal casework shell (D-09): caption header + two-item moj-sub-navigation\n- Dashboard / Cases links to /{version}/caseworking/casework/{dashboard,cases}\n- activeNav flag marks the current item with aria-current=page\n- Pure include (no extends/block/macro imports); all copy bracketed placeholders",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T10:58:33+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "1b8049622a87ceb33d59a8edef376fdad793e8d5",
-            "shortSha": "1b80496",
-            "subject": "feat(31-02): add casework-shell include (header + Dashboard/Cases nav)",
-            "isoDate": "2026-06-18T10:58:33+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b8049622a87ceb33d59a8edef376fdad793e8d5"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-01): add dashboard/cases data builders and three GET routes",
-        "body": "- Add getDashboardData(req): engine-sourced split counts, per-process flagged breakdown with drill-down hrefs, top-5 do-next (red-first then oldest period) and per-caseworker workload\n- Add getCasesData(req): filters buildAllCases() by ?process= / ?severity= / ?split=, enriches each row with assigneeName (separate from status) and a deep-link out\n- Register GET /caseworking/casework/dashboard, dashboard--charts and cases — applyPersonaForJourney first, identical data object across both dashboard variants (D-06)",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T10:54:38+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "656681bdd03a4ce53d93c35e1992fbfecf4439c3",
-            "shortSha": "656681b",
-            "subject": "feat(31-01): add dashboard/cases data builders and three GET routes",
-            "isoDate": "2026-06-18T10:54:38+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/656681bdd03a4ce53d93c35e1992fbfecf4439c3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(31-01): add caseworker roster, assignment seed and session key",
-        "body": "- Extend SESSION_KEYS with CASEWORKER_ASSIGNMENTS (cw-caseworker-assignments) — the Phase 32 hand-off key\n- Add MOCK_CASEWORKERS roster (Sarah Sheridan, James Okafor, Priya Nair)\n- Add idempotent seedCaseworkerAssignments(req) distributing the 11 flagged cases round-robin (4/4/3)",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T10:52:55+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "0f65057f697971d7a7a6fe447b486a83d3546056",
-            "shortSha": "0f65057",
-            "subject": "feat(31-01): add caseworker roster, assignment seed and session key",
-            "isoDate": "2026-06-18T10:52:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0f65057f697971d7a7a6fe447b486a83d3546056"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
-        "body": "Move every exploration linked from the index Caseworking tab under a single\nroot: views to app/views/v3/caseworking/<feature>/ and URLs to /v3/caseworking/...\n\n- casework, data-comparison, org-single-view, org-single-view-poc\n- registration + packaging submission allocation\n- dashboard, branding, historical-certificates (pulled out of certificates-of-compliance/)\n\nRoute files keep their names/location in app/routes/v3/; only mount paths and\nrender paths changed. Data files stay in app/data/. The scenario scaffolder and\nscenarios.js were generalized with a CASEWORKING_FEATURES allowlist so the moved\ndashboard/branding/historical trio keep their 'About this scenario' overlay;\ntheir old /scenario URLs now redirect to the regulator index. Frozen snapshots\nleft unedited. index.njk, VERSION.md and doc cross-links re-pointed.\n\nBundles related in-progress caseworking exploration already in the working tree\n(data-comparison POC, problem statements, compare-submissions table) per request.",
-        "date": "2026-06-18",
-        "isoDate": "2026-06-18T09:25:56+01:00",
-        "fileCount": 189,
-        "commits": [
-          {
-            "sha": "9c23798f118fa6f1efec143158ad15cfd82be023",
-            "shortSha": "9c23798",
-            "subject": "refactor(caseworking): consolidate all caseworking-tab explorations under /v3/caseworking",
-            "isoDate": "2026-06-18T09:25:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c23798f118fa6f1efec143158ad15cfd82be023"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(30-03): add dev-only ?debug=cases JSON dump to casework route",
-        "body": "- Add a ?debug=cases branch on GET /casework that returns the computed\n  case list (buildAllCases) and the auto-vs-flagged split (getSplit) as\n  JSON, plus the provisional thresholds config (D-10 model-only proof)\n- Branch sits around the existing res.render; persona stubs stay bare\n  when ?debug=cases is absent (unchanged from Phase 29)\n- Engine accessed via a local require('../../lib/casework-engine') — the\n  only new import; no CoC main / allocation / per-process imports (D-11)\n- No HTML built in the route; res.json of computed data is data\n- SESSION_KEYS unchanged (cw-persona only) — the dump is stateless;\n  comment notes Phase 30 added no new keys",
-        "date": "2026-06-15",
-        "isoDate": "2026-06-15T20:10:28+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "5943bbc04dd62e79152217fad3cbb9117d4bbd66",
-            "shortSha": "5943bbc",
-            "subject": "feat(30-03): add dev-only ?debug=cases JSON dump to casework route",
-            "isoDate": "2026-06-15T20:10:28+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5943bbc04dd62e79152217fad3cbb9117d4bbd66"
           }
         ]
       }
@@ -5609,6 +5097,57 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "feat(v4-approved-persons): show Organisation ID on the applications list",
+        "body": "Why the case data sheet ticks Organisation ID for every list; approved\npersons was the only v4 list without it. Sits after Organisation, as on\nregistration and packaging data.",
+        "date": "2026-11-05",
+        "isoDate": "2026-11-05T10:11:52Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "f6cbb4d45244dd470e78e23a91e883b4c6224447",
+            "shortSha": "f6cbb4d",
+            "subject": "feat(v4-approved-persons): show Organisation ID on the applications list",
+            "isoDate": "2026-11-05T10:11:52Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f6cbb4d45244dd470e78e23a91e883b4c6224447"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): hide Previous submissions on registration and packaging data details, documented in a build guide",
+        "body": "Why the Previous submissions card is not ready to build yet, so it is\nswitched off on both v4 details pages with one flag in the component\n(showPreviousSubmissions). The new build guide records what it shows,\nits registration and packaging data variants, the scenarios and the\nfront-end code, so it can be shown again.",
+        "date": "2026-11-04",
+        "isoDate": "2026-11-04T15:39:32Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "1afdb5820439a94ea4508bb1cb3a3e217694dee4",
+            "shortSha": "1afdb58",
+            "subject": "feat(v4): hide Previous submissions on registration and packaging data details, documented in a build guide",
+            "isoDate": "2026-11-04T15:39:32Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1afdb5820439a94ea4508bb1cb3a3e217694dee4"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "docs(v4): VERSION.md drops the sketches row after the sketch-to-prototype revert",
+        "body": "Why the sketch-to-prototype skill and its v4 sketches folder were\nreverted on 3 Nov 2026, so the file map no longer lists them.",
+        "date": "2026-11-04",
+        "isoDate": "2026-11-04T15:08:08Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "20d9aef83ccd4176c12f03402b41d528dabe9ac4",
+            "shortSha": "20d9aef",
+            "subject": "docs(v4): VERSION.md drops the sketches row after the sketch-to-prototype revert",
+            "isoDate": "2026-11-04T15:08:08Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/20d9aef83ccd4176c12f03402b41d528dabe9ac4"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(v4): one decision pattern across registration, packaging and approved people",
         "body": "Why a buttons-and-links audit of v4 found the decision journeys behaved\ndifferently. Now accept and grant ask yes or no first; query, refuse and\nreject are done once the reason is written, which is confirmation enough.\n\n- Registration refuse applies straight from the reason page; the yes/no\n  confirm page is gone.\n- Approved people accept gets its own yes/no page instead of accepting\n  from the organisation page in one click.\n- Query buttons say Continue; Cancel is a plain link on every decision page.\n- The offline payment button sits in a form, so it submits.\n- Approved people accept and reject headings name the person's application.",
         "date": "2026-11-04",
@@ -6203,64 +5742,6 @@
             "subject": "feat(v4): a basic user can decide a case someone else holds",
             "isoDate": "2026-10-22T13:19:54+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d37428c6bfcc5d0207ab8d2b9651c17de1d575a0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style(v4): space below the Activity table on registration details",
-        "body": "",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:05:53+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "cb7d84a2c93b4f114878493c0df2df17a046ec4e",
-            "shortSha": "cb7d84a",
-            "subject": "style(v4): space below the Activity table on registration details",
-            "isoDate": "2026-10-22T13:05:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cb7d84a2c93b4f114878493c0df2df17a046ec4e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): a granted registration offers only Cancel registration",
-        "body": "Why once a registration is granted there is nothing to query; the only\naction left is to cancel it. Query registration now drops away with Grant\nand Refuse on a granted original, and on an accepted re-submission, which\nis never cancelled, so it has no actions.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:04:48+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "444eef912c36982e6488b8542b0ce9db2a8a9ef3",
-            "shortSha": "444eef9",
-            "subject": "feat(v4): a granted registration offers only Cancel registration",
-            "isoDate": "2026-10-22T13:04:48+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/444eef912c36982e6488b8542b0ce9db2a8a9ef3"
-          }
-        ]
-      },
-      {
-        "slug": "submission-type-column",
-        "title": "content(v4): \"First submission\" instead of \"New\" for Submission type",
-        "body": "Why \"New\" read as recent, but a submission marked New may have arrived\nmonths ago. What it means is the first submission, the one before any\nre-submissions. Content designer's recommendation: \"First submission\",\nbeside \"Re-submission\", under the same \"Submission type\" heading. Changed\nin the registration and packaging data lists, the Submission details card,\nthe submission history, the \"How we display re-submissions\" doc and the two\nchange records (screenshots retaken). Approved people's Application type\nkeeps New and Change: there New means a new organisation enrolling.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T12:57:20+01:00",
-        "fileCount": 14,
-        "commits": [
-          {
-            "sha": "bd2f610d18e25c23bbe90aad1fde162ba761586f",
-            "shortSha": "bd2f610",
-            "subject": "content(v4): \"First submission\" instead of \"New\" for Submission type",
-            "isoDate": "2026-10-22T12:57:20+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bd2f610d18e25c23bbe90aad1fde162ba761586f"
-          },
-          {
-            "sha": "db90fd6814102e10e66d7ef7bdbe626aa332547a",
-            "shortSha": "db90fd6",
-            "subject": "feat(v4): Submission type column on registration, packaging and people lists",
-            "isoDate": "2026-10-22T08:12:24+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/db90fd6814102e10e66d7ef7bdbe626aa332547a"
           }
         ]
       }

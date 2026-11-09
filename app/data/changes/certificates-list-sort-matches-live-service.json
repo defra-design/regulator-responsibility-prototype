@@ -1,0 +1,40 @@
+{
+  "slug": "certificates-list-sort-matches-live-service",
+  "title": "Sort and page the certificates list as the live service does",
+  "type": "fix",
+  "categories": [
+    "logic",
+    "visual",
+    "data"
+  ],
+  "date": "2026-11-09",
+  "why": "The certificates list sorted differently from the live service, so the same submissions came out in a different order in each.\n\n**What was wrong**\n\n- Rows with the same value stayed in data-file order rather than A to Z. Most Pending rows share a submission day, so this was most of the list.\n- Compliance schemes' Not submitted tab was sorted by a percentage it does not show, with no column marked as sorted.\n- Clicking Date submitted after another column sorted oldest first. The live service sorts newest first.\n- The sort reset every time the page loaded.\n- Schemes showed Regulation 43 before Recycling obligations. The live service has them the other way round.\n- Each tab showed 50 rows a page, with every page number listed.\n\n**What changed**\n\n- Every sort matches the live service, on load and on click. Ties go A to Z by organisation name.\n- Date submitted sorts by day and time, newest first. A to Z only decides between submissions at exactly the same time. The column still shows the day only.\n- 140 submission times moved by a minute or two, so no two submissions share a minute. The new times show on certificate detail pages in v3 and v4.\n- The sort is remembered for each tab and producer type until the browser tab is closed.\n- 20 rows a page, with the page links shortened the live service's way, for example 1 2 … 18.\n\n**Also**\n\n- A missing percentage shows No data. Every certificate has one today, so nothing shows it yet. The live service shows a dash.\n- The download stays A to Z by organisation name, as the live service's does.\n- Option 2's certificates list uses the same list, so it changed too.",
+  "businessRules": "The live service here is waste-packaging-regulators-fe as of 2 November 2026. Its sort rules are read from what its pages ask the backend for and from its test data; the backend code itself was not available, so that the backend honours them is an assumption.\n\n### Default order, when a tab opens\n\n| Tab | Producer type | Before | Now | Live service |\n|---|---|---|---|---|\n| Pending | Both | Newest day first; same-day rows in data-file order | Newest day and time first; exact-time ties A to Z | Newest timestamp first; exact ties A to Z |\n| Accepted | Both | As Pending | As Pending | As Pending |\n| Not submitted | Direct producers | Lowest percentage met first; ties in data-file order | Lowest percentage met first, then A to Z, then organisation ID | Lowest percentage met first, then A to Z, then organisation ID |\n| Not submitted | Compliance schemes | By a percentage the tab does not show; no column marked | Not met first, then A to Z; Recycling obligations marked as sorted | Not met first, then A to Z |\n\n### Clicking a column\n\n| Column | Tabs | Before | Now | Live service |\n|---|---|---|---|---|\n| Organisation name, Organisation ID | All | Not sortable | Not sortable | Not sortable |\n| Recycling obligations | All | Not met first, then toggles | Not met first, then toggles | Not met first, then toggles |\n| Percentage met (direct producers) | All | Lowest first, then toggles | Lowest first, then toggles | Lowest first, then toggles |\n| Regulation 43 (schemes) | Pending, Accepted | Not compliant first, then toggles | Not compliant first, then toggles | Not compliant first, then toggles |\n| Regulation 43 (schemes) | Not submitted | Not sortable | Not sortable | Not sortable |\n| Recycling obligations (schemes) | Not submitted | First click: Not met first | First click: Met first (it is already the sort) | First click: Met first |\n| Date submitted, after sorting another column | Pending, Accepted | Oldest first | Newest first, by day and time | Newest first, by timestamp |\n| Date submitted, when it is already the sort | Pending, Accepted | Oldest first, by day | Oldest first, by day and time | Oldest first, by timestamp |\n| Rows that tie | All | Kept the order on screen before the click | A to Z by organisation name, either direction | A to Z by organisation name, either direction |\n\n### Other behaviour\n\n| | Before | Now | Live service |\n|---|---|---|---|\n| Sort remembered | No: reset on every page load | Per tab and producer type, until the browser tab is closed | Per tab and producer type, in the server session |\n| Rows a page | 50 | 20 | 20 |\n| Page links | Every page number | From 7 pages: first, last, the current page's neighbours, an ellipsis for each gap | Same |\n| Column order (schemes), tabs and search results | Regulation 43, then Recycling obligations | Recycling obligations, then Regulation 43 | Recycling obligations, then Regulation 43 |\n| Date shown | Day only | Day only | Day only |\n| Missing percentage | Shown as a bare % | No data, sorted lowest | A dash |\n| Download order | A to Z by organisation name | A to Z by organisation name | A to Z by organisation name |\n\n### Still different or unconfirmed\n\n| Item | What it means |\n|---|---|\n| The backend's sort | Taken from the live service's requests and test data, not its backend code. Worth confirming with the developers. |\n| Time precision | The live service sorts to the millisecond, the prototype to the minute. No two prototype submissions share a minute, so the order is the same. |\n| Missing percentage | The prototype shows No data; the live service shows a dash. Where the live service's backend sorts one is unknown. |\n| Where the sort is remembered | The live service keeps it on the server; the prototype in the browser, so it is lost when the browser tab closes. |\n| Search results order | Not compared. |",
+  "milestones": [
+    "coc-iteration-1"
+  ],
+  "needs": [
+    "CWM-12"
+  ],
+  "pages": [
+    {
+      "label": "Certificates list, direct producers",
+      "url": "/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer"
+    },
+    {
+      "label": "Certificates list, compliance schemes",
+      "url": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme"
+    },
+    {
+      "label": "Search results, compliance schemes",
+      "url": "/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&mvp-coc-search=limited"
+    },
+    {
+      "label": "Option 2 certificates list",
+      "url": "/v3/cdp-migration/certificates-of-compliance/certificates"
+    }
+  ],
+  "hideSections": [
+    "before-and-after"
+  ]
+}
