@@ -5,7 +5,8 @@ started: YYYY-MM-DD
 area: [version and folder, e.g. v4 allocation]
 ---
 
-<!-- status: draft → agreed → building → done. The copy check reads every brief that is not done. -->
+<!-- status: draft → agreed → building → done. The copy check reads every brief whose status is not done. -->
+<!-- For a small change, write "Not needed" and the reason in any section that does not apply. -->
 
 # [Title]
 
@@ -13,13 +14,13 @@ area: [version and folder, e.g. v4 allocation]
 
 - **Problem:**
 - **Who:** [persona, team, role]
-- **User needs:** [IDs from /docs/caseworking/research/regulator-user-needs, e.g. CWM-04]
+- **User needs:** [IDs from the user needs log (/docs/caseworking/research/regulator-user-needs), current IDs only, e.g. CWM-04]
 - **Evidence:** [links to the research, requirement, regulation or team decision behind this. Mark anything without a source **Assumption**.]
 - **Done looks like:** [one or two sentences someone could check]
 
 ## 2. Scenarios
 
-Include empty, error and permission states. Each row becomes a check in step 7.
+Include empty, error and permission states. Each row becomes a check in the Verify step.
 
 | # | Scenario | Expected | Source |
 |---|---|---|---|
@@ -30,10 +31,10 @@ Include empty, error and permission states. Each row becomes a check in step 7.
 - **Existing component or pattern to reuse:**
 - **Reuse across journeys or keep isolated:**
 
-| Option | What it means | Chosen |
-|---|---|---|
-| A | | |
-| B | | |
+| Option | What it means | Recommended | Chosen |
+|---|---|---|---|
+| A | | | |
+| B | | | |
 
 ## 4. Content
 
@@ -55,11 +56,15 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 
 - **Pages and files that change:**
 - **Must not change:**
-- **Proof:** `npm test` · snapshot compare (expected pages: …) · pages to open · scenarios to walk
+- **How we check it:**
+  - `npm test` passes
+  - Pages expected to change in the snapshot compare:
+  - Pages to open:
+  - Scenarios to walk:
 
 ## 6. Verification
 
-Filled in at the end.
+Filled in during the Verify step.
 
 - `npm test`:
 - Copy check:
