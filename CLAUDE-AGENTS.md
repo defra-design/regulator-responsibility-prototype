@@ -54,7 +54,7 @@ Design options docs (`app/docs/<topic>/design-options/`) are **visual / UX / UI 
 
 Reference material, requirements, research notes, guidance — anything that's mostly prose and worth editing later — write as `.md` in the matching `app/docs/<topic>/<type>/` folder.
 
-**Stays Markdown outside the library, deliberately:** `CLAUDE.md`, `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` (loaded into context every turn) and `.planning/*.md` (GSD-managed).
+**Stays Markdown outside the library, deliberately:** `CLAUDE.md`, `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` (loaded into context every turn) and `briefs/*.md` (one working brief per larger piece of work).
 
 **Don't make a deliverable for** short answers, quick edits, or direct questions — those stay as plain chat.
 
@@ -86,7 +86,7 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 ### Final sweep (after a feature is complete — not after every small change)
 
 - **`qa-reviewer`** — after completing a set of feature implementations (sonnet, sequential). Walks each requirement, tests edge cases, checks cross-feature integration. Reports PASS/FAIL/WARNING with `file:line` references and fixes bugs found.
-- **`doc-reviewer`** — after `qa-reviewer` passes (sonnet, sequential). Reads project docs (CLAUDE.md, CLAUDE-REFERENCE.md, CLAUDE-AGENTS.md, REQUIREMENTS.md, memory files) and updates any sections that no longer match the implementation.
+- **`doc-reviewer`** — after `qa-reviewer` passes (sonnet, sequential). Reads project docs (CLAUDE.md, CLAUDE-REFERENCE.md, CLAUDE-AGENTS.md, memory files) and updates any sections that no longer match the implementation.
 
 ### Pre-stakeholder design review (multi-agent, on request)
 
@@ -108,12 +108,14 @@ Synthesise into: a **verdict** (demo-ready?), the **strategic decisions for the 
 
 If the user's prompt or your own changes match any trigger above, spawn the agent **without asking permission**. Only skip if the same agent ran successfully on the same file set earlier in the conversation.
 
-### Pipeline order
+### Where agents fit in the stages
 
-1. **Requirements first** — document features as numbered requirements in REQUIREMENTS.md with unique IDs (e.g. FR-01, VA-07). Ask clarifying questions until the picture is complete.
-2. **Parallel implementation agents** — one per independent feature. Each reads existing code, implements end-to-end, verifies its own build.
-3. **`qa-reviewer`** — after all implementation agents complete. Catches integration bugs individual agents miss.
-4. **`doc-reviewer`** — after QA passes. Keeps CLAUDE-*, REQUIREMENTS.md, and memory in sync with code.
+The stages are in CLAUDE.md, "How we work: stages". Agents slot in:
+
+1. **Context and goal** — `business-analyst` / `context-police` when the request is vague.
+3. **Approach** — `design-explorer` for options.
+4. **Content** — `content-designer` checks the brief's Content table for consistency; findings go to the user.
+7. **Verify** — the post-change reviewers above, then `qa-reviewer` walks the brief's scenarios, then `doc-reviewer`.
 
 ---
 
@@ -151,17 +153,9 @@ Design history is recorded via change records — see the Recording changes sect
 
 ---
 
-## Sharing design changes via PR
+## Sharing design changes
 
-Each feature change ships as a small Pull Request so the team has one shareable link with a visual record.
-
-1. `git checkout -b feat/<short-name>` (before or after the work).
-2. Commit feature-scoped changes as normal.
-3. `npm run screenshot-page <page-url>` — captures a PNG of the local dev server to `/tmp/<basename>.png`. Single page only — for bulk version captures use `npm run screenshot`.
-4. `git push -u origin feat/<short-name>` and `gh pr create -w`.
-5. `.github/PULL_REQUEST_TEMPLATE.md` populates the body. Drag the PNG from `/tmp/` into the **Screenshot** section — GitHub uploads it and gives a stable URL.
-6. Merge. The PR URL is the link to share with the team.
-
+Commit directly to main — no feature branches or PRs (parallel sessions share one working tree). To share a change, `npm run screenshot-page <page-url>` and attach the PNG, or offer a change record (`record-a-change`).
 ---
 
 ## Design exploration variants
@@ -179,6 +173,6 @@ Use `--variant-name` suffix on filenames (e.g. `organisation--tabbed.njk`). See 
 - **CLAUDE.md** is the primary context file — it must always reflect the true state of the architecture, patterns, and conventions.
 - **CLAUDE-REFERENCE.md** holds the patterns, components, schemas, and detailed worked examples.
 - **CLAUDE-AGENTS.md** (this file) holds the process — agents, workflow, captures, PRs.
-- **REQUIREMENTS.md** tracks what the app is supposed to do — updated when features are added or behaviour changes.
+- **Briefs** (`briefs/`) hold the goal, evidence, scenarios, wording and plan for each larger piece of work — see "How we work: stages" in CLAUDE.md.
 - **Memory files** (`.claude/projects/*/memory/MEMORY.md`) persist lessons learned, gotchas, and quick-reference notes across sessions.
 - After any implementation + QA cycle, run the documentation review pass to keep all three in sync.

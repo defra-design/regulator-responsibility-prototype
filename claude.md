@@ -3,7 +3,7 @@
 This file is the primary context Claude loads on every turn. Keep it lean. Detailed patterns live in:
 
 - **`CLAUDE-REFERENCE.md`** — code patterns, utility classes, Sass mixins, components, data schema, screenshot analysis, design-variant guide.
-- **`CLAUDE-AGENTS.md`** — quality-agent triggers and pipeline, dev workflow, PR sharing.
+- **`CLAUDE-AGENTS.md`** — quality-agent triggers, where agents fit the stages, dev workflow, sharing changes.
 - **`app/views/{version}/VERSION.md`** — what each version explores; read before working in a version.
 - **`app/views/v3/certificates-of-compliance/{feature}/README.md`** — per-feature folder context.
 
@@ -27,6 +27,23 @@ If you believe content needs to change to complete a task, STOP and ask first. O
 **Commits:** One commit per completed task, made at the end. While a task is still being iterated on — rounds of feedback on the same deliverable — leave the work uncommitted rather than committing each round, and do not `--amend` to collapse them. Still never batch unrelated changes: split by area, never by round of feedback.
 
 **Offer a change record when a bigger piece of work is finished.** Once work that changed what someone sees or does is complete, ask the user whether to record it — a choice, never for every small edit. The before screenshot comes from git afterwards, so nothing needs capturing up front. See "Recording changes" below.
+
+---
+
+## How we work: stages
+
+**Larger work** — a new page or journey, a changed rule or data, a change across several pages, or whenever the user asks — starts with a brief: invoke the **`brief`** skill, which writes `briefs/<YYYY-MM-DD>-<slug>.md` from `briefs/_template.md`. **Small changes** (one-page tweak, spacing, an obvious bug fix) skip the brief but still follow steps 4 and 7.
+
+1. **Context and goal** — ask what problem it solves, for whom, and what done looks like. Link the user need IDs and the evidence (research, requirements, regulations). Mark anything without a source **Assumption**.
+2. **Scenarios** — what it must handle, including empty, error and permission states, each with its source. These become the checks.
+3. **Approach** — find the existing component first, offer 2–3 options with a recommendation; the user chooses.
+4. **Content** — list every piece of wording the change adds, changes or removes. Each is reused verbatim from a named file, pasted by the user, or a `[Placeholder]`. **Never write or reword copy yourself.** `content-designer` checks the list for consistency with existing wording; its findings go to the user to decide.
+5. **Plan** — files and pages that change, what must not change, and the proof. The user agrees the brief before any build.
+6. **Build** — only what the plan lists. Need to touch anything else → stop, ask, update the brief.
+7. **Verify** — part of done, never skipped: `npm test` green (fix the code, not the test, unless the user agrees the test is wrong); `npm run snapshot` compare shows only the planned pages changed; walk each scenario; open the pages. Show the output.
+8. **Close** — one commit with a `Brief:` trailer, brief `status: done`, offer `record-a-change`.
+
+**Enforced on every commit you make** (`.claude/settings.json`): `npm test` must pass, and `scripts/check-copy.js` blocks any wording added or removed in a `.njk` file that is not in an open brief's Content table. For a small change whose wording the user gave in chat, add a `Copy-from-user: <where they gave it>` trailer to the commit message. Never use the trailer for wording the user did not give.
 
 ---
 
@@ -134,7 +151,7 @@ Pages in `app/views/` are auto-served as GET — `routes.js` is only needed for 
 - Rows come from `app/lib/data/` (`certificates`, `registrations`, `packaging`, `applications`). Don't `require()` a data JSON into a v3 route to build rows of your own.
 - Accept, cancel, grant, refuse and query go through `app/lib/state/` (`certificates`, `decisions`), into one shared store per record type, so a decision shows in every journey.
 - A folder that needs different behaviour passes an option (its own wording, a rule flag, a separate store) and says why in its README. Don't copy the loader.
-- Before and after any data or state change: `npm run check:data`, `npm run check:journeys`, and `npm run snapshot capture <before>` / `capture <after>` / `compare <before> <after>` to prove which pages changed.
+- Before and after any data or state change: `npm test` (runs jest, `check:data` and `check:journeys`), and `npm run snapshot capture <before>` / `capture <after>` / `compare <before> <after>` (v3 and v4 pages) to prove which pages changed.
 
 ### Routes vs templates — separation of concerns
 Routes handle data, logic, and redirects. Templates handle ALL HTML and presentation. **Never build HTML strings in route files** — not even small fragments. Pass raw data objects to the template and render in Nunjucks.
@@ -230,12 +247,12 @@ When the user gives design feedback (spacing, font size, margins, tag colours), 
 
 ## Workflow and agents
 
-Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent, starting a version, or opening a PR. Headlines:
+Full detail in `CLAUDE-AGENTS.md` — read it before spawning an agent or starting a version. Headlines:
 
-- **Human-facing deliverables → the notes and thinking library, updating a running doc before creating one.** Plans, flow maps, design-option comparisons, research. Add to the area's existing doc where there is one; otherwise copy `app/docs/_template.html` into `app/docs/<topic>/<type>/` and tell the user the URL. One-off before/after audits, drift checks and QA reports go in a change record or chat, not the library. Short answers and quick edits stay as chat; CLAUDE.md and `.planning/` stay Markdown. See "Notes and thinking library".
+- **Human-facing deliverables → the notes and thinking library, updating a running doc before creating one.** Plans, flow maps, design-option comparisons, research. Add to the area's existing doc where there is one; otherwise copy `app/docs/_template.html` into `app/docs/<topic>/<type>/` and tell the user the URL. One-off before/after audits, drift checks and QA reports go in a change record or chat, not the library. Short answers and quick edits stay as chat; CLAUDE.md and `briefs/` stay Markdown. See "Notes and thinking library".
 - **Exploring a design challenge → a design options doc by default** — one running record per design area, visual/UX/UI only (no code or technical detail). See "Design options docs".
 - **Quality agents auto-spawn** on file-change triggers (`.njk` → `design-reviewer` + `content-designer`, route → `route-checker`, main → `cross-folder-consistency-checker`). Run in background, don't ask permission. Full trigger table in `CLAUDE-AGENTS.md`.
-- **Always run `content-designer`** on any copy you write or have explicit permission to change, and when building design concepts. This does **not** override "never change existing prototype copy without permission".
+- **Run `content-designer`** on a brief's Content table (step 4) and after any wording change, to check consistency with existing wording. Its findings go to the user; never apply them yourself. Prototype copy comes only from the user or verbatim from an existing page.
 - **Before working in a version**, read `app/views/{version}/VERSION.md`.
 - **Building a reusable fragment → invoke the `include-or-macro` skill.** It decides include vs macro on the evidence, confirms with you, then builds it to the govuk-frontend shape and proves the rendered HTML did not change. Anything rendered twice on one page must be a macro: with includes the second caller's `{% set %}` block overwrites the first's and the second render shows the first's data, silently.
 - **A variant extends the existing component — never a copied file.** Before building, find the macro or include that already does the job. Different links, labels or an optional section → a param on it (e.g. `journeyBase`, `showActivity`), defaulting to main's design. A swapped section → a slot (`caller()` or an `…Html` param). A genuine design alternative → `params.variant` choosing a second template inside the same macro folder. No `--suffix` copies in feature folders. Worked example: `v3/includes/detail-body.njk`, one body for main, option 2 and every allocation persona.

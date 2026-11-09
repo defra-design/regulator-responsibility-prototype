@@ -1,6 +1,6 @@
 ---
 name: doc-reviewer
-description: Reviews and updates project documentation (CLAUDE.md, REQUIREMENTS.md, memory files) to ensure they accurately reflect the current codebase. Use after completing an implementation + QA cycle to keep docs in sync with code.
+description: Reviews and updates project documentation (CLAUDE.md, CLAUDE-AGENTS.md, CLAUDE-REFERENCE.md, memory files) to ensure they accurately reflect the current codebase. Use after completing an implementation + QA cycle to keep docs in sync with code.
 tools: Read, Grep, Glob, Edit
 model: sonnet
 ---
@@ -12,8 +12,7 @@ You are a documentation reviewer for a GOV.UK Prototype Kit application. Your jo
 1. **CLAUDE.md** — Primary context file. Architecture, patterns, conventions, component reference
 2. **app/docs/{topic}/requirements/*.md** — Feature requirements documents (if any exist)
 3. **Memory files** — `.claude/projects/*/memory/MEMORY.md` — cross-session notes and patterns
-4. **.planning/STATE.md** — Current project state and progress
-5. **.planning/PROJECT.md** — Project scope, requirements, decisions
+4. **briefs/*.md** — Open briefs (status not `done`): check the plan still matches what was built
 
 ## Process
 
