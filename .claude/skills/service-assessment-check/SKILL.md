@@ -103,7 +103,6 @@ Work through each point's **Check** list in the reference.
 | Pain points | `app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html` (primary research only) |
 | Journeys and channels | `app/docs/shared/overview/regulator-process-map.html`, `app/docs/shared/overview/grey-it-process-flow.html`, `app/docs/cdp-across-journeys/flows/regulator-journeys.html` |
 | Build readiness and gaps | `app/docs/*/audits/*-build-readiness.html`, `*-scenarios-and-gaps.html` |
-| Components | `app/docs/design-patterns/audits/component-audit-prototype.html` (automated and unreviewed, so spot-check) |
 | Iteration | `app/data/changes/`, `app/data/milestones.json`, `app/views/{version}/VERSION.md` |
 | Roles and access | `app/docs/shared/guidance/rpd_roles.md` |
 | AI and automation | `app/docs/shared/guidance/ai-playbook.md` |

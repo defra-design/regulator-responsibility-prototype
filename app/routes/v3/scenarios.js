@@ -4,8 +4,7 @@
 // Serves the journey-level "About this scenario" interstitial per CoC feature
 // and precomputes per-page modal content for the layout.
 //
-// Editable content lives in one scenarios.json per feature folder. See
-// /docs/V3_SCENARIOS_EDIT_GUIDE for the authoring guide.
+// Editable content lives in one scenarios.json per feature folder.
 // ============================================
 
 const fs = require('fs')
