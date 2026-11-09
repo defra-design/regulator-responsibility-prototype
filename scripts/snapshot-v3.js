@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Snapshot the rendered HTML of every v3 page, so a refactor can prove
+ * Snapshot the rendered HTML of every v3 and v4 page, so a refactor can prove
  * nothing visible changed, or show exactly what did.
  *
  * It crawls the running prototype from a set of start pages, following
- * every /v3 link. Each page is fetched with GET in a fresh session (no
+ * every /v3 and /v4 link. Each page is fetched with GET in a fresh session (no
  * cookie), so pages never affect each other and nothing is ever posted.
  * Only the <main> element is kept, with tokens and today's date masked.
  *
@@ -33,7 +33,7 @@ const MAX = parseInt(flags.max || '2500', 10)
 // lists that link to hundreds of detail pages, while still covering a spread.
 const VARIANTS_PER_PATH = parseInt(flags.variants || '12', 10)
 
-// Start from the home page plus every page template under app/views/v3
+// Start from the home page plus every page template under app/views/v3 and v4
 // (the Prototype Kit serves each one at its own path), so journeys nothing
 // links to are still reached.
 function templatePages (dir, url) {
@@ -48,7 +48,7 @@ function templatePages (dir, url) {
   }
   return out
 }
-const START = ['/'].concat(templatePages(path.join(ROOT, 'app', 'views', 'v3'), '/v3'))
+const START = ['/'].concat(...['v3', 'v4'].map(v => templatePages(path.join(ROOT, 'app', 'views', v), '/' + v)))
 
 // Links that change state on GET, or that leave the prototype.
 const SKIP = [/\/(sign-out|logout|reset|clear-data|clear-session)/i, /\/prototype-admin/, /\.(csv|xlsx|pdf|png|jpg|zip|json)(\?|$)/i, /\/download/i, /\/export/i]
@@ -72,7 +72,7 @@ function normalise (html) {
 
 function links (html) {
   const out = []
-  const re = /href="(\/v3[^"#]*)"/g
+  const re = /href="(\/v[34][^"#]*)"/g
   let m
   while ((m = re.exec(html))) out.push(m[1].replace(/&amp;/g, '&'))
   return out

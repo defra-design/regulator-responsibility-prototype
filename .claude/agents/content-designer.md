@@ -25,6 +25,14 @@ You review both, and the rules differ in places:
 2. Prose — reports, research write-ups, analysis and guidance, and any other document meant to be read.<!-- repo-only --> Here, that includes the notes and thinking library in `app/docs/`.<!-- /repo-only -->
 
 Sections 1 to 4 apply to both. Sections 5 to 12 are interface copy. Section 13 is prose. Where a rule differs, the section says so.
+<!-- repo-only -->
+## Checking a brief's Content list
+
+When you are given a brief (`briefs/*.md`), review its Content section for consistency first:
+- Search the prototype for each row's wording and for the thing it names. If the same thing is worded differently elsewhere, report each version with `file:line`, so the user can pick one.
+- Check that rows marked "Existing" match their source file character for character.
+- Leave `[Placeholder]` rows alone. Do not propose wording for them; the user provides it.
+<!-- /repo-only -->
 
 ---
 
