@@ -39,7 +39,7 @@ decided") grounds an open question, not a state.
 
 ### Team decisions
 
-- CLAUDE.md: "Status vocabularies", "Obligation-status data rules", "Key domain timing".
+- CLAUDE-REFERENCE.md "Domain rules": "Status vocabularies", "Obligation-status data rules", "Key domain timing" (summarised in CLAUDE.md "Project").
 - Memory files (`project-*`), for example reject and cancel being the same action. Cite the decision, not the file name.
 
 ### GOV.UK guidance

@@ -60,6 +60,15 @@ Reference material, requirements, research notes, guidance — anything that's m
 
 **Tell the user the URL** when you produce one, e.g. "Plan ready at `localhost:3000/docs/certificates-of-compliance/design-options/allocation-reassign`."
 
+### Library rules (moved from CLAUDE.md)
+
+The library at `/docs` is called **"Notes and thinking"** — a place to write ideas, concepts and analysis down and make sense of them, not finalised polished documentation. Nothing in it is signed off or approved by the team, and the index says so.
+
+- All docs + artefacts live under `app/docs/<topic>/<type>/` in the folders that already exist — no new topic or type folder without asking. Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Notes and thinking library".
+- Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
+- **Keep it small.** One map, `DOCS_SECTIONS` in `app/routes.js`, places every doc in one of six sections. Update a running doc before creating one; archive what a new doc supersedes in the same commit (merged names go in `DOCS_RENAMED`); give every doc an `artifact-date` and a description. Full rules in `CLAUDE-AGENTS.md` "Notes and thinking library".
+- **Always include inline source links** — link each insight or claim to where it specifically came from (exact file-spec section, research deck + observation number, or guidance page), not just a general "Sources" list. In provenance columns, distinguish grounded (file spec / GOV.UK guidance / research) from inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
+
 ---
 
 ## Quality agents and pipeline
@@ -176,3 +185,41 @@ Use `--variant-name` suffix on filenames (e.g. `organisation--tabbed.njk`). See 
 - **Briefs** (`briefs/`) hold the goal, evidence, scenarios, wording and plan for each larger piece of work — see "How we work: stages" in CLAUDE.md.
 - **Memory files** (`.claude/projects/*/memory/MEMORY.md`) persist lessons learned, gotchas, and quick-reference notes across sessions.
 - After any implementation + QA cycle, run the documentation review pass to keep all three in sync.
+
+---
+
+## Recording changes (moved from CLAUDE.md)
+
+A Business Analyst has to keep requirements in step with the prototype. They should be able to open the most recent change, see what changed and why, and update requirements — **without clicking through the prototype**. That is what a change record is for. It does the job a pull request body would, but it is served by the prototype itself, so it needs no GitHub access to the private repo.
+
+Milestone cards show their last 3 changes; `/changes` holds the full list; `/changes/<slug>` is one record. Which commits belong to which milestone is inferred from the files each commit touches, matched against the folder paths in `app/data/milestones.json`.
+
+**When to offer a record:** once a piece of work is finished and it changed what someone sees or does — a page added or removed, a journey rerouted, fields or columns changed, wording changed across pages, a rule changed. Ask the user with a choice; if they say no, don't ask again for that work. **Not** for small tweaks, rounds of feedback still in progress, docs edits, refactors with no visual change, or data fixes — those still surface on the cards via their commit description, which is enough. Don't let the overhead swamp a repo doing ~400 commits a month.
+
+**→ Use the `record-a-change` skill.** It runs the whole process: confirm the commit the work started from → capture the before from git (`--from`) and the after, cropped the same → write the record → check whether it supersedes an earlier record (ask before updating/merging/removing it) → `npm run changelog`. It carries the crop flags, the `why` house style and the gotchas.
+
+Commit message shape — `Change:` is the only mandatory addition, and it is what groups the commits into one change:
+
+```
+feat(allocation): add unassign action to admin search results
+
+Why admin users had no way to reverse a mis-assignment without opening
+the case detail page.
+
+Change: unassign-from-admin-search
+Needs: CWM-08
+```
+
+Keep writing bodies as well as you already do — where no record exists, the commit body *is* what the card shows.
+
+**When you rename or move a folder**, add its old path to that milestone's `historicalPaths` in `app/data/milestones.json` and never delete one. git reports paths as they were at the time, so without this the history before the rename silently vanishes from the card.
+
+This supersedes the ad-hoc before/after audit as a temp HTML doc — same information, but it now lands somewhere permanent and linked from the card.
+
+---
+
+## File operations (moved from CLAUDE.md)
+
+When restructuring or moving files, update ALL references: routes, templates, index pages, links, and documentation (especially `CLAUDE-REFERENCE.md`). Verify with grep after moving.
+
+When starting agent-heavy work, use a sub-agent to audit all route files for broken references after the restructuring. The agent should ONLY read and report — do not edit any files.

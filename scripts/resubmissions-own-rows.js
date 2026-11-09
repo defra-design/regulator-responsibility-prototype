@@ -3,7 +3,7 @@
 /**
  * One-off: registration re-submissions become their own submissions.
  *
- * The rule (decided 16 Oct 2026, CLAUDE.md "Status vocabularies"):
+ * The rule (decided 16 Oct 2026, CLAUDE-REFERENCE.md "Domain rules", "Status vocabularies"):
  *  - every submission is its own row in the UI, original and re-submission;
  *  - a re-submission follows a Granted or Refused original and is itself
  *    Pending, Queried, Accepted or Rejected;

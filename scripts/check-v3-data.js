@@ -3,7 +3,7 @@
 /**
  * Data integrity check for the data that feeds v3.
  *
- * Checks the rules in CLAUDE.md ("Status vocabularies", "Obligation-status
+ * Checks the rules in CLAUDE-REFERENCE.md "Domain rules" ("Status vocabularies", "Obligation-status
  * data rules") and that every record points at one shared organisation list.
  * Read-only: it never changes a file.
  *

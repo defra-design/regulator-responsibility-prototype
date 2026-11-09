@@ -53,7 +53,7 @@ For each (canonical, sibling) pair, list:
 - **Data shape drift** — one references `cert.reviewStatus`, the other references `cert.status` for the same purpose
 - **Link/route drift** — one links to `/v3/mvp-coc/certificate-details`, the other to `/v3/allocation/certificate-details` (this is usually correct — flag only if href targets the wrong feature folder for the page's context)
 - **Pattern drift** — one follows the project's tabbed-page rule (renders all panels), the other doesn't
-- **Caption drift** — sub-captions (`govuk-caption-l`) should match mvp verbatim per CLAUDE.md "Page sub-captions" rule. The only exception is regulator-index / persona-picker pages.
+- **Caption drift** — sub-captions (`govuk-caption-l`) should match mvp verbatim per CLAUDE-REFERENCE.md "Page sub-captions" rule. The only exception is regulator-index / persona-picker pages.
 
 ### 3. Classify drift
 

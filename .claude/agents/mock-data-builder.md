@@ -107,7 +107,7 @@ Before writing, **read the first 3–5 records of the target file** to confirm t
 
 Materials currently used: `aluminium`, `glass`, `paper` (label "Paper / Card"), `plastic`, `steel`, `wood`. A producer typically has 3–6 materials, not all of them. Tonnages: realistic packaging-data scale (50 to 5,000 tonnes per material is typical; up to ~10,000 for large producers).
 
-### `submissions.json` shape — see CLAUDE.md "Data structure" section for full schema.
+### `submissions.json` shape — see CLAUDE-REFERENCE.md "Data structure" section for full schema.
 
 ## Process
 
