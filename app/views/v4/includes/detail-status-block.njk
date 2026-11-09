@@ -42,7 +42,7 @@
 {% if isMonitoring %}
   {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
 {% elif cert.reviewStatus == 'Accepted' %}
-  {{ govukTag({ text: "Accepted", classes: "govuk-tag--teal" }) }}
+  {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
 {% elif cert.reviewStatus == 'Cancelled' %}
   {{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}
 {% else %}

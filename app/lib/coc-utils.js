@@ -435,7 +435,7 @@ function buildCurrentYearSubmissions (cert, urls) {
   var status, statusClass
   if (cert.reviewStatus === 'Accepted') {
     status = 'Accepted'
-    statusClass = 'govuk-tag--teal'
+    statusClass = 'govuk-tag--green'
   } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
     status = 'Not submitted'
     statusClass = 'govuk-tag--grey'

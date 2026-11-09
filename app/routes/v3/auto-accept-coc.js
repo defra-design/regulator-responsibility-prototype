@@ -161,7 +161,7 @@ function registerAutoAcceptCocRoutes (router) {
       if (cert.reviewStatus === 'Cancelled') {
         statusLabel = 'Cancelled'; statusClass = 'govuk-tag--yellow'
       } else if (cert.reviewStatus === 'Accepted') {
-        statusLabel = 'Accepted'; statusClass = 'govuk-tag--teal'
+        statusLabel = 'Accepted'; statusClass = 'govuk-tag--green'
       } else if (cert.submissionStatus === 'Not submitted' || cert.submissionStatus === 'Late') {
         statusLabel = 'Not submitted'; statusClass = 'govuk-tag--grey'
       } else {

@@ -69,7 +69,7 @@
             {# Status cell #}
             <td class="govuk-table__cell">
               {% if cert.reviewStatus == 'Accepted' %}
-                {{ govukTag({ text: "Accepted", classes: "govuk-tag--teal govuk-!-font-size-16" }) }}
+                {{ govukTag({ text: "Accepted", classes: "govuk-tag--green govuk-!-font-size-16" }) }}
               {% elif cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' or cert.reviewStatus == 'Cancelled' %}
                 {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey govuk-!-font-size-16" }) }}
               {% else %}

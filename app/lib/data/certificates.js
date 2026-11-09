@@ -145,7 +145,7 @@ function buildCurrentYearHistory (cert, viewing) {
       if (entry.action === 'Accepted') {
         rows.push({
           status: 'Accepted',
-          statusClass: 'govuk-tag--teal',
+          statusClass: 'govuk-tag--green',
           date: entry.date || null,
           time: entry.time || null,
           by: entry.by || null,
@@ -168,7 +168,7 @@ function buildCurrentYearHistory (cert, viewing) {
     if (isCurrent && submission.status === 'Accepted' && !hasAcceptance) {
       rows.push({
         status: 'Accepted',
-        statusClass: 'govuk-tag--teal',
+        statusClass: 'govuk-tag--green',
         date: cert.reviewDate || null,
         time: cert.actionTime || null,
         by: cert.reviewedBy || null,
