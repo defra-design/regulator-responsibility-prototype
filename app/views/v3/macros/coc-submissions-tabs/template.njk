@@ -31,6 +31,8 @@
     producerType     — 'direct-producer' | 'compliance-scheme'
     detailBasePath   — this journey's certificate-details page, no query string
     exportHref       — this journey's export route, with its query string
+    hideCancelledTab — optional; true leaves out the Cancelled tab and panel
+                       (main's feature toggle). Unset, the tab shows.
 #}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% from "v3/macros/coc-cancelled-panel/macro.njk" import cocCancelledPanel %}
@@ -160,11 +162,13 @@
     {# The count is cancellations, not producers — this tab is the only one
        whose rows are not one per organisation, and its label has to say the
        figure its own list is of. #}
+    {% if not params.hideCancelledTab %}
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if params.activeTab == 'cancelled' }}">
       <a class="govuk-tabs__tab" href="#cancelled" id="tab-cancelled">
         Cancelled ({{ params.cancellationsTab.count | numComma }})
       </a>
     </li>
+    {% endif %}
     <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if params.activeTab == 'not-submitted' }}">
       <a class="govuk-tabs__tab" href="#not-submitted" id="tab-not-submitted">
         Not submitted ({{ params.notSubmittedCount | numComma }})
@@ -182,7 +186,9 @@
        'Accepted submissions',
        true, params.activeTab, params.detailBasePath, params.producerType) }}
 
-  {{ cocCancelledPanel({ tab: params.cancellationsTab, activeTab: params.activeTab }) }}
+  {% if not params.hideCancelledTab %}
+    {{ cocCancelledPanel({ tab: params.cancellationsTab, activeTab: params.activeTab }) }}
+  {% endif %}
 
   {{ renderTabPanel('not-submitted', params.notSubmittedTab,
        'not submitted' | replace("{n_s}", "s" if params.notSubmittedTab.count != 1 else ""),

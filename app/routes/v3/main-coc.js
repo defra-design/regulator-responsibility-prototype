@@ -134,6 +134,10 @@ function heldCancelReason (req, cert) {
 
 var helpers = {}
 
+// Feature toggle for the Cancelled tab on main/certificates. false = hidden
+// until its delivery; true = shown. See GET /main/certificates.
+var SHOW_CANCELLED_TAB = false
+
 // Newest date and time first, then organisation name A–Z on an exact tie, as
 // the live service sorts on its created timestamp. Undated rows go last.
 function byNewestThenName (a, b) {
@@ -802,6 +806,13 @@ function registerMainCocRoutes (router) {
     // The Cancelled tab. No transform: this page reads the period as it
     // stands, mid-year.
     data.cancellationsTab = buildCancellationsTab(req, data.producerType)
+
+    // Feature toggle: the Cancelled tab comes in a later delivery, so it is
+    // hidden. Set SHOW_CANCELLED_TAB to true to bring it back for everyone, or
+    // add ?cancelled-tab=on to the URL (the kit keeps it for the session;
+    // ?cancelled-tab=off hides it again).
+    data.showCancelledTab = SHOW_CANCELLED_TAB || req.session.data['cancelled-tab'] === 'on'
+    if (!data.showCancelledTab && data.activeTab === 'cancelled') data.activeTab = 'pending'
 
     res.render(version + '/certificates-of-compliance/main/certificates', data)
   })
