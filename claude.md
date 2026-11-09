@@ -40,6 +40,8 @@ If you believe content needs to change to complete a task, STOP and ask first. W
 7. **Verify** — part of done, never skipped: `npm test` green (fix the code, not the test, unless the user agrees the test is wrong); `npm run snapshot` compare shows only the planned pages changed; walk each scenario; open the pages. Show the output.
 8. **Close** — one commit with a `Brief:` trailer, brief `status: done`, offer `record-a-change`.
 
+**Prompt the user through the stages.** `scripts/brief-status.js` runs on every message and tells you each open brief's stage and next step. When the message is about that work, start your reply with where it is and what comes next, and stop at any stage that needs the user's agreement; otherwise mention it in one line at the end.
+
 **Enforced on every commit you make** (`.claude/settings.json`): `npm test` must pass, and `scripts/check-copy.js` blocks any wording added or removed that is not in an open brief's Content table — text in `.njk` templates, and in JS and JSON under `app/` any value whose key ends in label, text, title, heading, caption, hint, legend, message, html, description, summary or placeholder. For a small change whose wording the user gave in chat, add a `Copy-from-user: <where they gave it>` trailer to the commit message. Never use the trailer for wording the user did not give.
 
 ---
