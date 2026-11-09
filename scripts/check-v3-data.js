@@ -66,10 +66,11 @@ check('Nothing follows a cancelled registration', submissions
   .filter(s => s.registrationStatus === 'Cancelled' && (s.resubmissionStatus || (s.resubmissions || []).length))
   .map(s => s.refNumber))
 
-check('Approved and delegated person ids are unique among live registrations', (() => {
-  const seen = {}
-  submissions.filter(s => s.registrationStatus !== 'Cancelled').forEach(s => (s.persons || []).forEach(p => { seen[p.id] = (seen[p.id] || 0) + 1 }))
-  return Object.entries(seen).filter(([, n]) => n > 1).map(([id, n]) => `${id} appears ${n} times`)
+// A producer's records (e.g. R25EP4567823456 and its -C2 record) share their people; a clash is one id across organisations.
+check('Approved and delegated person ids belong to one organisation among live registrations', (() => {
+  const orgsById = {}
+  submissions.filter(s => s.registrationStatus !== 'Cancelled').forEach(s => (s.persons || []).forEach(p => { (orgsById[p.id] = orgsById[p.id] || new Set()).add(String(s.orgId)) }))
+  return Object.entries(orgsById).filter(([, o]) => o.size > 1).map(([id, o]) => `${id} appears in ${o.size} organisations`)
 })())
 
 // ── Certificates ────────────────────────────────────────────

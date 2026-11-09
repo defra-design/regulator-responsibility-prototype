@@ -19,7 +19,7 @@
     "check:journeys": "node scripts/check-v3-journeys.js",
     "snapshot": "node scripts/snapshot-v3.js",
     "promote:main": "node scripts/promote-to-main.js",
-    "test": "jest"
+    "test": "jest --silent && npm run -s check:data && npm run -s check:journeys"
   },
   "dependencies": {
     "@dwp/dwp-frontend": "^4.1.0",

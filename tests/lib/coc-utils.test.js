@@ -4,7 +4,7 @@
 
 const {
   getObligationStatus,
-  isAutoApproveCandidate,
+  isAutoAcceptCandidate,
   getMaterialBreakdown
 } = require('../../app/lib/coc-utils')
 
@@ -36,12 +36,12 @@ describe('getObligationStatus', () => {
     expect(getObligationStatus(materials)).toBe('not-met')
   })
 
-  test('returns "partial" when some materials are met and some are not', () => {
+  test('returns "not-met" when some materials are met and some are not', () => {
     const materials = {
       paper: { material: 'Paper / Card', obligationTonnes: 100, acquiredTonnes: 110 },
       glass: { material: 'Glass', obligationTonnes: 200, acquiredTonnes: 100 }
     }
-    expect(getObligationStatus(materials)).toBe('partial')
+    expect(getObligationStatus(materials)).toBe('not-met')
   })
 
   test('returns "not-met" for empty materials object', () => {
@@ -54,10 +54,10 @@ describe('getObligationStatus', () => {
 })
 
 // ============================================
-// isAutoApproveCandidate
+// isAutoAcceptCandidate
 // ============================================
 
-describe('isAutoApproveCandidate', () => {
+describe('isAutoAcceptCandidate', () => {
   const allMetMaterials = {
     paper: { material: 'Paper / Card', obligationTonnes: 100, acquiredTonnes: 110 },
     glass: { material: 'Glass', obligationTonnes: 200, acquiredTonnes: 250 }
@@ -74,16 +74,16 @@ describe('isAutoApproveCandidate', () => {
       reviewStatus: 'Pending',
       submissionStatus: 'Submitted'
     }
-    expect(isAutoApproveCandidate(cert)).toBe(true)
+    expect(isAutoAcceptCandidate(cert)).toBe(true)
   })
 
-  test('returns false when already reviewed (Approved)', () => {
+  test('returns false when already reviewed (Accepted)', () => {
     const cert = {
       materials: allMetMaterials,
-      reviewStatus: 'Approved',
+      reviewStatus: 'Accepted',
       submissionStatus: 'Submitted'
     }
-    expect(isAutoApproveCandidate(cert)).toBe(false)
+    expect(isAutoAcceptCandidate(cert)).toBe(false)
   })
 
   test('returns false for late submissions even when met', () => {
@@ -92,7 +92,7 @@ describe('isAutoApproveCandidate', () => {
       reviewStatus: 'Pending',
       submissionStatus: 'Late'
     }
-    expect(isAutoApproveCandidate(cert)).toBe(false)
+    expect(isAutoAcceptCandidate(cert)).toBe(false)
   })
 
   test('returns false when obligation only partial', () => {
@@ -101,7 +101,7 @@ describe('isAutoApproveCandidate', () => {
       reviewStatus: 'Pending',
       submissionStatus: 'Submitted'
     }
-    expect(isAutoApproveCandidate(cert)).toBe(false)
+    expect(isAutoAcceptCandidate(cert)).toBe(false)
   })
 
   test('returns false when reviewStatus is Queried', () => {
@@ -110,7 +110,7 @@ describe('isAutoApproveCandidate', () => {
       reviewStatus: 'Queried',
       submissionStatus: 'Submitted'
     }
-    expect(isAutoApproveCandidate(cert)).toBe(false)
+    expect(isAutoAcceptCandidate(cert)).toBe(false)
   })
 
   test('returns false when submissionStatus is Not submitted', () => {
@@ -119,7 +119,7 @@ describe('isAutoApproveCandidate', () => {
       reviewStatus: 'Pending',
       submissionStatus: 'Not submitted'
     }
-    expect(isAutoApproveCandidate(cert)).toBe(false)
+    expect(isAutoAcceptCandidate(cert)).toBe(false)
   })
 })
 
@@ -134,13 +134,9 @@ describe('getMaterialBreakdown', () => {
     aluminium: { material: 'Aluminium', obligationTonnes: 50, acquiredTonnes: 50 }
   }
 
-  test('returns array sorted alphabetically by materialLabel', () => {
+  test('returns every standard material in a fixed order', () => {
     const result = getMaterialBreakdown(materials)
-    expect(result.map(m => m.materialLabel)).toEqual([
-      'Aluminium',
-      'Glass',
-      'Paper / Card'
-    ])
+    expect(result.map(m => m.materialKey)).toEqual(['aluminium', 'glass', 'paper', 'plastic', 'steel', 'wood'])
   })
 
   test('includes all required fields', () => {
@@ -179,11 +175,11 @@ describe('getMaterialBreakdown', () => {
     expect(aluminium.shortfall).toBe(0)
   })
 
-  test('returns empty array for empty materials', () => {
-    expect(getMaterialBreakdown({})).toEqual([])
-  })
-
-  test('returns empty array for undefined materials', () => {
-    expect(getMaterialBreakdown(undefined)).toEqual([])
+  test('returns zero rows for every standard material when materials are empty or missing', () => {
+    for (const input of [{}, undefined]) {
+      const result = getMaterialBreakdown(input)
+      expect(result).toHaveLength(6)
+      expect(result.every(m => m.obligationTonnes === 0 && m.status === 'met')).toBe(true)
+    }
   })
 })

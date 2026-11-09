@@ -19,7 +19,7 @@ describe('Mock mode (no API key)', () => {
 
   beforeAll(() => {
     // Ensure no API key is set for mock mode tests
-    delete process.env.COMPANIES_HOUSE_API_KEY
+    process.env.COMPANIES_HOUSE_API_KEY = ''
     jest.resetModules()
     const ch = require('../../app/lib/companies-house')
     getCompanyProfile = ch.getCompanyProfile
@@ -112,7 +112,7 @@ describe('Company number sanitisation', () => {
   let getCompanyProfile
 
   beforeAll(() => {
-    delete process.env.COMPANIES_HOUSE_API_KEY
+    process.env.COMPANIES_HOUSE_API_KEY = ''
     jest.resetModules()
     const ch = require('../../app/lib/companies-house')
     getCompanyProfile = ch.getCompanyProfile
@@ -170,7 +170,7 @@ describe('Live mode (with API key)', () => {
   })
 
   afterEach(() => {
-    delete process.env.COMPANIES_HOUSE_API_KEY
+    process.env.COMPANIES_HOUSE_API_KEY = ''
     global.fetch = originalFetch
   })
 
@@ -284,7 +284,7 @@ describe('Caching', () => {
   const originalFetch = global.fetch
 
   afterEach(() => {
-    delete process.env.COMPANIES_HOUSE_API_KEY
+    process.env.COMPANIES_HOUSE_API_KEY = ''
     global.fetch = originalFetch
   })
 
@@ -320,7 +320,7 @@ describe('Caching', () => {
 
   test('mock mode does not use cache', async () => {
     jest.resetModules()
-    delete process.env.COMPANIES_HOUSE_API_KEY
+    process.env.COMPANIES_HOUSE_API_KEY = ''
     const ch = require('../../app/lib/companies-house')
 
     const firstResult = await ch.getCompanyProfile('02837918')
@@ -339,7 +339,7 @@ describe('Rate limiting', () => {
   const originalFetch = global.fetch
 
   afterEach(() => {
-    delete process.env.COMPANIES_HOUSE_API_KEY
+    process.env.COMPANIES_HOUSE_API_KEY = ''
     global.fetch = originalFetch
   })
 
