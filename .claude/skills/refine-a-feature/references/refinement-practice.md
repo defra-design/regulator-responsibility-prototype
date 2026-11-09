@@ -298,29 +298,7 @@ Supplementary, for story maps: Jeff Patton, *The New User Story Backlog is a Map
 
 ## 9. Synthesis
 
-### (a) Recommended workflow: prepare, run, follow up
-
-**Before the session (the skill does this)**
-1. **Frame the problem and the users.** State the problem, who has it (including caseworkers and support staff), the evidence, and what success looks like. Sources: Point 1 ("full context"); Learning about users ("caseworkers… inspectors"); Point 10 (metrics); DDaT BA ("analyse and understand a business problem").
-2. **Trace to user needs.** Link each need ID, written as "I need… so that…", with When/Because where they help. Mark anything that does not come from users as an **Assumption**. Sources: 1.2 ("Treat any opinions… as assumptions"; "traceability").
-3. **Place it in the journey.** Say what comes before and after, which channels (letters, emails, offline) it touches, and which legal or policy constraints apply. Sources: Point 2; Point 4 (offline parts); Patton (story map).
-4. **Draft the stories.** Actor, narrative and goal for each, with the goal tested ("struggling to write the goal" means challenge the feature). Sources: 1.1.
-5. **Pre-fill an example map.** For each story, list rules (blue), friends-episode examples (green) and open questions (red). Any example with an unknown outcome becomes a question. Sources: Wynne (4); Cucumber examples (concrete, domain-real data).
-6. **Generate the unhappy paths.** For each input and rule, cover the valid, default or missing, and invalid values, plus the error message. Add permissions, empty states, concurrency and timing. Sources: GOV.UK Pay (2.2); QA page ("normal and unusual conditions"); Agile Alliance tester question ("What could possibly happen?").
-7. **Add non-functional criteria.** Accessibility (specific, high-risk barriers), security and privacy, performance and operations. Sources: 1.7, 2.3, Point 9, Point 14, Security blog (2.5).
-8. **Run the checks.** INVEST per story, acceptance criteria lint (plain language, no implementation, no solution, declarative, one idea per step), more than about 10 acceptance criteria or many rules means split. Sources: Wake; Verify blog; Better Gherkin; Defra user needs; Wynne ("covered in blue").
-9. **Propose splits.** Name the source of variation and reduce it to one. Prefer splits that let a story be dropped. Use a spike last. Sources: Lawrence/Green; Cohn SPIDR; Service Manual epics.
-10. **List open questions, assumptions and dependencies**, each with an owner who can answer it (policy, legal, data, another team). Sources: Point 6 (specialist expertise); Wynne ("Probably someone is missing from the conversation").
-
-**In the session**
-11. **Invite by perspective, not headcount.** At minimum business (product manager or BA), development and test. Add design, content, data or policy if the story needs them. 3 to 6 people. Sources: Agile Alliance pitfalls; Cucumber discovery workshop; Point 6.
-12. **Hold it just in time and time-box it.** About 25 minutes a story, one story at a time, often (Wynne: "every other day"). Overrunning means split the story or send it back for homework. Sources: Wynne; Cucumber discovery workshop.
-13. **Walk the map.** Confirm or correct the rules, add examples, capture questions and move on rather than debate. The product person decides scope when the tester raises an edge case. Sources: Wynne; Cucumber who-does-what.
-14. **Readiness judgement.** Thumb vote. Ask "How will I know that this story has been accomplished?" Treat it as a guideline, not a gate; only unresolved external dependencies block. Sources: Wynne; Dinwiddie; Cohn DoR; Scrum Guide ("can be Done … within one Sprint").
-
-**After the session**
-15. **Formulate.** Developer and tester (or BA) turn the examples into declarative Given/When/Then. The product person reviews them ("Is that how I would have written it?"). Record the detail in the story. Sources: Wynne; Cucumber who-does-what; Service Manual 1.1 ("record more detail… in the user story").
-16. **Chase the questions and re-refine.** Refinement is ongoing. Sources: Scrum Guide; Core principles ("any new facts and requirements").
+The skill uses this reference to check that a prototype covers the areas a refinement conversation needs, and to frame the open questions. Writing stories, acceptance criteria, Given/When/Then, splits and estimates belongs to the team (Service Manual 1.9: the business analyst "elaborate[s] user needs ... into user stories"; Scrum Guide: "The Developers who will be doing the work are responsible for the sizing"). The sources on those practices are kept above so the skill can explain them, not so it can do them.
 
 ### (b) Questions to interrogate a feature, by lens
 Each question is tied to its source. Where a question is my own extrapolation it is marked **(synthesis)**.
@@ -380,23 +358,3 @@ Each question is tied to its source. Where a question is my own extrapolation it
 - How do we watch outcomes for users and bias, not just technical faults? (Point 14)
 - What will support or caseworking teams need to handle queries about it? (Point 6 offline channels; **synthesis**)
 
-### (c) Artefacts that make the conversation productive
-| Artefact | What it holds | Source |
-|---|---|---|
-| Problem statement and context | Problem, users, evidence, success measure | DDaT BA ("problem statements"); Point 1; Point 10 |
-| User need trace | Need IDs, "I need… so that…", When/Because, evidence or **Assumption** | Service Manual 1.2 (traceability) |
-| Story map slice | Where the story sits in the journey backbone, and what is in the first slice | Patton; Point 2 |
-| User stories | Actor, narrative, goal, with links to evidence | Service Manual 1.1 |
-| Example map | Story, then rules, then friends-episode examples, then questions | Wynne; Cucumber discovery workshop |
-| Question log | Open questions, each with an owner and a due point. Assumptions logged separately | Wynne (red cards); 1.2 (assumptions) |
-| Unhappy path list | Valid, default, invalid and error message per input. Permissions, empty, unusual conditions | GOV.UK Pay; QA page |
-| Acceptance criteria | Declarative Given/When/Then, or "it's done when…" | Verify blog; Better Gherkin; Service Manual 1.1 |
-| Accessibility acceptance criteria | Component-specific, testable, outcome not solution | Inside GOV.UK 2018 |
-| Non-functional requirements | Performance, security, privacy, monitoring, availability | DDaT BA (NFRs); Points 9 and 14; Defra 2021 |
-| Dependencies list | Other teams, systems, vendors (the only acceptable "gate") | Cohn DoR; Point 2 |
-| Split proposal | Source of variation, the split chosen, deferred stories | Lawrence/Green; SPIDR |
-| INVEST check | Per-story pass, query or fail | Wake |
-| Readiness guideline | Guidelines plus a group judgement (thumb vote), not a gate | Cohn DoR; Wynne; Scrum Guide |
-| Test charter (optional) | Scope, goal, test data for exploratory testing | Service Manual exploratory testing |
-
-**Synthesis: what the skill should not produce.** Estimates (sizing belongs to the developers, per the Scrum Guide), final Gherkin before the session (Wynne), solution or implementation detail in acceptance criteria (Verify blog), or new user-facing wording (project rule).

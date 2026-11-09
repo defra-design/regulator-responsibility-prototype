@@ -1,129 +1,67 @@
 # [Feature]: refinement pack
 
-<!-- description: Refinement and three amigos pack for [feature]: problem, stories, example map, unhappy paths and open questions. -->
+<!-- description: What the prototype covers for [feature], what is still open, and the questions for the refinement session. -->
 
 | | |
 |---|---|
-| Status | Prepared / Refined — [date] |
-| Session | [date, time, length] |
-| Perspectives needed | Business: [name or role] · Development: [name or role] · Test: [name or role] · Also: [design / content / data / policy / security, only if the stories need them] |
-| Source | [prototype URL or folder, ticket, brief or doc this was built from] |
+| Status | Prepared [date]. Refined [date]. |
+| Session | [Date and time] |
+| In the room | Business: [role]. Development: [role]. Test: [role]. Also: [only if needed]. |
+| See it | [Prototype link] |
 
-Tags: `grounded` = a source shows it · `team-stated` = someone said it, with date · `inferred` = follows from a source · `assumption` = not yet evidenced.
+Tags: `grounded` = a source shows it · `team-stated` = someone said it, with the date · `assumption` = not yet evidenced.
 
-**Words used here.** [Each working word once, e.g. *Holder*: the person a case is assigned to. Where the requirement IDs live.]
+## What this is
 
-## 1. Problem and context
+[One or two sentences: what the feature does and who it is for.]
 
-- **Problem:** [one or two sentences] — [tag, link]
-- **Who has it:** [every actor, including caseworkers, admins and support staff]
-- **User needs:** [IDs and wording, verbatim from the needs log] — [link]
-- **When / Because:** [what triggers the need · what constrains the user]
-- **How we'll know it worked:** [metric or observable change] — [tag]
-- **Constraints:** [legislation, policy, platform] — [link to the clause]
-- **Before and after in the journey:** [what comes before this · what comes after · offline touchpoints such as letters and emails]
+User needs: [ID and wording, quoted exactly] · Evidence: [link]
 
-## 2. Where it sits (story map slice)
+## Coverage
 
-| Journey step | In this slice | Later |
+| Area | Status | Where to see it, or what is open |
 |---|---|---|
-| [step] | [story IDs] | [deferred stories] |
+| Users and needs | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Journey | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Rules | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| States | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Data | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Content | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Accessibility | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Security and privacy | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Operations | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| Success | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
 
-## 3. Stories
+## Rules the prototype follows
 
-### S1. [Short title]
-
-**As a** [actor] **I need** [narrative] **so that** [goal]
-
-Meets: [need IDs] · Evidence: [link] · Depends on: [other stories, teams, systems]
-
-**Example map**
-
-| Rule | Examples (named, concrete) | Questions |
+| Rule | Source | See it |
 |---|---|---|
-| R1. [rule] — [tag, source] | "The one where [concrete case]" → [outcome] | Q[n] |
-| R2. [rule] | "The one where …" → **?** (outcome unknown, see Q[n]) | Q[n] |
+| [One line] | [Tag and link] | [Prototype link] |
 
-**Unhappy paths**
+## Open questions
 
-| Input or condition | Valid | Missing or default | Invalid | What the user sees |
-|---|---|---|---|---|
-| [field, state or permission] | [example] | [example] | [example] | [verbatim wording with file:line, or `[Error message]`] |
+Grouped by who can answer. In each group, questions that could block the work come first.
 
-Also covered: [empty state · no permission · already actioned by someone else · stale data · large volumes · service unavailable] — only the ones that apply.
+| # | Question | Who can answer | Answer |
+|---|---|---|---|
+| Q1 | [Question] | [Business / Development / Test / other] | — |
 
-**Non-functional**
+Prototype issues: [bugs found, for the tester. Delete this line if none.]
 
-- Accessibility: [the specific high-risk barrier for this component and the criterion that prevents it]
-- Security and privacy: [personal data, who can see it, retention]
-- Performance and operations: [volumes, monitoring, who responds]
+## Assumptions
 
-**Checks before the session**
-
-| INVEST | Result | Why |
+| # | Assumption | How we'll check |
 |---|---|---|
-| Independent / Negotiable / Valuable / Estimable / Small / Testable | Pass / Query / Fail | [one line each] |
+| A1 | [Statement] | [Research, data or policy] |
 
-Split proposal: [source of variation → first story keeps one, the rest deferred] or "None needed".
+<!-- After the session, add: -->
 
-<!-- Repeat ### S2, S3 … -->
+## Decisions
 
-## 4. Questions for the session
-
-Ask each perspective only what the sources could not answer.
-
-**Prototype issues found while preparing.** [Bugs found in the prototype, for the tester. Not decisions for the session. Drop this line if none.]
-
-| # | Question | For | Story | Answer |
-|---|---|---|---|---|
-| Q1 | [question] | Business / Development / Test / [other] | S1 | — |
-
-## 5. Assumptions
-
-| # | Assumption | Riskiest? | How we'll check |
+| # | Decision | Made by | Date |
 |---|---|---|---|
-| A1 | [statement] | Yes / No | [research, policy, data] |
+| D1 | | | |
 
-## 6. Running the session
+## What the prototype needs to change
 
-- One story at a time, about 25 minutes each. Overrunning means split it or send it back.
-- Walk the map: confirm or correct each rule, add examples, park any question nobody can answer as a question and move on.
-- The business perspective decides whether an edge case is in scope.
-- For each story ask: "How will I know that this story has been accomplished?" Then thumb vote on readiness.
-
-<!-- Sections 7 and 8 are added after the session. -->
-
-## 7. Outcomes
-
-**Decisions**
-
-| # | Decision | Made by | Story |
-|---|---|---|---|
-| D1 | [decision] | [role] | S1 |
-
-**Readiness**
-
-| Story | Judgement | Why | Blocked by |
-|---|---|---|---|
-| S1 | Ready / Ready with questions / Not ready | [one line] | [external dependency only, or —] |
-
-## 8. Ticket blocks
-
-### S1. [Short title]
-
-**As a** [actor] **I need** [narrative] **so that** [goal]
-
-Meets: [need IDs]
-
-**Acceptance criteria**
-
-```gherkin
-Scenario: [the one where …]
-  Given [one starting condition]
-  When [one event]
-  Then [one observable outcome]
-```
-
-Technical notes: [implementation detail kept out of the criteria]
-
-Open questions: [Q IDs still open, with owner]
+- [One line each]
