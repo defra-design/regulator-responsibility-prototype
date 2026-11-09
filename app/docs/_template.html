@@ -18,32 +18,11 @@
 
   <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
 
-  <style>
-    /* Callouts — make intentions and risks explicit */
-    .callout { border-left: 5px solid #1d70b8; background: #f0f6fb; padding: 14px 18px; margin: 16px 0; border-radius: 0 4px 4px 0; }
-    .callout--decision { border-left-color: #4c2c92; background: #f3effa; }
-    .callout--warn { border-left-color: #b35900; background: #fdf3e8; }
-    .callout--good { border-left-color: #00703c; background: #e9f4ee; }
-    .callout--bad { border-left-color: #d4351c; background: #fbeceb; }
-    .callout p:first-child { margin-top: 0; }
-    .callout p:last-child { margin-bottom: 0; }
-    .callout .label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
-
-    .status { display: inline-block; font-size: 14px; font-weight: 700; padding: 1px 8px; border-radius: 3px; }
-    .status--good { background: #cce2d8; color: #00703c; }
-    .status--warn { background: #fcd7b3; color: #b35900; }
-    .status--bad { background: #f6d7d2; color: #d4351c; }
-
-    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
-    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
-
-    pre { background: #0b0c0c; color: #f3f2f1; padding: 16px 18px; border-radius: 6px; overflow: auto; font-size: 14px; }
-    pre code { background: none; color: inherit; padding: 0; }
-
-    @media print {
-      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
-    }
-  </style>
+  <!--
+    No <style> block. The reading styles (measure, tables, spacing, screenshots
+    with .app-doc-figure, .status pills, print) live in _docs.scss and apply to
+    every doc. Add page CSS only for something no other doc needs.
+  -->
 </head>
 <body class="govuk-template__body app-doc">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
@@ -69,8 +48,6 @@
         <span class="govuk-phase-banner__text"></span>
       </p>
     </div>
-
-    <a href="/artifacts" class="govuk-back-link">&larr; All artifacts</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
@@ -101,24 +78,19 @@
 
           <h1 class="govuk-heading-xl">[Artifact title]</h1>
 
+          <!-- What the reader needs to know, in a sentence or two. -->
+          <p class="govuk-body">[Summary]</p>
+
           <section id="section-one">
             <h2 class="govuk-heading-l">[Section heading]</h2>
             <p class="govuk-body">[Body]</p>
-
-            <div class="callout callout--decision">
-              <span class="label">Decision</span>
-              <p>[State a decision and why — so intentions are explicit.]</p>
-            </div>
-
-            <div class="callout callout--warn">
-              <span class="label">Open question</span>
-              <p>[Anything that needs the user's input before building.]</p>
-            </div>
           </section>
 
           <section id="section-two">
             <h2 class="govuk-heading-l">[Section heading]</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">[Table caption]</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">[Column]</th>
@@ -132,6 +104,7 @@
                 </tr>
               </tbody>
             </table>
+            </div>
           </section>
 
         </div>

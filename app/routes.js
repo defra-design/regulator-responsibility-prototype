@@ -54,6 +54,7 @@ renderer.heading = function ({ tokens, depth }) {
 };
 marked.use({ renderer });
 
+const docsMarkdown = require('./lib/docs-markdown');
 const { getVersionDate } = require('./utils/date-utils');
 const {
   findChanges,
@@ -1064,12 +1065,15 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
   }
   if (fs.existsSync(mdPath)) {
     const markdown = fs.readFileSync(mdPath, 'utf8');
-    const html = sanitiseHtml(marked.parse(markdown));
+    const doc = docsMarkdown.render(markdown);
+    const html = sanitiseHtml(doc.html);
     const titleMatch = markdown.match(/^#\s+(.+)$/m);
     const title = titleMatch ? titleMatch[1] : humaniseSlug(file);
     return res.render('docs', {
       title: title,
       content: html,
+      // A rail only on a doc long enough to need one (_template.html's rule).
+      contents: doc.contents.length >= 4 ? doc.contents : null,
       breadcrumbs: docBreadcrumbs(topic, type, file),
       backLink: '/docs',
       backLinkText: 'notes and thinking'

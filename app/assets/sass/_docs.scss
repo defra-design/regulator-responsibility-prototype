@@ -86,16 +86,13 @@
     h2 {
       @include govuk-font($size: 36, $weight: bold, $line-height: 1.11111);
       margin-top: govuk-spacing(9);
-      margin-bottom: govuk-spacing(5);
-      padding-bottom: govuk-spacing(2);
-      border-bottom: 3px solid govuk-colour("blue");
+      margin-bottom: govuk-spacing(4);
     }
 
     h3 {
       @include govuk-font($size: 24, $weight: bold, $line-height: 1.31579);
-      display: inline-block;
-      margin-top: govuk-spacing(5);
-      margin-bottom: govuk-spacing(0);
+      margin-top: govuk-spacing(7);
+      margin-bottom: govuk-spacing(3);
     }
 
     h4 {
@@ -105,7 +102,7 @@
     }
     
     p {
-      @include govuk-font($size: 16);
+      @include govuk-font($size: 16, $line-height: 1.5);
       margin-bottom: govuk-spacing(4);
     }
     
@@ -114,7 +111,7 @@
       padding-left: govuk-spacing(5);
       
       li {
-        @include govuk-font($size: 16);
+        @include govuk-font($size: 16, $line-height: 1.5);
         margin-bottom: govuk-spacing(2);
       }
     }
@@ -153,26 +150,6 @@
       padding-left: govuk-spacing(4);
       margin: govuk-spacing(4) 0;
       font-style: italic;
-    }
-    
-    table {
-      width: 100%;
-      margin-bottom: govuk-spacing(4);
-      border-collapse: collapse;
-      background-color: govuk-colour("black", $variant: "tint-95");
-
-      th {
-        @include govuk-font($size: 16, $weight: bold);
-        padding: govuk-spacing(2) govuk-spacing(3);
-        text-align: left;
-        border-bottom: 2px solid govuk-colour("black");
-      }
-
-      td {
-        @include govuk-font($size: 16);
-        padding: govuk-spacing(2) govuk-spacing(3);
-        border-bottom: 1px solid govuk-colour("black", $variant: "tint-80");
-      }
     }
     
     a {
@@ -220,9 +197,10 @@
 // `.quote` are lead and quote styles some docs define for
 // themselves; this outranks them (two classes against one).
 //
-// docs-chrome.js puts `docs-page` on the <body> of every artefact it serves, so
-// one rule reaches all of the self-contained HTML; the Markdown path is covered
-// by the `table` rules under `.docs-content` above. Scoped to `docs-page` and
+// docs-chrome.js puts `docs-page` on the <body> of every artefact it serves, and
+// docs.njk puts it on every Markdown doc, so one rule reaches both. Prose gets a
+// 1.5 line height: 16px text needs the extra leading to stay comfortable over a
+// long read (brief 2026-11-09-docs-reading-experience). Scoped to `docs-page` and
 // not `defra-internal`, which the prototype's own pages wear as well.
 .docs-page {
 
@@ -241,7 +219,7 @@
   .gds-inset p,
   .pb,
   .quote {
-    @include govuk-font-size($size: 16);
+    @include govuk-font-size($size: 16, $line-height: 1.5);
   }
 
   .govuk-table,
@@ -326,10 +304,15 @@
   // margins, so on a viewport narrower than this max-width the container runs
   // edge to edge and govuk-grid-row's -15px margins fall outside it, scrolling
   // the page sideways. Everything is border-box, so this keeps the 1440.
+  // Below that width GOV.UK's own margins do the job, and padding on top of
+  // them squeezes the 300px Defra logo out of a 320px screen (WCAG 1.4.10).
   .govuk-width-container {
     max-width: 1440px;
-    padding-right: 15px;
-    padding-left: 15px;
+
+    @include govuk-media-query($from: 1020px) {
+      padding-right: 15px;
+      padding-left: 15px;
+    }
   }
 
   // Bare elements fall back to serif without this.
@@ -567,13 +550,130 @@
 
   @include govuk-media-query($media-type: print) {
     .govuk-header,
+    .defra-internal-header,
+    .govuk-service-navigation,
     .govuk-phase-banner,
     .govuk-back-link,
     .govuk-footer,
+    .defra-internal-footer,
     .moj-side-navigation {
       display: none;
     }
   }
+}
+
+// ---------------------------------------------------------------------------
+// Reading rules shared by both doc templates
+// ---------------------------------------------------------------------------
+// Markdown docs render into `.docs-content`; HTML docs put their content in
+// `.app-doc main`. Same rules for both, so the library reads as one thing
+// (brief 2026-11-09-docs-reading-experience).
+.docs-content,
+.app-doc main {
+
+  // Measure. GOV.UK: "no more than 75 characters per line"; about 66 is the
+  // long-standing ideal. Only running text is capped: tables, figures, code and
+  // diagrams keep the full width, because these docs are mostly wide tables. In
+  // ch, so it grows with text resizing (WCAG 1.4.4, 1.4.12). A paragraph that
+  // only holds an image is left wide.
+  > :is(p:not(:has(> img)), ul, ol, dl, blockquote, h2, h3, h4, .govuk-inset-text),
+  :is(section, .govuk-grid-column-three-quarters, .govuk-grid-column-full, .govuk-grid-column-two-thirds) > :is(p:not(:has(> img)), ul, ol, dl, blockquote, h2, h3, h4, .govuk-inset-text) {
+    max-width: 60ch;
+  }
+
+  // One table style: grey head row, 10px padding (house rule).
+  .govuk-table__head .govuk-table__row {
+    background: #f3f2f1;
+  }
+
+  .govuk-table__header,
+  .govuk-table__cell {
+    padding: 10px;
+  }
+
+  // MoJ's pane stops every cell wrapping below 1020px, which turns a sentence
+  // into one line you scroll sideways to read. Docs tables are mostly prose,
+  // so they wrap; the pane still scrolls when there are too many columns.
+  .moj-scrollable-pane {
+    margin-bottom: govuk-spacing(6);
+
+    .govuk-table {
+      margin-bottom: 0;
+    }
+
+    .govuk-table__header,
+    .govuk-table__cell {
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+  }
+
+  // A long URL or code run breaks rather than widening the page.
+  p,
+  li,
+  dd {
+    overflow-wrap: break-word;
+  }
+
+  :not(pre) > code {
+    word-break: break-word;
+  }
+
+  // Section rhythm: 60px between sections (house rule).
+  section + section {
+    margin-top: govuk-spacing(9);
+  }
+
+  section > h2 {
+    margin-bottom: govuk-spacing(4);
+  }
+
+  section > h3 {
+    margin-top: govuk-spacing(7);
+    margin-bottom: govuk-spacing(3);
+  }
+
+  section > h2 + h3,
+  section > h2 + p + h3 {
+    margin-top: govuk-spacing(6);
+  }
+}
+
+// A screenshot: on white, 20px inside a light grey keyline, caption below
+// (house rule). docs-markdown.js writes it for an image on its own line; HTML
+// docs use the same markup. The link opens the image full size.
+.app-doc-figure {
+  margin: govuk-spacing(6) 0 govuk-spacing(7);
+
+  img {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
+    padding: govuk-spacing(4);
+    border: 1px solid #b1b4b6;
+    background: govuk-colour("white");
+  }
+
+  &__caption {
+    @include govuk-font($size: 16);
+    margin-top: govuk-spacing(2);
+    color: govuk-functional-colour(secondary-text);
+  }
+}
+
+// Rating pills for audits and readiness docs. Text always carries the rating;
+// the colour only supports it.
+.app-doc .status {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+
+  &--good { background: #cce2d8; color: #00703c; }
+  &--warn { background: #fcd7b3; color: #b35900; }
+  &--bad { background: #f6d7d2; color: #d4351c; }
 }
 
 // ---------------------------------------------------------------------------

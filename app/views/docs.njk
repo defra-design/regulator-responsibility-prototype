@@ -1,5 +1,10 @@
 {% extends "layouts/main.html" %}
 
+{# The same reading styles and layout as the HTML docs (_template.html):
+   `app-doc` gives the sticky contents rail and the docs reading rules in
+   _docs.scss, `docs-page` the docs text size. #}
+{% set bodyClasses = "app-doc docs-page" %}
+
 {% block head %}
   {{ super() }}
 {% endblock %}
@@ -17,7 +22,19 @@
 
 {% block content %}
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
+    {% if contents %}
+      <div class="govuk-grid-column-one-quarter">
+        <nav class="moj-side-navigation" aria-label="Contents">
+          <p class="moj-side-navigation__title">Contents</p>
+          <ol class="moj-side-navigation__list">
+            {% for item in contents %}
+              <li class="moj-side-navigation__item"><a href="#{{ item.id }}">{{ item.text }}</a></li>
+            {% endfor %}
+          </ol>
+        </nav>
+      </div>
+    {% endif %}
+    <div class="{{ 'govuk-grid-column-three-quarters' if contents else 'govuk-grid-column-full' }}">
 
       <div class="govuk-body-s docs-content">
         {{ content | safe }}
@@ -36,7 +53,7 @@
   </div>
 
   <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
     document.querySelectorAll('code.language-mermaid').forEach(function (el) {
       var pre = el.parentElement;
@@ -48,4 +65,3 @@
     await mermaid.run({ querySelector: '.mermaid' });
   </script>
 {% endblock %}
-
