@@ -144,6 +144,13 @@ function toIsoDate (value) {
   return y + '-' + m + '-' + day
 }
 
+// Date and time as one sortable value, as the live service sorts certificates
+// on a created timestamp. The day alone where the record has no time.
+function toIsoDateTime (date, time) {
+  var day = toIsoDate(date)
+  return day && time ? day + 'T' + time : day
+}
+
 function producerTypeFor (sub) {
   var t = Array.isArray(sub.type) ? sub.type[0] : sub.type
   return t === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer'
@@ -248,7 +255,8 @@ function loadRegistrations () {
         registrationStatus: registrations.tabStatusFor(status),
         displayStatus: status,
         displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
-        submissionDateIso: toIsoDate(s.date)
+        submissionDateIso: toIsoDate(s.date),
+        submittedAt: toIsoDateTime(s.date, s.time)
       })
     })
 }
@@ -286,7 +294,8 @@ function loadSchemeSubmissions (size) {
       registrationStatus: status,
       displayStatus: status,
       displayStatusClass: REGISTRATION_TAG_CLASSES[status] || '',
-      submissionDateIso: toIsoDate(row.date)
+      submissionDateIso: toIsoDate(row.date),
+      submittedAt: toIsoDateTime(row.date, row.time)
     })
   })
 }
@@ -751,6 +760,7 @@ function loadPackagingData () {
         displayStatus: status,
         displayStatusClass: PACKAGING_TAG_CLASSES[status] || '',
         submissionDateIso: toIsoDate(s.date),
+        submittedAt: toIsoDateTime(s.date, s.time),
         periodSortKey: periodSortKey(s.SubmissionPeriod)
       })
     })
@@ -1005,8 +1015,9 @@ function loadRequests (req) {
       // The request is dated by its most recent application.
       var latest = people.reduce(function (acc, p) {
         var iso = toIsoDate(p.applicationDate)
-        return iso > acc.iso ? { iso: iso, text: p.applicationDate } : acc
-      }, { iso: '', text: '' })
+        var at = toIsoDateTime(p.applicationDate, p.applicationTime)
+        return at > acc.at ? { iso: iso, at: at, text: p.applicationDate } : acc
+      }, { iso: '', at: '', text: '' })
       var status = requestStatus(people)
 
       requests.push({
@@ -1030,6 +1041,7 @@ function loadRequests (req) {
           }).join(', ').toLowerCase(),
         applicationDate: latest.text || record.date || '',
         applicationDateIso: latest.iso || toIsoDate(record.date),
+        applicationAt: latest.at || toIsoDateTime(record.date, record.time),
         applicationStatus: status,
         displayStatus: status,
         displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
@@ -1683,7 +1695,7 @@ function registerCdpMigrationRoutes (router) {
     // Decisions taken on the details page move the row between tabs; the
     // allocation stamp says who holds each one.
     var scoped = regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req))
-    var sort = newestFirst('submissionDateIso', 'orgName')
+    var sort = newestFirst('submittedAt', 'orgName')
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
     // The admin user's tabs are option 2's with "Assigned to me" in front; the
@@ -1692,7 +1704,7 @@ function registerCdpMigrationRoutes (router) {
     // not registered ("Not submitted") is not work, nor completed.
     var alloc = allocationListLocals(regAllocation, req, scoped.filter(function (r) {
       return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
-    }), producerType, sort, newestFirst('submissionDateIso', 'orgName', true))
+    }), producerType, sort, newestFirst('submittedAt', 'orgName', true))
 
     res.render(VIEW + '/registration/index', Object.assign(alloc, {
       producerType: producerType,
@@ -1738,7 +1750,7 @@ function registerCdpMigrationRoutes (router) {
     // tab matches, so the file would otherwise list rows the page does not.
     var rows = withStatusOverrides(scopedRegistrations(producerType), req)
       .filter(function (r) { return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1 })
-      .sort(newestFirst('submissionDateIso', 'orgName'))
+      .sort(newestFirst('submittedAt', 'orgName'))
 
     // The list's own columns, then the contact details a regulator chases a
     // submission on. Status is a column here and not on screen, because each
@@ -2101,7 +2113,7 @@ function registerCdpMigrationRoutes (router) {
   // The Type cell says instead whether a request holds one person or several.
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
     var requests = apAllocation.stamp(req, loadRequests(req))
-    var sort = newestFirst('applicationDateIso', 'organisation')
+    var sort = newestFirst('applicationAt', 'organisation')
 
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
@@ -2109,7 +2121,7 @@ function registerCdpMigrationRoutes (router) {
     var transferred = req.session.data[AP_SESSION.TRANSFER_SUCCESS] || null
     delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
 
-    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationDateIso', 'organisation', true)), {
+    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true)), {
       transferred: transferred,
       searchTerm: searchTerm,
       // A basic user's search finds the organisations of their own requests.
@@ -2320,7 +2332,7 @@ function registerCdpMigrationRoutes (router) {
       loadPackagingData().filter(function (s) { return s.lane === producerType }),
       req
     ))
-    var sort = newestFirst('submissionDateIso', 'orgName')
+    var sort = newestFirst('submittedAt', 'orgName')
 
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
@@ -2337,7 +2349,7 @@ function registerCdpMigrationRoutes (router) {
       ? { orgName: decidedRow.orgName, action: acceptedRef ? 'accepted' : 'rejected' }
       : null
 
-    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submissionDateIso', 'orgName', true)), {
+    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submittedAt', 'orgName', true)), {
       decision: decision,
       producerType: producerType,
       pdSubNav: Object.keys(PD_LANES).map(function (lane) { return { value: lane, label: PD_LANES[lane] } }),
@@ -2370,7 +2382,7 @@ function registerCdpMigrationRoutes (router) {
       req
     )
       .filter(function (s) { return PACKAGING_TAB_STATUSES.indexOf(s.packagingStatus) !== -1 })
-      .sort(newestFirst('submissionDateIso', 'orgName'))
+      .sort(newestFirst('submittedAt', 'orgName'))
 
     // The list's own columns, then the contact details a regulator chases a
     // submission on. Status is a column here and not on screen, because each
@@ -2970,4 +2982,4 @@ function registerCdpMigrationRoutes (router) {
   })
 }
 
-module.exports = { registerCdpMigrationRoutes }
+module.exports = { registerCdpMigrationRoutes, newestFirst, toIsoDateTime }

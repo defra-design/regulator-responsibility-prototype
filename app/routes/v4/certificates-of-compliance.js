@@ -53,6 +53,16 @@ var COMPLIANCE_YEAR = '2026'
 //                       mvp-coc-status-overrides, shared with main)
 //   onPersona(req, key) called after the journey sets its persona
 //   routeFilter(path)   register only the routes it returns true for
+// Oldest (or newest) first on a sort key, then organisation name A–Z either
+// way, as the live service breaks ties. The keys hold no name, so on a click
+// the table's own A–Z tiebreak decides between equal values too.
+function byKeyThenName (key, newest) {
+  return function (a, b) {
+    var c = String(a[key] || '').localeCompare(String(b[key] || ''))
+    return (newest ? -c : c) || String(a.orgName).localeCompare(String(b.orgName))
+  }
+}
+
 function createCsocAllocation (opts) {
 opts = opts || {}
 var ROUTE_ROOT = opts.routeRoot || '/certificates-of-compliance/allocation'
@@ -884,60 +894,51 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   //   Not submitted → percentage met low → high
   // Sort keys are computed per-row and exposed as cert.<tab>SortKey so the
   // moj-sortable-table data-sort-value can mirror the server-side order.
-  var toIsoDate = function (value) {
-    if (!value) return ''
-    var d = new Date(value)
-    if (isNaN(d.getTime())) return ''
-    var y = d.getFullYear()
-    var m = String(d.getMonth() + 1).padStart(2, '0')
-    var day = String(d.getDate()).padStart(2, '0')
-    return y + '-' + m + '-' + day
-  }
 
   var pending = allCerts.filter(function (c) {
     return c.submissionStatus !== 'Not submitted' &&
            c.submissionStatus !== 'Late' &&
            c.reviewStatus === 'Pending'
   }).map(function (cert) {
-    var iso = toIsoDate(cert.submissionDate) || 'zzzz'
+    // Day and time, as the live service sorts on its created timestamp.
+    var at = cert.submittedAt || 'zzzz'
     // Compound key on the "Assigned to" column: unallocated rows (rank 0)
-    // surface first sorted by oldest submission date; allocated rows
-    // (rank 1) sort by assignee name then date.
+    // surface first sorted by oldest submission; allocated rows (rank 1)
+    // sort by assignee name then submission.
     var key = cert.allocatedTo
-      ? '1-' + String(cert.allocatedToName || '').toLowerCase() + '-' + iso + '-' + cert.orgName
-      : '0-' + iso + '-' + cert.orgName
+      ? '1-' + String(cert.allocatedToName || '').toLowerCase() + '-' + at
+      : '0-' + at
     return Object.assign({}, cert, deriveDisplayStatus(cert), {
       pendingSortKey: key,
-      dateSortKey: iso + '-' + cert.orgName
+      dateSortKey: at
     })
-  }).sort(function (a, b) { return a.pendingSortKey.localeCompare(b.pendingSortKey) })
+  }).sort(byKeyThenName('pendingSortKey'))
 
   // The list tabs: pending work split by who holds it, then what is done.
   var held = alloc.byHolder(pending, currentUserId)
   var unassigned = held.unassigned
   // Every work tab oldest first (team decision 3 Nov 2026).
-  var byDate = function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) }
+  var byDate = byKeyThenName('dateSortKey')
   var team = held.team.sort(byDate)
   var mine = held.mine.sort(byDate)
 
   var accepted = allCerts.filter(function (c) {
     return c.reviewStatus === 'Accepted'
   }).map(function (cert) {
-    var iso = toIsoDate(cert.submissionDate) || 'zzzz'
     // An accepted certificate stays with whoever accepted it, whatever the
     // live allocation says.
     return Object.assign({}, cert, {
-      acceptedSortKey: iso + '-' + cert.orgName,
+      acceptedSortKey: cert.submittedAt || 'zzzz',
       allocatedToName: cert.reviewedBy || cert.allocatedToName
     })
-  }).sort(function (a, b) { return a.acceptedSortKey.localeCompare(b.acceptedSortKey) })
+  }).sort(byKeyThenName('acceptedSortKey'))
 
   // Completed: every accepted certificate, with whoever accepted it, and
   // every cancelled submission, with whoever cancelled it. One row per
   // submission, newest first, tagged Accepted or Cancelled.
   var completed = accepted.map(function (cert) {
     return Object.assign({}, cert, deriveDisplayStatus(cert), {
-      dateSortKey: (toIsoDate(cert.submissionDate) || '') + '-' + cert.orgName
+      dateSortKey: cert.submittedAt || ''
     })
   }).concat(cocUtils.buildCancellationRows(allCerts, function (cert) {
     return submissionUrlsFor(cert, journeyBase)
@@ -947,11 +948,12 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
       displayStatus: 'Cancelled',
       displayStatusClass: 'govuk-tag--yellow',
       allocatedToName: row.by,
-      dateSortKey: (row.submittedDateIso || '') + '-' + row.orgName
+      // A cancelled submission's date carries no time.
+      dateSortKey: row.submittedDateIso || ''
     })
   })).map(function (row) {
     return Object.assign(row, { displayStatusSortKey: row.displayStatus + '-' + row.dateSortKey })
-  }).sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
+  }).sort(byKeyThenName('dateSortKey', true))
 
   // Cancelled certs belong here because a cancellation leaves the producer
   // owing a new submission. The row represents that new submission, not the
@@ -1074,12 +1076,6 @@ function filterToMine (allCerts, currentUserId) {
 // live allocation, so pass currentUserName to keep those records surfacing.
 function buildMineTab (allCerts, currentUserId, currentUserName) {
   var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
-  var toIso = function (value) {
-    if (!value) return ''
-    var d = new Date(value)
-    if (isNaN(d.getTime())) return ''
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
-  }
   var mine = filterToMine(allCerts, currentUserId)
   if (currentUserName) {
     allCerts.forEach(function (c) {
@@ -1091,9 +1087,9 @@ function buildMineTab (allCerts, currentUserId, currentUserName) {
   return mine.map(function (cert) {
     var d = deriveDisplayStatus(cert)
     var rank = STATUS_SORT_ORDER[d.displayStatus] || 9
-    var secondary = d.displayStatus === 'Pending' ? (toIso(cert.submissionDate) || 'zzzz') : 'zzzz'
-    return Object.assign({}, cert, d, { displayStatusSortKey: rank + '-' + secondary + '-' + cert.orgName })
-  }).sort(function (a, b) { return a.displayStatusSortKey.localeCompare(b.displayStatusSortKey) })
+    var secondary = d.displayStatus === 'Pending' ? (cert.submittedAt || 'zzzz') : 'zzzz'
+    return Object.assign({}, cert, d, { displayStatusSortKey: rank + '-' + secondary })
+  }).sort(byKeyThenName('displayStatusSortKey'))
 }
 
 // ============================================
@@ -1758,22 +1754,13 @@ function registerM3AllocationRoutes (router) {
     // - displayStatusSortKey still drives the Status column data-sort-value
     //   (so clicking Status re-sorts by status).
     var STATUS_SORT_ORDER = { 'Pending': 1, 'Not submitted': 2, 'Accepted': 3, 'Cancelled': 4 }
-    var toIsoDate = function (value) {
-      if (!value) return ''
-      var d = new Date(value)
-      if (isNaN(d.getTime())) return ''
-      var y = d.getFullYear()
-      var m = String(d.getMonth() + 1).padStart(2, '0')
-      var day = String(d.getDate()).padStart(2, '0')
-      return y + '-' + m + '-' + day
-    }
     var mineCerts = filterToMine(typeFilteredCerts, currentUser.id)
       .map(function (cert) {
         var d = deriveDisplayStatus(cert)
-        var iso = toIsoDate(cert.submissionDate)
+        var at = cert.submittedAt
         return Object.assign({}, cert, d, {
-          displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
-          dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
+          displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (at || 'zzzz'),
+          dateSortKey: at || '9999-99-99'
         })
       })
     // Split the pile into active work and completed reviews.
@@ -1802,8 +1789,8 @@ function registerM3AllocationRoutes (router) {
           viewUrl: resubmission.viewUrl,
           // The re-submission has no date yet, so it sorts last in the
           // oldest-first active list and under Not submitted by status.
-          displayStatusSortKey: (STATUS_SORT_ORDER[resubmission.status] || 9) + '-zzzz-' + cert.orgName,
-          dateSortKey: '9999-99-99-' + cert.orgName
+          displayStatusSortKey: (STATUS_SORT_ORDER[resubmission.status] || 9) + '-zzzz',
+          dateSortKey: '9999-99-99'
         }))
       } else if (cert.displayStatus === 'Accepted') {
         // Completed is what this person decided, added below from reviewedBy,
@@ -1822,15 +1809,15 @@ function registerM3AllocationRoutes (router) {
       return c.reviewStatus === 'Cancelled' || c.reviewStatus === 'Accepted'
     }).forEach(function (cert) {
       var d = deriveDisplayStatus(cert)
-      var iso = toIsoDate(cert.submissionDate)
+      var at = cert.submittedAt
       mineCompleted.push(Object.assign({}, cert, d, {
         allocatedToName: cert.reviewedBy || cert.allocatedToName,
-        displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (iso || 'zzzz') + '-' + cert.orgName,
-        dateSortKey: (iso || '9999-99-99') + '-' + cert.orgName
+        displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (at || 'zzzz'),
+        dateSortKey: at || '9999-99-99'
       }))
     })
-    mineActive.sort(function (a, b) { return a.dateSortKey.localeCompare(b.dateSortKey) })
-    mineCompleted.sort(function (a, b) { return b.dateSortKey.localeCompare(a.dateSortKey) })
+    mineActive.sort(byKeyThenName('dateSortKey'))
+    mineCompleted.sort(byKeyThenName('dateSortKey', true))
     data.mineTab = { data: mineActive, count: mineActive.length }
     data.mineCompletedTab = { data: mineCompleted, count: mineCompleted.length }
     data.mineCount = mineActive.length
@@ -2734,4 +2721,4 @@ function register (router) {
 return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems }
 }
 
-module.exports = { createCsocAllocation: createCsocAllocation }
+module.exports = { createCsocAllocation: createCsocAllocation, byKeyThenName: byKeyThenName }

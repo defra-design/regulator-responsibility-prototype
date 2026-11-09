@@ -46,7 +46,9 @@
       {{ alloc.open(kind) }}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
-      <table class="govuk-table v4-compact-table" data-module="moj-sortable-table" data-paginate-rows="50">
+      {# Sorted and paged as the live service: 20 a page with its page links, ties
+         A–Z by name on a click, the sort remembered per tab. #}
+      <table class="govuk-table v4-compact-table" data-module="moj-sortable-table" data-paginate-rows="20" data-paginate-ellipsis data-sort-tiebreak="{{ 1 if kind in ['unassigned', 'team', 'mine'] else 0 }}" data-sort-remember="registration-{{ producerType }}-{{ id }}">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
@@ -80,7 +82,7 @@
               <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a></td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ reg.submissionDateIso }}">{{ reg.date or '—' }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ reg.submittedAt }}">{{ reg.date or '—' }}</td>
               <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
               {% if id == 'completed' %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}

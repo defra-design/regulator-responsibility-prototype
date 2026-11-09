@@ -340,7 +340,8 @@ var certificates = {
         sortValue: {
           always: ['dateSortKey'],
           whenActive: ['acceptedSortKey'],
-          fallback: { field: 'submissionDate', filter: 'isoDate' }
+          // Day and time, as the live service sorts on its created timestamp.
+          fallback: { field: 'submittedAt' }
         }
       },
       // Named as in search (decision, 2 Nov 2026).
