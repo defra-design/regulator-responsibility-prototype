@@ -84,6 +84,12 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'start-a-prototype',
+    skills: [
+      { name: 'start-a-prototype', files: [], dirs: ['templates', 'test'] }
+    ]
+  },
+  {
     plugin: 'prototype-checks',
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
