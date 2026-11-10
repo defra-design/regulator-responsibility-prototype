@@ -822,8 +822,8 @@ const DOCS_SECTIONS = [
     // Optional sub-sections, each a heading and its own table, in this order.
     // A section doc in no group falls to the last group.
     groups: [
-      { title: 'CSoC', docs: ['allocation', 'allocation-panel-design-options', 'allocation-sitemap', 'v4-csoc-allocation-scenarios-and-gaps', 'v4-csoc-allocation-build-readiness'] },
-      { title: 'General', docs: ['allocation-roles-and-requirements', 'v4-allocation-lists-scenarios-and-gaps', 'v4-allocation-lists-build-readiness'] }
+      { title: 'CSoC', docs: ['allocation', 'allocation-sitemap', 'v4-csoc-allocation-scenarios-and-gaps', 'v4-csoc-allocation-build-readiness'] },
+      { title: 'General', docs: ['allocation-roles-and-requirements', 'allocation-panel-design-options', 'v4-allocation-lists-scenarios-and-gaps', 'v4-allocation-lists-build-readiness'] }
     ]
   },
   {
