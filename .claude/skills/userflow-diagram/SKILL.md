@@ -45,6 +45,9 @@ and **`<skill>`** is this skill's folder.
 In this repo, `userflow-diagram.config.json` writes flows into the docs
 library: `out` is `app/docs/{topic}/flows/{slug}.html`, served at
 `/docs/{topic}/flows/{slug}`, and `<skill>` is `.claude/skills/userflow-diagram`.
+Title a flow `<Area> user flows` (for example `CSoC user flows`); where an area
+has several, put what it covers after a colon (`Allocation user flows: CSoC`).
+Set `slug` from the title (`allocation-user-flows-csoc`).
 <!-- /repo-only -->
 
 ## First-time setup: connect the skill to the project
