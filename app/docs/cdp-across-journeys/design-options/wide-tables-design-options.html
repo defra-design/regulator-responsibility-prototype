@@ -75,11 +75,12 @@
           <h1 class="govuk-heading-xl">Wide tables: showing every column on the v4 list pages</h1>
 
           <p class="govuk-body-l">At today's 960-pixel page width, the admin user cannot see Assigned to. The basic user cannot see Reason, Re-submission status or Assigned to. We recommend a 1280-pixel page width on the v4 list pages. Every column then shows for both users on screens 1366 pixels wide or wider, which is 70% of the screens in our analytics. On narrower screens, the basic user still cannot see Assigned to.</p>
+          <p class="govuk-body">This matters because the service supports screens down to 1280 × 720 (the <a class="govuk-link" href="#supported">browser and device support page</a>). At that size, even with a 1280-pixel page, the basic user has to scroll to see Assigned to.</p>
 
           <p class="govuk-body">Two decisions are needed:</p>
           <ul class="govuk-list govuk-list--bullet">
             <li>which pages get the wider page width</li>
-            <li>whether the basic user's Completed tab loses one column, so it fits on screens 1280 pixels wide or narrower, and which column</li>
+            <li>whether every column must show at the smallest supported screen, 1280 × 720, or whether scrolling is acceptable there. If every column must show, the basic user's Completed tab loses one column, and we need to agree which</li>
           </ul>
 
           <section id="now">
@@ -124,6 +125,51 @@
               <img src="/public/images/docs/wide-tables/admin-user-now.png" alt="Admin user's Completed tab. Assigned to is cut off on the right.">
               <figcaption>Admin user, Completed tab, now. <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=completed">Open the admin user's Completed tab</a></figcaption>
             </figure>
+          </section>
+
+          <section id="supported">
+            <h2 class="govuk-heading-l">The browsers and screens we support</h2>
+            <p class="govuk-body">The team's browser and device support page, supplied on 10 November 2026, sets what the regulators' service supports and tests against. It is based on Google Analytics 4 data for the production regulator service, 1 to 26 October 2026.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">What the service supports</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Area</th>
+                    <th scope="col" class="govuk-table__header">Supported</th>
+                    <th scope="col" class="govuk-table__header">What it means for wide tables</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Browsers</td>
+                    <td class="govuk-table__cell">Microsoft Edge and Google Chrome, latest versions</td>
+                    <td class="govuk-table__cell">Our measurements used Chromium, the engine both browsers are built on.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Devices</td>
+                    <td class="govuk-table__cell">Desktop and laptop</td>
+                    <td class="govuk-table__cell">No mobile or tablet use was recorded, so the options only need to work on desktop and laptop widths. Zoom still has to work (see below).</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Minimum screen resolution tested</td>
+                    <td class="govuk-table__cell">1280 × 720</td>
+                    <td class="govuk-table__cell">The admin user's columns all fit at this size with option B or C. The basic user's Assigned to does not fit with any page width, only with one column fewer (option D).</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Not actively tested</td>
+                    <td class="govuk-table__cell">Mobile, tablet, Safari, Firefox</td>
+                    <td class="govuk-table__cell">The scrollable pane stays, so tables still work on these. We have not checked them.</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Accessibility</td>
+                    <td class="govuk-table__cell">WCAG 2.2 AA, including reflow and zoom up to 400% (equivalent to a 320-pixel-wide viewport), and assistive technology used with the supported browsers</td>
+                    <td class="govuk-table__cell">A wider page does not help at 400% zoom. The table must stay in the scrollable pane, and the pane needs a name assistive technology can read out.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">On the certificates of compliance pages, 72.7% of recorded screens were 1366 pixels wide or wider (1920 × 1080, 1536 × 864 and 2048 × 1152). 36.4% were 1280 pixels wide (1280 × 720 and 1280 × 800). See <a class="govuk-link" href="#evidence">evidence and method</a> for both sets of analytics and how they differ.</p>
           </section>
 
           <section id="options">
@@ -236,7 +282,7 @@
               <h3 class="govuk-heading-m">E: stronger scroll cue</h3>
               <p class="govuk-body">Keep the 960-pixel page. Add a scrollbar along the top of the table, as GOV.UK Publishing did, or move Assigned to earlier in the table.</p>
               <ul class="govuk-list govuk-list--bullet">
-                <li>GOV.UK Publishing says it has not solved the problem. A Mac set to hide scrollbars still hides its scrollbar (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>).</li>
+                <li>GOV.UK Publishing says it has not solved the problem. A Mac set to hide scrollbars still hides its scrollbar (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>). Our users are almost all on Microsoft Edge on desktop, so this may matter less here. <span class="inferred">Not checked: whether Edge on Windows hides scrollbars that are not in use.</span></li>
                 <li>A scrollbar along the top needs new code. We found no GOV.UK or MoJ component that does this.</li>
                 <li>Moving Assigned to changes the column order on every v4 list.</li>
               </ul>
@@ -367,7 +413,7 @@
             <p class="govuk-body">GOV.UK Design System maintainers suggest merging columns, or removing empty ones (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>). USWDS says to "Minimize columns", because it is "easier to read down rows than across columns".</p>
 
             <h3 class="govuk-heading-m">Accessibility, whatever the approach</h3>
-            <p class="govuk-body">At 400% zoom, the Web Content Accessibility Guidelines (WCAG) 1.4.10 Reflow allow a data table to scroll sideways, but only inside its own scrolling container. The heading, search and pagination around it must still fit (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding Reflow</a>, figure 13). So the scrollable pane stays, whatever the page width.</p>
+            <p class="govuk-body">The service must meet the Web Content Accessibility Guidelines (WCAG) 2.2 AA on every supported browser (<a class="govuk-link" href="#supported">browser and device support page</a>). At 400% zoom, which is like a screen 320 pixels wide, WCAG 1.4.10 Reflow allows a data table to scroll sideways, but only inside its own scrolling container. The heading, search and pagination around it must still fit (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding Reflow</a>, figure 13). So the scrollable pane stays, whatever the page width.</p>
           </section>
 
           <section id="next-steps">
@@ -377,7 +423,8 @@
               <li>Designer: build option C in the prototype, through a brief, and check every column shows on the Completed tab on screens 1366, 1440 and 1920 pixels wide.</li>
               <li>User researcher: ask staff on 1280-pixel screens whether they notice the columns on the right. This tests the inferred claim, and shows whether option D is worth it.</li>
               <li>Content designer: if option D goes ahead, agree which column the basic user's Completed tab loses, and any header wording.</li>
-              <li>Analytics owner: confirm which service and date range the screen figures cover.</li>
+              <li>Product manager: decide whether every column must show at the smallest supported screen, 1280 × 720, or whether scrolling is acceptable there. This decides whether option D is needed.</li>
+              <li>Analytics owner: say which service, pages and dates the 105-user screen figures cover, and why they include 1255 × 707 when the support page says the smallest was 1280 × 720.</li>
               <li>Accessibility lead: decide how the scrollable pane is named. MoJ says to give it an accessible name, and its example uses <code>aria-label</code>. The prototype's rule is to leave <code>aria-label</code> off.</li>
             </ol>
           </section>
@@ -392,7 +439,7 @@
               <li>Inferred: our reasoning from the figures. Not tested.</li>
             </ul>
 
-            <h3 class="govuk-heading-m">Our users' screens</h3>
+            <h3 class="govuk-heading-m">Screen analytics: 105 active users</h3>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--m">Screen sizes, top ten, by active users</caption>
@@ -419,15 +466,49 @@
               </table>
             </div>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Source: screen analytics supplied on 10 November 2026. The figures are as supplied. The service and date range were not stated.</li>
+              <li>Source: screen analytics supplied on 10 November 2026. The figures are as supplied. The service, pages and date range were not stated.</li>
               <li>The ten rows add up to 136, more than the 105 active users, because some people used more than one screen size. So the shares in this doc are of the 136, not of people: 95 (70%) were 1366 pixels wide or wider, and 41 (30%) were 1280 pixels or narrower.</li>
               <li>1280 × 720 alone was 34 of the 105 active users (32%).</li>
               <li><span class="inferred">Inferred:</span> a laptop with a 1920 × 1080 display set to 150% in Windows reports 1280 × 720. The analytics give the screen size, not the browser window, so a window that is not full screen has less room.</li>
             </ul>
 
+            <h3 class="govuk-heading-m">Screen analytics: certificates of compliance pages, 1 to 26 October 2026</h3>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Screen sizes on the certificates of compliance pages</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Screen size (pixels)</th>
+                    <th scope="col" class="govuk-table__header govuk-table__header--numeric">Share</th>
+                    <th scope="col" class="govuk-table__header">Every column shows on a 1280-pixel page</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">1920 × 1080</td><td class="govuk-table__cell govuk-table__cell--numeric">45.45%</td><td class="govuk-table__cell"><span class="yes">Yes</span></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">1280 × 720</td><td class="govuk-table__cell govuk-table__cell--numeric">18.18%</td><td class="govuk-table__cell"><span class="part">Admin user only</span></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">1280 × 800</td><td class="govuk-table__cell govuk-table__cell--numeric">18.18%</td><td class="govuk-table__cell"><span class="part">Admin user only</span></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">1536 × 864</td><td class="govuk-table__cell govuk-table__cell--numeric">18.18%</td><td class="govuk-table__cell"><span class="yes">Yes</span></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">2048 × 1152</td><td class="govuk-table__cell govuk-table__cell--numeric">9.09%</td><td class="govuk-table__cell"><span class="yes">Yes</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Source: browser and device support page, supplied on 10 November 2026. Google Analytics 4, production regulator service, certificates of compliance pages, 1 to 26 October 2026.</li>
+              <li>Browsers across the whole service, 101 users: Microsoft Edge 99.01%, Google Chrome 0.99%. Devices on the certificates of compliance pages: desktop 100%.</li>
+              <li>The page gives these limits: the figures come from 26 days of use, so they show a direction rather than a firm pattern. Google Analytics only records people who accept analytics cookies, so actual use may differ.</li>
+              <li><span class="inferred">Inferred:</span> the shares are multiples of 1 in 11 (45.45% is 5 in 11, 18.18% is 2 in 11, 9.09% is 1 in 11), so they may come from about 11 people. They add up to 109%, so some people used more than one screen size.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">How the two sets of analytics differ</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The 105-user figures have ten screen sizes. The certificates of compliance figures have five.</li>
+              <li>The 105-user figures include 1255 × 707, 2 users, which is smaller than the support page's minimum of 1280 × 720. The support page says the smallest it recorded was 1280 × 720, but that was on the certificates of compliance pages only.</li>
+              <li>Both point the same way: about 70% of screens are 1366 pixels wide or wider, and roughly a third are 1280 pixels wide or narrower (30% of screen counts in one, 36.4% in the other).</li>
+            </ul>
+
             <h3 class="govuk-heading-m">How we measured</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>An automated browser (Playwright) opened the Completed tab for each user on 10 November 2026, and recorded which column headers ended past the right edge of the scrollable pane.</li>
+              <li>An automated browser (Playwright, using Chromium, the engine Edge and Chrome are built on) opened the Completed tab for each user on 10 November 2026, and recorded which column headers ended past the right edge of the scrollable pane.</li>
               <li>For the wider pages we changed the page width in the browser to match the GOV.UK Frontend setting (<code>govuk-width-container</code>), keeping its 30-pixel margins. The prototype's code did not change.</li>
               <li>We allowed 15 pixels for a Windows scrollbar. On a 1280-pixel screen, that leaves 1,265 pixels. Less the two 30-pixel margins, the page is 1,205 pixels. Less the tab panel's border and padding, there are 1,163 pixels for the table.</li>
               <li>Screenshots of other sites were taken on 10 November 2026.</li>
