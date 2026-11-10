@@ -6,7 +6,18 @@ Status models for the four regulator case types. Each section has a state diagra
 
 Generated on 10 November 2026 by a workflow: one agent per case type read the regulations, the domain rules, team decisions and the prototype code, and a second agent tried to disprove every status change and add any that were missing. Nothing here is signed off.
 
-Colours match the status tags in the prototype: <strong class="govuk-tag ">Pending</strong> <strong class="govuk-tag govuk-tag--purple">Queried</strong> <strong class="govuk-tag govuk-tag--green">Granted or Accepted</strong> <strong class="govuk-tag govuk-tag--red">Refused or Rejected</strong> <strong class="govuk-tag govuk-tag--yellow">Cancelled</strong> <strong class="govuk-tag govuk-tag--grey">Not submitted</strong>. A white box with a dashed border is an outcome or note, not a status. Select a diagram to open it full screen.
+Colours match the status tags in the prototype:
+
+<ul class="govuk-list govuk-list--spaced">
+<li><strong class="govuk-tag ">Pending</strong></li>
+<li><strong class="govuk-tag govuk-tag--purple">Queried</strong></li>
+<li><strong class="govuk-tag govuk-tag--green">Granted</strong> <strong class="govuk-tag govuk-tag--green">Accepted</strong></li>
+<li><strong class="govuk-tag govuk-tag--red">Refused</strong> <strong class="govuk-tag govuk-tag--red">Rejected</strong></li>
+<li><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></li>
+<li><strong class="govuk-tag govuk-tag--grey">Not submitted</strong></li>
+</ul>
+
+A white box with a dashed border is an outcome or note, not a status. Select a diagram to open it full screen.
 
 ## Which statuses apply
 
