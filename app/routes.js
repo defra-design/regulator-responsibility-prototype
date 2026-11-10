@@ -842,7 +842,7 @@ const DOCS_SECTIONS = [
   {
     slug: 'design-patterns',
     title: 'Design system and prototype how-to',
-    description: 'The shared design system and component audit, frontend references, and guides to prototyping here.',
+    description: 'Frontend references and guides to prototyping here.',
     key: ['ai-prototyping-getting-started'],
     docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'DWP_FRONTEND', 'MOJ_FRONTEND']
   }
