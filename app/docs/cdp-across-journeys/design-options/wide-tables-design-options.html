@@ -75,13 +75,9 @@
           <h1 class="govuk-heading-xl">Wide tables: showing every column on the v4 list pages</h1>
 
           <p class="govuk-body-l">At today's 960-pixel page width, the admin user cannot see Assigned to. The basic user cannot see Reason, Re-submission status or Assigned to. We recommend a 1280-pixel page width on the v4 list pages. Every column then shows for both users on screens 1366 pixels wide or wider, which is 70% of the screens in our analytics. On narrower screens, the basic user still cannot see Assigned to.</p>
-          <p class="govuk-body">This matters because the service supports screens down to 1280 × 720 (the <a class="govuk-link" href="#supported">browser and device support page</a>). At that size, even with a 1280-pixel page, the basic user has to scroll to see Assigned to.</p>
+          <p class="govuk-body">The service supports screens down to 1280 × 720 (the <a class="govuk-link" href="#supported">browser and device support page</a>). At that size the basic user scrolls to see Assigned to. The team has agreed that scrolling is acceptable at that size (10 November 2026), so no column needs to be removed.</p>
 
-          <p class="govuk-body">Two decisions are needed:</p>
-          <ul class="govuk-list govuk-list--bullet">
-            <li>which pages get the wider page width</li>
-            <li>whether every column must show at the smallest supported screen, 1280 × 720, or whether scrolling is acceptable there. If every column must show, the basic user's Completed tab loses one column, and we need to agree which</li>
-          </ul>
+          <p class="govuk-body">One decision is still needed: which pages get the wider page width.</p>
 
           <section id="now">
             <h2 class="govuk-heading-l">What staff can see now</h2>
@@ -154,7 +150,7 @@
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">Minimum screen resolution tested</td>
                     <td class="govuk-table__cell">1280 × 720</td>
-                    <td class="govuk-table__cell">The admin user's columns all fit at this size with option B or C. The basic user's Assigned to does not fit with any page width, only with one column fewer (option D).</td>
+                    <td class="govuk-table__cell">The admin user's columns all fit at this size with option B or C. The basic user's Assigned to does not fit with any page width, so it scrolls. Agreed as acceptable at this size (10 November 2026).</td>
                   </tr>
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">Not actively tested</td>
@@ -207,7 +203,7 @@
                     <td class="govuk-table__cell"><span class="part">Assigned to</span></td>
                   </tr>
                   <tr class="govuk-table__row">
-                    <th scope="row" class="govuk-table__header">C and D: 1280-pixel page, one column fewer</th>
+                    <th scope="row" class="govuk-table__header">C and D: 1280-pixel page, one column fewer (not needed)</th>
                     <td class="govuk-table__cell"><span class="yes">None</span></td>
                     <td class="govuk-table__cell"><span class="yes">None</span></td>
                     <td class="govuk-table__cell">None (inferred, not tested)</td>
@@ -264,7 +260,8 @@
             </div>
 
             <div class="option-card">
-              <h3 class="govuk-heading-m">D: fewer columns</h3>
+              <h3 class="govuk-heading-m">D: fewer columns (not needed)</h3>
+              <p class="govuk-body">Not needed: scrolling is acceptable on the smallest supported screen (10 November 2026). Kept here as a record.</p>
               <p class="govuk-body">Move a column off the list, or put two values in one cell. For example:</p>
               <ul class="govuk-list govuk-list--bullet">
                 <li>show Reason only on the submission's own page</li>
@@ -299,7 +296,7 @@
 
           <section id="recommendation">
             <h2 class="govuk-heading-l">Recommendation</h2>
-            <p class="govuk-body">Use option C: a 1280-pixel page on the v4 list pages, with the scrollable pane kept underneath. Which list pages is still to decide. Then decide whether the basic user's Completed tab loses one column (option D) for screens 1280 pixels wide or narrower.</p>
+            <p class="govuk-body">Use option C: a 1280-pixel page on the v4 list pages, with the scrollable pane kept underneath. Which list pages is still to decide. On screens 1280 pixels wide or narrower the basic user scrolls to see Assigned to, which the team has agreed is acceptable (10 November 2026).</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>Option C is the only width we tried that shows every column for both users on screens 1366 pixels wide or wider.</li>
               <li>A page wider than 1280 pixels would show no more columns. The tables already fit.</li>
@@ -421,9 +418,7 @@
             <ol class="govuk-list govuk-list--number">
               <li>Product manager: decide which pages get the 1280-pixel page. It could be the v4 certificates lists only, or every v4 list, including registration, packaging data and approved people. Decide whether the header and navigation widen too.</li>
               <li>Designer: build option C in the prototype, through a brief, and check every column shows on the Completed tab on screens 1366, 1440 and 1920 pixels wide.</li>
-              <li>User researcher: ask staff on 1280-pixel screens whether they notice the columns on the right. This tests the inferred claim, and shows whether option D is worth it.</li>
-              <li>Content designer: if option D goes ahead, agree which column the basic user's Completed tab loses, and any header wording.</li>
-              <li>Product manager: decide whether every column must show at the smallest supported screen, 1280 × 720, or whether scrolling is acceptable there. This decides whether option D is needed.</li>
+              <li>User researcher: ask staff on 1280-pixel screens whether they notice the columns on the right. This tests the inferred claim, and whether the scroll cue is clear enough at that size.</li>
               <li>Analytics owner: say which service, pages and dates the 105-user screen figures cover, and why they include 1255 × 707 when the support page says the smallest was 1280 × 720.</li>
               <li>Accessibility lead: decide how the scrollable pane is named. MoJ says to give it an accessible name, and its example uses <code>aria-label</code>. The prototype's rule is to leave <code>aria-label</code> off.</li>
             </ol>
