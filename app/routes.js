@@ -818,6 +818,12 @@ const DOCS_SECTIONS = [
       'v4-csoc-allocation-build-readiness',
       'v4-allocation-lists-scenarios-and-gaps',
       'v4-allocation-lists-build-readiness'
+    ],
+    // Optional sub-sections, each a heading and its own table, in this order.
+    // A section doc in no group falls to the last group.
+    groups: [
+      { title: 'CSoC', docs: ['allocation', 'allocation-panel-design-options', 'allocation-sitemap', 'v4-csoc-allocation-scenarios-and-gaps', 'v4-csoc-allocation-build-readiness'] },
+      { title: 'General', docs: ['allocation-roles-and-requirements', 'v4-allocation-lists-scenarios-and-gaps', 'v4-allocation-lists-build-readiness'] }
     ]
   },
   {
@@ -961,6 +967,24 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
 }
 
 /**
+ * A section's docs split into its groups, keeping the section's order within
+ * each group. Docs no group names go to the last group; empty groups drop.
+ */
+function groupDocs (groups, docs) {
+  const named = {};
+  groups.forEach(function (g, i) { g.docs.forEach(function (name) { named[name] = i; }); });
+  return groups.map(function (g, i) {
+    return {
+      title: g.title,
+      docs: docs.filter(function (d) {
+        const at = named[d.filename];
+        return at === undefined ? i === groups.length - 1 : at === i;
+      })
+    };
+  }).filter(function (g) { return g.docs.length; });
+}
+
+/**
  * Everything the docs index shows: each section's docs (key docs, then the
  * rest newest first) and the archive. Runs on each request so new files appear
  * without a restart.
@@ -975,12 +999,14 @@ function buildDocsIndex () {
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
     sections: DOCS_SECTIONS.map(function (s) {
+      const docs = s.key.map(byName).filter(Boolean).concat(
+        live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst));
       return {
         slug: s.slug,
         title: s.title,
         description: s.description,
-        docs: s.key.map(byName).filter(Boolean).concat(
-          live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst))
+        docs: docs,
+        groups: s.groups ? groupDocs(s.groups, docs) : null
       };
     }).filter(function (s) { return s.docs.length; }),
     archive: all.filter(function (d) { return d.archived; }).sort(newestFirst)

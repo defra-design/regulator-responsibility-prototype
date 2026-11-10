@@ -41,10 +41,17 @@
         }) }}
       {% endmacro %}
 
-      {% macro panel(title, description, docs) %}
+      {% macro panel(title, description, docs, groups) %}
         <h2 class="govuk-heading-m">{{ title }}</h2>
         {% if description %}<p class="govuk-body-s govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
-        {{ docTable(title, docs) }}
+        {% if groups %}
+          {% for group in groups %}
+            <h3 class="govuk-heading-s{{ ' govuk-!-margin-top-7' if not loop.first }}">{{ group.title }}</h3>
+            {{ docTable(group.title, group.docs) }}
+          {% endfor %}
+        {% else %}
+          {{ docTable(title, docs) }}
+        {% endif %}
       {% endmacro %}
 
       {# One tab per section, every doc in view. The tab row scrolls sideways
@@ -55,7 +62,7 @@
         {% set tabItems = (tabItems.push({
           label: section.title,
           id: section.slug,
-          panel: { html: panel(section.title, section.description, section.docs) }
+          panel: { html: panel(section.title, section.description, section.docs, section.groups) }
         }), tabItems) %}
       {% endfor %}
       {% if archive.length %}
