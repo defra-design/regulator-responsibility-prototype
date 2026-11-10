@@ -45,10 +45,14 @@ async function load (p, expect) {
   // Changing a file under app/ restarts the kit, so try again until a read
   // completes. The kit's live reload would keep interrupting the load for a
   // while after a restart, so the page never loads its client
-  const page = await browser.newPage()
-  await page.route('**/browser-sync/**', function (route) { route.abort() })
+  let page = null
   let out = null
   for (let i = 0; i < 60 && !out; i++) {
+    // A fresh tab each try: after a refused connection, Chromium keeps
+    // reloading its error page, which cuts off every later load in that tab
+    if (page) await page.close()
+    page = await browser.newPage()
+    await page.route('**/browser-sync/**', function (route) { route.abort() })
     try {
       const res = await page.goto(URL + p, { waitUntil: 'load' })
       await page.waitForTimeout(500)
