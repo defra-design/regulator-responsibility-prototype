@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Cancelled submissions design options: admin user</title>
+  <meta name="description" content="Three ways to show team leads their cancelled certificates and statements on the v4 certificates list, with a mockup of each.">
+  <meta name="artifact-type" content="comparison">
+  <meta name="artifact-date" content="2026-11-10">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    :root { --muted: #505a5f; --line: #d2d6da; }
+    section.card { margin-bottom: 60px; }
+    section.card h2 { padding-bottom: 8px; border-bottom: 2px solid var(--line); margin-bottom: 12px; }
+    .takeaway { font-size: 16px; color: var(--muted); margin: 12px 0 0; }
+    .takeaway strong { color: #0b0c0c; }
+
+    /* Mockup frame: white padding inside a grey keyline. */
+    .gds { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 24px; margin: 6px 0 14px; overflow-x: auto; }
+    .gds-mock-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 12px; }
+    .gds .govuk-table { font-size: 16px; margin-bottom: 0; }
+    .gds .govuk-table__header, .gds .govuk-table__cell { padding: 10px 12px 10px 0; }
+    .gds .govuk-tag { font-size: 16px; }
+
+    /* A static strip that looks like the tabs; the mockups are not interactive. */
+    .mock-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid #b1b4b6; margin: 0 0 20px; padding: 0; list-style: none; font-size: 16px; }
+    .mock-tabs li { padding: 8px 16px; margin-bottom: -1px; background: #f3f2f1; margin-right: 4px; color: #1d70b8; text-decoration: underline; }
+    .mock-tabs li.is-selected { background: #fff; border: 1px solid #b1b4b6; border-bottom-color: #fff; color: #0b0c0c; text-decoration: none; }
+    .mock-tabs li.is-new { outline: 3px solid #ffdd00; outline-offset: -3px; }
+    .mock-placeholder { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">Notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#the-problem">The problem</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-a">Option A: a Cancelled tab</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-b">Option B: columns on Completed</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-c">Option C: a filter on Completed</a></li>
+              <li class="moj-side-navigation__item"><a href="#comparison">Comparison</a></li>
+              <li class="moj-side-navigation__item"><a href="#where-this-landed">Where this landed</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Design options</span>
+          <h1 class="govuk-heading-xl">Cancelled submissions design options: admin user</h1>
+          <p class="govuk-body govuk-hint"><strong class="govuk-tag">Comparison</strong> <span>10 November 2026</span> <span>&middot;</span> <span>v4 certificates list, admin user</span></p>
+
+          <!-- ───────────────────────── The problem ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l" id="the-problem">The problem</h2>
+            <p class="govuk-body">Team leads (the admin user) need to know, for each cancelled certificate or statement, what has happened since. Has the producer re-submitted? Is the new one pending, or accepted? They also want to know how often submissions are cancelled, why, and by whom. The need is the user's account of research that is not in this library (brief, 10 November 2026).</p>
+
+            <h3 class="govuk-heading-m">What the admin user can see today</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Completed tab:</strong> cancelled submissions are listed, tagged Cancelled, mixed in with Accepted. Of 56 rows, 10 are cancelled. There is no date cancelled, no reason and no re-submission status.</li>
+              <li><strong>Download report:</strong> has the number of cancellations and, for each one, Date submitted, Date cancelled, Cancelled by, Reason and Status when cancelled. This already covers the reporting need, so the options below are about chasing from the screen.</li>
+              <li>v4 had a Cancelled tab until 23 October 2026. It was removed when the tabs changed to follow who holds the work. Its panel is still in the code, unused.</li>
+            </ul>
+            <p class="takeaway">The mockups use real rows from the prototype's direct producers. They are not interactive.</p>
+          </section>
+
+          <!-- ───────────────────────── Option A ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l" id="option-a">Option A: a Cancelled tab</h2>
+            <p class="govuk-body">A fifth tab after Completed, with one row for each cancellation. It reuses v4's existing Cancelled panel, so all of its wording already exists.</p>
+            <div class="gds">
+              <p class="gds-mock-label">Mockup: Option A</p>
+              <ul class="mock-tabs">
+                <li>Unassigned (244)</li>
+                <li>Assigned to me (5)</li>
+                <li>Assigned to team (60)</li>
+                <li>Completed (56)</li>
+                <li class="is-selected is-new">Cancelled (10)</li>
+              </ul>
+              <p class="govuk-body-l govuk-!-margin-bottom-4"><strong>10</strong> cancelled submissions</p>
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-visually-hidden">Option A mockup: cancelled submissions</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Organisation name</th>
+                    <th scope="col" class="govuk-table__header">Organisation ID</th>
+                    <th scope="col" class="govuk-table__header">Date submitted</th>
+                    <th scope="col" class="govuk-table__header">Date cancelled</th>
+                    <th scope="col" class="govuk-table__header">Cancelled by</th>
+                    <th scope="col" class="govuk-table__header">Reason</th>
+                    <th scope="col" class="govuk-table__header">Re-submission status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-a">Aston &amp; Fincher Limited</a></td><td class="govuk-table__cell">100105</td><td class="govuk-table__cell">28 November 2026</td><td class="govuk-table__cell">5 December 2026</td><td class="govuk-table__cell">Emily Chen</td><td class="govuk-table__cell">Person signing the declaration doesn't match approved or delegated person</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-a">Aston &amp; Fincher Limited</a></td><td class="govuk-table__cell">100105</td><td class="govuk-table__cell">27 October 2026</td><td class="govuk-table__cell">2 November 2026</td><td class="govuk-table__cell">Rachel Thompson</td><td class="govuk-table__cell">Obligations have changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-a">Canon Europa NV</a></td><td class="govuk-table__cell">105300</td><td class="govuk-table__cell">21 December 2026</td><td class="govuk-table__cell">1 January 2027</td><td class="govuk-table__cell">Sarah Sheridan</td><td class="govuk-table__cell">Recycling obligations changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not submitted</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-a">Ornua Foods UK Limited</a></td><td class="govuk-table__cell">100455</td><td class="govuk-table__cell">17 November 2026</td><td class="govuk-table__cell">23 November 2026</td><td class="govuk-table__cell">Rachel Thompson</td><td class="govuk-table__cell">Recycling obligations changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway"><strong>For:</strong> answers every part of the need in one place; nothing to fill in or filter; no new wording; Completed stays as it is.</p>
+            <p class="takeaway"><strong>Against:</strong> a fifth tab, and the only one whose rows are cancellations rather than producers or work to allocate. A producer cancelled twice has two rows; the earlier one reads Cancelled.</p>
+          </section>
+
+          <!-- ───────────────────────── Option B ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l" id="option-b">Option B: columns on Completed</h2>
+            <p class="govuk-body">Add Date cancelled, Reason and Re-submission status to the Completed tab, after Submission status. On accepted rows those cells read "Not applicable". To find the cancelled submissions, sort on Submission status.</p>
+            <div class="gds">
+              <p class="gds-mock-label">Mockup: Option B</p>
+              <ul class="mock-tabs">
+                <li>Unassigned (244)</li>
+                <li>Assigned to me (5)</li>
+                <li>Assigned to team (60)</li>
+                <li class="is-selected">Completed (56)</li>
+              </ul>
+              <p class="govuk-body-l govuk-!-margin-bottom-4"><strong>56</strong> completed submissions</p>
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-visually-hidden">Option B mockup: completed submissions with cancellation columns</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Organisation name</th>
+                    <th scope="col" class="govuk-table__header">Organisation ID</th>
+                    <th scope="col" class="govuk-table__header">Date submitted</th>
+                    <th scope="col" class="govuk-table__header">Submission status</th>
+                    <th scope="col" class="govuk-table__header">Date cancelled</th>
+                    <th scope="col" class="govuk-table__header">Reason</th>
+                    <th scope="col" class="govuk-table__header">Re-submission status</th>
+                    <th scope="col" class="govuk-table__header">Assigned to</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-b">Canon Europa NV</a></td><td class="govuk-table__cell">105300</td><td class="govuk-table__cell">21 December 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td><td class="govuk-table__cell">1 January 2027</td><td class="govuk-table__cell">Recycling obligations changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not submitted</strong></td><td class="govuk-table__cell">Sarah Sheridan</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-b">Ornua Foods UK Limited</a></td><td class="govuk-table__cell">100455</td><td class="govuk-table__cell">20 December 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span></td><td class="govuk-table__cell"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span></td><td class="govuk-table__cell"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span></td><td class="govuk-table__cell">James Walker</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-b">Aston &amp; Fincher Limited</a></td><td class="govuk-table__cell">100105</td><td class="govuk-table__cell">28 November 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td><td class="govuk-table__cell">5 December 2026</td><td class="govuk-table__cell">Person signing the declaration doesn't match approved or delegated person</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td><td class="govuk-table__cell">Emily Chen</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-b">Ornua Foods UK Limited</a></td><td class="govuk-table__cell">100455</td><td class="govuk-table__cell">17 November 2026</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Cancelled</strong></td><td class="govuk-table__cell">23 November 2026</td><td class="govuk-table__cell">Recycling obligations changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell">Rachel Thompson</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway"><strong>For:</strong> no new tab; every decision stays in one list, with who made it.</p>
+            <p class="takeaway"><strong>Against:</strong> 46 of 56 rows read "Not applicable" in all three new cells; the table gets wide (eight columns); to chase, the team lead has to pick the cancelled rows out of the accepted ones.</p>
+          </section>
+
+          <!-- ───────────────────────── Option C ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l" id="option-c">Option C: a filter on Completed</h2>
+            <p class="govuk-body">A choice on the Completed tab to show accepted or cancelled submissions. Choosing cancelled shows the cancellation columns.</p>
+            <div class="gds">
+              <p class="gds-mock-label">Mockup: Option C</p>
+              <ul class="mock-tabs">
+                <li>Unassigned (244)</li>
+                <li>Assigned to me (5)</li>
+                <li>Assigned to team (60)</li>
+                <li class="is-selected">Completed (56)</li>
+              </ul>
+              <div class="govuk-form-group">
+                <fieldset class="govuk-fieldset">
+                  <legend class="govuk-fieldset__legend govuk-fieldset__legend--s"><span class="mock-placeholder">[Legend]</span></legend>
+                  <div class="govuk-radios govuk-radios--small govuk-radios--inline">
+                    <div class="govuk-radios__item"><input class="govuk-radios__input" id="mock-c-1" name="mock-c" type="radio"><label class="govuk-label govuk-radios__label" for="mock-c-1"><span class="mock-placeholder">[Option 1]</span></label></div>
+                    <div class="govuk-radios__item"><input class="govuk-radios__input" id="mock-c-2" name="mock-c" type="radio"><label class="govuk-label govuk-radios__label" for="mock-c-2"><span class="mock-placeholder">[Option 2]</span></label></div>
+                    <div class="govuk-radios__item"><input class="govuk-radios__input" id="mock-c-3" name="mock-c" type="radio" checked><label class="govuk-label govuk-radios__label" for="mock-c-3"><span class="mock-placeholder">[Option 3]</span></label></div>
+                  </div>
+                </fieldset>
+              </div>
+              <button type="button" class="govuk-button govuk-button--secondary"><span class="mock-placeholder">[Button label]</span></button>
+              <p class="govuk-body-l govuk-!-margin-bottom-4"><strong>10</strong> <span class="mock-placeholder">[Body]</span></p>
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-visually-hidden">Option C mockup: completed submissions filtered to cancelled</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Organisation name</th>
+                    <th scope="col" class="govuk-table__header">Organisation ID</th>
+                    <th scope="col" class="govuk-table__header">Date submitted</th>
+                    <th scope="col" class="govuk-table__header">Date cancelled</th>
+                    <th scope="col" class="govuk-table__header">Reason</th>
+                    <th scope="col" class="govuk-table__header">Re-submission status</th>
+                    <th scope="col" class="govuk-table__header">Assigned to</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-c">Canon Europa NV</a></td><td class="govuk-table__cell">105300</td><td class="govuk-table__cell">21 December 2026</td><td class="govuk-table__cell">1 January 2027</td><td class="govuk-table__cell">Recycling obligations changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not submitted</strong></td><td class="govuk-table__cell">Sarah Sheridan</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-c">Aston &amp; Fincher Limited</a></td><td class="govuk-table__cell">100105</td><td class="govuk-table__cell">28 November 2026</td><td class="govuk-table__cell">5 December 2026</td><td class="govuk-table__cell">Person signing the declaration doesn't match approved or delegated person</td><td class="govuk-table__cell"><strong class="govuk-tag">Pending</strong></td><td class="govuk-table__cell">Emily Chen</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#option-c">Ornua Foods UK Limited</a></td><td class="govuk-table__cell">100455</td><td class="govuk-table__cell">17 November 2026</td><td class="govuk-table__cell">23 November 2026</td><td class="govuk-table__cell">Recycling obligations changed</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Accepted</strong></td><td class="govuk-table__cell">Rachel Thompson</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="takeaway"><strong>For:</strong> no new tab, and the cancelled list is as focused as Option A's once filtered.</p>
+            <p class="takeaway"><strong>Against:</strong> the team lead has to know the filter is there and use it every time; the table changes its columns depending on the choice; a new control and new wording (shown as placeholders), which no other v4 list has.</p>
+          </section>
+
+          <!-- ───────────────────────── Comparison ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l" id="comparison">Comparison</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">How each option meets the need</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header"></th>
+                    <th scope="col" class="govuk-table__header">A: Cancelled tab</th>
+                    <th scope="col" class="govuk-table__header">B: columns on Completed</th>
+                    <th scope="col" class="govuk-table__header">C: filter on Completed</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">See who has re-submitted</th><td class="govuk-table__cell">Yes</td><td class="govuk-table__cell">Yes, among accepted rows</td><td class="govuk-table__cell">Yes, after filtering</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">See why and when</th><td class="govuk-table__cell">Yes</td><td class="govuk-table__cell">Yes</td><td class="govuk-table__cell">Yes, after filtering</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Completed tab changes</th><td class="govuk-table__cell">No</td><td class="govuk-table__cell">Yes, three more columns</td><td class="govuk-table__cell">Yes, a filter</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">New wording needed</th><td class="govuk-table__cell">None</td><td class="govuk-table__cell">None</td><td class="govuk-table__cell">Legend, options, button, count line</td></tr>
+                  <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Existing code</th><td class="govuk-table__cell">v4 Cancelled panel, unused</td><td class="govuk-table__cell">New columns on Completed</td><td class="govuk-table__cell">New control and columns</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ───────────────────────── Where this landed ───────────────────────── -->
+          <section class="card">
+            <h2 class="govuk-heading-l" id="where-this-landed">Where this landed</h2>
+            <p class="govuk-body">Option B is chosen (<code>briefs/2026-11-09-v4-csoc-cancelled-submissions.md</code>, 10 November 2026). Cancelled submissions are already in Completed, so a Cancelled tab would repeat them. Sorting on Submission status groups them in one place. On accepted rows the three new cells read "Not applicable". The reporting need stays in the Download report. Not built yet.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

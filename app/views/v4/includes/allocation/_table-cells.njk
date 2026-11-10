@@ -43,7 +43,10 @@
   </td>
   {%- elif col.kind == 'tag' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
+    {%- if not row[col.field] and col.noDataText %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.noDataText }}</span>
+    {%- else %}
     {{ govukTag({ text: row[col.field], classes: row[col.classField] + ' govuk-!-font-size-16' }) }}
+    {%- endif %}
   </td>
   {%- elif col.kind == 'tag-optional' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
@@ -71,7 +74,7 @@
     {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>{% endif %}
   </td>
   {%- else %}
-  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>{% if row[col.field] %}{{ row[col.field] }}{% else %}{{ col.fallback or '' }}{% endif %}</td>
+  <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>{% if row[col.field] %}{{ row[col.field] }}{% elif col.noDataText %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.noDataText }}</span>{% else %}{{ col.fallback or '' }}{% endif %}</td>
   {%- endif %}
 {% endmacro %}
 

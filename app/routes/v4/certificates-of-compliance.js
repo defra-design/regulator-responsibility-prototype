@@ -949,7 +949,17 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
       displayStatusClass: 'govuk-tag--yellow',
       allocatedToName: row.by,
       // A cancelled submission's date carries no time.
-      dateSortKey: row.submittedDateIso || ''
+      dateSortKey: row.submittedDateIso || '',
+      // The admin user's cancellation columns. Only the latest cancellation
+      // carries the re-submission's status; an earlier one was replaced by a
+      // submission that was itself cancelled, as the Cancelled panel shows.
+      cancelledDate: row.date,
+      cancelledDateIso: row.dateIso,
+      cancelReason: row.reason,
+      resubmissionStatus: row.isLatestCancellation ? row.replacedByStatus : 'Cancelled',
+      resubmissionStatusClass: row.isLatestCancellation ? row.replacedByClass : 'govuk-tag--yellow',
+      // Not submitted first, then Pending, Accepted, then the superseded rows.
+      resubmissionSortKey: !row.isLatestCancellation ? '4' : row.replacedByStatus === 'Not submitted' ? '1' : row.replacedByStatus === 'Pending' ? '2' : '3'
     })
   })).map(function (row) {
     return Object.assign(row, { displayStatusSortKey: row.displayStatus + '-' + row.dateSortKey })
@@ -1556,7 +1566,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     var listLocals = listView.buildListLocals(WF, data, {
-      columns: WF.columnsFor(producerType),
+      columns: WF.columnsFor(producerType, { cancellations: true }),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
       base: BASE,
