@@ -22,48 +22,32 @@
 
       {# Where each doc is listed is decided in one place: DOCS_SECTIONS in
          app/routes.js. #}
-      {% macro docTable(caption, docs) %}
-        {% set rows = [] %}
-        {% for doc in docs %}
-          {% set docCell %}<a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>{% endset %}
-          {% set rows = (rows.push([
-            { html: docCell, classes: "govuk-!-width-one-third govuk-body-s" },
-            { text: doc.description, classes: "govuk-body-s" }
-          ]), rows) %}
-        {% endfor %}
-        {# No moj-scrollable-pane: two text columns that wrap, so the table
-           never needs to scroll sideways inside the tab panel. #}
-        {{ govukTable({
-          caption: caption,
-          captionClasses: "govuk-visually-hidden",
-          classes: "govuk-!-margin-bottom-0 govuk-body-s",
-          rows: rows
-        }) }}
+      {% macro docLinks(docs) %}
+        <ul class="govuk-list govuk-body-s app-docs-card__links">
+          {% for doc in docs %}
+            <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a></li>
+          {% endfor %}
+        </ul>
       {% endmacro %}
 
       {# One card per section, all in view: the key docs as links, then
-         "Show all" opens the section's full table. /docs#<slug> lands on the
+         "Show all" opens every doc in the section as links, and the key docs
+         list hides while it is open so no link shows twice. /docs#<slug> lands on the
          card; breadcrumbs and ?topic= use it. #}
       {% macro card(slug, title, description, docs, keyDocs, groups) %}
-        <section class="app-docs-card{{ ' app-docs-card--wide' if slug == 'archive' }}" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
+        <section class="app-docs-card" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
           <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
           {% if description %}<p class="govuk-body-s">{{ description }}</p>{% endif %}
-          {% if keyDocs.length %}
-            <ul class="govuk-list govuk-body-s app-docs-card__links">
-              {% for doc in keyDocs %}
-                <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a></li>
-              {% endfor %}
-            </ul>
-          {% endif %}
+          {% if keyDocs.length %}{{ docLinks(keyDocs) }}{% endif %}
           {% if docs.length > keyDocs.length %}
             {% set allDocs %}
               {% if groups %}
                 {% for group in groups %}
-                  <h3 class="govuk-heading-s{{ ' govuk-!-margin-top-7' if not loop.first }}">{{ group.title }}</h3>
-                  {{ docTable(group.title, group.docs) }}
+                  <h3 class="govuk-heading-s">{{ group.title }}</h3>
+                  {{ docLinks(group.docs) }}
                 {% endfor %}
               {% else %}
-                {{ docTable(title, docs) }}
+                {{ docLinks(docs) }}
               {% endif %}
             {% endset %}
             {{ govukDetails({
