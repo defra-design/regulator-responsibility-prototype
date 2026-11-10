@@ -45,11 +45,11 @@
          "Show all" opens the section's full table. /docs#<slug> lands on the
          card; breadcrumbs and ?topic= use it. #}
       {% macro card(slug, title, description, docs, keyDocs, groups) %}
-        <section class="app-docs-card" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
+        <section class="app-docs-card{{ ' app-docs-card--wide' if slug == 'archive' }}" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
           <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
-          {% if description %}<p class="govuk-body-s govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
+          {% if description %}<p class="govuk-body-s">{{ description }}</p>{% endif %}
           {% if keyDocs.length %}
-            <ul class="govuk-list govuk-body-s">
+            <ul class="govuk-list govuk-body-s app-docs-card__links">
               {% for doc in keyDocs %}
                 <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a></li>
               {% endfor %}
@@ -75,12 +75,14 @@
         </section>
       {% endmacro %}
 
-      {% for section in sections %}
-        {{ card(section.slug, section.title, section.description, section.docs, section.keyDocs, section.groups) }}
-      {% endfor %}
-      {% if archive.length %}
-        {{ card("archive", "Archive", null, archive, []) }}
-      {% endif %}
+      <div class="app-docs-cards">
+        {% for section in sections %}
+          {{ card(section.slug, section.title, section.description, section.docs, section.keyDocs, section.groups) }}
+        {% endfor %}
+        {% if archive.length %}
+          {{ card("archive", "Archive", null, archive, []) }}
+        {% endif %}
+      </div>
 
       {{ govukButton({
         text: "Back to prototype",

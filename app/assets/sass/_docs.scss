@@ -746,11 +746,31 @@
   }
 }
 
-// Notes and thinking index: one card per section, stacked full width. The
-// card look follows app-card (_v4.scss), but these hold several links, so the
-// whole card is not a link.
+// Notes and thinking index: one card per section, two columns from tablet.
+// A card spans both columns while its "Show all" is open, so its table keeps
+// the full width. The card look follows app-card (_v4.scss), but these hold
+// several links, so the whole card is not a link.
+.app-docs-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: govuk-spacing(6);
+  margin-bottom: govuk-spacing(9);
+
+  @include govuk-media-query($from: tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app-docs-card--wide,
+.app-docs-card:has(> .govuk-details[open]) {
+  grid-column: 1 / -1;
+}
+
+.app-docs-card__links > li {
+  margin-bottom: govuk-spacing(3);
+}
+
 .app-docs-card {
-  margin-bottom: govuk-spacing(6);
   padding: govuk-spacing(4);
   border: 1px solid govuk-functional-colour(border);
   background-color: govuk-colour("white");
