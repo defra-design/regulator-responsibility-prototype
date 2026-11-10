@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Start prototyping with AI: 7 steps</title>
+  <meta name="description" content="Action-only version of getting started: GitHub access, Claude Code, GitHub Desktop, project context, Figma, first design.">
+  <meta name="artifact-type" content="guide">
+  <meta name="artifact-date" content="2026-11-10">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+
+  <!-- Page CSS: the step cards and progress strip are this doc's alone. -->
+  <style>
+    .qs-icon { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; vertical-align: middle; -webkit-font-smoothing: antialiased; }
+
+    .qs-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 30px 0 50px; padding: 0; list-style: none; counter-reset: none; }
+    .app-doc main .qs-strip { max-width: none; }
+    .qs-strip a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 15px 6px; border-radius: 12px; background: #f3f2f1; color: #0b0c0c; text-decoration: none; text-align: center; font-size: 16px; line-height: 1.25; height: 100%; box-sizing: border-box; }
+    .qs-strip a:hover { background: #e8f1f8; }
+    .qs-strip a:focus { outline: 3px solid transparent; background: #ffdd00; box-shadow: 0 -2px #ffdd00, 0 4px #0b0c0c; }
+    .qs-strip .qs-dot { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+    .qs-strip .is-done .qs-dot { background: #00703c !important; }
+
+    .qs-progress { display: flex; align-items: center; gap: 15px; margin: 0 0 20px; font-size: 19px; font-weight: 700; }
+    .qs-progress__bar { flex: 1; max-width: 420px; height: 10px; border-radius: 5px; background: #e5e6e7; overflow: hidden; }
+    .qs-progress__fill { display: block; height: 100%; width: 0; background: #00703c; transition: width .2s; }
+
+    .qs-step { display: grid; grid-template-columns: 88px 1fr; gap: 0 30px; margin: 0 0 30px; padding: 30px; border: 1px solid #b1b4b6; border-radius: 16px; background: #fff; scroll-margin-top: 20px; }
+    .qs-step.is-done { border-color: #00703c; box-shadow: inset 6px 0 0 #00703c; }
+    .qs-step__badge { width: 88px; height: 88px; border-radius: 24px; display: grid; place-items: center; color: #fff; position: relative; }
+    .qs-step__badge .qs-icon { font-size: 44px; }
+    .qs-step__num { position: absolute; bottom: -10px; right: -10px; width: 34px; height: 34px; border-radius: 50%; background: #0b0c0c; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; border: 3px solid #fff; }
+    .qs-step h2 { margin: 0 0 10px; }
+    .qs-step__why { color: #505a5f; margin-bottom: 20px; }
+    .qs-do { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: qs; }
+    .qs-do > li { counter-increment: qs; position: relative; padding: 0 0 0 44px; margin: 0 0 15px; font-size: 19px; line-height: 1.4; }
+    .qs-do > li::before { content: counter(qs); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: #f3f2f1; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+    .qs-do pre { margin: 10px 0 0; padding: 15px 110px 15px 15px; border-radius: 8px; background: #0b0c0c; color: #fff; font-size: 16px; white-space: pre-wrap; }
+    .qs-done { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 20px; padding: 15px; border-radius: 8px; background: #e6f0eb; color: #0b0c0c; }
+    .qs-done .qs-icon { color: #00703c; }
+    .qs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; }
+    .qs-actions .govuk-button { margin: 0; }
+    .qs-actions .govuk-checkboxes__item { margin: 0; }
+
+    .c-blue { background: #1d70b8; } .c-purple { background: #4c2c92; } .c-teal { background: #28a197; } .c-orange { background: #d4351c; }
+    .c-green { background: #00703c; } .c-pink { background: #d53880; } .c-brown { background: #b58840; }
+
+    .qs-step > div { min-width: 0; }
+    .qs-do .x-copy { width: auto; }
+
+    @media (max-width: 800px) {
+      .qs-strip { grid-template-columns: repeat(4, 1fr); }
+      .qs-do pre { padding: 48px 15px 15px; }
+      .qs-do > li { padding-left: 38px; }
+      .qs-step { grid-template-columns: 1fr; padding: 20px; }
+      .qs-step__badge { margin-bottom: 20px; width: 64px; height: 64px; border-radius: 18px; }
+      .qs-step__badge .qs-icon { font-size: 32px; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Start prototyping with AI in 7 steps</h1>
+          <p class="govuk-body-l">Do each step in order. Tick it off when it’s done. For the why behind each step, see <a class="govuk-link" href="/docs/shared/guidance/ai-prototyping-getting-started">Getting started with AI on a GOV.UK prototype</a>.</p>
+
+          <ol class="qs-strip" aria-label="Steps">
+            <li><a href="#step-1" data-step="1"><span class="qs-dot c-blue"><span class="qs-icon" aria-hidden="true">key</span></span>GitHub access</a></li>
+            <li><a href="#step-2" data-step="2"><span class="qs-dot c-purple"><span class="qs-icon" aria-hidden="true">terminal</span></span>Claude Code</a></li>
+            <li><a href="#step-3" data-step="3"><span class="qs-dot c-teal"><span class="qs-icon" aria-hidden="true">desktop_windows</span></span>GitHub Desktop</a></li>
+            <li><a href="#step-4" data-step="4"><span class="qs-dot c-orange"><span class="qs-icon" aria-hidden="true">folder_open</span></span>Open it</a></li>
+            <li><a href="#step-5" data-step="5"><span class="qs-dot c-green"><span class="qs-icon" aria-hidden="true">menu_book</span></span>Project context</a></li>
+            <li><a href="#step-6" data-step="6"><span class="qs-dot c-pink"><span class="qs-icon" aria-hidden="true">extension</span></span>Connect Figma</a></li>
+            <li><a href="#step-7" data-step="7"><span class="qs-dot c-brown"><span class="qs-icon" aria-hidden="true">design_services</span></span>Add designs</a></li>
+          </ol>
+
+          <p class="qs-progress" aria-live="polite"><span class="qs-progress__text">0 of 7 done</span><span class="qs-progress__bar" aria-hidden="true"><span class="qs-progress__fill"></span></span></p>
+
+          <!-- 1 -->
+          <section class="qs-step" id="step-1">
+            <div class="qs-step__badge c-blue"><span class="qs-icon" aria-hidden="true">key</span><span class="qs-step__num">1</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Get access to the GitHub repository</h2>
+              <p class="govuk-body qs-step__why">The prototype’s code lives in one shared place on GitHub.</p>
+              <ol class="qs-do">
+                <li><strong>Create</strong> a free GitHub account at <a class="govuk-link" href="https://github.com/signup">github.com/signup</a>, with your work email.</li>
+                <li><strong>Ask</strong> the prototype’s owner to add your GitHub username to the repository.</li>
+                <li><strong>Accept</strong> the invitation GitHub emails you.</li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> you can open the repository’s page on github.com.</span></p>
+              <div class="qs-actions">
+                <a class="govuk-button govuk-button--secondary" href="https://github.com/signup">Create a GitHub account</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 -->
+          <section class="qs-step" id="step-2">
+            <div class="qs-step__badge c-purple"><span class="qs-icon" aria-hidden="true">terminal</span><span class="qs-step__num">2</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Install Claude Code</h2>
+              <p class="govuk-body qs-step__why">The AI coding assistant. You describe what you want; it writes the code.</p>
+              <ol class="qs-do">
+                <li><strong>Install</strong> Node.js 20 or later, the LTS version from <a class="govuk-link" href="https://nodejs.org">nodejs.org</a>. The prototype needs it to run.</li>
+                <li><strong>Open</strong> Terminal and install Claude Code:
+                  <pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+                </li>
+                <li><strong>Start</strong> it once and sign in with your Claude account:
+                  <pre><code>claude</code></pre>
+                </li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> typing <code>claude</code> opens Claude Code and it asks what you want to do.</span></p>
+              <div class="qs-actions">
+                <a class="govuk-button govuk-button--secondary" href="https://nodejs.org">Download Node.js</a>
+                <a class="govuk-link" href="https://docs.anthropic.com/en/docs/claude-code/setup">Claude Code setup guide</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 -->
+          <section class="qs-step" id="step-3">
+            <div class="qs-step__badge c-teal"><span class="qs-icon" aria-hidden="true">desktop_windows</span><span class="qs-step__num">3</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Install GitHub Desktop and copy the prototype</h2>
+              <p class="govuk-body qs-step__why">Saves and shares your changes without typing git commands.</p>
+              <ol class="qs-do">
+                <li><strong>Download</strong> GitHub Desktop and sign in with your GitHub account.</li>
+                <li><strong>Choose</strong> File, then Clone repository, and pick the prototype’s repository.</li>
+                <li><strong>Pick</strong> a folder on your computer and select Clone.</li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> the repository shows as the current repository in GitHub Desktop.</span></p>
+              <div class="qs-actions">
+                <a class="govuk-button govuk-button--secondary" href="https://desktop.github.com">Download GitHub Desktop</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 -->
+          <section class="qs-step" id="step-4">
+            <div class="qs-step__badge c-orange"><span class="qs-icon" aria-hidden="true">folder_open</span><span class="qs-step__num">4</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Open the prototype in Claude Code</h2>
+              <p class="govuk-body qs-step__why">Run the prototype, then start Claude Code in the same folder.</p>
+              <ol class="qs-do">
+                <li><strong>Open</strong> a terminal in the folder: in GitHub Desktop choose Repository, then Open in Terminal.</li>
+                <li><strong>Run</strong> the prototype, then open <a class="govuk-link" href="http://localhost:3000">localhost:3000</a>:
+                  <pre><code>npm install
+npm run dev</code></pre>
+                </li>
+                <li><strong>Open</strong> a second terminal tab in the same folder and start Claude Code:
+                  <pre><code>claude</code></pre>
+                </li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> the prototype shows at localhost:3000 and Claude Code is running beside it.</span></p>
+            </div>
+          </section>
+
+          <!-- 5 -->
+          <section class="qs-step" id="step-5">
+            <div class="qs-step__badge c-green"><span class="qs-icon" aria-hidden="true">menu_book</span><span class="qs-step__num">5</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Set up the project context</h2>
+              <p class="govuk-body qs-step__why">Claude only knows what you give it: regulations, guidance, research and user needs.</p>
+              <ol class="qs-do">
+                <li><strong>Ask</strong> Claude to explain the project before changing anything:
+                  <pre><code>Before we change anything: read this project and explain in plain English what it is, how the folders are organised and how a page gets shown. Then run /init to draft a CLAUDE.md, and ask me questions about anything you can’t work out from the code.</code></pre>
+                </li>
+                <li><strong>Save</strong> policy, guidance and research as text files in the project, and keep user needs in one list, each with a fixed reference.</li>
+                <li><strong>Add</strong> a rule to CLAUDE.md each time you correct the same mistake twice.</li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> the project has a CLAUDE.md and Claude can explain the project back to you.</span></p>
+            </div>
+          </section>
+
+          <!-- 6 -->
+          <section class="qs-step" id="step-6">
+            <div class="qs-step__badge c-pink"><span class="qs-icon" aria-hidden="true">extension</span><span class="qs-step__num">6</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Connect Figma</h2>
+              <p class="govuk-body qs-step__why">Lets Claude read a Figma frame directly, so you can build from your designs.</p>
+              <ol class="qs-do">
+                <li><strong>Add</strong> Figma’s server to Claude Code, in the terminal:
+                  <pre><code>claude mcp add --transport http figma https://mcp.figma.com/mcp</code></pre>
+                </li>
+                <li><strong>Type</strong> <code>/mcp</code> in Claude Code, choose figma, then Authenticate.</li>
+                <li><strong>Allow</strong> access in the browser window that opens.</li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> <code>/mcp</code> lists figma as connected.</span></p>
+              <div class="qs-actions">
+                <a class="govuk-link" href="https://help.figma.com/hc/en-us/articles/32132100833559">Figma MCP server guide</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7 -->
+          <section class="qs-step" id="step-7">
+            <div class="qs-step__badge c-brown"><span class="qs-icon" aria-hidden="true">design_services</span><span class="qs-step__num">7</span></div>
+            <div>
+              <h2 class="govuk-heading-l">Start adding designs</h2>
+              <p class="govuk-body qs-step__why">Turn a Figma frame into a working prototype page, then save it.</p>
+              <ol class="qs-do">
+                <li><strong>Copy</strong> a frame’s link in Figma: select the frame, right-click, then Copy link to selection.</li>
+                <li><strong>Paste</strong> it into Claude Code with what you want:
+                  <pre><code>Build this Figma frame as a new page using GOV.UK Design System components: [paste link]. Use [Placeholder] text for any wording that isn’t final, and ask me before you invent anything.</code></pre>
+                </li>
+                <li><strong>Check</strong> the page at localhost:3000 and ask for changes in plain English.</li>
+                <li><strong>Save</strong> it in GitHub Desktop: write a summary, select Commit, then Push origin.</li>
+              </ol>
+              <p class="qs-done"><span class="qs-icon" aria-hidden="true">check_circle</span><span><strong>Done when</strong> your page works at localhost:3000 and your change is on GitHub.</span></p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // "Mark as done" per step, remembered in this browser only.
+    (function () {
+      var KEY = 'ai-quick-start-done'
+      var done = {}
+      try { done = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
+      var steps = document.querySelectorAll('.qs-step')
+      function paint () {
+        var n = 0
+        steps.forEach(function (s, i) {
+          var on = !!done[i + 1]
+          if (on) n++
+          s.classList.toggle('is-done', on)
+          var link = document.querySelector('.qs-strip [data-step="' + (i + 1) + '"]')
+          if (link) link.classList.toggle('is-done', on)
+        })
+        document.querySelector('.qs-progress__text').textContent = n + ' of 7 done'
+        document.querySelector('.qs-progress__fill').style.width = (n / 7 * 100) + '%'
+      }
+      steps.forEach(function (s, i) {
+        var id = 'qs-done-' + (i + 1)
+        var wrap = document.createElement('div')
+        wrap.className = 'govuk-checkboxes govuk-checkboxes--small'
+        wrap.innerHTML = '<div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="' + id + '" type="checkbox"><label class="govuk-label govuk-checkboxes__label" for="' + id + '">Mark step ' + (i + 1) + ' as done</label></div>'
+        var input = wrap.querySelector('input')
+        input.checked = !!done[i + 1]
+        input.addEventListener('change', function () {
+          done[i + 1] = input.checked
+          try { localStorage.setItem(KEY, JSON.stringify(done)) } catch (e) {}
+          paint()
+        })
+        var actions = s.querySelector('.qs-actions')
+        if (!actions) { actions = document.createElement('div'); actions.className = 'qs-actions'; s.lastElementChild.appendChild(actions) }
+        actions.appendChild(wrap)
+      })
+      paint()
+    })()
+  </script>
+</body>
+</html>
