@@ -136,20 +136,20 @@ flowchart LR
 
 | Path | Note | Source |
 |---|---|---|
-| Pending > Accepted | The usual resting state. The person acts for the organisation. Answering no on the accept confirmation leaves the application Pending. | app/lib/v4/allocation-workflows.js actions accept; cdp-migration.js POST accept-application |
-| Pending > Rejected | Final for this application. For an approved person, the organisation cannot submit data. For a delegated person, the approved person can appeal the refusal under Reg 104(5)(a). The appeal and what its outcome does to the status are not modelled. | cdp-migration.js POST reject-application; reg 104(5)(a) and reg 134(4)(b) epr-regs.md |
-| Pending > Rejected > New application - Pending > Accepted | Re-application. The first row stays Rejected and the new one is its own row. The loop (rejected, apply again) can repeat any number of times. | reg 132(2); manage-people-design-options.html; cdp-migration.js loadRequests() |
-| Pending > Rejected > New application - Pending > Rejected | Re-application rejected again. Can repeat. | reg 132(2); cdp-migration.js loadRequests() |
-| Pending > Rejected > Nominated - shown as Pending > New application - Pending > Accepted or Rejected | Approved person only. The regulator nominates after the only approved person was rejected. | cdp-migration.js hasApprovedPerson and completeNomination(); the nominee applying is an Assumption |
-| Pending > Accepted > Removed | Approved person removed and nobody nominated, so the organisation has no approved person. Rests until a nomination or a new application. | cdp-migration.js completeRemoval() (answer 'No' to nominating) |
-| Pending > Accepted > Removed > Nominated - shown as Pending > New application - Pending > Accepted or Rejected | Remove and replace in one journey. Repeats if the new approved person is later removed. | cdp-migration.js completeRemoval() calls recordNomination(); the nominee applying is an Assumption |
-| Pending > Accepted > Removed > New application - Pending > Accepted or Rejected | The organisation notifies a change of approved person and applies for the new one itself. Not built. | Assumption (reg 132(2)(b) epr-regs.md) |
-| Pending > Accepted > Removed | Delegated person. The regulator withdraws approval of the delegation, and the approved person can appeal under Reg 104(5)(b). Not built. | reg 134(5) and (6) epr-regs.md |
-| Pending > Accepted > Removed | Delegated person. The approved person revokes the delegation, or the approved user withdraws the delegated user. Producer side. Not built. | reg 134(7) and (8) epr-regs.md; rpd_roles.md |
-| Pending - held back > Pending > Accepted or Rejected | A delegated person on the same request as a pending approved person. They become decidable once the approved person is decided either way. | cdp-migration.js heldBack(); organisation-details.njk inset |
-| Pending > Transferred | End state for this regulator. The organisation leaves the list. Its status with the receiving regulator is not modelled. | cdp-migration.js POST transfer-organisation |
-| Nominated - shown as Pending > New application - Pending > Accepted or Rejected | The regulator nominates without removing anyone. Offered only when there is no approved person, or only a rejected one. | cdp-migration.js completeNomination(); the nominee applying is an Assumption |
-| Pending > Accepted > New application - Pending > Accepted or Rejected | A change request from an already registered organisation. Whether accepting it replaces the earlier accepted person is unknown. | Assumption (cdp-migration.js requestType 'Change'; reg 132(2)(b)) |
+| Pending &gt; Accepted | The usual resting state. The person acts for the organisation. Answering no on the accept confirmation leaves the application Pending. | app/lib/v4/allocation-workflows.js actions accept; cdp-migration.js POST accept-application |
+| Pending &gt; Rejected | Final for this application. For an approved person, the organisation cannot submit data. For a delegated person, the approved person can appeal the refusal under Reg 104(5)(a). The appeal and what its outcome does to the status are not modelled. | cdp-migration.js POST reject-application; reg 104(5)(a) and reg 134(4)(b) epr-regs.md |
+| Pending &gt; Rejected &gt; New application - Pending &gt; Accepted | Re-application. The first row stays Rejected and the new one is its own row. The loop (rejected, apply again) can repeat any number of times. | reg 132(2); manage-people-design-options.html; cdp-migration.js loadRequests() |
+| Pending &gt; Rejected &gt; New application - Pending &gt; Rejected | Re-application rejected again. Can repeat. | reg 132(2); cdp-migration.js loadRequests() |
+| Pending &gt; Rejected &gt; Nominated - shown as Pending &gt; New application - Pending &gt; Accepted or Rejected | Approved person only. The regulator nominates after the only approved person was rejected. | cdp-migration.js hasApprovedPerson and completeNomination(); the nominee applying is an Assumption |
+| Pending &gt; Accepted &gt; Removed | Approved person removed and nobody nominated, so the organisation has no approved person. Rests until a nomination or a new application. | cdp-migration.js completeRemoval() (answer 'No' to nominating) |
+| Pending &gt; Accepted &gt; Removed &gt; Nominated - shown as Pending &gt; New application - Pending &gt; Accepted or Rejected | Remove and replace in one journey. Repeats if the new approved person is later removed. | cdp-migration.js completeRemoval() calls recordNomination(); the nominee applying is an Assumption |
+| Pending &gt; Accepted &gt; Removed &gt; New application - Pending &gt; Accepted or Rejected | The organisation notifies a change of approved person and applies for the new one itself. Not built. | Assumption (reg 132(2)(b) epr-regs.md) |
+| Pending &gt; Accepted &gt; Removed | Delegated person. The regulator withdraws approval of the delegation, and the approved person can appeal under Reg 104(5)(b). Not built. | reg 134(5) and (6) epr-regs.md |
+| Pending &gt; Accepted &gt; Removed | Delegated person. The approved person revokes the delegation, or the approved user withdraws the delegated user. Producer side. Not built. | reg 134(7) and (8) epr-regs.md; rpd_roles.md |
+| Pending - held back &gt; Pending &gt; Accepted or Rejected | A delegated person on the same request as a pending approved person. They become decidable once the approved person is decided either way. | cdp-migration.js heldBack(); organisation-details.njk inset |
+| Pending &gt; Transferred | End state for this regulator. The organisation leaves the list. Its status with the receiving regulator is not modelled. | cdp-migration.js POST transfer-organisation |
+| Nominated - shown as Pending &gt; New application - Pending &gt; Accepted or Rejected | The regulator nominates without removing anyone. Offered only when there is no approved person, or only a rejected one. | cdp-migration.js completeNomination(); the nominee applying is an Assumption |
+| Pending &gt; Accepted &gt; New application - Pending &gt; Accepted or Rejected | A change request from an already registered organisation. Whether accepting it replaces the earlier accepted person is unknown. | Assumption (cdp-migration.js requestType 'Change'; reg 132(2)(b)) |
 
 ### Statuses
 
@@ -211,7 +211,7 @@ flowchart LR
 
 - app/lib/v4/allocation-layer.js detailLocals() always returns canDecide: true (decided 22 Oct 2026). The comment in app/views/v4/manage-organisation/organisation-details.njk ('Only the admin user, or the basic user the request is assigned to') and app/views/v4/VERSION.md 'What allocation adds' ('Accept, Reject gated the same way') are out of date.
 - app/lib/v4/allocation-workflows.js: actions accept has kind 'immediate', and the comment above it says 'Accepting posts straight from the detail page with no confirmation screen'. app/routes/v4/cdp-migration.js renderAccept() now asks yes or no first (4 Nov 2026). Memory project-enrolment-allocation.md says the same out-of-date thing, but it describes the v3 caseworking mirror.
-- app/routes/v4/cdp-migration.js GET and POST /approved-persons/accept-application and reject-application check only heldBack() and cannotDecide(), never that the application is still Pending. Opening accept-application?id=<a rejected person> lets a regulator accept a Rejected application, or reject an Accepted one. The UI offers the buttons only on Pending.
+- app/routes/v4/cdp-migration.js GET and POST /approved-persons/accept-application and reject-application check only heldBack() and cannotDecide(), never that the application is still Pending. Opening accept-application?id=&lt;a rejected person&gt; lets a regulator accept a Rejected application, or reject an Accepted one. The UI offers the buttons only on Pending.
 - app/routes/v4/cdp-migration.js POST reject-application: an empty reason still rejects ('No validation, as in v1'). Reg 134(4)(b) requires a refusal notice to give reasons, and the banner says an email is sent with the reason for rejection.
 - app/routes/v4/cdp-migration.js POST transfer-organisation does not check status, and the organisation page offers the transfer link whenever the organisation has any request (transferId = requests[0].id). An organisation whose applications are all Accepted or Rejected can be transferred, which drops its decided rows from the list. The live service transfers from enrolment requests (memory reference-rwd-dev9-live-service.md).
 - app/routes/v4/cdp-migration.js recordNomination(): a regulator nomination shows a 'Pending' tag on the organisation page but is not an application. It never enters the queue and has no accept or reject, so it can never move to Accepted.
@@ -239,14 +239,14 @@ flowchart LR
 
 ### What the check changed
 
-- Changed the held-back transition from 'Pending -> Pending - held back' to '[start] -> Pending - held back' to match the state diagram. A delegated person is held back from the moment they apply on a request with a pending approved person, because an approved person can only move away from Pending.
-- Removed the 'Pending -> Pending (accept, confirm no)' transition. It does not change status and was not drawn in either diagram. It is now a rule and a note on the Pending > Accepted path.
-- The transitions listed four Accepted -> Removed actions, but the state diagram drew only two. The state diagram now draws all four (regulator removes, organisation notifies change, regulator withdraws delegation, approved person revokes delegation), and the flowchart now has an edge for each.
-- Relabelled 'Organisation notifies change' (Accepted -> Removed) as Assumption. Reg 132(2)(b) only requires notice of changes, so that the notice ends the earlier person's role is inferred.
-- Relabelled 'Removed -> New application - Pending' as Assumption, with reg 132(2)(b) as the basis. It is not built.
-- Relabelled 'Accepted -> New application - Pending (Change request)' as Assumption. requestType 'Change' only shows the organisation's registration is Granted, and an earlier Accepted person is inferred.
-- Removed the flowchart node 'Appeal - outcome not modelled' and its edge. Appeal is not a state or a transition. The duplicate appeal path (Pending > Rejected) is merged into the Pending > Rejected path note.
-- Added flowchart branch p2 -> 'Organisation notifies change' -> Removed -> 'Organisation applies again', so the path 'Pending > Accepted > Removed > New application' is drawn with its own removal mechanism. Split the merged 'withdrawn or revoked' edge into two edges. Renumbered the node ids p1-p18.
+- Changed the held-back transition from 'Pending -&gt; Pending - held back' to '[start] -&gt; Pending - held back' to match the state diagram. A delegated person is held back from the moment they apply on a request with a pending approved person, because an approved person can only move away from Pending.
+- Removed the 'Pending -&gt; Pending (accept, confirm no)' transition. It does not change status and was not drawn in either diagram. It is now a rule and a note on the Pending &gt; Accepted path.
+- The transitions listed four Accepted -&gt; Removed actions, but the state diagram drew only two. The state diagram now draws all four (regulator removes, organisation notifies change, regulator withdraws delegation, approved person revokes delegation), and the flowchart now has an edge for each.
+- Relabelled 'Organisation notifies change' (Accepted -&gt; Removed) as Assumption. Reg 132(2)(b) only requires notice of changes, so that the notice ends the earlier person's role is inferred.
+- Relabelled 'Removed -&gt; New application - Pending' as Assumption, with reg 132(2)(b) as the basis. It is not built.
+- Relabelled 'Accepted -&gt; New application - Pending (Change request)' as Assumption. requestType 'Change' only shows the organisation's registration is Granted, and an earlier Accepted person is inferred.
+- Removed the flowchart node 'Appeal - outcome not modelled' and its edge. Appeal is not a state or a transition. The duplicate appeal path (Pending &gt; Rejected) is merged into the Pending &gt; Rejected path note.
+- Added flowchart branch p2 -&gt; 'Organisation notifies change' -&gt; Removed -&gt; 'Organisation applies again', so the path 'Pending &gt; Accepted &gt; Removed &gt; New application' is drawn with its own removal mechanism. Split the merged 'withdrawn or revoked' edge into two edges. Renumbered the node ids p1-p18.
 - Updated the Removed note in the state diagram to say only regulator removal is built.
 - Corrected the Queried rule. Memory reference-rwd-dev9-live-service.md lists accept, reject and transfer on the live applications journey, not 'only reject and transfer'.
 - Corrected the Transferred state's appliesTo to say transfer is for pending requests in the service. Added a prototype difference: the prototype lets an organisation whose applications are all decided be transferred, because the route never checks status. Added a matching open question.
@@ -386,27 +386,27 @@ flowchart LR
 
 | Path | Note | Source |
 |---|---|---|
-| Pending > Granted | Resting state. It can then be cancelled, re-submitted or expire at the end of the relevant year (Reg 30(2)(c)). | CLAUDE-REFERENCE.md; epr-regs.md Reg 30 |
-| Pending > Granted > Cancelled | End state. | epr-regs.md Reg 32, 54; app/routes/v4/cdp-migration.js cancellable() |
-| Pending > Queried > Granted | The query can repeat (Queried > Queried). | CLAUDE-REFERENCE.md; Assumption for deciding straight from Queried |
-| Pending > Queried > Granted > Cancelled | This is how the user's example 'Pending > Queried > Accepted > Cancelled' works for registration. An original is Granted, not Accepted, and an Accepted re-submission is never cancelled. | CLAUDE-REFERENCE.md; epr-regs.md Reg 32, 54 |
-| Pending > Refused | Resting state. The producer has 28 days to make a further application and can appeal under Reg 104(1)(a). Appeals are not modelled. | epr-regs.md Reg 30(3), 28(3)(b) |
-| Pending > Queried > Refused | Then the same as the Refused branch. | epr-regs.md Reg 30(3); Assumption for deciding from Queried |
-| Original Granted > Re-submission Pending > Re-submission Accepted | The re-submission becomes the current record. The original's own status stays Granted. | CLAUDE-REFERENCE.md; epr-regs.md Reg 31(c), 53(c) |
-| Original Granted > Re-submission Pending > Re-submission Queried > Re-submission Accepted | The query can repeat. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
-| Original Granted > Re-submission Pending > Re-submission Rejected | The original (Granted) stays the current record, and the producer stays registered. | CLAUDE-REFERENCE.md; memory project-resubmission-follows-decision.md |
-| Original Granted > Re-submission Pending > Re-submission Queried > Re-submission Rejected | The original stays current. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
-| Original Granted > Re-submission Accepted > Next re-submission Pending > ... | Repeats once per change. Schemes re-submit roughly monthly. Each re-submission is a new row with its own status. The data has no second re-submission. | epr-regs.md Reg 31(c), 53(c); memory project-resubmission-follows-decision.md |
-| Original Granted > Re-submission Rejected > Next re-submission Pending > ... | Repeats. The original stays current until a re-submission is accepted. | Assumption |
-| Original Granted > Re-submission Accepted > Original Cancelled | The cancellation is recorded on the original. The re-submission keeps its Accepted status as history. | app/routes/v4/cdp-migration.js cancellable(); CLAUDE-REFERENCE.md |
-| Original Granted > Re-submission Pending > Original Cancelled | What happens to the open re-submission is not decided (open question). | app/routes/v4/cdp-migration.js cancellable() (no check on open re-submissions) |
-| Original Refused > Re-submission Pending > Re-submission Accepted | The producer is now registered through the re-submission, which becomes the current record. The original stays Refused. The data has no example. | epr-regs.md Reg 28(3)(b); CLAUDE-REFERENCE.md |
-| Original Refused > Re-submission Pending > Re-submission Queried > Re-submission Accepted | The query can repeat. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
-| Original Refused > Re-submission Pending > Re-submission Rejected | The producer is still not registered. Another further application within 28 days repeats the branch (Assumption). | CLAUDE-REFERENCE.md; epr-regs.md Reg 28(3)(b) |
-| Original Refused > Re-submission Pending > Re-submission Queried > Re-submission Rejected | The same as above. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
-| Original Refused > Re-submission Accepted > Cancelled? | Open question. The rules let only an original be Cancelled, but this original is Refused, so the prototype offers no cancel. | Assumption; epr-regs.md Reg 32 (any registration can be cancelled) |
-| Not submitted > Pending > ... | Submitted in its window, or late with the additional charge. It then follows the original paths. | epr-regs.md Reg 28(1), 29(3)(b) |
-| Original Granted > Cancelled > (separate) New original Pending > ... | This is not a transition. Nothing follows a Cancelled record. Any new application is a separate original record that starts its own path. | epr-regs.md Reg 28(3)(c)(i) (scheme members after a scheme cancellation), Reg 32(2)(b)(i) (producer joins a scheme); app/data/submissions.json (each Cancelled -Cn record has a live record with the same base reference); Assumption for direct producers |
+| Pending &gt; Granted | Resting state. It can then be cancelled, re-submitted or expire at the end of the relevant year (Reg 30(2)(c)). | CLAUDE-REFERENCE.md; epr-regs.md Reg 30 |
+| Pending &gt; Granted &gt; Cancelled | End state. | epr-regs.md Reg 32, 54; app/routes/v4/cdp-migration.js cancellable() |
+| Pending &gt; Queried &gt; Granted | The query can repeat (Queried &gt; Queried). | CLAUDE-REFERENCE.md; Assumption for deciding straight from Queried |
+| Pending &gt; Queried &gt; Granted &gt; Cancelled | This is how the user's example 'Pending &gt; Queried &gt; Accepted &gt; Cancelled' works for registration. An original is Granted, not Accepted, and an Accepted re-submission is never cancelled. | CLAUDE-REFERENCE.md; epr-regs.md Reg 32, 54 |
+| Pending &gt; Refused | Resting state. The producer has 28 days to make a further application and can appeal under Reg 104(1)(a). Appeals are not modelled. | epr-regs.md Reg 30(3), 28(3)(b) |
+| Pending &gt; Queried &gt; Refused | Then the same as the Refused branch. | epr-regs.md Reg 30(3); Assumption for deciding from Queried |
+| Original Granted &gt; Re-submission Pending &gt; Re-submission Accepted | The re-submission becomes the current record. The original's own status stays Granted. | CLAUDE-REFERENCE.md; epr-regs.md Reg 31(c), 53(c) |
+| Original Granted &gt; Re-submission Pending &gt; Re-submission Queried &gt; Re-submission Accepted | The query can repeat. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
+| Original Granted &gt; Re-submission Pending &gt; Re-submission Rejected | The original (Granted) stays the current record, and the producer stays registered. | CLAUDE-REFERENCE.md; memory project-resubmission-follows-decision.md |
+| Original Granted &gt; Re-submission Pending &gt; Re-submission Queried &gt; Re-submission Rejected | The original stays current. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
+| Original Granted &gt; Re-submission Accepted &gt; Next re-submission Pending &gt; ... | Repeats once per change. Schemes re-submit roughly monthly. Each re-submission is a new row with its own status. The data has no second re-submission. | epr-regs.md Reg 31(c), 53(c); memory project-resubmission-follows-decision.md |
+| Original Granted &gt; Re-submission Rejected &gt; Next re-submission Pending &gt; ... | Repeats. The original stays current until a re-submission is accepted. | Assumption |
+| Original Granted &gt; Re-submission Accepted &gt; Original Cancelled | The cancellation is recorded on the original. The re-submission keeps its Accepted status as history. | app/routes/v4/cdp-migration.js cancellable(); CLAUDE-REFERENCE.md |
+| Original Granted &gt; Re-submission Pending &gt; Original Cancelled | What happens to the open re-submission is not decided (open question). | app/routes/v4/cdp-migration.js cancellable() (no check on open re-submissions) |
+| Original Refused &gt; Re-submission Pending &gt; Re-submission Accepted | The producer is now registered through the re-submission, which becomes the current record. The original stays Refused. The data has no example. | epr-regs.md Reg 28(3)(b); CLAUDE-REFERENCE.md |
+| Original Refused &gt; Re-submission Pending &gt; Re-submission Queried &gt; Re-submission Accepted | The query can repeat. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
+| Original Refused &gt; Re-submission Pending &gt; Re-submission Rejected | The producer is still not registered. Another further application within 28 days repeats the branch (Assumption). | CLAUDE-REFERENCE.md; epr-regs.md Reg 28(3)(b) |
+| Original Refused &gt; Re-submission Pending &gt; Re-submission Queried &gt; Re-submission Rejected | The same as above. | CLAUDE-REFERENCE.md; Assumption for deciding from Queried |
+| Original Refused &gt; Re-submission Accepted &gt; Cancelled? | Open question. The rules let only an original be Cancelled, but this original is Refused, so the prototype offers no cancel. | Assumption; epr-regs.md Reg 32 (any registration can be cancelled) |
+| Not submitted &gt; Pending &gt; ... | Submitted in its window, or late with the additional charge. It then follows the original paths. | epr-regs.md Reg 28(1), 29(3)(b) |
+| Original Granted &gt; Cancelled &gt; (separate) New original Pending &gt; ... | This is not a transition. Nothing follows a Cancelled record. Any new application is a separate original record that starts its own path. | epr-regs.md Reg 28(3)(c)(i) (scheme members after a scheme cancellation), Reg 32(2)(b)(i) (producer joins a scheme); app/data/submissions.json (each Cancelled -Cn record has a live record with the same base reference); Assumption for direct producers |
 
 ### Statuses
 
@@ -617,24 +617,24 @@ flowchart LR
 | Path | Note | Source |
 |---|---|---|
 | Pending | Waiting for a decision. The producer cannot re-submit yet. | app/routes/v4/cdp-migration.js; memory project-v4-packaging-separate-process.md |
-| Pending > Accepted | Resting state and the most common one (357 rows across all nations, before the regulator-pool filter). | accept route (app/routes/v4/cdp-migration.js) |
-| Pending > Accepted > Re-submission Pending > Re-submission Accepted | Amended report with resubmission charge. Seeded case R25EP6263646566 rests at Re-submission Pending. | epr-regs.md Reg 39(3); accept route |
-| Pending > Accepted > Re-submission Pending > Re-submission Accepted > Next re-submission Pending | A further amended report. Can repeat. | epr-regs.md Reg 39(3) |
-| Pending > Accepted > Re-submission Pending > Re-submission Rejected |  | epr-regs.md Reg 39(3); reject route |
-| Pending > Accepted > Re-submission Pending > Re-submission Rejected > Next re-submission Pending | Can repeat. | epr-regs.md Reg 39(3); memory project-v4-packaging-separate-process.md |
-| Pending > Accepted > Re-submission Pending > Re-submission Queried > Next re-submission Pending | Waits at Re-submission Queried until the producer re-submits. The query-and-re-submit loop can repeat. | epr-regs.md Reg 39(3); requirements log SUB-03 |
-| Pending > Rejected | Resting state, for example when 'resubmission required' is No. | reject route |
-| Pending > Rejected > Re-submission Pending > Re-submission Accepted | Seeded cases R26EP5657585960 and R26EP7576777879 rest at Re-submission Pending. | seeded case R26EP5556575859 |
-| Pending > Rejected > Re-submission Pending > Re-submission Accepted > Next re-submission Pending | A further amended report. Can repeat. | epr-regs.md Reg 39(3) |
-| Pending > Rejected > Re-submission Pending > Re-submission Rejected |  | memory project-v4-packaging-separate-process.md; reject route |
-| Pending > Rejected > Re-submission Pending > Re-submission Rejected > Next re-submission Pending | Can repeat. | memory project-v4-packaging-separate-process.md |
-| Pending > Rejected > Re-submission Pending > Re-submission Queried > Next re-submission Pending | The loop can repeat. | requirements log SUB-03 |
-| Pending > Queried | Waiting for the producer to re-submit. Stays as active work with the holder. | seeded case R25EP6061626364 |
-| Pending > Queried > Re-submission Pending > Re-submission Accepted | Seeded case R26EP7845704704 rests at Re-submission Pending. | requirements log SUB-03; accept route |
-| Pending > Queried > Re-submission Pending > Re-submission Accepted > Next re-submission Pending | A further amended report. Can repeat. | epr-regs.md Reg 39(3) |
-| Pending > Queried > Re-submission Pending > Re-submission Rejected |  | requirements log SUB-03; reject route |
-| Pending > Queried > Re-submission Pending > Re-submission Rejected > Next re-submission Pending | Can repeat. | memory project-v4-packaging-separate-process.md |
-| Pending > Queried > Re-submission Pending > Re-submission Queried > Next re-submission Pending | Repeats until accepted or rejected. | seeded case R25EP7071727374 (rests at Re-submission Queried) |
+| Pending &gt; Accepted | Resting state and the most common one (357 rows across all nations, before the regulator-pool filter). | accept route (app/routes/v4/cdp-migration.js) |
+| Pending &gt; Accepted &gt; Re-submission Pending &gt; Re-submission Accepted | Amended report with resubmission charge. Seeded case R25EP6263646566 rests at Re-submission Pending. | epr-regs.md Reg 39(3); accept route |
+| Pending &gt; Accepted &gt; Re-submission Pending &gt; Re-submission Accepted &gt; Next re-submission Pending | A further amended report. Can repeat. | epr-regs.md Reg 39(3) |
+| Pending &gt; Accepted &gt; Re-submission Pending &gt; Re-submission Rejected |  | epr-regs.md Reg 39(3); reject route |
+| Pending &gt; Accepted &gt; Re-submission Pending &gt; Re-submission Rejected &gt; Next re-submission Pending | Can repeat. | epr-regs.md Reg 39(3); memory project-v4-packaging-separate-process.md |
+| Pending &gt; Accepted &gt; Re-submission Pending &gt; Re-submission Queried &gt; Next re-submission Pending | Waits at Re-submission Queried until the producer re-submits. The query-and-re-submit loop can repeat. | epr-regs.md Reg 39(3); requirements log SUB-03 |
+| Pending &gt; Rejected | Resting state, for example when 'resubmission required' is No. | reject route |
+| Pending &gt; Rejected &gt; Re-submission Pending &gt; Re-submission Accepted | Seeded cases R26EP5657585960 and R26EP7576777879 rest at Re-submission Pending. | seeded case R26EP5556575859 |
+| Pending &gt; Rejected &gt; Re-submission Pending &gt; Re-submission Accepted &gt; Next re-submission Pending | A further amended report. Can repeat. | epr-regs.md Reg 39(3) |
+| Pending &gt; Rejected &gt; Re-submission Pending &gt; Re-submission Rejected |  | memory project-v4-packaging-separate-process.md; reject route |
+| Pending &gt; Rejected &gt; Re-submission Pending &gt; Re-submission Rejected &gt; Next re-submission Pending | Can repeat. | memory project-v4-packaging-separate-process.md |
+| Pending &gt; Rejected &gt; Re-submission Pending &gt; Re-submission Queried &gt; Next re-submission Pending | The loop can repeat. | requirements log SUB-03 |
+| Pending &gt; Queried | Waiting for the producer to re-submit. Stays as active work with the holder. | seeded case R25EP6061626364 |
+| Pending &gt; Queried &gt; Re-submission Pending &gt; Re-submission Accepted | Seeded case R26EP7845704704 rests at Re-submission Pending. | requirements log SUB-03; accept route |
+| Pending &gt; Queried &gt; Re-submission Pending &gt; Re-submission Accepted &gt; Next re-submission Pending | A further amended report. Can repeat. | epr-regs.md Reg 39(3) |
+| Pending &gt; Queried &gt; Re-submission Pending &gt; Re-submission Rejected |  | requirements log SUB-03; reject route |
+| Pending &gt; Queried &gt; Re-submission Pending &gt; Re-submission Rejected &gt; Next re-submission Pending | Can repeat. | memory project-v4-packaging-separate-process.md |
+| Pending &gt; Queried &gt; Re-submission Pending &gt; Re-submission Queried &gt; Next re-submission Pending | Repeats until accepted or rejected. | seeded case R25EP7071727374 (rests at Re-submission Queried) |
 
 ### Statuses
 
@@ -685,7 +685,7 @@ flowchart LR
 ### Where the prototype differs
 
 - app/views/v4/packaging-data/submission-details.njk line 288 shows Accept, Query and Reject on a Queried submission, original or re-submission, so a regulator can decide or re-query it without a re-submission. Re-querying overwrites the stored reason (app/routes/v4/cdp-migration.js POST /packaging-data/query-submission). The rules (SUB-03) say the producer answers a query by re-submitting, and say nothing about deciding the queried submission directly.
-- app/views/v4/packaging-data/submission-details.njk line 297 shows the warning '<orgName> cannot resubmit until this submission has been actioned.' on Queried submissions too. Under SUB-03 a query counts as an action, so the producer can already re-submit. Memory project-v4-packaging-separate-process.md says the warning itself stays by decision; showing it on Queried is the mismatch.
+- app/views/v4/packaging-data/submission-details.njk line 297 shows the warning '&lt;orgName&gt; cannot resubmit until this submission has been actioned.' on Queried submissions too. Under SUB-03 a query counts as an action, so the producer can already re-submit. Memory project-v4-packaging-separate-process.md says the warning itself stays by decision; showing it on Queried is the mismatch.
 - app/routes/v4/cdp-migration.js POST /packaging-data/query-submission, accept-submission and reject-submission do not check the current status. Only the template hides the buttons on Accepted and Rejected rows, so a direct POST can re-decide them.
 - app/lib/v4/packaging-submissions.js and withPackagingOverrides in app/routes/v4/cdp-migration.js leave the original's status as it was when a re-submission arrives. For example, seeded case R26EP7845704704 stays Queried and decidable while its -R1 is Pending, and nothing marks it superseded. SUB-04 is not built yet.
 - app/routes/v4/cdp-migration.js pdListUrlFor (line 2443) sends any status other than Pending to '&tab=completed', Queried included. But pdAllocation activeStatuses keeps Queried in active work ('A queried submission stays work'), so 'Go back to all submissions' from a queried row opens the wrong tab.
@@ -829,18 +829,18 @@ flowchart LR
 
 | Path | Note | Source |
 |---|---|---|
-| Not submitted > Not compliant (31 January passes) | Never submitted. For a scheme, Reg 43 shows No data until the deadline, then Not compliant for that year. | Reg 41(2); Reg 56; csoc-states.model.json R16 |
-| Not submitted > Pending > Accepted | Simplest path, met or not met. It rests at Accepted. A decision after 31 January is an Assumption. | ITERATION_1_REQUIREMENTS.html Req 16; csoc-states.model.json T1, T2 |
-| Not submitted > Pending > Cancelled > Not submitted (re-submission due) > Not compliant (31 January passes) |  | ITERATION_1_REQUIREMENTS.html BR 7; csoc-states.model.json T8; memory project-csoc-signing-deadline-decisions.md |
-| Not submitted > Pending > Cancelled > Not submitted (re-submission due) > Pending (re-submission) > Accepted (re-submission) |  | ITERATION_1_REQUIREMENTS.html Req 17, BR 7; csoc-states.model.json T5 |
-| Not submitted > Pending > Cancelled > Not submitted (re-submission due) > Pending (re-submission) > Cancelled (re-submission) > [repeats or Not compliant after 31 January] | Loop shown once. It can repeat any number of times before 31 January, with one Cancelled tab row per cancellation. A cancellation after 31 January ends at Not compliant. | ITERATION_1_REQUIREMENTS.html Req 19, Req 22; csoc-states.model.json R15 |
-| Not submitted > Pending > Cancelled > Not submitted (re-submission due) > Pending (re-submission) > Accepted (re-submission) > Cancelled (re-submission) > [repeats or Not compliant after 31 January] | A re-submission that was accepted can still be cancelled. | ITERATION_1_REQUIREMENTS.html Req 24; app/data/certificates.json orgId 100167 (Cancelled, Accepted, Cancelled, now Pending) |
-| Not submitted > Pending > Accepted > Cancelled > Not submitted (re-submission due) > Not compliant (31 January passes) |  | ITERATION_1_REQUIREMENTS.html Req 24; csoc-states.model.json T4, T8; memory project-csoc-signing-deadline-decisions.md |
-| Not submitted > Pending > Accepted > Cancelled > Not submitted (re-submission due) > Pending (re-submission) > Accepted (re-submission) |  | ITERATION_1_REQUIREMENTS.html Req 17, Req 24, BR 7 |
-| Not submitted > Pending > Accepted > Cancelled > Not submitted (re-submission due) > Pending (re-submission) > Cancelled (re-submission) > [repeats or Not compliant after 31 January] | The loop repeats until 31 January. | ITERATION_1_REQUIREMENTS.html Req 22, Req 24 |
-| Not submitted > Pending > Accepted > Cancelled > Not submitted (re-submission due) > Pending (re-submission) > Accepted (re-submission) > Cancelled (re-submission) > [repeats or Not compliant after 31 January] |  | ITERATION_1_REQUIREMENTS.html Req 24; app/data/certificates.json orgId 100167 |
-| Not submitted > Pending (still pending at 31 January) > Cancelled (31 January already passed) > Not compliant | Allowed but rare. No re-submission is possible after the deadline. The same applies to a pending re-submission cancelled after the deadline. | csoc-states.model.json T7, T8; memory project-csoc-signing-deadline-decisions.md |
-| Not submitted > Pending > Accepted > Cancelled (31 January already passed) > Not compliant | Allowed but rare. The same applies to an accepted re-submission cancelled after the deadline. | ITERATION_1_REQUIREMENTS.html Req 24, BR 10; csoc-states.model.json T7, T8; memory project-csoc-signing-deadline-decisions.md |
+| Not submitted &gt; Not compliant (31 January passes) | Never submitted. For a scheme, Reg 43 shows No data until the deadline, then Not compliant for that year. | Reg 41(2); Reg 56; csoc-states.model.json R16 |
+| Not submitted &gt; Pending &gt; Accepted | Simplest path, met or not met. It rests at Accepted. A decision after 31 January is an Assumption. | ITERATION_1_REQUIREMENTS.html Req 16; csoc-states.model.json T1, T2 |
+| Not submitted &gt; Pending &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Not compliant (31 January passes) |  | ITERATION_1_REQUIREMENTS.html BR 7; csoc-states.model.json T8; memory project-csoc-signing-deadline-decisions.md |
+| Not submitted &gt; Pending &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Pending (re-submission) &gt; Accepted (re-submission) |  | ITERATION_1_REQUIREMENTS.html Req 17, BR 7; csoc-states.model.json T5 |
+| Not submitted &gt; Pending &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Pending (re-submission) &gt; Cancelled (re-submission) &gt; [repeats or Not compliant after 31 January] | Loop shown once. It can repeat any number of times before 31 January, with one Cancelled tab row per cancellation. A cancellation after 31 January ends at Not compliant. | ITERATION_1_REQUIREMENTS.html Req 19, Req 22; csoc-states.model.json R15 |
+| Not submitted &gt; Pending &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Pending (re-submission) &gt; Accepted (re-submission) &gt; Cancelled (re-submission) &gt; [repeats or Not compliant after 31 January] | A re-submission that was accepted can still be cancelled. | ITERATION_1_REQUIREMENTS.html Req 24; app/data/certificates.json orgId 100167 (Cancelled, Accepted, Cancelled, now Pending) |
+| Not submitted &gt; Pending &gt; Accepted &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Not compliant (31 January passes) |  | ITERATION_1_REQUIREMENTS.html Req 24; csoc-states.model.json T4, T8; memory project-csoc-signing-deadline-decisions.md |
+| Not submitted &gt; Pending &gt; Accepted &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Pending (re-submission) &gt; Accepted (re-submission) |  | ITERATION_1_REQUIREMENTS.html Req 17, Req 24, BR 7 |
+| Not submitted &gt; Pending &gt; Accepted &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Pending (re-submission) &gt; Cancelled (re-submission) &gt; [repeats or Not compliant after 31 January] | The loop repeats until 31 January. | ITERATION_1_REQUIREMENTS.html Req 22, Req 24 |
+| Not submitted &gt; Pending &gt; Accepted &gt; Cancelled &gt; Not submitted (re-submission due) &gt; Pending (re-submission) &gt; Accepted (re-submission) &gt; Cancelled (re-submission) &gt; [repeats or Not compliant after 31 January] |  | ITERATION_1_REQUIREMENTS.html Req 24; app/data/certificates.json orgId 100167 |
+| Not submitted &gt; Pending (still pending at 31 January) &gt; Cancelled (31 January already passed) &gt; Not compliant | Allowed but rare. No re-submission is possible after the deadline. The same applies to a pending re-submission cancelled after the deadline. | csoc-states.model.json T7, T8; memory project-csoc-signing-deadline-decisions.md |
+| Not submitted &gt; Pending &gt; Accepted &gt; Cancelled (31 January already passed) &gt; Not compliant | Allowed but rare. The same applies to an accepted re-submission cancelled after the deadline. | ITERATION_1_REQUIREMENTS.html Req 24, BR 10; csoc-states.model.json T7, T8; memory project-csoc-signing-deadline-decisions.md |
 
 ### Statuses
 
