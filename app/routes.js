@@ -1007,15 +1007,19 @@ function buildDocsIndex () {
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
     sections: DOCS_SECTIONS.map(function (s) {
-      const docs = s.key.map(byName).filter(Boolean).concat(
+      const keyDocs = s.key.map(byName).filter(Boolean);
+      const docs = keyDocs.concat(
         live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst));
+      const moreDocs = docs.slice(keyDocs.length);
       return {
         slug: s.slug,
         title: s.title,
         description: s.description,
         docs: docs,
-        keyDocs: s.key.map(byName).filter(Boolean),
-        groups: s.groups ? groupDocs(s.groups, docs) : null
+        keyDocs: keyDocs,
+        // What "Show all" opens: the docs not already on the card
+        moreDocs: moreDocs,
+        groups: s.groups ? groupDocs(s.groups, moreDocs) : null
       };
     }).filter(function (s) { return s.docs.length; }),
     archive: all.filter(function (d) { return d.archived; }).sort(newestFirst)

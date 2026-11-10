@@ -31,15 +31,14 @@
       {% endmacro %}
 
       {# One card per section, all in view: the key docs as links, then
-         "Show all" opens every doc in the section as links, and the key docs
-         list hides while it is open so no link shows twice. /docs#<slug> lands on the
+         "Show all" opens the section's other docs, below them. /docs#<slug> lands on the
          card; breadcrumbs and ?topic= use it. #}
-      {% macro card(slug, title, description, docs, keyDocs, groups) %}
+      {% macro card(slug, title, description, keyDocs, moreDocs, groups) %}
         <section class="app-docs-card" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
           <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
           {% if description %}<p class="govuk-body-s">{{ description }}</p>{% endif %}
           {% if keyDocs.length %}{{ docLinks(keyDocs) }}{% endif %}
-          {% if docs.length > keyDocs.length %}
+          {% if moreDocs.length %}
             {% set allDocs %}
               {% if groups %}
                 {% for group in groups %}
@@ -47,7 +46,7 @@
                   {{ docLinks(group.docs) }}
                 {% endfor %}
               {% else %}
-                {{ docLinks(docs) }}
+                {{ docLinks(moreDocs) }}
               {% endif %}
             {% endset %}
             {{ govukDetails({
@@ -61,10 +60,10 @@
 
       <div class="app-docs-cards">
         {% for section in sections %}
-          {{ card(section.slug, section.title, section.description, section.docs, section.keyDocs, section.groups) }}
+          {{ card(section.slug, section.title, section.description, section.keyDocs, section.moreDocs, section.groups) }}
         {% endfor %}
         {% if archive.length %}
-          {{ card("archive", "Archive", null, archive, []) }}
+          {{ card("archive", "Archive", null, [], archive) }}
         {% endif %}
       </div>
 

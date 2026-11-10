@@ -747,8 +747,7 @@
 }
 
 // Notes and thinking index: one card per section, two columns from tablet.
-// "Show all" opens the section's docs as links; while it is open the key docs
-// list above it hides, so no link shows twice. The card look follows app-card (_v4.scss), but these hold
+// "Show all" opens the section's other docs as links. The card look follows app-card (_v4.scss), but these hold
 // several links, so the whole card is not a link.
 .app-docs-cards {
   display: grid;
@@ -761,9 +760,6 @@
   }
 }
 
-.app-docs-card:has(> .govuk-details[open]) > .app-docs-card__links {
-  display: none;
-}
 
 .app-docs-card__links > li {
   margin-bottom: govuk-spacing(3);
