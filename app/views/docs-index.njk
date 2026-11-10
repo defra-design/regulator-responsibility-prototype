@@ -41,41 +41,46 @@
         }) }}
       {% endmacro %}
 
-      {% macro panel(title, description, docs, groups) %}
-        <h2 class="govuk-heading-m">{{ title }}</h2>
-        {% if description %}<p class="govuk-body-s govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
-        {% if groups %}
-          {% for group in groups %}
-            <h3 class="govuk-heading-s{{ ' govuk-!-margin-top-7' if not loop.first }}">{{ group.title }}</h3>
-            {{ docTable(group.title, group.docs) }}
-          {% endfor %}
-        {% else %}
-          {{ docTable(title, docs) }}
-        {% endif %}
+      {# One card per section, all in view: the key docs as links, then
+         "Show all" opens the section's full table. /docs#<slug> lands on the
+         card; breadcrumbs and ?topic= use it. #}
+      {% macro card(slug, title, description, docs, keyDocs, groups) %}
+        <section class="app-docs-card" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
+          <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
+          {% if description %}<p class="govuk-body-s govuk-!-width-two-thirds">{{ description }}</p>{% endif %}
+          {% if keyDocs.length %}
+            <ul class="govuk-list govuk-body-s">
+              {% for doc in keyDocs %}
+                <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if docs.length > keyDocs.length %}
+            {% set allDocs %}
+              {% if groups %}
+                {% for group in groups %}
+                  <h3 class="govuk-heading-s{{ ' govuk-!-margin-top-7' if not loop.first }}">{{ group.title }}</h3>
+                  {{ docTable(group.title, group.docs) }}
+                {% endfor %}
+              {% else %}
+                {{ docTable(title, docs) }}
+              {% endif %}
+            {% endset %}
+            {{ govukDetails({
+              summaryText: "Show all",
+              html: allDocs,
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
+          {% endif %}
+        </section>
       {% endmacro %}
 
-      {# One tab per section, every doc in view. The tab row scrolls sideways
-         (app-docs-tabs in _docs.scss) so it never wraps however many sections
-         there are. /docs#<slug> opens a tab; breadcrumbs and ?topic= use it. #}
-      {% set tabItems = [] %}
       {% for section in sections %}
-        {% set tabItems = (tabItems.push({
-          label: section.title,
-          id: section.slug,
-          panel: { html: panel(section.title, section.description, section.docs, section.groups) }
-        }), tabItems) %}
+        {{ card(section.slug, section.title, section.description, section.docs, section.keyDocs, section.groups) }}
       {% endfor %}
       {% if archive.length %}
-        {% set tabItems = (tabItems.push({
-          label: "Archive",
-          id: "archive",
-          panel: { html: panel("Archive", null, archive) }
-        }), tabItems) %}
+        {{ card("archive", "Archive", null, archive, []) }}
       {% endif %}
-      {{ govukTabs({
-        classes: "app-docs-tabs govuk-!-margin-bottom-9",
-        items: tabItems
-      }) }}
 
       {{ govukButton({
         text: "Back to prototype",
@@ -84,9 +89,4 @@
       }) }}
     </div>
   </div>
-{% endblock %}
-
-{% block bodyEnd %}
-  {{ super() }}
-  <script src="/public/javascripts/docs-tabs.js"></script>
 {% endblock %}

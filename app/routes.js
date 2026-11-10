@@ -1014,6 +1014,7 @@ function buildDocsIndex () {
         title: s.title,
         description: s.description,
         docs: docs,
+        keyDocs: s.key.map(byName).filter(Boolean),
         groups: s.groups ? groupDocs(s.groups, docs) : null
       };
     }).filter(function (s) { return s.docs.length; }),
