@@ -2,15 +2,15 @@
 /*
  * Rebuild the CoC allocation sitemap — one page, one map per persona (admin
  * user, basic user):
- *   /docs/certificates-of-compliance/audits/allocation-sitemap
+ *   /docs/certificates-of-compliance/audits/allocation-sitemap-csoc
  *
  * Re-run this whenever the allocation journey's content or layout changes so
  * the sitemap stays current. The page is drawn from its model,
- * app/docs/certificates-of-compliance/audits/allocation-sitemap.sitemap.json:
+ * app/docs/certificates-of-compliance/audits/allocation-sitemap-csoc.sitemap.json:
  * this captures the user flows the model lists in "captures" (the allocation
  * user flows, plus the extra screens no flow reaches) with the userflow-diagram
  * skill, then builds the page with the sitemap-diagram skill. Screenshots are
- * written to app/assets/images/docs/allocation-sitemap/.
+ * written to app/assets/images/docs/allocation-sitemap-csoc/.
  *
  * Requires: npm run dev (server at http://localhost:3000) + playwright installed.
  * Usage:
@@ -24,7 +24,7 @@ const { execFileSync } = require('child_process')
 
 const ROOT = path.join(__dirname, '..')
 const SKILLS = path.join(ROOT, '.claude', 'skills')
-const MODEL = path.join(ROOT, 'app/docs/certificates-of-compliance/audits/allocation-sitemap.sitemap.json')
+const MODEL = path.join(ROOT, 'app/docs/certificates-of-compliance/audits/allocation-sitemap-csoc.sitemap.json')
 const DOC = MODEL.replace(/\.sitemap\.json$/, '.html')
 
 function run (script, args, env) {

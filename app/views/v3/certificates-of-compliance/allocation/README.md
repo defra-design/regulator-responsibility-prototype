@@ -6,7 +6,7 @@
 - `/v3/certificates-of-compliance/allocation/admin-user/certificates` — uses the allocation-first panel (To allocate / In progress, scoped to pending, plus the basic user active-caseload table with a per-row "Assign" quick-allocate link → `admin-user/assign-count`).
 - `/v3/certificates-of-compliance/allocation/basic-user/certificates`
 - `/v3/certificates-of-compliance/allocation/self-organising/certificates` — devolved-regulator small team, no admin user.
-- `/v3/certificates-of-compliance/allocation/admin-user/certificates-hybrid-panel` — same list with the earlier two-panel hybrid variant, kept viewable for comparison. See [design options](/docs/certificates-of-compliance/design-options/allocation-panel-design-options).
+- `/v3/certificates-of-compliance/allocation/admin-user/certificates-hybrid-panel` — same list with the earlier two-panel hybrid variant, kept viewable for comparison. See [design options](/docs/certificates-of-compliance/design-options/allocation-design-options-admin-user-panel).
 
 **Route file:** `app/routes/v3/allocation.js`
 

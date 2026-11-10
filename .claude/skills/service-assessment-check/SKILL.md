@@ -102,7 +102,7 @@ Work through each point's **Check** list in the reference.
 | User needs | `app/docs/caseworking/research/_user-needs.json`, `/docs/caseworking/research/regulator-user-needs` |
 | Pain points | `app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html` (primary research only) |
 | Journeys and channels | `app/docs/shared/overview/regulator-process-map.html`, `app/docs/shared/overview/grey-it-process-flow.html`, `app/docs/cdp-across-journeys/flows/regulator-journeys.html` |
-| Build readiness and gaps | `app/docs/*/audits/*-build-readiness.html`, `*-scenarios-and-gaps.html` |
+| Build readiness and gaps | `app/docs/*/audits/*build-readiness*.html`, `*scenarios-and-gaps*.html`, `*prototype-gaps*.html` |
 | Iteration | `app/data/changes/`, `app/data/milestones.json`, `app/views/{version}/VERSION.md` |
 | Roles and access | `app/docs/shared/guidance/rpd_roles.md` |
 | AI and automation | `app/docs/shared/guidance/ai-playbook.md` |
@@ -167,7 +167,7 @@ Here: copy `app/docs/_template.html` to
 `/docs/<topic>/audits/<section>-service-standard-readiness`. List it under its
 section in `DOCS_SECTIONS` in `app/routes.js` (in `docs`, never `key`). Follow
 the docs house style and the report shape of
-`app/docs/certificates-of-compliance/audits/v4-csoc-allocation-build-readiness.html`.
+`app/docs/certificates-of-compliance/audits/allocation-build-readiness-csoc.html`.
 Use `.status--good`, `--warn` and `--bad` for the ratings, and a grey one for
 Cannot assess from here.
 <!-- /repo-only -->

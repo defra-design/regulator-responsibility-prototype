@@ -811,19 +811,19 @@ const DOCS_SECTIONS = [
     slug: 'allocation',
     title: 'Allocation',
     description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
-    key: ['allocation-roles-and-requirements', 'allocation', 'allocation-panel-design-options'],
+    key: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-design-options-admin-user-panel'],
     docs: [
-      'allocation-sitemap',
-      'v4-csoc-allocation-scenarios-and-gaps',
-      'v4-csoc-allocation-build-readiness',
-      'v4-allocation-lists-scenarios-and-gaps',
-      'v4-allocation-lists-build-readiness'
+      'allocation-sitemap-csoc',
+      'allocation-prototype-gaps-csoc',
+      'allocation-build-readiness-csoc',
+      'allocation-prototype-gaps-registration-packaging-approved-people',
+      'allocation-build-readiness-registration-packaging-approved-people'
     ],
     // Optional sub-sections, each a heading and its own table, in this order.
     // A section doc in no group falls to the last group.
     groups: [
-      { title: 'CSoC', docs: ['allocation', 'allocation-sitemap', 'v4-csoc-allocation-scenarios-and-gaps', 'v4-csoc-allocation-build-readiness'] },
-      { title: 'General', docs: ['allocation-roles-and-requirements', 'allocation-panel-design-options', 'v4-allocation-lists-scenarios-and-gaps', 'v4-allocation-lists-build-readiness'] }
+      { title: 'CSoC', docs: ['allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'allocation-build-readiness-csoc'] },
+      { title: 'General', docs: ['allocation-roles-and-requirements', 'allocation-design-options-admin-user-panel', 'allocation-prototype-gaps-registration-packaging-approved-people', 'allocation-build-readiness-registration-packaging-approved-people'] }
     ]
   },
   {
@@ -862,8 +862,16 @@ const DOCS_RENAMED = {
   'regulator-checklist-small-direct-registrants': 'regulator-checklist-direct-registrants#small-direct-registrants',
   'csoc-list-sorting': 'ITERATION_1_REQUIREMENTS#list-sorting',
   'direct-registrants-workflow': 'problem-statement-supporting-regulators#direct-registrants-capability-map',
-  'admin-user-allocation-sitemap': 'allocation-sitemap#admin-user',
-  'basic-user-allocation-sitemap': 'allocation-sitemap#basic-user'
+  'admin-user-allocation-sitemap': 'allocation-sitemap-csoc#admin-user',
+  'basic-user-allocation-sitemap': 'allocation-sitemap-csoc#basic-user',
+  // Renamed to match their titles on 10 Nov 2026
+  'allocation': 'allocation-user-flows-csoc',
+  'allocation-sitemap': 'allocation-sitemap-csoc',
+  'v4-csoc-allocation-build-readiness': 'allocation-build-readiness-csoc',
+  'v4-csoc-allocation-scenarios-and-gaps': 'allocation-prototype-gaps-csoc',
+  'v4-allocation-lists-build-readiness': 'allocation-build-readiness-registration-packaging-approved-people',
+  'v4-allocation-lists-scenarios-and-gaps': 'allocation-prototype-gaps-registration-packaging-approved-people',
+  'allocation-panel-design-options': 'allocation-design-options-admin-user-panel'
 };
 
 // doc filename -> section slug, for docs a section claims by name.

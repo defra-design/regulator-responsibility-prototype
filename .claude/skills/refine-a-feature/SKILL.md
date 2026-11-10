@@ -68,7 +68,7 @@ scenarios already tested.
 | Pain points | `app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html` |
 | Regulations and guidance | `app/docs/shared/guidance/` |
 | Domain rules | CLAUDE.md, and CLAUDE-REFERENCE.md "Domain rules" |
-| Tested scenarios | `app/docs/*/audits/_*-scenarios.json`, `*-scenarios-and-gaps.html` |
+| Tested scenarios | `app/docs/*/audits/_*-scenarios.json`, `*scenarios-and-gaps*.html`, `*prototype-gaps*.html` |
 | Requirements and decisions | `app/docs/*/requirements/`, memory, `briefs/`, `app/data/changes/` |
 <!-- /repo-only -->
 
