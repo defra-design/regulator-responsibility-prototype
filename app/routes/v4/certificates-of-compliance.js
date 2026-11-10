@@ -949,18 +949,8 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
       displayStatusClass: 'govuk-tag--yellow',
       allocatedToName: row.by,
       // A cancelled submission's date carries no time.
-      dateSortKey: row.submittedDateIso || '',
-      // The admin user's cancellation columns. Only the latest cancellation
-      // carries the re-submission's status; an earlier one was replaced by a
-      // submission that was itself cancelled, as the Cancelled panel shows.
-      cancelledDate: row.date,
-      cancelledDateIso: row.dateIso,
-      cancelReason: row.reason,
-      resubmissionStatus: row.isLatestCancellation ? row.replacedByStatus : 'Cancelled',
-      resubmissionStatusClass: row.isLatestCancellation ? row.replacedByClass : 'govuk-tag--yellow',
-      // Not submitted first, then Pending, Accepted, then the superseded rows.
-      resubmissionSortKey: !row.isLatestCancellation ? '4' : row.replacedByStatus === 'Not submitted' ? '1' : row.replacedByStatus === 'Pending' ? '2' : '3'
-    })
+      dateSortKey: row.submittedDateIso || ''
+    }, cancellationFields(row))
   })).map(function (row) {
     return Object.assign(row, { displayStatusSortKey: row.displayStatus + '-' + row.dateSortKey })
   }).sort(byKeyThenName('dateSortKey', true))
@@ -1272,6 +1262,22 @@ function spawnNotSubmittedFor (cert) {
 // ============================================
 // HELPER: Derive submission display status (used by search-results table)
 // ============================================
+
+// The cancellation columns on Completed, from one buildCancellationRows row.
+// Only the latest cancellation carries the re-submission's status; an earlier
+// one was replaced by a submission that was itself cancelled, as the Cancelled
+// panel shows.
+function cancellationFields (row) {
+  return {
+    cancelledDate: row.date,
+    cancelledDateIso: row.dateIso,
+    cancelReason: row.reason,
+    resubmissionStatus: row.isLatestCancellation ? row.replacedByStatus : 'Cancelled',
+    resubmissionStatusClass: row.isLatestCancellation ? row.replacedByClass : 'govuk-tag--yellow',
+    // Not submitted first, then Pending, Accepted, then the superseded rows.
+    resubmissionSortKey: !row.isLatestCancellation ? '4' : row.replacedByStatus === 'Not submitted' ? '1' : row.replacedByStatus === 'Pending' ? '2' : '3'
+  }
+}
 
 function deriveDisplayStatus (cert) {
   if (cert.reviewStatus === 'Cancelled') {
@@ -1820,11 +1826,15 @@ function registerM3AllocationRoutes (router) {
     }).forEach(function (cert) {
       var d = deriveDisplayStatus(cert)
       var at = cert.submittedAt
+      // A cancelled row is this person's latest cancellation of the cert.
+      var latestCancellation = cert.reviewStatus === 'Cancelled' && cocUtils.buildCancellationRows([cert], function (c) {
+        return submissionUrlsFor(c, journeyBaseFor('basic-user'))
+      }).data.filter(function (row) { return row.isLatestCancellation })[0]
       mineCompleted.push(Object.assign({}, cert, d, {
         allocatedToName: cert.reviewedBy || cert.allocatedToName,
         displayStatusSortKey: (STATUS_SORT_ORDER[d.displayStatus] || 9) + '-' + (at || 'zzzz'),
         dateSortKey: at || '9999-99-99'
-      }))
+      }, latestCancellation ? cancellationFields(latestCancellation) : {}))
     })
     mineActive.sort(byKeyThenName('dateSortKey'))
     mineCompleted.sort(byKeyThenName('dateSortKey', true))
@@ -1850,7 +1860,7 @@ function registerM3AllocationRoutes (router) {
     var search = buildSearchVars(req, mineForSearch, journeyBaseFor('basic-user'), true)
 
     var listLocals = listView.buildListLocals(WF, data, {
-      columns: WF.columnsFor(producerType, { obligations: true }),
+      columns: WF.columnsFor(producerType, { obligations: true, cancellations: true }),
       searchColumns: WF.searchColumnsFor(producerType, { obligations: true }),
       tabSpecs: WF.ownWorkTabs,
       subNavValue: producerType,

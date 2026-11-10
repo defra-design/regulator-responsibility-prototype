@@ -124,3 +124,4 @@ Every piece of wording is reused. Nothing new is written.
   - S12: the Download report is unchanged.
   - S13: Unassigned, Assigned to me and Assigned to team have none of the new columns.
 - Commit: this one.
+- Follow-up, 10 Nov 2026: at the user's request, the basic user's Completed tab gets the same three columns. That supersedes S11. Their rows show their own latest cancellation of each certificate. Snapshot compare: only 3 basic user pages changed. `npm test` and the copy check pass.
