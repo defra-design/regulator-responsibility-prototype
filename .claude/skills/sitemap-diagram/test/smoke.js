@@ -122,4 +122,5 @@ function check (ok, what) {
   check(errors.length === 0, 'no errors in the browser' + (errors.length ? ': ' + errors.join(', ') : ''))
   await browser.close()
   fs.rmSync(shots, { recursive: true, force: true })
+  fs.rmSync(path.join(KIT, 'app/assets/images/docs/smoke-sitemap'), { recursive: true, force: true })
 })().catch(function (err) { console.error(err); process.exit(1) })

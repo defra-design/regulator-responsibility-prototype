@@ -131,6 +131,7 @@ function check (ok, what) {
   check(errors.length === 0, 'no errors in the browser' + (errors.length ? ': ' + errors.join(', ') : ''))
   await browser.close()
   fs.rmSync(shots, { recursive: true, force: true })
+  fs.rmSync(path.join(KIT, 'app/assets/images/docs/smoke-test'), { recursive: true, force: true })
 
   // Record a flow by clicking through the journey, as a person would
   let refusedRecord = false

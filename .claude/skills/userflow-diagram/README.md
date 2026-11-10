@@ -88,6 +88,7 @@ in the header:
 | `baseUrl` | `http://localhost:3000` | Where your prototype runs |
 | `out` | `app/assets/flows/{slug}.html` | Where diagrams are saved |
 | `url` | `/public/flows/{slug}.html` | The address they're served at |
+| `images`, `imagesUrl` | `app/assets/images/docs/{slug}`, `/public/images/docs/{slug}` | Where screenshots are saved, and the address they're served at. Must include `{slug}` and stay inside your prototype. A rebuild deletes the screenshots in that folder the diagram no longer uses |
 | `serviceName` | `Userflow diagrams` | The name in the diagram page header |
 | `homeHref`, `homeLabel` | `/`, `Prototype` | Where the header, back and footer links go |
 | `hostedPrototype` | none | Only if your prototype is hosted online: its address, like `"https://my-prototype.example.com"`. A capture clicks buttons and submits forms, so by default it only runs against a prototype on your computer |

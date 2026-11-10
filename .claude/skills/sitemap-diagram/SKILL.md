@@ -220,6 +220,6 @@ userflow-diagram, whose SKILL.md documents the Mural clipboard format.
 - Every tile is written as a PNG file, downscaled to twice the tile width, to
   the `images` setting (default `app/assets/images/docs/<slug>/`, named by
   content so an unchanged screen keeps its file) and linked from the page —
-  never inlined. A rebuild removes the tiles the page no longer links.
+  never inlined. A rebuild deletes the tile files the page no longer links to.
 - Needs `playwright` in the project, loaded from there wherever the skill is
   installed. Run the script from the project root.

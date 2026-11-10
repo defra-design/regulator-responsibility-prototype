@@ -70,8 +70,25 @@ function safeHref (u) {
 // Write a screenshot into the doc's image folder, named by its content so an
 // unchanged screen keeps its file, and return the URL the page links it by.
 const IMAGE_NAME = /^[0-9a-f]{16}\.png$/
+// The doc's own image folder: it must name the doc, so one build never prunes
+// another doc's screenshots, and it must sit inside the project.
+function imageDir (flow) {
+  if (!/\{slug\}/.test(config.images)) throw new Error('The "images" setting must include {slug}, so each diagram has its own folder')
+  if (!/^\/(?!\/)/.test(config.imagesUrl)) throw new Error('The "imagesUrl" setting must be a path on the prototype, starting with a single /')
+  const dir = path.resolve(root, fill(config.images, flow))
+  let existing = dir
+  while (!fs.existsSync(existing)) existing = path.dirname(existing)
+  const rel = path.relative(fs.realpathSync(root), path.join(fs.realpathSync(existing), path.relative(existing, dir)))
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) throw new Error('The "images" setting must be a folder inside the project')
+  return dir
+}
+// Whether a link is one of this doc's own screenshot files
+function isOwnImage (flow, src) {
+  const prefix = fill(config.imagesUrl, flow) + '/'
+  return src.startsWith(prefix) && IMAGE_NAME.test(src.slice(prefix.length)) && fs.existsSync(path.join(imageDir(flow), src.slice(prefix.length)))
+}
 function saveImage (flow, buf) {
-  const dir = path.join(root, fill(config.images, flow))
+  const dir = imageDir(flow)
   const name = require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 16) + '.png'
   fs.mkdirSync(dir, { recursive: true })
   if (!fs.existsSync(path.join(dir, name))) fs.writeFileSync(path.join(dir, name), buf)
@@ -80,7 +97,7 @@ function saveImage (flow, buf) {
 // Remove the content-named screenshots the doc no longer links (other files
 // in the folder are left alone).
 function pruneImages (flow, html) {
-  const dir = path.join(root, fill(config.images, flow))
+  const dir = imageDir(flow)
   if (!fs.existsSync(dir)) return
   fs.readdirSync(dir).forEach(function (f) {
     if (IMAGE_NAME.test(f) && !html.includes('/' + f)) fs.unlinkSync(path.join(dir, f))
@@ -90,6 +107,7 @@ function pruneImages (flow, html) {
 module.exports = {
   saveImage: saveImage,
   pruneImages: pruneImages,
+  isOwnImage: isOwnImage,
   root: root,
   config: config,
   safeHref: safeHref,

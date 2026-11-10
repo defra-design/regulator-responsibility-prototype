@@ -62,11 +62,13 @@ Read the project's own conventions first (a `CLAUDE.md`, `README.md` or contribu
 - `spellcheck: false` on names, references, codes, emails
 
 ### 9. AI and automated output
-Only when a page shows the result of an automated check, flag, suggestion or AI-generated content (GDS AI Playbook<!-- repo-only -->, summary at `app/docs/shared/guidance/ai-playbook.md`<!-- /repo-only -->):
+Only when a page shows the result of an automated check, flag, suggestion or AI-generated content (GDS AI Playbook on GOV.UK<!-- repo-only -->, summary at `app/docs/shared/guidance/ai-playbook.md`<!-- /repo-only -->):
 - The page shows it is automated output, distinct from a person's judgement
 - It shows the reason and the data behind the output, so the user can check it
-- The human makes the decision: no automated output triggers a decision, send or cancel without a person confirming it first
+- The human makes the decision: automated output must not trigger a decision, a send or a cancellation until a person confirms it
 - The user can override or dismiss it
+
+Report a missing item as Important.
 
 ## Accuracy guardrails
 

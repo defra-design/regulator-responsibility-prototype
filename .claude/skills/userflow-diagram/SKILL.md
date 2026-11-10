@@ -36,6 +36,7 @@ from its root. Without one, the defaults suit any GOV.UK Prototype Kit:
 | `serviceName` | `Userflow diagrams` | Header of the diagram page |
 | `homeHref`, `homeLabel` | `/`, `Prototype` | Header, back and footer links |
 | `userflow` | none | `{ "bodyClass", "chrome" }`: a class for the page's `<body>`, and HTML to use in place of the page header, for a project whose own router adds one. The HTML is used as it is, so only use HTML you trust |
+| `images`, `imagesUrl` | `app/assets/images/docs/{slug}`, `/public/images/docs/{slug}` | Where screenshot files are written, and where the prototype serves them. A rebuild deletes the screenshot files in that folder the diagram no longer links to |
 | `mural` | built-in | `{ "owner", "muralId", "canvasLink" }` stamped on Mural pastes |
 
 Below, **`<out>`** and **`<url>`** mean those settings filled in for the flow,
@@ -140,7 +141,7 @@ Then branch:
 
 - **A scenario is one linear path** (happy path, error path, cancel path…).
   Branches in a journey = separate scenarios, one lane each.
-- **A lane is a task the user does, not a set of states.** Each step is the
+- **A lane follows the clicks a user makes, not a set of states.** Each step is the
   screen the user reaches by clicking or submitting on the step before it.
   Never fill a lane with the same page in different data states (pending,
   accepted, 0% met…) opened by URL: that is a gallery, not a flow, and those
@@ -163,9 +164,9 @@ manifest land in the project.
 
 ### 1. Agree the flow
 Start from the URL the user gave. Establish: which journey, which
-persona/context, and which scenarios (paths) to show. List the tasks a user
-does there and the routes between screens; one lane per task, until every
-route is covered. Read the relevant routes/templates to find real URLs and the
+persona/context, and which scenarios (paths) to show. List the routes between
+screens, then add one scenario (lane) per path until every route is
+covered. Read the relevant routes/templates to find real URLs and the
 selectors of the buttons that link the screens. If a page needs data (e.g.
 `?id=`), pull a valid id from the relevant list/data file first. Confirm
 scope with the user only if genuinely ambiguous.
@@ -400,8 +401,8 @@ Caveats:
 
 - **PNG export is client-side, zero-dependency**: the inline SVG is serialised
   and rasterised at up to 4× onto a canvas. Each screenshot file is read into
-  a data URI first (an SVG drawn as an image can't load files); they are
-  same-origin, so the canvas never taints. Don't add html2canvas or CDN scripts. The export
+  a data URI first, because an SVG drawn as an image can't load files. The
+  files are same-origin, so the canvas never taints. Don't add html2canvas or CDN scripts. The export
   automatically lowers its scale when a diagram would exceed the browser's
   ~32k px canvas side limit, so downloads degrade gracefully instead of
   failing — but split very long flows into more scenarios anyway for

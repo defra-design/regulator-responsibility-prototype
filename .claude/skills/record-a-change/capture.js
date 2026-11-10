@@ -242,7 +242,9 @@ function timeTravel (commit) {
           shot = await load()
           if (shot.status === 200 && shot.html !== now.html) {
             if (!settleAt) settleAt = Date.now() + 5000
-            if (prev === shot.html && Date.now() > settleAt) break
+            // a page that changes on every load (a token or a time) never
+            // settles, so take it 5 seconds after the settle time anyway
+            if (Date.now() > settleAt && (prev === shot.html || Date.now() > settleAt + 5000)) break
             prev = shot.html
           }
           await shot.context.close()

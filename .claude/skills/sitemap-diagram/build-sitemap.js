@@ -305,7 +305,7 @@ function tileNode (n, g, images, isIndex, view) {
   const titleClass = 'sm-title' + (outcome ? ' sm-title--good' : '')
   parts.push('<text x="' + n.x + '" y="' + r1(n.y + 16) + '" class="' + titleClass + '">' + esc(n.title) + '</text>')
   if (img) {
-    parts.push('<image x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + img.h + '" preserveAspectRatio="none" data-node="' + n.uid + '" href="' + img.src + '"/>')
+    parts.push('<image x="' + n.x + '" y="' + r1(tileY) + '" width="' + n.w + '" height="' + img.h + '" preserveAspectRatio="none" data-node="' + n.uid + '" href="' + esc(img.src) + '"/>')
     if (img.cropped) {
       parts.push('<rect x="' + n.x + '" y="' + r1(tileY + img.h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"/>')
     }
@@ -429,7 +429,7 @@ async function buildImages (have) {
         img.src = args.src
       })
     }, { src: src, cropRatio: CROP_H / 1280, outW: g.nodeW * 2 })
-    images[key] = { src: project.saveImage(model, Buffer.from(r.dataUri.split(',')[1], 'base64')), h: Math.round(r.cropH * (g.nodeW / r.natW)), cropped: r.natH > r.cropH }
+    images[key] = { src: project.saveImage(DOC, Buffer.from(r.dataUri.split(',')[1], 'base64')), h: Math.round(r.cropH * (g.nodeW / r.natW)), cropped: r.natH > r.cropH }
   }
   await browser.close()
   return images
@@ -515,7 +515,9 @@ function reuseImages () {
       if (!m) { console.warn('  ! no tile in ' + path.basename(REUSE_HTML) + ' for "' + key + '"'); return }
       const h = Number(m[1])
       // a doc built before screenshots were files carries them as data URIs
-      const src = /^data:/.test(m[2]) ? project.saveImage(model, Buffer.from(m[2].split(',')[1], 'base64')) : m[2]
+      const src = /^data:/.test(m[2]) ? project.saveImage(DOC, Buffer.from(m[2].split(',')[1], 'base64')) : m[2]
+      // only this map's own screenshot files, never a link to somewhere else
+      if (!/^data:/.test(m[2]) && !project.isOwnImage(DOC, src)) { console.warn('  ! tile for "' + key + '" is not one of this map\'s screenshots: taking it again'); return }
       images[key] = { src: src, h: h, cropped: svg.indexOf('y="' + r1(tileY + h - 28) + '" width="' + n.w + '" height="28" fill="url(#fade)"') >= 0 }
     })
   })

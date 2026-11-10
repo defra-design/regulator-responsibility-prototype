@@ -96,7 +96,8 @@ function cleanUp () {
 
   sleep(2000) // let the kit pick up the new page
   let page = await load('/states/licence-applications', /Licence application states/)
-  check(page.status === 200 && /Licence application states/.test(page.body), 'the kit serves the page at /states/licence-applications')
+  check(page.status === 200 && /Licence application states/.test(page.body), 'the kit serves the page at /states/licence-applications' +
+    (page.status === 200 && /Licence application states/.test(page.body) ? '' : ' (got ' + page.status + ': ' + String(page.text || '').slice(0, 200).replace(/\s+/g, ' ') + ')'))
   check(/Answered/.test(page.body) && /Blocked/.test(page.body) && /Team decision/.test(page.body), 'the page shows answered questions, blocked scenarios and sources')
 
   // Break a rule, with template tags in the data

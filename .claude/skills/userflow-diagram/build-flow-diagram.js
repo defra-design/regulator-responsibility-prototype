@@ -180,7 +180,7 @@ function buildScenarioSvg (scenario, sIndex) {
     parts.push('<clipPath id="' + clipId + '"><rect x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + st._tileH + '"/></clipPath>')
     const href = st.capturedUrl || st.url
     if (href) parts.push('<a href="' + esc(project.safeHref(href)) + '" target="_blank" rel="noopener">')
-    parts.push('<image x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + ((st.shotH || st.pageH) * st._scale) + '" clip-path="url(#' + clipId + ')" preserveAspectRatio="xMidYMin meet" href="' + imageUrl(st.image) + '"/>')
+    parts.push('<image x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + ((st.shotH || st.pageH) * st._scale) + '" clip-path="url(#' + clipId + ')" preserveAspectRatio="xMidYMin meet" href="' + esc(imageUrl(st.image)) + '"/>')
     if (href) parts.push('</a>')
     parts.push('<rect x="' + x + '" y="' + tileTop + '" width="' + TILE_W + '" height="' + st._tileH + '" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>')
     if (st._cropH < st.pageH) {
