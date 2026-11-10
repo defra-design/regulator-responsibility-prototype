@@ -86,7 +86,16 @@ const PACKAGES = [
   {
     plugin: 'start-a-prototype',
     skills: [
-      { name: 'start-a-prototype', files: [], dirs: ['templates', 'test'] }
+      // The review agents are copied into the new prototype from templates/agents/,
+      // packaged from .claude/agents/ so there's one copy to keep up to date
+      {
+        name: 'start-a-prototype',
+        files: [],
+        dirs: ['templates', 'test'],
+        extra: ['design-reviewer', 'content-designer', 'front-end-engineer', 'route-checker'].map(function (a) {
+          return ['.claude/agents/' + a + '.md', 'templates/agents/' + a + '.md']
+        })
+      }
     ]
   },
   {

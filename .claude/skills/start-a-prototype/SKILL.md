@@ -3,8 +3,9 @@ name: start-a-prototype
 description: >
   For GOV.UK Prototype Kit prototypes only. Set up a new GOV.UK Prototype Kit
   prototype for someone who does not code: check the computer is ready,
-  create the kit, add a CLAUDE.md that keeps Claude to GOV.UK Design System
-  components, start it in a preview, save versions so any change can be
+  create the kit, ask about the project and its users, add a CLAUDE.md that
+  keeps Claude to GOV.UK Design System components and review agents that
+  check each change, start it in a preview, save versions so any change can be
   undone, check Figma is connected, and build a first clickable journey from
   a sentence or a Figma frame. Use when the user says "start a prototype",
   "set up a prototype", "new prototype", "create a GOV.UK prototype", "I want
@@ -25,7 +26,8 @@ Run these checks before anything else.
 
 1. **Is there a prototype here already?** If the folder Claude is working in
    has a `package.json` that lists `govuk-prototype-kit`, a prototype exists.
-   Skip to step 3 and only add what is missing.
+   If its `CLAUDE.md` has no "About this prototype" section, ask the
+   questions in step 2. Then skip to step 4 and only add what is missing.
 2. **Node.js 22 or later.** Run `node --version`. The kit needs Node.js 22
    or later. If Node.js is missing or older, stop and tell the person:
    - download the "LTS" installer (the version recommended for most
@@ -38,7 +40,7 @@ Run these checks before anything else.
 3. **Git.** Run `git --version`. If it's missing, tell them: "I can build
    the prototype, but I cannot save versions, so 'undo that' will not work.
    Install Git from https://git-scm.com to get it." On a Mac, running `git`
-   offers to install it. Then carry on, and skip step 5.
+   offers to install it. Then carry on, and skip step 6.
 
 ## 1. Ask what they're making
 
@@ -54,7 +56,29 @@ hyphens from the start and end. If that leaves nothing, use `prototype`. If
 a folder with that name exists, add `-2`, `-3` and so on until the name is
 free. Never put the service name itself in a command.
 
-## 2. Create the prototype
+## 2. Ask about the project
+
+Tell them a few answers help Claude build the right thing, and that they can
+skip any question and add it later. The answers are saved in the prototype
+and may be shared online, so they shouldn't include anything confidential or
+not yet public. Ask in one message:
+
+- Who will use the service, and what do they need to do?
+- What problem is the prototype for, and what decision should it help
+  your team make?
+- What phase is it in, such as discovery, alpha or beta?
+- Are there rules to follow, such as a department design system,
+  legislation, or wording that can't change?
+- Where do the research and requirements live? A link, a file name or a
+  short description such as "the team's research folder". Don't paste in
+  research notes, quotes or anything about real people.
+
+Keep the answers for step 4. Use their words and don't add to them. Save
+links without anything after a `?` or `#`. If an answer includes real
+people's names or contact details, research notes, or anything confidential,
+leave that part out and tell them why.
+
+## 3. Create the prototype
 
 From the folder Claude is working in, run:
 
@@ -74,7 +98,7 @@ If it fails, read the error and explain it. Common causes:
 Then set the service name. In `<folder-name>/app/config.json`, set
 `serviceName` to the name the person gave, exactly as they typed it.
 
-## 3. Add the files that help Claude
+## 4. Add the files that help Claude
 
 Copy these from this skill's `templates/` folder. Never overwrite a file
 that already exists.
@@ -83,6 +107,14 @@ that already exists.
 |---|---|---|
 | `templates/CLAUDE.md` | `<folder-name>/CLAUDE.md` | Rules Claude reads every time: use GOV.UK components, explain in plain English, save versions, made-up data only |
 | `templates/launch.json` | `<folder-name>/.claude/launch.json` | Lets the Claude desktop app start and preview the prototype |
+| `templates/agents/*.md` | `<folder-name>/.claude/agents/` | Review agents Claude runs after a change: `design-reviewer`, `content-designer`, `front-end-engineer` and `route-checker` |
+
+Then fill in the "About this prototype" section of `<folder-name>/CLAUDE.md`
+with the answers from step 2. Replace each placeholder with the answer. For
+a question they skipped, leave the placeholder. If `CLAUDE.md` already
+exists, add the "About this prototype" section from the template to the end
+of it. Add the "Checks" section too, if it's missing. Don't replace the
+file.
 
 The desktop app only finds `launch.json` in the folder the session was
 opened on. If that's the parent folder, also write
@@ -90,7 +122,7 @@ opened on. If that's the parent folder, also write
 configuration, so the preview works in this session. If that file already
 exists, add a new configuration named after the folder. Don't replace it.
 
-## 4. Start it and show it
+## 5. Start it and show it
 
 - **Claude desktop app:** start the `prototype` server from `launch.json`
   and open it in the Browser pane.
@@ -103,10 +135,11 @@ terminal, set `PORT` to a free port.
 
 Check the home page loads and shows the service name before moving on.
 
-## 5. Save a version
+## 6. Save a version
 
 In a prototype that already existed, run `git status` first. Save only the
-files you added: `git add CLAUDE.md .claude/launch.json`. If other changes
+files you added: `git add CLAUDE.md .claude/launch.json` and each agent
+file you added, such as `.claude/agents/design-reviewer.md`. If other changes
 are waiting, they may be someone else's work, so ask before saving them.
 
 In a new prototype, save the setup as a version in `<folder-name>`:
@@ -124,7 +157,7 @@ their name or email.
 Tell them: "I'll save a version after every change that works. If you don't
 like a change, say 'undo that' and I'll go back to the last version."
 
-## 6. Check Figma is connected
+## 7. Check Figma is connected
 
 This step is optional. Ask if they'll be working from Figma designs. If not,
 skip it.
@@ -148,7 +181,7 @@ number of requests each month. If Figma says no, a missing Dev or Full seat
 is the likely cause.
 Their Figma admin can change it.
 
-## 7. Build the first journey
+## 8. Build the first journey
 
 Build what the person described in step 1, from their sentence or a Figma
 frame link. Follow `<folder-name>/CLAUDE.md`. Keep the first journey to
@@ -173,9 +206,10 @@ frame link. Follow `<folder-name>/CLAUDE.md`. Keep the first journey to
   numbers, use made-up ones instead and say so.
 
 Open each page in the preview to check it works, and click through the
-journey. Then save a version.
+journey. Run the review agents as the "Checks" section of `CLAUDE.md` says.
+Then save a version.
 
-## 8. Show them how to carry on
+## 9. Show them how to carry on
 
 Finish with a short message:
 
@@ -185,6 +219,8 @@ Finish with a short message:
   prototype"
 - next time, open the `<folder-name>` folder in Claude, so Claude follows
   the same rules
+- to add or change what Claude knows about the project, say "update the
+  project details"
 - never put real people's details, research notes or anything sensitive in
   the prototype
 - before sharing it online, read

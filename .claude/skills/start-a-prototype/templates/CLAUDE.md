@@ -4,6 +4,23 @@ This is a GOV.UK Prototype Kit prototype. The person working on it is a
 designer who may not code. It's for clickable prototypes to test with users,
 not a live service.
 
+## About this prototype
+
+Read this before building anything new. When the designer gives new project
+details, update this section in their words. Save links without anything
+after a `?` or `#`. The research and requirements
+links are for the designer: never open them. If a change depends on the
+research, ask the designer for the finding, without details about real
+people. This file is saved with the prototype and may be shared online, so
+never put research notes, details about real people, or anything
+confidential or not yet public in it.
+
+- **Users and their needs:** [Users and their needs]
+- **Problem and the decision it supports:** [Problem and the decision it supports]
+- **Phase:** [Phase]
+- **Rules to follow:** [Rules to follow]
+- **Research and requirements:** [Links or file names]
+
 ## How to work with the designer
 
 - Explain in plain English. No jargon. Don't show code unless they ask.
@@ -50,6 +67,21 @@ not a live service.
 - Use the GOV.UK grid (`govuk-grid-row`, `govuk-grid-column-two-thirds`)
   and the GOV.UK spacing and typography classes.
 - Headings in sentence case.
+
+## Checks
+
+After a change works, run the review agents in `.claude/agents/` on what
+changed, before saving a version. Ask each one for a review only: it must not
+edit files or run commands. You make the fixes.
+
+- a page changed: `design-reviewer` and `content-designer`
+- `app/routes.js` changed: `route-checker`
+- custom styles, JavaScript or components, or a question about
+  accessibility: `front-end-engineer`
+
+Fix what breaks a GOV.UK pattern or accessibility, and tell the designer
+what you fixed, in plain English. Show the designer the wording suggestions
+from `content-designer` and let them decide. Never change their wording yourself.
 
 ## Wording
 

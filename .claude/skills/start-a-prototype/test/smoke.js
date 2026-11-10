@@ -49,6 +49,15 @@ check('serviceName' in JSON.parse(read(path.join(KIT, 'app/config.json'))), 'app
 check(/layouts\/main\.html/.test(read(path.join(SKILL, 'templates/CLAUDE.md'))) && fs.existsSync(path.join(KIT, 'app/views/layouts/main.html')),
   'the layout CLAUDE.md names is in the kit')
 
+// The review agents the skill copies in, and the CLAUDE.md that runs them
+const claudeMd = read(path.join(SKILL, 'templates/CLAUDE.md'))
+check(/## About this prototype/.test(claudeMd) && /## Checks/.test(claudeMd), 'CLAUDE.md has the "About this prototype" and "Checks" sections')
+;['design-reviewer', 'content-designer', 'front-end-engineer', 'route-checker'].forEach(function (a) {
+  const f = path.join(SKILL, 'templates/agents', a + '.md')
+  check(fs.existsSync(f) && new RegExp('^---\\nname: ' + a + '\\n').test(read(f)) && claudeMd.indexOf('`' + a + '`') !== -1,
+    'agent ' + a + ' is packaged with a name and CLAUDE.md says when to run it')
+})
+
 // 3. A journey built the way CLAUDE.md says
 const page = function (body) { return '{% extends "layouts/main.html" %}\n{% block content %}\n' + body + '\n{% endblock %}\n' }
 const files = {

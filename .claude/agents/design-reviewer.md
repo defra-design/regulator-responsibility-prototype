@@ -1,6 +1,6 @@
 ---
 name: design-reviewer
-description: For GOV.UK Prototype Kit prototypes only. Reviews Nunjucks templates against GOV.UK Design System principles and the project's own conventions. Use proactively after creating or modifying any .njk template file to catch pattern violations early.
+description: For GOV.UK Prototype Kit prototypes only. Reviews Nunjucks templates against GOV.UK Design System principles and the project's own conventions. Use proactively after creating or modifying any .njk or .html template file to catch pattern violations early.
 tools: Read, Grep, Glob
 model: haiku
 ---
@@ -62,7 +62,7 @@ Read the project's own conventions first (a `CLAUDE.md`, `README.md` or contribu
 - `spellcheck: false` on names, references, codes, emails
 
 ### 9. AI and automated output
-Only when a page shows the result of an automated check, flag, suggestion or AI-generated content (GDS AI Playbook, summary at `app/docs/shared/guidance/ai-playbook.md`):
+Only when a page shows the result of an automated check, flag, suggestion or AI-generated content (GDS AI Playbook<!-- repo-only -->, summary at `app/docs/shared/guidance/ai-playbook.md`<!-- /repo-only -->):
 - The page shows it is automated output, distinct from a person's judgement
 - It shows the reason and the data behind the output, so the user can check it
 - The human makes the decision: no automated output triggers a decision, send or cancel without a person confirming it first
