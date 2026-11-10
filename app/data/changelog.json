@@ -1,9 +1,60 @@
 {
-  "generatedAt": "2026-11-09T13:23:53.184Z",
+  "generatedAt": "2026-11-10T16:10:05.167Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "data(schemes): compliance schemes show their scheme name, not the operator's",
+        "body": "The team expects scheme names in the Organisation name column. The live\nservice shows the scheme operator name (waste-packaging-regulators-fe,\nmapOrganisationName), so this differs from production for now.\n\norgName changes for the 24 compliance scheme orgIds in organisations,\ncertificates, submissions and the data comparison POC, so every v3 and\nv4 page follows. 17 names come from the public register's \"Name of\ncompliance scheme\" column; the user asked for the rest to be made up,\nand for every scheme to be an EA scheme, so no SEPA or NIEA names.\n\norgId, Companies House number and address are unchanged. Seeded\nallocation sorts by name, so a few cases move between Unassigned and\nAssigned on first load.\n\nBrief: briefs/2026-11-09-compliance-scheme-names.md",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T21:14:55Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "a8e1acc7926e648eb67bb87137efd60aab848449",
+            "shortSha": "a8e1acc",
+            "subject": "data(schemes): compliance schemes show their scheme name, not the operator's",
+            "isoDate": "2026-11-09T21:14:55Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a8e1acc7926e648eb67bb87137efd60aab848449"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:45:17Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
+            "shortSha": "0a11ec2",
+            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+            "isoDate": "2026-11-09T18:45:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(coc): hide the Cancelled tab on main behind a feature toggle",
+        "body": "The Cancelled tab comes in a later delivery, so main/certificates hides\nit by default. SHOW_CANCELLED_TAB in main-coc.js brings it back for\neveryone; ?cancelled-tab=on shows it for the session (?cancelled-tab=off\nhides it again). A link to ?mvp-coc-tab=cancelled opens Pending while it\nis hidden.\n\nThe submissions-tabs macro takes an optional hideCancelledTab param, so\nCDP migration Option 2, allocation and v4 keep the tab unchanged.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:42:59Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "d97960cc8a8a1b632ba885b23c0976386426a590",
+            "shortSha": "d97960c",
+            "subject": "feat(coc): hide the Cancelled tab on main behind a feature toggle",
+            "isoDate": "2026-11-09T18:42:59Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d97960cc8a8a1b632ba885b23c0976386426a590"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "fix(coc): 20 rows a page and the live service's page links on the certificates list",
@@ -462,60 +513,43 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5ac374a665e7e484b256d48c671ef177a929c33"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
-        "body": "- Tags: v6 has no govuk-tag--blue or govuk-tag--light-blue, a tag with no\n  colour class is blue. Removed them from v3 views, routes and lib\n  (statusClass strings that were exactly 'govuk-tag--blue' are now ''), and\n  from compliance-checking.json. The one govuk-tag--dark-grey (a Pending tag\n  in routes/v3/auto-accept-coc.js) is now the default blue.\n- Lookups like `map[status] or 'govuk-tag--grey'` now test membership, so a\n  blue status (now '') no longer falls through to grey.\n- New `tagColourClass` filter (app/filters.js) for templates that built\n  \"govuk-tag--\" + a colour name from data, so data \"blue\" renders no class.\n- govuk-tag--turquoise/pink -> teal/magenta; govuk-!-font-size-14 (removed)\n  -> 16; skipLink block -> govukSkipLink; govukButton element option dropped.\n\nv0, v1, v2, app/docs and the change history are untouched.",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T09:43:35+01:00",
-        "fileCount": 79,
-        "commits": [
-          {
-            "sha": "7d14190c9a6336d935639825c7ec4459258ad79a",
-            "shortSha": "7d14190",
-            "subject": "fix(v3): use only GOV.UK Frontend 6 tag classes and v6 utility classes",
-            "isoDate": "2026-10-07T09:43:35+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7d14190c9a6336d935639825c7ec4459258ad79a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
-        "body": "MoJ Frontend 11 restyled the search component: the root is a <search>\nelement and the button sits inside .moj-search__input-wrapper next to the\ninput. The old markup left the button stacked under the input. Each v3\nsearch now passes the button to govukInput through formGroup.afterInput,\nwith the wrapper class, and the root div is a <search>. No wording changed.\n\nTwo more pages with the same change (data-comparison/find and\nexploration/certificates-of-compliance) are in the tag migration commit, as\nthey also carry tag class changes.",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T09:43:27+01:00",
-        "fileCount": 30,
-        "commits": [
-          {
-            "sha": "d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b",
-            "shortSha": "d4e06b1",
-            "subject": "fix(v3): move search boxes to the MoJ Frontend 11 search markup",
-            "isoDate": "2026-10-07T09:43:27+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4e06b1586d4e9a6ef0acd4ac1c41b42e3737a0b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
-        "body": "Upgrades govuk-frontend 5.13.0 -> 6.5.1, @ministryofjustice/frontend\n^8.0.1 -> ^11.1.0, @dwp/dwp-frontend ^3.4.0 -> ^4.1.0 and\ngovuk-prototype-kit ^13.19.1 -> ^13.20.5, and fixes what v6 broke:\n\n- Sass: removed palette names (light-grey, mid-grey, dark-grey, dark-blue,\n  turquoise, pink) moved to govuk-colour() variants; govuk-tint() and\n  govuk-shade() (removed, and silently passed through as invalid CSS)\n  replaced with palette tints/shades; legacy $govuk-*-colour variables moved\n  to govuk-functional-colour(); size 14 (removed) moved to 16; deprecated\n  govuk-text-colour mixin replaced.\n- Custom .govuk-tag--teal, --dark-grey and --black removed: teal is a real\n  v6 class.\n- Header: v6 removed serviceName/navigation from govukHeader, so the GDS\n  fallback header in layouts/main.njk and the regulator-index-gds comparison\n  page now use govukServiceNavigation; dead header rules removed.\n- v3 layouts override `container` as v6 renders beforeContent outside\n  `main`, which doubled the back link.\n- MoJ 11 search: .v3-search-flush rewritten for the input-wrapper layout.\n- config.json: rebrand flag removed (v6 has one brand).",
-        "date": "2026-10-07",
-        "isoDate": "2026-10-07T09:43:18+01:00",
-        "fileCount": 19,
-        "commits": [
-          {
-            "sha": "dad945906918d4387a30e09d95ecdcf574871029",
-            "shortSha": "dad9459",
-            "subject": "chore(deps): upgrade to GOV.UK Frontend 6.5.1, MoJ Frontend 11, DWP Frontend 4",
-            "isoDate": "2026-10-07T09:43:18+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dad945906918d4387a30e09d95ecdcf574871029"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "docs: allocation doc URLs match their new titles",
+        "body": "Seven allocation docs get filenames from their titles, for example\n/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc.\nTheir source models, slugs and screenshot folders move with them, and every\nlink, code comment, the sitemap capture script and two skills' lookup\npatterns follow. Each old filename is in DOCS_RENAMED, so old links\nredirect (301).",
+        "date": "2026-11-10",
+        "isoDate": "2026-11-10T08:25:25Z",
+        "fileCount": 80,
+        "commits": [
+          {
+            "sha": "2f6ddca1ce36d3dd04dfe71bc3754bd2ef36d115",
+            "shortSha": "2f6ddca",
+            "subject": "docs: allocation doc URLs match their new titles",
+            "isoDate": "2026-11-10T08:25:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2f6ddca1ce36d3dd04dfe71bc3754bd2ef36d115"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:45:17Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
+            "shortSha": "0a11ec2",
+            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+            "isoDate": "2026-11-09T18:45:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
+          }
+        ]
+      },
       {
         "slug": "v4-cdp-migration",
         "title": "feat(v4): move Option 2.1 out of v3 into its own v4 version",
@@ -1082,43 +1116,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9a2026cef2d40a3f6488539f47b965e76636817d"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): move the allocation set into v3/includes",
-        "body": "Retires the last folder named \"shared\". Position already says how widely a\nfragment reaches, so v3/shared/allocation/ restated the scope and left the\nfiles unnamed; v3/includes/allocation/ does both jobs. 15 files move, 41\nreferencing files are rewritten, and app/views/v3/shared/ is removed.\n\nThe risk was app/lib/allocation-journey.js:569, which builds its template path\nat run time from the action kind, so a wrong prefix throws when someone presses\nAccept or Reject rather than when a page loads. Both kinds are now exercised\ndirectly: the six action pages of the three option 3 journeys render, an empty\nPOST re-renders each with its error summary, and answering \"no\" to a\nconfirmation still redirects back to the detail page.\n\nThis move was held back earlier on the belief that those screens could not be\nreached by script, because the option 3 queues looked empty. They were not. The\nlist page is \"certificates\" and the URL being fetched was \"list\", which is not\na route — the Prototype Kit auto-serves app/views/**, so list.njk answered as a\npage with no route data behind it and returned 200 with no rows. At the real\nURL the admin list carries 351 rows. The plan doc now records that, since a 200\nfrom a wrong URL reads exactly like a real empty list.\n\nNo visual change: all 15 URLs covering the six list pages, three detail pages\nand six action pages render byte-identical HTML whitespace-normalised.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T17:03:42+01:00",
-        "fileCount": 57,
-        "commits": [
-          {
-            "sha": "0363796b699ab9db4da915e1d407f1cccb8dbbf5",
-            "shortSha": "0363796",
-            "subject": "refactor(views): move the allocation set into v3/includes",
-            "isoDate": "2026-09-17T17:03:42+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0363796b699ab9db4da915e1d407f1cccb8dbbf5"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): move report-chart into the v3 macros folder",
-        "body": "The charts may want to differ per version, and a component whose design can\ndiverge by version belongs inside the version folder. Moves\napp/views/macros/report-chart/ to app/views/v3/macros/report-chart/ and\nrewrites its five importing files.\n\nAn earlier pass left it at the prototype root on the argument that any version\ncould then import it. That reach was anticipated rather than real: all five\nimporters are in certificates of compliance and no other version draws a chart.\napp/views/macros/ now holds only the Defra chrome, which is genuinely\ncross-version.\n\n_report-chart.scss stays unscoped, so a version wanting this chart gets the\nstyles along with the macros, and one wanting a different chart takes its own\npartial. The stylesheet's header comment claimed the opposite and is corrected.\n\nAlso updates the view-structure plan, where report-chart is no longer a\ndocumented exception, the donut-chart implementation doc, the include-or-macro\nskill's placement rule, and coc-iteration-1's historicalPaths so the milestone\ncard keeps its history across the move.\n\nNo visual change: all six pages that render these macros are byte-identical\nwhitespace-normalised, and the compiled stylesheet still carries the chart\nrules.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T16:55:37+01:00",
-        "fileCount": 16,
-        "commits": [
-          {
-            "sha": "666e62e4b080e7ece2a80e34c4042ad80404445a",
-            "shortSha": "666e62e",
-            "subject": "refactor(views): move report-chart into the v3 macros folder",
-            "isoDate": "2026-09-17T16:55:37+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/666e62e4b080e7ece2a80e34c4042ad80404445a"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": null,
+        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:45:17Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
+            "shortSha": "0a11ec2",
+            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+            "isoDate": "2026-11-09T18:45:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(v3): option 2.1 and auto-accept share decisions with every journey",
@@ -1646,26 +1663,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/23a241189a8295f2d9b5c000b521042201e54ccb"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "[workspace] Phase 0: rename mvp/ → main/ as the source of truth",
-        "body": "Foundation for the iteration workflow: the source-of-truth folder is now\nmain/ (was mvp/), so it reads correctly today and after MVP release.\n\n  - git mv app/views/v3/certificates-of-compliance/mvp → main (carries 23\n    pages, includes, and 8 snapshot bundles)\n  - repoint every certificates-of-compliance/mvp path reference → main\n    across templates, routes, JSON data, docs, and frozen snapshot HTML\n    (so snapshot \"Current version\" links keep working, not 404)\n  - rename route file mvp-coc.js → main-coc.js; registerMvpCocRoutes →\n    registerMainCocRoutes; update registration in routes/v3/index.js\n  - update .snapshot.json name, README/VERSION route-file references, and\n    CLAUDE doc folder references\n\nDeliberately left unchanged: the shared mvp-coc-* / mvp-cancel-reason\nsession keys (internal, shared across folders, no user value to rename),\nand the index__card--mvp CSS hook.\n\nVerified: all key routes 200, old /mvp/ paths 404, snapshots + variants\nmodal resolve to /main/, no server errors.",
-        "date": "2026-05-28",
-        "isoDate": "2026-05-28T13:29:21+01:00",
-        "fileCount": 276,
-        "commits": [
-          {
-            "sha": "f1c94e9b0b1a76c8c11b9771cf440a96dcad7bda",
-            "shortSha": "f1c94e9",
-            "subject": "[workspace] Phase 0: rename mvp/ → main/ as the source of truth",
-            "isoDate": "2026-05-28T13:29:21+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f1c94e9b0b1a76c8c11b9771cf440a96dcad7bda"
-          }
-        ]
       }
     ],
     "coc-notifications": [
+      {
+        "slug": null,
+        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:45:17Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
+            "shortSha": "0a11ec2",
+            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+            "isoDate": "2026-11-09T18:45:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "refactor(coc): notifications and auto-accept read the shared certificate rows",
@@ -3250,6 +3267,23 @@
       }
     ],
     "caseworking-dashboards": [
+      {
+        "slug": null,
+        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:45:17Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
+            "shortSha": "0a11ec2",
+            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+            "isoDate": "2026-11-09T18:45:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
+          }
+        ]
+      },
       {
         "slug": "moj-scrollable-pane-tables",
         "title": "refactor(v3): MoJ scrollable pane around every table",
@@ -5097,6 +5131,74 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "feat(v4): cancellation detail on the basic user's Completed tab too",
+        "body": "The basic user's Completed tab gets Date cancelled, Reason and\nRe-submission status, as the admin user's did in 7efa5253. A basic\nuser's Completed is one row per certificate they decided, so a cancelled\nrow shows their own latest cancellation. The row fields come from one\ncancellationFields helper shared with the admin list.\n\nBrief: briefs/2026-11-09-v4-csoc-cancelled-submissions.md",
+        "date": "2026-11-10",
+        "isoDate": "2026-11-10T09:48:45Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "6235c4f34fdcadfb58cb228ab03b18abe7e823bf",
+            "shortSha": "6235c4f",
+            "subject": "feat(v4): cancellation detail on the basic user's Completed tab too",
+            "isoDate": "2026-11-10T09:48:45Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6235c4f34fdcadfb58cb228ab03b18abe7e823bf"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): cancellation detail on the admin user's Completed tab",
+        "body": "Why: team leads need to see, for each cancelled certificate or statement,\nwhen and why it was cancelled and whether the producer has re-submitted,\nwithout downloading the report. Cancelled submissions are already in\nCompleted, so a separate Cancelled tab would repeat them; sorting on\nSubmission status groups them.\n\n- Completed (admin user only) gains Date cancelled, Reason and\n  Re-submission status after Submission status. Accepted rows read\n  \"Not applicable\". Only a producer's latest cancellation shows the\n  re-submission's status; earlier ones read Cancelled.\n- New columns sort by date, A–Z, and Not submitted / Pending /\n  Accepted / Cancelled, with Not applicable last on the first click.\n- v4 text and tag cells take an optional noDataText, as date cells do.\n- Options doc with all three options considered.\n\nBasic user, other tabs, search, the download and v3 are unchanged.\n\nBrief: briefs/2026-11-09-v4-csoc-cancelled-submissions.md",
+        "date": "2026-11-10",
+        "isoDate": "2026-11-10T09:43:25Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "7efa525383f3154789467af24b75724e512def21",
+            "shortSha": "7efa525",
+            "subject": "feat(v4): cancellation detail on the admin user's Completed tab",
+            "isoDate": "2026-11-10T09:43:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7efa525383f3154789467af24b75724e512def21"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T18:45:17Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
+            "shortSha": "0a11ec2",
+            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
+            "isoDate": "2026-11-09T18:45:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): sort and page every list as the live service does, oldest first",
+        "body": "Why v4's lists sorted on the day only, put names Z–A on newest-first\ntabs, kept the previous on-screen order on a click tie, forgot the sort on\nreload, and showed 50 rows a page with every page number. v3 main's\ncertificates list already matches the live service; v4 keeps its own\noldest-first work tabs (team decision, 3 Nov 2026).\n\n- Certificates, registration, packaging data and approved persons, admin\n  and basic user: dates sort by day and time, oldest first on work tabs,\n  newest first on Completed; organisation name A–Z breaks exact ties in\n  either direction, on load and on a click.\n- The sort is remembered per list, lane and tab; 20 rows a page with the\n  live service's page links.\n- Approved and delegated person applications get a time of day (943),\n  distinct within a day. Registration and packaging data use the times\n  already in the data.\n- A missing percentage on the basic user's certificates list shows No\n  data (none missing today).\n\nOnly certificates have a live-service equivalent; the other three follow\nthe same rules for consistency. No v3 page changes.\n\nBrief: briefs/2026-11-09-v4-list-sorting-matches-live-service.md",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T14:01:18Z",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "823a7524fdcaf214aa48a4711aa3c92b19ab87d3",
+            "shortSha": "823a752",
+            "subject": "fix(v4): sort and page every list as the live service does, oldest first",
+            "isoDate": "2026-11-09T14:01:18Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/823a7524fdcaf214aa48a4711aa3c92b19ab87d3"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(v4-approved-persons): show Organisation ID on the applications list",
         "body": "Why the case data sheet ticks Organisation ID for every list; approved\npersons was the only v4 list without it. Sits after Organisation, as on\nregistration and packaging data.",
         "date": "2026-11-05",
@@ -5674,74 +5776,6 @@
             "subject": "fix(v4): drop the packaging data \"last 6 months\" line; basic users never self-assign",
             "isoDate": "2026-10-22T13:41:54+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4c7ce86afdf7a7116ef3e07a141c14e15ae7e40"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): resubmission required on packaging data, and search alike everywhere",
-        "body": "Why a rejected packaging data submission did not show whether a\nresubmission is required, which the current service shows, and search\nbehaved differently in each workflow.\n\n- A rejected packaging data submission now shows \"Resubmission required\"\n  (Yes or No) after the reason for rejection, the answer from the reject\n  page, as the live service does. Rejections already in the data show Yes.\n- Registration and packaging data search now match CSoC: every result links\n  to its submission, says its producer type and submission type, and the\n  admin user sees who holds it with a single-case Assign or Unassign.\n  Packaging data search covers both producer types, as registration's\n  covers all four.\n- Packaging side by side: those two flags meet; the year or period filter\n  becomes a design exploration (a filter pattern that works with the tabs\n  and allocation).",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:37:36+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "07c5d00f8bbfa7522b271df1c3699ac8f7e5ff7f",
-            "shortSha": "07c5d00",
-            "subject": "feat(v4): resubmission required on packaging data, and search alike everywhere",
-            "isoDate": "2026-10-22T13:37:36+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/07c5d00f8bbfa7522b271df1c3699ac8f7e5ff7f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): packaging data details follow registration's allocation approach",
-        "body": "Why packaging data should work the same way as registration for admin and\nbasic users. Its details page now opens Submission details with\n\"Submission type\" (First submission or Re-submission) and \"Submission\nstatus\", says who accepted or rejected it and when (decisions already in\nthe data get a seeded basic user and date), and has an Activity timeline of\nthe submission and each decision, with no note form and space below it.\nProducer-level allocation, the Submission type column, a basic user\ndeciding any case and To action oldest first already apply. The packaging\nside by side flags on activity, deciding and the holder now meet or are\nremoved.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:25:01+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "927a6efa909d7ebdef73e30d4a1a79936f4e45d8",
-            "shortSha": "927a6ef",
-            "subject": "feat(v4): packaging data details follow registration's allocation approach",
-            "isoDate": "2026-10-22T13:25:01+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/927a6efa909d7ebdef73e30d4a1a79936f4e45d8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): a basic user's To action list opens oldest first",
-        "body": "Why a basic user works their queue in the order submissions arrived (user\nneed CWM-13), while the admin user wants new, unallocated work at the top.\nTo action now opens oldest first, with the date column's sort arrow to\nmatch, in registration, packaging data, approved people and organisation\ndetails. Admin lists and Completed stay newest first. The side by sides'\nsort flags now meet in registration, packaging data and approved people.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:23:14+01:00",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "c5c2f8356c3ca273e7a008343e7e6124e8ce576d",
-            "shortSha": "c5c2f83",
-            "subject": "feat(v4): a basic user's To action list opens oldest first",
-            "isoDate": "2026-10-22T13:23:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c5c2f8356c3ca273e7a008343e7e6124e8ce576d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): a basic user can decide a case someone else holds",
-        "body": "Why most people only ever work from their own queue, so a basic user\nopening someone else's case is a rare edge case with little risk, and every\ndecision is recorded with who took it. Anyone who can open a registration,\npackaging data, organisation details or approved person case can now\ndecide it. In the registration side by side that flag now meets, and the\nproducer type tabs flag becomes a design exploration: keep separate large\nand small producer tabs, or combine them, as England works in teams per\nprocess and the devolved nations do not.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:19:54+01:00",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "d37428c6bfcc5d0207ab8d2b9651c17de1d575a0",
-            "shortSha": "d37428c",
-            "subject": "feat(v4): a basic user can decide a case someone else holds",
-            "isoDate": "2026-10-22T13:19:54+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d37428c6bfcc5d0207ab8d2b9651c17de1d575a0"
           }
         ]
       }
@@ -6724,6 +6758,23 @@
     "caseworking-data-comparison": [
       {
         "slug": null,
+        "title": "data(schemes): compliance schemes show their scheme name, not the operator's",
+        "body": "The team expects scheme names in the Organisation name column. The live\nservice shows the scheme operator name (waste-packaging-regulators-fe,\nmapOrganisationName), so this differs from production for now.\n\norgName changes for the 24 compliance scheme orgIds in organisations,\ncertificates, submissions and the data comparison POC, so every v3 and\nv4 page follows. 17 names come from the public register's \"Name of\ncompliance scheme\" column; the user asked for the rest to be made up,\nand for every scheme to be an EA scheme, so no SEPA or NIEA names.\n\norgId, Companies House number and address are unchanged. Seeded\nallocation sorts by name, so a few cases move between Unassigned and\nAssigned on first load.\n\nBrief: briefs/2026-11-09-compliance-scheme-names.md",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T21:14:55Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "a8e1acc7926e648eb67bb87137efd60aab848449",
+            "shortSha": "a8e1acc",
+            "subject": "data(schemes): compliance schemes show their scheme name, not the operator's",
+            "isoDate": "2026-11-09T21:14:55Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a8e1acc7926e648eb67bb87137efd60aab848449"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "fix(data-comparison): Compare data opens the right organisation",
         "body": "Why data-comparison-poc.json was generated on 15 Sep, before\norganisation names were aligned, so 64 of its 77 orgIds carried another\ncompany's name and \"Compare data\" from Valpak opened Alupro.\n\nThe generator now keeps the producers it already covers, in the same\norder, and refreshes their identities from submissions.json. Every\nfigure is unchanged (seeded by position); 64 names now match\norganisations.json. It does not add the 334 organisations the\ncertificate join brought in: that would make the file about 10 MB, and\nCompare data only shows for producers it covers.\n\ncheck:data: data comparison organisations now match.",
         "date": "2026-10-16",
@@ -7028,6 +7079,23 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "Figma MCP stuff",
+        "body": "",
+        "date": "2026-11-09",
+        "isoDate": "2026-11-09T21:24:27Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "526806a6fa3226a7cc3aee6b0669b3356507de61",
+            "shortSha": "526806a",
+            "subject": "Figma MCP stuff",
+            "isoDate": "2026-11-09T21:24:27Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/526806a6fa3226a7cc3aee6b0669b3356507de61"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "docs(nav): Patterns in the docs navigation, beside Build guides",
@@ -7616,23 +7684,6 @@
             "subject": "docs(defra-internal): how to port the components into a service",
             "isoDate": "2026-08-18T11:05:55+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/59b2c029651ad5b8c6fbf08c48b1ce576429157e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(defra-internal): the brand tint and shade survive GOV.UK Frontend 6",
-        "body": "Why govuk-tint() and govuk-shade() exist in v5 and were removed in v6, and Sass\ndoes not error on an unknown function — it passes the call through as literal\nCSS. So a service on v6 builds green and silently loses two colours: the green\nnavigation band reverts to GDS grey, and the link hover stops doing anything.\nNothing in the build says so.\n\nThe partial now carries the functions' own bodies — mix toward white, mix toward\nblack, round the channels the way govuk's private _as-hexadecimal() did. The\nbrand colours stay derived rather than frozen, on either major version.\n\nOutput is unchanged here: rgb(235, 248, 239) is #ebf8ef and rgb(0, 67, 36) is\n#004324, the exact values v5 produced. Compiled against 6.3.0 as well, where the\nhover correctly tracks the rebrand's green.",
-        "date": "2026-08-18",
-        "isoDate": "2026-08-18T11:02:30+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "11f7911eeac2689f15e2180649b3b7cf68b132b1",
-            "shortSha": "11f7911",
-            "subject": "fix(defra-internal): the brand tint and shade survive GOV.UK Frontend 6",
-            "isoDate": "2026-08-18T11:02:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/11f7911eeac2689f15e2180649b3b7cf68b132b1"
           }
         ]
       }

@@ -1,0 +1,27 @@
+{
+  "slug": "v4-cancellation-detail-on-completed",
+  "title": "Show why and when each certificate was cancelled, and whether it came back",
+  "type": "change",
+  "categories": ["visual", "logic"],
+  "date": "2026-11-10",
+  "why": "Cancelled certificates and statements sat on the Completed tab tagged Cancelled, with no date, reason or sign of whether the producer had re-submitted, so team leads had to download the report to find out who to chase.\n\n**What changed**\n\n- Completed gains three columns after Submission status: Date cancelled, Reason and Re-submission status.\n- Re-submission status shows Not submitted, Pending or Accepted, in the same tags as everywhere else.\n- Accepted rows read \"Not applicable\" in all three.\n- Team leads find the cancelled rows by sorting on Submission status. There is no separate Cancelled tab, because it would repeat what Completed already holds.\n\n**Who sees it**\n\n- The admin user, for direct producers (46 accepted, 10 cancelled) and compliance schemes (4 accepted, 3 cancelled).\n- The basic user too. Their Completed holds only what they decided, so a cancelled row shows their own latest cancellation.\n\n**Rules**\n\n- A producer cancelled more than once has a row for each cancellation. Only the latest shows the re-submission's status; earlier ones read Cancelled.\n- Re-submission status sorts Not submitted, then Pending, then Accepted.\n- Completed still opens newest submitted first.\n- The other tabs, search and the Download report are unchanged. The report still answers how often, why and by whom.\n\n**Also**\n\n- The need comes from user research that is not yet in the repo, so it is an assumption until linked.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "pages": [
+    { "label": "Admin user — Completed, direct producers", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed" },
+    { "label": "Admin user — Completed, compliance schemes", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=completed" },
+    { "label": "Basic user — Completed", "url": "/v4/certificates-of-compliance/basic-user/certificates?tab=completed#completed" },
+    { "label": "Design options: cancelled submissions", "url": "/docs/certificates-of-compliance/design-options/cancelled-submissions-design-options" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Admin user — Completed tab",
+      "before": "changes/v4-cancellation-detail-on-completed/before--admin-user-completed-tab.png",
+      "after": "changes/v4-cancellation-detail-on-completed/after--admin-user-completed-tab.png"
+    },
+    {
+      "label": "Basic user — Completed tab",
+      "before": "changes/v4-cancellation-detail-on-completed/before--basic-user-completed-tab.png",
+      "after": "changes/v4-cancellation-detail-on-completed/after--basic-user-completed-tab.png"
+    }
+  ]
+}
