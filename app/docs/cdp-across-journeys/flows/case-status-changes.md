@@ -6,6 +6,8 @@ Status models for the four regulator case types. Each section has a state diagra
 
 Generated on 10 November 2026 by a workflow: one agent per case type read the regulations, the domain rules, team decisions and the prototype code, and a second agent tried to disprove every status change and add any that were missing. Nothing here is signed off.
 
+Colours match the status tags in the prototype: <strong class="govuk-tag ">Pending</strong> <strong class="govuk-tag govuk-tag--purple">Queried</strong> <strong class="govuk-tag govuk-tag--green">Granted or Accepted</strong> <strong class="govuk-tag govuk-tag--red">Refused or Rejected</strong> <strong class="govuk-tag govuk-tag--yellow">Cancelled</strong> <strong class="govuk-tag govuk-tag--grey">Not submitted</strong>. A white box with a dashed border is an outcome or note, not a status. Select a diagram to open it full screen.
+
 ## Which statuses apply
 
 | Case type | Accepted | Granted | Rejected | Refused | Cancelled | Queried |
@@ -60,6 +62,22 @@ stateDiagram-v2
   note right of NewPending : Its own row. The earlier application keeps its status. Can repeat.
   note right of Removed : Only regulator removal is built. Notify, withdraw and revoke are in the regulations.
   note left of Rejected : Delegated person can appeal under Reg 104 5 a, not modelled
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class Pending pending
+    class HeldBack pending
+    class Nominated pending
+    class NewPending pending
+    class Accepted yes
+    class Rejected no
+    class Removed other
+    class Transferred other
 ```
 
 ### Every path
@@ -91,6 +109,18 @@ flowchart LR
   s3["Regulator nominates without removing"] --> n1["Nominated - shown as Pending"]
   n1 -->|Nominee applies| n2["New application - Pending"]
   r1["Every New application - Pending node repeats the tree from Pending as its own row"]
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class s1,p3,p4,p5,p9,p11,p12,p18,s3,r1 other
+    class p1,p6,p7,p8,p10,p13,p15,p16,p17,s2,d1,d2,n1,n2 pending
+    class p2,d3 yes
+    class p14,d4 no
 ```
 
 | Path | Note | Source |
@@ -270,6 +300,24 @@ stateDiagram-v2
         Never cancelled.
         Original stays the current record.
     end note
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class NotSubmitted notsubmitted
+    class OPending pending
+    class RPending pending
+    class OQueried queried
+    class RQueried queried
+    class OGranted yes
+    class RAccepted yes
+    class ORefused no
+    class RRejected no
+    class OCancelled cancelled
 ```
 
 ### Every path
@@ -308,6 +356,21 @@ flowchart LR
     p22 -->|cancel| p28["Open question - original is Refused"]
     p6 -->|appeal Reg 104| p29["Appeal - not modelled"]
     p7 -.->|any new application| p30["Separate new original - Assumption"]
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class p0,p31,p9,p10,p28,p29,p30 other
+    class p1,p11,p18,p19,p21,p27 pending
+    class p00 notsubmitted
+    class p2,p13,p23 queried
+    class p3,p5,p12,p14,p22,p24 yes
+    class p4,p6,p15,p16,p25,p26 no
+    class p7,p8,p17,p20 cancelled
 ```
 
 | Path | Note | Source |
@@ -476,6 +539,22 @@ stateDiagram-v2
         Accepted and Rejected are resting states, not final.
         Granted Refused Cancelled and Not submitted never apply.
     end note
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class Pending pending
+    class RePending pending
+    class Queried queried
+    class ReQueried queried
+    class Accepted yes
+    class ReAccepted yes
+    class Rejected no
+    class ReRejected no
 ```
 
 ### Every path
@@ -510,6 +589,18 @@ flowchart LR
     q3 -->|Further amended report| q6["Next re-submission Pending (repeats)"]
     q4 -->|Re-submit| q7["Next re-submission Pending (repeats)"]
     q5 -->|Re-submit to answer| q8["Next re-submission Pending (repeats)"]
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class p0,a2,a6,a7,a8,r2,r6,r7,r8,q2,q6,q7,q8 pending
+    class a1,a3,r3,q3 yes
+    class r1,a4,r4,q4 no
+    class q1,a5,r5,q5 queried
 ```
 
 | Path | Note | Source |
@@ -664,6 +755,23 @@ stateDiagram-v2
         A cancel after 31 January is allowed but rare
         and no late re-submission is possible
     end note
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class NotSubmitted notsubmitted
+    class ReNotSubmitted notsubmitted
+    class Pending pending
+    class RePending pending
+    class Accepted yes
+    class ReAccepted yes
+    class Cancelled cancelled
+    class ReCancelled cancelled
+    class NotCompliant other
 ```
 
 ### Every path
@@ -693,6 +801,19 @@ flowchart LR
     p17 -->|regulator cancels| p19["Re-submission cancelled - loop repeats"]
     p18 -->|rests| p20["Accepted - final"]
     p18 -->|regulator cancels| p21["Re-submission cancelled - loop repeats"]
+
+    classDef pending fill:#bbd4ea,stroke:#0c2d4a,color:#0c2d4a,stroke-width:2px
+    classDef queried fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+    classDef yes fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+    classDef no fill:#f4cdc6,stroke:#2a0b06,color:#2a0b06,stroke-width:2px
+    classDef cancelled fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+    classDef notsubmitted fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-width:2px
+    classDef other fill:#ffffff,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
+    class p0,p7,p14 notsubmitted
+    class p1,p22,p8,p15,p16 other
+    class p2,p9,p17 pending
+    class p3,p5,p10,p12,p18,p20 yes
+    class p4,p6,p11,p13,p19,p21 cancelled
 ```
 
 | Path | Note | Source |

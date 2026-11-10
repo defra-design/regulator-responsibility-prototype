@@ -54,14 +54,46 @@
 
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+    // Natural size (no useMaxWidth), so a big diagram scrolls instead of shrinking.
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: { fontFamily: 'Arial, sans-serif', fontSize: '16px', primaryColor: '#ffffff', primaryBorderColor: '#505a5f', lineColor: '#505a5f', edgeLabelBackground: '#ffffff', noteBkgColor: '#f3f2f1', noteBorderColor: '#b1b4b6' },
+      flowchart: { useMaxWidth: false, nodeSpacing: 30, rankSpacing: 60, padding: 12 },
+      state: { useMaxWidth: false }
+    });
     document.querySelectorAll('code.language-mermaid').forEach(function (el) {
       var pre = el.parentElement;
-      var div = document.createElement('div');
-      div.className = 'mermaid';
-      div.textContent = el.textContent;
-      pre.parentElement.replaceChild(div, pre);
+      var figure = document.createElement('figure');
+      figure.className = 'app-diagram';
+      figure.innerHTML = '<button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-2 app-diagram__open">Open full screen</button>' +
+        '<div class="app-diagram__pane" tabindex="0"><div class="mermaid"></div></div>';
+      figure.querySelector('.mermaid').textContent = el.textContent;
+      pre.parentElement.replaceChild(figure, pre);
     });
     await mermaid.run({ querySelector: '.mermaid' });
+
+    // One dialog for every diagram: the diagram moves in on open and back on close.
+    var dialog = document.createElement('dialog');
+    dialog.className = 'app-diagram-dialog';
+    dialog.innerHTML = '<button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 app-diagram-dialog__close">Close</button><div class="app-diagram-dialog__body" tabindex="0"></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.app-diagram-dialog__body');
+    var home = null;
+    function open (pane) {
+      home = pane;
+      body.appendChild(pane.querySelector('.mermaid'));
+      dialog.showModal();
+    }
+    dialog.addEventListener('close', function () {
+      if (home) home.appendChild(body.querySelector('.mermaid'));
+      home = null;
+    });
+    dialog.querySelector('.app-diagram-dialog__close').addEventListener('click', function () { dialog.close(); });
+    document.querySelectorAll('.app-diagram').forEach(function (figure) {
+      var pane = figure.querySelector('.app-diagram__pane');
+      figure.querySelector('.app-diagram__open').addEventListener('click', function () { open(pane); });
+      pane.addEventListener('click', function () { open(pane); });
+    });
   </script>
 {% endblock %}

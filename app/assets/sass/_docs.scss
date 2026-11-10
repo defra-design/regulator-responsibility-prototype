@@ -662,6 +662,73 @@
   }
 }
 
+// A mermaid diagram in a markdown doc (docs.njk): drawn at natural size inside
+// a scrolling pane in the screenshot keyline; click or the button opens it in
+// a full-screen dialog.
+.app-diagram {
+  margin: govuk-spacing(4) 0 govuk-spacing(6);
+
+  &__pane {
+    max-height: 75vh;
+    overflow: auto;
+    padding: govuk-spacing(4);
+    border: 1px solid #b1b4b6;
+    background: govuk-colour("white");
+    cursor: zoom-in;
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  svg {
+    display: block;
+    max-width: none;
+  }
+}
+
+.app-diagram-dialog {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: govuk-spacing(4);
+  border: 0;
+  background: govuk-colour("white");
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: govuk-spacing(3);
+  }
+
+  &::backdrop {
+    background: rgba(11, 12, 12, .6);
+  }
+
+  &__close {
+    align-self: flex-start;
+  }
+
+  &__body {
+    flex: 1;
+    overflow: auto;
+    border: 1px solid #b1b4b6;
+    padding: govuk-spacing(4);
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  svg {
+    display: block;
+    max-width: none;
+  }
+}
+
 // Rating pills for audits and readiness docs. Text always carries the rating;
 // the colour only supports it.
 .app-doc .status {
