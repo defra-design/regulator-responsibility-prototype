@@ -805,7 +805,7 @@ const DOCS_SECTIONS = [
     slug: 'cdp-migration',
     title: 'CDP move & improve',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    key: ['cdp-option-2-1-requirements-log', 'resubmissions-display', 'list-filters', 'regulator-index-layout-design-options', 'manage-people-design-options']
+    key: ['cdp-option-2-1-requirements-log', 'resubmissions-display', 'list-filters', 'regulator-index-layout-design-options', 'manage-people-design-options', 'wide-tables-design-options']
   },
   {
     slug: 'allocation',

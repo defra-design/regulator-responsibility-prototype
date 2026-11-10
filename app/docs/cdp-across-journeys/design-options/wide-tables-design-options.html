@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Showing every column in wide tables</title>
+  <meta name="description" content="Ways to show every column of the v4 list tables instead of hiding some in a scrolling pane, with what other government services and design systems do">
+  <meta name="artifact-type" content="design-options">
+  <meta name="artifact-date" content="2026-11-10">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding: 10px; }
+
+    main section + section { margin-top: 60px; }
+    main section > h2 { margin-bottom: 20px; }
+    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main .moj-scrollable-pane { margin-bottom: 30px; }
+    main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
+    main .govuk-table__caption { padding-bottom: 10px; }
+    main .govuk-list > li { margin-bottom: 10px; }
+
+    /* Screenshot frame: white padding inside a light grey keyline */
+    .shot { border: 1px solid #b1b4b6; background: #fff; padding: 20px; margin: 0 0 10px; }
+    .shot img { display: block; max-width: 100%; height: auto; }
+    .shot figcaption { font-size: 16px; color: #505a5f; margin-top: 15px; }
+    figure.shot { margin: 0 0 30px; }
+
+    .option-card { border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; padding: 20px 24px 8px; margin: 0 0 24px; }
+    .option-card--recommended { border-top-color: #00703c; }
+    .option-card .govuk-heading-m { margin-bottom: 10px; }
+    .inferred { color: #505a5f; }
+    .yes { color: #005a30; font-weight: 700; }
+    .part { color: #b35900; font-weight: 700; }
+    .no { color: #d4351c; font-weight: 700; }
+    code { font-family: monospace !important; background: #f3f2f1; padding: 0 4px; }
+
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+      .option-card, figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-full">
+
+          <span class="govuk-caption-l">Design options · 10 November 2026</span>
+          <h1 class="govuk-heading-xl">Showing every column in wide tables</h1>
+
+          <p class="govuk-body-l">The v4 list tables have more columns than fit on the page. The columns on the right sit in a scrolling pane, where staff may not notice them. This doc sets out what other government services and design systems do, and the options for the prototype.</p>
+
+          <h2 class="govuk-heading-s">Contents</h2>
+          <ul class="govuk-list">
+            <li><a class="govuk-link" href="#problem">The problem</a></li>
+            <li><a class="govuk-link" href="#elsewhere">What other services and design systems do</a></li>
+            <li><a class="govuk-link" href="#options">Options</a></li>
+            <li><a class="govuk-link" href="#ruled-out">Ruled out</a></li>
+            <li><a class="govuk-link" href="#compare">Comparison</a></li>
+            <li><a class="govuk-link" href="#recommendation">Recommendation</a></li>
+            <li><a class="govuk-link" href="#open">Still to decide</a></li>
+          </ul>
+
+          <section id="problem">
+            <h2 class="govuk-heading-l">The problem</h2>
+            <p class="govuk-body">GOV.UK Frontend caps the page content at 960 pixels. That cap holds on any screen, so a larger monitor shows no more columns.</p>
+            <p class="govuk-body">Adding the cancellation columns to the Completed tab (Date cancelled, Reason, Re-submission status) made the tables wider. The basic user's table also has a Recycling obligations column and a Percentage met column.</p>
+
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Completed tab at 960 pixels, measured on 10 November 2026</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">List</th>
+                    <th scope="col" class="govuk-table__header">Space for the table</th>
+                    <th scope="col" class="govuk-table__header">Table width</th>
+                    <th scope="col" class="govuk-table__header">Columns out of view</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Admin user</td>
+                    <td class="govuk-table__cell">918px</td>
+                    <td class="govuk-table__cell">954px</td>
+                    <td class="govuk-table__cell">Assigned to</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Basic user</td>
+                    <td class="govuk-table__cell">918px</td>
+                    <td class="govuk-table__cell">1,210px</td>
+                    <td class="govuk-table__cell">Reason, Re-submission status, Assigned to</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body"><span class="inferred">Measured in Playwright at screen widths of 1280, 1440 and 1920 pixels. The results were the same at every width. Only the Completed tab was measured, because it has the most columns.</span></p>
+
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/basic-user-now.png" alt="The basic user's Completed tab now. The table is cut off after the Date cancelled column, with a shadow on the right edge. Reason is half visible.">
+              <figcaption>Basic user, Completed tab, now. <a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?tab=completed">Open the page</a></figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/admin-user-now.png" alt="The admin user's Completed tab now. The last column, Assigned to, is out of view.">
+              <figcaption>Admin user, Completed tab, now. <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=completed">Open the page</a></figcaption>
+            </figure>
+          </section>
+
+          <section id="elsewhere">
+            <h2 class="govuk-heading-l">What other services and design systems do</h2>
+            <p class="govuk-body">The GOV.UK Design System has no pattern for wide tables. Two approaches turn up again and again: making the page wider, and scrolling the table sideways with a visible cue.</p>
+
+            <h3 class="govuk-heading-m">GOV.UK Design System: the page can be wider</h3>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/govuk-layout.png" alt="GOV.UK Design System layout page: 'The default maximum page width is 1020px, but you can make it wider if your content requires it.'">
+              <figcaption>Source: <a class="govuk-link" href="https://design-system.service.gov.uk/styles/layout/">GOV.UK Design System, Layout</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <p class="govuk-body">GOV.UK Frontend has a mixin for this: <code>govuk-width-container(1200px)</code>. <span class="inferred">Inferred: the 1020px on that page is the 960px content area plus a 30px gutter on each side.</span></p>
+
+            <h3 class="govuk-heading-m">MoJ Probation design system: 1280px</h3>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/moj-probation-layout.png" alt="MoJ Probation design system, Page width: 'The recommended page width is 1280px. This includes a 55px margin on both sides, with a content area of 1170px. You can make it wider if your content requires it.' It adds that on pages wider than 1020px, text should be kept to 75 characters a line.">
+              <figcaption>Source: <a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/probation/styles/pds-layout">MoJ Probation design system, Layout</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <p class="govuk-body">The guidance gives its reason as "Unifying page widths across probation services creates a consistent experience for users". It also warns that on pages wider than 1020px a two-thirds column is too wide for text.</p>
+
+            <h3 class="govuk-heading-m">NHS design system: a full-width container</h3>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/nhs-fluid.png" alt="NHS service manual, Containers: 'You can choose from a fixed-width container (960px) or a fluid-width container (which spans the entire width of the viewport).'">
+              <figcaption>Source: <a class="govuk-link" href="https://service-manual.nhs.uk/design-system/styles/layout">NHS digital service manual, Layout</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <p class="govuk-body">The DfE design system has the same option, <code>dfe-width-container-fluid</code> (<a class="govuk-link" href="https://cdn.jsdelivr.net/npm/dfe-frontend@2.0.1/packages/core/objects/_width-container.scss">source code</a>).</p>
+
+            <h3 class="govuk-heading-m">Government services that widen the page</h3>
+            <p class="govuk-body">These services are behind a sign-in, so the evidence is their published code. Each link goes to the line that sets the width.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Services with a page wider than 960px</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Service</th>
+                    <th scope="col" class="govuk-table__header">Department</th>
+                    <th scope="col" class="govuk-table__header">Width</th>
+                    <th scope="col" class="govuk-table__header">Where</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">GOV.UK Design System website</td>
+                    <td class="govuk-table__cell">GDS</td>
+                    <td class="govuk-table__cell">1100px</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/blob/main/src/stylesheets/main.scss">main.scss</a></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Apply for teacher training, support console</td>
+                    <td class="govuk-table__cell">DfE</td>
+                    <td class="govuk-table__cell">1100px</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/DFE-Digital/apply-for-teacher-training/blob/7d6d6e70068dcf5dfb1c116a9f418a38426c412d/app/assets/stylesheets/support/_template.scss">_template.scss</a></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Probation services header</td>
+                    <td class="govuk-table__cell">MoJ (HMPPS)</td>
+                    <td class="govuk-table__cell">1170px</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/ministryofjustice/hmpps-probation-frontend-component-api/blob/e9021381c340bb7bddce302b8dac643f565b0380/assets/scss/header.scss">header.scss</a></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Deputyship reporting (DigiDeps), wider pages</td>
+                    <td class="govuk-table__cell">MoJ (OPG)</td>
+                    <td class="govuk-table__cell">1200px</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/ministryofjustice/opg-digideps/blob/8844d9fd5dac6701f01b0c1e9aefc9de52d20f94/client/resources/assets/scss/digideps/_layout.scss">_layout.scss</a></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Refer and monitor an intervention</td>
+                    <td class="govuk-table__cell">MoJ (HMPPS)</td>
+                    <td class="govuk-table__cell">1220px</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/ministryofjustice/hmpps-interventions-ui/blob/d4b6510bc8f1885500f7ec06e6f677bc46a6b2d2/assets/sass/local.sass">local.sass</a></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">Teaching vacancies, support users' feedback page</td>
+                    <td class="govuk-table__cell">DfE</td>
+                    <td class="govuk-table__cell">1920px</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="https://github.com/DFE-Digital/teaching-vacancies/blob/c3bdaf70a0fc76e4a6d78a88204cd18b1a6bbbab/app/assets/stylesheets/layouts/support_users/feedbacks.scss">feedbacks.scss</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body"><span class="inferred">Each width was checked in the linked file on 10 November 2026. The service names are from the repository names. The services themselves were not seen.</span></p>
+
+            <h3 class="govuk-heading-m">MoJ scrollable pane: what the prototype does now</h3>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/moj-scrollable-pane.png" alt="MoJ scrollable pane example: a table of HMCTS figures cut off on the right, with a shadow on the right edge. Below it: 'Use the scrollable pane component for content that is unavoidably overflowing on the page. Shadows at the edges signal that there's more content.'">
+              <figcaption>Source: <a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/scrollable-pane/">MoJ Design System, Scrollable pane</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <p class="govuk-body">The same page says: "Ideally users should be able to see all the page content without needing to scroll. Only use this component if you're unable to make the content fit into the page."</p>
+
+            <h3 class="govuk-heading-m">GOV.UK Publishing: a scroll cue still being worked on</h3>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/govuk-annual-reports-table.png" alt="A wide table on GOV.UK, annual reports and accounts for central government departments. The table is cut off on the right, with a shadow on the right edge.">
+              <figcaption>Source: <a class="govuk-link" href="https://www.gov.uk/government/publications/annual-reports-and-accounts-for-central-government-departments">Annual reports and accounts for central government departments, GOV.UK</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/govuk-discussion-6059.png" alt="A GitHub comment from the GOV.UK Publishing team: 'We're not considering the problem solved but we're continuing to iterate our approach.' It describes shadow indicators inspired by the MoJ design system and a scrollbar fixed to the top of the table.">
+              <figcaption>Source: <a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">GOV.UK Design System discussion 6059, wide tables</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <p class="govuk-body">GOV.UK Publishing added shadows at the edges and a scrollbar along the top of the table. They say they are "not considering the problem solved". In the same discussion, maintainers list merging columns and removing empty columns as other ways to fit a table on the page.</p>
+
+            <h3 class="govuk-heading-m">US Web Design System: scrollable table</h3>
+            <figure class="shot">
+              <img src="/public/images/docs/wide-tables/uswds-table.png" alt="US Web Design System, Scrollable table: 'A scrollable table is ideal for dense data.' An example table is cut off on the right.">
+              <figcaption>Source: <a class="govuk-link" href="https://designsystem.digital.gov/components/table/">U.S. Web Design System, Table</a>. Captured 10 November 2026.</figcaption>
+            </figure>
+            <p class="govuk-body">Its guidance also says "Minimize columns", because it is "easier to read down rows than across columns".</p>
+
+            <h3 class="govuk-heading-m">Accessibility</h3>
+            <p class="govuk-body">WCAG 1.4.10 Reflow requires content to fit at 400% zoom without scrolling sideways. Data tables are an exception, but only when the table sits in a scrolling container (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding Reflow</a>). Whatever the page width, the table stays in the scrollable pane.</p>
+          </section>
+
+          <section id="options">
+            <h2 class="govuk-heading-l">Options</h2>
+
+            <div class="option-card">
+              <h3 class="govuk-heading-m">Option A: keep the 960px page and the scrollable pane</h3>
+              <p class="govuk-body">No change. This is the prototype now.</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>Admin user: Assigned to is out of view. Basic user: three columns are out of view.</li>
+                <li>MoJ's guidance says to use the pane only when the content cannot be made to fit.</li>
+                <li><span class="inferred">Inferred, not tested:</span> staff may not notice the columns to the right, and Assigned to is the last one.</li>
+              </ul>
+            </div>
+
+            <div class="option-card">
+              <h3 class="govuk-heading-m">Option B: a 1200px page on the list pages</h3>
+              <p class="govuk-body">Widen the page to 1200px on the v4 list pages only, using the GOV.UK Frontend mixin. Keep the scrollable pane for narrow screens and zoom. This is the same width as DigiDeps, and close to Apply for teacher training (1100px) and Refer and monitor an intervention (1220px).</p>
+              <figure class="shot">
+                <img src="/public/images/docs/wide-tables/basic-user-1200.png" alt="The basic user's Completed tab on a 1200px page. Every column up to Re-submission status shows. Assigned to is still cut off on the right.">
+                <figcaption>Basic user at 1200px. A mock-up made by changing the page width in the browser. The prototype has not changed.</figcaption>
+              </figure>
+              <ul class="govuk-list govuk-list--bullet">
+                <li><span class="yes">Admin user:</span> every column shows.</li>
+                <li><span class="part">Basic user:</span> Assigned to is still out of view.</li>
+              </ul>
+            </div>
+
+            <div class="option-card option-card--recommended">
+              <h3 class="govuk-heading-m">Option C: a 1280px page on the list pages (recommended)</h3>
+              <p class="govuk-body">The same as option B, at 1280px.</p>
+              <figure class="shot">
+                <img src="/public/images/docs/wide-tables/basic-user-1280.png" alt="The basic user's Completed tab on a 1280px page. Every column shows, from Organisation name to Assigned to.">
+                <figcaption>Basic user at 1280px. A mock-up made by changing the page width in the browser.</figcaption>
+              </figure>
+              <figure class="shot">
+                <img src="/public/images/docs/wide-tables/admin-user-1280.png" alt="The admin user's Completed tab on a 1280px page. Every column shows, with space to spare.">
+                <figcaption>Admin user at 1280px. A mock-up made by changing the page width in the browser.</figcaption>
+              </figure>
+              <ul class="govuk-list govuk-list--bullet">
+                <li><span class="yes">Both users:</span> every column shows on a screen 1366px wide or wider.</li>
+                <li><span class="part">On a 1280px laptop screen</span> the page keeps its 30px side margins, leaving less room for the table. The basic user's Assigned to is then out of view.</li>
+                <li>Our 1280px is the content area. The probation design system's 1280px includes its margins, which leaves a 1170px content area. At 1170px the basic user's Assigned to is out of view.</li>
+                <li>Text on the page needs to stay in a narrower column, as the probation guidance says. On these list pages the text is short: the headings, the counts and the tab labels.</li>
+              </ul>
+            </div>
+
+            <div class="option-card">
+              <h3 class="govuk-heading-m">Option D: fewer columns</h3>
+              <p class="govuk-body">Merge two related values into one cell, or move a column off the list. Examples:</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>Show Reason only on the submission's page, not in the list.</li>
+                <li>Put Date cancelled and Reason in one cell.</li>
+                <li>Put Submission status and Re-submission status in one cell.</li>
+              </ul>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>GOV.UK maintainers list merging and removing columns as a way to fit a table (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>).</li>
+                <li>It changes the table headers, so the wording needs agreeing first.</li>
+                <li>A merged column can only sort on one of its values. The cancellation columns were added so that staff could sort on each one.</li>
+                <li><span class="inferred">Not tested:</span> whether this alone brings the basic user's table under 918px.</li>
+              </ul>
+            </div>
+
+            <div class="option-card">
+              <h3 class="govuk-heading-m">Option E: a stronger scroll cue</h3>
+              <p class="govuk-body">Keep the 960px page. Add a scrollbar along the top of the table, as GOV.UK Publishing did, or move Assigned to further left so it is not the column most likely to be missed.</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>GOV.UK Publishing says this is not solved. A Mac set to hide scrollbars still hides it.</li>
+                <li>A scrollbar along the top is new code. No GOV.UK or MoJ component does this.</li>
+                <li>Moving Assigned to changes the column order on every v4 list.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="ruled-out">
+            <h2 class="govuk-heading-l">Ruled out</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>A column that stays in place while the table scrolls.</strong> It can block what screen magnifier users see (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>). Shopify Polaris removed its fixed first column in 2019 (<a class="govuk-link" href="https://github.com/Shopify/polaris-react/pull/1605">pull request 1605</a>).</li>
+              <li><strong>Letting staff choose which columns to show.</strong> No GOV.UK, MoJ or DWP component does this. It would be a new component, against the rule to use existing components.</li>
+              <li><strong>Cutting off long text and showing it on hover.</strong> Hover does not work for keyboard users. <span class="inferred">Inferred: WCAG 1.4.13 would apply. Not checked against a source.</span></li>
+              <li><strong>Smaller text and less padding.</strong> USWDS says a compact table "should only be used with dense, numerical data, not text content" (<a class="govuk-link" href="https://designsystem.digital.gov/components/table/">USWDS Table</a>). It also goes against the prototype's rule of generous spacing.</li>
+            </ul>
+          </section>
+
+          <section id="compare">
+            <h2 class="govuk-heading-l">Comparison</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Columns out of view on the Completed tab, by page width and screen width</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Page width</th>
+                    <th scope="col" class="govuk-table__header">Admin user</th>
+                    <th scope="col" class="govuk-table__header">Basic user, 1366px screen or wider</th>
+                    <th scope="col" class="govuk-table__header">Basic user, 1280px screen</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">960px (now)</th>
+                    <td class="govuk-table__cell"><span class="no">Assigned to</span></td>
+                    <td class="govuk-table__cell"><span class="no">Reason, Re-submission status, Assigned to</span></td>
+                    <td class="govuk-table__cell"><span class="no">Reason, Re-submission status, Assigned to</span></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">1100px</th>
+                    <td class="govuk-table__cell"><span class="yes">None</span></td>
+                    <td class="govuk-table__cell"><span class="no">Re-submission status, Assigned to</span></td>
+                    <td class="govuk-table__cell"><span class="no">Re-submission status, Assigned to</span></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">1200px (option B)</th>
+                    <td class="govuk-table__cell"><span class="yes">None</span></td>
+                    <td class="govuk-table__cell"><span class="part">Assigned to</span></td>
+                    <td class="govuk-table__cell"><span class="part">Assigned to</span></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">1280px (option C)</th>
+                    <td class="govuk-table__cell"><span class="yes">None</span></td>
+                    <td class="govuk-table__cell"><span class="yes">None</span></td>
+                    <td class="govuk-table__cell"><span class="part">Assigned to</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body"><span class="inferred">Measured in Playwright on 10 November 2026, with the page width changed in the browser to copy the GOV.UK Frontend mixin. Screen widths allow 15px for a Windows scrollbar.</span></p>
+          </section>
+
+          <section id="recommendation">
+            <h2 class="govuk-heading-l">Recommendation</h2>
+            <p class="govuk-body">Option C: a 1280px page on the v4 list pages, with the scrollable pane kept underneath.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>It is the only width tried that shows every column for both users on a common office screen.</li>
+              <li>It has the most backing: GOV.UK allows it, MoJ probation recommends a similar width, and several DfE and MoJ services already do it.</li>
+              <li>It is one line of Sass, using a mixin GOV.UK Frontend already has. The tables do not change.</li>
+              <li>Option D could be added later if 1280px laptops matter.</li>
+            </ul>
+            <p class="govuk-body">The detail pages would stay at 960px.</p>
+          </section>
+
+          <section id="open">
+            <h2 class="govuk-heading-l">Still to decide</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>What screens regulator staff use. <span class="inferred">Assumption: most are 1366px wide or wider. No source.</span></li>
+              <li>Which pages get the wider page: the v4 certificates lists only, or every v4 list (registration, packaging data, approved people).</li>
+              <li>Whether the header and navigation widen with the page, or stay at 960px.</li>
+              <li>The scrollable pane's accessible name. MoJ says to give the pane one, and its example uses <code>aria-label</code>. The prototype's rule is to leave <code>aria-label</code> off.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
