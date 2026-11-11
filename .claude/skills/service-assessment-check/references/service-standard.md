@@ -483,7 +483,7 @@ When considering technical architecture, choice of programming languages, develo
 ### Ask the team
 
 - What did you decide to build and to buy, and why?
-- What is the total cost, and what would stop you changing supplier?
+- Is the total cost of running it understood, and what would stop you changing supplier?
 - How do you manage the legacy technology this depends on?
 
 ### Readiness
