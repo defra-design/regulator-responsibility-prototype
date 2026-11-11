@@ -5,11 +5,13 @@
 | | |
 |---|---|
 | Status | Prepared [date]. Refined [date]. |
-| Session | [Date and time] |
+| Readiness | [Ready to discuss / Answer the Before questions first / Too big: split]: [one sentence] |
+| Session | [Date, time and length] |
 | In the room | Business: [role]. Development: [role]. Test: [role]. Also: [only if needed]. |
+| Requirements as of | [Date] ([link]) |
 | See it | [Prototype link] |
 
-Tags: `grounded` = a source shows it · `team-stated` = someone said it, with the date · `assumption` = not yet evidenced.
+Tags: `grounded` = a source shows it · `team-stated` = someone said it, with the date · `assumption` = not yet evidenced · `prototype-only` = only the prototype shows it, to confirm.
 
 ## What this is
 
@@ -17,34 +19,35 @@ Tags: `grounded` = a source shows it · `team-stated` = someone said it, with th
 
 User needs: [ID and wording, quoted exactly] · Evidence: [link]
 
+## Since the last pack
+
+- [What changed: moved IDs, wrong tags, rows that no longer hold. Delete this section if there is no earlier pack.]
+
+## Running order
+
+| Item | Open | Blocking questions | Readiness |
+|---|---|---|---|
+| [Rule group or slice] | [Prototype link, who is signed in, starting state] | [Q numbers or none] | [Ready to discuss / Answer the Before questions first / Too big: split] |
+
 ## Coverage
 
 | Area | Status | Where to see it, or what is open |
 |---|---|---|
-| Users and needs | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Journey | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Rules | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| States | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Data | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Content | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Accessibility | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Security and privacy | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Operations | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
-| Success | [Covered / Partly / Gap / Not relevant] | [Link, Q number or reason] |
+| [Relevant area] | [Covered / Partly / Partly (not tested) / Gap] | [Link or Q number] |
+
+Not relevant: [area: reason · area: reason]
 
 ## Rules the prototype follows
 
-| Rule | Source | See it |
+| Rule | Source | Start here |
 |---|---|---|
 | [One line] | [Tag and link] | [Prototype link] |
 
 ## Open questions
 
-Grouped by who can answer. In each group, questions that could block the work come first.
-
-| # | Question | Who can answer | Answer |
-|---|---|---|---|
-| Q1 | [Question] | [Business / Development / Test / other] | — |
+| # | Question | Who can answer | When | Blocks | Answer |
+|---|---|---|---|---|---|
+| Q1 | [Question] | [Role] | [Before / In the room / Park] | [Item or nothing] | — |
 
 Prototype issues: [bugs found, for the tester. Delete this line if none.]
 
@@ -58,9 +61,13 @@ Prototype issues: [bugs found, for the tester. Delete this line if none.]
 
 ## Decisions
 
-| # | Decision | Made by | Date |
-|---|---|---|---|
-| D1 | | | |
+| # | Decision | Made by (role) | Date | Closes |
+|---|---|---|---|---|
+| D1 | | | | [Q number] |
+
+## Split off
+
+- [One line each]
 
 ## What the prototype needs to change
 

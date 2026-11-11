@@ -32,16 +32,36 @@ The output is one short Markdown document, the pack, built from
 ## Rules
 
 - Never write or change wording that users see. Quote it exactly, with
-  `file:line`, or use `[Placeholder]`.
+  `file:line` (or the file and function when code builds the wording), or
+  use `[Placeholder]`.
 - Never answer a question for the team. If no source settles it, it is a
   question.
-- Tag every claim with the tags in the pack's key: grounded, team-stated
-  (with the date) or assumption.
+- Tag every claim with the tags in the pack's key: `grounded`,
+  `team-stated` (with the date), `assumption` or `prototype-only`. A
+  status a document gives itself, such as Met, is `team-stated` with the
+  document's date.
+- `prototype-only` is behaviour you can only see in the prototype's code,
+  data or notes. Code is never `grounded`. A `prototype-only` rule goes to
+  the open questions to be confirmed, not into the rules as agreed.
 - A prototype is not evidence that users need something. It is what is
   being refined.
+- No row may describe only what the prototype does today. Each rule or
+  unhappy path needs a target from a source, or a question number.
+- What the prototype cannot show (two people acting at once, live volumes,
+  where live data comes from, sign-in) is always a question, with the role
+  outside the room who can answer it. Never rate it from inference.
 - A decision with legal effect stays with a person. If the feature
   automates a grant, refusal, acceptance, rejection or cancellation, raise
   it as a question.
+- Roles only. No people's names, hostnames, costs or security weaknesses
+  in the pack.
+<!-- repo-only -->
+- By design, not gaps: never raise as a question or Gap anything the
+  `business-analyst` agent's Boundaries or CLAUDE.md "Domain rules" settle,
+  for example that only the admin user allocates or that v3 and v4 are
+  independent. If a newer agreed requirement contradicts one of these, do
+  not settle it either way: it is a Before question for business.
+<!-- /repo-only -->
 
 ## Ask first
 
@@ -50,8 +70,15 @@ In one message:
 1. What to check: a prototype page, journey or folder, and which version.
 2. Before or after the session? If after, ask for the notes and go to
    "After the session".
-3. Who will be in the room: business, development, test, and anyone else.
-   "Don't know" is fine.
+3. Who will be in the room, by role: business, development, test, and
+   anyone else. "Don't know" is fine.
+4. The session date and length. "Don't know" is fine.
+
+If the area already has a pack in an older format, ask before
+restructuring it. Never overwrite the team's stories. If the old pack
+covers a wider scope than this run, write a new pack and link the old
+one. List what has changed since the old pack (moved IDs, wrong tags,
+rows that no longer hold) in the new pack's "Since the last pack".
 
 ## Before the session
 
@@ -72,66 +99,143 @@ scenarios already tested.
 | Requirements and decisions | `app/docs/*/requirements/`, memory, `briefs/`, `app/data/changes/` |
 <!-- /repo-only -->
 
+**Check the requirements are current.** Find the newest agreed requirements
+for the area and whether it replaces an older set. Re-check every ID you
+cite against it, and which sections or roles each status applies to. A
+requirement agreed since the last pack is a rule, not a question. An ID
+that has moved is a Before question. Put the date and link in the pack's
+"Requirements as of" row.
+
+**Reuse what other skills have found. Do not work it out again.** Read, if
+they exist for the area:
+
+- the `ready-for-build` scenarios catalogue: results, example links and
+  gaps where the rule is unclear
+- the `model-data-states` model: rules, open questions, example records
+- the `accessibility-review` report: what is still open
+- the `service-assessment-check` doc: the team's dated answers for points
+  9, 10 and 14
+
+It is out of date if the pages it tested have changed since its date
+(check the version history). If one is missing or out of date, rate from
+what exists, mark the area
+Partly (not tested) and offer that skill. Never block the run on it.
+<!-- repo-only -->
+
+Run the `business-analyst` agent on the area and map its scenarios,
+gotchas and questions into the coverage, rules and questions.
+<!-- /repo-only -->
+
 Before you state anything about the prototype:
 
 - Read the code for each section, role and branch. Say where a rule holds
   and where it does not.
 - If a requirement and the code disagree, it is a question. Quote both.
-- Open each record in the running prototype, in a new browser session so
-  you see the starting data, before you link to it.
-- Say what the prototype cannot show. For example, data kept in one browser
-  session cannot show what happens when two people act at once.
+- Open a record in the running prototype only when no catalogue or model
+  already gives an example link for it. Use a new browser session so you
+  see the starting data, and say who is signed in, their scope, the date
+  and the record's state.
+- Never use counts from mock data as expected results.
 
 ### 2. Check coverage
 
-Go through each area. Mark it Covered, Partly, Gap or Not relevant. Covered
-means the prototype shows it and you have checked it: link to the page. For
-Partly or Gap, write the question that would close it and who can answer
-it. For Not relevant, give the reason.
+Go through each area. Mark it Covered, Partly, Gap or Not relevant.
 
-| Area | What to check | Source |
+- **Covered** needs proof: a tested result with an example link, an
+  `accessibility-review` report, or a dated answer from the team. Reading
+  code is never enough on its own.
+- **Partly** means some of that proof is missing. Say "Partly (not tested)"
+  when the only evidence is the code.
+- **Gap** means nothing shows it. Write the question that would close it.
+- **Not relevant** needs a reason.
+
+| Area | Covered when | Source |
 |---|---|---|
-| Users and needs | Who uses it, which needs it meets, the evidence | Service Standard point 1; Service Manual, learning about user needs |
-| Journey | What comes before and after, including letters, emails and other systems | Service Standard points 2 and 3 |
-| Rules | What the prototype does, and the law, policy or decision behind each rule | Service Standard point 2 |
-| States | Every status, plus empty, error, no permission, already done by someone else, out of date | GOV.UK Pay blog on BDD; Service Manual, quality assurance |
-| Data | What it reads and changes, and where that data comes from in the live service | DDaT business analyst role |
-| Content | Wording exists for each state, and who owns it | Service Standard point 4 |
-| Accessibility | The parts most likely to cause a barrier | Inside GOV.UK blog on accessibility acceptance criteria; Service Standard point 5 |
-| Security and privacy | Who can see and do what, and what is recorded | Service Standard point 9 |
-| Operations | Volumes, peaks, what happens when something fails | Service Standard point 14 |
-| Success | How we will know it worked | Service Standard point 10 |
+| Users and needs | Research tested this design with users, not only that the need exists. Otherwise Partly, with a question for the user researcher | [Point 1](https://www.gov.uk/service-manual/service-standard/point-1-understand-user-needs) |
+| Journey | What comes before and after, including letters, emails, other systems, and the staff who handle the case off screen | [Points 2](https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem) and [3](https://www.gov.uk/service-manual/service-standard/point-3-join-up-across-channels) |
+| Rules | Each rule has a source, and a tested result | Point 2 |
+| States | Every unhappy path below is Covered, cannot be shown (a question), or has a question number | [Error message](https://design-system.service.gov.uk/components/error-message/), [problem with the service pages](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) |
+| Data | Where each piece comes from in the live service, with an owner | Point 2 |
+| Content | Wording exists for each state, with its owner. A permission or eligibility problem has its own page, not an error message | [Point 4](https://www.gov.uk/service-manual/service-standard/point-4-make-the-service-simple-to-use) |
+| Accessibility | An `accessibility-review` report. Without one, Partly: list the riskiest interactions as questions and offer the review | [Point 5](https://www.gov.uk/service-manual/service-standard/point-5-make-sure-everyone-can-use-the-service) |
+| Security and privacy | Who can see and do what, and what is recorded: a dated team answer | [Point 9](https://www.gov.uk/service-manual/service-standard/point-9-create-a-secure-service) |
+| Operations | Volumes, peaks, what happens when something fails: a dated team answer | [Point 14](https://www.gov.uk/service-manual/service-standard/point-14-operate-a-reliable-service) |
+| Success | How we will know it worked: a dated team answer | [Point 10](https://www.gov.uk/service-manual/service-standard/point-10-define-success-publish-performance-data) |
+
+For a service used only by staff, assisted digital is Not relevant: say so
+with that reason ([assisted digital support](https://www.gov.uk/service-manual/helping-people-to-use-your-service/assisted-digital-support-introduction)).
+
+**Unhappy paths.** Keep what happens the same and vary what is true
+before it (Dan North's method, not GDS). Use this list to find what the
+scenarios already found missed. Each one that is missing becomes a
+question, and the States row lists their numbers:
+
+- each status the record can be in
+- each role, and someone outside the scope (another team or area, a
+  direct link to a record they cannot see, a record that does not exist)
+- no data: each list's empty state, a search with no results
+- each input's errors: empty, too long, wrong format
+- already done by someone else, two people at once, list out of date,
+  record changed while someone holds it
+- part of a bulk action fails
+- saving fails, or the session times out: questions for development
 
 Keep it in proportion. A small feature may have only three relevant areas.
 
 ### 3. List the rules
 
-One line per rule, with its source and a link to the page that shows it.
-The team confirms or changes each one. It is not a specification.
+One line per rule, with its source and a link to where to start in the
+prototype. The team confirms or changes each one. It is not a
+specification. If no source gives the outcome, it is a question, not a
+rule.
 
 ### 4. Write the questions
 
-Group the questions by who can answer: business, development, test, or
-others such as design, content, policy, data or security. In each group,
-put questions that could block the work first. Ask only what the sources
-could not answer.
+Route each question to the role that holds the answer: business,
+development, test, or others such as design, content, policy, data or
+security. Ask only what the sources could not answer.
+
+For each, say:
+
+- **When:** Before (answer before the session, by the day before), In the
+  room, or Park (not needed for this work). A question for anyone not in
+  the room is Before.
+- **Blocks:** which item it holds up, or nothing.
 
 If the prototype has a bug, list it under "Prototype issues" for the
 tester. Do not fix it.
 
-### 5. Check your work
+### 5. Readiness and running order
 
-Give the pack to a new agent, with `references/refinement-practice.md`.
-Tell it to only read. Ask it to check every claim, link and `file:line`
-against the code, and to find missed states, rules and questions. Check its
-biggest claims yourself, add what holds up, and tell the user what you
-rejected.
+Split the work into items to discuss: a rule group or slice, not a story.
+Give each one a readiness line, and the pack one overall:
+
+- **Ready to discuss**
+- **Answer the Before questions first**
+- **Too big: split** — many open questions on one item, one rule with many
+  examples, or more than five or six examples the room needs to talk
+  through, not counting scenarios already tested (Matt Wynne and Dan North,
+  not GDS)
+
+It is a judgement, not a gate. Put the running order in the pack: ready
+items first, each with what to open and its blocking questions. Allow
+about 25 minutes an item (not GDS). If the items do not fit the session
+length, suggest a second session.
+
+### 6. Check your work
+
+Give a new agent the pack, the Rules above, the unhappy-path list and the
+evidence you read. Tell it to only read. Ask it to check every claim, link
+and `file:line` that a catalogue or model does not already settle, and to
+find missed states, rules and questions. Check its biggest claims
+yourself. Tell the user what you added and what you rejected, with
+reasons.
 
 Then run the `content-designer` agent on the pack. Tell it to skip quoted
-wording and quoted user needs. Apply the changes you agree with to the pack
-only.
+wording and quoted user needs. Give its findings to the user and apply
+only what they agree.
 
-### 6. Save and report
+### 7. Save and report
 
 Ask where to save it. If the user has no preference, use
 `refinement/<YYYY-MM-DD>-<slug>.md`.
@@ -141,20 +245,24 @@ Here, use `app/docs/<topic>/requirements/<feature>-refinement.md`, served at
 `<!-- description: -->` line. If the area already has a pack, update it.
 <!-- /repo-only -->
 
-Tell the user where the pack is, how many of the ten areas are Covered, the
-gaps, and the three questions that most need answers. If a gap should be
-fixed in the prototype before the session, offer a brief: a short plan for
-the change, made with the `brief` skill.
+Tell the user where the pack is, the overall readiness, how many of the
+relevant areas are Covered, the gaps, and the three questions that most
+need answers. If a gap should be fixed in the prototype before the
+session, offer a brief: a short plan for the change, made with the
+`brief` skill.
 
 ## After the session
 
 1. Read the pack and the notes. Ask about anything you cannot place.
-2. Record each decision with who made it and the date, tagged team-stated.
-   Record each answer against its question. Leave unanswered questions
+2. Record each decision with the role that made it and the date, tagged
+   `team-stated`, and the question it closes. Leave unanswered questions
    open.
-3. Update the coverage and rules to match.
-4. List what the prototype needs to change, one line each.
-5. Offer one brief that covers those changes.
+3. Update the coverage, rules and readiness to match.
+4. List items the team split off, one line each.
+5. List what the prototype needs to change, one line each.
+6. Offer one brief that covers those changes. Its starting inputs are the
+   decisions, and any wording agreed in the session goes in its Content
+   table, verbatim.
 
 The team's stories and acceptance criteria live in their own tools. Link to
 them if the user gives you the links.
