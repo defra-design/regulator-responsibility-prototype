@@ -221,6 +221,15 @@
                     <td class="govuk-table__cell">Checking progress is casework: seeing completed work and who completed it (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-15</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-17</a>, <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-23</a>). Looking back is investigation: seeing what a producer submitted in previous years to compare over time (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-04</a>).</td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
                   </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">ALC-D02</td>
+                    <td class="govuk-table__cell">
+                      <strong>Show the admin user everything that moves when they assign or unassign a producer's work</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Registration is allocated by producer, so assigning or unassigning one submission moves all of that producer's registration submissions, in every list (large and small), and its H1 packaging data (<a class="govuk-link" href="#registration">REG-01</a>). Nothing on the page says so, and the counts on other tabs change too. Found in the business analyst review of v4 registration allocation, 11 November 2026.</p>
+                    </td>
+                    <td class="govuk-table__cell">The admin user unassigns work to reassign it (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-08</a>) and needs to see what is assigned and unassigned (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-16</a>). Moving more than they chose, without being told, breaks both.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -322,9 +331,79 @@
                     <td class="govuk-table__cell">The caseworker needs to know the query has been answered and which submission to review next. User needs <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">ENG-01</a> and <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-01</a>. Open question: today a re-submission only follows a granted or refused submission, never a queried one, so this changes that rule.</td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
                   </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-05</td>
+                    <td class="govuk-table__cell">
+                      <strong>A decision cannot be overwritten by a second one</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">If two caseworkers have the same registration open and one decides it, a decision sent afterwards from the other's page is not saved. The second caseworker sees that the submission has already been decided, and by whom. In the prototype today the later decision replaces the earlier one and who made it (<code>app/routes/v4/cdp-migration.js</code>, grant registration). Assumption, not yet agreed by the team: follows from every decision recording who made it. Found in the business analyst review of v4 registration allocation, 11 November 2026.</p>
+                    </td>
+                    <td class="govuk-table__cell">Anyone who can open a case can decide it, so two people can act on one case. Without this the record of who decided is lost, and caseworkers need that history for later decisions (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-24</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Registration open questions</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Question</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q01</td>
+                    <td class="govuk-table__cell">
+                      <strong>Does a re-submission go to the caseworker who holds the producer, or the one who decided the original?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0"><a class="govuk-link" href="#registration">REG-02</a> says &ldquo;the caseworker who worked on the original submission&rdquo;. These differ when the admin user decides a case a basic user holds. The prototype gives it to whoever holds the producer.</p>
+                    </td>
+                    <td class="govuk-table__cell">The aim of REG-02 is that someone who knows the submission picks it up. Caseworkers need to see who worked on a producer last (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-03</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q02</td>
+                    <td class="govuk-table__cell">
+                      <strong>When a producer moves to another nation while its registration is being worked on, who gets the case?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A new registered address or company number can move a producer to another regulator. Options: hand it to the other regulator, leave it with the caseworker until decided, or return it to Unassigned. In the prototype the nation never changes during a session, so this cannot be shown yet.</p>
+                    </td>
+                    <td class="govuk-table__cell">Each regulator only sees its own nation, so the case would leave the caseworker's list without warning. Producers are allocated by location (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-09</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q03</td>
+                    <td class="govuk-table__cell">
+                      <strong>What happens to a pending re-submission, and the producer's H1 packaging data, when the registration is cancelled?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Can a granted registration be cancelled while a re-submission to it is pending? If so, is the re-submission closed, and does the H1 packaging data stay in the caseworker's queue? The prototype leaves both with their caseworker.</p>
+                    </td>
+                    <td class="govuk-table__cell">Cancelling a registration cancels the producer's obligations, so work left open on it may no longer be needed.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q04</td>
+                    <td class="govuk-table__cell">
+                      <strong>Does the newest registration re-submission supersede an older pending one?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Packaging data has this rule (<a class="govuk-link" href="#submission-history">SUB-04</a>). Nothing says the same for registration.</p>
+                    </td>
+                    <td class="govuk-table__cell">Caseworkers need to know which submission to decide on (<a class="govuk-link" href="#submission-history">SUB-D01</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q05</td>
+                    <td class="govuk-table__cell">
+                      <strong>When a producer joins or leaves a compliance scheme, does its case and caseworker go with it?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Direct and scheme registrations are in separate lists. It is not decided whether the case follows the producer or stays with the submission.</p>
+                    </td>
+                    <td class="govuk-table__cell">The same producer could end up with two caseworkers, or lose the one who knows it (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-03</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">REG-05 and the open questions came from the business analyst review of v4 registration allocation, 11 November 2026. Whether a queried registration can be re-submitted is already open under <a class="govuk-link" href="#registration">REG-04</a>.</p>
           </section>
 
           <section id="packaging-data">
