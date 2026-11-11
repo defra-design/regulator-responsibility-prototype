@@ -1,0 +1,34 @@
+{
+  "slug": "v4-completed-actioned-by",
+  "title": "Head the Completed tab's name column Actioned by, and take the cancellation columns off it",
+  "type": "change",
+  "categories": ["content", "visual"],
+  "date": "2026-11-11",
+  "why": "The Completed tab headed its name column Assigned to, but a completed case is not assigned to anyone any more: the name is the person who accepted or cancelled it.\n\n**What changed**\n\n- On every v4 Completed tab the admin user sees (certificates and statements of compliance, registration, packaging data and approved persons), the column is now headed Actioned by.\n- The rule: open work that someone holds is Assigned to; accepted or cancelled work is Actioned by. Assigned to team keeps Assigned to.\n- On certificates and statements of compliance, Completed no longer shows Date cancelled, Reason or Re-submission status, for the admin user or the basic user. Added on 10 November, they made the table wide and repeated Not applicable on every accepted row (46 of 56 direct producer rows).\n- The basic user's certificates Completed tab has no Actioned by column. It is their own work queue, so every row would carry their name.\n\n**Where the cancellation details are now**\n\n- The Download report (Excel) still has the cancelled date, who cancelled it, the reason and the re-submission. It has not changed.\n- Each submission's details page still shows its cancellation and re-submission.\n\n**Also**\n\n- Search results keep Assigned to. They mix open and completed rows under one heading, so the content designer still has to decide what that column is called.\n- Registration's Completed tab keeps its own Re-submission status column.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "pages": [
+    { "label": "Admin user — certificates Completed, direct producers", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed#completed" },
+    { "label": "Admin user — certificates Completed, compliance schemes", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=completed#completed" },
+    { "label": "Basic user — certificates Completed", "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer#completed" },
+    { "label": "Admin user — registration Completed", "url": "/v4/registration?persona=admin-user#completed" },
+    { "label": "Admin user — packaging data Completed", "url": "/v4/packaging-data?persona=admin-user#completed" },
+    { "label": "Admin user — approved persons Completed", "url": "/v4/approved-persons?persona=admin-user#completed" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Certificates admin user — Completed tab",
+      "before": "changes/v4-completed-actioned-by/before--csoc-admin-user-completed.png",
+      "after": "changes/v4-completed-actioned-by/after--csoc-admin-user-completed.png"
+    },
+    {
+      "label": "Certificates basic user — Completed tab",
+      "before": "changes/v4-completed-actioned-by/before--csoc-basic-user-completed.png",
+      "after": "changes/v4-completed-actioned-by/after--csoc-basic-user-completed.png"
+    },
+    {
+      "label": "Registration admin user — Completed tab",
+      "before": "changes/v4-completed-actioned-by/before--registration-admin-user-completed.png",
+      "after": "changes/v4-completed-actioned-by/after--registration-admin-user-completed.png"
+    }
+  ]
+}

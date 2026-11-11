@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-10T16:10:05.167Z",
+  "generatedAt": "2026-11-11T15:24:09.968Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5131,6 +5131,74 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "fix(v4): basic user's CSoC Completed tab drops Actioned by",
+        "body": "It is their own work queue, so every row is theirs.",
+        "date": "2026-11-11",
+        "isoDate": "2026-11-11T15:21:37Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "197817f8ba326606a84216087d6408f1b19b9d44",
+            "shortSha": "197817f",
+            "subject": "fix(v4): basic user's CSoC Completed tab drops Actioned by",
+            "isoDate": "2026-11-11T15:21:37Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/197817f8ba326606a84216087d6408f1b19b9d44"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): Completed tabs head the name column Actioned by; CSoC Completed drops cancellation columns",
+        "body": "Open work is assigned; accepted or cancelled work was actioned. Every v4\nCompleted tab (CSoC admin and basic user, registration, packaging data,\napproved persons) now heads the column Actioned by. Assigned to team and\nsearch keep Assigned to.\n\nCSoC Completed (admin and basic user) no longer shows Date cancelled,\nReason or Re-submission status: the report and the details page carry them.\n\nCopy-from-user: chat, 11 Nov 2026 (\"Assigned to change to Actioned by\")",
+        "date": "2026-11-11",
+        "isoDate": "2026-11-11T15:18:18Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "b430db42d079b9bf4ed736cdb34b51fa369d981b",
+            "shortSha": "b430db4",
+            "subject": "feat(v4): Completed tabs head the name column Actioned by; CSoC Completed drops cancellation columns",
+            "isoDate": "2026-11-11T15:18:18Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b430db42d079b9bf4ed736cdb34b51fa369d981b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): running text and summary lists in two-thirds columns",
+        "body": "Text on every v4 page (declaration, Regulation 43, inset and warning\ntext, comments, tab descriptions, the Power BI paragraph and the approved\npeople panel) now sits in a two-thirds column, so it lines up with the\nsummary list and goes full width on smaller screens. The top summary list\non registration, packaging data and organisation details moves into a\ntwo-thirds column, as certificates already had. Replaces the 75-character\nCSS cap. Wording unchanged.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
+        "date": "2026-11-11",
+        "isoDate": "2026-11-11T12:02:35Z",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "7099d03b3f9e6fcfbcb230728f97db25165393b1",
+            "shortSha": "7099d03",
+            "subject": "feat(v4): running text and summary lists in two-thirds columns",
+            "isoDate": "2026-11-11T12:02:35Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7099d03b3f9e6fcfbcb230728f97db25165393b1"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): 1280-pixel page width on list pages",
+        "body": "Every v4 list page, the allocation screens reached from them and the\norganisation search results now set widePage, which widens the header,\nnavigation, content and footer to 1280 pixels with GOV.UK Frontend's\nwidth container mixin. Every column now shows for both users on screens\n1366 pixels or wider. Paragraphs keep to about 75 characters a line.\nDetail and decision pages stay at 960.\n\nOption C from the wide tables design options doc.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
+        "date": "2026-11-11",
+        "isoDate": "2026-11-11T11:51:44Z",
+        "fileCount": 13,
+        "commits": [
+          {
+            "sha": "39d3a63377e29d1162e8e49f9a296f1f5bc20fea",
+            "shortSha": "39d3a63",
+            "subject": "feat(v4): 1280-pixel page width on list pages",
+            "isoDate": "2026-11-11T11:51:44Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/39d3a63377e29d1162e8e49f9a296f1f5bc20fea"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(v4): cancellation detail on the basic user's Completed tab too",
         "body": "The basic user's Completed tab gets Date cancelled, Reason and\nRe-submission status, as the admin user's did in 7efa5253. A basic\nuser's Completed is one row per certificate they decided, so a cancelled\nrow shows their own latest cancellation. The row fields come from one\ncancellationFields helper shared with the admin list.\n\nBrief: briefs/2026-11-09-v4-csoc-cancelled-submissions.md",
         "date": "2026-11-10",
@@ -5708,74 +5776,6 @@
             "subject": "feat(v4): no assign actions on the certificates Not submitted tab",
             "isoDate": "2026-10-23T11:59:32+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a5ae5171d2413364136851437c94dd9c9ce9d1fb"
-          }
-        ]
-      },
-      {
-        "slug": "remove-v4-organisation-details",
-        "title": "feat(v4): remove organisation details submissions",
-        "body": "Why regulators no longer review organisation details submissions and the\nv4 journey never had a dataset, so it only confused readers of the\ncomponent audit. The organisation page under Manage organisation keeps\nits organisation-details name; it is a different thing.",
-        "date": "2026-10-23",
-        "isoDate": "2026-10-23T09:46:30+01:00",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "b1fedf5d31ccc404cc581bb6afd204dafd16fab9",
-            "shortSha": "b1fedf5",
-            "subject": "feat(v4): remove organisation details submissions",
-            "isoDate": "2026-10-23T09:46:30+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b1fedf5d31ccc404cc581bb6afd204dafd16fab9"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v4): rename .v3-* class prefixes to .v4-* in the v4 Sass and templates",
-        "body": "Why _v4.scss was copied from _v3.scss and kept the .v3-* names, so every v4\nrule read as .v4 .v3-foo. v4 is independent of v3, so its classes now carry\ntheir own prefix. The shared application.js hooks (select-all, live search,\nnote truncation) match both prefixes, so v3 is untouched.\n\nVerified: compiled CSS and the <main> of 153 v4 pages are byte-identical\nbefore and after once v4- is normalised back to v3-.",
-        "date": "2026-10-23",
-        "isoDate": "2026-10-23T09:29:56+01:00",
-        "fileCount": 20,
-        "commits": [
-          {
-            "sha": "eb29a477d68e05f2d61de30d23c99e74c81b1331",
-            "shortSha": "eb29a47",
-            "subject": "refactor(v4): rename .v3-* class prefixes to .v4-* in the v4 Sass and templates",
-            "isoDate": "2026-10-23T09:29:56+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/eb29a477d68e05f2d61de30d23c99e74c81b1331"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): CSoC's Submission history, with case notes, on registration and packaging data",
-        "body": "Why the allocation requirements count case notes and the case's activity\nas met for certificates, but registration and packaging data had no way to\nadd a note.\n\n- The Activity section becomes CSoC's Submission history component on both\n  details pages: every submission and decision with who took it and when,\n  plus an \"Add a note\" form, newest first. A blank note shows \"Enter a\n  note\" at the top and by the field, as on CSoC.\n- Notes are shared by an original and its re-submissions, as the activity\n  is; packaging data notes are per submission.\n- The card listing a producer's other submissions is renamed \"Previous\n  submissions\", so the page does not carry two \"Submission history\"\n  headings.\n- Side by sides, the re-submissions doc and the submission history change\n  record (screenshots retaken) updated to match.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T14:06:51+01:00",
-        "fileCount": 13,
-        "commits": [
-          {
-            "sha": "b16eb55b5d2812ecda2a1d7aad385447414bd83e",
-            "shortSha": "b16eb55",
-            "subject": "feat(v4): CSoC's Submission history, with case notes, on registration and packaging data",
-            "isoDate": "2026-10-22T14:06:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b16eb55b5d2812ecda2a1d7aad385447414bd83e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): drop the packaging data \"last 6 months\" line; basic users never self-assign",
-        "body": "Why regulators named the live service's \"actioned submissions for the last\n6 months\" line, and the cut-off behind it, as out of date and a pain, and\nthis list holds every submission. The line is removed from the packaging\ndata list; the heading keeps the same space above the search.\n\nAlso records, in CLAUDE.md, that basic users never assign themselves work\nor browse unassigned submissions: only the admin user allocates. The\npackaging side by side flags on both now meet.",
-        "date": "2026-10-22",
-        "isoDate": "2026-10-22T13:41:54+01:00",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "d4c7ce86afdf7a7116ef3e07a141c14e15ae7e40",
-            "shortSha": "d4c7ce8",
-            "subject": "fix(v4): drop the packaging data \"last 6 months\" line; basic users never self-assign",
-            "isoDate": "2026-10-22T13:41:54+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d4c7ce86afdf7a7116ef3e07a141c14e15ae7e40"
           }
         ]
       }
