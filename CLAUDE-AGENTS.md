@@ -125,6 +125,8 @@ The stages are in CLAUDE.md, "How we work: stages". Agents slot in:
 4. **Content** — `content-designer` checks the brief's Content table for consistency; findings go to the user.
 7. **Verify** — the post-change reviewers above, then `qa-reviewer` walks the brief's scenarios, then `doc-reviewer`.
 
+Once a feature is in the prototype and before engineers build it, the `refine-a-feature` skill prepares the refinement or three amigos session. Its decisions feed the next brief.
+
 ---
 
 ## Development workflow
