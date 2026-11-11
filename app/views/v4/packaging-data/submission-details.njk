@@ -123,8 +123,8 @@
       </div>
     {% endif %}
 
-    <span class="govuk-caption-xl">Manage packaging data submissions</span>
-    <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+    <span class="govuk-caption-l govuk-!-margin-bottom-2">Manage packaging data submissions</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ submission.orgName }}</h1>
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -262,14 +262,15 @@
       {% endif %}
     {% endif %}
 
-    {{ govukSummaryList({
-      card: {
-        title: {
-          text: "Submission details - " + submission.SubmissionPeriod + " submission period" if submission.SubmissionPeriod else "Submission details"
-        }
-      },
-      rows: baseRows
-    }) }}
+    {# As on certificate details: an h2 over a plain list, no summary card. #}
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <h2 class="govuk-heading-m">{{ "Submission details - " + submission.SubmissionPeriod + " submission period" if submission.SubmissionPeriod else "Submission details" }}</h2>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukSummaryList({ rows: baseRows }) }}
+      </div>
+    </div>
 
     {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
     {{ submissionHistory({
@@ -283,6 +284,8 @@
     {% set wf = { idParam: "ref" } %}
     {% set recordId = submission.refNumber %}
     {% set showViewColumn = true %}
+    <hr class="govuk-section-break govuk-section-break--l">
+
     <div class="govuk-!-margin-bottom-8">
       {% include "v4/includes/allocation/activity.njk" %}
     </div>

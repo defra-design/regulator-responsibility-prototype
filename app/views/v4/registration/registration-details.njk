@@ -6,7 +6,7 @@
    registration-details-body.njk, with the allocation extras removed:
    no Assigned-to row, no activity timeline, no case notes, no
    Compare data button, no persona gating. The producer and regulator
-   comment cards come back in their place, as on the v1 page this
+   comments come back in their place, as on the v1 page this
    option is migrating.
 
    Field list checked against the live service's registration
@@ -133,8 +133,8 @@
       </div>
     {% endif %}
 
-    <span class="govuk-caption-xl">Manage registration submissions</span>
-    <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
+    <span class="govuk-caption-l govuk-!-margin-bottom-2">Manage registration submissions</span>
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ submission.orgName }}</h1>
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -319,14 +319,14 @@
       {% set _ = summaryRows.push(row) %}
     {% endfor %}
 
-    {{ govukSummaryList({
-      card: {
-        title: {
-          text: "Submission details"
-        }
-      },
-      rows: summaryRows
-    }) }}
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <h2 class="govuk-heading-m">Submission details</h2>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukSummaryList({ rows: summaryRows }) }}
+      </div>
+    </div>
 
     {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
     {{ submissionHistory({
@@ -335,29 +335,33 @@
       downloadHref: downloadUrl
     }) }}
 
-    {# The card shell is written out rather than passed to the macro so the
-       offline payment box sits inside the card, as it does on the live
-       service. The rows themselves are still the macro's. #}
-    <div class="govuk-summary-card">
-      <div class="govuk-summary-card__title-wrapper">
-        <h2 class="govuk-summary-card__title">Payment details</h2>
-      </div>
-      <div class="govuk-summary-card__content">
-        {% include "v4/registration/includes/payment-details-list.njk" %}
+    {# Sections as on certificate details (v4/includes/detail-body.njk): an
+       h2 over plain content, no summary cards. The payment table stays full
+       width, like the certificate's recycling obligations table. #}
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <h2 class="govuk-heading-m">Payment details</h2>
+    {% include "v4/registration/includes/payment-details-list.njk" %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-heading-m">Producer comments</h2>
+        <p class="govuk-body">We have provided the latest financial reports as requested. Let us know if you need any further information.'</p>
       </div>
     </div>
 
-    {{ summaryCardComments({
-      title: "Producer comments",
-      text: "We have provided the latest financial reports as requested. Let us know if you need any further information.'"
-    })
-  }}
+    <hr class="govuk-section-break govuk-section-break--l">
 
-    {{ summaryCardComments({
-      title: "Regulator comments",
-      text: "Reviewed the provided documents and financial reports. All requirements appear to be met, but awaiting confirmation of compliance scheme membership. Please update with the latest supporting evidence if available."
-    })
-  }}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-heading-m">Regulator comments</h2>
+        <p class="govuk-body">Reviewed the provided documents and financial reports. All requirements appear to be met, but awaiting confirmation of compliance scheme membership. Please update with the latest supporting evidence if available.</p>
+      </div>
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--l">
 
     {# Submission history, CSoC's component: every submission and decision in
        the case, with who took it, and the case notes, newest first. Notes

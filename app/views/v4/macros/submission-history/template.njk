@@ -1,6 +1,6 @@
 {#
   Historical submissions on the registration and packaging data details pages,
-  in its own "Previous submissions" summary card, always shown: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
+  in its own "Previous submissions" section, always shown: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
   downloads the one sample file (downloadHref), as no record holds its own;
   give rows an href once the data has per-submission files.
 
@@ -59,14 +59,9 @@
   {% endif %}
 {% endset %}
 
-{# The card shell is written out because govukSummaryList's card holds only
-   summary list rows, not a table. #}
-<div class="govuk-summary-card">
-  <div class="govuk-summary-card__title-wrapper">
-    <h2 class="govuk-summary-card__title">Previous submissions</h2>
-  </div>
-  <div class="govuk-summary-card__content">
-    {{ historyHtml | safe }}
-  </div>
-</div>
+{# A section as on certificate details: break, h2, content. #}
+<hr class="govuk-section-break govuk-section-break--l">
+
+<h2 class="govuk-heading-m">Previous submissions</h2>
+{{ historyHtml | safe }}
 {% endif %}
