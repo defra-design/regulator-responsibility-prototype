@@ -1860,7 +1860,8 @@ function registerM3AllocationRoutes (router) {
     var search = buildSearchVars(req, mineForSearch, journeyBaseFor('basic-user'), true)
 
     var listLocals = listView.buildListLocals(WF, data, {
-      columns: WF.columnsFor(producerType, { obligations: true }),
+      // Own work queue: every Completed row is theirs, so no Actioned by.
+      columns: WF.columnsFor(producerType, { obligations: true }).filter(function (c) { return c.key !== 'actioned-by' }),
       searchColumns: WF.searchColumnsFor(producerType, { obligations: true }),
       tabSpecs: WF.ownWorkTabs,
       subNavValue: producerType,
