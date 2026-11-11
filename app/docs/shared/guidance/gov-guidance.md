@@ -1,5 +1,7 @@
 # Extended producer responsibility for packaging: GOV.UK guidance
 
+<!-- date: 2026-10-21 -->
+
 <!-- description: A saved copy of the GOV.UK guidance collection on extended producer responsibility for packaging, last updated 8 October 2025. -->
 
 Collection

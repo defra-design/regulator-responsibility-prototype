@@ -789,7 +789,7 @@ const DOCS_FOLDERS = {
 };
 
 // The index sections, in display order. This is the ONE place that decides
-// where a doc is listed: `key` docs show first, in the order given; `docs`
+// where a doc is listed: `key` docs show first, newest first; `docs`
 // claims docs whose folder belongs to another section; every other doc in a
 // folder falls to its folder's section (above), after the key docs, newest first.
 // Listed by base filename, which is unique across app/docs.
@@ -946,6 +946,8 @@ function buildDocEntry (topicSlug, typeSlug, file) {
       const d = content.match(/^#\s+.+$\n+([^\n>].*?)(?:\n\n|$)/m);
       description = d ? d[1].substring(0, 200) : null;
     }
+    const when = content.match(/<!--\s*date:\s*(\d{4}-\d{2}-\d{2})\s*-->/i);
+    date = when ? when[1] : null;
   }
   return {
     filename: base,
@@ -994,7 +996,7 @@ function groupDocs (groups, docs) {
 
 /**
  * Everything the docs index shows: each section's docs (key docs, then the
- * rest newest first) and the archive. Runs on each request so new files appear
+ * rest, each newest first) and the archive. Runs on each request so new files appear
  * without a restart.
  */
 function buildDocsIndex () {
@@ -1007,7 +1009,7 @@ function buildDocsIndex () {
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
     sections: DOCS_SECTIONS.map(function (s) {
-      const keyDocs = s.key.map(byName).filter(Boolean);
+      const keyDocs = s.key.map(byName).filter(Boolean).sort(newestFirst);
       const docs = keyDocs.concat(
         live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst));
       const moreDocs = docs.slice(keyDocs.length);

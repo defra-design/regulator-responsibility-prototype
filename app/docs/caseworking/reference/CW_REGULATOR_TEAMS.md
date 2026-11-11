@@ -1,5 +1,7 @@
 # Regulator teams and their pain points: reference
 
+<!-- date: 2026-10-21 -->
+
 <!-- description: A reference list of the regulator teams, what each one does, and the pain points they report. -->
 
 Documenting the different teams, pain points and needs for Regulators.

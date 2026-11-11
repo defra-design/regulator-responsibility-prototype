@@ -1,5 +1,7 @@
 # v4 allocation, first release: refinement pack
 
+<!-- date: 2026-11-10 -->
+
 <!-- description: Refinement and three amigos pack for v4 allocation's first release across registration, packaging data, approved person applications and certificates: stories, example maps, unhappy paths and open questions. -->
 
 | | |

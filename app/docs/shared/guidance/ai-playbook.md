@@ -1,5 +1,7 @@
 # AI Playbook for the UK Government: summary
 
+<!-- date: 2026-11-05 -->
+
 <!-- description: The rules from GDS's AI Playbook (February 2025) that apply when a design proposes AI or automation: the 10 principles, use cases to avoid, human oversight, transparency and security. -->
 
 Source: [Artificial Intelligence Playbook for the UK Government][pdf], Government Digital Service, February 2025 (118 pages). Page numbers below link to the page in the PDF. It is a summary of the parts of the artificial intelligence (AI) playbook that bear on this prototype, not the full text. Page numbers are PDF page numbers, and a link to a range goes to its first page. Read the PDF for anything not covered here.

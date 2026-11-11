@@ -1,5 +1,7 @@
 # pEPR guidance: summary
 
+<!-- date: 2026-10-21 -->
+
 <!-- description: A summary of the key pEPR rules in the GOV.UK guidance: who must register, reporting packaging data, fees, PRN obligations and key dates. -->
 
 Summary of key rules from [GOV.UK guidance: Extended producer responsibility for packaging](https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do).

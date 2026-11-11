@@ -1,5 +1,7 @@
 # Producer responsibility (packaging) regulations 2024: full text
 
+<!-- date: 2026-10-21 -->
+
 <!-- description: The full text of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024, as originally made. -->
 
 Status: This is the original version (as it was originally made).

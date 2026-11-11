@@ -1,5 +1,7 @@
 # DWP Frontend component reference
 
+<!-- date: 2026-10-21 -->
+
 <!-- description: The DWP Frontend components available to the prototype, and when to use them alongside GOV.UK and MoJ components. -->
 
 This prototype uses `@dwp/dwp-frontend` v3.4.0 alongside GOV.UK Frontend v5.13.0 and MoJ Frontend v8. DWP Frontend extends the GOV.UK Design System with components and patterns tailored to **DWP services — particularly internal staff-facing tools** that sit outside the GOV.UK citizen-facing brand (e.g. Universal Credit agent interfaces).

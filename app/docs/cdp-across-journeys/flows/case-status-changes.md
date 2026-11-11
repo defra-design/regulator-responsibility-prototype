@@ -1,5 +1,7 @@
 # Status changes by case type
 
+<!-- date: 2026-11-10 -->
+
 <!-- description: Every status a regulator case can be in, every way it changes, and every path from first submission onward, for approved and delegated people, registration, packaging data and certificates and statements of compliance. -->
 
 How the status of each regulator case type changes. For each one: a diagram of every status change, then a tree of every path from first submission, including changes after a decision such as Pending > Queried > Granted > Cancelled. Built from the regulations, domain rules and team decisions. Nothing here is signed off.
