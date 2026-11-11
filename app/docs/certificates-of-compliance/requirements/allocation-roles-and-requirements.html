@@ -8,7 +8,7 @@
     <title>Allocation: roles and requirements</title>
     <meta name="description" content="High-level requirements for the two allocation roles and how each regulator team type uses them.">
     <meta name="artifact-type" content="guide">
-    <meta name="artifact-date" content="2026-11-02">
+    <meta name="artifact-date" content="2026-11-11">
 
     <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
     <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -78,21 +78,14 @@
           <nav class="moj-side-navigation" aria-label="Contents">
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
-              <li class="moj-side-navigation__item"><a href="#releases">First and future release</a></li>
-              <li class="moj-side-navigation__item"><a href="#roles">The two roles</a></li>
-              <li class="moj-side-navigation__item"><a href="#current">Current state — what we are building</a></li>
-              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ea-now">Environment Agency — large team</a></li>
-              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#devolved-now">Devolved nations — small team</a></li>
-              <li class="moj-side-navigation__item"><a href="#future">Future state — exploration</a></li>
-              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#roles-later">Team lead and caseworker roles</a></li>
-              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ea-later">Environment Agency — large team</a></li>
-              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#devolved-later">Devolved nations — large team</a></li>
-              <li class="moj-side-navigation__item"><a href="#compare">How the team types compare</a></li>
               <li class="moj-side-navigation__item"><a href="#requirements">Functional requirements</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#open-questions">Notes and open questions</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#gaps-first-release">Gaps in the first release</a></li>
+              <li class="moj-side-navigation__item"><a href="#compare">Roles and releases</a></li>
               <li class="moj-side-navigation__item"><a href="#user-needs">User needs</a></li>
-              <li class="moj-side-navigation__item"><a href="#scope">Scope and decisions</a></li>
-              <li class="moj-side-navigation__item"><a href="#gaps">Gaps and deferred needs</a></li>
-              <li class="moj-side-navigation__item"><a href="#accessibility">Accessibility notes</a></li>
+              <li class="moj-side-navigation__item"><a href="#scope">Decisions</a></li>
+              <li class="moj-side-navigation__item"><a href="#gaps">Deferred needs</a></li>
+              <li class="moj-side-navigation__item"><a href="#accessibility">Accessibility</a></li>
               <li class="moj-side-navigation__item"><a href="#prototype">See it in the prototype</a></li>
             </ol>
           </nav>
@@ -105,191 +98,13 @@
             <span class="govuk-caption-xl">Certificates of compliance &middot; Allocation</span>
             <h1 class="govuk-heading-xl">Allocation: roles and requirements</h1>
 
-            <p class="govuk-body-l">There are two allocation roles. How a team uses them depends on its size and how it wants to share work.</p>
-
-            <p class="govuk-body">There are four regulators: the Environment Agency (England), Natural Resources Wales, the Scottish Environment Protection Agency, and the Northern Ireland Environment Agency. A regulator only allocates producers to caseworkers in its own nation.</p>
+            <p class="govuk-body-l">In the first release everyone has the team lead role (the admin user in the prototype). 17 of 20 agreed requirements are met; 3 are partly met.</p>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="releases">First and future release</h2>
-            <p class="govuk-body">Decided 3 November 2026.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong class="govuk-tag govuk-tag--green">First release</strong> Every role gets the same functionality and the simple initial allocation: the admin user's list, with Unassigned, Assigned to me, Assigned to team and Completed tabs. Anyone can assign, assign to themselves and unassign.</li>
-              <li><strong class="govuk-tag govuk-tag--grey">Future release</strong> We create team lead and caseworker roles, so allocation applies only at team lead level. The team lead allocates and sees Team workload; a caseworker works only the cases assigned to them. The admin user and basic user below are how the prototype shows these two roles.</li>
-            </ul>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="roles">The two roles</h2>
-
-            <h3 class="govuk-heading-m">Admin user <strong class="govuk-tag govuk-tag--green">First release</strong></h3>
-            <p class="govuk-body">Oversees the queue and shares work out. In the first release everyone gets this role. In the future release it becomes the team lead. An admin user can:</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>see unassigned work, work assigned to the team, their own work and completed work, each in its own tab</li>
-              <li>see who holds each case</li>
-              <li>assign selected cases to one or more basic users, saying how many each person gets</li>
-              <li>assign a case to themselves</li>
-              <li>unassign a case</li>
-              <li>add a case note to a case</li>
-            </ul>
-
-            <figure class="shot">
-              <img src="/public/images/allocation-role-requirements/admin-user-certificates.png" alt="Admin user certificates page with four tabs, Unassigned, Assigned to me, Assigned to team and Completed. The Unassigned tab is open, with Assign and Assign to me buttons.">
-              <figcaption>Admin user &mdash; the work split by who holds it, first release (2 November 2026).</figcaption>
-            </figure>
-
-            <hr class="govuk-section-break govuk-section-break--m">
-            <h3 class="govuk-heading-m">Basic user <strong class="govuk-tag govuk-tag--grey">Future release</strong></h3>
-            <p class="govuk-body">Works the cases assigned to them. Comes in the future release as the caseworker role; in the first release nobody is limited to it. A basic user does not allocate. A basic user can:</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>review a submission assigned to them</li>
-              <li>accept or cancel a certificate</li>
-              <li>add a case note to a case</li>
-            </ul>
-
-            <figure class="shot">
-              <img src="/public/images/allocation-role-requirements/basic-user-certificates.png" alt="Basic user certificates page with To action and Completed tabs, showing only their own work.">
-              <figcaption>Basic user &mdash; their own caseload only, split into work to action and completed work.</figcaption>
-            </figure>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="current">Current state &mdash; what we are building</h2>
-            <p class="govuk-body">We are building the first release now. Every role gets the same functionality: the admin user role above. The Environment Agency operates as a large team, and the devolved nations as small teams.</p>
-
-            <hr class="govuk-section-break govuk-section-break--m">
-
-            <h3 class="govuk-heading-m" id="ea-now">Environment Agency &mdash; large team <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
-            <p class="govuk-body">In the first release everyone in the Environment Agency team has the same functionality.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Anyone can see the unassigned work, select cases and set how many each person gets, assign cases to themselves and unassign cases.</li>
-              <li>Each person works the cases assigned to them from Assigned to me.</li>
-            </ul>
-            <p class="govuk-body">Splitting the team into a team lead who allocates and caseworkers who only see their own work comes in the <a class="govuk-link" href="#roles-later">future release</a>.</p>
-
-            <hr class="govuk-section-break govuk-section-break--m">
-
-            <h3 class="govuk-heading-m" id="devolved-now">Devolved nations &mdash; small team <strong class="govuk-tag govuk-tag--green">Being built</strong></h3>
-            <p class="govuk-body">A devolved nation team is small and uses the <strong>admin user</strong> role. They allocate work as suits the team best.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>They use the admin user view to see what is in the queue.</li>
-              <li>They might assign cases to themselves or each other &mdash; or not allocate at all, and just find their producers and action the submission.</li>
-              <li>There is no separate basic user &mdash; the same person manages and reviews their own work.</li>
-            </ul>
-            <p class="govuk-body">This reuses the admin user role without changes. No new features are needed for a small team to start working certificates.</p>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="future">Future state &mdash; exploration</h2>
-
-            <p class="govuk-body">As teams grow and ways of working settle, we may need to add more allocation features. These are early ideas, not commitments.</p>
-
-            <hr class="govuk-section-break govuk-section-break--m">
-
-            <h3 class="govuk-heading-m" id="roles-later">Team lead and caseworker roles <strong class="govuk-tag govuk-tag--grey">Future release</strong></h3>
-            <p class="govuk-body">We create team lead and caseworker roles, so allocation applies only at team lead level.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>A <strong>team lead</strong> oversees the queue. They select cases and set how many each caseworker gets, assign cases to themselves and unassign cases. They see each caseworker's workload in Team workload and can assign by number from the allocation panel.</li>
-              <li>A <strong>caseworker</strong> works the cases assigned to them, in To action and Completed, oldest first. They never see an unassigned pool and never assign work, to themselves or anyone else.</li>
-            </ul>
-            <p class="govuk-body">The prototype shows the team lead as the admin user with the allocation panel (<code>?view=future</code>), and the caseworker as the basic user.</p>
-
-            <hr class="govuk-section-break govuk-section-break--m">
-
-            <h3 class="govuk-heading-m" id="ea-later">Environment Agency &mdash; large team <strong class="govuk-tag govuk-tag--grey">Exploration</strong></h3>
-            <p class="govuk-body">As the caseload grows, the Environment Agency could allocate work by geographical area instead of case by case. Each caseworker covers one area.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Each producer belongs to a geographical area.</li>
-              <li>A producer is assigned to the caseworker who covers that area.</li>
-              <li>An admin user can still reassign work &mdash; for example, to balance caseloads or cover absence.</li>
-            </ul>
-            <p class="govuk-body">This would build on the admin user and basic user roles, adding geographical area as a way to allocate.</p>
-
-            <hr class="govuk-section-break govuk-section-break--m">
-
-            <h3 class="govuk-heading-m" id="devolved-later">Devolved nations &mdash; small team <strong class="govuk-tag govuk-tag--grey">Exploration</strong></h3>
-
-            <p class="govuk-body">User research tells us that devolved teams currently assign caseworkers to producers and work the whole year with that producer's submissions. So we should design the role and the allocation model around how they already work.</p>
-
-            <p class="govuk-body">A coordinator assigns each producer to a caseworker once for the scheme year. That allocation then holds across every process &mdash; registration, approved persons, packaging data, and certificates of compliance &mdash; until the coordinator reassigns it.</p>
-
-            <figure class="shot">
-              <img src="/public/images/allocation-role-requirements/preassigned-allocate.png" alt="Page asking who the coordinator is assigning producers to, with a caseworker chosen from a list.">
-              <figcaption>The coordinator assigns producers to a caseworker for the year.</figcaption>
-            </figure>
-
-            <p class="govuk-body">Each caseworker then has one work queue of their producers, grouped by what needs attention. At the January certification point, certificates of compliance is the live process. The queue surfaces those reviews. Other processes stay quiet until they are due.</p>
-
-            <figure class="shot">
-              <img src="/public/images/allocation-role-requirements/preassigned-certificates.png" alt="Caseworker work queue titled Your producers, grouped into producers that need attention now, listing submissions to action across processes.">
-              <figcaption>The caseworker's year-wide queue &mdash; their producers, with what needs attention now.</figcaption>
-            </figure>
-
-            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-            <h2 class="govuk-heading-l" id="compare">How the team types compare</h2>
-            <table class="govuk-table">
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Status</th>
-                  <th scope="col" class="govuk-table__header">Team type</th>
-                  <th scope="col" class="govuk-table__header">Roles used</th>
-                  <th scope="col" class="govuk-table__header">Who allocates</th>
-                  <th scope="col" class="govuk-table__header">How work is allocated</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td>
-                  <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
-                  <td class="govuk-table__cell">Admin user, for everyone</td>
-                  <td class="govuk-table__cell">Anyone in the team</td>
-                  <td class="govuk-table__cell">Anyone assigns one or more cases to a person, assigns to themselves, bulk assigns or unassigns</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td>
-                  <th scope="row" class="govuk-table__header">Devolved nation, small team</th>
-                  <td class="govuk-table__cell">Admin user only</td>
-                  <td class="govuk-table__cell">Up to the team</td>
-                  <td class="govuk-table__cell">However works best for them &mdash; they may not allocate at all, just find their producers and action the submission</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Future release</strong></td>
-                  <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
-                  <td class="govuk-table__cell">Team lead and caseworker</td>
-                  <td class="govuk-table__cell">Team lead</td>
-                  <td class="govuk-table__cell">Team lead assigns one or more cases to a caseworker, bulk assigns, assigns by number or unassigns, with Team workload</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td>
-                  <th scope="row" class="govuk-table__header">Environment Agency, large team</th>
-                  <td class="govuk-table__cell">Admin user and basic user</td>
-                  <td class="govuk-table__cell">Admin user</td>
-                  <td class="govuk-table__cell">By geographical area &mdash; producers go to the caseworker covering their area</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td>
-                  <th scope="row" class="govuk-table__header">Devolved nation, small team</th>
-                  <td class="govuk-table__cell">Coordinator and caseworker</td>
-                  <td class="govuk-table__cell">Coordinator</td>
-                  <td class="govuk-table__cell">By producer, for the whole year across all processes</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <hr class="govuk-section-break govuk-section-break--l">
 
             <span id="agreed"></span>
             <span id="coverage"></span>
             <h2 class="govuk-heading-l" id="requirements">Functional requirements</h2>
-
-            <h3 class="govuk-heading-m">What an allocation is</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>An allocation maps one case to one user. A case is either unassigned or assigned to exactly one person.</li>
-              <li>An assigned case must be unassigned before it can be assigned to someone else.</li>
-              <li>Unassigning records an event in the case activity but captures no reason.</li>
-              <li>In the current state an allocation applies to one submission. The future-state devolved exploration allocates per producer for the whole scheme year, across all processes.</li>
-            </ul>
 
             <p class="govuk-body">Received 11 November 2026, verbatim from Business Analysis:</p>
             <p class="govuk-body">The case allocation requirements below incorporate pEPR Team Leader, Caseworker, Devolved Regulator, and DEFRA needs. They are intended to capture and agree the overall scope before detailed development work begins. Once agreed, each requirement will be broken down into detailed user stories. Some rows may split into multiple stories. This is a living document, and as stories are written and refined, this document will be updated to reflect any changes in scope.</p>
@@ -332,11 +147,10 @@
             </div>
             <p class="govuk-body">Status is for the first release of v4 certificates and statements of compliance, where everyone has the team lead role (the admin user in the prototype). Reviewed 11 November 2026 on <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending">the admin user&rsquo;s list</a>: 17 of 20 met, 3 partly met.</p>
 
-            <h3 class="govuk-heading-s">Notes</h3>
+            <h3 class="govuk-heading-m" id="open-questions">Notes and open questions</h3>
             <p class="govuk-body">&lsquo;Caseworker&rsquo; means the Basic User role in the roles table.</p>
             <p class="govuk-body">A caseworker must assign an unassigned case to themselves before making a decision on it (CW-09, CWe-10).</p>
 
-            <h3 class="govuk-heading-s">Open questions</h3>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--s">Open questions</caption>
@@ -359,12 +173,18 @@
               <li><strong>OPEN</strong> No answer yet, needs business or design decision</li>
             </ul>
 
-            <h3 class="govuk-heading-s">Where these change earlier decisions</h3>
+
+            <h3 class="govuk-heading-m" id="gaps-first-release">Gaps in the first release</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>In the first release everyone has the team lead role, so CW-01 to CW-08 are met through the admin user&rsquo;s view. CW-03 to CW-06 matter again when a caseworker role comes in a future release: they give the caseworker the full list, the allocations by user, assign to themselves and unassign from themselves. The decision of 3 November 2026 said a caseworker in the future release does not allocate and sees only their own work.</li>
-              <li>The note that a caseworker assigns an unassigned case to themselves before deciding it also applies only once there is a caseworker role. A team lead can decide any case (TL-11). The team decision of 21 October 2026 let a basic user decide any case opened by its address.</li>
-              <li>The note cites &ldquo;CW-09, CWe-10&rdquo;; CW-09 is the DEFRA audit requirement and there is no CWe-10. Check which IDs were meant.</li>
-              <li>CW-09 replaces DF-01 and DF-02. Case notes (old TL-04, CW-02, CW-04), completed cases shown separately (old CW-03) and DR-01 are not in this version. The prototype still has them.</li>
+              <li><strong>TL-03, CW-04</strong> &mdash; no view of allocations by user. Team workload is only in the future view (<code>?view=future</code>).</li>
+              <li><strong>CW-09</strong> &mdash; no role or regulator on the activity record, and no report across EA, NRW, SEPA and NIEA.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Changes from earlier decisions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>CW-03 to CW-06 and the note on deciding only apply once a caseworker role exists. They undo the future-release decisions that a caseworker never allocates (3 November 2026) and can decide any case by its address (21 October 2026).</li>
+              <li>The note cites &ldquo;CW-09, CWe-10&rdquo;. CW-09 is the DEFRA audit row and there is no CWe-10: check with Business Analysis.</li>
+              <li>Dropped from the 6 July set: case notes, completed cases shown separately, DR-01, and DF-01 and DF-02 (now CW-09). The prototype still has case notes.</li>
             </ul>
 
             <details class="govuk-details">
@@ -409,19 +229,46 @@
               </div>
             </details>
 
-            <h3 class="govuk-heading-m">Gaps</h3>
+            <h3 class="govuk-heading-m">What an allocation is</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>TL-03 and CW-04</strong> &mdash; there is no view of allocations by user in the first release. Team workload is in the prototype only as the future view (<code>?view=future</code>).</li>
-              <li><strong>CW-09</strong> &mdash; the activity record has no role or regulator, and there is no report across EA, NRW, SEPA and NIEA.</li>
-              <li><strong>Open question</strong> &mdash; queried cases do not apply to certificates, which have no Queried status. On registration the prototype already keeps a queried case with whoever queried it.</li>
+              <li>One case, one person: a case is unassigned or assigned to exactly one person.</li>
+              <li>A held case is unassigned before anyone else takes it. No reason is captured.</li>
+              <li>An allocation is per submission. A regulator allocates only within its own nation.</li>
             </ul>
-            <p class="govuk-body">Reviewing a case and accepting or cancelling the certificate, and search, are built and working in the prototype but are not allocation requirements &mdash; they are covered by the CSoC MVP, so they are not tracked here.</p>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
+            <span id="releases"></span><span id="roles"></span><span id="current"></span><span id="ea-now"></span><span id="devolved-now"></span><span id="future"></span><span id="roles-later"></span><span id="ea-later"></span><span id="devolved-later"></span>
+            <h2 class="govuk-heading-l" id="compare">Roles and releases</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Who allocates, by release</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Release</th>
+                  <th scope="col" class="govuk-table__header">Roles</th>
+                  <th scope="col" class="govuk-table__header">How work is allocated</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td><td class="govuk-table__cell">Team lead for everyone, in every nation</td><td class="govuk-table__cell">Anyone assigns, assigns to themselves, bulk assigns or unassigns. Small devolved teams may not allocate at all</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Future release</strong></td><td class="govuk-table__cell">Team lead and caseworker</td><td class="govuk-table__cell">Team lead allocates, with Team workload. What a caseworker can do follows CW-01 to CW-08</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td><td class="govuk-table__cell">Environment Agency</td><td class="govuk-table__cell">By geographical area</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td><td class="govuk-table__cell">Devolved nations</td><td class="govuk-table__cell">By producer, for the whole year across every process</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <figure class="shot">
+              <img src="/public/images/allocation-role-requirements/admin-user-certificates.png" alt="Admin user certificates page with four tabs, Unassigned, Assigned to me, Assigned to team and Completed. The Unassigned tab is open, with Assign and Assign to me buttons.">
+              <figcaption>First release &mdash; the work split by who holds it.</figcaption>
+            </figure>
+
+            <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
             <h2 class="govuk-heading-l" id="user-needs">User needs</h2>
-            <p class="govuk-body">Every requirement traces to a casework management need (CWM) in the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>.</p>
+            <p class="govuk-body">From the <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">regulator user needs log</a>.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--s">Requirements mapped to user needs</caption>
               <thead class="govuk-table__head">
@@ -445,55 +292,39 @@
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable case lists (within the list views)</td><td class="govuk-table__cell">CWM-12</td></tr>
               </tbody>
             </table>
+            </div>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-            <h2 class="govuk-heading-l" id="scope">Scope and decisions</h2>
+            <h2 class="govuk-heading-l" id="scope">Decisions</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li><strong>Allocation controls access (decided 6 July 2026; future release, with the caseworker role).</strong> A basic user works only the cases an admin user has assigned to them. A basic user's lists and search show only their own work. They can still open a case by its address and decide it; every decision is logged against who made it (decided 21 October 2026).</li>
-              <li><strong>New work is the unassigned work (decided 6 July 2026).</strong> TL-02 is met by the unassigned view: the clear way to see new work is the cases that are not yet assigned, since older work should already be assigned. No separate "new since last visit" indicator is needed.</li>
-              <li><strong>Unassigning captures no reason.</strong> Returning a case to the unallocated pool is a routine workload action, not an audited decision.</li>
-              <li><strong>Allocation stays within a nation.</strong> A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.</li>
-              <li><strong>Open question &mdash; "cancel" wording.</strong> Reject and cancel are the same action in this design; the final term is to be confirmed with stakeholders before build.</li>
-              <li><strong>Every role gets the same functionality in the first release (decided 3 November 2026).</strong> Everyone gets the admin user's list and the simple initial allocation. Team lead and caseworker roles come in a future release, and from then allocation applies only at team lead level.</li>
-              <li><strong>First release (decided 2 November 2026).</strong> The admin user's tabs follow who holds the work: Unassigned, Assigned to me, Assigned to team and Completed. Assigned to team offers Unassign only, so a held case goes back to Unassigned before anyone else takes it. Search shows who holds a case but has no assign actions. The allocation panel and Team workload come in a later release.</li>
-              <li><strong>A cancellation leads to a new certificate (decided 2 November 2026).</strong> What the producer sends next is a new submission, not a re-submission. It is allocated from Unassigned when it arrives.</li>
-              <li><strong>Completed (decided 2 November 2026; future release, with the caseworker role).</strong> A basic user's Completed tab holds the cases they accepted or cancelled, whoever they were assigned to.</li>
-              <li><strong>Personas are prototype scaffolding.</strong> The prototype switches roles with session-only personas. The build needs real authentication and role management to distinguish admin users from basic users.</li>
+              <li>Everyone gets the same functionality in the first release (3 November 2026).</li>
+              <li>Tabs follow who holds the work: Unassigned, Assigned to me, Assigned to team, Completed. Assigned to team offers Unassign only (2 November 2026).</li>
+              <li>New work is the unassigned work; no &ldquo;new since last visit&rdquo; marker (6 July 2026).</li>
+              <li>A cancellation leads to a new certificate, allocated from Unassigned (2 November 2026).</li>
+              <li>Search shows who holds a case but has no assign actions.</li>
+              <li>Reject and cancel are the same action; the final word is still to confirm.</li>
+              <li>Personas are prototype scaffolding: the build needs real roles and sign-in.</li>
             </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-            <h2 class="govuk-heading-l" id="gaps">Gaps and deferred needs</h2>
-            <p class="govuk-body">Allocation needs from the register that this build does not cover, and where they stand.</p>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Needs not met by the current build</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">User need</th>
-                  <th scope="col" class="govuk-table__header">What it asks for</th>
-                  <th scope="col" class="govuk-table__header">Position</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-15, CWM-17 (TL-05)</td><td class="govuk-table__cell">An overview of the workload across basic users</td><td class="govuk-table__cell">Future release &mdash; Team workload comes with the team lead role. The first release shows each person's workload on bulk assign only</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-01</td><td class="govuk-table__cell">Notification of new work coming in</td><td class="govuk-table__cell">Not covered &mdash; the admin user checks the queue</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-11, CWM-14</td><td class="govuk-table__cell">Set and see priority levels on cases</td><td class="govuk-table__cell">Not covered &mdash; the basic user list sorts oldest first instead</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-06</td><td class="govuk-table__cell">Allocate cases to a geographical area</td><td class="govuk-table__cell">Deferred &mdash; explored as a future state for the Environment Agency (see above)</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CWM-03</td><td class="govuk-table__cell">Suggest the caseworker who last worked with a producer</td><td class="govuk-table__cell">Not covered</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">&mdash;</td><td class="govuk-table__cell">Notify a basic user when a case is assigned to them (raised in review; not in the register)</td><td class="govuk-table__cell">Not covered &mdash; the basic user checks their list</td></tr>
-              </tbody>
-            </table>
+            <h2 class="govuk-heading-l" id="gaps">Deferred needs</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Notifications of new work (CWM-01) or of an assignment: not covered.</li>
+              <li>Priority levels (CWM-11, CWM-14): not covered; lists sort oldest first.</li>
+              <li>Allocate by area (CWM-06): Environment Agency exploration.</li>
+              <li>Suggest who last worked with a producer (CWM-03): not covered.</li>
+            </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-            <h2 class="govuk-heading-l" id="accessibility">Accessibility notes</h2>
-            <p class="govuk-body">The service must meet WCAG 2.2 AA. Points established so far, from the build-readiness audits:</p>
+            <h2 class="govuk-heading-l" id="accessibility">Accessibility</h2>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Sortable case lists set <code>aria-sort</code> on every column header, and the server-rendered order matches the client re-sort, so the list works without JavaScript and reads correctly to screen readers.</li>
-              <li>Accept and cancel forms show a <code>govukErrorSummary</code> at the top of the page and an inline error on the field, and re-display the page on error in the standard GOV.UK pattern.</li>
-              <li>Allocation state is shown as text (assigned name or "Unassigned"), never by colour alone.</li>
-              <li>The scenario entry pages were audited and fixed on 6 July 2026 (landmark structure and duplicate label). See the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-scenario-pages-build-readiness">scenario pages audit</a> and the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">whole-journey audit</a>.</li>
+              <li>WCAG 2.2 AA. Sortable lists set <code>aria-sort</code> and work without JavaScript.</li>
+              <li>Accept and cancel use an error summary plus an inline error.</li>
+              <li>Who holds a case is shown as text, never colour alone.</li>
+              <li>Audits: <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-scenario-pages-build-readiness">scenario pages</a>, <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-admin-basic-user-build-readiness">whole journey</a>.</li>
             </ul>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
