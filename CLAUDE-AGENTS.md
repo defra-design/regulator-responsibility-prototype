@@ -43,6 +43,7 @@ For a deliverable that benefits from layout — an implementation plan, journey/
 
 Design options docs (`app/docs/<topic>/design-options/`) are **visual / UX / UI only**. They exist for a designer or stakeholder to compare options at a glance, so keep them lightweight and skimmable.
 
+- **Contents on the left, always:** keep `_template.html`'s layout — the `moj-side-navigation` Contents list in a one-quarter column, one link per `<h2>` section, the doc in three-quarters. Never drop it for a full-width column.
 - **One card per option:** a visual mockup (inline GOV.UK-style HTML, or a screenshot), a one-line description, a short one-line "watch out" takeaway, and a status tag (`Live` / kept for comparison / rejected). Tag the live or chosen option.
 - **No code or technical detail.** No file paths, route names, variable or field names, component class names, data/route rationale, or long justification. Describe the design, not the implementation.
 - **Lightweight — don't over-rationalise.** A sentence or two per option, not paragraphs. Cut anything that reads as internal reasoning.
