@@ -14,7 +14,7 @@ describe('brief-status nextStep', () => {
   })
 
   test('a draft moves to the first section still matching the template', () => {
-    const md = brief('draft', [['- **Problem:**', '- **Problem:** Admins cannot find a case']])
+    const md = brief('draft', [['- **Problem and trigger:**', '- **Problem and trigger:** Admins cannot find a case']])
     expect(nextStep(file, md, template)).toContain('section 2 (Scenarios)')
   })
 

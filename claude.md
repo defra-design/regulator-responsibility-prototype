@@ -33,7 +33,7 @@ If you believe content needs to change to complete a task, STOP and ask first. W
 
 **Larger work** — a new page or journey, a changed rule or data, a change across several pages, or whenever the user asks — starts with a brief: invoke the **`brief`** skill, which writes `briefs/<YYYY-MM-DD>-<slug>.md` from `briefs/_template.md`. **Small changes** (one-page tweak, spacing, an obvious bug fix) skip the brief but still follow steps 4 and 7.
 
-1. **Context and goal** — ask what problem it solves, for whom, and what done looks like. Link the user need IDs and the evidence (research, requirements, regulations). Mark anything without a source **Assumption**.
+1. **Context and goal** — ask what problem it solves, for whom, and what done looks like. Link the user need IDs and the evidence (research, requirements, regulations). Also outcomes, scope, constraints and data; move on only when the brief skill's clarity gate passes or the user says so. Mark anything without a source **Assumption**.
 2. **Scenarios** — what it must handle, including empty, error and permission states and what can change while a regulator holds the case, each with its source. `business-analyst` lists them and the questions they raise. These become the checks, and seed ready-for-build.
 3. **Approach** — find the existing component first, offer 2–3 options with a recommendation; the user chooses.
 4. **Content** — list every piece of wording the change adds, changes or removes. Each is reused verbatim from a named file, pasted by the user, or a `[Placeholder]`. **Never write or reword copy yourself.** `content-designer` checks the list for consistency with existing wording; its findings go to the user to decide.

@@ -12,11 +12,20 @@ area: [version and folder, e.g. v4 allocation]
 
 ## 1. Context and goal
 
-- **Problem:**
-- **Who:** [persona, team, role]
+- **Problem and trigger:** [what is wrong or missing today, and what prompted this now]
+- **Who:** [persona, team, role, nation]
 - **User needs:** [IDs from the user needs log (/docs/caseworking/research/regulator-user-needs), current IDs only, e.g. CWM-04]
 - **Evidence:** [links to the research, requirement, regulation or team decision behind this. Mark anything without a source **Assumption**.]
+- **Outcomes:** [what changes for the user that someone could observe, not the pages we build]
 - **Done looks like:** [one or two sentences someone could check]
+- **In scope:**
+- **Out of scope:** [each with its reason]
+- **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
+- **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
+- **Decisions already made:** [what, who, when]
+- **Assumptions:**
+
+**Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]
 
 ## 2. Scenarios
 
