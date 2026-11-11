@@ -129,13 +129,18 @@ every scenario cites one.
   `team-decision` sources) and rules already settled.
 - **Research and analysis**: user needs, research findings, requirement docs,
   existing build guides, any states model.
+<!-- repo-only -->
+- **Briefs** for the feature in `briefs/`: their Scenarios tables, written by
+  the `business-analyst` agent before the build, seed the catalogue. Carry each
+  across with its source, so this step checks them rather than finds them.
+<!-- /repo-only -->
 - **Guidance and regulations** linked from the project or given by the user.
   Read the copy in the project where there is one, and fetch an outside page
   only when the user gives the link. Cite the exact section, not from memory.
 
 ### List the scenarios
 
-Look at the feature in four ways, called lenses. They overlap on purpose: a
+Look at the feature in five ways, called lenses. They overlap on purpose: a
 scenario found twice is listed once, with both lenses.
 
 | Lens | Asks | Feeds |
@@ -143,9 +148,10 @@ scenario found twice is listed once, with both lenses.
 | `journeys` | Every path a user takes, start to finish, including going back | Gate 1 |
 | `state-x-page` | Every state a record can be in, on every page that shows it | Gate 2 |
 | `edges` | Errors, empty lists, missing fields, bad IDs, limits, two of something | Gate 2 |
+| `in-flight` | What can change while someone is working on a record: a new submission, a cancellation, reassignment, a deadline passing, the other party's details changing | Gate 2 |
 | `rules` | Every requirement, user need, rule and decision: is it visibly met? | Gate 3 |
 
-For a large feature, run the four lenses as separate agents in parallel, each
+For a large feature, run the five lenses as separate agents in parallel, each
 given the sources, then merge and remove duplicates.
 
 Each scenario is one entry in `scenarios`:

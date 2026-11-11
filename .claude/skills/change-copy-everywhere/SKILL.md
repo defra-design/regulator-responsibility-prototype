@@ -231,10 +231,6 @@ table in the reply:
 
 Finish with three short lists: **Changed**, **Left as deliberate** (with
 reasons), and **Outside the radius, not changed**.
-<!-- repo-only -->
-If anything in `main/` changed, also run the `cross-folder-consistency-checker`
-agent.
-<!-- /repo-only -->
 
 ## Guardrails
 

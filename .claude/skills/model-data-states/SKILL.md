@@ -206,9 +206,8 @@ the data is wrong, add or fix records in the data file:
 - never use a real person's name, email or reference
 
 <!-- repo-only -->
-Here, hand this to the **mock-data-builder** agent with the scenario or rule
-id, its statement and its sources, then run **data-auditor** for structural
-checks.
+Here, check each new record against CLAUDE-REFERENCE.md "Domain rules", then
+run **data-auditor** for structural checks.
 <!-- /repo-only -->
 
 Then run step 5 again. Repeat until the rules pass and every unblocked

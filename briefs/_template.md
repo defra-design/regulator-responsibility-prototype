@@ -20,11 +20,15 @@ area: [version and folder, e.g. v4 allocation]
 
 ## 2. Scenarios
 
-Include empty, error and permission states. Each row becomes a check in the Verify step.
+Include empty, error and permission states, and what can change while a regulator holds the case (the `business-analyst` agent lists these). Each row becomes a check in the Verify step, and seeds the ready-for-build catalogue.
 
 | # | Scenario | Expected | Source |
 |---|---|---|---|
 | S1 | | | |
+
+**Gotchas:**
+
+**Questions for the team:** [each answered, or marked deferred by the user, before the brief is agreed]
 
 ## 3. Approach
 

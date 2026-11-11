@@ -19,7 +19,9 @@ Make minimal, targeted changes. Do not refactor, split tables, rename files, or 
 
 If you believe content needs to change to complete a task, STOP and ask first. When in doubt, leave the wording untouched and flag it.
 
-- **New pages without final copy** use placeholders — `[Heading]`, `[Hint]`, `[Body]`, `[Button label]`, `[Table caption]`, `[Column 1]` — never invented copy. Copying a finalised page verbatim is fine.
+- **New pages without final copy** use placeholders — `[Heading]`, `[Hint]`, `[Body]`, `[Button label]`, `[Table caption]`, `[Column 1]` — never invented copy. Placeholders are generic labels only: never put proposed wording inside the brackets. Copying a finalised page verbatim is fine.
+- **Wording the user gives goes in verbatim** — character for character, including case and punctuation. Never tidy it.
+- **Rewrite only when asked.** When the user asks you to rewrite or reword copy, run `content-designer` on it (GOV.UK style guide), show old → new, and apply only the lines the user confirms, verbatim. Never draft a rewrite yourself.
 - **Ask when requirements are unclear** — what it does, what data drives it, which persona, where it sits, which version/folder. 1–3 short questions that change the build; no trivia.
 - **Design feedback** (spacing, sizes, tag colours): apply the exact values given. "h3" means h3.
 - **Commits:** one per completed task, at the end, directly to main (no branches — parallel sessions share one working tree). Don't commit each round of feedback; don't `--amend`; split by area, never by round.
@@ -32,7 +34,7 @@ If you believe content needs to change to complete a task, STOP and ask first. W
 **Larger work** — a new page or journey, a changed rule or data, a change across several pages, or whenever the user asks — starts with a brief: invoke the **`brief`** skill, which writes `briefs/<YYYY-MM-DD>-<slug>.md` from `briefs/_template.md`. **Small changes** (one-page tweak, spacing, an obvious bug fix) skip the brief but still follow steps 4 and 7.
 
 1. **Context and goal** — ask what problem it solves, for whom, and what done looks like. Link the user need IDs and the evidence (research, requirements, regulations). Mark anything without a source **Assumption**.
-2. **Scenarios** — what it must handle, including empty, error and permission states, each with its source. These become the checks.
+2. **Scenarios** — what it must handle, including empty, error and permission states and what can change while a regulator holds the case, each with its source. `business-analyst` lists them and the questions they raise. These become the checks, and seed ready-for-build.
 3. **Approach** — find the existing component first, offer 2–3 options with a recommendation; the user chooses.
 4. **Content** — list every piece of wording the change adds, changes or removes. Each is reused verbatim from a named file, pasted by the user, or a `[Placeholder]`. **Never write or reword copy yourself.** `content-designer` checks the list for consistency with existing wording; its findings go to the user to decide.
 5. **Plan** — files and pages that change, what must not change, and the proof. The user agrees the brief before any build.
@@ -97,7 +99,7 @@ Full wording and code for each: CLAUDE-REFERENCE.md "Front-end rules".
 
 Read CLAUDE-AGENTS.md before spawning an agent or starting a version.
 
-- **Quality agents auto-spawn in the background** on file changes: `.njk` → `design-reviewer` + `content-designer`; routes → `route-checker`; v3 main → `cross-folder-consistency-checker`. `content-designer` findings go to the user — never apply them yourself.
+- **Quality agents auto-spawn in the background** on file changes: `.njk` → `design-reviewer` + `content-designer`; routes → `route-checker`. `content-designer` findings go to the user — never apply them yourself.
 - **Wording change or mirroring copy → `change-copy-everywhere`.** Reusable fragment → `include-or-macro` (anything rendered twice on one page must be a macro). A variant extends the existing macro or include with a param, slot or `params.variant` — never a copied `--suffix` file (example: `v3/includes/detail-body.njk`).
 - **Human-facing deliverables → the Notes and thinking library** (`app/docs/<topic>/<type>/`, existing folders only). Update a running doc before creating one; a design challenge gets the area's design options doc; link every claim to its source and flag inferences. One-off audits and QA go in a change record or chat. Nothing in the library is signed off.
 - **Screenshots → a flow:** identify, sequence, routes, flow plan; confirm before coding (CLAUDE-REFERENCE.md).

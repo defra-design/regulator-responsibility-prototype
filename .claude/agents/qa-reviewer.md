@@ -49,6 +49,21 @@ This is the most important step — individual agents don't see how their change
 - Verify shared data structures haven't been modified incompatibly
 - Check that CSS classes from different features don't conflict
 - Test combined states (e.g., what happens when a submission has both Feature A and Feature B conditions)
+<!-- repo-only -->
+
+### 3a. This repo: v3 and v4
+
+Work out which version the feature is in from its paths, and read `app/views/{version}/VERSION.md` first. v3 and v4 are independent: a change in one must not change the other's pages. They share only data (`app/lib/data/`), decisions (`app/lib/state/`) and chrome plumbing. A decision made in v4 showing in v3 (or the reverse) is intended.
+
+For v4, also check:
+- **Both personas**: `?persona=admin-user` and `?persona=basic-user`. On admin lists, both `?view=first-release` and `?view=future`.
+- **Nation pool**: every list, count, search and assignment holds only the signed-in regulator's nation (`inRegulatorPool` in `app/lib/v4/regulator-nation.js`). A producer from another nation in any of them is a FAIL. Detail pages still open by address.
+- **One allocation**: tabs come from `adminTabs()` / `ownWorkTabs()` in `app/lib/v4/allocation-workflows.js`, holders from `byHolder()`, and every assign action from `register()` in `app/lib/v4/allocation-layer.js`. A section that reimplements any of them is a FAIL.
+- **Order**: open tabs oldest first, Completed newest first, on every list and for both personas.
+- **Session keys** are `a21*`. Redirects start with `/v4/`.
+- **Rules that are by design, not bugs**: only the admin user allocates; a basic user never assigns themselves work; anyone who can open a case can decide it, and the decision records who made it.
+- Run `npm test` and `npm run snapshot compare` when the user has captured a before snapshot: only the planned pages changed.
+<!-- /repo-only -->
 
 ### 4. GOV.UK patterns
 

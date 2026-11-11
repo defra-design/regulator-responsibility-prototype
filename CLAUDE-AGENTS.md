@@ -83,14 +83,13 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 | `data-auditor` | After modifying any JSON data file in `app/data/` | haiku | background |
 | `route-checker` | After modifying any route file in `app/routes/` | haiku | background |
 | `content-designer` | After modifying any `.njk` file that contains user-facing copy, and after writing or editing prose in `app/docs/` | haiku | background |
-| `cross-folder-consistency-checker` | After modifying any `.njk` in `app/views/v3/certificates-of-compliance/main/`, or when the user says "mirror to", "apply across folders", "align with main" | haiku | background |
-| `persona-journey-tracer` | After modifying anything that branches on `currentUser`, `req.session.data['v2-team']`, `req.session.data['v2-role']`, `assignedTo`, or files under `app/lib/allocation.js`, `app/lib/rbac.js`, or `app/routes/v3/allocation.js` | sonnet | sequential |
+| `persona-journey-tracer` | After modifying anything that branches on `currentUser`, `req.session.data['v2-team']`, `req.session.data['v2-role']`, `assignedTo`, or files under `app/lib/allocation.js`, `app/lib/rbac.js`, `app/routes/v3/allocation.js`, `app/lib/v4/` or `app/routes/v4/` | sonnet | sequential |
 
 ### Build-on-request agents (spawn on intent, not on file changes)
 
-- **`mock-data-builder`** — when the user asks to "add test data", "create scenarios", "generate certificates", "seed allocations", "add a producer who…", "add a CoC that…", or to extend `app/data/*.json` with new records (sonnet, sequential).
-- **`design-explorer`** — when the user asks for design options, variants, or alternatives before committing (sonnet, sequential).
-- **`business-analyst`** / **`context-police`** — before starting any new feature or significant change when the request is vague (sonnet, sequential).
+- **`business-analyst`** — at stage 2 (Scenarios) of every brief, and when the user asks what could go wrong or what the edge cases are. Lists the scenarios, gotchas and questions, led by what changes while a regulator holds the case, so they are found before the build, not in ready-for-build (sonnet, sequential, read only).
+- **`archiver`** — when the user wants to retire a page or experiment (sonnet, sequential).
+- **`tech-architect`** — when restructuring code or auditing data models (sequential).
 
 ### Final sweep (after a feature is complete — not after every small change)
 
@@ -105,7 +104,6 @@ Default panel (adjust to the change under review):
 
 | Agent | Lens |
 |---|---|
-| `product-manager` | Is the approach sound? User value, Service Standard, and the questions/objections stakeholders will raise. |
 | `design-reviewer` | GOV.UK Design System + project conventions. |
 | `front-end-engineer` | Accessibility (WCAG 2.2 AA) + front-end correctness. |
 | `persona-journey-tracer` | Trace the signed-in persona step-by-step; confirm it's coherent and demo-ready. |
@@ -121,8 +119,7 @@ If the user's prompt or your own changes match any trigger above, spawn the agen
 
 The stages are in CLAUDE.md, "How we work: stages". Agents slot in:
 
-1. **Context and goal** — `business-analyst` / `context-police` when the request is vague.
-3. **Approach** — `design-explorer` for options.
+2. **Scenarios** — `business-analyst` lists the scenarios, gotchas and questions.
 4. **Content** — `content-designer` checks the brief's Content table for consistency; findings go to the user.
 7. **Verify** — the post-change reviewers above, then `qa-reviewer` walks the brief's scenarios, then `doc-reviewer`.
 
