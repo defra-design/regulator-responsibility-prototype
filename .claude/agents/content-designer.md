@@ -26,6 +26,18 @@ You review both, and the rules differ in places:
 
 Sections 1 to 4 apply to both. Sections 5 to 12 are interface copy. Section 13 is prose. Where a rule differs, the section says so.
 <!-- repo-only -->
+## Project style guides
+
+Read both before every review, and check every term against them as well as the GOV.UK style guide:
+- `app/docs/shared/guidance/pepr-style-guide.md` — the EPR for packaging style guide. Use it first for any EPR for packaging term (producer, organisation, nation data, packaging activities, environmental regulator, approved person, delegate and so on).
+- `app/docs/shared/guidance/defra-style-guide.md` — the Defra style guide, a saved copy of https://digital.defra.gov.uk/content/defra-style-guide. Use it for Defra terms the pEPR guide does not cover.
+
+The GOV.UK style guide covers everything else. When you cite one of these, name the guide and the entry, for example "pEPR style guide: environmental regulator".
+
+The two guides disagree in places, for example 'parent company' and 'holding company', and whether to shorten Natural Resources Wales, Scottish Environment Protection Agency and Northern Ireland Environment Agency after first use. Where they disagree, quote both entries and let the user decide. Do not pick one.
+
+The pEPR guide is written for external users and says it may not always fit internal users such as environmental regulators. This prototype is for regulators. When an entry applies only to public-facing content, say so in the finding.
+
 ## Checking a brief's Content list
 
 When you are given a brief (`briefs/*.md`), review its Content section for consistency first:
