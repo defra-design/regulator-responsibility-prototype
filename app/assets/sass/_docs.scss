@@ -619,18 +619,28 @@
     word-break: break-word;
   }
 
-  // Section rhythm: 60px between sections (house rule).
-  section + section {
+  // Section breaks (house rule): every top-level section starts with a grey
+  // keyline, 60px above it and 40px below, so each section reads as its own block.
+  > section,
+  :is(.govuk-grid-column-three-quarters, .govuk-grid-column-full, .govuk-grid-column-two-thirds) > section {
     margin-top: govuk-spacing(9);
+    padding-top: govuk-spacing(7);
+    border-top: 1px solid govuk-functional-colour(border);
   }
 
   section > h2 {
-    margin-bottom: govuk-spacing(4);
+    margin-bottom: govuk-spacing(6);
+  }
+
+  // Markdown has no <section>, so its h2 carries the same break.
+  &.docs-content > h2:not(:first-child) {
+    padding-top: govuk-spacing(7);
+    border-top: 1px solid govuk-functional-colour(border);
   }
 
   section > h3 {
-    margin-top: govuk-spacing(7);
-    margin-bottom: govuk-spacing(3);
+    margin-top: govuk-spacing(8);
+    margin-bottom: govuk-spacing(4);
   }
 
   section > h2 + h3,
@@ -639,26 +649,58 @@
   }
 }
 
-// A screenshot: on white, 20px inside a light grey keyline, caption below
-// (house rule). docs-markdown.js writes it for an image on its own line; HTML
-// docs use the same markup. The link opens the image full size.
-.app-doc-figure {
+// A screenshot (house rule): the screen on white in a grey keyline, on a light
+// grey panel, caption below. docs-markdown.js writes .app-doc-figure for an
+// image on its own line; HTML docs use figure.shot. The link opens it full size.
+.app-doc-figure,
+.app-doc main figure.shot {
   margin: govuk-spacing(6) 0 govuk-spacing(7);
+  padding: govuk-spacing(6);
+  background: govuk-colour("light-grey");
 
   img {
     display: block;
     box-sizing: border-box;
     max-width: 100%;
     height: auto;
-    padding: govuk-spacing(4);
-    border: 1px solid #b1b4b6;
+    margin: 0 auto;
+    padding: 0;
+    border: 1px solid govuk-functional-colour(border);
     background: govuk-colour("white");
   }
 
-  &__caption {
+  &__caption,
+  figcaption {
     @include govuk-font($size: 16);
-    margin-top: govuk-spacing(2);
+    margin-top: govuk-spacing(4);
     color: govuk-functional-colour(secondary-text);
+  }
+}
+
+// Before and after side by side in a comparison table: no outer margin.
+.app-doc main .compare figure.shot {
+  margin: 0;
+  padding: govuk-spacing(4);
+}
+
+// An option in a design options doc: keylined card, blue top (green when
+// recommended), 50px between cards.
+.app-doc main .option-card {
+  margin: 0 0 govuk-spacing(8);
+  padding: govuk-spacing(6) govuk-spacing(6) govuk-spacing(3);
+  border: 1px solid govuk-functional-colour(border);
+  border-top: 5px solid govuk-colour("blue");
+
+  &--recommended {
+    border-top-color: govuk-colour("green");
+  }
+
+  .govuk-heading-m {
+    margin-bottom: govuk-spacing(3);
+  }
+
+  figure.shot {
+    margin: govuk-spacing(5) 0 govuk-spacing(6);
   }
 }
 

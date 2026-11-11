@@ -34,10 +34,6 @@
     .mock .govuk-table { margin-bottom: 0; font-size: 16px; }
     .mock .govuk-tag { white-space: nowrap; }
 
-    /* Screenshot frame: white padding inside a light grey keyline */
-    .shot { border: 1px solid #b1b4b6; background: #fff; padding: 20px; margin: 0 0 10px; }
-    .shot img { display: block; max-width: 100%; height: auto; }
-    .shot-caption { font-size: 16px; color: #505a5f; margin: 0 0 30px; }
     .cover-yes { color: #005a30; font-weight: 700; }
     .cover-part { color: #b35900; font-weight: 700; }
     .cover-no { color: #d4351c; font-weight: 700; }
@@ -47,15 +43,12 @@
     .status--good { background: #cce2d8; color: #005a30; }
     .status--warn { background: #fcd7b3; color: #b35900; }
     .status--bad { background: #f6d7d2; color: #d4351c; }
-    .option-card { border: 1px solid #b1b4b6; border-top: 5px solid #1d70b8; padding: 20px 24px 8px; margin: 0 0 24px; }
-    .option-card--recommended { border-top-color: #00703c; }
     .option-card__head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
     .option-card__head .govuk-heading-m { margin: 0; }
     .inferred { color: #505a5f; }
 
     @media print {
       .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
-      .option-card { break-inside: avoid; }
     }
   </style>
 </head>
@@ -109,9 +102,9 @@
             <p class="govuk-body">Today each list has a search box, lanes by producer type and four tabs by who holds the work: Unassigned, Assigned to me, Assigned to team and Completed. Every column sorts. There are no filters. The current service has one list behind a Filter options panel: seven groups on registration, six on packaging data and two on approved people. Comparing the two, filter by filter, is in the side-by-side docs for <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side#filters">registration</a>, <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-packaging-data-side-by-side#filters">packaging data</a> and <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-approved-people-side-by-side#filters">approved people</a>.</p>
             <p class="govuk-body">Search, lanes and the holder tabs already cover organisation name, organisation ID, reference number, registration type and producer size. These options cover what is left.</p>
             <p class="govuk-body">The mock-ups are the real v4 pages with each option's filter added, using the prototype's own data, so the counts and rows are real. Button and link wording is the current service's or the MoJ filter pattern's, to be confirmed by a content designer.</p>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/today-registration.png" alt="Option 2.1 Manage registration submissions, Compliance schemes: Large lane, Assigned to team tab, as it is today: 9 submissions, pending and queried, from 2026 and 2027, in one list with no filters."></div>
-              <figcaption class="shot-caption">Today: registration, Compliance schemes: Large, Assigned to team. Pending and queried submissions from two relevant years share one list.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/today-registration.png" alt="Option 2.1 Manage registration submissions, Compliance schemes: Large lane, Assigned to team tab, as it is today: 9 submissions, pending and queried, from 2026 and 2027, in one list with no filters.">
+              <figcaption>Today: registration, Compliance schemes: Large, Assigned to team. Pending and queried submissions from two relevant years share one list.</figcaption>
             </figure>
           </section>
 
@@ -158,13 +151,13 @@
               <li>The status group lists every status in the list, from Pending to Cancelled, because it covers every tab.</li>
               <li>Download report (CSV) can follow the filter, so the file is what is on screen.</li>
             </ul>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-1-open.png" alt="Option 1 on registration, Compliance schemes: Large. Under Download report (CSV), a Hide filters button and a grey panel with two checkbox groups side by side: Submission status (Cancelled, Granted, Pending ticked, Queried, Refused) and Relevant year (2026 ticked, 2027), then Apply filters and Clear filters. Selected filters Pending and 2026 show as tags. The tabs read Unassigned (0), Assigned to me (0), Assigned to team (4), Completed (0), and Assigned to team lists 4 pending 2026 submissions."></div>
-              <figcaption class="shot-caption">Option 1, open: registration filtered to Pending and 2026. Every tab recounts: 4 assigned to the team, none completed.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-1-open.png" alt="Option 1 on registration, Compliance schemes: Large. Under Download report (CSV), a Hide filters button and a grey panel with two checkbox groups side by side: Submission status (Cancelled, Granted, Pending ticked, Queried, Refused) and Relevant year (2026 ticked, 2027), then Apply filters and Clear filters. Selected filters Pending and 2026 show as tags. The tabs read Unassigned (0), Assigned to me (0), Assigned to team (4), Completed (0), and Assigned to team lists 4 pending 2026 submissions.">
+              <figcaption>Option 1, open: registration filtered to Pending and 2026. Every tab recounts: 4 assigned to the team, none completed.</figcaption>
             </figure>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-1-closed.png" alt="Option 1 on packaging data, Direct producers: Large, with the panel closed: a Show filters button, then Selected filters: July to December 2025 as a tag with Clear filters. The tabs read Unassigned (1), Assigned to me (0), Assigned to team (5), Completed (310), and Assigned to team lists 5 pending July to December 2025 submissions."></div>
-              <figcaption class="shot-caption">Option 1, closed: packaging data filtered to July to December 2025. The tag keeps the filter visible.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-1-closed.png" alt="Option 1 on packaging data, Direct producers: Large, with the panel closed: a Show filters button, then Selected filters: July to December 2025 as a tag with Clear filters. The tabs read Unassigned (1), Assigned to me (0), Assigned to team (5), Completed (310), and Assigned to team lists 5 pending July to December 2025 submissions.">
+              <figcaption>Option 1, closed: packaging data filtered to July to December 2025. The tag keeps the filter visible.</figcaption>
             </figure>
           </section>
 
@@ -177,13 +170,13 @@
               <li>One value per filter at a time, so not Pending and Queried together, which All covers on a work tab.</li>
               <li>The filter belongs to the tab, so the download stays the whole lane.</li>
             </ul>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-2-registration.png" alt="Option 2 on registration, Compliance schemes: Large, Assigned to team. Under "2 submissions assigned to the team", two lines: Submission status: All · Pending (7) · Queried (2) in bold; Relevant year: All in bold · 2026 (6) · 2027 (3). The table lists the 2 queried submissions."></div>
-              <figcaption class="shot-caption">Option 2: registration Assigned to team, Queried only. The counts say what each choice will show before it is chosen.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-2-registration.png" alt="Option 2 on registration, Compliance schemes: Large, Assigned to team. Under "2 submissions assigned to the team", two lines: Submission status: All · Pending (7) · Queried (2) in bold; Relevant year: All in bold · 2026 (6) · 2027 (3). The table lists the 2 queried submissions.">
+              <figcaption>Option 2: registration Assigned to team, Queried only. The counts say what each choice will show before it is chosen.</figcaption>
             </figure>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-2-packaging.png" alt="Option 2 on packaging data, Direct producers: Large, Completed. Under "5 completed submissions": Submission status: All · Accepted (311) · Rejected (7) in bold; Submission period: All · January to June 2025 (8) in bold · July to December 2025 (310). The table lists 5 rejected January to June 2025 submissions."></div>
-              <figcaption class="shot-caption">Option 2: packaging data Completed, Rejected and January to June 2025.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-2-packaging.png" alt="Option 2 on packaging data, Direct producers: Large, Completed. Under "5 completed submissions": Submission status: All · Accepted (311) · Rejected (7) in bold; Submission period: All · January to June 2025 (8) in bold · July to December 2025 (310). The table lists 5 rejected January to June 2025 submissions.">
+              <figcaption>Option 2: packaging data Completed, Rejected and January to June 2025.</figcaption>
             </figure>
           </section>
 
@@ -196,13 +189,13 @@
               <li>The filter belongs to the tab, so the download stays the whole lane, and moving tab starts unfiltered.</li>
               <li>Adds the most height to every tab.</li>
             </ul>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-3-registration.png" alt="Option 3 on registration, Compliance schemes: Large, Assigned to team. A grey bar under the count holds Submission status (Pending ticked, Queried) and Relevant year (2026 ticked, 2027) side by side, with Apply filters and Clear filters, above the Unassign button and a table of 4 pending 2026 submissions."></div>
-              <figcaption class="shot-caption">Option 3: registration Assigned to team, Pending and 2026.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-3-registration.png" alt="Option 3 on registration, Compliance schemes: Large, Assigned to team. A grey bar under the count holds Submission status (Pending ticked, Queried) and Relevant year (2026 ticked, 2027) side by side, with Apply filters and Clear filters, above the Unassign button and a table of 4 pending 2026 submissions.">
+              <figcaption>Option 3: registration Assigned to team, Pending and 2026.</figcaption>
             </figure>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-3-packaging.png" alt="Option 3 on packaging data, Direct producers: Large, Assigned to team. The grey bar holds Submission status (Pending, Queried) and Submission period (January to June 2025, July to December 2025 ticked), above a table of 5 July to December 2025 submissions."></div>
-              <figcaption class="shot-caption">Option 3: packaging data Assigned to team, July to December 2025.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-3-packaging.png" alt="Option 3 on packaging data, Direct producers: Large, Assigned to team. The grey bar holds Submission status (Pending, Queried) and Submission period (January to June 2025, July to December 2025 ticked), above a table of 5 July to December 2025 submissions.">
+              <figcaption>Option 3: packaging data Assigned to team, July to December 2025.</figcaption>
             </figure>
           </section>
 
@@ -216,13 +209,13 @@
               <li>The look is new to the page: pills, not tags, tabs or sub navigation. The chosen pill is filled black with a tick, so colour is never the only sign. The row wraps on narrow screens rather than scrolling sideways.</li>
               <li>Approved people gets one short row: All, Approved person, Delegated person.</li>
             </ul>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-4-registration.png" alt="Option 4 on registration, Compliance schemes: Large, Assigned to team. Under &quot;2 submissions assigned to the team&quot;, a row of rounded pills: All (9), Pending (7), Queried (2) filled black with a tick, a thin divider, then 2026 (6) and 2027 (3). The table lists the 2 queried submissions."></div>
-              <figcaption class="shot-caption">Option 4: registration Assigned to team, Queried only. One pill is on, so the year pills show what each year holds across the whole tab.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-4-registration.png" alt="Option 4 on registration, Compliance schemes: Large, Assigned to team. Under &quot;2 submissions assigned to the team&quot;, a row of rounded pills: All (9), Pending (7), Queried (2) filled black with a tick, a thin divider, then 2026 (6) and 2027 (3). The table lists the 2 queried submissions.">
+              <figcaption>Option 4: registration Assigned to team, Queried only. One pill is on, so the year pills show what each year holds across the whole tab.</figcaption>
             </figure>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-4-packaging.png" alt="Option 4 on packaging data, Direct producers: Large, Completed. Under &quot;7 completed submissions&quot;: All (318), Accepted (311), Rejected (7) filled black with a tick, a divider, then January to June 2025 (8) and July to December 2025 (310). The table lists the 7 rejected submissions."></div>
-              <figcaption class="shot-caption">Option 4: packaging data Completed, Rejected only. Rejected and January to June 2025 together is not possible.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-4-packaging.png" alt="Option 4 on packaging data, Direct producers: Large, Completed. Under &quot;7 completed submissions&quot;: All (318), Accepted (311), Rejected (7) filled black with a tick, a divider, then January to June 2025 (8) and July to December 2025 (310). The table lists the 7 rejected submissions.">
+              <figcaption>Option 4: packaging data Completed, Rejected only. Rejected and January to June 2025 together is not possible.</figcaption>
             </figure>
             <h3 class="govuk-heading-m">Where the idea comes from</h3>
             <ul class="govuk-list govuk-list--bullet">
@@ -247,13 +240,13 @@
               <li>Each value is one click further away than in option 4: open the menu, then choose.</li>
               <li>It can be built from the <a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/button-menu/">MoJ button menu</a>, already in MoJ Frontend, with a pill style. Option 4 needs a new component.</li>
             </ul>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-5-registration-open.png" alt="Option 5 on registration, Compliance schemes: Large, Assigned to team. Under &quot;7 submissions assigned to the team&quot;, a light blue pill reading Pending with a down arrow, a white pill reading Relevant year with a down arrow, and a Clear filters link. The Relevant year menu is open: All (7) ticked, 2026 (4), 2027 (3). The table lists pending submissions."></div>
-              <figcaption class="shot-caption">Option 5, open: registration filtered to Pending, with the Relevant year menu open. The year counts are for pending submissions only.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-5-registration-open.png" alt="Option 5 on registration, Compliance schemes: Large, Assigned to team. Under &quot;7 submissions assigned to the team&quot;, a light blue pill reading Pending with a down arrow, a white pill reading Relevant year with a down arrow, and a Clear filters link. The Relevant year menu is open: All (7) ticked, 2026 (4), 2027 (3). The table lists pending submissions.">
+              <figcaption>Option 5, open: registration filtered to Pending, with the Relevant year menu open. The year counts are for pending submissions only.</figcaption>
             </figure>
-            <figure class="govuk-!-margin-0">
-              <div class="shot"><img src="/public/images/docs/list-filters-design-options/option-5-packaging.png" alt="Option 5 on packaging data, Direct producers: Large, Completed. Under &quot;5 completed submissions&quot;, two light blue pills reading Rejected and January to June 2025, each with a down arrow, and a Clear filters link. The table lists 5 rejected January to June 2025 submissions."></div>
-              <figcaption class="shot-caption">Option 5, closed: packaging data Completed, Rejected and January to June 2025. Both filters show on their pills.</figcaption>
+            <figure class="shot">
+              <img src="/public/images/docs/list-filters-design-options/option-5-packaging.png" alt="Option 5 on packaging data, Direct producers: Large, Completed. Under &quot;5 completed submissions&quot;, two light blue pills reading Rejected and January to June 2025, each with a down arrow, and a Clear filters link. The table lists 5 rejected January to June 2025 submissions.">
+              <figcaption>Option 5, closed: packaging data Completed, Rejected and January to June 2025. Both filters show on their pills.</figcaption>
             </figure>
             <h3 class="govuk-heading-m">Where the idea comes from</h3>
             <ul class="govuk-list govuk-list--bullet">
