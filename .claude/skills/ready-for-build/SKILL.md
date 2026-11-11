@@ -148,7 +148,7 @@ scenario found twice is listed once, with both lenses.
 | `journeys` | Every path a user takes, start to finish, including going back | Gate 1 |
 | `state-x-page` | Every state a record can be in, on every page that shows it | Gate 2 |
 | `edges` | Errors, empty lists, missing fields, bad IDs, limits, two of something | Gate 2 |
-| `in-flight` | What can change while someone is working on a record: a new submission, a cancellation, reassignment, a deadline passing, the other party's details changing | Gate 2 |
+| `in-flight` | What can change while someone is working on a record: a new application, a withdrawal, the work moving to someone else, a deadline passing, someone else's details changing | Gate 2 |
 | `rules` | Every requirement, user need, rule and decision: is it visibly met? | Gate 3 |
 
 For a large feature, run the five lenses as separate agents in parallel, each

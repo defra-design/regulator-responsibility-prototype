@@ -79,7 +79,7 @@ Service teams should:
 ### Check
 
 - Place the section on the process or journey map. Name where users enter it, where they leave it, and which steps stay in other tools.
-- Confirm each page comes from a user need, not from a platform change. Reuse ready-for-build Gate 3 if it has run.
+- Confirm each page comes from a user need, not from a technical change. Reuse ready-for-build Gate 3 if it has run.
 - List legislative and technical constraints, and whether the design works within them.
 - Look for reuse of existing solutions, alternatives considered, and evidence of working in the open.
 
@@ -271,7 +271,7 @@ Start with the assumption that you’ll need a broad range of roles. A team with
 
 - Ask the team. There is nothing to read.
 - Compare their answer with the roles the Book a service assessment page lists: service owner, technical architect or lead developer, user researcher, designer, and performance analyst for beta and live.
-- If the section proposes AI, automated flagging or auto-accept, ask who on the team fully understands how it works.
+- If the section proposes AI or automated decisions, ask who on the team fully understands how it works.
 - Never read team size from commit history, or count review agents as team members.
 
 ### Ask the team
@@ -390,9 +390,9 @@ Service teams must follow the Secure By Design principles and:
 
 ### Check
 
-- At design level only: confirm the section's access rules match the agreed roles, and list what personal data each page shows and whether the task needs it.
+- At design level only: confirm the section's access rules match the agreed roles, and list what personal data each page shows (field names only, never values) and whether the task needs it.
 - Simulated roles in a prototype are design, not controls. Never count them as security evidence.
-- If you notice a sensitive item in the repository, list it separately as repository hygiene. It is not a rating of the service.
+- If you notice a sensitive item in the repository, such as a key or token, tell the user in chat with its file and line and the kind of item. Never copy its value, and never put it in the doc. It is not a rating of the service.
 
 ### Ask the team
 
@@ -501,7 +501,7 @@ When considering technical architecture, choice of programming languages, develo
 
 [GOV.UK page](https://www.gov.uk/service-manual/service-standard/point-12-make-new-source-code-open), last changed 2022-05-30
 
-**Evidence is usually in:** Outside the project. Repository visibility can be read if the user gives the repository names.
+**Evidence is usually in:** Outside the project. Ask the team, or read a local copy of a repository the user points to. Never call GitHub or any other site.
 
 ### What it means
 
@@ -520,7 +520,7 @@ There are a few cases when you should not publish code in the open. For example,
 ### Check
 
 - Ask which repositories hold production code and whether they are open. A closed prototype on its own is not Red.
-- Check production repositories have an open licence, and that closed ones have a stated reason.
+- Ask whether production repositories have an open licence, and whether closed ones have a stated reason. Check a local copy only if the user points to one.
 
 ### Ask the team
 

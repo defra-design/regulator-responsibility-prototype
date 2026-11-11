@@ -102,7 +102,8 @@ const PACKAGES = [
     plugin: 'prototype-checks',
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
-      { name: 'ready-for-build', files: ['build-scenarios-doc.js'], dirs: ['test'] }
+      { name: 'ready-for-build', files: ['build-scenarios-doc.js'], dirs: ['test'] },
+      { name: 'service-assessment-check', files: [], dirs: ['references', 'test'] }
     ],
     // From .claude/agents/, to plugins/<plugin>/agents/
     agents: ['route-checker', 'design-reviewer', 'front-end-engineer', 'qa-reviewer', 'content-designer']

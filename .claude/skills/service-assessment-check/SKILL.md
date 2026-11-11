@@ -45,10 +45,13 @@ no real users have tried it. That difference is why both exist.
 ## First-time setup
 
 1. **It is a GOV.UK Prototype Kit.** `package.json` lists `govuk-prototype-kit`
-   in `dependencies`. If it does not, stop.
+   in `dependencies`. If it does not, stop and tell the user this skill only
+   supports GOV.UK Prototype Kit prototypes.
 2. **The sibling skills are available.** ready-for-build and
    accessibility-review supply the evidence for points 2, 4, 5 and 13. Without
    them, those points can only be rated from existing reports.
+3. **The `content-designer` agent is available** for step 7. Without it, say
+   in the doc that its wording was not checked.
 
 ## Ask first
 
@@ -56,7 +59,7 @@ Ask these in one message. Do not start without the first two.
 
 1. **What to check.** A journey, a section or the whole prototype.<!-- repo-only --> Also which version and folder.<!-- /repo-only -->
 2. **Which phase to check:** alpha, beta or live. Ask on every run, because
-   everything is rated against this. If nobody knows, ask the user to find out.
+   everything is rated against this. If nobody knows, tell the user to find out before continuing.
    Do not assume one from the prototype.<!-- repo-only --> This project is in
    beta, so offer beta first, but still ask.<!-- /repo-only -->
 3. **Whether an assessment is planned**, when, and who will run it.
@@ -64,7 +67,8 @@ Ask these in one message. Do not start without the first two.
 ## Know what you can and cannot rate
 
 Read `references/service-standard.md`. It holds the GOV.UK wording for all 14
-points, what each phase expects, and how to check and rate each point.
+points, what each phase expects, and how to check and rate each point. Use
+that copy. Do not open the GOV.UK links: they are for the reader.
 
 - **Assessments cover more than a section.** They look at "the transaction
   you've been working on" and "your understanding of the user's wider journey"
@@ -91,7 +95,9 @@ Work through each point's **Check** list in the reference.
 
 - Read the existing ready-for-build and accessibility-review reports for this
   section.
-- If either is missing or out of date, tell the user and offer to run it. Do
+- If either is missing or out of date, tell the user and offer to run it.
+  Say that those skills can change the prototype's files, so they need the
+  user's own go-ahead, and offer to run them to report only. Do
   not test the prototype yourself. If they say no, record the section as not
   tested. Never rate something nobody tested as Green.
 - Note each source's path or link. Every rating cites one.
@@ -119,7 +125,13 @@ Send the **Ask the team** questions for every point you could not settle, in
 one list, in chat. "Don't know" is a fine answer: the point stays Cannot assess
 from here. Mark every answer `team-stated` with the date.
 
-If the section proposes AI, automated flagging or auto-accept, always ask who
+The doc is saved in the project and may be shared or published. Record each
+answer as what is in place (yes, no or partly), with the date and the role
+that answered. Never record people's names or contact details, passwords,
+keys or tokens, hostnames, details of vulnerabilities or a threat model, or
+costs. If someone gives one, leave it out and tell them why.
+
+If the section proposes AI or automated decisions, always ask who
 fully understands it and how risks are managed. The panel will ask, and it may
 include an AI specialist.
 
@@ -147,8 +159,8 @@ Then give one overall rating, and say why in a sentence:
 - **Red:** a critical issue, especially one you "cannot iterate your way out
   of". GOV.UK names accessibility and security by the time real users arrive,
   understanding AI risks, and locking in a solution that cannot be iterated.
-- **Amber:** no critical issues, but gaps remain. This is the highest overall
-  rating while any point is Cannot assess from here.
+- **Amber:** no critical issues, but gaps remain. While any point is Cannot
+  assess from here, Amber is the best overall rating.
 - **Green:** all 14 points are Green.
 
 ### 5. Try to disprove every Red and Amber
@@ -184,8 +196,8 @@ In this order:
    each. State the phase, what the check covered and today's date.
 3. **All 14 points** in one table: point, rating, why, what would improve it.
    Always write the rating as text. Colour is never the only signal.
-4. **What we cannot show yet**, as a list. Name who could supply each item, if
-   known.
+4. **What we cannot show yet**, as a list. Name the role that could supply each
+   item, if known.
 5. **Before booking.** Whether an assessment applies, and what is ready for the
    service brief (see below).
 6. **What to show the panel.** The important journeys, and the paths where things go
@@ -204,9 +216,10 @@ say the section supports RPD.
 
 ### 7. Check the wording and report back
 
-Run the **`content-designer`** agent on the doc, and apply the fixes you agree with. Then
-give the user the doc's address, the overall rating, each Red in a line, and
-the questions still open.
+Run the **`content-designer`** agent on the doc, and apply the fixes the
+user agrees to. If it isn't available, say so in the doc's "Not checked"
+section. Then give the user the doc's file path or address, the overall
+rating, each Red in a line, and the questions still open.
 
 ## Whether an assessment applies
 
@@ -237,8 +250,8 @@ high-level technical architecture diagram", and "whether your service uses
 artificial intelligence (AI), and if so how".
 
 **Before booking**, the team should also meet the department's assessment team.
-That team contacts GDS "at least 4 weeks" before the date if a cross-government
-panel is needed.
+The department's assessment team must contact GDS "at least 4 weeks" before
+the date if a cross-government panel is needed.
 
 **Who attends.** At least the "service owner", "technical architect or lead
 developer", "user researcher", "designer" and "performance analyst (for beta
