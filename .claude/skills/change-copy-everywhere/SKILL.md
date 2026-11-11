@@ -80,7 +80,8 @@ when the request seems clear. Restate them back in one line, for example:
 - **The old wording**, exactly as it appears. Use the shortest string that
   identifies it ("Your details", not the whole heading tag).
 - **The new wording**, exactly. If the user hasn't given it, ask. Never
-  invent copy.
+  invent copy. If they ask you to rewrite it, run `content-designer` (GOV.UK
+  style guide), show its suggestion, and use only the wording they confirm.
 - **Where the change starts**: the file or page the user is looking at.
 
 If the user asked to mirror a feature from one folder to another, the source

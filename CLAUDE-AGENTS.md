@@ -46,7 +46,7 @@ Design options docs (`app/docs/<topic>/design-options/`) are **visual / UX / UI 
 - **One card per option:** a visual mockup (inline GOV.UK-style HTML, or a screenshot), a one-line description, a short one-line "watch out" takeaway, and a status tag (`Live` / kept for comparison / rejected). Tag the live or chosen option.
 - **No code or technical detail.** No file paths, route names, variable or field names, component class names, data/route rationale, or long justification. Describe the design, not the implementation.
 - **Lightweight — don't over-rationalise.** A sentence or two per option, not paragraphs. Cut anything that reads as internal reasoning.
-- **Plain GOV.UK content style** — sentence case, short active sentences, plain words. Run the `content-designer` agent over the prose and apply its fixes.
+- **Plain GOV.UK content style** — sentence case, short active sentences, plain words. Run the `content-designer` agent over the prose and show its findings to the user; apply only what they confirm.
 - **One running record per design area** — add each new option to the same doc rather than starting a new one, so it stays the single history of what's been tried.
 - Mockup numbers and content are illustrative; say so once.
 
