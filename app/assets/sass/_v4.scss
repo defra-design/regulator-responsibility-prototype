@@ -2142,17 +2142,10 @@
 
   // List pages at 1280 pixels, so every column fits on screens 1366 pixels
   // or wider. Set by `widePage` in the page; widens the header, navigation,
-  // content and footer together. Paragraphs keep to about 75 characters a
-  // line (MoJ probation design system, Layout).
+  // content and footer together.
   // briefs/2026-11-11-v4-list-pages-1280-width.md
-  &.app-page--wide {
-    .govuk-width-container {
-      @include govuk-width-container(1280px);
-    }
-
-    .govuk-main-wrapper p {
-      max-width: 75ch;
-    }
+  &.app-page--wide .govuk-width-container {
+    @include govuk-width-container(1280px);
   }
 
 }

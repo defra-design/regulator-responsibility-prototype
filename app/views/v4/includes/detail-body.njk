@@ -100,37 +100,45 @@
     {# Page-level data freshness disclaimer.
        Submitted state: snapshot — frozen at submission time.
        Not-submitted/cancelled state: live — figures change as the producer reports data. #}
-    {% if not isMonitoring %}
-      {% set snapshotInsetHtml %}
-      <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
-      {% endset %}
-      {{ govukInsetText({
-        html: snapshotInsetHtml,
-        classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
-      }) }}
-    {% else %}
-      {% set liveInsetHtml %}
-      <p class="govuk-body">This {{ docTypeLower }} is not submitted so the information will update if changed by the {{ producerType }}.</p>
-      {% endset %}
-      {{ govukInsetText({
-        html: liveInsetHtml,
-        classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
-      }) }}
-    {% endif %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% if not isMonitoring %}
+          {% set snapshotInsetHtml %}
+          <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
+          {% endset %}
+          {{ govukInsetText({
+            html: snapshotInsetHtml,
+            classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+          }) }}
+        {% else %}
+          {% set liveInsetHtml %}
+          <p class="govuk-body">This {{ docTypeLower }} is not submitted so the information will update if changed by the {{ producerType }}.</p>
+          {% endset %}
+          {{ govukInsetText({
+            html: liveInsetHtml,
+            classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+          }) }}
+        {% endif %}
+      </div>
+    </div>
 
     {% include version + "/includes/detail-status-block.njk" %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
     {% if cert.type == 'compliance-scheme' %}
-      <h2 class="govuk-heading-m">Regulation 43</h2>
-      {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
-        <p class="govuk-body"><span class="govuk-hint">No data</span></p>
-      {% elif cert.reg43Status == 'compliant' %}
-        <p class="govuk-body">{{ cert.orgName }} declared they have complied with all other requirements in regulation 43.</p>
-      {% else %}
-        <p class="govuk-body">{{ cert.orgName }} declared they have not complied with all other requirements in regulation 43.</p>
-      {% endif %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <h2 class="govuk-heading-m">Regulation 43</h2>
+          {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+            <p class="govuk-body"><span class="govuk-hint">No data</span></p>
+          {% elif cert.reg43Status == 'compliant' %}
+            <p class="govuk-body">{{ cert.orgName }} declared they have complied with all other requirements in regulation 43.</p>
+          {% else %}
+            <p class="govuk-body">{{ cert.orgName }} declared they have not complied with all other requirements in regulation 43.</p>
+          {% endif %}
+        </div>
+      </div>
     {% endif %}
 
     <hr class="govuk-section-break govuk-section-break--l">
@@ -140,22 +148,26 @@
        still shows with a "No data" empty state rather than disappearing:
        the declaration is expected later, it isn't inapplicable. Applies to
        direct producers and compliance schemes alike. #}
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-    {% if not isMonitoring %}
-      <p class="govuk-body">{{ cert.signer.name }} signed the declaration to verify that:</p>
-      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-        <li>they are an approved or delegated person who is eligible to submit this {{ docTypeLower }} of compliance on behalf of {{ cert.orgName }}</li>
-        <li>the information they submitted is accurate</li>
-        <li>they understand that they may face enforcement action if they submit false or misleading information</li>
-        <!--  {% if obligationStatus == 'met' %}
-            <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
-          {% else %}
-            <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
-          {% endif %} -->
-      </ul>
-    {% else %}
-      <p class="govuk-body"><span class="govuk-hint">No data</span></p>
-    {% endif %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
+        {% if not isMonitoring %}
+          <p class="govuk-body">{{ cert.signer.name }} signed the declaration to verify that:</p>
+          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+            <li>they are an approved or delegated person who is eligible to submit this {{ docTypeLower }} of compliance on behalf of {{ cert.orgName }}</li>
+            <li>the information they submitted is accurate</li>
+            <li>they understand that they may face enforcement action if they submit false or misleading information</li>
+            <!--  {% if obligationStatus == 'met' %}
+                <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+              {% else %}
+                <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+              {% endif %} -->
+          </ul>
+        {% else %}
+          <p class="govuk-body"><span class="govuk-hint">No data</span></p>
+        {% endif %}
+      </div>
+    </div>
 
     <hr class="govuk-section-break govuk-section-break--l">
 

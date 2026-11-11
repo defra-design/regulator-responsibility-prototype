@@ -136,58 +136,62 @@
     <span class="govuk-caption-xl">Manage registration submissions</span>
     <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
 
-    {{ govukSummaryList({
-        rows: [
-            {
-                key: {
-                    text: "Registration type"
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Registration type"
+                    },
+                    value: {
+                        text: submission.typeLabel or "Not provided"
+                    }
                 },
-                value: {
-                    text: submission.typeLabel or "Not provided"
-                }
-            },
-            {
-                key: {
-                    text: "Organisation ID"
+                {
+                    key: {
+                        text: "Organisation ID"
+                    },
+                    value: {
+                        text: submission.orgId or "Not provided"
+                    }
                 },
-                value: {
-                    text: submission.orgId or "Not provided"
-                }
-            },
-            {
-                key: {
-                    text: "Application reference"
+                {
+                    key: {
+                        text: "Application reference"
+                    },
+                    value: {
+                        text: submission.refNumber or "Not provided"
+                    }
                 },
-                value: {
-                    text: submission.refNumber or "Not provided"
-                }
-            },
-            {
-                key: {
-                    text: "Registered address"
+                {
+                    key: {
+                        text: "Registered address"
+                    },
+                    value: {
+                        html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                    }
                 },
-                value: {
-                    html: submission.registeredAddress if submission.registeredAddress else "Not provided"
-                }
-            },
-            {
-                key: {
-                    text: "Companies House number"
+                {
+                    key: {
+                        text: "Companies House number"
+                    },
+                    value: {
+                        html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                    }
                 },
-                value: {
-                    html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                {
+                    key: {
+                        text: "Power BI"
+                    },
+                    value: {
+                        html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                    }
                 }
-            },
-            {
-                key: {
-                    text: "Power BI"
-                },
-                value: {
-                    html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
-                }
-            }
-        ]
-    }) }}
+            ]
+        }) }}
+      </div>
+    </div>
 
     {% set baseRows = [
       {

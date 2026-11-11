@@ -94,7 +94,11 @@
       <strong>{{ tab.count }}</strong> {{ tab.summaryText | replace("{n_s}", "s" if tab.count != 1 else "") | replace("{n}", tab.count) | safe }}
     </p>
     {% if tab.descriptionText %}
-      <p class="govuk-body">{{ tab.descriptionText }}</p>
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <p class="govuk-body">{{ tab.descriptionText }}</p>
+        </div>
+      </div>
     {% endif %}
 
     {# An allocation action on this tab failed: the message sits by the

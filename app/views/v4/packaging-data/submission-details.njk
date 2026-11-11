@@ -126,34 +126,38 @@
     <span class="govuk-caption-xl">Manage packaging data submissions</span>
     <h1 class="govuk-heading-xl">{{ submission.orgName }}</h1>
 
-    {{ govukSummaryList({
-        rows: [
-            {
-                key: {
-                    text: "Organisation type"
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukSummaryList({
+            rows: [
+                {
+                    key: {
+                        text: "Organisation type"
+                    },
+                    value: {
+                        text: submission.typeLabel or "Not provided"
+                    }
                 },
-                value: {
-                    text: submission.typeLabel or "Not provided"
-                }
-            },
-            {
-                key: {
-                    text: "Organisation ID"
+                {
+                    key: {
+                        text: "Organisation ID"
+                    },
+                    value: {
+                        text: submission.orgId or "Not provided"
+                    }
                 },
-                value: {
-                    text: submission.orgId or "Not provided"
+                {
+                    key: {
+                        text: "Packaging data"
+                    },
+                    value: {
+                        html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                    }
                 }
-            },
-            {
-                key: {
-                    text: "Packaging data"
-                },
-                value: {
-                    html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
-                }
-            }
-        ]
-    }) }}
+            ]
+        }) }}
+      </div>
+    </div>
 
     {# Led by what kind of submission this is and its own status, as on
        registration. #}
@@ -293,10 +297,14 @@
          that the producer is blocked until someone actions it. The wording is
          unchanged. Matches the organisation details submission page, which
          carries the same line. #}
-      {{ govukWarningText({
-        text: submission.orgName + " cannot resubmit until this submission has been actioned.",
-        iconFallbackText: "Warning"
-      }) }}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukWarningText({
+            text: submission.orgName + " cannot resubmit until this submission has been actioned.",
+            iconFallbackText: "Warning"
+          }) }}
+        </div>
+      </div>
 
       <div class="govuk-button-group">
         {{ govukButton({

@@ -22,8 +22,11 @@ area: v4 list pages (certificates, registration, packaging data, approved people
   - The allocation screens reached from a list: `includes/allocation/assign-to-basic-user`, `assign-count`, `distribute-settings`, `distribute-review` (user, 11 Nov 2026: no width change mid-flow)
   - `manage-organisation/search-results` (user, 11 Nov 2026)
   - Defra header, service navigation, phase banner and footer widen with the page on those pages (user, 11 Nov 2026)
-  - Paragraphs on the wide pages capped at about 75 characters a line (user, 11 Nov 2026; MoJ probation design system, Layout)
+  - Running text on every v4 page, list or detail, sits in a two-thirds column, so it lines up with the summary list and goes full width on smaller screens. No custom line-length CSS (user, 11 Nov 2026, replacing the first 75-character cap)
+  - The top summary list on registration, packaging data and organisation details detail pages moves into a two-thirds column, as on certificates (user, 11 Nov 2026)
 - **Out of scope:**
+  - Other differences between detail pages (summary cards vs plain sections, back link wording, language toggle): separate, later (user, 11 Nov 2026)
+  - File download page and regulator index dashboard cards: one short line, and a card component
   - Detail and decision pages (certificate details, registration details, submission details, accept, cancel, query, grant, refuse and so on): stay 960px (design options doc recommendation)
   - Regulator index and `manage-account/index`: not list pages (user, 11 Nov 2026)
   - Removing or merging columns (option D): not needed, team decision 10 Nov 2026
@@ -63,7 +66,8 @@ Done                0.8 / 0.7  ✓
 | S13 | Detail and decision pages | Unchanged at 960 | Brief must not change |
 | S18 | List → assign or distribute → back to list | 1280 throughout, forms keep their two-thirds column | User, 11 Nov 2026 |
 | S19 | Manage organisation search results | 1280, table in its pane | User, 11 Nov 2026 |
-| S20 | Paragraphs on a wide page (Power BI paragraph, tab summary, notices) | No line longer than about 75 characters; tables and panels unaffected | User, 11 Nov 2026; MoJ probation guidance |
+| S20 | Running text on any v4 page (Power BI paragraph, tab descriptions, allocation panel, declaration, Regulation 43, inset and warning text, comments) | In a two-thirds column, aligned with the summary list | User, 11 Nov 2026 |
+| S21 | Detail pages side by side (certificates, registration, packaging data, organisation details) | Top summary list two-thirds on all four | User, 11 Nov 2026 |
 | S14 | Sort, change tab, switch lane, switch persona | Width stays the same on the same page | **Assumption** |
 | S15 | 400% zoom (about 320px) | Pane scrolls, no page-level sideways scroll | WCAG 2.2 AA 1.4.10 |
 | S16 | Screens 1280, 1366, 1440, 1920 | Chrome and content match; centred with equal margins at 1920 | Wide tables doc |
@@ -136,4 +140,8 @@ None.
   - S19: organisation search results wide.
   - S20: paragraphs capped (widest 1001px, a `govuk-body-l` at 75ch).
   - S6–S10, S14, S17: not walked one by one. Covered by the shared mechanism (one body class per page; no list template changed) and the snapshot showing `<main>` unchanged.
+- Follow-up, 11 Nov 2026 (two-thirds text and summary lists):
+  - Scan of 90 v4 URLs (56 paths), both users, 1351px: no running text wider than two-thirds except the file download line and the dashboard cards (out of scope).
+  - Snapshot compare against the first commit: 90 pages changed, all on the paths edited; with the wrapper `div`s removed, 0 pages differ, so no wording or other markup changed.
+  - `npm test` passes (193 tests, 15 of 15 checks, all journey checks); copy check passes.
 - Commit: see git log.

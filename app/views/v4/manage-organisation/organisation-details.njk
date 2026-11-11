@@ -168,30 +168,34 @@
 
        Organisation type uses displayType, not typeLabel — the live vocabulary.
        See liveOrgType() in the route. #}
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: { text: "Organisation ID" },
-          value: { text: organisation.orgId }
-        },
-        {
-          key: { text: "Organisation type" },
-          value: { text: organisation.displayType }
-        },
-        {
-          key: { text: "Registered address" },
-          value: { html: addressHtml }
-        },
-        {
-          key: { text: "Companies House number" },
-          value: { html: companiesHouseHtml }
-        },
-        {
-          key: { text: "Registered nation" },
-          value: { html: nationHtml }
-        }
-      ]
-    }) }}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Organisation ID" },
+              value: { text: organisation.orgId }
+            },
+            {
+              key: { text: "Organisation type" },
+              value: { text: organisation.displayType }
+            },
+            {
+              key: { text: "Registered address" },
+              value: { html: addressHtml }
+            },
+            {
+              key: { text: "Companies House number" },
+              value: { html: companiesHouseHtml }
+            },
+            {
+              key: { text: "Registered nation" },
+              value: { html: nationHtml }
+            }
+          ]
+        }) }}
+      </div>
+    </div>
 
     <hr class="govuk-section-break govuk-section-break--m">
 
@@ -288,15 +292,23 @@
                   {% if app.heldBack %}
                     {# The live service holds a delegated person back until the
                        approved person on the same request is decided. #}
-                    {{ govukInsetText({
-                      text: "You must accept or reject the approved person first."
-                    }) }}
+                    <div class="govuk-grid-row">
+                      <div class="govuk-grid-column-two-thirds">
+                        {{ govukInsetText({
+                          text: "You must accept or reject the approved person first."
+                        }) }}
+                      </div>
+                    </div>
                   {% else %}
                     {% if app.type == "Approved person" %}
-                      {{ govukInsetText({
-                        html: "If you reject the approved person, the organisation will not be able to submit data.<br>It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.<br>Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.",
-                        classes: "govuk-!-margin-bottom-0"
-                      }) }}
+                      <div class="govuk-grid-row">
+                        <div class="govuk-grid-column-two-thirds">
+                          {{ govukInsetText({
+                            html: "If you reject the approved person, the organisation will not be able to submit data.<br>It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.<br>Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.",
+                            classes: "govuk-!-margin-bottom-0"
+                          }) }}
+                        </div>
+                      </div>
                     {% endif %}
 
                     {# Only the admin user, or the basic user the request is assigned to. #}

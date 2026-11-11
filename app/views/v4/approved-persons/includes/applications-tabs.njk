@@ -46,7 +46,11 @@
     </p>
     {# The admin's Completed keeps 12 months, set in the route (3 Nov 2026). #}
     {% if kind == 'completed' %}
-      <p class="govuk-body">Showing applications from the last 12 months. Find historical applications on the <a class="govuk-link" href="/{{ version }}/manage-organisation/index">organisation details page</a>.</p>
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <p class="govuk-body">Showing applications from the last 12 months. Find historical applications on the <a class="govuk-link" href="/{{ version }}/manage-organisation/index">organisation details page</a>.</p>
+        </div>
+      </div>
     {% endif %}
 
     {% if tab.data and tab.data.length > 0 %}
