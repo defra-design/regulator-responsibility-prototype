@@ -1572,7 +1572,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     var listLocals = listView.buildListLocals(WF, data, {
-      columns: WF.columnsFor(producerType, { cancellations: true }),
+      columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
       base: BASE,
@@ -1860,7 +1860,7 @@ function registerM3AllocationRoutes (router) {
     var search = buildSearchVars(req, mineForSearch, journeyBaseFor('basic-user'), true)
 
     var listLocals = listView.buildListLocals(WF, data, {
-      columns: WF.columnsFor(producerType, { obligations: true, cancellations: true }),
+      columns: WF.columnsFor(producerType, { obligations: true }),
       searchColumns: WF.searchColumnsFor(producerType, { obligations: true }),
       tabSpecs: WF.ownWorkTabs,
       subNavValue: producerType,

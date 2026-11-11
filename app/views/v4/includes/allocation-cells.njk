@@ -19,7 +19,7 @@
      team        active work a basic user holds: select, Status, Assigned
                  to, Unassign
      mine        the admin user's "Assigned to me": select, Status, Unassign
-     completed   decided work, with whoever decided it: Status, Assigned to
+     completed   decided work, with whoever decided it: Status, Actioned by
      own         the basic user's "To action" or "Completed": Status only
    ============================================================ #}
 
@@ -87,7 +87,7 @@
   {% endif %}
   <th class="govuk-table__header" scope="col" aria-sort="none">Submission status</th>
   {% if kind not in ['unassigned', 'mine', 'own'] %}
-    <th class="govuk-table__header" scope="col" aria-sort="none">Assigned to</th>
+    <th class="govuk-table__header" scope="col" aria-sort="none">{{ "Actioned by" if kind == 'completed' else "Assigned to" }}</th>
   {% endif %}
 {% endmacro %}
 

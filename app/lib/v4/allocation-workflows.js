@@ -240,45 +240,6 @@ var registration = {
 // certificate is measured on its recycling obligations, a compliance scheme's
 // statement also has to declare Regulation 43. `columnsFor` gives the route the
 // right set for the view it is rendering.
-// options.cancellations — the admin user's Completed tab: what happened to each
-// cancelled submission, so a team lead can chase from the list (brief
-// 2026-11-09-v4-csoc-cancelled-submissions). An accepted row has none of it,
-// so Not applicable, sorted after the real values on the first click.
-var cancellationColumns = [
-  {
-    key: 'date-cancelled',
-    kind: 'date',
-    label: 'Date cancelled',
-    ariaSort: true,
-    dataType: 'date',
-    tabs: ['completed'],
-    field: 'cancelledDate',
-    noDataText: 'Not applicable',
-    sortValue: { fallback: { field: 'cancelledDateIso', or: '9999' } }
-  },
-  {
-    key: 'cancel-reason',
-    kind: 'text',
-    label: 'Reason',
-    ariaSort: true,
-    tabs: ['completed'],
-    field: 'cancelReason',
-    noDataText: 'Not applicable',
-    sortValue: { fallback: { field: 'cancelReason', or: 'zzzz' } }
-  },
-  {
-    key: 'resubmission-status',
-    kind: 'tag',
-    label: 'Re-submission status',
-    ariaSort: true,
-    tabs: ['completed'],
-    field: 'resubmissionStatus',
-    classField: 'resubmissionStatusClass',
-    noDataText: 'Not applicable',
-    sortValue: { fallback: { field: 'resubmissionSortKey', or: '5' } }
-  }
-]
-
 var certificates = {
   key: 'certificates',
   listPage: 'certificates',
@@ -384,11 +345,11 @@ var certificates = {
         }
       },
       // Named as in search (decision, 2 Nov 2026).
-      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed'], 'Submission status')
-    ]).concat((options || {}).cancellations ? cancellationColumns : []).concat([
-      // Completed keeps the column: a finished submission sits with whoever
-      // decided it.
-      assignedToColumn({ omitTabs: ['unassigned', 'mine', 'to-action'] })
+      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed'], 'Submission status'),
+      // Completed keeps the column, headed for who decided it: open work is
+      // assigned, accepted or cancelled work was actioned.
+      assignedToColumn({ omitTabs: ['unassigned', 'mine', 'to-action', 'completed'] }),
+      Object.assign(assignedToColumn(), { key: 'actioned-by', label: 'Actioned by', omitTabs: null, tabs: ['completed'] })
     ])
   },
 

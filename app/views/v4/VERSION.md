@@ -116,7 +116,7 @@ certificates, where the basic user has it too. On every section (certificates
 2 Nov 2026, the others 3 Nov 2026) the admin user's tabs follow who holds the
 work: Unassigned offers Assign and Assign to me, Assigned to team and
 Assigned to me offer Unassign only, and Completed is read-only, with whoever
-decided each row in Assigned to. A basic user's Completed holds only what
+decided each row in Actioned by (Assigned to on the other tabs). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and
