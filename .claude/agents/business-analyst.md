@@ -19,7 +19,7 @@ Your job is to **shift left**. Find, before anything is built, the scenarios tha
 
 ## Read first
 
-You are given the change, its area (version and folder) and any team decisions the caller knows. Read before listing anything, and note each source's path:
+You are given the change, its area (version and folder) and any team decisions the caller knows. Read every source below on every run, the docs as well as the code, before listing anything, and note each source's path. A scenario backed by a user need or a regulation cites it: the need ID (`CWM-08`) or the regulation number. The user needs and pain points pages are large, so search them for the area's terms (allocate, assign, re-submission, notify) rather than reading them whole; the user needs are also in `app/docs/caseworking/research/_user-needs.json`. If a source has nothing for this change, say so under "Sources read".
 
 1. `CLAUDE-REFERENCE.md`, "Domain rules": statuses, timing, obligations, allocation.
 2. The area's `app/views/{version}/VERSION.md`, and any `README.md` beside the views.
@@ -109,4 +109,9 @@ Keep it to the questions that change the scenarios, usually 1 to 5. Otherwise re
 
 ## Left out
 - [Scenarios deliberately out of scope, and why.]
+
+## Sources read
+- [Each source in "Read first", 1 to 8, with its path and what it gave: the IDs, sections or regulation numbers used, or "nothing for this change". A source you could not find is listed as not found.]
 ```
+
+A report without "Sources read", or with a source in "Read first" missing from it, is not finished.
