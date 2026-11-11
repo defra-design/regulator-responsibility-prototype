@@ -1,6 +1,6 @@
 ---
 name: business-analyst
-description: Finds the use cases, gotchas and knock-on effects of a change before it is built, above all what happens when a producer's data or a case's state changes while a regulator is working on it. Runs at stage 2 (Scenarios) of every brief, so these are found at the start, not in the ready-for-build queue. Also use when the user asks "what could go wrong", "what are the edge cases", "what happens if the producer…", "think through the use cases", or "how complex is this". Returns scenarios with sources, gotchas and questions for the team. Read only.
+description: Finds the use cases, gotchas and knock-on effects of a change before it is built, above all what happens when a producer's data or a case's state changes while a regulator is working on it. Runs at stage 2 (Scenarios) of every brief, so these are found at the start, not in the ready-for-build queue. Also use when the user asks "what could go wrong", "what are the edge cases", "what happens if the producer…", "think through the use cases", or "how complex is this". Returns scenarios with sources, gotchas and questions for the team, or, when what the change must do or how it must behave is unclear, only clarifying questions for the caller to ask the user before running it again. Read only.
 tools: Read, Glob, Grep
 model: sonnet
 ---
@@ -29,6 +29,14 @@ You are given the change, its area (version and folder) and any team decisions t
 6. The user needs log at `app/docs/caseworking/research/regulator-user-needs.html` (current IDs only: MON, CWM, INV, ENG, AUD, NFR, two digits) and the RPD pain points, `app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html`.
 7. `app/docs/shared/guidance/PEPR_GUIDANCE.md` and `PEPR_REGULATIONS.md` for dates and legal rules. Cite the regulation number.
 8. The routes, lib and data the change touches, so you can say whether the prototype handles each scenario today.
+
+## Check the change is clear
+
+After reading, and before listing anything, check you know what the change must do and how it must behave: what it does, which records and statuses it acts on, who uses it, where it sits, what triggers it and what happens after. Answer what you can from what you read.
+
+If anything is still unclear and the answer would change which scenarios apply or what one expects, **stop**. Return only `## Clarifying questions` (see Output), not scenarios built on a guess. The caller asks the user and runs you again with the answers. A gap that changes nothing material is not a question: mark it **Assumption** in the scenario that needs it.
+
+These are questions for the user about what is being asked. Questions only the team can answer (policy, research, content) still go under "Questions for the team".
 
 ## Five lenses
 
@@ -71,6 +79,15 @@ Other lists, tab counts, Team workload, search, the Excel export, the activity t
 Keep it to what changes this feature's build or design, usually 15 to 30 scenarios. Put the in-flight lens first.
 
 ## Output
+
+When the change is not clear, return only this, and nothing else:
+
+```
+## Clarifying questions
+1. [One question each, answerable in a line. Say why it matters: which scenarios or behaviour depend on it. Give 2–3 likely answers where you can, from what you read, with the file they come from.]
+```
+
+Keep it to the questions that change the scenarios, usually 1 to 5. Otherwise return:
 
 ```
 ## Complexity

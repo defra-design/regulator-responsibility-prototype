@@ -87,7 +87,7 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 
 ### Build-on-request agents (spawn on intent, not on file changes)
 
-- **`business-analyst`** — at stage 2 (Scenarios) of every brief, and when the user asks what could go wrong or what the edge cases are. Lists the scenarios, gotchas and questions, led by what changes while a regulator holds the case, so they are found before the build, not in ready-for-build (sonnet, sequential, read only).
+- **`business-analyst`** — at stage 2 (Scenarios) of every brief, and when the user asks what could go wrong or what the edge cases are. Lists the scenarios, gotchas and questions, led by what changes while a regulator holds the case, so they are found before the build, not in ready-for-build. If the change is unclear it returns only clarifying questions: ask the user them and run it again with the answers (sonnet, sequential, read only).
 - **`archiver`** — when the user wants to retire a page or experiment (sonnet, sequential).
 - **`tech-architect`** — when restructuring code or auditing data models (sequential).
 
