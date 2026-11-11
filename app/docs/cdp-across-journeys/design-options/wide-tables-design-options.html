@@ -20,10 +20,12 @@
     .govuk-table__head .govuk-table__row { background: #f3f2f1; }
     .govuk-table__header, .govuk-table__cell { padding: 10px; }
 
-    main section + section { margin-top: 60px; }
-    main section > h2 { margin-bottom: 20px; }
-    main section > h3 { margin-top: 40px; margin-bottom: 15px; }
+    /* Section breaks: a keyline and clear space above every h2 section */
+    main section { margin-top: 60px; padding-top: 40px; border-top: 1px solid #b1b4b6; }
+    main section > h2 { margin-bottom: 30px; }
+    main section > h3 { margin-top: 50px; margin-bottom: 20px; }
     main section > h2 + h3, main section > h2 + p + h3 { margin-top: 30px; }
+    main [id] { scroll-margin-top: 20px; }
     main .moj-scrollable-pane { margin-bottom: 30px; }
     main .moj-scrollable-pane .govuk-table { margin-bottom: 0; }
     main .govuk-table__caption { padding-bottom: 10px; }
@@ -76,8 +78,18 @@
               <li class="moj-side-navigation__item"><a href="#now">What staff can see now</a></li>
               <li class="moj-side-navigation__item"><a href="#supported">The browsers and screens we support</a></li>
               <li class="moj-side-navigation__item"><a href="#options">Five ways to show every column</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-a">A: keep the 960-pixel page</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-b">B: 1200-pixel page on the list pages</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-c">C: 1280-pixel page on the list pages (recommended)</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-d">D: fewer columns (not needed)</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#option-e">E: stronger scroll cue</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#ruled-out">Options we ruled out</a></li>
               <li class="moj-side-navigation__item"><a href="#recommendation">Recommendation</a></li>
               <li class="moj-side-navigation__item"><a href="#elsewhere">What other departments and design systems do</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#approach-1">Approach 1: a wider page</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#approach-2">Approach 2: a scrolling table with a clear cue</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#approach-3">Approach 3: fewer columns</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#accessibility">Accessibility, whatever the approach</a></li>
               <li class="moj-side-navigation__item"><a href="#next-steps">Next steps</a></li>
               <li class="moj-side-navigation__item"><a href="#evidence">Evidence and method</a></li>
             </ol>
@@ -233,7 +245,7 @@
             <p class="govuk-body"><span class="inferred">Measured,</span> with the page width changed in the browser to match the GOV.UK Frontend setting. The percentages are shares of the screen sizes in our analytics. See <a class="govuk-link" href="#evidence">evidence and method</a>.</p>
 
             <div class="option-card">
-              <h3 class="govuk-heading-m">A: keep the 960-pixel page</h3>
+              <h3 class="govuk-heading-m" id="option-a">A: keep the 960-pixel page</h3>
               <p class="govuk-body">No change. This is the prototype now.</p>
               <ul class="govuk-list govuk-list--bullet">
                 <li>Admin user: Assigned to is out of view. Basic user: three columns are out of view.</li>
@@ -242,7 +254,7 @@
             </div>
 
             <div class="option-card">
-              <h3 class="govuk-heading-m">B: 1200-pixel page on the list pages</h3>
+              <h3 class="govuk-heading-m" id="option-b">B: 1200-pixel page on the list pages</h3>
               <p class="govuk-body">Widen the v4 list pages to 1200 pixels. Keep the scrollable pane for narrow screens and zoom. Deputyship reporting uses this width.</p>
               <figure class="shot">
                 <img src="/public/images/docs/wide-tables/basic-user-1200.png" alt="Basic user's Completed tab at 1200 pixels. Every column shows up to Re-submission status. Assigned to is cut off.">
@@ -255,7 +267,7 @@
             </div>
 
             <div class="option-card option-card--recommended">
-              <h3 class="govuk-heading-m">C: 1280-pixel page on the list pages (recommended)</h3>
+              <h3 class="govuk-heading-m" id="option-c">C: 1280-pixel page on the list pages (recommended)</h3>
               <p class="govuk-body">Widen the v4 list pages to 1280 pixels. Keep the scrollable pane underneath.</p>
               <figure class="shot">
                 <img src="/public/images/docs/wide-tables/basic-user-1280.png" alt="Basic user's Completed tab at 1280 pixels. Every column shows, from Organisation name to Assigned to.">
@@ -275,7 +287,7 @@
             </div>
 
             <div class="option-card">
-              <h3 class="govuk-heading-m">D: fewer columns (not needed)</h3>
+              <h3 class="govuk-heading-m" id="option-d">D: fewer columns (not needed)</h3>
               <p class="govuk-body">Not needed: scrolling is acceptable on the smallest supported screen (10 November 2026). Kept here as a record.</p>
               <p class="govuk-body">Move a column off the list, or put two values in one cell. For example:</p>
               <ul class="govuk-list govuk-list--bullet">
@@ -291,7 +303,7 @@
             </div>
 
             <div class="option-card">
-              <h3 class="govuk-heading-m">E: stronger scroll cue</h3>
+              <h3 class="govuk-heading-m" id="option-e">E: stronger scroll cue</h3>
               <p class="govuk-body">Keep the 960-pixel page. Add a scrollbar along the top of the table, as GOV.UK Publishing did, or move Assigned to earlier in the table.</p>
               <ul class="govuk-list govuk-list--bullet">
                 <li>GOV.UK Publishing says it has not solved the problem. A Mac set to hide scrollbars still hides its scrollbar (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>). Our users are almost all on Microsoft Edge on desktop, so this may matter less here. <span class="inferred">Not checked: whether Edge on Windows hides scrollbars that are not in use.</span></li>
@@ -300,7 +312,7 @@
               </ul>
             </div>
 
-            <h3 class="govuk-heading-m">Options we ruled out</h3>
+            <h3 class="govuk-heading-m" id="ruled-out">Options we ruled out</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>A column that stays in place while the table scrolls. It can block what screen magnifier users see (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>). Shopify's design system removed its fixed first column in June 2019 (<a class="govuk-link" href="https://github.com/Shopify/polaris-react/pull/1605">pull request 1605</a>).</li>
               <li>Letting staff choose which columns to show. We found no GOV.UK, MoJ or Department for Work and Pensions (DWP) component that does this. It would be a new component, and our rule is to use existing ones.</li>
@@ -325,7 +337,7 @@
             <h2 class="govuk-heading-l">What other departments and design systems do</h2>
             <p class="govuk-body">The GOV.UK Design System has no pattern for wide tables. Its maintainers point to MoJ's scrollable pane (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>, 27 October 2026). Other departments take three approaches: a wider page, a scrolling table with a clear cue, or fewer columns.</p>
 
-            <h3 class="govuk-heading-m">Approach 1: a wider page</h3>
+            <h3 class="govuk-heading-m" id="approach-1">Approach 1: a wider page</h3>
             <p class="govuk-body">GOV.UK: "The default maximum page width is 1020px, but you can make it wider if your content requires it." <span class="inferred">Inferred: the 1020 is the 960-pixel content area plus a 30-pixel margin on each side.</span></p>
             <figure class="shot">
               <img src="/public/images/docs/wide-tables/govuk-layout.png" alt="GOV.UK Design System layout page, with the sentence about making the page wider.">
@@ -398,7 +410,7 @@
             </div>
             <p class="govuk-body"><span class="inferred">Checked</span> in each file. Service names come from the code repositories. We did not see the services.</p>
 
-            <h3 class="govuk-heading-m">Approach 2: a scrolling table with a clear cue</h3>
+            <h3 class="govuk-heading-m" id="approach-2">Approach 2: a scrolling table with a clear cue</h3>
             <p class="govuk-body">This is what the prototype does now. MoJ's scrollable pane shows shadows at the edges when there is more to see. MoJ also says: "Ideally users should be able to see all the page content without needing to scroll. Only use this component if you're unable to make the content fit into the page."</p>
             <figure class="shot">
               <img src="/public/images/docs/wide-tables/moj-scrollable-pane.png" alt="MoJ scrollable pane example: a table cut off on the right, with a shadow on the right edge.">
@@ -421,10 +433,10 @@
               <figcaption>Source: <a class="govuk-link" href="https://designsystem.digital.gov/components/table/">U.S. Web Design System, Table</a></figcaption>
             </figure>
 
-            <h3 class="govuk-heading-m">Approach 3: fewer columns</h3>
+            <h3 class="govuk-heading-m" id="approach-3">Approach 3: fewer columns</h3>
             <p class="govuk-body">GOV.UK Design System maintainers suggest merging columns, or removing empty ones (<a class="govuk-link" href="https://github.com/alphagov/govuk-design-system/discussions/6059">discussion 6059</a>). USWDS says to "Minimize columns", because it is "easier to read down rows than across columns".</p>
 
-            <h3 class="govuk-heading-m">Accessibility, whatever the approach</h3>
+            <h3 class="govuk-heading-m" id="accessibility">Accessibility, whatever the approach</h3>
             <p class="govuk-body">The service must meet the Web Content Accessibility Guidelines (WCAG) 2.2 AA on every supported browser (<a class="govuk-link" href="#supported">browser and device support page</a>). At 400% zoom, which is like a screen 320 pixels wide, WCAG 1.4.10 Reflow allows a data table to scroll sideways, but only inside its own scrolling container. The heading, search and pagination around it must still fit (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Understanding Reflow</a>, figure 13). So the scrollable pane stays, whatever the page width.</p>
           </section>
 
