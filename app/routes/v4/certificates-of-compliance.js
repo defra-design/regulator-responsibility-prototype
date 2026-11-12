@@ -230,10 +230,13 @@ var CANCELLED_TAB_SPECS = WF.tabs.filter(function (t) { return t.id !== 'mine' }
       captionText: 'Assigned submissions',
       buttonObject: 'submissions assigned',
       emptyText: 'No assigned submissions.',
-      // Opens grouped by who holds it, then A to Z (rows sorted in the route).
-      // No column claims that order, so the first click on Assigned to sorts
-      // A to Z, the next Z to A; ties break A to Z by organisation name.
-      sortColumn: 'holder-then-name'
+      // Opens with the admin user's own cases, then everyone else's A to Z,
+      // oldest first under each (rows sorted in the route). No column claims
+      // that order, so the first click on Assigned to sorts A to Z, the next
+      // Z to A, each person's cases staying oldest first. 'none' also stops a
+      // remembered sort hiding the default.
+      sortColumn: 'none',
+      noSortTiebreak: true
     })
   }
   return t.id !== 'completed' ? t : Object.assign({}, t, {
@@ -1607,8 +1610,9 @@ function registerM3AllocationRoutes (router) {
       var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
       data.completedTab = { data: accepted, count: accepted.length }
       var assigned = data.mineTab.data.concat(data.teamTab.data).sort(function (a, b) {
-        return String(a.allocatedToName || '').localeCompare(String(b.allocatedToName || '')) ||
-          String(a.orgName || '').localeCompare(String(b.orgName || ''))
+        return (b.allocatedTo === currentUser.id) - (a.allocatedTo === currentUser.id) ||
+          String(a.allocatedToName || '').localeCompare(String(b.allocatedToName || '')) ||
+          String(a.dateSortKey || '').localeCompare(String(b.dateSortKey || ''))
       })
       data.teamTab = { data: assigned, count: assigned.length }
       // Same rows and columns as main's Cancelled tab: one per cancellation.

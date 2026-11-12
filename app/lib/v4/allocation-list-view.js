@@ -159,7 +159,9 @@ function buildTabs (tabSpecs, columns, data, opts) {
       // Rows nobody holds have nothing to unassign.
       noUnassign: !!spec.noUnassign,
       // Rows somebody holds can only be unassigned.
-      unassignOnly: !!spec.unassignOnly
+      unassignOnly: !!spec.unassignOnly,
+      // Ties keep the order they had, not A to Z by name.
+      noSortTiebreak: !!spec.noSortTiebreak
     })
   })
 
