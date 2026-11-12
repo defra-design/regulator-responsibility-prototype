@@ -811,33 +811,34 @@ const DOCS_SECTIONS = [
     slug: 'allocation',
     title: 'Allocation',
     description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
-    key: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-design-options-admin-user-panel'],
+    // CSoC's allocation docs moved to its milestones (12 Nov 2026).
+    key: ['allocation-prototype-gaps-registration-packaging-approved-people', 'allocation-build-readiness-registration-packaging-approved-people'],
     docs: [
-      'allocation-sitemap-csoc',
-      'allocation-prototype-gaps-csoc',
-      'allocation-build-readiness-csoc',
       'allocation-prototype-gaps-registration-packaging-approved-people',
       'allocation-build-readiness-registration-packaging-approved-people'
-    ],
-    // Optional sub-sections, each a heading and its own table, in this order.
-    // A section doc in no group falls to the last group.
-    groups: [
-      { title: 'CSoC', docs: ['allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'allocation-build-readiness-csoc'] },
-      { title: 'General', docs: ['allocation-roles-and-requirements', 'allocation-design-options-admin-user-panel', 'allocation-prototype-gaps-registration-packaging-approved-people', 'allocation-build-readiness-registration-packaging-approved-people'] }
     ]
   },
   {
     slug: 'certificates-of-compliance',
     title: 'Certificates of compliance',
     description: 'Requirements, design options, audits, research and reference for the certificates of compliance work (v3).',
-    key: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'csoc-states', 'csoc-scenarios']
+    key: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'allocation-roles-and-requirements', 'allocation-sitemap-csoc'],
+    docs: ['case-notes-timeline-design-options'],
+    // Optional sub-sections under "Show all", each a heading and its docs, in
+    // this order. `prefix` tags the doc's title wherever this card lists it.
+    // A { doc, hash } entry lists one part of a doc that spans milestones.
+    // Docs no group names are listed after the groups, with no heading.
+    groups: [
+      { title: 'Milestone 1', prefix: 'M1', docs: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'csoc-states', 'csoc-scenarios', 'csoc-scenarios-and-gaps', 'mvp-screen-sitemap', 'current-year-history', 'atos_ur_doc', 'COC_TRACKER_TEMPLATE'] },
+      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'allocation-build-readiness-csoc', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
+      { title: 'Milestone 3 - Lead and caseworker roles', prefix: 'M3', docs: ['allocation-design-options-admin-user-panel', 'case-notes-timeline-design-options', { doc: 'allocation-roles-and-requirements', hash: 'releases' }, { doc: 'allocation-sitemap-csoc', hash: 'basic-user' }, { doc: 'allocation-user-flows-csoc', hash: 'group-basic-user' }] }
+    ]
   },
   {
     slug: 'caseworking',
     title: 'Caseworking',
     description: 'Overview, data audits, research and reference for the caseworking prototype.',
-    key: ['problem-statement-supporting-regulators', 'regulator-checklist-direct-registrants', 'registration-details-design-options'],
-    docs: ['case-notes-timeline-design-options']
+    key: ['problem-statement-supporting-regulators', 'regulator-checklist-direct-registrants', 'registration-details-design-options']
   },
   {
     slug: 'design-patterns',
@@ -978,20 +979,35 @@ function docBreadcrumbs (topicSlug, typeSlug, file) {
 
 /**
  * A section's docs split into its groups, keeping the section's order within
- * each group. Docs no group names go to the last group; empty groups drop.
+ * each group, then any { doc, hash } parts in the order given. Docs no group
+ * names follow as a last group with no title; empty groups drop.
  */
-function groupDocs (groups, docs) {
+function groupDocs (groups, docs, byName) {
   const named = {};
-  groups.forEach(function (g, i) { g.docs.forEach(function (name) { named[name] = i; }); });
+  groups.forEach(function (g, i) { g.docs.forEach(function (n) { if (typeof n === 'string') named[n] = i; }); });
+  const parts = function (g) {
+    return g.docs.filter(function (n) { return typeof n !== 'string'; }).map(function (n) {
+      const d = byName(n.doc);
+      return d && Object.assign({}, d, { href: d.href + '#' + n.hash, title: (g.prefix ? '[' + g.prefix + '] ' : '') + d.title });
+    }).filter(Boolean);
+  };
   return groups.map(function (g, i) {
-    return {
-      title: g.title,
-      docs: docs.filter(function (d) {
-        const at = named[d.filename];
-        return at === undefined ? i === groups.length - 1 : at === i;
-      })
-    };
-  }).filter(function (g) { return g.docs.length; });
+    return { title: g.title, docs: docs.filter(function (d) { return named[d.filename] === i; }).concat(parts(g)) };
+  }).concat([{ title: null, docs: docs.filter(function (d) { return named[d.filename] === undefined; }) }])
+    .filter(function (g) { return g.docs.length; });
+}
+
+/**
+ * "[M1] Title" for a doc a prefixed group names; other docs unchanged.
+ */
+function prefixTitles (groups, docs) {
+  const prefixOf = {};
+  (groups || []).forEach(function (g) {
+    if (g.prefix) g.docs.forEach(function (n) { if (typeof n === 'string') prefixOf[n] = g.prefix; });
+  });
+  return docs.map(function (d) {
+    return prefixOf[d.filename] ? Object.assign({}, d, { title: '[' + prefixOf[d.filename] + '] ' + d.title }) : d;
+  });
 }
 
 /**
@@ -1009,9 +1025,9 @@ function buildDocsIndex () {
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
     sections: DOCS_SECTIONS.map(function (s) {
-      const keyDocs = s.key.map(byName).filter(Boolean).sort(newestFirst);
-      const docs = keyDocs.concat(
-        live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst));
+      const keyDocs = prefixTitles(s.groups, s.key.map(byName).filter(Boolean).sort(newestFirst));
+      const docs = keyDocs.concat(prefixTitles(s.groups,
+        live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst)));
       const moreDocs = docs.slice(keyDocs.length);
       return {
         slug: s.slug,
@@ -1021,7 +1037,7 @@ function buildDocsIndex () {
         keyDocs: keyDocs,
         // What "Show all" opens: the docs not already on the card
         moreDocs: moreDocs,
-        groups: s.groups ? groupDocs(s.groups, moreDocs) : null
+        groups: s.groups ? groupDocs(s.groups, moreDocs, byName) : null
       };
     }).filter(function (s) { return s.docs.length; }),
     archive: all.filter(function (d) { return d.archived; }).sort(newestFirst)

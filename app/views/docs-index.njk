@@ -42,7 +42,7 @@
             {% set allDocs %}
               {% if groups %}
                 {% for group in groups %}
-                  <h3 class="govuk-heading-s">{{ group.title }}</h3>
+                  {% if group.title %}<h3 class="govuk-heading-s">{{ group.title }}</h3>{% endif %}
                   {{ docLinks(group.docs) }}
                 {% endfor %}
               {% else %}
