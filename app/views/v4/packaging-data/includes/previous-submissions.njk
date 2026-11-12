@@ -10,11 +10,13 @@
    marker(row)   "Re-submission" and the "Previous submissions" label, under
                  the organisation name. The label is hidden from screen
                  readers: each previous submission row names itself.
-   rows(params)  one row per previous submission, newest first.
+   rows(params)  one row per previous submission, newest first. The link holds
+                 the organisation and date, so it makes sense in a links list.
      row         the re-submission (row.previousSubmissions, row.orgName)
      parentId    the re-submission row's id: the rows stay under it when the
                  table is sorted, and page with it (application.js)
-     lead        true when the table starts with a checkbox column
+     lead        true when the table starts with a checkbox column: the row
+                 header spans it too, so no blank cell is read out
      span        columns the row header covers, from Organisation name
      cells       fields in the columns after it, e.g. ['date', 'SubmissionPeriod']
      statusSpan  columns the status covers: 2 when an Assigned to column
@@ -31,8 +33,8 @@
 {% macro rows(params) %}
   {%- for prev in params.row.previousSubmissions %}
     <tr class="govuk-table__row app-tree-child{% if loop.last %} app-tree-child--last{% endif %}" data-tree-parent="{{ params.parentId }}" data-tree-order="{{ loop.index }}">
-      {% if params.lead %}<td class="govuk-table__cell app-tree-child__gutter"></td>{% endif %}
-      <th scope="row" class="govuk-table__header app-tree-child__head"{% if params.span > 1 %} colspan="{{ params.span }}"{% endif %}><span class="govuk-visually-hidden">Previous submissions, {{ params.row.orgName }}: </span><a class="govuk-link govuk-link--no-visited-state" href="{{ prev.href }}">View submission<span class="govuk-visually-hidden"> from {{ prev.date }}</span></a></th>
+      {% set span = params.span + (1 if params.lead else 0) %}
+      <th scope="row" class="govuk-table__header app-tree-child__head{% if params.lead %} app-tree-child__head--lead{% endif %}"{% if span > 1 %} colspan="{{ span }}"{% endif %}><a class="govuk-link govuk-link--no-visited-state" href="{{ prev.href }}"><span class="govuk-visually-hidden">Previous submissions, {{ params.row.orgName }}: </span>View submission<span class="govuk-visually-hidden"> from {{ prev.date }}</span></a></th>
       {% for field in params.cells %}<td class="govuk-table__cell">{{ prev[field] or '—' }}</td>{% endfor %}
       <td class="govuk-table__cell"{% if params.statusSpan > 1 %} colspan="{{ params.statusSpan }}"{% endif %}>{{ govukTag({ text: prev.displayStatus, classes: "govuk-tag--grey app-tree-child__tag" }) }}</td>
     </tr>

@@ -209,6 +209,17 @@
     bottom: 50%;
   }
 
+  // Under a checkbox column the row header spans it (44px), so the tree
+  // moves over by the same amount and still starts under the name.
+  .app-tree-child__head--lead {
+    padding-left: 64px;
+
+    &::before,
+    &::after {
+      left: 48px;
+    }
+  }
+
   // Windows High Contrast drops backgrounds, which would hide the tree lines.
   @media (forced-colors: active) {
     .app-resubmission-tree-label::after,

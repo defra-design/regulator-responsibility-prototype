@@ -251,3 +251,9 @@ The details page's link also says "(opens in new tab)" and opens one; in the lis
 - **Fixed:** the tree lines vanished in Windows High Contrast (forced colours), so they now use the system text colour there; the 14px sizes are now 0.875rem, so they grow with the browser's default font size (checked at 200%: 14px → 28px). Neither changes the default look.
 - **Kept, user's decision:** previous submissions stay 14px (contrast passes; the user chose it to make them secondary).
 - **Risk, not tested:** no run with a real screen reader. On tabs with an Assigned to column, a previous submission's status spans Submission status and Assigned to, and some screen readers may announce both headings; check with NVDA and VoiceOver.
+
+**Screen reader simulation, 12 Nov 2026** (Guidepup Virtual Screen Reader in Chromium; registration Assigned to team, packaging basic user To action):
+- **Fixed:** a blank cell was read under the checkbox column; the previous submission's row header now spans that column, and the tree moves over by its 44px, so nothing looks different.
+- **Fixed:** in a links list the link read only "View submission from [date]"; the hidden "Previous submissions, [organisation name]: " is now inside the link, so it reads "Previous submissions, [organisation name]: View submission from [date]". Same wording, moved.
+- **Kept (user):** the date is read in the link and again in the Date submitted cell, so two previous submissions from one producer still have different link names.
+- **Not settled by the simulator:** it does not announce column headings, so the status-spanning-two-columns risk above still needs NVDA or VoiceOver.
