@@ -9,7 +9,7 @@ Summary of key rules from [GOV.UK guidance: Extended producer responsibility for
 ## Who must register
 
 - Organisations with £1M+ annual turnover **and** supplying/importing 25+ tonnes of packaging annually
-- Large organisations: £1M+ turnover and 50+ tonnes
+- Large organisations: annual turnover exceeding £2 million and 50+ tonnes
 - Small organisations: £1M+ turnover and 25–50 tonnes
 
 ## Registration

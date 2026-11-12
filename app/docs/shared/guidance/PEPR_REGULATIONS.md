@@ -27,7 +27,7 @@ This is the statutory instrument that governs pEPR. The prototype must reflect t
 ## Key definitions (Regulation 2)
 
 - **Producer** — entity supplying packaged goods to the UK market
-- **Large producer** — £1M+ turnover and 50+ tonnes of packaging (Reg 23–24)
+- **Large producer** — annual turnover exceeding £2 million and 50+ tonnes of packaging (Reg 23–24)
 - **Small producer** — £1M+ turnover and 25–50 tonnes of packaging (Reg 23–24)
 - **Compliance scheme** — operator approved by the appropriate agency to manage producer obligations collectively (Reg 47)
 - **Appropriate agency** — the environmental regulator for each nation:
