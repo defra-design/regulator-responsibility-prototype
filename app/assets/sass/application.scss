@@ -187,6 +187,61 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     flex: 1 1 auto;
 }
 
+// Prototype feature flags on a milestone card: a white panel, 14px text and
+// 18px checkboxes, smaller than GOV.UK's small (24px). Prototype controls, not
+// service UI; the 44px touch target is unchanged.
+.index__feature-flags {
+    background-color: govuk-colour("white");
+    border: 1px solid govuk-colour("black", $variant: "tint-80");
+    padding: govuk-spacing(4);
+    margin-top: govuk-spacing(4);
+
+    .govuk-fieldset__legend,
+    .govuk-hint,
+    .govuk-checkboxes__label,
+    .govuk-button {
+        font-size: govuk-px-to-rem(14px);
+        line-height: 1.43;
+    }
+
+    .govuk-checkboxes__label::before {
+        top: 13px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .govuk-checkboxes__label::after {
+        top: 18px;
+        left: 4px;
+        width: 9px;
+        height: 4.5px;
+        border-width: 0 0 2px 2px;
+    }
+
+    .govuk-checkboxes__hint {
+        padding-left: 36px;
+    }
+}
+
+// The feature flags' saved message: fixed to the top of the window, so it is
+// seen wherever the page is scrolled to. Empty, it takes no space.
+.index__toast {
+    @include govuk-font($size: 19, $weight: bold);
+    position: fixed;
+    top: govuk-spacing(3);
+    left: 50%;
+    z-index: 1000;
+    transform: translateX(-50%);
+    padding: govuk-spacing(3) govuk-spacing(4);
+    color: govuk-colour("white");
+    background-color: govuk-functional-colour(success);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+    &:empty {
+        display: none;
+    }
+}
+
 // The icon follows the text in the markup, and sits beside it from tablet up.
 .index__ladder-figure {
     margin: govuk-spacing(3) 0 0;

@@ -458,7 +458,7 @@
                      (brief 2026-11-11-v4-list-pages-1280-width). POST
                      /v4/feature-flags writes the keys the URL toggles use. #}
                   {% if option.featureFlags %}
-                    <form method="post" action="/v4/feature-flags" novalidate class="govuk-!-margin-top-4">
+                    <form method="post" action="/v4/feature-flags" novalidate class="index__feature-flags" id="feature-flags-form">
                       {{ govukCheckboxes({
                         name: "feature-flags",
                         classes: "govuk-checkboxes--small",
@@ -492,8 +492,12 @@
                           }
                         ]
                       }) }}
-                      {{ govukButton({ text: "Save feature flags", classes: "govuk-button--secondary govuk-!-margin-bottom-2" }) }}
+                      {{ govukButton({ text: "Save feature flags", classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
                     </form>
+                    {# Saving posts in the background and says so here, so the
+                       page stays where it is. Without JavaScript the form
+                       posts as normal. #}
+                    <div class="index__toast" role="status" aria-live="polite"></div>
                   {% endif %}
 
                   {# One details per section (contexts), or the one context. #}
@@ -1015,5 +1019,26 @@
         accordionControls.style.display = 'none';
       }
     });
+
+    // Feature flags: save without leaving the page, then a toast at the top.
+    (function () {
+      var form = document.getElementById('feature-flags-form');
+      var toast = document.querySelector('.index__toast');
+      if (!form || !toast || !window.fetch) return;
+      var timer;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            toast.innerHTML = '<span aria-hidden="true">✓</span> Feature flags updated';
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              toast.innerHTML = '';
+            }, 4000);
+          })
+          .catch(function () { form.submit(); });
+      });
+    })();
   </script>
 {% endblock %}

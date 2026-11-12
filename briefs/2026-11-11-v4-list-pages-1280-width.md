@@ -254,3 +254,10 @@ None.
 - The v4 regulator index no longer has the form.
 - Saving the 1280 flag redirects to `/?tab=caseworking&section=cdp-migration` with it checked, and the v4 index is wide.
 - Future iteration is still on the card.
+
+**Follow-up, 12 Nov 2026 (confirmation):**
+
+- The page must not jump when saving, and the button stays as it is (user, 12 Nov 2026). Saving posts in the background and a toast fixed to the top of the window reads "Feature flags updated" for 4 seconds. The page keeps its place. Without JavaScript the form posts and redirects to the card, as before.
+- Wording: `Feature flags updated` (user, 12 Nov 2026, verbatim). The tick is `aria-hidden`. The toast is a `role="status"` live region, so screen readers announce it.
+- The panel round the form: white with a grey border, 14px text and 18px checkboxes (user, 12 Nov 2026). The 44px touch target is unchanged.
+- Checked in Playwright: after Save, the URL and scroll position are unchanged, the toast shows and then clears after 4 seconds, and the flag is still checked after a reload.
