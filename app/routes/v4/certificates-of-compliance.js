@@ -212,8 +212,9 @@ function heldCancelReason (req, cert) {
 var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id })
 function validTab (tab, cancelledTabOn) {
   if (!cancelledTabOn) return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
-  // Assigned to me is merged into the team tab, so its links open that.
-  if (tab === 'mine') return 'team'
+  // Assigned to me is merged into the team tab, so its links open that, as
+  // do the two tables' own ids in the split view (v2).
+  if (tab === 'mine' || tab === 'team-mine' || tab === 'team-others') return 'team'
   return LIST_TAB_IDS.indexOf(tab) !== -1 || tab === 'cancelled' ? tab : null
 }
 
@@ -222,30 +223,35 @@ function validTab (tab, cancelledTabOn) {
 // columns. So five tabs fit at 960, Assigned to me and Assigned to team merge
 // into one Assigned tab (brief 2026-11-12-v4-certificates-tabs-wrap). Tabs
 // keep the ids 'team' and 'completed' so their columns and buttons are unchanged.
-var CANCELLED_TAB_SPECS = WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
-  if (t.id === 'team') {
-    return Object.assign({}, t, {
-      label: 'Assigned',
-      summaryText: 'assigned submission{n_s}',
-      captionText: 'Assigned submissions',
-      buttonObject: 'submissions assigned',
-      emptyText: 'No assigned submissions.',
-      // Opens with the admin user's own cases, then everyone else's A to Z,
-      // oldest first under each (rows sorted in the route). No column claims
-      // that order, so the first click on Assigned to sorts A to Z, the next
-      // Z to A, each person's cases staying oldest first. 'none' also stops a
-      // remembered sort hiding the default.
-      sortColumn: 'none',
-      noSortTiebreak: true
+//
+// Two versions of the Assigned tab, chosen by ?a21-assigned-view:
+//   v1 (default)  one table. Opens with the admin user's own cases, then
+//                 everyone else's A to Z, oldest first under each (rows sorted
+//                 in the route). No column claims that order, so the first
+//                 click on Assigned to sorts A to Z, the next Z to A, each
+//                 person's cases staying oldest first. 'none' also stops a
+//                 remembered sort hiding the default.
+//   v2 ('split')  two tables, Assigned to me then Assigned to others, each
+//                 sorted as the team tab always was (oldest first).
+function cancelledTabSpecs (split) {
+  return WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
+    if (t.id === 'team') {
+      return Object.assign({}, t, {
+        label: 'Assigned',
+        summaryText: 'assigned submission{n_s}',
+        captionText: 'Assigned submissions',
+        buttonObject: 'submissions assigned',
+        emptyText: 'No assigned submissions.'
+      }, split ? {} : { sortColumn: 'none', noSortTiebreak: true })
+    }
+    return t.id !== 'completed' ? t : Object.assign({}, t, {
+      label: 'Accepted',
+      summaryText: 'accepted submission{n_s}',
+      captionText: 'Accepted submissions',
+      emptyText: 'No accepted submissions.'
     })
-  }
-  return t.id !== 'completed' ? t : Object.assign({}, t, {
-    label: 'Accepted',
-    summaryText: 'accepted submission{n_s}',
-    captionText: 'Accepted submissions',
-    emptyText: 'No accepted submissions.'
   })
-})
+}
 
 // ============================================
 // ACCEPT / CANCEL JOURNEY — one set of routes per persona
@@ -1606,15 +1612,27 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
+    var splitAssigned = cancelledTabOn && req.session.data['a21-assigned-view'] === 'split'
     if (cancelledTabOn) {
       var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
       data.completedTab = { data: accepted, count: accepted.length }
-      var assigned = data.mineTab.data.concat(data.teamTab.data).sort(function (a, b) {
+      if (splitAssigned) {
+        // v2: the tab's two tables, each with its own rows, buttons and sort.
+        data.teamTab = {
+          data: [],
+          count: data.mineTab.count + data.teamTab.count,
+          sections: [
+            { id: 'team-mine', heading: 'Assigned to me', columnsFrom: 'mine', buttonObject: 'submissions assigned to you', emptyText: 'You have no submissions assigned to you.', data: data.mineTab.data },
+            { id: 'team-others', heading: 'Assigned to others', buttonObject: 'submissions assigned to others', emptyText: 'No submissions assigned to others.', data: data.teamTab.data }
+          ]
+        }
+      }
+      var assigned = splitAssigned ? null : data.mineTab.data.concat(data.teamTab.data).sort(function (a, b) {
         return (b.allocatedTo === currentUser.id) - (a.allocatedTo === currentUser.id) ||
           String(a.allocatedToName || '').localeCompare(String(b.allocatedToName || '')) ||
           String(a.dateSortKey || '').localeCompare(String(b.dateSortKey || ''))
       })
-      data.teamTab = { data: assigned, count: assigned.length }
+      if (!splitAssigned) data.teamTab = { data: assigned, count: assigned.length }
       // Same rows and columns as main's Cancelled tab: one per cancellation.
       data.cancellationsTab = cocUtils.buildCancellationRows(
         typeFilteredCerts,
@@ -1623,7 +1641,7 @@ function registerM3AllocationRoutes (router) {
     }
 
     var listLocals = listView.buildListLocals(WF, data, {
-      tabSpecs: cancelledTabOn ? CANCELLED_TAB_SPECS : null,
+      tabSpecs: cancelledTabOn ? cancelledTabSpecs(splitAssigned) : null,
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
@@ -1642,6 +1660,8 @@ function registerM3AllocationRoutes (router) {
 
     res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: activeTab,
+      // Split Assigned tab: an error links to the select-all of the table it came from.
+      assignErrorAnchor: /^team-(mine|others)$/.test(req.query.tab || '') ? req.query.tab : null,
       futureView: futureView,
       currentUserId: currentUser.id,
       producerType: producerType,
@@ -2782,6 +2802,18 @@ function getCaseworkerItems (req, currentUserId, ver) {
 function register (router) {
   // The shared allocation routes: assign, unassign, assign to me and assign
   // by count under the admin user's path, bulk assign under the journey's.
+  // Split Assigned tab (v2): each table's Unassign acts on that table's ticked
+  // rows only, though both tables share the page's one form.
+  router.post(ROUTE_ROOT + '/admin-user/unassign', function (req, res, next) {
+    var section = req.body.tab
+    if (section !== 'team-mine' && section !== 'team-others') return next()
+    var bag = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
+    var me = (req.session.data.currentUser || {}).id
+    req.body['selected-orgs'] = [].concat(req.body['selected-orgs'] || []).filter(function (id) {
+      return id === '_unchecked' || (section === 'team-mine' ? bag[id] === me : bag[id] && bag[id] !== me)
+    })
+    next()
+  })
   alloc.register(router, ROUTE_ROOT + '/admin-user', ROUTE_ROOT)
   if (!opts.routeFilter) return registerM3AllocationRoutes(router)
   function keep (path) { return [].concat(path).some(opts.routeFilter) }

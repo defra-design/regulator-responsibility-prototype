@@ -161,7 +161,21 @@ function buildTabs (tabSpecs, columns, data, opts) {
       // Rows somebody holds can only be unassigned.
       unassignOnly: !!spec.unassignOnly,
       // Ties keep the order they had, not A to Z by name.
-      noSortTiebreak: !!spec.noSortTiebreak
+      noSortTiebreak: !!spec.noSortTiebreak,
+      // Optional: more than one table in the panel, each a { id, heading,
+      // data } of its own, sorted as the tab is. columnsFrom shows the columns
+      // another tab would (e.g. 'mine', which has no Assigned to).
+      sections: tabData.sections ? tabData.sections.map(function (sec) {
+        var secCols = columnsForTab(columns, sec.columnsFrom || spec.id)
+        return Object.assign({}, sec, {
+          count: sec.data.length,
+          rows: stampRows(sec.data, secCols, spec.sortColumn),
+          columns: secCols,
+          sortColumn: spec.sortColumn,
+          sortDir: spec.sortDir || 'ascending',
+          captionText: sec.heading
+        })
+      }) : null
     })
   })
 

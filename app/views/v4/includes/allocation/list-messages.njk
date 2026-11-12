@@ -57,7 +57,7 @@
   {{ govukErrorSummary({
     titleText: "There is a problem",
     errorList: [
-      { text: assignErrorText(assignError, wf.copy), href: "#select-all-" + (activeTab or "pending") }
+      { text: assignErrorText(assignError, wf.copy), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }
     ]
   }) }}
 {% endif %}
