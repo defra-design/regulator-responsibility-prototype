@@ -614,6 +614,9 @@ var regAllocation = allocationLayer.createAllocation({
   // Allocated by producer: a query or re-submission stays with whoever holds
   // the producer. Cancellations are records, not work, so they stay out.
   familyKeyOf: function (row) { return row.registrationStatus === 'Cancelled' ? null : row.orgId },
+  // Sample data: Bowland Foods and Imperial Polythene are held by nobody, so
+  // their re-submissions arrive Unassigned (user, 12 Nov 2026).
+  seedUnassignedFamilies: ['272829', '686970'],
   // The producer's packaging data goes with its registration.
   afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) }
 })
@@ -658,7 +661,9 @@ var pdAllocation = allocationLayer.createAllocation({
   // A query answered by a re-submission is done: it moves to Completed, still
   // tagged Queried (user, 11 Nov 2026; see markAnsweredQueries).
   isActive: function (row) { return ['Pending', 'Queried'].indexOf(row.packagingStatus) !== -1 && !row.answeredByResubmission },
-  familyOwners: function (req) { return regAllocation.ownersByFamily(req) }
+  familyOwners: function (req) { return regAllocation.ownersByFamily(req) },
+  // As registration's: these producers' re-submissions arrive Unassigned.
+  seedUnassignedFamilies: ['272829', '686970']
 })
 
 var apAllocation = allocationLayer.createAllocation({

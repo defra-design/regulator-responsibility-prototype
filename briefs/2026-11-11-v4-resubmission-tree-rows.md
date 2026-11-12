@@ -237,3 +237,7 @@ The details page's link also says "(opens in new tab)" and opens one; in the lis
   - S22: Submission type gone from tabs and registration search; registration Completed's Re-submission status gone; approved persons unchanged.
   - Not walked: S5 (cancel an original with an open re-submission, out of scope), S17 and S18 (no compliance scheme chains in the data), S24.
 - **Gap:** registration search has no Date submitted column, so there a previous submission shows its link and status only (the date is in the link's hidden text).
+
+**Follow-up, 12 Nov 2026 (user):**
+- Previous submissions' status tags are grey (`govuk-tag--grey`), so they are less prominent than the re-submission's own status.
+- Bowland Foods and Imperial Polythene each have a Pending re-submission in registration and packaging data, held by nobody, so Unassigned shows 2 re-submissions in each list. The seed leaves those two producers out (`seedUnassignedFamilies`), so no other case's seeded holder moves: registration Unassigned 28 → 30, Assigned to team 37 (4 re-submissions); packaging Unassigned 9 → 11, Assigned to team 5 re-submissions.

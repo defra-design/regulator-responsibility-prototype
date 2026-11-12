@@ -45,7 +45,11 @@ var CASES = {
   // then re-submitted (brief 2026-11-11-v4-resubmission-tree-rows).
   R26EP7778798081: { resubmissions: [{ days: 15, status: 'Rejected' }, { days: 30, status: 'Pending' }] },
   // A chain of three: rejected, rejected again, accepted, then an amendment.
-  R25EP3210987654: { resubmissions: [{ days: 14, status: 'Rejected' }, { days: 28, status: 'Accepted' }, { days: 42, status: 'Pending' }] }
+  R25EP3210987654: { resubmissions: [{ days: 14, status: 'Rejected' }, { days: 28, status: 'Accepted' }, { days: 42, status: 'Pending' }] },
+  // Re-submissions from producers nobody holds, so they arrive Unassigned
+  // (seedUnassignedFamilies in the v4 routes; user, 12 Nov 2026).
+  R26EP2728293031: { resubmissions: [{ days: 60, status: 'Pending' }] },
+  R25EP6869707172: { resubmissions: [{ days: 62, status: 'Pending' }] }
 }
 
 function addDays (dateText, days) {

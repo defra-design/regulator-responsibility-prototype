@@ -168,6 +168,8 @@ function futureView (req) {
 //                    producer, and assigning or unassigning one moves all.
 //   familyOwners(req) optional: { producer: assignee } from another process,
 //                    taken by a producer here that nobody holds yet
+//   seedUnassignedFamilies optional: producers (familyKeyOf values) the seed
+//                    leaves held by nobody, so a re-submission can be Unassigned
 //   afterSave(req, owners) optional: called with { producer: assignee or '' }
 //                    after an assign or unassign, to carry it to another process
 function createAllocation (config) {
@@ -250,8 +252,15 @@ function createAllocation (config) {
     if (req.session.data[keys.ALLOCATIONS]) return
     var people = team()
     var allocations = {}
+    // Sample data: these producers are held by nobody, so a re-submission
+    // can arrive Unassigned (config.seedUnassignedFamilies, user 12 Nov 2026).
+    // Left out of the pool, so no other case's seeded holder moves.
+    var leftUnassigned = function (row) {
+      return !!(config.familyKeyOf && config.seedUnassignedFamilies &&
+        config.seedUnassignedFamilies.indexOf(String(config.familyKeyOf(row))) !== -1)
+    }
     var pool = config.allRows(req)
-      .filter(function (r) { return statusOf(r) === config.poolStatus })
+      .filter(function (r) { return statusOf(r) === config.poolStatus && !leftUnassigned(r) })
       .sort(function (a, b) { return String(a[config.rowLabelField]).localeCompare(String(b[config.rowLabelField])) })
     var others = people.slice(1)
     var assigned = 0
@@ -283,6 +292,7 @@ function createAllocation (config) {
       var outside = config.familyOwners ? config.familyOwners(req) : {}
       var n = 0
       families(req).forEach(function (ids, key) {
+        if ((config.seedUnassignedFamilies || []).indexOf(key) !== -1) return
         var owner = outside[key] || ids.map(function (id) { return allocations[id] }).filter(Boolean)[0]
         if (!owner && ids.length > 1) owner = people[n++ % people.length].id
         if (owner) ids.forEach(function (id) { allocations[id] = owner })

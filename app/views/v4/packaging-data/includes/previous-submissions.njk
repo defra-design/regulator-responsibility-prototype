@@ -34,7 +34,7 @@
       {% if params.lead %}<td class="govuk-table__cell app-tree-child__gutter"></td>{% endif %}
       <th scope="row" class="govuk-table__header app-tree-child__head"{% if params.span > 1 %} colspan="{{ params.span }}"{% endif %}><span class="govuk-visually-hidden">Previous submissions, {{ params.row.orgName }}: </span><a class="govuk-link govuk-link--no-visited-state" href="{{ prev.href }}">View submission<span class="govuk-visually-hidden"> from {{ prev.date }}</span></a></th>
       {% for field in params.cells %}<td class="govuk-table__cell">{{ prev[field] or '—' }}</td>{% endfor %}
-      <td class="govuk-table__cell"{% if params.statusSpan > 1 %} colspan="{{ params.statusSpan }}"{% endif %}>{{ govukTag({ text: prev.displayStatus, classes: prev.displayStatusClass + " app-tree-child__tag" }) }}</td>
+      <td class="govuk-table__cell"{% if params.statusSpan > 1 %} colspan="{{ params.statusSpan }}"{% endif %}>{{ govukTag({ text: prev.displayStatus, classes: "govuk-tag--grey app-tree-child__tag" }) }}</td>
     </tr>
   {%- endfor %}
 {% endmacro %}
