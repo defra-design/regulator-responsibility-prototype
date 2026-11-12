@@ -122,6 +122,19 @@ registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and
 Cancelled tabs had, for both personas. Search shows Assigned to but no
 allocation actions, and a basic user's search finds only their own cases.
+
+**Previous submissions in the lists (feature toggle, 11 Nov 2026).** Off by
+default. `?resubmissions=tree` switches it on for the session and
+`?resubmissions=column` off. On registration and packaging data, every tab
+and search, each re-submission shows "Re-submission" under its name and its
+previous submissions beneath it on a tree line, newest first, in place of the
+Submission type column (and registration Completed's Re-submission status
+column). Markup: each list's own `includes/previous-submissions.njk`; chains:
+`withPreviousSubmissions` in `app/routes/v4/cdp-migration.js`; rows kept
+together through sorting and paging in `application.js`. Brief:
+`briefs/2026-11-11-v4-resubmission-tree-rows.md`. Packaging, toggle or not:
+a Queried submission answered by a re-submission moves to Completed, still
+tagged Queried.
 Only the admin user can reach the allocation routes. Registration is
 allocated by producer; packaging data January to June follows the
 registration, and July to December is assigned on its own (3 Nov 2026). On

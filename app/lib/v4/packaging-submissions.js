@@ -40,7 +40,12 @@ var CASES = {
   // Queried, waiting for the producer to re-submit.
   R25EP6061626364: { status: 'Queried', queryReason: 'The member list has 12 more members than the scheme registered. Confirm the members and re-submit.' },
   // A scheme's rejected submission, re-submitted.
-  R26EP7576777879: { resubmissions: [{ days: 15, status: 'Pending' }] }
+  R26EP7576777879: { resubmissions: [{ days: 15, status: 'Pending' }] },
+  // A chain of two before the one waiting: accepted, an amendment rejected,
+  // then re-submitted (brief 2026-11-11-v4-resubmission-tree-rows).
+  R26EP7778798081: { resubmissions: [{ days: 15, status: 'Rejected' }, { days: 30, status: 'Pending' }] },
+  // A chain of three: rejected, rejected again, accepted, then an amendment.
+  R25EP3210987654: { resubmissions: [{ days: 14, status: 'Rejected' }, { days: 28, status: 'Accepted' }, { days: 42, status: 'Pending' }] }
 }
 
 function addDays (dateText, days) {

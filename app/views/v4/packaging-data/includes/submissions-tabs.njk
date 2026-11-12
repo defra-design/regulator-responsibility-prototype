@@ -32,6 +32,10 @@
    a21, allocActionBase. #}
 
 {% import "v4/includes/allocation-cells.njk" as alloc with context %}
+{# Feature toggle (?resubmissions=tree): previous submissions under each
+   re-submission replace the Submission type column (brief
+   2026-11-11-v4-resubmission-tree-rows). #}
+{% import "v4/packaging-data/includes/previous-submissions.njk" as prevSubs with context %}
 
 {# ----- Macro: render one tab panel ----- #}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, producerType, kind) %}
@@ -67,19 +71,23 @@
                first. MoJ's sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'completed' else 'ascending' }}" data-type="date">Date submitted</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Submission period</th>
-            {{ alloc.headTrail(kind, "Submission type") }}
+            {{ alloc.headTrail(kind, none if resubmissionTree else "Submission type") }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
           {% for sub in tab.data %}
-            <tr class="govuk-table__row">
+            {% set treeId = id + '-' + sub.refNumber %}
+            <tr class="govuk-table__row"{% if resubmissionTree and sub.previousSubmissions %} id="{{ treeId }}"{% endif %}>
               {{ alloc.rowLead(kind, id, sub.refNumber, sub.orgName) }}
-              <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a></td>
+              <td class="govuk-table__cell" data-sort-value="{{ sub.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/packaging-data/submission-details?ref={{ sub.refNumber | urlencode }}">{{ sub.orgName }}</a>{% if resubmissionTree %}{{ prevSubs.marker(sub) }}{% endif %}</td>
               <td class="govuk-table__cell">{{ sub.orgId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.submittedAt }}">{{ sub.date or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.periodSortKey }}">{{ sub.SubmissionPeriod or '—' }}</td>
-              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, "Re-submission" if sub.isResubmission else "First submission") }}
+              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, none if resubmissionTree else ("Re-submission" if sub.isResubmission else "First submission")) }}
             </tr>
+            {% if resubmissionTree %}
+              {{ prevSubs.rows({ row: sub, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 2, cells: ['date', 'SubmissionPeriod'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
+            {% endif %}
           {% endfor %}
         </tbody>
       </table>

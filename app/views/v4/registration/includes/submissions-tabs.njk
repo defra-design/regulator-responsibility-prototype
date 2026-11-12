@@ -28,6 +28,10 @@
    ============================================================ #}
 
 {% import "v4/includes/allocation-cells.njk" as alloc with context %}
+{# Feature toggle (?resubmissions=tree): previous submissions under each
+   re-submission replace the Submission type and Re-submission status columns
+   (brief 2026-11-11-v4-resubmission-tree-rows). #}
+{% import "v4/registration/includes/previous-submissions.njk" as prevSubs with context %}
 
 {# ----- Macro: render one tab panel ----- #}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, producerType, kind) %}
@@ -72,23 +76,24 @@
             <th class="govuk-table__header" scope="col" aria-sort="none">Relevant year</th>
             {# A refusal or cancellation leaves the producer owing a new
                registration, so Completed tracks whether that has arrived yet. #}
-            {% if id == 'completed' %}
+            {% if id == 'completed' and not resubmissionTree %}
               <th class="govuk-table__header" scope="col" aria-sort="none">Re-submission status</th>
             {% endif %}
-            {{ alloc.headTrail(kind, "Submission type") }}
+            {{ alloc.headTrail(kind, none if resubmissionTree else "Submission type") }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
           {% for reg in tab.data %}
-            <tr class="govuk-table__row">
+            {% set treeId = id + '-' + reg.refNumber %}
+            <tr class="govuk-table__row"{% if resubmissionTree and reg.previousSubmissions %} id="{{ treeId }}"{% endif %}>
               {{ alloc.rowLead(kind, id, reg.refNumber, reg.orgName) }}
               {# Link cells need data-sort-value or MoJ's sortable table sorts on the markup. #}
-              <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a></td>
+              <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a>{% if resubmissionTree %}{{ prevSubs.marker(reg) }}{% endif %}</td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
               <td class="govuk-table__cell">{{ reg.refNumber }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submittedAt }}">{{ reg.date or '—' }}</td>
               <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
-              {% if id == 'completed' %}
+              {% if id == 'completed' and not resubmissionTree %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
                   {% if reg.resubmissionStatus %}
@@ -96,8 +101,11 @@
                   {% endif %}
                 </td>
               {% endif %}
-              {{ alloc.rowTrail(kind, reg, reg.displayStatus, reg.displayStatusClass, "Re-submission" if reg.isResubmission else "First submission") }}
+              {{ alloc.rowTrail(kind, reg, reg.displayStatus, reg.displayStatusClass, none if resubmissionTree else ("Re-submission" if reg.isResubmission else "First submission")) }}
             </tr>
+            {% if resubmissionTree %}
+              {{ prevSubs.rows({ row: reg, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 3, cells: ['date', 'year'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
+            {% endif %}
           {% endfor %}
         </tbody>
       </table>

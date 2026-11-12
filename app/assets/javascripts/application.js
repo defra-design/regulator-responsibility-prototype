@@ -292,6 +292,56 @@ window.GOVUKPrototypeKit.documentReady(() => {
       .forEach(function (row) { tbody.appendChild(row) })
   }, true)
 
+  // Previous submission rows (tr.app-tree-child) stay under their
+  // re-submission, newest first (brief 2026-11-11-v4-resubmission-tree-rows),
+  // whenever MoJ sorts the table: on load as well as on a click.
+  // They are also taken out for the length of a click's sort, because MoJ
+  // reads every row's cells and theirs are fewer (colspans).
+  function regroupTreeRows (tbody) {
+    var children = Array.from(tbody.querySelectorAll('tr.app-tree-child'))
+    if (!children.length) return
+    var groups = {}
+    children.forEach(function (row) {
+      var id = row.getAttribute('data-tree-parent')
+      ;(groups[id] = groups[id] || []).push(row)
+    })
+    Object.keys(groups).forEach(function (id) {
+      var parent = document.getElementById(id)
+      if (!parent) return
+      var rows = groups[id].sort(function (x, y) {
+        return Number(x.getAttribute('data-tree-order')) - Number(y.getAttribute('data-tree-order'))
+      })
+      // Only move rows that are out of place, so the observer below settles.
+      var anchor = parent
+      rows.forEach(function (row) {
+        if (anchor.nextElementSibling !== row) anchor.insertAdjacentElement('afterend', row)
+        anchor = row
+      })
+    })
+  }
+  document.querySelectorAll('table[data-module="moj-sortable-table"] tbody').forEach(function (tbody) {
+    if (!tbody.querySelector('tr.app-tree-child')) return
+    regroupTreeRows(tbody)
+    new MutationObserver(function () { regroupTreeRows(tbody) }).observe(tbody, { childList: true })
+  })
+  var detachedTreeRows = null
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('table[data-module="moj-sortable-table"] thead th > button')
+    if (!button) return
+    var tbody = button.closest('table').querySelector('tbody')
+    var children = Array.from(tbody.querySelectorAll('tr.app-tree-child'))
+    if (!children.length) return
+    children.forEach(function (row) { row.remove() })
+    detachedTreeRows = { tbody: tbody, rows: children }
+  }, true)
+  document.addEventListener('click', function () {
+    if (!detachedTreeRows) return
+    var held = detachedTreeRows
+    detachedTreeRows = null
+    held.rows.forEach(function (row) { held.tbody.appendChild(row) })
+    regroupTreeRows(held.tbody)
+  })
+
   // Remember each table's sort for the browser session, as the live CoC list
   // does per tab and producer type. Opt in: <table data-sort-remember="<key>">.
   // Bubble phase, so MoJ has already set the new aria-sort.
@@ -336,7 +386,9 @@ window.GOVUKPrototypeKit.documentReady(() => {
     var tbody = table.querySelector('tbody')
     if (!tbody) return
 
-    var allRows = Array.from(tbody.querySelectorAll('tr'))
+    // Previous submission rows (tr.app-tree-child) are not counted: each one
+    // shows and hides with the re-submission above it.
+    var allRows = Array.from(tbody.querySelectorAll('tr:not(.app-tree-child)'))
     var currentPage = 1
 
     var nav = document.createElement('nav')
@@ -351,8 +403,14 @@ window.GOVUKPrototypeKit.documentReady(() => {
     function applyPagination () {
       var start = (currentPage - 1) * pageSize
       var end = start + pageSize
-      allRows.forEach(function (row, i) {
-        row.style.display = (i >= start && i < end) ? '' : 'none'
+      var i = -1
+      var shown = ''
+      Array.from(tbody.rows).forEach(function (row) {
+        if (!row.classList.contains('app-tree-child')) {
+          i++
+          shown = (i >= start && i < end) ? '' : 'none'
+        }
+        row.style.display = shown
       })
       renderControls()
     }
@@ -443,7 +501,7 @@ window.GOVUKPrototypeKit.documentReady(() => {
     // After MoJ sortable-table reorders rows, refresh our row reference and
     // reset to page 1 so the user lands at the top of the new sort order.
     var observer = new MutationObserver(function () {
-      allRows = Array.from(tbody.querySelectorAll('tr'))
+      allRows = Array.from(tbody.querySelectorAll('tr:not(.app-tree-child)'))
       currentPage = 1
       applyPagination()
     })

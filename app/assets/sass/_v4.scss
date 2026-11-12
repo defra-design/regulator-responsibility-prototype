@@ -125,6 +125,94 @@
     vertical-align: middle;
   }
 
+  // Previous submissions under a re-submission (brief
+  // 2026-11-11-v4-resubmission-tree-rows, toggle ?resubmissions=tree): grey
+  // "Re-submission" under the name, a "Previous submissions" label, and a tree
+  // line from it to each previous submission, which is smaller and grey.
+  .app-resubmission-marker {
+    display: block;
+    margin-top: govuk-spacing(1);
+    color: govuk-functional-colour(secondary-text);
+  }
+
+  .app-resubmission-tree-label {
+    display: block;
+    position: relative;
+    margin-top: govuk-spacing(2);
+    font-size: 14px;
+    font-weight: $govuk-font-weight-bold;
+
+    // The line starts under the label's first letter.
+    &::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 4px;
+      width: 2px;
+      height: 8px;
+      background: govuk-functional-colour(secondary-text);
+    }
+  }
+
+  // The re-submission's row runs straight into its previous submissions.
+  .govuk-table__row:has(+ .app-tree-child) > * {
+    padding-bottom: 4px;
+    border-bottom: 0;
+  }
+
+  .app-tree-child > * {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-bottom: 0;
+    color: govuk-functional-colour(secondary-text);
+  }
+
+  .v4-compact-table .govuk-table__body .app-tree-child > *,
+  .app-tree-child .govuk-link {
+    font-size: 14px;
+  }
+
+  .app-tree-child--last > * {
+    padding-bottom: govuk-spacing(3);
+    border-bottom: 1px solid govuk-functional-colour(border);
+  }
+
+  .app-tree-child__head {
+    position: relative;
+    padding-left: 20px;
+    font-weight: $govuk-font-weight-regular;
+
+    // The trunk, then a branch to this previous submission.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 4px;
+      width: 2px;
+      background: govuk-functional-colour(secondary-text);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 4px;
+      width: 10px;
+      height: 2px;
+      background: govuk-functional-colour(secondary-text);
+    }
+  }
+
+  // The last previous submission ends the trunk at its branch.
+  .app-tree-child--last .app-tree-child__head::before {
+    bottom: 50%;
+  }
+
+  .app-tree-child .app-tree-child__tag {
+    font-size: 14px;
+  }
+
   // Strip checkbox touch-target sizing inside compact tables so rows stay tight.
   // GOV.UK sets a 44px touch target that forces row height. Reset to match
   // the visible 24px small checkbox and remove all offsets.

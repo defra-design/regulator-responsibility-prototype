@@ -226,6 +226,62 @@ function ownSearch (req, rows) {
   return rows.filter(function (r) { return r.allocatedTo === user.id || r.actionedBy === user.name })
 }
 
+// Previous submissions under each re-submission (brief
+// 2026-11-11-v4-resubmission-tree-rows), behind a feature toggle: off by
+// default, so the lists keep their Submission type column. ?resubmissions=tree
+// switches it on and ?resubmissions=column off, for the session, as
+// ?view=future does.
+var RESUBMISSION_VIEW_KEY = 'a21-resubmission-view'
+function resubmissionTree (req) {
+  var value = req.query.resubmissions
+  if (value === 'tree' || value === 'column') req.session.data[RESUBMISSION_VIEW_KEY] = value
+  return req.session.data[RESUBMISSION_VIEW_KEY] === 'tree'
+}
+
+// Each re-submission's previous submissions: the earlier submissions in its
+// family (the original and any re-submissions before it), newest first, each
+// with its own status now. familyRows are all the process's rows with this
+// session's decisions applied, taken before any tab, 12-month, basic user or
+// search filter, so a previous submission shows wherever it now sits.
+function withPreviousSubmissions (rows, familyRows, hrefFor) {
+  var byFamily = {}
+  familyRows.forEach(function (r) {
+    var key = r.originalRef || r.refNumber
+    ;(byFamily[key] = byFamily[key] || []).push(r)
+  })
+  return rows.map(function (row) {
+    if (!row.isResubmission) return row
+    var seen = {}
+    var previous = (byFamily[row.originalRef] || [])
+      .filter(function (r) {
+        if (seen[r.refNumber] || (r.submittedAt || '') >= (row.submittedAt || '')) return false
+        seen[r.refNumber] = true
+        return true
+      })
+      .sort(function (a, b) { return (b.submittedAt || '').localeCompare(a.submittedAt || '') })
+      .map(function (r) {
+        return {
+          refNumber: r.refNumber,
+          date: r.date,
+          year: r.year,
+          SubmissionPeriod: r.SubmissionPeriod,
+          displayStatus: r.displayStatus,
+          displayStatusClass: r.displayStatusClass,
+          href: hrefFor(r)
+        }
+      })
+    return previous.length ? Object.assign({}, row, { previousSubmissions: previous }) : row
+  })
+}
+
+function registrationHref (row) {
+  return '/' + version + BASE + '/registration/registration-details?ref=' + encodeURIComponent(row.refNumber) + (row.size ? '&size=' + row.size : '')
+}
+
+function packagingHref (row) {
+  return '/' + version + BASE + '/packaging-data/submission-details?ref=' + encodeURIComponent(row.refNumber)
+}
+
 function normaliseTab (value, allowed, fallback) {
   return allowed.indexOf(value) !== -1 ? value : fallback
 }
@@ -599,6 +655,9 @@ var pdAllocation = allocationLayer.createAllocation({
   // December (H2) is assigned on its own, so its producer key is separate
   // and registration never moves it (team decision, 3 Nov 2026).
   familyKeyOf: function (row) { return /^July/.test(row.SubmissionPeriod || '') ? row.orgId + '-H2' : row.orgId },
+  // A query answered by a re-submission is done: it moves to Completed, still
+  // tagged Queried (user, 11 Nov 2026; see markAnsweredQueries).
+  isActive: function (row) { return ['Pending', 'Queried'].indexOf(row.packagingStatus) !== -1 && !row.answeredByResubmission },
   familyOwners: function (req) { return regAllocation.ownersByFamily(req) }
 })
 
@@ -807,7 +866,7 @@ function applyPackagingOverride (req, refNumber, status, reason, resubmission) {
 // the list, so both read the same bag.
 function withPackagingOverrides (rows, req) {
   var bag = getPackagingOverrides(req)
-  return rows.map(function (row) {
+  return markAnsweredQueries(rows.map(function (row) {
     var override = bag[row.refNumber]
     if (!override) {
       // Decisions already in the data get a seeded decider, as registration's do.
@@ -833,6 +892,21 @@ function withPackagingOverrides (rows, req) {
       actionReason: override.reason,
       resubmissionRequired: override.resubmissionRequired
     })
+  }))
+}
+
+// A query is answered by re-submitting (3 Nov 2026), so a queried submission
+// with a newer submission in its family is no longer work (user, 11 Nov
+// 2026). It keeps its own status, Queried.
+function markAnsweredQueries (rows) {
+  var newest = {}
+  rows.forEach(function (r) {
+    var key = r.originalRef || r.refNumber
+    if ((r.submittedAt || '') > (newest[key] || '')) newest[key] = r.submittedAt
+  })
+  return rows.map(function (r) {
+    var answered = r.packagingStatus === 'Queried' && (newest[r.originalRef || r.refNumber] || '') > (r.submittedAt || '')
+    return answered ? Object.assign({}, r, { answeredByResubmission: true }) : r
   })
 }
 
@@ -1697,6 +1771,9 @@ function registerCdpMigrationRoutes (router) {
     var scoped = regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req))
     var sort = newestFirst('submittedAt', 'orgName')
     var searchTerm = String(req.query['reg-search'] || '').trim()
+    var tree = resubmissionTree(req)
+    var everyRegistration = withStatusOverrides(allRegistrations(), req)
+    if (tree) scoped = withPreviousSubmissions(scoped, everyRegistration, registrationHref)
 
     // The admin user's tabs are option 2's with "Assigned to me" in front; the
     // basic user sees their own caseload only.
@@ -1714,12 +1791,15 @@ function registerCdpMigrationRoutes (router) {
       // An organisation that has not registered carries "Not submitted". It is
       // left out of search, as it is from the tabs, until that status is scoped.
       // Stamped, so the admin user sees who holds each result, as on CSoC.
-      searchResults: ownSearch(req, regAllocation.stamp(req, searchRegistrations(
-        withStatusOverrides(allRegistrations(), req).filter(function (r) {
+      searchResults: (function (results) {
+        return tree ? withPreviousSubmissions(results, everyRegistration, registrationHref) : results
+      })(ownSearch(req, regAllocation.stamp(req, searchRegistrations(
+        everyRegistration.filter(function (r) {
           return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
         }),
         searchTerm
-      ))),
+      )))),
+      resubmissionTree: tree,
       version: version
     }))
   })
@@ -2333,6 +2413,9 @@ function registerCdpMigrationRoutes (router) {
       req
     ))
     var sort = newestFirst('submittedAt', 'orgName')
+    var tree = resubmissionTree(req)
+    var everyPackaging = withPackagingOverrides(loadPackagingData(), req)
+    if (tree) scoped = withPreviousSubmissions(scoped, everyPackaging, packagingHref)
 
     var searchTerm = String(req.query['reg-search'] || '').trim()
 
@@ -2356,8 +2439,11 @@ function registerCdpMigrationRoutes (router) {
       searchTerm: searchTerm,
       // Across both producer types, as registration's search covers all its
       // lanes, stamped so the admin user sees who holds each result.
-      searchResults: ownSearch(req, pdAllocation.stamp(req, searchPackaging(withPackagingOverrides(loadPackagingData(), req), searchTerm)))
-        .map(function (s) { return Object.assign({}, s, { laneLabel: PD_LANES[s.lane] }) }),
+      searchResults: (function (results) {
+        return tree ? withPreviousSubmissions(results, everyPackaging, packagingHref) : results
+      })(ownSearch(req, pdAllocation.stamp(req, searchPackaging(everyPackaging, searchTerm)))
+        .map(function (s) { return Object.assign({}, s, { laneLabel: PD_LANES[s.lane] }) })),
+      resubmissionTree: tree,
       version: version
     }))
   })
