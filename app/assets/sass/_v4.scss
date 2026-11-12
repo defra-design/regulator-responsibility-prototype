@@ -139,7 +139,7 @@
     display: block;
     position: relative;
     margin-top: govuk-spacing(2);
-    font-size: 14px;
+    font-size: 0.875rem; // 14px, in rem so it follows the browser font size
     font-weight: $govuk-font-weight-bold;
 
     // The line starts under the label's first letter.
@@ -169,7 +169,7 @@
 
   .v4-compact-table .govuk-table__body .app-tree-child > *,
   .app-tree-child .govuk-link {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .app-tree-child--last > * {
@@ -209,8 +209,18 @@
     bottom: 50%;
   }
 
+  // Windows High Contrast drops backgrounds, which would hide the tree lines.
+  @media (forced-colors: active) {
+    .app-resubmission-tree-label::after,
+    .app-tree-child__head::before,
+    .app-tree-child__head::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+
   .app-tree-child .app-tree-child__tag {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   // Strip checkbox touch-target sizing inside compact tables so rows stay tight.
