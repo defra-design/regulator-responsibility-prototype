@@ -1,0 +1,41 @@
+{
+  "slug": "v4-cancelled-tab-design-option",
+  "title": "Add a Cancelled tab to the certificates list, as a design option",
+  "type": "new",
+  "categories": ["logic", "visual"],
+  "date": "2026-11-12",
+  "summary": "A design option behind a feature flag, not the agreed design. With the flag off, the list is unchanged.",
+  "why": "Regulators want a view of cancelled submissions on the certificates list, and today they are mixed into Completed with the accepted ones.\n\n**The option**\n\n- Completed becomes **Accepted**: accepted submissions only.\n- A new **Cancelled** tab lists each cancelled submission, with the same columns as the v3 Cancelled tab: Date submitted, Date cancelled, Cancelled by, Reason and Re-submission status.\n- Five tabs wrapped onto two lines at 960 pixels, so Assigned to me and Assigned to team merge into one **Assigned** tab. It holds two tables: Assigned to me, then Assigned to others. Each sorts oldest first and has its own Unassign button, which acts only on the rows ticked in that table.\n- 46 accepted plus 10 cancelled match the 56 that Completed shows with the flag off.\n\n**Risk**\n\n- The certificates list would no longer match the registration, packaging data and approved people lists. Those keep Assigned to me, Assigned to team and Completed, with all decided work inside Completed. A team lead moving between lists would meet two sets of tabs.\n- If the option is chosen, decide whether the other three lists follow it, or whether certificates differ on purpose.\n\n**How to see it**\n\n- Admin user only. Add `?a21-cancelled-tab=on` to the list's address, or tick \"Cancelled tab on the certificates list\" in the feature flags on the home page. `?a21-cancelled-tab=off` turns it off.\n- The wording on the new tabs is prototype wording, not reviewed by a content designer.",
+  "pages": [
+    { "label": "Certificates list, Assigned tab (flag on)", "url": "/v4/certificates-of-compliance/admin-user/certificates?a21-cancelled-tab=on&tab=team" },
+    { "label": "Certificates list, Cancelled tab (flag on)", "url": "/v4/certificates-of-compliance/admin-user/certificates?a21-cancelled-tab=on&tab=cancelled" },
+    { "label": "Certificates list, flag off", "url": "/v4/certificates-of-compliance/admin-user/certificates?a21-cancelled-tab=off" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Tabs",
+      "before": "changes/v4-cancelled-tab-design-option/before--tabs.png",
+      "after": "changes/v4-cancelled-tab-design-option/after--tabs.png"
+    },
+    {
+      "label": "Assigned to team becomes Assigned, in two tables",
+      "before": "changes/v4-cancelled-tab-design-option/before--assigned-tab.png",
+      "after": "changes/v4-cancelled-tab-design-option/after--assigned-tab.png"
+    },
+    {
+      "label": "Completed becomes Accepted",
+      "before": "changes/v4-cancelled-tab-design-option/before--completed-tab.png",
+      "after": "changes/v4-cancelled-tab-design-option/after--completed-tab.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "The new Cancelled tab",
+      "image": "changes/v4-cancelled-tab-design-option/after--cancelled-tab.png",
+      "caption": "One row per cancelled submission. Re-submission status says where the producer got to after the cancellation.",
+      "alt": "The Cancelled tab: 10 cancelled submissions, with columns Organisation name, Organisation ID, Date submitted, Date cancelled, Cancelled by, Reason and Re-submission status.",
+      "url": "/v4/certificates-of-compliance/admin-user/certificates?a21-cancelled-tab=on&tab=cancelled",
+      "fit": true
+    }
+  ]
+}
