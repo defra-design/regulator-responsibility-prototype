@@ -207,11 +207,38 @@ function heldCancelReason (req, cert) {
   return held && held.orgId === cert.orgId && CANCEL_REASON_TEMPLATES[held.reason] ? held.reason : null
 }
 
-// The list's tabs, so ?tab= can only name one that exists.
+// The list's tabs, so ?tab= can only name one that exists. Cancelled only
+// while its feature flag is on.
 var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id })
-function validTab (tab) {
-  return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
+function validTab (tab, cancelledTabOn) {
+  if (!cancelledTabOn) return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
+  // Assigned to me is merged into the team tab, so its links open that.
+  if (tab === 'mine') return 'team'
+  return LIST_TAB_IDS.indexOf(tab) !== -1 || tab === 'cancelled' ? tab : null
 }
+
+// Feature flag (?a21-cancelled-tab=on, or the home page's feature flags):
+// Completed becomes Accepted, and cancellations get their own tab with main's
+// columns. So five tabs fit at 960, Assigned to me and Assigned to team merge
+// into one Assigned tab (brief 2026-11-12-v4-certificates-tabs-wrap). Tabs
+// keep the ids 'team' and 'completed' so their columns and buttons are unchanged.
+var CANCELLED_TAB_SPECS = WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
+  if (t.id === 'team') {
+    return Object.assign({}, t, {
+      label: 'Assigned',
+      summaryText: 'assigned submission{n_s}',
+      captionText: 'Assigned submissions',
+      buttonObject: 'submissions assigned',
+      emptyText: 'No assigned submissions.'
+    })
+  }
+  return t.id !== 'completed' ? t : Object.assign({}, t, {
+    label: 'Accepted',
+    summaryText: 'accepted submission{n_s}',
+    captionText: 'Accepted submissions',
+    emptyText: 'No accepted submissions.'
+  })
+})
 
 // ============================================
 // ACCEPT / CANCEL JOURNEY — one set of routes per persona
@@ -1571,16 +1598,30 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
+    var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
+    if (cancelledTabOn) {
+      var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
+      data.completedTab = { data: accepted, count: accepted.length }
+      var assigned = data.mineTab.data.concat(data.teamTab.data).sort(byKeyThenName('dateSortKey'))
+      data.teamTab = { data: assigned, count: assigned.length }
+      // Same rows and columns as main's Cancelled tab: one per cancellation.
+      data.cancellationsTab = cocUtils.buildCancellationRows(
+        typeFilteredCerts,
+        function (cert) { return submissionUrlsFor(cert, journeyBaseFor('admin-user')) }
+      )
+    }
+
     var listLocals = listView.buildListLocals(WF, data, {
+      tabSpecs: cancelledTabOn ? CANCELLED_TAB_SPECS : null,
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
       base: BASE,
-      labels: { completedDescription: 'These are completed submissions for the ' + COMPLIANCE_YEAR + ' relevant year.' }
+      labels: { completedDescription: 'These are ' + (cancelledTabOn ? 'accepted' : 'completed') + ' submissions for the ' + COMPLIANCE_YEAR + ' relevant year.' }
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
-    var activeTab = validTab(req.query.tab) || 'unassigned'
+    var activeTab = validTab(req.query.tab, cancelledTabOn) || 'unassigned'
     req.session.data[SESSION_KEYS.TAB] = activeTab
 
     // First release has no allocation panel. ?view=future shows it, as the

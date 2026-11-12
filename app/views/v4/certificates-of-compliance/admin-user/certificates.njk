@@ -32,5 +32,7 @@
     {% set showDistributeButton = true %}
     {% set allocationPanelInclude = "v4/includes/allocation/allocation-panel--allocation-first.njk" %}
   {% endif %}
+  {# Feature flag: the route sets cancellationsTab only when the Cancelled tab is on. #}
+  {% set extraTabs = [{ id: "cancelled", label: "Cancelled", count: cancellationsTab.count, include: "v4/certificates-of-compliance/includes/cancelled-tab-panel.njk" }] if cancellationsTab else [] %}
   {% include "v4/includes/allocation/list-body.njk" %}
 {% endblock %}
