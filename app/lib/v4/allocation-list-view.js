@@ -160,8 +160,6 @@ function buildTabs (tabSpecs, columns, data, opts) {
       noUnassign: !!spec.noUnassign,
       // Rows somebody holds can only be unassigned.
       unassignOnly: !!spec.unassignOnly,
-      // Ties keep the order they had, not A to Z by name.
-      noSortTiebreak: !!spec.noSortTiebreak,
       // Optional: more than one table in the panel, each a { id, heading,
       // data } of its own, sorted as the tab is. columnsFrom shows the columns
       // another tab would (e.g. 'mine', which has no Assigned to).
