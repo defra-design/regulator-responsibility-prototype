@@ -822,10 +822,11 @@ const DOCS_SECTIONS = [
     slug: 'certificates-of-compliance',
     title: 'Certificates of compliance',
     description: 'Requirements, design options, audits, research and reference for the certificates of compliance work (v3).',
-    key: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'allocation-roles-and-requirements', 'allocation-sitemap-csoc'],
+    // No key docs: the card opens on the first group, and "Show all" reveals
+    // the rest.
+    key: [],
     docs: ['case-notes-timeline-design-options'],
-    // Optional sub-sections under "Show all", each a heading and its docs, in
-    // this order. `prefix` tags the doc's title wherever this card lists it.
+    // Optional sub-sections, each a heading and its docs, in this order. `prefix` tags the doc's title wherever this card lists it.
     // A { doc, hash } entry lists one part of a doc that spans milestones.
     // Docs no group names are listed after the groups, with no heading.
     groups: [

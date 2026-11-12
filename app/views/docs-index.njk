@@ -38,12 +38,19 @@
           <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
           {% if description %}<p class="govuk-body-s">{{ description }}</p>{% endif %}
           {% if keyDocs.length %}{{ docLinks(keyDocs) }}{% endif %}
-          {% if moreDocs.length %}
+          {# A grouped card opens on its first group; "Show all" holds the rest. #}
+          {% if groups %}
+            {% if groups[0].title %}<h3 class="govuk-heading-s">{{ groups[0].title }}</h3>{% endif %}
+            {{ docLinks(groups[0].docs) }}
+          {% endif %}
+          {% if moreDocs.length and (not groups or groups.length > 1) %}
             {% set allDocs %}
               {% if groups %}
                 {% for group in groups %}
-                  {% if group.title %}<h3 class="govuk-heading-s">{{ group.title }}</h3>{% endif %}
-                  {{ docLinks(group.docs) }}
+                  {% if not loop.first %}
+                    {% if group.title %}<h3 class="govuk-heading-s">{{ group.title }}</h3>{% endif %}
+                    {{ docLinks(group.docs) }}
+                  {% endif %}
                 {% endfor %}
               {% else %}
                 {{ docLinks(moreDocs) }}
