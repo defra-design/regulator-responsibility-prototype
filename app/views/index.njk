@@ -341,6 +341,7 @@
             heading: "Caseworking in CDP",
             variantsLabel: "Index page",
             body: "Baseline the existing system in CDP whilst enabling caseworking with the ability to allocate cases.",
+            featureFlags: true,
             linkGroups: [
               { heading: "First release", links: [
                 { text: "Admin user", href: "/v4/regulator-index?persona=admin-user" }
@@ -452,6 +453,48 @@
                       }) }}
                     {% endfor %}
                   {% endfor %}
+
+                  {# v4 prototype feature flags, held in the session
+                     (brief 2026-11-11-v4-list-pages-1280-width). POST
+                     /v4/feature-flags writes the keys the URL toggles use. #}
+                  {% if option.featureFlags %}
+                    <form method="post" action="/v4/feature-flags" novalidate class="govuk-!-margin-top-4">
+                      {{ govukCheckboxes({
+                        name: "feature-flags",
+                        classes: "govuk-checkboxes--small",
+                        fieldset: {
+                          legend: {
+                            text: "Feature flags",
+                            classes: "govuk-fieldset__legend--s"
+                          }
+                        },
+                        hint: {
+                          text: "Prototype only. Select all that apply."
+                        },
+                        items: [
+                          {
+                            value: "page-width",
+                            text: "Every page 1280 pixels wide",
+                            hint: { text: "When off, every page is 960 pixels wide." },
+                            checked: data['a21-page-width'] == 'wide'
+                          },
+                          {
+                            value: "previous-submissions",
+                            text: "Previous submissions under each re-submission",
+                            hint: { text: "Registration and packaging data lists. Replaces the Submission type column." },
+                            checked: data['a21-resubmission-view'] == 'tree'
+                          },
+                          {
+                            value: "future-view",
+                            text: "Future allocation view",
+                            hint: { text: "Admin user lists. Shows the allocation panel with Assign and Team workload." },
+                            checked: data['a21-list-view'] == 'future'
+                          }
+                        ]
+                      }) }}
+                      {{ govukButton({ text: "Save feature flags", classes: "govuk-button--secondary govuk-!-margin-bottom-2" }) }}
+                    </form>
+                  {% endif %}
 
                   {# One details per section (contexts), or the one context. #}
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}

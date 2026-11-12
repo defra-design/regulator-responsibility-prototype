@@ -22,6 +22,11 @@ area: v4, every page (1280 width behind a feature flag) and the regulator index 
 - **Supersedes:** the 11 Nov out-of-scope lines below for the regulator index, `manage-account/index`, and detail and decision pages "stay 960px".
 - **Wording:** Claude drafts the feature flags wording because it is for prototyping only (user, 12 Nov 2026). It is listed in section 4 for the user to agree.
 - **Still out of scope:** v3; removing or merging columns; the scrollable pane's accessible name.
+- **Follow-up, 12 Nov 2026:**
+  - The feature flags move from the v4 regulator index to the home page's Caseworking in CDP card (`app/views/index.njk`).
+  - They use small checkboxes. The wording moves verbatim from section 4.
+  - Saving returns to `/?tab=caseworking&section=cdp-migration` (user, 12 Nov 2026).
+  - The card's Future iteration group stays, because it also covers components (user, 12 Nov 2026).
 
 **First release, 11 Nov 2026 (done, kept as the record):**
 
@@ -241,3 +246,11 @@ None.
   - R12: at 320px with the flag on, no page-level sideways scroll.
   - v3 regulator index has no wide class.
 - Not walked: R4 (list → detail → back) and R10 (basic user's lists with the future view on). Both are covered by one body class from the session, and by `futureView` being used only on admin lists.
+
+**Follow-up, 12 Nov 2026 (flags on the home page):**
+
+- `npm test` passes: 193 tests, 15 of 15 checks, all journey checks.
+- The home page renders one `govuk-checkboxes--small` form on the Caseworking in CDP card.
+- The v4 regulator index no longer has the form.
+- Saving the 1280 flag redirects to `/?tab=caseworking&section=cdp-migration` with it checked, and the v4 index is wide.
+- Future iteration is still on the card.
