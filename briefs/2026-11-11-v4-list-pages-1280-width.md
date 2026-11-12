@@ -261,3 +261,15 @@ None.
 - Wording: `Feature flags updated` (user, 12 Nov 2026, verbatim). The tick is `aria-hidden`. The toast is a `role="status"` live region, so screen readers announce it.
 - The panel round the form: white with a grey border, 14px text and 18px checkboxes (user, 12 Nov 2026). The 44px touch target is unchanged.
 - Checked in Playwright: after Save, the URL and scroll position are unchanged, the toast shows and then clears after 4 seconds, and the flag is still checked after a reload.
+
+**Follow-up, 12 Nov 2026 (future view not a flag):**
+
+- The Future allocation view checkbox is removed from the feature flags, because the card's Future iteration buttons open that view (user, 12 Nov 2026).
+- `POST /v4/feature-flags` no longer writes `a21-list-view`.
+- `GET /v4/regulator-index` resets the view again, so the First release Admin user button opens the first-release lists.
+- Checked:
+  - Two checkboxes on the card.
+  - The Future iteration Admin user button opens the panel.
+  - Saving the flags keeps the panel.
+  - The First release Admin user button opens the lists without the panel.
+  - The width flag stays on.

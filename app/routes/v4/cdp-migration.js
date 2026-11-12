@@ -1632,9 +1632,11 @@ function registerCdpMigrationRoutes (router) {
   csoc.register(router)
 
   // The admin lists remember ?view=future (the allocation panel, the future
-  // option) in the session. The regulator index no longer resets it: it is a
-  // feature flag on the home page (brief 2026-11-11-v4-list-pages-1280-width).
+  // option) in the session. Coming in through the regulator index is the
+  // first-release journey, so it starts from the first-release view, unless
+  // the link asks for the future iteration (?view=future, home page card).
   router.get(BASE + '/regulator-index', function (req, res, next) {
+    delete req.session.data[allocationLayer.LIST_VIEW_KEY]
     allocationLayer.futureView(req)
     next()
   })
@@ -1646,7 +1648,6 @@ function registerCdpMigrationRoutes (router) {
     var flags = [].concat(req.body['feature-flags'] || []).filter(function (v) { return v !== '_unchecked' })
     req.session.data['a21-page-width'] = flags.indexOf('page-width') > -1 ? 'wide' : 'standard'
     req.session.data[RESUBMISSION_VIEW_KEY] = flags.indexOf('previous-submissions') > -1 ? 'tree' : 'column'
-    req.session.data[allocationLayer.LIST_VIEW_KEY] = flags.indexOf('future-view') > -1 ? 'future' : 'first-release'
     res.redirect('/?tab=caseworking&section=cdp-migration')
   })
 

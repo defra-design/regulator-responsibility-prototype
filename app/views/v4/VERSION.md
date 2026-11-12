@@ -108,8 +108,8 @@ pressing Assign goes into bulk assign, with the pool scoped to the
 selection, so the admin user says how many of them each basic user gets,
 reviews the split and confirms. The panel is the future option, shown with
 `?view=future` on an admin list and hidden again with `?view=first-release`;
-one view for every section, held in the session (also a feature flag on the
-home page card). The Option 2.1 card on the home page has a details per section
+one view for every section, held in the session until the regulator index
+is visited. The Option 2.1 card on the home page has a details per section
 linking to both.
 The whole-lane Download report (CSV) is the admin user's only, except on
 certificates, where the basic user has it too. On every section (certificates
@@ -127,9 +127,9 @@ allocation actions, and a basic user's search finds only their own cases.
 the Caseworking in CDP card, held in the session. `POST /v4/feature-flags`
 writes the session keys the URL toggles use: `a21-page-width` (`wide` puts
 every v4 page, chrome included, at 1280 pixels through `app-page--wide` in
-`layouts/v4.njk`; off, every page is 960), `a21-resubmission-view` (previous
-submissions, below) and `a21-list-view` (the future allocation view, above).
-All off by default. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
+`layouts/v4.njk`; off, every page is 960) and `a21-resubmission-view` (previous
+submissions, below). Both off by default. The future allocation view is not a
+flag: the card's Future iteration buttons open it. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
 
 **Previous submissions in the lists (feature toggle, 11 Nov 2026).** Off by
 default. `?resubmissions=tree` switches it on for the session and
