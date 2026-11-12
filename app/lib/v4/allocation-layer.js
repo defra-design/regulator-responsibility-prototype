@@ -170,6 +170,8 @@ function futureView (req) {
 //                    taken by a producer here that nobody holds yet
 //   seedUnassignedFamilies optional: producers (familyKeyOf values) the seed
 //                    leaves held by nobody, so a re-submission can be Unassigned
+//   seedFamilyHolders optional: { producer: user id } the seed gives to that
+//                    person, e.g. the admin user, so Assigned to me has work
 //   afterSave(req, owners) optional: called with { producer: assignee or '' }
 //                    after an assign or unassign, to carry it to another process
 function createAllocation (config) {
@@ -293,7 +295,7 @@ function createAllocation (config) {
       var n = 0
       families(req).forEach(function (ids, key) {
         if ((config.seedUnassignedFamilies || []).indexOf(key) !== -1) return
-        var owner = outside[key] || ids.map(function (id) { return allocations[id] }).filter(Boolean)[0]
+        var owner = (config.seedFamilyHolders || {})[key] || outside[key] ||ids.map(function (id) { return allocations[id] }).filter(Boolean)[0]
         if (!owner && ids.length > 1) owner = people[n++ % people.length].id
         if (owner) ids.forEach(function (id) { allocations[id] = owner })
       })

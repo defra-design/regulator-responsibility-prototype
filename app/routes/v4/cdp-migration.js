@@ -583,6 +583,8 @@ var REG_SESSION = {
 var REG_LIST_URL = '/' + version + BASE + '/registration/index'
 var REG_DETAILS_BASE = '/' + version + BASE + '/registration'
 
+var ADMIN_USER_ID = allocationLayer.PERSONAS['admin-user'].id
+
 // Allocation for registration. A case is one submission, by reference, in
 // whichever of the four lanes it sits. Cancelled registrations are historical
 // records, so they are neither allocated nor counted.
@@ -617,6 +619,9 @@ var regAllocation = allocationLayer.createAllocation({
   // Sample data: Bowland Foods and Imperial Polythene are held by nobody, so
   // their re-submissions arrive Unassigned (user, 12 Nov 2026).
   seedUnassignedFamilies: ['272829', '686970'],
+  // Sample data: the admin user holds Amberdale and Jason Plastics, so their
+  // re-submissions show in Assigned to me (user, 12 Nov 2026).
+  seedFamilyHolders: { 171819: ADMIN_USER_ID, 717273: ADMIN_USER_ID },
   // The producer's packaging data goes with its registration.
   afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) }
 })
@@ -663,7 +668,9 @@ var pdAllocation = allocationLayer.createAllocation({
   isActive: function (row) { return ['Pending', 'Queried'].indexOf(row.packagingStatus) !== -1 && !row.answeredByResubmission },
   familyOwners: function (req) { return regAllocation.ownersByFamily(req) },
   // As registration's: these producers' re-submissions arrive Unassigned.
-  seedUnassignedFamilies: ['272829', '686970']
+  seedUnassignedFamilies: ['272829', '686970'],
+  // As registration's: Sun Europa and Euro Packaging for Assigned to me.
+  seedFamilyHolders: { 900117: ADMIN_USER_ID, 565758: ADMIN_USER_ID }
 })
 
 var apAllocation = allocationLayer.createAllocation({
@@ -716,6 +723,14 @@ var seedHash = require('../../lib/data/certificates').previousYearsHash
 var SEED_MONTHS = require('../../lib/data/certificates').MONTH_NAMES
 
 // status: the row's own status, the registration status when not given.
+// Sample data: the basic user decided these re-submissions, so her own
+// Completed tab has some (user, 12 Nov 2026). Valpak's is the producer she holds.
+var SEEDED_DECIDERS = {
+  'R25EP1122334455-R1': allocationLayer.PERSONAS['basic-user'].name,
+  'R25EP3210987654-R1': allocationLayer.PERSONAS['basic-user'].name,
+  'R25EP3210987654-R2': allocationLayer.PERSONAS['basic-user'].name
+}
+
 function seededDecision (row, status) {
   status = status || row.registrationStatus
   if (REG_DECIDED_STATUSES.indexOf(status) === -1) return null
@@ -730,7 +745,7 @@ function seededDecision (row, status) {
   var time = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm
   return {
     action: status,
-    by: people.length ? people[h % people.length].name : 'Unknown user',
+    by: SEEDED_DECIDERS[row.refNumber] || (people.length ? people[h % people.length].name : 'Unknown user'),
     date: date,
     time: time,
     stamp: date + ' at ' + time
