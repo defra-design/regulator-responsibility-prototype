@@ -166,3 +166,7 @@ The user said wording can change freely, as it is a prototype (12 Nov 2026). Dra
 - Tab tops measured with Playwright, flag on: one line at 960 and 1280, both producer types (Unassigned (244) 190px, Assigned (65) 157px, Accepted (46) 158px, Cancelled (10) 164px). Flag off: unchanged four tabs.
 - Scenarios walked: S1 (assign to me: stays on Unassigned, Assigned 64 → 65, banner), S2 (unassign from Assigned: back to `tab=team`, count 65 → 64), S4 (details back link `tab=team`), S5 (`?tab=mine` opens Assigned), S8 (columns: Organisation name, Organisation ID, Date submitted, Submission status, Assigned to; Unassign only), S9 (the admin's 5 rows sit in the merged tab, oldest first), S15 and S16 (flag off: four tabs, `?tab=cancelled` opens Unassigned, `?tab=mine` opens Assigned to me), S18 (compliance schemes: Unassigned (4), Assigned (9), Accepted (4), Cancelled (3)). Not walked: S3 bulk assign (future view), S14 download, S20 future view, S21 zoom.
 - Commit: this one.
+
+## Follow-up, 12 Nov 2026
+
+- User: "when its assigned, the default sort should be assigned by the person, then A-Z underneath. click the sort will then reset to A-Z then Z-A". The Assigned tab opens grouped by Assigned to, A to Z, with organisations A to Z within each person. No header claims that order, so the first click on Assigned to sorts A to Z and the next Z to A, ties A to Z by organisation name. Checked in Playwright: default, first and second click; `npm test` passes. This replaces the oldest-first default (3 Nov 2026) on this tab only.

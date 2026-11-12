@@ -229,7 +229,11 @@ var CANCELLED_TAB_SPECS = WF.tabs.filter(function (t) { return t.id !== 'mine' }
       summaryText: 'assigned submission{n_s}',
       captionText: 'Assigned submissions',
       buttonObject: 'submissions assigned',
-      emptyText: 'No assigned submissions.'
+      emptyText: 'No assigned submissions.',
+      // Opens grouped by who holds it, then A to Z (rows sorted in the route).
+      // No column claims that order, so the first click on Assigned to sorts
+      // A to Z, the next Z to A; ties break A to Z by organisation name.
+      sortColumn: 'holder-then-name'
     })
   }
   return t.id !== 'completed' ? t : Object.assign({}, t, {
@@ -1602,7 +1606,10 @@ function registerM3AllocationRoutes (router) {
     if (cancelledTabOn) {
       var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
       data.completedTab = { data: accepted, count: accepted.length }
-      var assigned = data.mineTab.data.concat(data.teamTab.data).sort(byKeyThenName('dateSortKey'))
+      var assigned = data.mineTab.data.concat(data.teamTab.data).sort(function (a, b) {
+        return String(a.allocatedToName || '').localeCompare(String(b.allocatedToName || '')) ||
+          String(a.orgName || '').localeCompare(String(b.orgName || ''))
+      })
       data.teamTab = { data: assigned, count: assigned.length }
       // Same rows and columns as main's Cancelled tab: one per cancellation.
       data.cancellationsTab = cocUtils.buildCancellationRows(
