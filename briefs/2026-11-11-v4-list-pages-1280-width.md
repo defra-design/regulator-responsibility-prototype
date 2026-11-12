@@ -2,7 +2,7 @@
 title: v4 list pages at 1280 pixels wide
 status: done
 started: 2026-11-11
-area: v4 list pages (certificates, registration, packaging data, approved people)
+area: v4, every page (1280 width behind a feature flag) and the regulator index (feature flags)
 ---
 
 <!-- status: draft → agreed → building → done. The copy check reads every brief whose status is not done. -->
@@ -10,6 +10,20 @@ area: v4 list pages (certificates, registration, packaging data, approved people
 # v4 list pages at 1280 pixels wide
 
 ## 1. Context and goal
+
+**Revision, 12 Nov 2026 (reopens this brief).** The user asked: "every page in v4 gets the 1280px grid, with a feature flag so we can turn it on and off", and "a place to store feature flags for users on the index page".
+
+- **What changes:**
+  - Every v4 page (lists, detail, decision, allocation, regulator index, manage account) is 1280px wide when the flag is on.
+  - Flag off: every v4 page is 960px, list pages included (user, 12 Nov 2026).
+  - Off by default (user, 12 Nov 2026). **Consequence:** in a new session the list pages go back to 960px until someone turns the flag on.
+  - The regulator index gets a feature flags area listing three flags: 1280px on every page (new), previous submissions (`?resubmissions=tree`, existing) and the future allocation view (`?view=future`, existing) (user, 12 Nov 2026).
+  - The flags are held in the session for every persona until changed.
+- **Supersedes:** the 11 Nov out-of-scope lines below for the regulator index, `manage-account/index`, and detail and decision pages "stay 960px".
+- **Wording:** Claude drafts the feature flags wording because it is for prototyping only (user, 12 Nov 2026). It is listed in section 4 for the user to agree.
+- **Still out of scope:** v3; removing or merging columns; the scrollable pane's accessible name.
+
+**First release, 11 Nov 2026 (done, kept as the record):**
 
 - **Problem and trigger:** GOV.UK Frontend caps page content at 960px. On the v4 certificates Completed tab, columns on the right sit out of view in the scrollable pane: Assigned to for the admin user; Reason, Re-submission status and Assigned to for the basic user. Measured 10 Nov 2026 in the wide tables design options doc (`app/docs/cdp-across-journeys/design-options/wide-tables-design-options.html`), which recommends option C: a 1280px page on the v4 list pages. Trigger: the user asked to implement option C (11 Nov 2026).
 - **Who:** Admin user (Rachel Adams) and basic user (Sarah Sheridan), compliance-schemes team, signed-in regulator's own nation (`app/views/v4/VERSION.md`).
@@ -73,6 +87,29 @@ Done                0.8 / 0.7  ✓
 | S16 | Screens 1280, 1366, 1440, 1920 | Chrome and content match; centred with equal margins at 1920 | Wide tables doc |
 | S17 | v3 pages | Unchanged | CLAUDE.md, v3 and v4 independent |
 
+**Revision scenarios, 12 Nov 2026** (S12 and S13 are replaced by R4 and R3):
+
+| # | Scenario | Expected | Source |
+|---|---|---|---|
+| R1 | New session, flag never touched | Every v4 page 960, lists included; the flags area shows all three unchecked | User, 12 Nov 2026 |
+| R2 | Admin user turns the 1280 flag on and saves | Back on the regulator index with the flag checked; the index and every page after it are 1280, chrome included | User, 12 Nov 2026 |
+| R3 | Flag on: certificate, registration and packaging details, decision pages (accept, cancel, query, grant, refuse), manage account, regulator index | 1280; running text and summary lists stay in their two-thirds columns | User, 12 Nov 2026 |
+| R4 | Flag on: list → detail → back | No width jump; back link at the same left edge | Replaces S12 |
+| R5 | Flag on, then switch persona (`?persona=`) | Flag stays on | **Assumption**: flags are per session, not per persona |
+| R6 | Turn flags off again and save | Every page back to 960; previous submissions and future view off | User, 12 Nov 2026 |
+| R7 | Previous submissions flag on | Registration and packaging lists show the tree, as `?resubmissions=tree` does | `app/views/v4/VERSION.md` |
+| R8 | Future allocation view flag on, then visit the regulator index again | Flag stays checked and the admin lists keep the panel | User, 12 Nov 2026; see the reset gotcha |
+| R9 | A URL toggle (`?view=first-release`, `?resubmissions=column`) after saving flags | The URL wins, and the flags area shows the new state on the next visit | `allocation-layer.js` `futureView`, `cdp-migration.js` `resubmissionTree` |
+| R10 | Basic user opens the regulator index | Sees the same flags area; the future view flag changes nothing on their lists (admin lists only) | **Assumption** |
+| R11 | Save with nothing checked | All three off; no error (unchecking is a valid choice) | GOV.UK checkboxes pattern |
+| R12 | 400% zoom with the flag on | No page-level sideways scroll | WCAG 2.2 AA 1.4.10 |
+
+**Revision gotchas:**
+
+- `GET /v4/regulator-index` deletes the future view on every visit (`app/routes/v4/cdp-migration.js:1639`), so a flag saved there would be undone the next time the index opens. The reset has to go. Afterwards, coming in through the index no longer starts from the first-release view.
+- The per-page `{% set widePage = true %}` in 10 templates no longer decides anything, because flag off means 960 everywhere. Remove those lines so there is one switch.
+- The Prototype Kit saves any `?key=value` in the session. The flag can also be turned on with `?a21-page-width=wide` without any extra code.
+
 **Gotchas:**
 
 - The header, service navigation and footer are rendered by `layouts/main.njk` with their own `govuk-width-container`, outside v4's content container. `containerClasses` alone widens only the content. Widening the chrome needs a class on `<body>`, scoped in `.v4 { }`.
@@ -102,15 +139,37 @@ Done                0.8 / 0.7  ✓
 | B | Routes pass `widePage: true` to each render call | No: touches 10 render calls across two route files for a template concern | |
 | C | `layouts/v4.njk` matches the URL against a list of wide paths | No: a hidden list that drifts when pages move | |
 
+**Revision, 12 Nov 2026:**
+
+| Option | What it means | Recommended | Chosen |
+|---|---|---|---|
+| R-A | Session key `a21-page-width` (`wide` or unset). `layouts/v4.njk` reads `data['a21-page-width']` and adds `app-page--wide`; the existing SCSS rule is kept. Remove `widePage` from the 10 templates. The flags area is a `govukCheckboxes` form on the regulator index, posting to `POST /v4/feature-flags`, which writes the three session keys (`a21-page-width`, `a21-resubmission-view`, `a21-list-view`), strips `_unchecked` and redirects to `/v4/regulator-index` | Yes: one switch, reuses the existing toggle keys so URL toggles and the form agree | |
+| R-B | As R-A, but the flags live on their own page linked from the index | No: one more page, and the user asked for the flags on the index | |
+| R-C | Flags in the changelog modal or the prototype's `/manage-prototype` | No: the modal isn't on every persona's index, and the kit page is outside v4 | |
+
 ## 4. Content
 
-Not needed: layout only. No wording is added, changed or removed.
+First release: not needed, layout only.
+
+**Revision, 12 Nov 2026:** feature flags area on the regulator index. Drafted by Claude for prototyping, with the user's leave (12 Nov 2026). **For the user to agree.**
+
+| Page | Slot | Wording (exact) | Source |
+|---|---|---|---|
+| `v4/regulator-index` | Legend (H2) | Feature flags | Claude draft, user leave 12 Nov 2026 |
+| `v4/regulator-index` | Hint | Prototype only. Select all that apply. | Claude draft; "Select all that apply" is the project's checkbox hint (CLAUDE.md) |
+| `v4/regulator-index` | Checkbox label | Every page 1280 pixels wide | Claude draft |
+| `v4/regulator-index` | Checkbox hint | When off, every page is 960 pixels wide. | Claude draft |
+| `v4/regulator-index` | Checkbox label | Previous submissions under each re-submission | Claude draft, from `VERSION.md` "Previous submissions in the lists" |
+| `v4/regulator-index` | Checkbox hint | Registration and packaging data lists. Replaces the Submission type column. | Claude draft, from `VERSION.md` |
+| `v4/regulator-index` | Checkbox label | Future allocation view | Claude draft, from `VERSION.md` "the future option" |
+| `v4/regulator-index` | Checkbox hint | Admin user lists. Shows the allocation panel with Assign and Team workload. | Claude draft, from `VERSION.md` |
+| `v4/regulator-index` | Button | Save feature flags | Claude draft |
 
 **Wording to remove**
 
 None.
 
-**Content designer check:** Not needed, no wording changes.
+**Content designer check:** Run on the table above when the user agrees the wording.
 
 ## 5. Plan
 
@@ -125,7 +184,25 @@ None.
   - Pages to open: the five lists for both users, organisation search results, one assign and one distribute screen, one detail page
   - Scenarios to walk: S1 to S20, column visibility measured in a browser at 1280, 1366 and 1920
 
+**Revision plan, 12 Nov 2026:**
+
+- **Pages and files that change:**
+  - `app/views/layouts/v4.njk`: `wide` comes from `data['a21-page-width'] == 'wide'`, not `widePage`
+  - Remove `{% set widePage = true %}` from the 10 templates listed above
+  - `app/views/v4/regulator-index.njk`: the feature flags form below the list, in the same two-thirds column
+  - `app/routes/v4/cdp-migration.js`: `POST /feature-flags` writes the three keys and redirects to `'/' + version + '/regulator-index'`. Remove the future view reset from `GET /regulator-index`
+  - `app/assets/sass/_v4.scss`: update the comment only; the rule stays
+  - `app/views/v4/VERSION.md`: one paragraph on the feature flags
+- **Must not change:** v3; every other regulator index design option (`regulator-index--*.njk`); all wording except the section 4 table; the scrollable pane; data; the toggle URLs `?resubmissions=` and `?view=`.
+- **How we check it:**
+  - `npm test` passes
+  - Snapshot compare: only `v4/regulator-index` changes in `<main>`; every other page's `<main>` stays the same
+  - R1 to R12 walked in a browser at 1280, 1366 and 1920, flag off and on, for both users
+  - Pages to open: regulator index, certificate details, registration details, one decision page and one list, with the flag on
+
 ## 6. Verification
+
+**First release, 11 Nov 2026:**
 
 - `npm test`: passes, 12 suites, 193 tests, 15 of 15 checks, all journey checks.
 - Copy check: passes, no wording changed.
@@ -145,3 +222,22 @@ None.
   - Snapshot compare against the first commit: 90 pages changed, all on the paths edited; with the wrapper `div`s removed, 0 pages differ, so no wording or other markup changed.
   - `npm test` passes (193 tests, 15 of 15 checks, all journey checks); copy check passes.
 - Commit: see git log.
+
+**Revision, 12 Nov 2026 (feature flags):**
+
+- `npm test`: passes, 12 suites, 193 tests, 15 of 15 checks, all journey checks.
+- Snapshot compare (HEAD served from a temporary worktree against the working tree): 1,117 pages, 7 changed.
+  - Expected: the 4 `v4/regulator-index` variants, which add the feature flags form and nothing else.
+  - Not from this change: 3 v3 compliance-checking pages differ by "Uses sample data in this prototype.", because the worktree had no `.env`, so Companies House used sample data.
+  - The page width is a body class, which the snapshot does not keep.
+- Scenarios walked against the dev server, 12 Nov 2026:
+  - R1: new session, no `app-page--wide` on the index or certificates list; the form shows three checkboxes, none checked.
+  - R2, R3: saving the 1280 flag redirects to the index with it checked. The index, certificate details and the registration list have `app-page--wide`. At 1366, certificate details content and header are both 1280 wide (Playwright).
+  - R5: switching to `?persona=basic-user` keeps the flag on.
+  - R6, R11: saving with nothing checked turns all three off, with no error.
+  - R7: with previous submissions on, the registration Completed tab loses the Submission type column (4 → 0).
+  - R8: the future view stays on after visiting the index again; the admin certificates list shows Team workload.
+  - R9: `?view=first-release` on a list unchecks the future view on the index.
+  - R12: at 320px with the flag on, no page-level sideways scroll.
+  - v3 regulator index has no wide class.
+- Not walked: R4 (list → detail → back) and R10 (basic user's lists with the future view on). Both are covered by one body class from the session, and by `futureView` being used only on admin lists.

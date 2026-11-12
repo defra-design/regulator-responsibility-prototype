@@ -3,9 +3,10 @@
 {% from "../" ~ version ~ "/includes/changelog-modal.njk" import changelogModal %}
 {# `brandClasses` comes from lib/branding.js and is "" unless this URL is in a
    branded folder. It carries the Defra typeface token to the whole document. #}
-{# A list page sets `widePage = true` for the 1280-pixel page width
+{# Feature flag: every v4 page at 1280 pixels when `a21-page-width` is "wide",
+   set from the regulator index's feature flags; off (960) by default
    (briefs/2026-11-11-v4-list-pages-1280-width.md). #}
-{% set bodyClasses = (version ~ " " ~ brandClasses ~ (" app-page--wide" if widePage else "")) | trim %}
+{% set bodyClasses = (version ~ " " ~ brandClasses ~ (" app-page--wide" if data['a21-page-width'] == 'wide' else "")) | trim %}
 
 {# Only show the per-page "Scenario context" modal trigger when the page has populated content. #}
 {% set _hasPageScenario = false %}

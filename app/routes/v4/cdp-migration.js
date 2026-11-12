@@ -1632,13 +1632,21 @@ function registerCdpMigrationRoutes (router) {
   csoc.register(router)
 
   // The admin lists remember ?view=future (the allocation panel, the future
-  // option) in the session. Coming in through the regulator index is the
-  // first-release journey, so it starts from the first-release view, unless
-  // the link asks for the future iteration (?view=future, home page card).
+  // option) in the session. The regulator index no longer resets it: it is a
+  // feature flag there (brief 2026-11-11-v4-list-pages-1280-width).
   router.get(BASE + '/regulator-index', function (req, res, next) {
-    delete req.session.data[allocationLayer.LIST_VIEW_KEY]
     allocationLayer.futureView(req)
     next()
+  })
+
+  // Feature flags on the regulator index: each checkbox writes the session
+  // key its URL toggle already uses, so the links and the form agree.
+  router.post(BASE + '/feature-flags', function (req, res) {
+    var flags = [].concat(req.body['feature-flags'] || []).filter(function (v) { return v !== '_unchecked' })
+    req.session.data['a21-page-width'] = flags.indexOf('page-width') > -1 ? 'wide' : 'standard'
+    req.session.data[RESUBMISSION_VIEW_KEY] = flags.indexOf('previous-submissions') > -1 ? 'tree' : 'column'
+    req.session.data[allocationLayer.LIST_VIEW_KEY] = flags.indexOf('future-view') > -1 ? 'future' : 'first-release'
+    res.redirect('/' + version + '/regulator-index')
   })
 
   regAllocation.register(router, BASE + '/registration')

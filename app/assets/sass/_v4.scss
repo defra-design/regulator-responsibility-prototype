@@ -2238,9 +2238,9 @@
     margin-bottom: govuk-spacing(3);
   }
 
-  // List pages at 1280 pixels, so every column fits on screens 1366 pixels
-  // or wider. Set by `widePage` in the page; widens the header, navigation,
-  // content and footer together.
+  // Every v4 page at 1280 pixels when the page width feature flag is on
+  // (`a21-page-width`, set in layouts/v4.njk); widens the header,
+  // navigation, content and footer together.
   // briefs/2026-11-11-v4-list-pages-1280-width.md
   &.app-page--wide .govuk-width-container {
     @include govuk-width-container(1280px);

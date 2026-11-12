@@ -108,8 +108,8 @@ pressing Assign goes into bulk assign, with the pool scoped to the
 selection, so the admin user says how many of them each basic user gets,
 reviews the split and confirms. The panel is the future option, shown with
 `?view=future` on an admin list and hidden again with `?view=first-release`;
-one view for every section, held in the session until the regulator index
-is visited. The Option 2.1 card on the home page has a details per section
+one view for every section, held in the session (also a feature flag on the
+regulator index). The Option 2.1 card on the home page has a details per section
 linking to both.
 The whole-lane Download report (CSV) is the admin user's only, except on
 certificates, where the basic user has it too. On every section (certificates
@@ -122,6 +122,14 @@ registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and
 Cancelled tabs had, for both personas. Search shows Assigned to but no
 allocation actions, and a basic user's search finds only their own cases.
+
+**Feature flags on the regulator index (12 Nov 2026).** A checkbox form below
+the index links, for every persona, held in the session. `POST /v4/feature-flags`
+writes the session keys the URL toggles use: `a21-page-width` (`wide` puts
+every v4 page, chrome included, at 1280 pixels through `app-page--wide` in
+`layouts/v4.njk`; off, every page is 960), `a21-resubmission-view` (previous
+submissions, below) and `a21-list-view` (the future allocation view, above).
+All off by default. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
 
 **Previous submissions in the lists (feature toggle, 11 Nov 2026).** Off by
 default. `?resubmissions=tree` switches it on for the session and

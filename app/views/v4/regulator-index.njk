@@ -50,6 +50,45 @@
         <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
       </li>
     </ul>
+
+    {# Prototype feature flags, held in the session for every persona
+       (brief 2026-11-11-v4-list-pages-1280-width). POST /feature-flags
+       writes the keys the URL toggles use. #}
+    <form method="post" action="/{{ version }}/feature-flags" novalidate class="govuk-!-margin-top-8">
+      {{ govukCheckboxes({
+        name: "feature-flags",
+        fieldset: {
+          legend: {
+            text: "Feature flags",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "Prototype only. Select all that apply."
+        },
+        items: [
+          {
+            value: "page-width",
+            text: "Every page 1280 pixels wide",
+            hint: { text: "When off, every page is 960 pixels wide." },
+            checked: data['a21-page-width'] == 'wide'
+          },
+          {
+            value: "previous-submissions",
+            text: "Previous submissions under each re-submission",
+            hint: { text: "Registration and packaging data lists. Replaces the Submission type column." },
+            checked: data['a21-resubmission-view'] == 'tree'
+          },
+          {
+            value: "future-view",
+            text: "Future allocation view",
+            hint: { text: "Admin user lists. Shows the allocation panel with Assign and Team workload." },
+            checked: data['a21-list-view'] == 'future'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save feature flags" }) }}
+    </form>
   </div>
 </div>
 {% endblock %}
