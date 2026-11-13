@@ -198,7 +198,8 @@
       isStatement: cert.type == "compliance-scheme"
     }) }}
 
-    {% if showActivity %}
+    {# Feature flag a21-submission-history, off by default. #}
+    {% if showActivity and data['a21-submission-history'] == 'on' %}
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Activity — system events + case notes (allocation extra). Each

@@ -370,9 +370,12 @@
     {% set wf = { idParam: "ref" } %}
     {% set recordId = submission.refNumber %}
     {% set showViewColumn = true %}
+    {# Feature flag a21-submission-history, off by default. #}
+    {% if data['a21-submission-history'] == 'on' %}
     <div class="govuk-!-margin-bottom-8">
       {% include "v4/includes/allocation/activity.njk" %}
     </div>
+    {% endif %}
 
     {# Grant, Refuse and Query only while the submission is Pending or Queried
        (decidable); a decision is final. A granted original can then only be
