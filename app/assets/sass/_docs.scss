@@ -792,11 +792,26 @@
 // Positive and negative marks: a tick or cross in place of a list bullet.
 // Hidden text beside each says which; the colour only supports it. Top level,
 // so Markdown docs (.docs-content) get it as well as .app-doc artefacts.
+// Chunky shapes: MoJ Frontend's progress tick (icon-progress-tick.svg) and a
+// cross drawn at the same weight, filled with the GOV.UK green or red.
 .app-doc-mark {
-  font-weight: 700;
+  display: inline-block;
+  width: 1.2em;
+  height: 1em;
+  vertical-align: -0.15em;
+  background-color: currentColor;
+  -webkit-mask: var(--app-doc-mark) no-repeat center / contain;
+  mask: var(--app-doc-mark) no-repeat center / contain;
 
-  &--good { color: #00703c; }
-  &--bad { color: #d4351c; }
+  &--good {
+    --app-doc-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 15'%3E%3Cpath d='M5.9 9.6 2.5 6.1 0 8.7l5.9 6.1L18 2.7 15.5.2z'/%3E%3C/svg%3E");
+    color: govuk-colour("green");
+  }
+
+  &--bad {
+    --app-doc-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M2.5 0 7.5 5 12.5 0 15 2.5 10 7.5 15 12.5 12.5 15 7.5 10 2.5 15 0 12.5 5 7.5 0 2.5z'/%3E%3C/svg%3E");
+    color: govuk-colour("red");
+  }
 }
 
 li:has(> .app-doc-mark:first-child) {
