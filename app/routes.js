@@ -1026,10 +1026,13 @@ function buildDocsIndex () {
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
     sections: DOCS_SECTIONS.map(function (s) {
-      const keyDocs = prefixTitles(s.groups, s.key.map(byName).filter(Boolean).sort(newestFirst));
-      const docs = keyDocs.concat(prefixTitles(s.groups,
-        live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; }).sort(newestFirst)));
-      const moreDocs = docs.slice(keyDocs.length);
+      // One list per card, newest first (user, 13 Nov 2026): the card shows as
+      // many as it has key docs, and "Show all" carries on down the same list.
+      const keyFound = s.key.map(byName).filter(Boolean);
+      const docs = prefixTitles(s.groups, keyFound.concat(
+        live.filter(function (d) { return d.section === s.slug && s.key.indexOf(d.filename) === -1; })).sort(newestFirst));
+      const keyDocs = docs.slice(0, keyFound.length);
+      const moreDocs = docs.slice(keyFound.length);
       return {
         slug: s.slug,
         title: s.title,
