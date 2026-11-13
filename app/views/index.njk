@@ -377,13 +377,6 @@
                   { text: "Compact list filters", href: "/docs/cdp-across-journeys/design-options/list-filters", hint: "Three ways to add compact filters to the Option 2.1 registration, packaging data and approved people lists, tested against the gaps found comparing them with the current service" },
                   { text: "Registration list: do we need filters?", href: "/docs/cdp-across-journeys/design-options/list-filters#option-2-0", hint: "One-page note comparing the filter variants with tabs, sort and search, with a recommendation" }
                 ]
-              },
-              {
-                summaryText: "Design exploration",
-                links: [
-                  { text: "Option 4: pill filters, one at a time", href: "/docs/cdp-across-journeys/design-options/list-filters#option-4", hint: "Choosing a pill changes the table straight away, with no Apply button. Only one pill is on at a time." },
-                  { text: "Option 5: a dropdown pill for each filter", href: "/docs/cdp-across-journeys/design-options/list-filters#option-5", hint: "Selecting a pill opens a short menu: All, then each value with its count." }
-                ]
               }
             ]
           },
@@ -500,8 +493,24 @@
                     <div class="index__toast" role="status" aria-live="polite"></div>
                   {% endif %}
 
-                  {# One details per section (contexts), or the one context. #}
+                  {% for group in option.laterLinkGroups %}
+                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">{{ group.heading }}</h5>
+                    {% for link in group.links %}
+                      {{ govukButton({
+                        text: link.text,
+                        href: link.href,
+                        classes: "govuk-!-margin-bottom-2"
+                      }) }}
+                    {% endfor %}
+                  {% endfor %}
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}
+                  {# Design exploration sits under Future iteration (user, 13 Nov 2026). #}
+                  {% if _contexts.length %}
+                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Design exploration</h5>
+                  {% endif %}
+                  {# One details per section (contexts), or the one context. #}
                   {% for context in _contexts %}
                     {% set contextHtml %}
                       <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
@@ -540,17 +549,6 @@
                     }) }}
                   {% endif %}
 
-                  {% for group in option.laterLinkGroups %}
-                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">{{ group.heading }}</h5>
-                    {% for link in group.links %}
-                      {{ govukButton({
-                        text: link.text,
-                        href: link.href,
-                        classes: "govuk-!-margin-bottom-2"
-                      }) }}
-                    {% endfor %}
-                  {% endfor %}
 
 
                 </div>
