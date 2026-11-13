@@ -332,7 +332,8 @@
     {{ submissionHistory({
       rows: history,
       showReference: true,
-      downloadHref: downloadUrl
+      downloadHref: downloadUrl,
+      show: data['a21-previous-submissions'] == 'on'
     }) }}
 
     {# Sections as on certificate details (v4/includes/detail-body.njk): an

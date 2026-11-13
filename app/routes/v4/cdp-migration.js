@@ -1702,6 +1702,7 @@ function registerCdpMigrationRoutes (router) {
     req.session.data['a21-page-width'] = flags.indexOf('page-width') > -1 ? 'wide' : 'standard'
     req.session.data[RESUBMISSION_VIEW_KEY] = flags.indexOf('previous-submissions') > -1 ? 'tree' : 'column'
     req.session.data['a21-cancelled-tab'] = flags.indexOf('cancelled-tab') > -1 ? 'on' : 'off'
+    req.session.data['a21-previous-submissions'] = flags.indexOf('previous-submissions-details') > -1 ? 'on' : 'off'
     res.redirect('/?tab=caseworking&section=cdp-migration')
   })
 
