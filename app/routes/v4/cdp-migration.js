@@ -1903,15 +1903,15 @@ function registerCdpMigrationRoutes (router) {
       .sort(newestFirst('submittedAt', 'orgName'))
 
     // The list's own columns, then the contact details a regulator chases a
-    // submission on. Status is a column here and not on screen, because each
-    // tab is a single status and this file is all of them at once.
+    // submission on. The file holds every tab at once, so each row carries its
+    // own status: a re-submission's reads Accepted or Rejected, as its tag does.
     var columns = [
       { label: 'Organisation name', value: function (r) { return r.orgName } },
       { label: 'Organisation ID', value: function (r) { return r.orgId } },
       { label: 'Reference number', value: function (r) { return r.refNumber } },
       { label: 'Date submitted', value: function (r) { return r.date } },
       { label: 'Relevant year', value: function (r) { return r.year } },
-      { label: 'Submission status', value: function (r) { return r.registrationStatus } },
+      { label: 'Submission status', value: function (r) { return r.displayStatus || r.registrationStatus } },
       { label: 'Telephone', value: function (r) { return r.telephone } },
       { label: 'Email', value: function (r) { return r.email } }
     ]
@@ -1995,7 +1995,9 @@ function registerCdpMigrationRoutes (router) {
       submission: submission,
       allocation: regAllocation.detailLocals(req, ref),
       detailsBase: REG_DETAILS_BASE,
-      listUrl: REG_LIST_URL,
+      listUrl: regListUrlFor(req, submission, match.typeLabel),
+      decidable: decidable(req, match),
+      cancellable: cancellable(req, match),
       downloadUrl: '/public/submission-files/organisation-details/' + fileName,
       history: submissionHistory.registrationHistory(historyFamily, submission.refNumber, REGISTRATION_TAG_CLASSES),
       grantSuccess: grantSuccess,
@@ -2134,6 +2136,20 @@ function registerCdpMigrationRoutes (router) {
     return REG_DETAILS_BASE + '/registration-details?ref=' + encodeURIComponent(refNumber)
   }
 
+  // Back to the lane and tab the row now sits in for this user.
+  function regListUrlFor (req, row, typeLabel) {
+    var lane = typeLabel === 'Compliance scheme'
+      ? 'compliance-scheme-' + (req.query.size === 'small' ? 'small' : 'large')
+      : (typeLabel === 'Small producer' ? 'small-producer' : 'large-producer')
+    return REG_LIST_URL + '?producer-type=' + lane + '&tab=' + regAllocation.tabFor(req, row)
+  }
+
+  // Grant, query and refuse only while the submission is work: Pending or
+  // Queried. A decision is final; what follows it is a new submission.
+  function decidable (req, match) {
+    return regAllocation.isActive(withStatusOverrides([match.record], req)[0])
+  }
+
   function renderDecision (res, page, match, errors, extra) {
     res.render(VIEW + '/registration/' + page, Object.assign({
       submission: match.record,
@@ -2148,12 +2164,14 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/registration/grant-registration', function (req, res) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
+    if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
     renderDecision(res, 'grant-registration', match)
   })
 
   router.post(BASE + '/registration/grant-registration', function (req, res) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
+    if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
     var choice = req.body['confirm-grant']
 
     if (choice !== 'yes' && choice !== 'no') {
@@ -2174,12 +2192,14 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/registration/query-registration', function (req, res) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
+    if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
     renderDecision(res, 'query-registration', match)
   })
 
   router.post(BASE + '/registration/query-registration', function (req, res) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
+    if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
     var reason = (req.body['query-reason'] || '').trim()
 
     if (!reason) {
@@ -2198,12 +2218,14 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/registration/refuse-registration', function (req, res) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
+    if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
     renderDecision(res, 'refuse-registration', match)
   })
 
   router.post(BASE + '/registration/refuse-registration', function (req, res) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
+    if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
     var reason = (req.body['refuse-reason'] || '').trim()
 
     if (!reason) {
@@ -2223,10 +2245,13 @@ function registerCdpMigrationRoutes (router) {
 
   // Cancel — a granted original only, as on the live service: one reason
   // page, then cancelled. A re-submission is never cancelled, only rejected.
+  // Not while a re-submission is open: a re-submission only follows a Granted
+  // or Refused original, so it is decided first.
   function cancellable (req, match) {
     if (!match || match.record.isResubmission) return false
     var row = withStatusOverrides([match.record], req)[0]
-    return (row.displayStatus || row.registrationStatus) === 'Granted'
+    if ((row.displayStatus || row.registrationStatus) !== 'Granted') return false
+    return !withStatusOverrides(registrations.resubmissionRowsOf(match.record.refNumber), req).some(regAllocation.isActive)
   }
 
   router.get(BASE + '/registration/cancel-registration', function (req, res) {
@@ -2595,10 +2620,23 @@ function registerCdpMigrationRoutes (router) {
     return PD_DETAILS_BASE + '/submission-details?ref=' + encodeURIComponent(refNumber)
   }
 
-  // Back to the lane and tab the row now sits in, not the one it came from.
-  function pdListUrlFor (submission) {
+  // Back to the lane and tab the row now sits in for this user, not the one
+  // it came from.
+  function pdListUrlFor (req, submission) {
     return PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission)) +
-      (submission.displayStatus && submission.displayStatus !== 'Pending' ? '&tab=completed' : '')
+      '&tab=' + pdAllocation.tabFor(req, submission)
+  }
+
+  // The row as the list sees it: decisions applied, and a query that a
+  // re-submission has answered marked done.
+  function pdRowFor (req, row) {
+    return withPackagingOverrides(pdSubmissions.family(loadPackagingData(), row), req)
+      .filter(function (r) { return r.refNumber === row.refNumber })[0]
+  }
+
+  // Accept, query and reject only while the submission is work.
+  function pdDecidable (req, row) {
+    return pdAllocation.isActive(pdRowFor(req, row))
   }
 
   var PACKAGING_ACTIVITY_LABELS = {
@@ -2614,7 +2652,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
 
-    var submission = withPackagingOverrides([row], req)[0]
+    var submission = pdRowFor(req, row)
     submission = Object.assign({}, submission, {
       submittedStamp: formatSubmittedStamp(submission),
       packagingDataFile: packagingFileName(submission)
@@ -2634,7 +2672,7 @@ function registerCdpMigrationRoutes (router) {
       submission: submission,
       allocation: pdAllocation.detailLocals(req, ref),
       detailsBase: PD_DETAILS_BASE,
-      listUrl: pdListUrlFor(submission),
+      listUrl: pdListUrlFor(req, submission),
       downloadUrl: '/public/submission-files/packaging-data/' +
         (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
       history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES, family),
@@ -2660,6 +2698,7 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/packaging-data/query-submission', function (req, res) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
+    if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
     res.render(VIEW + '/packaging-data/query-submission', {
       submission: row, ref: row.refNumber, detailsBase: PD_DETAILS_BASE, version: version
     })
@@ -2668,6 +2707,7 @@ function registerCdpMigrationRoutes (router) {
   router.post(BASE + '/packaging-data/query-submission', function (req, res) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
+    if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
     var reason = String(req.body['query-reason'] || '').trim()
     if (!reason) {
       var errText = 'Enter the reason for querying this submission'
@@ -2687,6 +2727,7 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/packaging-data/accept-submission', function (req, res) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
+    if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
 
     res.render(VIEW + '/packaging-data/accept-submission', {
       submission: row,
@@ -2699,6 +2740,7 @@ function registerCdpMigrationRoutes (router) {
   router.post(BASE + '/packaging-data/accept-submission', function (req, res) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
+    if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
 
     // The live service errors on an empty form. Choosing "No" is an answer,
     // not an error, and returns to the submission the decision started from.
@@ -2731,12 +2773,13 @@ function registerCdpMigrationRoutes (router) {
     req.session.data[PD_SESSION.ACCEPT_SUCCESS] = row.refNumber
     // The live service returns to the list, not the submission, and shows the
     // decision in a banner there.
-    res.redirect(pdListUrlFor(Object.assign({}, row, { displayStatus: 'Accepted' })))
+    res.redirect(pdListUrlFor(req, Object.assign({}, row, { packagingStatus: 'Accepted' })))
   })
 
   router.get(BASE + '/packaging-data/reject-submission', function (req, res) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
+    if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
 
     res.render(VIEW + '/packaging-data/reject-submission', {
       submission: row,
@@ -2749,6 +2792,7 @@ function registerCdpMigrationRoutes (router) {
   router.post(BASE + '/packaging-data/reject-submission', function (req, res) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
+    if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
 
     var reason = String(req.body['rejection-reason'] || '').trim()
     var resubmission = req.body['require-resubmission']
@@ -2785,7 +2829,7 @@ function registerCdpMigrationRoutes (router) {
 
     applyPackagingOverride(req, row.refNumber, 'Rejected', reason, resubmission)
     req.session.data[PD_SESSION.REJECT_SUCCESS] = row.refNumber
-    res.redirect(pdListUrlFor(Object.assign({}, row, { displayStatus: 'Rejected' })))
+    res.redirect(pdListUrlFor(req, Object.assign({}, row, { packagingStatus: 'Rejected' })))
   })
 
   // ------------------------------------------

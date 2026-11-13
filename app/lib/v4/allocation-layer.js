@@ -869,6 +869,16 @@ function createAllocation (config) {
     })
   }
 
+  // The tab a row sits in for the signed-in user, by the same rules as
+  // listLocals, so a details page's back link returns to it.
+  function tabFor (req, row) {
+    if (!isActive(row)) return 'completed'
+    if (!isAdmin(req)) return 'to-action'
+    var holder = stamp(req, [row])[0].allocatedTo
+    if (!holder) return 'unassigned'
+    return holder === (req.session.data.currentUser || {}).id ? 'mine' : 'team'
+  }
+
   // Who holds each active row: the one split every list's tabs are built from.
   function byHolder (activeRows, userId) {
     return {
@@ -893,6 +903,7 @@ function createAllocation (config) {
     assignOne: assignOne,
     assignees: assignees,
     isActive: isActive,
+    tabFor: tabFor,
     register: register
   }
 }

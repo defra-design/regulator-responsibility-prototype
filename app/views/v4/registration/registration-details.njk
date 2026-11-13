@@ -373,14 +373,14 @@
       {% include "v4/includes/allocation/activity.njk" %}
     </div>
 
-    {# Grant, Refuse and Query drop away once a registration is granted;
-       a granted original can then only be cancelled.
-       Logic carried from the allocation mirror's action buttons. #}
+    {# Grant, Refuse and Query only while the submission is Pending or Queried
+       (decidable); a decision is final. A granted original can then only be
+       cancelled, and not while a re-submission is open (cancellable). #}
     {% if allocation.canDecide %}
     <div class="govuk-button-group">
       {# A re-submission is accepted or rejected; only an original is granted
          or refused. #}
-      {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
+      {% if decidable %}
         {{ govukButton({
           text: "Accept re-submission" if submission.isResubmission else "Grant registration",
           href: detailsBase + "/grant-registration?ref=" + submission.refNumber
@@ -389,7 +389,7 @@
 
       {# Once granted (or a re-submission accepted) there is nothing to query:
          a granted registration can only be cancelled. #}
-      {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
+      {% if decidable %}
         {{ govukButton({
           text: "Query registration",
           classes: "govuk-button--secondary",
@@ -397,7 +397,7 @@
         }) }}
       {% endif %}
 
-      {% if submission.displayStatus !== "Granted" and submission.displayStatus !== "Accepted" %}
+      {% if decidable %}
         {{ govukButton({
           text: "Reject re-submission" if submission.isResubmission else "Refuse registration",
           classes: "govuk-button--warning",
@@ -406,7 +406,7 @@
       {% endif %}
 
       {# Only a granted original can be cancelled, as on the live service. #}
-      {% if submission.displayStatus == "Granted" and not submission.isResubmission %}
+      {% if cancellable %}
         {{ govukButton({
           text: "Cancel registration",
           classes: "govuk-button--secondary",

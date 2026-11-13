@@ -92,11 +92,13 @@ registered address's postcode. Detail pages still open by address.
 
 | Section | Admin user list | Basic user list | Detail page |
 |---------|-----------------|-----------------|-------------|
-| Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled) | To action (Pending, Queried), Completed | Grant, Query, Refuse only for the admin user or the assigned basic user |
-| Packaging data | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
+| Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled; Accepted and Rejected re-submissions) | To action (Pending, Queried), Completed | Anyone who can open the case decides (`canDecide`). Grant, Query, Refuse only while Pending or Queried; Cancel only a Granted original with no open re-submission |
+| Packaging data | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Accepted, Rejected; a Queried row a re-submission has answered) | To action (Pending, Queried), Completed | Accept, Query, Reject only while Pending or an unanswered Query |
+| Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject |
+
+A details page's back link returns to the lane and the tab the row now sits in for the signed-in user (`tabFor` in `app/lib/v4/allocation-layer.js`).
 
 Packaging data's sub-navigation has three lanes since 3 Nov 2026: Direct producers: Large, Direct producers: Small (registration's labels, `PD_LANES` in `app/routes/v4/cdp-migration.js`) and Compliance schemes, one lane because a scheme's packaging data is one submission. The list has no Organisation type column; `?producer-type=direct-producer` opens the Large lane.
-| Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject gated the same way |
 
 Organisation details submissions were removed from v4 on 23 Oct 2026: regulators no longer review them, and the journey had no dataset. The organisation page under Manage organisation keeps its `organisation-details` name and is unrelated.
 
