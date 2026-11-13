@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Certificate of compliance — user journeys</title>
-  <meta name="description" content="End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.">
+  <title>CSoC — user journeys</title>
+  <meta name="description" content="End-to-end service design view of the CSoC process, covering both the producer journey and the regulator journey side by side.">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -73,17 +73,17 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           <div class="docs-content">
-<h1 id="certificate-of-compliance-user-journeys" class="govuk-heading-xl">Certificate of compliance — user journeys</h1><p class="govuk-body">End-to-end service design view of the certificate of compliance (CoC) process, covering both the producer journey and the regulator journey side by side.</p>
+<h1 id="certificate-of-compliance-user-journeys" class="govuk-heading-xl">CSoC — user journeys</h1><p class="govuk-body">End-to-end service design view of the CSoC process, covering both the producer journey and the regulator journey side by side.</p>
 <p class="govuk-body"><strong>These journeys document the existing process</strong> as it operates today, based on the current regulations, the live RPD service, and research with regulator teams. They are not proposed or aspirational workflows. Where current tooling falls short, this is captured in <a class="govuk-link" href="#known-pain-points-in-the-current-service">known pain points</a> rather than embedded as assumed improvements in the journey steps.</p>
 <p class="govuk-body">This document covers two parallel tracks: <strong>large direct producers</strong> submitting certificates under <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41</a>, and <strong>compliance scheme operators</strong> submitting statements of compliance under <a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/56">Regulation 56</a>.</p>
-<p class="govuk-body">For full regulatory detail, see the <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">certificates of compliance reference</a>.</p>
-<h2 id="annual-timeline" class="govuk-heading-l">Annual timeline</h2><p class="govuk-body">Recycling obligations for a given year are based on packaging data from the <strong>preceding</strong> year. The CoC then certifies those obligations in the <strong>following</strong> year. This creates a three-year cycle (<a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41(2)</a>).</p>
+<p class="govuk-body">For full regulatory detail, see the <a class="govuk-link" href="/docs/certificates-of-compliance/overview/COC_OVERVIEW">CSoC reference</a>.</p>
+<h2 id="annual-timeline" class="govuk-heading-l">Annual timeline</h2><p class="govuk-body">Recycling obligations for a given year are based on packaging data from the <strong>preceding</strong> year. The CSoC then certifies those obligations in the <strong>following</strong> year. This creates a three-year cycle (<a class="govuk-link" href="https://www.legislation.gov.uk/ukdsi/2024/9780348264654/regulation/41">Regulation 41(2)</a>).</p>
 <p class="govuk-body"><strong>Example: 2026 recycling obligations (based on 2025 packaging data)</strong></p>
 <ul class="govuk-list govuk-list--bullet">
 <li><strong>2025 (data year):</strong> Producer collects and reports packaging data (H1 and H2)</li>
 <li><strong>~May 2026:</strong> Obligations calculated and published once both H1 and H2 data have been submitted and accepted. Until then, the system shows &quot;no data&quot;</li>
 <li><strong>2026 (compliance year):</strong> Producer acquires PRNs/PERNs to meet obligations calculated from full-year 2025 data</li>
-<li><strong>31 January 2027:</strong> Producer submits CoC certifying whether 2026 obligations were met</li>
+<li><strong>31 January 2027:</strong> Producer submits CSoC certifying whether 2026 obligations were met</li>
 </ul>
 <pre><code class="language-mermaid">gantt
     title Certificate of compliance — annual cycle (example: 2026 obligations, based on 2025 data)
@@ -112,7 +112,7 @@
     Review certificates                    :review-coc, 2027-02-01, 2027-04-30
 </code></pre>
 <p class="govuk-body"><strong>December PRN/PERN flexibility:</strong> <a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/40/made">Regulation 40(4)</a>: <em>&quot;A PRN that is issued in respect of packaging waste received for recycling at a reprocessing site... in the December of a year may be relied on by a large producer to demonstrate compliance with its recycling obligations either in that year or in the following year.&quot;</em></p>
-<h2 id="regulator-work-areas" class="govuk-heading-l">Regulator work areas</h2><p class="govuk-body">High-level summary of the backstage work regulators must do to comply with pEPR regulations across the certificate of compliance cycle. These follow the annual timeline: monitoring throughout the year, a review spike after 31 January, then enforcement as needed.</p>
+<h2 id="regulator-work-areas" class="govuk-heading-l">Regulator work areas</h2><p class="govuk-body">High-level summary of the backstage work regulators must do to comply with pEPR regulations across the CSoC cycle. These follow the annual timeline: monitoring throughout the year, a review spike after 31 January, then enforcement as needed.</p>
 <table class="govuk-table">
 <thead class="govuk-table__head">
 <tr class="govuk-table__row">
@@ -327,7 +327,7 @@ Compliance year (Y):
          → [Go to 3.7 if resubmitted, or 3.8 if no resubmission received]
 </code></pre>
 <p class="govuk-body">The team lead and caseworkers work from the same shared list and allocation state in real time. Both roles can accept or cancel a submission and add case notes to a case so context is not lost on handover. Only the team lead can bulk-distribute work and unassign another caseworker&#39;s cases; a caseworker can self-assign and unassign their own cases.</p>
-<p class="govuk-body">Note: PRN validity (whether individual notes are genuine and correctly issued) is not checked at the CoC stage. That is controlled upstream by the reprocessor and exporter accreditation regime (<a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made">Regulations 92–100</a>). The regulator&#39;s job here is a numerical comparison — do the PRNs acquired match the obligation per material?</p>
+<p class="govuk-body">Note: PRN validity (whether individual notes are genuine and correctly issued) is not checked at the CSoC stage. That is controlled upstream by the reprocessor and exporter accreditation regime (<a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/regulation/92/made">Regulations 92–100</a>). The regulator&#39;s job here is a numerical comparison — do the PRNs acquired match the obligation per material?</p>
 <p class="govuk-body"><strong>References:</strong></p>
 <ul class="govuk-list govuk-list--bullet">
 <li>3.2: Cases are allocated through a single shared team list — an admin user distributes the unallocated pool across basic users, or a small team self-organises using the admin user role. See <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">Allocation requirements</a>. In the current service this is tracked via team spreadsheets — <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a> F1: Workflow and case management</li>
@@ -421,7 +421,7 @@ Compliance year (Y):
 </tr>
 <tr class="govuk-table__row">
 <td class="govuk-table__cell">Document type</td>
-<td class="govuk-table__cell">Certificate of compliance (Reg 41)</td>
+<td class="govuk-table__cell">CSoC (Reg 41)</td>
 <td class="govuk-table__cell">Statement of compliance (Reg 56)</td>
 </tr>
 <tr class="govuk-table__row">
