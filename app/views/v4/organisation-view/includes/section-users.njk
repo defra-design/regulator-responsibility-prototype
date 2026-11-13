@@ -1,0 +1,45 @@
+{# The people on the account, grouped as the organisation details page groups
+   them, each with their application. Removing and nominating stay on that
+   page. Someone removed this session is not shown (user, 12 Nov 2026). #}
+{% set noData = "No data" %}
+<p class="govuk-body"><a class="govuk-link" href="{{ manageOrganisationHref }}">[Link text]</a></p>
+{% set groups = [
+  { id: "approved-person", label: "Approved person", people: people.approved, empty: "No approved person found." },
+  { id: "delegated-persons", label: "Delegated persons", people: people.delegated, empty: "No delegated persons." },
+  { id: "admin-users", label: "Admin users", people: people.admin, empty: "No admin users." },
+  { id: "basic-users", label: "Basic users", people: people.basic, empty: "No basic users." }
+] %}
+{# A tab for each person type, as the organisation details page has them.
+   govukTabs renders every panel, the inactive ones hidden. #}
+{% set tabItems = [] %}
+{% for group in groups %}
+  {% set panelHtml %}
+    {% if group.people.length %}
+      {% for person in group.people %}
+        {% set app = person.application %}
+        {% set personRows = [] %}
+        {% if app %}
+          {% set _ = personRows.push({ key: { text: "Status" }, value: { html: govukTag({ text: app.status, classes: app.displayStatusClass }) } }) %}
+        {% endif %}
+        {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or noData } }) %}
+        {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or noData } }) %}
+        {% set _ = personRows.push({ key: { text: "Email" }, value: { text: person.email or noData } }) %}
+        {% if app and app.actionedBy %}
+          {% set _ = personRows.push({ key: { text: app.status + " by" }, value: { text: app.actionedBy } }) %}
+          {% set _ = personRows.push({ key: { text: app.status + " date" }, value: { text: app.actionStamp } }) %}
+          {% if app.actionReason %}
+            {% set _ = personRows.push({ key: { text: "Reason for rejection" }, value: { text: app.actionReason } }) %}
+          {% endif %}
+        {% endif %}
+        {{ govukSummaryList({
+          card: { title: { text: person.name, headingLevel: 3 } },
+          rows: personRows
+        }) }}
+      {% endfor %}
+    {% else %}
+      <p class="govuk-body">{{ group.empty }}</p>
+    {% endif %}
+  {% endset %}
+  {% set _ = tabItems.push({ label: group.label, id: group.id, panel: { html: panelHtml } }) %}
+{% endfor %}
+{{ govukTabs({ items: tabItems }) }}

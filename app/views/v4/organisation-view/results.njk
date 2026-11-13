@@ -1,0 +1,101 @@
+{# ============================================================
+   Organisation view: what the comparison found (proof of concept).
+
+   Findings are the system's, to check, never a decision (AI playbook):
+   each shows its reason. Only what is outside a threshold is flagged, red or
+   amber; within a threshold shows as it is (user, 12 Nov 2026). A missing
+   period is said, never read as zero (S19). Wording from
+   v3/caseworking/data-comparison/results.njk and includes/diff-table.njk;
+   the red tag is a placeholder (user, 13 Nov 2026: polish later).
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% set tags = {
+  red: { text: "[Tag]", classes: "govuk-tag--red" },
+  amber: { text: "Check", classes: "govuk-tag--yellow" }
+} %}
+
+{% block pageTitle %}
+  Comparison results – {{ c.orgName }} – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = compareAgainHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <span class="govuk-caption-l">{{ c.orgName }} · {{ c.submissionLabel }}</span>
+    <h1 class="govuk-heading-l">Comparison results</h1>
+
+    {% if c.missingPeriod %}
+      <p class="govuk-body">[Body] {{ c.missingPeriod.label }}</p>
+    {% else %}
+      <p class="govuk-body govuk-!-margin-bottom-2">
+        Comparing <strong>{{ c.currentLabel }}</strong> against <strong>{{ c.baseLabel }}</strong>.
+      </p>
+      {% if c.downloads %}
+        <p class="govuk-body-s govuk-!-margin-bottom-6">
+          Download the full data:
+          <a class="govuk-link" href="{{ c.downloads.current.href }}" download>{{ c.downloads.current.label }} (CSV)</a>
+          and
+          <a class="govuk-link" href="{{ c.downloads.base.href }}" download>{{ c.downloads.base.label }} (CSV)</a>
+        </p>
+      {% endif %}
+
+      <p class="govuk-body-s">[Body] {{ thresholds.yoyVariancePercent }}% · {{ thresholds.yoyRedPercent }}% · {{ thresholds.yoyAbsoluteFloorTonnes }} t</p>
+
+      {% if c.counts.issues == 0 %}
+        <h2 class="govuk-heading-m">No issues found</h2>
+      {% else %}
+        <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-8">
+          {% for i in c.issues %}
+            <li>{{ govukTag(tags[i.severity]) }} <strong>{{ i.title }}</strong> — {{ i.detail }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if c.diffRows.length %}
+        <h2 class="govuk-heading-m">Side-by-side comparison</h2>
+        {% set isPackaging = c.type == "packaging" %}
+        {% set rows = [] %}
+        {% for r in c.diffRows %}
+          {% set labelHtml %}{{ r.label }}{% if r.sublabel %}<span class="govuk-hint govuk-!-font-weight-regular govuk-!-margin-bottom-0"> · {{ r.sublabel | lower }}</span>{% endif %}{% endset %}
+          {% set _ = rows.push([
+            { html: labelHtml },
+            { text: r.base, format: "numeric" if isPackaging },
+            { text: r.current, format: "numeric" if isPackaging },
+            { text: r.change, format: "numeric" if isPackaging },
+            { html: govukTag(tags[r.flag]) if r.flag else "" }
+          ]) %}
+        {% endfor %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Side-by-side comparison",
+            captionClasses: "govuk-visually-hidden",
+            firstCellIsHeader: true,
+            head: [
+              { text: "Material" if isPackaging else "Field" },
+              { text: c.baseLabel, format: "numeric" if isPackaging },
+              { text: c.currentLabel, format: "numeric" if isPackaging },
+              { text: "Change", format: "numeric" if isPackaging },
+              { text: "Flag" }
+            ],
+            rows: rows
+          }) }}
+        </div>
+      {% endif %}
+    {% endif %}
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Back to the organisation", href: backHref, classes: "govuk-button--secondary" }) }}
+      {{ govukButton({ text: "Compare something else", href: compareAgainHref, classes: "govuk-button--secondary" }) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

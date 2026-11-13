@@ -845,6 +845,30 @@ function createAllocation (config) {
     delete req.session.data[keys.PENDING_ASSIGN]
   }
 
+  // Assign one case from a page outside the list (the organisation view).
+  // Refused when someone already holds it, as the page may be out of date.
+  // Its producer's other rows follow, as an assign on the list does.
+  function assignOne (req, id, userId) {
+    var bag = allocations(req)
+    if (bag[id]) return false
+    bag[id] = userId
+    if (config.onAllocate) config.onAllocate(req, id, (req.session.data.currentUser || {}).name, nameOf(userId))
+    save(req, bag, [id])
+    return true
+  }
+
+  // Who a case can go to from outside the list, as the list's assign screen
+  // offers: the lane's team, then the signed-in admin user. Each carries how
+  // many active cases they hold, for the picker's hint.
+  function assignees (req, laneValue) {
+    var user = req.session.data.currentUser || {}
+    var bag = allocations(req)
+    var active = config.allRows(req).filter(isActive)
+    return teamFor(req, laneValue).concat([{ name: (user.name || 'Unknown user') + ' (you)', id: user.id }]).map(function (m) {
+      return { id: m.id, name: m.name, awaitingReview: active.filter(function (r) { return bag[r[config.idField]] === m.id }).length }
+    })
+  }
+
   // Who holds each active row: the one split every list's tabs are built from.
   function byHolder (activeRows, userId) {
     return {
@@ -866,6 +890,9 @@ function createAllocation (config) {
     detailLocals: detailLocals,
     ownersByFamily: ownersByFamily,
     assignFamilies: assignFamilies,
+    assignOne: assignOne,
+    assignees: assignees,
+    isActive: isActive,
     register: register
   }
 }

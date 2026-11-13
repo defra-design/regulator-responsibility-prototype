@@ -24,6 +24,8 @@
     yearHeading      optional  first column heading, default "Relevant year"
     noDateHtml       optional  Date submitted cell when there is no date,
                                default "Not applicable" (app-empty-state)
+    caption          optional  the table's caption, default "Last 3 compliance
+                               years" (the organisation view adds the current year)
     emptyHtml        optional  what to show when there are no rows,
                                default "No data" (app-empty-state)
 
@@ -87,7 +89,7 @@
 
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
-      caption: "Last 3 compliance years",
+      caption: params.caption or "Last 3 compliance years",
       captionClasses: "govuk-visually-hidden",
       firstCellIsHeader: true,
       head: headCols,

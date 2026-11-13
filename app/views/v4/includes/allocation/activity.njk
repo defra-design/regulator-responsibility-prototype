@@ -25,9 +25,17 @@
                      detail-body.njk, at the top of the page
      showNoteForm    false leaves out the add-note form (registration passes
                      notes through a query instead); shown by default
+     wf.hideActivityHeading  leaves out the heading, where the page's own
+                     heading already names the section (organisation view)
+     wf.noteLabel, wf.noteLead  override the note field's label and the bold
+                     lead on a note, for the organisation view's wording
+     item.detail     optional text after a system event's lead (a year, a period)
+     item.status, item.statusClass  optional tag after a system event's lead
    ============================================================ #}
 
+{% if not wf.hideActivityHeading %}
 <h2 class="govuk-heading-m" id="case-notes">{{ wf.activityHeading or "Submission history" }}</h2>
+{% endif %}
 
 {% if showNoteForm !== false %}
 <form method="post" action="{{ addCommentUrl }}" novalidate>
@@ -36,7 +44,7 @@
     name: "comment-text",
     id: "comment-text",
     label: {
-      text: "Add a note",
+      text: wf.noteLabel or "Add a note",
       classes: "govuk-label--s"
     },
     rows: 4,
@@ -55,14 +63,14 @@
 
     {% if item.kind == 'system' %}
       {% set descHtml %}
-        <span class="govuk-!-font-weight-bold">{% if item.event == 'assigned' %}Assigned to {{ item.to }}{% else %}{{ activityLabels[item.event] }}{% endif %}</span>{% if item.by and item.event != 'submitted' %} by {{ item.by }}{% endif %}
+        <span class="govuk-!-font-weight-bold">{% if item.event == 'assigned' %}Assigned to {{ item.to }}{% else %}{{ activityLabels[item.event] }}{% if item.detail %} {{ item.detail }}{% endif %}{% endif %}</span>{% if item.status %} {{ govukTag({ text: item.status, classes: item.statusClass }) }}{% endif %}{% if item.by and item.event != 'submitted' %} by {{ item.by }}{% endif %}
         {% if item.reason %}<br><span class="govuk-hint govuk-!-margin-bottom-0">Reason: {{ item.reason }}</span>{% endif %}
       {% endset %}
       {% set dateHtml %}{{ item.dateText }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
     {% else %}
       {% set noteDate = item.dateText if item.dateText else (item.timestamp | displayDate) %}
       {% set descHtml %}
-        <span class="govuk-!-font-weight-bold">Case note added</span> by {{ item.author }}
+        <span class="govuk-!-font-weight-bold">{{ wf.noteLead or "Case note added" }}</span> by {{ item.author }}
         <br><span class="v4-note-text" data-module="v4-note-truncate" style="white-space: pre-wrap;">{{ item.text }}</span>
       {% endset %}
       {% set dateHtml %}{{ noteDate }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}

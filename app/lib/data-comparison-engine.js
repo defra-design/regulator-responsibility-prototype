@@ -19,6 +19,10 @@
 //
 // Exports: listSubmissions, getProducer, getSubmission, getCompareOptions,
 //          buildComparison.
+//
+// A comparison whose base or current period has no submission is never
+// compared against zero: the result has notFound: true and
+// missingPeriod: { label } (e.g. '2025 H2'), with no rows or issues.
 // ============================================
 
 const path = require('path');
@@ -621,11 +625,15 @@ function buildComparison (opts) {
     issues: [],
     trend: null,
     reconcile: null,
-    notFound: false
+    notFound: false,
+    missingPeriod: null
   };
+  function missing (label) { result.notFound = true; result.missingPeriod = { label: label }; return result; }
 
   if (mode === 'reconcile') {
     const dataYear = opts.type === 'registration' ? (sub.dataYear || sub.year) : sub.year;
+    if (!producer.registration.some(function (r) { return (r.dataYear || r.year) === dataYear; })) return missing('Registration ' + dataYear);
+    if (!producer.packaging.some(function (s) { return s.year === dataYear; })) return missing(dataYear);
     const r = buildReconcile(producer, dataYear, thresholds);
     result.reconcile = r;
     result.issues = r.issues;
@@ -642,23 +650,27 @@ function buildComparison (opts) {
 
   if (mode === 'year-on-year') {
     const yearsBack = Math.max(1, parseInt(opts.yearsBack, 10) || 1);
+    const prevYear = String(parseInt(sub.year, 10) - 1);
     if (opts.type === 'packaging') {
-      const prevYear = String(parseInt(sub.year, 10) - 1);
       baseSub = producer.packaging.find(function (s) { return s.period === sub.period && s.year === prevYear; });
       // Trend across the selected span (same period each year).
       result.trend = buildPackagingTrend(producer, sub, yearsBack);
       // When the span covers 3+ years, show a year-per-column side-by-side.
       multiYear = diffPackagingMultiYear(producer, sub, yearsBack, thresholds);
     } else {
-      const prevYear = String(parseInt(sub.year, 10) - 1);
       baseSub = producer.registration.find(function (s) { return s.year === prevYear; });
       result.trend = buildRegistrationTrend(producer, sub, yearsBack);
     }
+    if (!baseSub) return missing(opts.type === 'packaging' ? (prevYear + ' ' + sub.period) : ('Registration ' + prevYear));
   } else if (mode === 'h1-h2') {
+    if (opts.type !== 'packaging') { result.notFound = true; return result; }
     const h1 = producer.packaging.find(function (s) { return s.year === sub.year && s.period === 'H1'; });
     const h2 = producer.packaging.find(function (s) { return s.year === sub.year && s.period === 'H2'; });
+    if (!h1) return missing(sub.year + ' H1');
+    if (!h2) return missing(sub.year + ' H2');
     baseSub = h1; currentSub = h2;
   } else if (mode === 'resubmission') {
+    if (!sub.resubmission) { result.notFound = true; return result; }
     // base = the original version, current = the submission as it stands.
     if (opts.type === 'packaging') {
       baseSub = { periodLabel: 'First submission (' + sub.resubmission.originalSubmittedDate + ')', rows: sub.resubmission.originalRows };
@@ -687,7 +699,7 @@ function buildComparison (opts) {
       const baseTotal = baseSub.rows.reduce(function (a, r) { return a + r.tonnage; }, 0);
       const curTotal = currentSub.rows.reduce(function (a, r) { return a + r.tonnage; }, 0);
       const tp = pctChange(baseTotal, curTotal);
-      if (tp !== null && Math.abs(tp) >= thresholds.yoyVariancePercent) {
+      if (tp !== null && Math.abs(tp) >= thresholds.yoyVariancePercent && Math.abs(curTotal - baseTotal) >= thresholds.yoyAbsoluteFloorTonnes) {
         result.issues.unshift({ severity: Math.abs(tp) >= thresholds.yoyRedPercent ? 'red' : 'amber', title: 'Total tonnage ' + (tp > 0 ? 'up' : 'down') + ' ' + Math.abs(Math.round(tp)) + '%', detail: fmtTonnes(baseTotal) + ' in ' + result.baseLabel + ', ' + fmtTonnes(curTotal) + ' in ' + result.currentLabel + '.' });
       }
     }
@@ -846,7 +858,7 @@ function buildSelectedComparison (opts) {
     const baseTotal = subs[firstIdx].rows.reduce(function (a, r) { return a + r.tonnage; }, 0);
     const curTotal = subs[lastIdx].rows.reduce(function (a, r) { return a + r.tonnage; }, 0);
     const tp = pctChange(baseTotal, curTotal);
-    if (tp !== null && Math.abs(tp) >= thresholds.yoyVariancePercent) {
+    if (tp !== null && Math.abs(tp) >= thresholds.yoyVariancePercent && Math.abs(curTotal - baseTotal) >= thresholds.yoyAbsoluteFloorTonnes) {
       result.issues.unshift({ severity: Math.abs(tp) >= thresholds.yoyRedPercent ? 'red' : 'amber', title: 'Total tonnage ' + (tp > 0 ? 'up' : 'down') + ' ' + Math.abs(Math.round(tp)) + '%', detail: fmtTonnes(baseTotal) + ' in ' + result.baseLabel + ', ' + fmtTonnes(curTotal) + ' in ' + result.currentLabel + '.' });
     }
   } else {
@@ -904,5 +916,7 @@ module.exports = {
   getProducerCompareDefaults: getProducerCompareDefaults,
   getCompareOptions: getCompareOptions,
   yearsAvailable: yearsAvailable,
-  buildComparison: buildComparison
+  buildComparison: buildComparison,
+  // The provisional flag thresholds, for a page that shows them.
+  thresholds: function () { return load().thresholds; }
 };

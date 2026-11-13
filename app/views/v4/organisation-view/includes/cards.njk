@@ -1,0 +1,48 @@
+{# ============================================================
+   The cards layout's overview: one card per area, in the card pattern of the
+   v4 index (regulator-index--cards, service-links.njk "cards"). Each card
+   shows a little of its area's data, then opens the section. The data lines
+   are values and status tags only; the description is a placeholder.
+   ============================================================ #}
+{% set noData = '<span class="app-empty-state">No data</span>' %}
+{% set latestReg = registrationHistory[0] %}
+{% set latestPd = packagingHistory[0] %}
+{% set latestCert = certificateRows[0] %}
+{% set latestPayment = payments[0] %}
+{% set paymentTags = {
+  paid: { text: "[Status 1]", classes: "govuk-tag--green" },
+  outstanding: { text: "[Status 2]", classes: "" },
+  overdue: { text: "[Status 3]", classes: "govuk-tag--red" }
+} %}
+
+{% set openHtml %}<span class="govuk-heading-l govuk-!-margin-bottom-0">{{ openCases.length }}</span>{% endset %}
+{% set usersHtml %}{{ approvedPerson.name if approvedPerson else noData | safe }}{% endset %}
+{% set regHtml %}{% if latestReg %}{{ latestReg.year }} {{ govukTag({ text: latestReg.status, classes: latestReg.statusClass }) }}{% else %}{{ noData | safe }}{% endif %}{% endset %}
+{% set pdHtml %}{% if latestPd %}{{ latestPd.period }} {{ govukTag({ text: latestPd.status, classes: latestPd.statusClass }) }}{% else %}{{ noData | safe }}{% endif %}{% endset %}
+{% set certHtml %}{% if latestCert %}{{ latestCert.year }} {{ govukTag({ text: latestCert.obligationStatus, classes: latestCert.obligationStatusClass }) }}{% else %}{{ noData | safe }}{% endif %}{% endset %}
+{% set payHtml %}{% if latestPayment %}{{ latestPayment.amountText }} {{ govukTag(paymentTags[latestPayment.status]) }}{% else %}{{ noData | safe }}{% endif %}{% endset %}
+{% set notesHtml %}{{ activity[0].dateText if activity.length else noData | safe }}{% endset %}
+
+{% set cards = [
+  { key: "open", html: openHtml },
+  { key: "users", html: usersHtml },
+  { key: "registration", html: regHtml },
+  { key: "packaging", html: pdHtml },
+  { key: "certificates", html: certHtml },
+  { key: "payments", html: payHtml },
+  { key: "notes", html: notesHtml }
+] %}
+
+<ul class="govuk-grid-row app-card-group" role="list">
+  {% for card in cards %}
+    <li class="govuk-grid-column-one-third app-card-group__item">
+      <div class="app-card app-card--clickable">
+        <h2 class="govuk-heading-m app-card__heading">
+          <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ pageBase }}&section={{ card.key }}">{{ sectionLabels[card.key] }}</a>
+        </h2>
+        <p class="govuk-body govuk-!-margin-bottom-2">{{ card.html | safe }}</p>
+        <p class="govuk-body-s app-card__description govuk-!-margin-bottom-0">[Description]</p>
+      </div>
+    </li>
+  {% endfor %}
+</ul>

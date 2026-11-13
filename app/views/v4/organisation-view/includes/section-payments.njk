@@ -1,0 +1,39 @@
+{# What the organisation was charged, when, and whether it has paid
+   (lib/data/payments.js). Newest first. #}
+{% set paymentLabels = { registration: "Registration", packaging: "Packaging" } %}
+{% set statusTags = {
+  paid: { text: "[Status 1]", classes: "govuk-tag--green" },
+  outstanding: { text: "[Status 2]", classes: "" },
+  overdue: { text: "[Status 3]", classes: "govuk-tag--red" }
+} %}
+{% if payments.length %}
+  {% set rows = [] %}
+  {% for p in payments %}
+    {% set _ = rows.push([
+      { text: paymentLabels[p.kind] + " " + p.label },
+      { text: p.submittedText },
+      { text: p.amountText, format: "numeric" },
+      { text: p.dueText },
+      { html: p.paidText if p.paidText else '<span class="app-empty-state">No data</span>' },
+      { html: govukTag(statusTags[p.status]) }
+    ]) %}
+  {% endfor %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "[Table caption]",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: "[Column 1]" },
+        { text: "[Column 2]" },
+        { text: "[Column 3]", format: "numeric" },
+        { text: "[Column 4]" },
+        { text: "[Column 5]" },
+        { text: "[Column 6]" }
+      ],
+      rows: rows
+    }) }}
+  </div>
+{% else %}
+  <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+{% endif %}

@@ -1,0 +1,36 @@
+{# Every packaging data submission, current and the 5 previous years, newest
+   first: January to June and July to December for a large producer, the
+   full year for a small one. #}
+{% if compareHref %}
+  {{ govukButton({ text: "[Button label]", href: compareHref + "&type=packaging", classes: "govuk-button--secondary" }) }}
+{% endif %}
+{% if packagingHistory.length %}
+  {% set rows = [] %}
+  {% for e in packagingHistory %}
+    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ packagingDownloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ e.period }}</span></a>{% endset %}
+    {% set _ = rows.push([
+      { text: e.period },
+      { text: e.date },
+      { text: "Resubmission" if e.resubmission else "First submission" },
+      { html: govukTag({ text: e.status, classes: e.statusClass }) },
+      { html: downloadHtml }
+    ]) %}
+  {% endfor %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "[Table caption]",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Submission period" },
+        { text: "Date submitted" },
+        { text: "Submission type" },
+        { text: "Submission status" },
+        { html: '<span class="govuk-visually-hidden">Download</span>' }
+      ],
+      rows: rows
+    }) }}
+  </div>
+{% else %}
+  <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+{% endif %}

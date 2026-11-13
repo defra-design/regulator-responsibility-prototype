@@ -1,0 +1,48 @@
+{# Summary: a timeline of what needs attention, oldest first. Every case still
+   being worked on (pending, queried, a resubmission) with who holds it; an
+   unassigned one can be assigned (first milestone: everyone can allocate).
+   A certificate not submitted is on it too, dated by its deadline, with no
+   holder, and an overdue payment, dated by when it was due. No unassign here, and no decisions: the name opens the case. #}
+{% set caseLabels = {
+  registration: "Registration",
+  packaging: "Packaging",
+  applications: "Approved and delegated people",
+  certificates: "Certificates and statements of compliance",
+  payments: "Payments"
+} %}
+{% set paymentLabels = { registration: "Registration", packaging: "Packaging" } %}
+
+{% if assignError %}
+  {{ govukErrorSummary({
+    titleText: "There is a problem",
+    errorList: [{ text: "[Error message]" }]
+  }) }}
+{% endif %}
+
+{% if openCases.length %}
+  {% set items = [] %}
+  {% for c in openCases %}
+    {% set titleHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ c.href }}">{{ caseLabels[c.name.section] }}</a>{% if c.name.kind %} {{ paymentLabels[c.name.kind] }}{% endif %}{% if c.name.detail %} {{ c.name.detail }}{% endif %}{% endset %}
+    {% set descHtml %}
+      <p class="govuk-body-s govuk-!-margin-bottom-1">{{ govukTag({ text: "[Status 3]", classes: "govuk-tag--red" } if c.overdue else { text: c.status, classes: c.statusClass }) }}{% if c.resubmission %} Resubmission{% endif %}</p>
+      {%- if c.overdue -%}
+        <p class="govuk-body-s govuk-!-margin-bottom-0">{{ c.amountText }}</p>
+      {%- elif c.notSubmitted -%}
+        <p class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">[Hint]</p>
+      {%- elif c.allocatedToName -%}
+        <p class="govuk-body-s govuk-!-margin-bottom-0">Assigned to {{ c.allocatedToName }}</p>
+      {%- else -%}
+        <p class="govuk-body-s govuk-!-margin-bottom-0"><span class="govuk-hint govuk-!-font-size-16">Unassigned</span>
+          <br><a class="govuk-link govuk-link--no-visited-state" href="{{ c.assignHref }}">Assign<span class="govuk-visually-hidden"> {{ caseLabels[c.name.section] }} {{ c.name.detail }}</span></a></p>
+      {%- endif -%}
+    {% endset %}
+    {% set _ = items.push({
+      label: { html: titleHtml },
+      datetime: { timestamp: c.timestamp, type: "date" },
+      html: descHtml
+    }) %}
+  {% endfor %}
+  {{ mojTimeline({ items: items, headingLevel: 3 }) }}
+{% else %}
+  <p class="govuk-body">[Body]</p>
+{% endif %}

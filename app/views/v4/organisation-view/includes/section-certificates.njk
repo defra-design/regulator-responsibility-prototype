@@ -1,0 +1,14 @@
+{# The current year's certificate or statement, then earlier years, in the
+   one previous years table every CSoC details page uses. #}
+{% from "v4/macros/coc-previous-years/macro.njk" import cocPreviousYears %}
+{% if certificate %}
+  {{ cocPreviousYears({
+    certificates: certificateRows,
+    caption: "[Table caption]",
+    orgId: certificate.orgId,
+    certificateHref: "/v3/certificates-of-compliance/main/producer-certificate",
+    isStatement: certificate.type == "compliance-scheme"
+  }) }}
+{% else %}
+  <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+{% endif %}

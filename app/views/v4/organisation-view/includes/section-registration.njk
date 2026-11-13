@@ -1,0 +1,41 @@
+{# Every registration, current and the 5 previous years, newest first, each
+   with the January to June packaging data connected to it. Every row
+   downloads the sample file: no record holds its own yet. #}
+{% if compareHref %}
+  {{ govukButton({ text: "[Button label]", href: compareHref + "&type=registration", classes: "govuk-button--secondary" }) }}
+{% endif %}
+{% if registrationHistory.length %}
+  {% set rows = [] %}
+  {% for e in registrationHistory %}
+    {% set h1Html %}{% if e.connectedH1 %}{{ e.connectedH1.period }}<br>{{ govukTag({ text: e.connectedH1.status, classes: e.connectedH1.statusClass }) }}{% else %}<span class="app-empty-state">No data</span>{% endif %}{% endset %}
+    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ registrationDownloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ e.ref }}</span></a>{% endset %}
+    {% set _ = rows.push([
+      { text: e.year },
+      { text: e.ref },
+      { text: e.date },
+      { text: "Resubmission" if e.resubmission else "First submission" },
+      { html: govukTag({ text: e.status, classes: e.statusClass }) },
+      { html: h1Html },
+      { html: downloadHtml }
+    ]) %}
+  {% endfor %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: "[Table caption]",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Relevant year" },
+        { text: "Producer registration number" },
+        { text: "Date submitted" },
+        { text: "Submission type" },
+        { text: "Submission status" },
+        { text: "[Label]" },
+        { html: '<span class="govuk-visually-hidden">Download</span>' }
+      ],
+      rows: rows
+    }) }}
+  </div>
+{% else %}
+  <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+{% endif %}

@@ -1,0 +1,46 @@
+{# ============================================================
+   The organisation view's header: a light green band, edge to edge, holding
+   the back link, the name and a compact grid of the organisation's facts,
+   label over value, four to a row. Visual and layout from the Regulator
+   Figma file (node 1:4148); fields and wording are this page's own (user,
+   13 Nov 2026). 16px text throughout to keep the band short.
+
+   Keys from manage-organisation/organisation-details.njk; missing values
+   read "No data" (user, 13 Nov 2026). Producer size applies to direct
+   producers only: a compliance scheme's reads "Not applicable" (user, 13 Nov 2026).
+   ============================================================ #}
+{% set noData = '<span class="app-empty-state">No data</span>' %}
+
+{% set addressHtml %}
+  {% if addressLines.length %}{% for line in addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}{{ noData | safe }}{% endif %}
+{% endset %}
+{% set companiesHouseHtml %}
+  {% if organisation.companyNumber %}{{ organisation.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">View on Companies House (opens in new tab)</a>{% else %}{{ noData | safe }}{% endif %}
+{% endset %}
+{# The approved person: name, email and telephone, one per line. #}
+{% set contactHtml %}
+  {% if approvedPerson %}{% for line in [approvedPerson.name, approvedPerson.email, approvedPerson.telephone] %}{% if line %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endif %}{% endfor %}{% else %}{{ noData | safe }}{% endif %}
+{% endset %}
+
+{% set facts = [
+  { key: "Organisation ID", html: organisation.orgId },
+  { key: "Organisation type", html: organisation.displayType },
+  { key: "Producer size", html: '<span class="app-empty-state">Not applicable</span>' if isScheme else (typeLabel or noData) },
+  { key: "Registered nation", html: registeredNation if registeredNation else noData },
+  { key: "Registered address", html: addressHtml },
+  { key: "Companies House number", html: companiesHouseHtml },
+  { key: "Contact", html: contactHtml }
+] %}
+
+<div class="v4-org-header">
+  {{ govukBackLink({ text: "Back", href: backHref, classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-2" }) }}
+  <h1 class="govuk-heading-l govuk-!-margin-bottom-3">{{ organisation.orgName }}</h1>
+  <dl class="v4-org-header__facts">
+    {% for fact in facts %}
+      <div>
+        <dt class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-0">{{ fact.key }}</dt>
+        <dd class="govuk-body-s govuk-!-margin-bottom-0">{{ fact.html | safe }}</dd>
+      </div>
+    {% endfor %}
+  </dl>
+</div>

@@ -13,7 +13,7 @@ var certificates = require('../data/certificates')
 
 var hash = certificates.previousYearsHash
 var MONTH_NAMES = certificates.MONTH_NAMES
-var PREVIOUS_YEARS = 3
+var PREVIOUS_YEARS = 5
 
 function displayDate (d) {
   return d.getDate() + ' ' + MONTH_NAMES[d.getMonth()] + ' ' + d.getFullYear()

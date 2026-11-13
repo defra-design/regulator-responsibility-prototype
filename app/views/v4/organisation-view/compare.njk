@@ -1,0 +1,53 @@
+{# ============================================================
+   Organisation view: choose a comparison (proof of concept). The options are
+   the shared engine's (lib/data-comparison-engine.js), labels and hints
+   included; wording otherwise from v3/caseworking/data-comparison/compare.njk.
+   One year back at a time, to keep the proof of concept simple.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Select what to compare – {{ organisation.orgName }} – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ organisation.orgName }}{% if submission %} · {{ submission.periodLabel if type == "packaging" else ("Registration " + submission.year) }}{% endif %}</span>
+    <h1 class="govuk-heading-l">Select what to compare</h1>
+
+    {% if options.length %}
+      <form method="get" action="/{{ version }}/organisation-view/results" novalidate>
+        <input type="hidden" name="id" value="{{ organisation.orgId }}">
+        <input type="hidden" name="type" value="{{ type }}">
+        <input type="hidden" name="layout" value="{{ layout }}">
+        {% set modeItems = [] %}
+        {% for o in options %}
+          {% set _ = modeItems.push({ value: o.value, text: o.label, hint: { text: o.hint }, checked: loop.first }) %}
+        {% endfor %}
+        {{ govukRadios({
+          name: "mode",
+          fieldset: {
+            legend: {
+              text: "What do you want to compare this submission against?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: modeItems
+        }) }}
+        {{ govukButton({ text: "Compare data" }) }}
+      </form>
+    {% else %}
+      <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

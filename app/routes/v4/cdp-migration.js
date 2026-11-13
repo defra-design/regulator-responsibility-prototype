@@ -1397,6 +1397,19 @@ function recordForOrganisation (orgId) {
   return match
 }
 
+// The organisation as it now stands, for the organisation view's summary:
+// its most recent submission that is not a cancellation (S12).
+// recordForOrganisation, above, keeps its first-found rule for the pages
+// that already use it.
+function currentRecordFor (orgId) {
+  var match = null
+  allSubmissions.forEach(function (record) {
+    if (record.orgId !== orgId || record.registrationStatus === 'Cancelled') return
+    if (!match || new Date(record.date) > new Date(match.date)) match = record
+  })
+  return match || recordForOrganisation(orgId)
+}
+
 function removedPersonIds (req) {
   return req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] || []
 }
@@ -1630,6 +1643,32 @@ function registerCdpMigrationRoutes (router) {
     }
   })
   csoc.register(router)
+
+  // The organisation view: everything about one organisation on one page
+  // (briefs/2026-11-12-organisation-view.md). Its rows, allocations and people
+  // are this file's, so it cannot disagree with the lists.
+  require('./organisation-view').registerOrganisationViewRoutes(router, {
+    version: version,
+    findOrganisation: findOrganisation,
+    searchOrganisations: searchOrganisations,
+    withLiveType: withLiveType,
+    addressLinesFor: addressLinesFor,
+    inRegulatorPool: inRegulatorPool,
+    peopleFor: peopleFor,
+    currentRecordFor: currentRecordFor,
+    regAllocation: regAllocation,
+    pdAllocation: pdAllocation,
+    apAllocation: apAllocation,
+    csocAlloc: csoc.alloc,
+    registrationRows: function (req) { return withStatusOverrides(allRegistrations(), req) },
+    packagingRows: function (req) { return withPackagingOverrides(loadPackagingData(), req) },
+    applicationRows: function (req) { return loadRequests(req) },
+    certificateRows: function (req) { return enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {}) },
+    regTagClasses: REGISTRATION_TAG_CLASSES,
+    pdTagClasses: PACKAGING_TAG_CLASSES,
+    registrationFileFor: function (typeLabel) { return '/public/submission-files/organisation-details/' + (ORG_DETAILS_FILES[typeLabel] || ORG_DETAILS_FILES['Large producer']) },
+    packagingFileFor: function (typeLabel) { return '/public/submission-files/packaging-data/' + (PACKAGING_EXAMPLE_FILES[typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']) }
+  })
 
   // The admin lists remember ?view=future (the allocation panel, the future
   // option) in the session. Coming in through the regulator index is the

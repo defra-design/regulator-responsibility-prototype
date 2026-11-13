@@ -2798,7 +2798,7 @@ function register (router) {
   })
 }
 
-return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems }
+return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems, alloc: alloc }
 }
 
 module.exports = { createCsocAllocation: createCsocAllocation, byKeyThenName: byKeyThenName }

@@ -1,0 +1,7 @@
+{# Notes about the organisation and a high-level timeline of its submissions
+   and their statuses, through v4's activity include. Wording for the note
+   field and lead from the user (13 Nov 2026); the include's defaults stay
+   on every other page. #}
+{% set activityLabels = { registration: "Registration", packaging: "Packaging", certificates: "Certificates and statements of compliance" } %}
+{% set wf = { hideActivityHeading: true, noteLabel: "Add note", noteLead: "Note added", idParam: "orgId" } %}
+{% include version + "/includes/allocation/activity.njk" %}

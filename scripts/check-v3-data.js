@@ -94,6 +94,16 @@ check('Certificate overall status agrees with its materials', certificates
 check('Every submission organisation is in organisations.json', [...new Set(submissions.map(s => String(s.orgId)))]
   .filter(id => !orgs.has(id)))
 
+// The organisation view shows every direct producer's size (briefs/2026-11-12-organisation-view.md).
+check('Every direct producer has a producer size', [...orgs.values()]
+  .filter(o => o.typeLabel !== 'Compliance scheme' && ['Large producer', 'Small producer'].indexOf(o.producerSize) === -1)
+  .map(o => `${o.orgId}: ${o.producerSize || 'none'}`))
+
+// A registered direct producer's size agrees with what it registered as.
+check('Producer size matches the registration', submissions
+  .filter(s => ['Large producer', 'Small producer'].indexOf(s.typeLabel) !== -1 && orgs.has(String(s.orgId)) && orgs.get(String(s.orgId)).producerSize !== s.typeLabel)
+  .map(s => `${s.orgId}: registered ${s.typeLabel}, size ${orgs.get(String(s.orgId)).producerSize}`))
+
 check('Every certificate organisation is in organisations.json', certificates
   .map(c => String(c.orgId)).filter(id => !orgs.has(id)))
 

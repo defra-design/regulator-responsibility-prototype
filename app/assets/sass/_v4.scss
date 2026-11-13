@@ -2409,3 +2409,33 @@ body:has(.v4-sticky-actions) {
     }
   }
 }
+
+// Organisation view header (briefs/2026-11-12-organisation-view.md): a light
+// green band across the full width of the window, with the organisation's
+// facts in a compact grid, label over value. Visual from the Regulator Figma
+// file, node 1:4148. Green is the caseworking context strip's (#e7f4eb).
+.v4 {
+  .v4-org-header {
+    background-color: #e7f4eb;
+    // Paints the band out to both window edges without leaving the container.
+    box-shadow: 0 0 0 100vmax #e7f4eb;
+    clip-path: inset(0 -100vmax);
+    padding: govuk-spacing(3) 0 govuk-spacing(4);
+  }
+
+  .v4-org-header__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: govuk-spacing(3) govuk-spacing(4);
+    margin: 0;
+
+    @include govuk-media-query($from: tablet) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    dd {
+      margin-left: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}

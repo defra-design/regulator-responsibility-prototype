@@ -1,0 +1,61 @@
+{# ============================================================
+   Organisation view: search results, own nation only (S13). Wording carried
+   verbatim from manage-organisation/search-results.njk, except a missing
+   Companies House number, which reads "No data" (user, 13 Nov 2026).
+
+   Inputs: results, layout, backHref
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Results – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-l">Results</h1>
+
+    {% if results.length > 0 %}
+
+      {% set tableRows = [] %}
+      {% for result in results %}
+        {% set orgLink %}
+          <a href="/{{ version }}/organisation-view/organisation?id={{ result.orgId | urlencode }}&layout={{ layout }}" class="govuk-link">{{ result.orgName }}</a><br>{{ result.displayType }}
+        {% endset %}
+        {% set tableRows = (tableRows.push([
+          { html: orgLink },
+          { text: result.orgId },
+          { html: result.companyNumber if result.companyNumber else '<span class="app-empty-state">No data</span>' }
+        ]), tableRows) %}
+      {% endfor %}
+
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        {{ govukTable({
+          caption: "[Table caption]",
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: "Organisation" },
+            { text: "Organisation ID" },
+            { text: "Companies House number" }
+          ],
+          rows: tableRows
+        }) }}
+      </div>
+
+    {% else %}
+      <p class="govuk-body">No results found.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

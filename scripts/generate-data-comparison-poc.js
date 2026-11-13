@@ -14,11 +14,12 @@
 //     app/assets/submission-files/packaging-data/sample-2025-h2.csv (aggregated by material +
 //     household/non-household, scaled per producer size).
 //
-// From that base year the script generates the previous 4 years (2022-2025),
+// From that base year the script generates the previous 5 years (2021-2025),
 // each split into H1 and H2, with small deterministic year-on-year drift — plus
 // PLANTED anomalies on the hero producer 123456 (VALPAK LIMITED, the single
-// producer view worked example) and a milder one on a second
-// producer, so the comparison checks have real issues to surface.
+// producer view worked example), a milder one on a second producer, and on
+// 000114 (Betapack Limited, the v4 organisation view example), so the
+// comparison checks have real issues to surface.
 //
 // Deterministic: a seeded PRNG (mulberry32) makes the committed JSON stable.
 // Re-run with: node scripts/generate-data-comparison-poc.js
@@ -35,6 +36,9 @@ const OUT = path.join(ROOT, 'app', 'data', 'data-comparison-poc.json');
 
 const HERO_ORG_ID = '123456';      // dramatic anomalies (single producer view worked example)
 const SECONDARY_INDEX = 2;          // a second producer with a milder, single flag
+// Covered even though their typeLabel is not a producer type below (v4
+// organisation view example, brief 2026-11-12-organisation-view S24).
+const EXTRA_ORG_IDS = ['000114'];
 
 // ---------------------------------------------------------------------------
 // Seeded PRNG so output is reproducible.
@@ -96,7 +100,7 @@ function readProducers () {
   const PRODUCER_TYPES = ['Compliance scheme', 'Large producer', 'Small producer'];
   const byOrg = {};
   all.forEach(function (s) {
-    if (PRODUCER_TYPES.indexOf(s.typeLabel) === -1) { return; }
+    if (PRODUCER_TYPES.indexOf(s.typeLabel) === -1 && EXTRA_ORG_IDS.indexOf(s.orgId) === -1) { return; }
     if (byOrg[s.orgId]) { return; }
     byOrg[s.orgId] = {
       orgId: s.orgId,
@@ -126,6 +130,10 @@ function readProducers () {
       .filter(function (id) { return byOrg[id]; });
     if (covered.length) list = covered.map(function (id) { return byOrg[id]; });
   }
+  // Appended after the covered list so the seeded positions above do not move.
+  EXTRA_ORG_IDS.forEach(function (id) {
+    if (byOrg[id] && list.indexOf(byOrg[id]) === -1) list.push(byOrg[id]);
+  });
   return list;
 }
 
@@ -133,6 +141,9 @@ function readProducers () {
 // Helpers
 // ---------------------------------------------------------------------------
 const YEARS = ['2022', '2023', '2024', '2025'];
+// 2021 was added later with its own seed (earlyRng in buildProducer), so the
+// 2022-2025 figures and references stay as they were.
+const EARLY_YEAR = '2021';
 const PERIODS = [
   { period: 'H1', label: 'January to June', due: '01 Oct' },
   { period: 'H2', label: 'July to December', due: '01 Apr' }
@@ -156,6 +167,8 @@ function buildProducer (org, base, index) {
   const rng = mulberry32(hashSeed(org.orgId));
   const isHero = org.orgId === HERO_ORG_ID;
   const isSecondary = index === SECONDARY_INDEX;
+  const isOrgView = EXTRA_ORG_IDS.indexOf(org.orgId) !== -1;
+  const earlyRng = mulberry32(hashSeed(org.orgId + '-' + EARLY_YEAR));
 
   const typeFactor = TYPE_FACTOR[org.typeLabel] || 1;
   const sizeFactor = typeFactor * (0.7 + rng() * 0.6);
@@ -163,7 +176,7 @@ function buildProducer (org, base, index) {
   // Whether this producer's latest packaging submission is still awaiting review.
   // Hero always is; ~35% of the rest, decided by an orgId hash so it does not
   // disturb the rng stream that drives the figures.
-  const pendingReview = isHero || (hashSeed(org.orgId + '-pending') % 100 < 35);
+  const pendingReview = isHero || isOrgView || (hashSeed(org.orgId + '-pending') % 100 < 35);
 
   const matKeys = Object.keys(base).filter(function (k) { return base[k] > 0; });
   const baseVector = {};
@@ -171,18 +184,20 @@ function buildProducer (org, base, index) {
 
   // ---- PACKAGING SUBMISSIONS ----
   const packaging = [];
-  YEARS.forEach(function (year, yi) {
+  function addPackagingYear (year, yi, r) {
     const yearTrend = 1 + (yi - 3) * 0.04;
     PERIODS.forEach(function (p) {
       const periodMul = p.period === 'H1' ? 0.46 : 0.54;
       const rows = matKeys.map(function (k) {
         const parts = k.split('|');
-        const tonnage = Math.max(0, Math.round((drift(rng, baseVector[k] * yearTrend, 8) * periodMul) / 5) * 5);
+        const tonnage = Math.max(0, Math.round((drift(r, baseVector[k] * yearTrend, 8) * periodMul) / 5) * 5);
         return { material: parts[0], packagingType: parts[1], tonnage: tonnage };
       });
       packaging.push({ year: year, period: p.period, periodLabel: p.label + ' ' + year, rows: rows });
     });
-  });
+  }
+  addPackagingYear(EARLY_YEAR, -1, earlyRng);
+  YEARS.forEach(function (year, yi) { addPackagingYear(year, yi, rng); });
 
   // ---- PLANTED ANOMALIES (2025 H2) ----
   const cur = packaging.find(function (s) { return s.year === '2025' && s.period === 'H2'; });
@@ -197,6 +212,12 @@ function buildProducer (org, base, index) {
   } else if (isSecondary) {
     const ranked = cur.rows.slice().sort(function (a, b) { return b.tonnage - a.tonnage; });
     if (ranked[1]) { ranked[1].tonnage = Math.round(ranked[1].tonnage * 1.28 / 5) * 5; }   // single amber jump ~+28%
+  } else if (isOrgView) {
+    // 2025 H2 against 2024 H2 and against 2025 H1: the largest material drops
+    // ~60% (red), the third largest rises ~30% (amber).
+    const ranked = cur.rows.slice().sort(function (a, b) { return b.tonnage - a.tonnage; });
+    if (ranked[0]) { ranked[0].tonnage = Math.round(ranked[0].tonnage * 0.4 / 5) * 5; }
+    if (ranked[2]) { ranked[2].tonnage = Math.round(ranked[2].tonnage * 1.3 / 5) * 5; }
   }
 
   // ---- RESUBMISSION on the hero's 2025 H2 packaging ----
@@ -211,7 +232,7 @@ function buildProducer (org, base, index) {
 
   // ---- Submission metadata ----
   packaging.forEach(function (s) {
-    s.ref = refNum(rng, 'P', s.year);
+    s.ref = refNum(s.year === EARLY_YEAR ? earlyRng : rng, 'P', s.year);
     s.totalTonnage = s.rows.reduce(function (a, r) { return a + r.tonnage; }, 0);
     s.submittedDate = (s.period === 'H1' ? '24 Sep ' : '28 Mar ') + (s.period === 'H1' ? s.year : (parseInt(s.year, 10) + 1));
     s.dueDate = PERIODS.find(function (p) { return p.period === s.period; }).due + ' ' + (s.period === 'H1' ? s.year : (parseInt(s.year, 10) + 1));
@@ -223,12 +244,12 @@ function buildProducer (org, base, index) {
   // ---- REGISTRATION SUBMISSIONS (annual) ----
   const baseTurnover = Math.round((18000000 * sizeFactor) / 100000) * 100000;
   const baseDeclaredTonnage = Math.round(matKeys.reduce(function (a, k) { return a + baseVector[k]; }, 0) / 10) * 10;
-  const registration = YEARS.map(function (year, yi) {
+  function registrationYear (year, yi, r) {
     const yearTrend = 1 + (yi - 3) * 0.05;
-    const turnover = Math.round(drift(rng, baseTurnover * yearTrend, 6) / 100000) * 100000;
+    const turnover = Math.round(drift(r, baseTurnover * yearTrend, 6) / 100000) * 100000;
     const declaredTonnage = Math.round((baseDeclaredTonnage * yearTrend) / 10) * 10;
     return {
-      ref: refNum(rng, 'R', year),
+      ref: refNum(r, 'R', year),
       year: year,
       submittedDate: '12 Mar ' + year,
       status: 'Accepted',
@@ -238,14 +259,16 @@ function buildProducer (org, base, index) {
         'Registration type': { value: org.typeLabel === 'Compliance scheme' ? 'Compliance scheme' : 'Individual producer', unit: null },
         'Organisation size': { value: sizeLabel, unit: null },
         'Sells under own brand': { value: 'Yes', unit: null },
-        'Packer / filler': { value: rng() > 0.5 ? 'Yes' : 'No', unit: null },
-        'Importer': { value: rng() > 0.5 ? 'Yes' : 'No', unit: null },
-        'Distributor / seller': { value: rng() > 0.4 ? 'Yes' : 'No', unit: null },
-        'Online marketplace': { value: rng() > 0.7 ? 'Yes' : 'No', unit: null }
+        'Packer / filler': { value: r() > 0.5 ? 'Yes' : 'No', unit: null },
+        'Importer': { value: r() > 0.5 ? 'Yes' : 'No', unit: null },
+        'Distributor / seller': { value: r() > 0.4 ? 'Yes' : 'No', unit: null },
+        'Online marketplace': { value: r() > 0.7 ? 'Yes' : 'No', unit: null }
       },
       resubmission: null
     };
-  });
+  }
+  const registration = YEARS.map(function (year, yi) { return registrationYear(year, yi, rng); });
+  registration.unshift(registrationYear(EARLY_YEAR, -1, earlyRng));
 
   if (isHero) {
     const cur2025 = registration.find(function (r) { return r.year === '2025'; });

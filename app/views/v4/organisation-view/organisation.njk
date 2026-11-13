@@ -1,0 +1,69 @@
+{# ============================================================
+   Organisation view: one organisation, everything about it.
+   Brief: briefs/2026-11-12-organisation-view.md.
+
+   Three layouts of the same page, for the team to try (user, 12 and 13 Nov 2026):
+     layout=sub   MoJ sub-navigation under the summary
+     layout=side  MoJ side navigation beside the section
+     layout=cards a card per area under the summary; each opens its section
+   Both render one section at a time, from the same includes, chosen by
+   ?section=. Open submissions is the default.
+
+   No decisions here: each open submission links to its own details page.
+   Wording: reused verbatim where the brief's Content table names a source,
+   otherwise a [Placeholder].
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% set sectionLabels = {
+  open: "Summary",
+  users: "People on account",
+  registration: "Registration",
+  packaging: "Packaging",
+  certificates: "Certificates and statements of compliance",
+  payments: "Payments",
+  notes: "Case notes"
+} %}
+{% set sectionLabel = sectionLabels[section] %}
+{% set navItems = [] %}
+{% for key in ["open", "users", "registration", "packaging", "certificates", "payments", "notes"] %}
+  {% set _ = navItems.push({ text: sectionLabels[key], href: pageBase + "&section=" + key, active: key == section }) %}
+{% endfor %}
+
+{% block pageTitle %}
+  {% if sectionLabel %}{{ sectionLabel }} – {% endif %}{{ organisation.orgName }} – pEPR: Regulators' Service – GOV.UK
+{% endblock %}
+
+{# The back link sits in the header band, so nothing renders before it, and
+   main loses its top padding so the band meets the phase banner. #}
+{% set mainClasses = "govuk-!-padding-top-0" %}
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+  {% include version + "/organisation-view/includes/header.njk" %}
+
+  {% if layout == "cards" %}
+    {# One card per area, each opening its section: fewer things on one
+       page, one more click (user, 13 Nov 2026). #}
+    <div class="govuk-!-margin-top-6">
+      {% if section == "overview" %}
+        {% include version + "/organisation-view/includes/cards.njk" %}
+      {% else %}
+        {% include version + "/organisation-view/includes/section.njk" %}
+      {% endif %}
+    </div>
+  {% elif layout == "side" %}
+    <div class="govuk-grid-row govuk-!-margin-top-6">
+      <div class="govuk-grid-column-one-quarter">
+        {{ mojSideNavigation({ items: navItems }) }}
+      </div>
+      <div class="govuk-grid-column-three-quarters">
+        {% include version + "/organisation-view/includes/section.njk" %}
+      </div>
+    </div>
+  {% else %}
+    {{ mojSubNavigation({ classes: "govuk-!-margin-top-6 govuk-!-margin-bottom-6", items: navItems }) }}
+    {% include version + "/organisation-view/includes/section.njk" %}
+  {% endif %}
+{% endblock %}
