@@ -98,7 +98,7 @@
             <span class="govuk-caption-xl">Certificates of compliance &middot; Allocation</span>
             <h1 class="govuk-heading-xl">Allocation: roles and requirements</h1>
 
-            <p class="govuk-body-l">In the first release everyone has the team lead role (the admin user in the prototype). 19 of 20 agreed requirements are met; TL-03 is partly met.</p>
+            <p class="govuk-body-l">The requirements now have a single role, as the first release does (the admin user in the prototype). Across the four sections, 12 of 14 are met everywhere; CA-03 and CA-14 are not met in every section.</p>
 
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
@@ -106,12 +106,101 @@
             <span id="coverage"></span>
             <h2 class="govuk-heading-l" id="requirements">Functional requirements</h2>
 
-            <p class="govuk-body">Received 11 November 2026, verbatim from Business Analysis:</p>
-            <p class="govuk-body">The case allocation requirements below incorporate pEPR Team Leader, Caseworker, Devolved Regulator, and DEFRA needs. They are intended to capture and agree the overall scope before detailed development work begins. Once agreed, each requirement will be broken down into detailed user stories. Some rows may split into multiple stories. This is a living document, and as stories are written and refined, this document will be updated to reflect any changes in scope.</p>
+            <p class="govuk-body">Received 13 November 2026, verbatim from Business Analysis:</p>
+            <p class="govuk-body">The case allocation requirements are intended to capture and agree the overall scope before detailed development work begins. Once agreed, each requirement will be broken down into detailed user stories. Some rows may split into multiple stories. This is a living document, and as stories are written and refined, this document will be updated to reflect any changes in scope.</p>
 
             <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Agreed business requirements</caption>
+              <caption class="govuk-table__caption govuk-table__caption--s">Agreed business requirements, with status in the first release by section</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Area</th>
+                  <th scope="col" class="govuk-table__header">Capability</th>
+                  <th scope="col" class="govuk-table__header">Single role</th>
+                  <th scope="col" class="govuk-table__header">Registration</th>
+                  <th scope="col" class="govuk-table__header">Packaging data</th>
+                  <th scope="col" class="govuk-table__header">Approved people</th>
+                  <th scope="col" class="govuk-table__header">Certificates</th>
+                  <th scope="col" class="govuk-table__header">Where in the prototype</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-01</th><td class="govuk-table__cell">Viewing</td><td class="govuk-table__cell">View a list of all cases, assigned and unassigned, with new cases identified</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Unassigned, Assigned to me, Assigned to team and Completed tabs. Unassigned is the new work (decided 6 July 2026). Registration and packaging data also show First submission or Re-submission; certificates have no re-submission marker</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-02</th><td class="govuk-table__cell">Viewing</td><td class="govuk-table__cell">View the details of a case</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Each section&rsquo;s details page. Approved people use the organisation page</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-03</th><td class="govuk-table__cell">Viewing</td><td class="govuk-table__cell">View the submission history of a case</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Registration: Submission history covers the original and its re-submissions. Packaging data: only the current submission. Approved people: no history, only who accepted or rejected and when. Certificates: activity timeline and Previous years</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-04</th><td class="govuk-table__cell">Viewing</td><td class="govuk-table__cell">View current case allocations by user</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Assigned to team, sortable by Assigned to. No count by person except Workload on bulk assign; Team workload is only the future view (<code>?view=future</code>)</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-05</th><td class="govuk-table__cell">Viewing</td><td class="govuk-table__cell">View cases that have been assigned to me</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Assigned to me</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-06</th><td class="govuk-table__cell">Assigning</td><td class="govuk-table__cell">Assign a case to myself</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Assign to me on Unassigned</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-07</th><td class="govuk-table__cell">Assigning</td><td class="govuk-table__cell">Assign a case to another user</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Assign on Unassigned, then give that person a count on the bulk assign screen. There is no person picker</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-08</th><td class="govuk-table__cell">Assigning</td><td class="govuk-table__cell">Assign multiple cases to one user </td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Select rows, then Assign</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-09</th><td class="govuk-table__cell">Assigning</td><td class="govuk-table__cell">Assign multiple cases to multiple team members</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Bulk assign: how many of the selection each person gets</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-10</th><td class="govuk-table__cell">Unassigning</td><td class="govuk-table__cell">Unassign a case from myself</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Unassign on Assigned to me</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-11</th><td class="govuk-table__cell">Unassigning</td><td class="govuk-table__cell">Unassign a case from another user</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Unassign on Assigned to team</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-12</th><td class="govuk-table__cell">Decisions</td><td class="govuk-table__cell">Make a decision on a case assigned to me</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Registration: grant, query, refuse, cancel. Packaging data: accept, query, reject. Approved people: accept, reject. Certificates: accept, cancel</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-13</th><td class="govuk-table__cell">Decisions</td><td class="govuk-table__cell">Make a decision on any case, whether unassigned or assigned to someone else</td><td class="govuk-table__cell">&#9989;</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Decision buttons show on every case. Deciding does not change who holds it; Completed shows who decided</td></tr>
+                <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">CA-14</th><td class="govuk-table__cell">Audit</td><td class="govuk-table__cell">Every assignment, unassignment and decision is recorded with the date and time, the user, their role and their regulator, so case allocation activity can be reported on across EA, NRW, SEPA and NIEA</td><td class="govuk-table__cell">System</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Partial</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">Certificates record each assignment, unassignment and decision with date, time and name. Registration, packaging data and approved people record decisions only: assign and unassign are not recorded. Regulator is implicit (a user only sees their own regulator&rsquo;s cases) and role is implicit (one role). Download report gives the decisions</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="govuk-body">Status is for the first release of v4, where everyone has one role (the admin user in the prototype). Reviewed 13 November 2026 against the code of each section&rsquo;s admin user list and details page, not by clicking through.</p>
+
+            <h3 class="govuk-heading-m" id="open-questions">Notes and open questions</h3>
+
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Open questions</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Question</th>
+                  <th scope="col" class="govuk-table__header">Answer</th>
+                  <th scope="col" class="govuk-table__header">In the prototype</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">If a cancelled case is resubmitted it goes back into the Unassigned pool as it is a new submission. Should the previous cancelled submission remain in the caseworker&rsquo;s &lsquo;Completed&rsquo; list?</td><td class="govuk-table__cell">Yes</td><td class="govuk-table__cell">Certificates: met. Cancelling releases the allocation, the cancelled certificate stays in Completed, and a re-submission is allocated from Unassigned (decided 2 November 2026; the data has no example). Registration and packaging data: not met. Allocation is by producer, so a re-submission goes to whoever holds the producer, and arrives in Unassigned only if nobody does</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Can basic users only search their assigned cases - or can they search all submissions? </td><td class="govuk-table__cell">Only assigned cases</td><td class="govuk-table__cell">Met for the basic user in every section (their own and decided cases). The requirements now have a single role, so in the first release everyone searches all cases</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="gaps-first-release">Gaps in the first release</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>CA-03</strong> &mdash; Approved people have no submission history. Packaging data history shows only the current submission, not the queried one before it.</li>
+              <li><strong>CA-14</strong> &mdash; Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.</li>
+              <li><strong>Open question 1</strong> &mdash; Registration and packaging data re-submissions follow the producer&rsquo;s holder instead of going to Unassigned.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">In the prototype but not in the requirements</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The Completed tab: last 12 months on registration, packaging data and approved people, one relevant year on certificates. Open question 1 assumes it exists.</li>
+              <li>Case notes on registration, packaging data and certificates.</li>
+              <li>Allocation by producer on registration: assigning one submission moves the producer&rsquo;s others and its January to June packaging data.</li>
+              <li>A queried case stays with whoever holds it.</li>
+              <li>No reassign: a held case must be unassigned before it is assigned again.</li>
+              <li>Workload per person on the bulk assign screen, and a warning when someone took cases meanwhile.</li>
+              <li>Search shows who holds a case (not on approved people).</li>
+              <li>Download report on registration, packaging data and certificates.</li>
+              <li>Allocation only within the regulator&rsquo;s own nation. Approved people can transfer an organisation to another regulator.</li>
+              <li>Work tabs open oldest first; Completed newest first.</li>
+              <li>A second role: Team workload (<code>?view=future</code>) and the basic user, who cannot assign. The requirements now have a single role.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Changes from earlier decisions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The team lead and caseworker split is gone: every requirement is for a single role, which matches the first release.</li>
+              <li>CA-13 lets anyone decide any case. The 11 November note that a caseworker must assign a case to themselves before deciding it is gone.</li>
+              <li>The question on queried cases is no longer on the Business Analysis list. In the prototype a queried case stays with whoever holds it.</li>
+              <li>CA-04 drops &ldquo;so they can ensure an even workload&rdquo;, the reason TL-03 was partly met.</li>
+            </ul>
+
+            <details class="govuk-details">
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Requirements agreed 11 November 2026, replaced 13 November 2026</span></summary>
+              <div class="govuk-details__text">
+            <p class="govuk-body">The audits of 11 and 12 November cite these IDs. Status was for certificates only.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">Agreed business requirements, 11 November 2026</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">ID</th>
@@ -145,46 +234,8 @@
               </tbody>
             </table>
             </div>
-            <p class="govuk-body">Status is for the first release of v4 certificates and statements of compliance, where everyone has the team lead role (the admin user in the prototype). Reviewed 11 November 2026 on <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?tab=pending">the admin user&rsquo;s list</a>: 19 of 20 met, 1 partly met.</p>
-
-            <h3 class="govuk-heading-m" id="open-questions">Notes and open questions</h3>
-            <p class="govuk-body">&lsquo;Caseworker&rsquo; means the Basic User role in the roles table.</p>
-            <p class="govuk-body">A caseworker must assign an unassigned case to themselves before making a decision on it (CW-09, CWe-10).</p>
-
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--s">Open questions</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Question</th>
-                  <th scope="col" class="govuk-table__header">Status</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If a cancelled case is resubmitted it goes back into the Unassigned pool as it is a new submission. The previous cancelled submission will remain in the caseworker&rsquo;s &lsquo;Completed&rsquo; list</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">CONFIRMED</strong></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Basic users can they only search their assigned cases - or can they search all submissions? Only assigned cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">CONFIRMED</strong></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Queried cases: when a case is queried and waiting for the producer to respond, does it stay assigned to the same user?</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">OPEN</strong></td></tr>
-              </tbody>
-            </table>
-            </div>
-            <ul class="govuk-list">
-              <li><strong>CONFIRMED</strong> Agreed by business/design</li>
-              <li><strong>PROPOSED</strong> Suggested based on CSoC conventions, pending ratification</li>
-              <li><strong>OPEN</strong> No answer yet, needs business or design decision</li>
-            </ul>
-
-
-            <h3 class="govuk-heading-m" id="gaps-first-release">Gaps in the first release</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>TL-03</strong> &mdash; Assigned to team shows who holds what, but there is no count by person, so evening out workload means scrolling and counting. Team workload is only the future view (<code>?view=future</code>).</li>
-            </ul>
-
-            <h3 class="govuk-heading-m">Changes from earlier decisions</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>CW-03 to CW-06 and the note on deciding only apply once a caseworker role exists. They undo the future-release decisions that a caseworker never allocates (3 November 2026) and can decide any case by its address (21 October 2026).</li>
-              <li>The note cites &ldquo;CW-09, CWe-10&rdquo;. CW-09 is the DEFRA audit row and there is no CWe-10: check with Business Analysis.</li>
-              <li>Dropped from the 6 July set: case notes, completed cases shown separately, DR-01, and DF-01 and DF-02 (now CW-09). The prototype still has case notes.</li>
-            </ul>
+              </div>
+            </details>
 
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Requirements agreed 6 July 2026, replaced 11 November 2026</span></summary>
@@ -251,7 +302,7 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">First release</strong></td><td class="govuk-table__cell">Team lead for everyone, in every nation</td><td class="govuk-table__cell">Anyone assigns, assigns to themselves, bulk assigns or unassigns. Small devolved teams may not allocate at all</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Future release</strong></td><td class="govuk-table__cell">Team lead and caseworker</td><td class="govuk-table__cell">Team lead allocates, with Team workload. What a caseworker can do follows CW-01 to CW-08</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Future release</strong></td><td class="govuk-table__cell">Team lead and caseworker</td><td class="govuk-table__cell">Team lead allocates, with Team workload. The 13 November requirements have a single role only</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td><td class="govuk-table__cell">Environment Agency</td><td class="govuk-table__cell">By geographical area</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Exploration</strong></td><td class="govuk-table__cell">Devolved nations</td><td class="govuk-table__cell">By producer, for the whole year across every process</td></tr>
               </tbody>
@@ -277,16 +328,16 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-01, CW-03 View all cases, assigned and unassigned</td><td class="govuk-table__cell">CWM-16</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-02, CW-02 View the details of a case</td><td class="govuk-table__cell">CWM-05</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-03, CW-04 View allocations by user</td><td class="govuk-table__cell">CWM-15, CWM-17</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-04, TL-09, CW-05 Assign a case, or assign it to themselves</td><td class="govuk-table__cell">CWM-04</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-05, TL-07 Assign multiple cases in one action</td><td class="govuk-table__cell">CWM-07</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-06, CW-06 Unassign a case</td><td class="govuk-table__cell">CWM-08</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-08, CW-01 View cases assigned to them</td><td class="govuk-table__cell">CWM-21</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-11, CW-08 Make a decision on a case</td><td class="govuk-table__cell">CWM-25</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">CW-09 Record every assignment, unassignment and decision</td><td class="govuk-table__cell">CWM-24</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">TL-10, CW-07 View the submission history</td><td class="govuk-table__cell">&mdash;</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-01 View all cases, assigned and unassigned</td><td class="govuk-table__cell">CWM-16</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-02 View the details of a case</td><td class="govuk-table__cell">CWM-05</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-03 View the submission history</td><td class="govuk-table__cell">&mdash;</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-04 View allocations by user</td><td class="govuk-table__cell">CWM-15, CWM-17</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-05 View cases assigned to me</td><td class="govuk-table__cell">CWM-21</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-06, CA-07 Assign a case to myself or another user</td><td class="govuk-table__cell">CWM-04</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-08, CA-09 Assign multiple cases</td><td class="govuk-table__cell">CWM-07</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-10, CA-11 Unassign a case</td><td class="govuk-table__cell">CWM-08</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-12, CA-13 Make a decision on a case</td><td class="govuk-table__cell">CWM-25</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">CA-14 Record every assignment, unassignment and decision</td><td class="govuk-table__cell">CWM-24</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Search (covered by the CSoC MVP)</td><td class="govuk-table__cell">CWM-02</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Sortable case lists (within the list views)</td><td class="govuk-table__cell">CWM-12</td></tr>
               </tbody>
