@@ -1,6 +1,6 @@
 {#
   Historical submissions on the registration and packaging data details pages,
-  in its own "Previous submissions" section, always shown: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
+  in a "Previous submissions" details, closed by default: one list, most recent submission first. Each row has a Download and no link to a page. shortcut: every row
   downloads the one sample file (downloadHref), as no record holds its own;
   give rows an href once the data has per-submission files.
 
@@ -15,6 +15,7 @@
 #}
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
 
 {# Hidden by default on both pages (4 Nov 2026), shown by the feature flag the
    callers pass in. Documented in cdp-across-journeys/requirements/v4-previous-submissions-build-guide. #}
@@ -61,9 +62,12 @@
   {% endif %}
 {% endset %}
 
-{# A section as on certificate details: break, h2, content. #}
+{# Closed by default to keep the page compact (user, 13 Nov 2026): one
+   details, its summary the section's old heading. #}
 <hr class="govuk-section-break govuk-section-break--l">
 
-<h2 class="govuk-heading-m">Previous submissions</h2>
-{{ historyHtml | safe }}
+{{ govukDetails({
+  summaryText: "Previous submissions",
+  html: historyHtml
+}) }}
 {% endif %}
