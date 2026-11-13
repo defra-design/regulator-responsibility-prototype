@@ -1,16 +1,18 @@
 {
   "title": "Allocation user flows: CSoC",
-  "description": "First release of allocation on the v4 certificates and statements of compliance list: assigning from the list, assigning to yourself, unassigning, searching, and basic users working their own cases.",
+  "description": "First release of allocation on the v4 certificates and statements of compliance list: assigning from the list, assigning to yourself, unassigning and searching. Basic users working their own cases are a future release.",
   "topic": "certificates-of-compliance",
   "slug": "allocation-user-flows-csoc",
-  "changes": ["certificates-list-work-items-only"],
-  "date": "2026-11-02",
+  "changes": [
+    "certificates-list-work-items-only"
+  ],
+  "date": "2026-11-13",
   "tileWidth": 550,
   "scenarios": [
     {
       "group": "Admin user",
-      "name": "Assign submissions to basic users",
-      "description": "Select rows on Unassigned, set how many each basic user gets, check and confirm (TL-06, TL-07, TL-09).",
+      "name": "Assign submissions to people in the team",
+      "description": "Select rows on Unassigned, set how many each person gets, check and confirm (CA-07, CA-08, CA-09).",
       "steps": [
         {
           "id": "a-list",
@@ -39,7 +41,7 @@
         {
           "id": "a-counts",
           "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
-          "label": "Set how many each basic user gets",
+          "label": "Set how many each person gets",
           "setup": [
             {
               "fill": [
@@ -85,7 +87,7 @@
     {
       "group": "Admin user",
       "name": "Change the numbers before confirming",
-      "description": "Go back from the review to change how many each basic user gets.",
+      "description": "Go back from the review to change how many each person gets.",
       "steps": [
         {
           "id": "c-list",
@@ -111,7 +113,7 @@
         {
           "id": "c-counts",
           "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
-          "label": "Set how many each basic user gets",
+          "label": "Set how many each person gets",
           "setup": [
             {
               "fill": [
@@ -150,7 +152,7 @@
     {
       "group": "Admin user",
       "name": "Assign a submission to yourself",
-      "description": "Assign a submission from Unassigned to yourself (TL-12).",
+      "description": "Assign a submission from Unassigned to yourself (CA-06).",
       "steps": [
         {
           "id": "s-list",
@@ -181,7 +183,7 @@
     {
       "group": "Admin user",
       "name": "Unassign a submission",
-      "description": "Return a submission held by a basic user to Unassigned. On Assigned to team, Unassign is the only action (TL-08).",
+      "description": "Return a submission someone holds to Unassigned. On Assigned to team, Unassign is the only action (CA-11).",
       "steps": [
         {
           "id": "u-list",
@@ -238,7 +240,7 @@
     {
       "group": "Admin user",
       "name": "Find a submission",
-      "description": "Search by organisation name, then open the result. Search shows who holds each submission but has no assign actions (TL-03).",
+      "description": "Search by organisation name, then open the result. Search shows who holds each submission but has no assign actions (CA-02).",
       "steps": [
         {
           "id": "f-list",
@@ -282,13 +284,13 @@
       ]
     },
     {
-      "group": "Basic user",
+      "group": "Basic user (future release)",
       "name": "Work an assigned submission",
-      "description": "Open a submission from To action and add a case note (CW-01, CW-02, CW-04).",
+      "description": "Future release. Open a submission from To action and add a case note (CA-05, CA-02). Case notes show only with the Submission history feature flag on.",
       "steps": [
         {
           "id": "w-list",
-          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
+          "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&a21-submission-history=on",
           "label": "To action",
           "next": [
             {
@@ -327,9 +329,9 @@
       ]
     },
     {
-      "group": "Basic user",
+      "group": "Basic user (future release)",
       "name": "Cancel a certificate",
-      "description": "Cancel a certificate from To action. It moves to Completed under the basic user's name (CW-01, CW-03).",
+      "description": "Future release. Cancel a certificate from To action. It moves to Completed (CA-05, CA-12).",
       "steps": [
         {
           "id": "x-list",

@@ -831,8 +831,8 @@ const DOCS_SECTIONS = [
     // Docs no group names are listed after the groups, with no heading.
     groups: [
       { title: 'Milestone 1', prefix: 'M1', docs: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'csoc-states', 'csoc-scenarios', 'csoc-scenarios-and-gaps', 'mvp-screen-sitemap', 'current-year-history', 'atos_ur_doc', 'COC_TRACKER_TEMPLATE'] },
-      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'allocation-build-readiness-csoc', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
-      { title: 'Milestone 3 - Lead and caseworker roles', prefix: 'M3', docs: ['allocation-design-options-admin-user-panel', 'case-notes-timeline-design-options', { doc: 'allocation-roles-and-requirements', hash: 'releases' }, { doc: 'allocation-sitemap-csoc', hash: 'basic-user' }, { doc: 'allocation-user-flows-csoc', hash: 'group-basic-user' }] }
+      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
+      { title: 'Milestone 3 - Lead and caseworker roles', prefix: 'M3', docs: ['allocation-design-options-admin-user-panel', 'case-notes-timeline-design-options', { doc: 'allocation-roles-and-requirements', hash: 'releases' }, { doc: 'allocation-sitemap-csoc', hash: 'basic-user' }, { doc: 'allocation-user-flows-csoc', hash: 'group-basic-user-future-release' }] }
     ]
   },
   {

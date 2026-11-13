@@ -1,6 +1,6 @@
 {
   "title": "Allocation sitemap: CSoC",
-  "description": "Every page and state the admin user and the basic user reach when allocating and working certificates and statements of compliance, first release.",
+  "description": "Every page and state on the v4 certificates and statements of compliance list in the first release, where everyone has the same role, plus the basic user's pages for a future release.",
   "slug": "allocation-sitemap-csoc",
   "changes": [
     "certificates-list-work-items-only"
@@ -17,7 +17,7 @@
     "decision": "Question or check"
   },
   "topic": "certificates-of-compliance",
-  "date": "2026-11-02",
+  "date": "2026-11-13",
   "views": [
     {
       "id": "diagram",
@@ -39,14 +39,14 @@
       "id": "admin-user",
       "heading": "Admin user",
       "title": "Admin user allocation: sitemap",
-      "intro": "{pageCount} pages and states the admin user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.",
+      "intro": "{pageCount} pages and states on the v4 certificates list in the first release (13 November 2026), where everyone has the same role. Select a page to open it in the prototype.",
       "mapLabel": "Sitemap of the admin user allocation pages on the v4 certificates list",
       "hub": {
         "id": "list",
         "title": "Unassigned",
         "sub": "Direct producers",
         "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=unassigned",
-        "shot": "Admin user|Assign submissions to basic users|a-list"
+        "shot": "Admin user|Assign submissions to people in the team|a-list"
       },
       "bands": [
         {
@@ -79,7 +79,7 @@
               "col": 2,
               "row": 0,
               "title": "Completed",
-              "sub": "Read-only",
+              "sub": "Read-only, with Actioned by",
               "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&view=first-release&tab=completed",
               "shot": "Admin|Completed|completed"
             },
@@ -105,9 +105,9 @@
               "type": "page",
               "col": 0,
               "row": 0,
-              "title": "Set how many each basic user gets",
+              "title": "Set how many each person gets",
               "sub": "Bulk assign, step 1",
-              "shot": "Admin user|Assign submissions to basic users|a-counts"
+              "shot": "Admin user|Assign submissions to people in the team|a-counts"
             },
             {
               "id": "review",
@@ -116,7 +116,7 @@
               "row": 0,
               "title": "Check the split",
               "sub": "Bulk assign, step 2",
-              "shot": "Admin user|Assign submissions to basic users|a-review"
+              "shot": "Admin user|Assign submissions to people in the team|a-review"
             },
             {
               "id": "assigned",
@@ -125,7 +125,7 @@
               "row": 0,
               "title": "Assigned to team",
               "sub": "Banner: submissions assigned",
-              "shot": "Admin user|Assign submissions to basic users|a-done"
+              "shot": "Admin user|Assign submissions to people in the team|a-done"
             },
             {
               "id": "counts-err",
@@ -272,16 +272,16 @@
     },
     {
       "id": "basic-user",
-      "heading": "Basic user",
-      "title": "Basic user allocation: sitemap",
-      "intro": "{pageCount} pages and states the basic user reaches on the v4 certificates list, first release (2 November 2026). Select a page to open it in the prototype.",
+      "heading": "Basic user (future release)",
+      "title": "Basic user allocation: sitemap, future release",
+      "intro": "{pageCount} pages and states a basic user would reach in a future release, when team lead and caseworker roles are split. Not in the first release. Select a page to open it in the prototype.",
       "mapLabel": "Sitemap of the basic user allocation pages on the v4 certificates list",
       "hub": {
         "id": "list",
         "title": "To action",
         "sub": "Their own work only",
         "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
-        "shot": "Basic user|Work an assigned submission|w-list"
+        "shot": "Basic user (future release)|Work an assigned submission|w-list"
       },
       "bands": [
         {
@@ -322,7 +322,7 @@
               "row": 0,
               "title": "Submission details",
               "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
-              "shot": "Basic user|Work an assigned submission|w-details"
+              "shot": "Basic user (future release)|Work an assigned submission|w-details"
             },
             {
               "id": "noted",
@@ -330,7 +330,7 @@
               "col": 1,
               "row": 0,
               "title": "Case note added",
-              "shot": "Basic user|Work an assigned submission|w-noted"
+              "shot": "Basic user (future release)|Work an assigned submission|w-noted"
             },
             {
               "id": "note-err",
@@ -423,7 +423,7 @@
               "row": 0,
               "title": "Submission details",
               "url": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900132",
-              "shot": "Basic user|Cancel a certificate|x-details"
+              "shot": "Basic user (future release)|Cancel a certificate|x-details"
             },
             {
               "id": "c-reason",
@@ -431,7 +431,7 @@
               "col": 1,
               "row": 0,
               "title": "Reason for cancelling",
-              "shot": "Basic user|Cancel a certificate|x-reason"
+              "shot": "Basic user (future release)|Cancel a certificate|x-reason"
             },
             {
               "id": "c-check",
@@ -439,7 +439,7 @@
               "col": 2,
               "row": 0,
               "title": "Check and send",
-              "shot": "Basic user|Cancel a certificate|x-check"
+              "shot": "Basic user (future release)|Cancel a certificate|x-check"
             },
             {
               "id": "c-done",
@@ -448,7 +448,7 @@
               "row": 0,
               "title": "Certificate cancelled",
               "sub": "Moves to Completed",
-              "shot": "Basic user|Cancel a certificate|x-done"
+              "shot": "Basic user (future release)|Cancel a certificate|x-done"
             },
             {
               "id": "c-err",
