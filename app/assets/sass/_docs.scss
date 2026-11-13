@@ -594,7 +594,17 @@
   // MoJ's pane stops every cell wrapping below 1020px, which turns a sentence
   // into one line you scroll sideways to read. Docs tables are mostly prose,
   // so they wrap; the pane still scrolls when there are too many columns.
+  // Docs tables are full width with no sideways scroll (user, 13 Nov 2026): the
+  // page's own content column goes full width (running text stays capped at
+  // 60ch above), and the pane no longer scrolls. Mockups inside figures keep
+  // their grid.
+  > .govuk-grid-row > .govuk-grid-column-two-thirds:only-child,
+  > .govuk-grid-row > :is(.govuk-grid-column-three-quarters, .govuk-grid-column-full) > .govuk-grid-row > .govuk-grid-column-two-thirds:only-child {
+    width: 100%;
+  }
+
   .moj-scrollable-pane {
+    overflow: visible;
     margin-bottom: govuk-spacing(6);
 
     .govuk-table {
