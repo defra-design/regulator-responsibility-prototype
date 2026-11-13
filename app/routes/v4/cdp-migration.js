@@ -2659,9 +2659,11 @@ function registerCdpMigrationRoutes (router) {
     submitted: 'Packaging data submitted',
     accepted: 'Accepted packaging data',
     rejected: 'Rejected packaging data',
+    queried: 'Queried packaging data',
     'resubmission-submitted': 'Re-submission submitted',
     'resubmission-accepted': 'Accepted re-submission',
-    'resubmission-rejected': 'Rejected re-submission'
+    'resubmission-rejected': 'Rejected re-submission',
+    'resubmission-queried': 'Queried re-submission'
   }
 
   router.get(BASE + '/packaging-data/submission-details', function (req, res) {

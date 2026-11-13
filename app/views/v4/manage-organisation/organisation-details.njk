@@ -311,7 +311,7 @@
                       </div>
                     {% endif %}
 
-                    {# Only the admin user, or the basic user the request is assigned to. #}
+                    {# Anyone who can open the request can decide it (canDecide, allocation-layer.js). #}
                     {% if app.canDecide %}
                         <div class="govuk-button-group govuk-!-margin-top-6 govuk-!-margin-bottom-0">
                           {{ govukButton({
