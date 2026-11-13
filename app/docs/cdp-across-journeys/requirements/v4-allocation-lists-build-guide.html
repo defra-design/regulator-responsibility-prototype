@@ -8,7 +8,7 @@
   <title>Allocation lists: build guide</title>
   <meta name="description" content="Allocation on the registration, packaging data and approved people lists: what changes from production, what each part must do, the scenarios to cover and the front-end code.">
   <meta name="artifact-type" content="guide">
-  <meta name="artifact-date" content="2026-11-03">
+  <meta name="artifact-date" content="2026-11-13">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -98,8 +98,9 @@
               <tbody class="govuk-table__body">
 <tr class="govuk-table__row"><td class="govuk-table__cell">One list of every submission, filtered by status</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to me, Assigned to team, Completed. Basic user: To action, Completed</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Select rows, select Assign, set how many each person gets, check and confirm. Assign to me and Unassign as well</td></tr>
-<tr class="govuk-table__row"><td class="govuk-table__cell">Nothing says who is working on a submission, or who decided it</td><td class="govuk-table__cell">An "Assigned to" column. On Completed it names whoever decided the submission</td></tr>
-<tr class="govuk-table__row"><td class="govuk-table__cell">A registration query sits under its own "Queried" filter</td><td class="govuk-table__cell">Queried is still work: it stays with whoever holds it, tagged "Queried"</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Nothing says who is working on a submission, or who decided it</td><td class="govuk-table__cell">An "Assigned to" column. On Completed, an "Actioned by" column names whoever decided the submission</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A registration query sits under its own "Queried" filter</td><td class="govuk-table__cell">Queried is still work: it stays with whoever holds it, tagged "Queried". Packaging data can be queried too</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">Completed work builds up for ever</td><td class="govuk-table__cell">The admin user's Completed shows the last 12 months. Older work is on the organisation details page</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Everyone sees and searches every submission</td><td class="govuk-table__cell">A basic user sees and searches their own work only</td></tr>
               </tbody>
             </table>
@@ -135,24 +136,27 @@
                 <figcaption>Assigned to team: Unassign only.</figcaption>
               </figure>
             <figure class="shot">
-                <img src="/public/images/docs/v4-allocation-lists-build/proto-completed.png" alt="Completed tab on registration: Granted and Accepted rows with Re-submission status and the name of whoever decided each">
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-completed.png" alt="Completed tab on registration: a line saying it shows submissions from the last 12 months, with a link to the organisation details page, then Rejected, Accepted and Granted rows with Re-submission status and whoever decided each under Actioned by">
                 <figcaption>Completed: read-only.</figcaption>
               </figure>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>Show the admin user four tabs with counts, opening on Unassigned.</li>
-              <li>Put active work (Pending, and Queried on registration) in the first three tabs, by who holds it.</li>
+              <li>Put active work (Pending and Queried) in the first three tabs, by who holds it.</li>
+              <li>Open Unassigned, Assigned to me and Assigned to team oldest first, so the oldest work is assigned and worked first. Completed opens newest first. Rows with the same date go A to Z.</li>
+              <li>Remember the order a user picks on each tab when they come back to it.</li>
               <li>Unassigned offers Assign and Assign to me. Assigned to team and Assigned to me offer Unassign only. Completed has no checkboxes or buttons.</li>
-              <li>Show Submission status on every tab, and Assigned to on Assigned to team and Completed only.</li>
-              <li>On Completed, Assigned to names whoever decided the submission.</li>
-              <li>Registration's Completed holds Granted, Refused and Cancelled, and decided re-submissions, with a Re-submission status column.</li>
-              <li>Keep each list's own columns: registration's reference and relevant year, packaging data's submission period, approved people's applications and application type.</li>
+              <li>Show Submission status on every tab. Show Assigned to on Assigned to team only.</li>
+              <li>On Completed, an Actioned by column names whoever decided the submission.</li>
+              <li>The admin user's Completed shows only submissions from the last 12 months. A line under the count says so and links to the organisation details page for older ones.</li>
+              <li>Registration's Completed holds Granted, Refused and Cancelled, and decided re-submissions, with a Re-submission status column. Packaging data's Completed holds Accepted and Rejected, and any query the producer has answered by re-submitting, still tagged Queried.</li>
+              <li>Keep each list's own columns: registration's reference and relevant year, packaging data's submission period, approved people's organisation ID, applications and application type.</li>
               <li>Packaging data's sub-navigation splits direct producers by size, as registration's does: Direct producers: Large, Direct producers: Small, Compliance schemes. Its list has no Organisation type column. A compliance scheme's packaging data is one submission, so schemes have one lane.</li>
               <li>Download report (CSV) stays on registration and packaging data, for the admin user only.</li>
             </ul>
             <figure class="shot">
-                <img src="/public/images/docs/v4-allocation-lists-build/proto-approved-completed.png" alt="Approved people Completed tab with two Accepted requests and one Rejected request, each naming who decided it">
-                <figcaption>Approved people: Accepted and Rejected requests.</figcaption>
+                <img src="/public/images/docs/v4-allocation-lists-build/proto-approved-completed.png" alt="Approved people Completed tab: a line saying it shows applications from the last 12 months, then Accepted applications with Organisation ID and whoever decided each under Actioned by">
+                <figcaption>Approved people: the last 12 months.</figcaption>
               </figure>
             <h3 class="govuk-heading-m">Scenarios</h3>
             <table class="govuk-table">
@@ -162,12 +166,14 @@
 <tr class="govuk-table__row"><td class="govuk-table__cell">A pending submission nobody holds</td><td class="govuk-table__cell">Unassigned, with no Assigned to column</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A pending or queried submission a basic user holds</td><td class="govuk-table__cell">Assigned to team, with their name</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A submission the admin user holds</td><td class="govuk-table__cell">Assigned to me, with no Assigned to column</td></tr>
-<tr class="govuk-table__row"><td class="govuk-table__cell">A queried registration whose holder was unassigned</td><td class="govuk-table__cell">Unassigned, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong>, and it can be assigned like a pending one</td></tr>
-<tr class="govuk-table__row"><td class="govuk-table__cell">A decided submission</td><td class="govuk-table__cell">Completed, tagged with the decision, naming whoever decided it</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A queried submission whose holder was unassigned</td><td class="govuk-table__cell">Unassigned, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong>, and it can be assigned like a pending one</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A decided submission</td><td class="govuk-table__cell">Completed, tagged with the decision, with whoever decided it under Actioned by</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">A queried packaging data submission the producer has answered by re-submitting</td><td class="govuk-table__cell">Completed, still tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong>. The re-submission is new work, with whoever holds the producer</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">The admin user looks for work decided more than 12 months ago</td><td class="govuk-table__cell">Not on Completed. Found by search or on the organisation details page</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A refused or cancelled registration whose producer has re-submitted</td><td class="govuk-table__cell">Completed, with the re-submission's status in Re-submission status</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">A tab with nothing in it</td><td class="govuk-table__cell">Empty text, for example "You have no submissions assigned to you.", with no table or buttons</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">An old link to a status tab (?tab=pending)</td><td class="govuk-table__cell">Unassigned</td></tr>
-<tr class="govuk-table__row"><td class="govuk-table__cell">More than 50 rows</td><td class="govuk-table__cell">50 a page, with pagination</td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">More than 20 rows</td><td class="govuk-table__cell">20 a page, with page links</td></tr>
               </tbody>
             </table>
           </section>
@@ -263,6 +269,7 @@
               <li>Show two tabs: To action (their active work, oldest first, same-date cases A to Z) and Completed (what they decided).</li>
               <li>No checkboxes, allocation buttons, Assigned to column or Download report (CSV).</li>
               <li>Registration's Completed shows Re-submission status, as the admin user's does.</li>
+              <li>Their Completed is not limited to 12 months.</li>
               <li>A basic user can open and decide any submission by its address. The decision is recorded against them and shows in their Completed.</li>
             </ul>
             <h3 class="govuk-heading-m">Scenarios</h3>
@@ -271,7 +278,7 @@
               <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What the basic user sees</th></tr></thead>
               <tbody class="govuk-table__body">
 <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns them a submission</td><td class="govuk-table__cell">It appears in To action</td></tr>
-<tr class="govuk-table__row"><td class="govuk-table__cell">They query a registration</td><td class="govuk-table__cell">It stays in To action, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong></td></tr>
+<tr class="govuk-table__row"><td class="govuk-table__cell">They query a registration or packaging data</td><td class="govuk-table__cell">It stays in To action, tagged <strong class="govuk-tag govuk-tag--purple">Queried</strong></td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">They refuse, grant, accept or reject a submission</td><td class="govuk-table__cell">It moves to Completed</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Someone else decides a submission the basic user held</td><td class="govuk-table__cell">It leaves To action and is not in their Completed</td></tr>
 <tr class="govuk-table__row"><td class="govuk-table__cell">Nothing assigned</td><td class="govuk-table__cell">"You have no submissions to action."</td></tr>
@@ -291,7 +298,8 @@
             <ul class="govuk-list govuk-list--bullet">
               <li>The admin user's registration and packaging data search results add an Assigned to column, with no allocation actions.</li>
               <li>A basic user's search finds only submissions they hold or decided. On approved people, only the organisations of their own requests.</li>
-              <li>Approved people's search finds organisations and opens the organisation page, as now.</li>
+              <li>Packaging data search finds an organisation by part of its name or its exact organisation ID. It does not search reference numbers, and its results have no Reference number column.</li>
+              <li>Approved people's search finds organisations in the regulator's own nation only, and opens the organisation page, as now.</li>
             </ul>
           </section>
 
@@ -378,7 +386,7 @@
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationName&#x27;, columnLabel: t(locale, &#x27;registrations.columns.organisationName&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;OrganisationId&#x27;, columnLabel: t(locale, &#x27;registrations.columns.organisationId&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;ReferenceNumber&#x27;, columnLabel: t(locale, &#x27;registrations.columns.referenceNumber&#x27;), locale: locale, i18n: i18n }) }}
-{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;registrations.columns.dateSubmitted&#x27;), defaultDirection: (&#x27;asc&#x27; if activeTab == &#x27;to-action&#x27; else &#x27;desc&#x27;), locale: locale, i18n: i18n }) }}
+{{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;registrations.columns.dateSubmitted&#x27;), defaultDirection: (&#x27;desc&#x27; if activeTab == &#x27;completed&#x27; else &#x27;asc&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;RelevantYear&#x27;, columnLabel: t(locale, &#x27;registrations.columns.relevantYear&#x27;), locale: locale, i18n: i18n }) }}
 {% if activeTab == &#x27;completed&#x27; %}
   {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;ResubmissionStatus&#x27;, columnLabel: t(locale, &#x27;registrations.columns.resubmissionStatus&#x27;), locale: locale, i18n: i18n }) }}
@@ -386,7 +394,7 @@
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionType&#x27;, columnLabel: t(locale, &#x27;registrations.columns.submissionType&#x27;), locale: locale, i18n: i18n }) }}
 {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionStatus&#x27;, columnLabel: t(locale, &#x27;registrations.columns.submissionStatus&#x27;), locale: locale, i18n: i18n }) }}
 {% if isAdmin and activeTab not in [&#x27;unassigned&#x27;, &#x27;mine&#x27;] %}
-  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, &#x27;allocation.columns.assignedTo&#x27;), locale: locale, i18n: i18n }) }}
+  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, (&#x27;allocation.columns.actionedBy&#x27; if activeTab == &#x27;completed&#x27; else &#x27;allocation.columns.assignedTo&#x27;)), locale: locale, i18n: i18n }) }}
 {% endif %}</code></pre></div>
             </details>
             <details class="govuk-details">
@@ -425,7 +433,7 @@
   &lt;/tr&gt;
 {% endfor %}</code></pre></div>
             </details>
-            <p class="govuk-body">Packaging data and approved people follow the same shape with their own columns: Date submitted and Submission period for packaging data, whose sub-navigation splits direct producers by size (Direct producers: Large, Direct producers: Small, Compliance schemes) instead of an Organisation type column; Organisation, Date submitted, Applications and Application type for approved people.</p>
+            <p class="govuk-body">Packaging data and approved people follow the same shape with their own columns: Date submitted and Submission period for packaging data, whose sub-navigation splits direct producers by size (Direct producers: Large, Direct producers: Small, Compliance schemes) instead of an Organisation type column; Organisation, Organisation ID, Date submitted, Applications and Application type for approved people.</p>
             <h3 class="govuk-heading-m">2. Assign submissions from the list</h3>
             <p class="govuk-body">Use certificates' <code>assign/index.njk</code> and <code>assign/review.njk</code> from the CSoC allocation build guide, moved to a shared route that takes the section's <code>routePrefix</code> and sub-navigation value. In the prototype every list, certificates included, runs the same assign, unassign and bulk assign code (<code>register()</code> in <code>app/lib/v4/allocation-layer.js</code>); build it once in the same way. The assign POST checks the user is an admin user and drops ids the section does not have.</p>
             <h3 class="govuk-heading-m">4. Show basic users their own work</h3>
@@ -455,7 +463,7 @@
 // &quot;applications&quot; wording approved people use.
 &quot;allocation&quot;: {
   &quot;unassigned&quot;: &quot;Unassigned&quot;,
-  &quot;columns&quot;: { &quot;assignedTo&quot;: &quot;Assigned to&quot;, &quot;submissionStatus&quot;: &quot;Submission status&quot; },
+  &quot;columns&quot;: { &quot;assignedTo&quot;: &quot;Assigned to&quot;, &quot;actionedBy&quot;: &quot;Actioned by&quot;, &quot;submissionStatus&quot;: &quot;Submission status&quot; },
   &quot;tabs&quot;: {
     &quot;unassigned&quot;: &quot;Unassigned ({{count}})&quot;,
     &quot;team&quot;: &quot;Assigned to team ({{count}})&quot;,
@@ -570,7 +578,7 @@
 <tr class="govuk-table__row"><td class="govuk-table__cell">Basic user's own work</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Sarah Sheridan's registration list</a></td></tr>
               </tbody>
             </table>
-            <p class="govuk-body">Production screenshots come from the Regulators' Service; prototype screenshots are from 3 November 2026. Add <code>?persona=admin-user</code> or <code>?persona=basic-user</code> to any page to switch user. Assignments last for the browser session.</p>
+            <p class="govuk-body">Production screenshots come from the Regulators' Service; prototype screenshots are from 3 November 2026, and the Completed tabs from 13 November 2026. Add <code>?persona=admin-user</code> or <code>?persona=basic-user</code> to any page to switch user. Assignments last for the browser session.</p>
           </section>
 
         </div>
