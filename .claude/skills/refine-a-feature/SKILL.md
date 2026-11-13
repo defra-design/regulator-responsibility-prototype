@@ -31,9 +31,13 @@ The output is one short Markdown document, the pack, built from
 
 ## Rules
 
-- Never write or change wording that users see. Quote it exactly, with
-  `file:line` (or the file and function when code builds the wording), or
-  use `[Placeholder]`.
+- Never write or change wording that users see. Quote it exactly, naming
+  the page it appears on, or use `[Placeholder]`.
+- Write for design and product, not developers: say what the user sees and
+  does, and which need or requirement it meets. No file paths, line
+  numbers or code fixes in the pack.
+- Show every status as a GOV.UK tag from the pack's key, so a reader can
+  see at a glance whether it is in a good place. Put lists in tables.
 - Never answer a question for the team. If no source settles it, it is a
   question.
 - Tag every claim with the tags in the pack's key: `grounded`,
@@ -104,7 +108,7 @@ for the area and whether it replaces an older set. Re-check every ID you
 cite against it, and which sections or roles each status applies to. A
 requirement agreed since the last pack is a rule, not a question. An ID
 that has moved is a Before question. Put the date and link in the pack's
-"Requirements as of" row.
+"Requirements" row.
 
 **Reuse what other skills have found. Do not work it out again.** Read, if
 they exist for the area:
@@ -139,7 +143,9 @@ Before you state anything about the prototype:
 
 ### 2. Check coverage
 
-Go through each area. Mark it Covered, Partly, Gap or Not relevant.
+Go through each area. Mark it Covered, Partly, Gap or Not relevant. In the
+pack's "Where it stands" table, show Covered as Met, Partly as Needs a
+decision, Partly (not tested) as Not tested, and Gap as Missing.
 
 - **Covered** needs proof: a tested result with an example link, an
   `accessibility-review` report, or a dated answer from the team. Reading
@@ -202,8 +208,12 @@ For each, say:
   the room is Before.
 - **Blocks:** which item it holds up, or nothing.
 
-If the prototype has a bug, list it under "Prototype issues" for the
-tester. Do not fix it.
+Group the questions under the running order's items, then "For people
+outside the room", then "Closed". Link each to its gap in the scenarios
+doc, with the gap's severity tag.
+
+If the prototype has a bug, list it under "What the prototype needs to
+change" for the tester. Do not fix it.
 
 ### 5. Readiness and running order
 
@@ -217,7 +227,8 @@ Give each one a readiness line, and the pack one overall:
   through, not counting scenarios already tested (Matt Wynne and Dan North,
   not GDS)
 
-It is a judgement, not a gate. Put the running order in the pack: ready
+Show each as a tag, and the overall one as the pack's Verdict. It is a
+judgement, not a gate. Put the running order in the pack: ready
 items first, each with what to open and its blocking questions. Allow
 about 25 minutes an item (not GDS). If the items do not fit the session
 length, suggest a second session.
@@ -245,8 +256,8 @@ Here, use `app/docs/<topic>/requirements/<feature>-refinement.md`, served at
 `<!-- description: -->` line. If the area already has a pack, update it.
 <!-- /repo-only -->
 
-Tell the user where the pack is, the overall readiness, how many of the
-relevant areas are Covered, the gaps, and the three questions that most
+Tell the user where the pack is, the verdict, how many of the
+relevant areas are Met, the gaps, and the three questions that most
 need answers. If a gap should be fixed in the prototype before the
 session, offer a brief: a short plan for the change, made with the
 `brief` skill.
@@ -257,7 +268,7 @@ session, offer a brief: a short plan for the change, made with the
 2. Record each decision with the role that made it and the date, tagged
    `team-stated`, and the question it closes. Leave unanswered questions
    open.
-3. Update the coverage, rules and readiness to match.
+3. Update Where it stands, the rules, the question statuses and the verdict to match.
 4. List items the team split off, one line each.
 5. List what the prototype needs to change, one line each.
 6. Offer one brief that covers those changes. Its starting inputs are the
