@@ -41,16 +41,16 @@
 {% block beforeContent %}{% endblock %}
 
 {% block content %}
-  {% include version + "/organisation-view/includes/header.njk" %}
+  {% include version + "/explorations/organisation-view/includes/header.njk" %}
 
   {% if layout == "cards" %}
     {# One card per area, each opening its section: fewer things on one
        page, one more click (user, 13 Nov 2026). #}
     <div class="govuk-!-margin-top-6">
       {% if section == "overview" %}
-        {% include version + "/organisation-view/includes/cards.njk" %}
+        {% include version + "/explorations/organisation-view/includes/cards.njk" %}
       {% else %}
-        {% include version + "/organisation-view/includes/section.njk" %}
+        {% include version + "/explorations/organisation-view/includes/section.njk" %}
       {% endif %}
     </div>
   {% elif layout == "side" %}
@@ -59,11 +59,11 @@
         {{ mojSideNavigation({ items: navItems }) }}
       </div>
       <div class="govuk-grid-column-three-quarters">
-        {% include version + "/organisation-view/includes/section.njk" %}
+        {% include version + "/explorations/organisation-view/includes/section.njk" %}
       </div>
     </div>
   {% else %}
     {{ mojSubNavigation({ classes: "govuk-!-margin-top-6 govuk-!-margin-bottom-6", items: navItems }) }}
-    {% include version + "/organisation-view/includes/section.njk" %}
+    {% include version + "/explorations/organisation-view/includes/section.njk" %}
   {% endif %}
 {% endblock %}

@@ -1644,10 +1644,24 @@ function registerCdpMigrationRoutes (router) {
   })
   csoc.register(router)
 
-  // The organisation view: everything about one organisation on one page
-  // (briefs/2026-11-12-organisation-view.md). Its rows, allocations and people
-  // are this file's, so it cannot disagree with the lists.
-  require('./organisation-view').registerOrganisationViewRoutes(router, {
+  // Design explorations live under /v4/explorations/, apart from release
+  // work (briefs/2026-11-13-v4-explorations-folder.md). Their old paths
+  // redirect, keeping the query string.
+  function urlQuery (req) {
+    var q = req.originalUrl.indexOf('?')
+    return q === -1 ? '' : req.originalUrl.slice(q)
+  }
+  router.get(/^\/regulator-index--(service-list|cards|search-cards|dashboard)$/, function (req, res) {
+    res.redirect(301, '/' + version + '/explorations/regulator-index/' + req.params[0] + urlQuery(req))
+  })
+  router.get(/^\/organisation-view(\/.*)?$/, function (req, res) {
+    res.redirect(301, '/' + version + '/explorations/organisation-view' + (req.params[0] || '') + urlQuery(req))
+  })
+
+  // Exploration: the organisation view, everything about one organisation on
+  // one page (briefs/2026-11-12-organisation-view.md). Its rows, allocations
+  // and people are this file's, so it cannot disagree with the lists.
+  require('./explorations/organisation-view').registerOrganisationViewRoutes(router, {
     version: version,
     findOrganisation: findOrganisation,
     searchOrganisations: searchOrganisations,
@@ -1695,16 +1709,17 @@ function registerCdpMigrationRoutes (router) {
   pdAllocation.register(router, BASE + '/packaging-data')
   apAllocation.register(router, BASE + '/approved-persons')
 
-  // Regulator index design option D (task dashboard): how many of each
-  // submission service's cases are pending, from the same rows and shared
-  // decisions the lists use.
-  router.get(BASE + '/regulator-index--dashboard', function (req, res) {
+  // Exploration: regulator index design option D (task dashboard), how many
+  // of each submission service's cases are pending, from the same rows and
+  // shared decisions the lists use. Kept here because it reads this file's
+  // loaders (briefs/2026-11-13-v4-explorations-folder.md, option A).
+  router.get(BASE + '/explorations/regulator-index/dashboard', function (req, res) {
     function pending (rows, field) {
       return rows.filter(function (r) { return r[field] === 'Pending' }).length
     }
     var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
       .filter(function (c) { return inRegulatorPool(c.orgId) })
-    res.render(VIEW + '/regulator-index--dashboard', {
+    res.render(VIEW + '/explorations/regulator-index/dashboard', {
       queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csoc),
       taskCounts: {
         registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),

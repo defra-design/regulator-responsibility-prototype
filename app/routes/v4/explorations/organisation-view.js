@@ -15,10 +15,10 @@
 // The rows, allocations and people are cdp-migration.js's, passed in as deps,
 // so this page and the lists cannot disagree.
 
-var submissionHistory = require('../../lib/v4/submission-history')
-var payments = require('../../lib/data/payments')
-var buildPreviousCertificates = require('../../lib/data/certificates').buildPreviousCertificates
-var engine = require('../../lib/data-comparison-engine')
+var submissionHistory = require('../../../lib/v4/submission-history')
+var payments = require('../../../lib/data/payments')
+var buildPreviousCertificates = require('../../../lib/data/certificates').buildPreviousCertificates
+var engine = require('../../../lib/data-comparison-engine')
 
 var SESSION = {
   SEARCH: 'a21ov-search',
@@ -38,8 +38,9 @@ function layoutOf (value) { return LAYOUTS.indexOf(value) !== -1 ? value : 'sub'
 function sectionOf (value, layout) { return SECTIONS.indexOf(value) !== -1 ? value : (layout === 'cards' ? 'overview' : 'open') }
 
 function registerOrganisationViewRoutes (router, d) {
-  var BASE = '/' + d.version + '/organisation-view'
-  var VIEW = d.version + '/organisation-view'
+  var PATH = '/explorations/organisation-view'
+  var BASE = '/' + d.version + PATH
+  var VIEW = d.version + PATH
 
   function pageUrl (orgId, layout, section) {
     return BASE + '/organisation?id=' + encodeURIComponent(orgId) + '&layout=' + layout + (section ? '&section=' + section : '')
@@ -243,11 +244,11 @@ function registerOrganisationViewRoutes (router, d) {
   // Routes
   // ------------------------------------------
 
-  router.get(['/organisation-view', '/organisation-view/index'], function (req, res) {
+  router.get([PATH, PATH + '/index'], function (req, res) {
     res.render(VIEW + '/index', { layout: layoutOf(req.query.layout) })
   })
 
-  router.post('/organisation-view/index', function (req, res) {
+  router.post(PATH + '/index', function (req, res) {
     var layout = layoutOf(req.body.layout)
     if (!String(req.session.data[SESSION.SEARCH] || '').trim()) {
       // Error wording as /manage-organisation's search (cdp-migration.js).
@@ -261,7 +262,7 @@ function registerOrganisationViewRoutes (router, d) {
     res.redirect(BASE + '/search-results?layout=' + layout)
   })
 
-  router.get('/organisation-view/search-results', function (req, res) {
+  router.get(PATH + '/search-results', function (req, res) {
     var layout = layoutOf(req.query.layout)
     res.render(VIEW + '/search-results', {
       layout: layout,
@@ -270,7 +271,7 @@ function registerOrganisationViewRoutes (router, d) {
     })
   })
 
-  router.get('/organisation-view/organisation', function (req, res) {
+  router.get(PATH + '/organisation', function (req, res) {
     var org = organisationFor(req, req.query.id)
     var layout = layoutOf(req.query.layout)
     if (!org) return res.redirect(BASE + '?layout=' + layout)
@@ -326,7 +327,7 @@ function registerOrganisationViewRoutes (router, d) {
   })
 
   // A note about the organisation: append-only, with who and when (S26).
-  router.post('/organisation-view/add-note', function (req, res) {
+  router.post(PATH + '/add-note', function (req, res) {
     var org = organisationFor(req, req.body.orgId)
     var layout = layoutOf(req.query.layout)
     if (!org) return res.redirect(BASE + '?layout=' + layout)
@@ -377,7 +378,7 @@ function registerOrganisationViewRoutes (router, d) {
     }
   }
 
-  router.get('/organisation-view/assign', function (req, res) {
+  router.get(PATH + '/assign', function (req, res) {
     req.session.data[SESSION.ASSIGN] = {
       orgId: req.query.id,
       section: req.query.section,
@@ -389,7 +390,7 @@ function registerOrganisationViewRoutes (router, d) {
     res.render(d.version + '/includes/allocation/assign-to-basic-user.njk', pickerLocals(req, found))
   })
 
-  router.post('/organisation-view/assign', function (req, res) {
+  router.post(PATH + '/assign', function (req, res) {
     var found = pendingAssign(req)
     if (!found) return res.redirect(BASE)
     var p = found.p
@@ -423,9 +424,10 @@ function registerOrganisationViewRoutes (router, d) {
 // as it is (user, 12 Nov 2026). Thresholds are provisional.
 // ------------------------------------------
 function registerCompareRoutes (router, d, BASE, VIEW, organisationFor) {
+  var PATH = BASE.slice(('/' + d.version).length)
   function typeOf (value) { return value === 'registration' ? 'registration' : 'packaging' }
 
-  router.get('/organisation-view/compare', function (req, res) {
+  router.get(PATH + '/compare', function (req, res) {
     var org = organisationFor(req, req.query.id)
     var layout = layoutOf(req.query.layout)
     if (!org || !engine.hasComparison(org.orgId)) return res.redirect(BASE + '?layout=' + layout)
@@ -441,7 +443,7 @@ function registerCompareRoutes (router, d, BASE, VIEW, organisationFor) {
     })
   })
 
-  router.get('/organisation-view/results', function (req, res) {
+  router.get(PATH + '/results', function (req, res) {
     var org = organisationFor(req, req.query.id)
     var layout = layoutOf(req.query.layout)
     if (!org || !engine.hasComparison(org.orgId)) return res.redirect(BASE + '?layout=' + layout)

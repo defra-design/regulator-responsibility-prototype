@@ -29,6 +29,24 @@ index.
 spreadsheet "Painpoints consolidated - RPD Regulators"), each matched to the
 user needs log.
 
+## Release work and explorations (13 Nov 2026)
+
+Everything at the v4 root is release work: the regulator index, every
+workflow's list and detail pages, and the first-release feature flags on the
+home page's Caseworking in CDP card. Design explorations live apart, under
+`app/views/v4/explorations/` (URLs `/v4/explorations/…`), so it is clear what
+is ready for release and what is not:
+
+| Exploration | Views | Route |
+|-------------|-------|-------|
+| Regulator index options A–D (service links, MoJ cards, search and cards, task dashboard) | `explorations/regulator-index/` | Option D's in `app/routes/v4/cdp-migration.js`, as it reads that file's loaders; the others are auto-served |
+| Organisation view | `explorations/organisation-view/` | `app/routes/v4/explorations/organisation-view.js` |
+
+Explorations share v4's chrome, data, decisions and allocation, but no
+release page links to them. The old paths (`/v4/regulator-index--*`,
+`/v4/organisation-view/…`) redirect. Brief:
+`briefs/2026-11-13-v4-explorations-folder.md`.
+
 ## What v4 owns, and what it shares with v3
 
 v4 runs without any v3 route, template, style or allocation code. Editing

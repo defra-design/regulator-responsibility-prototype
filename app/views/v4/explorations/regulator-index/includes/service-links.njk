@@ -9,12 +9,12 @@
    Import with context, so version and a21 resolve. The folder's base URL is
    built here: a page's own {% set base %} sits inside its content block, and
    an imported macro cannot see block-scoped variables.
-     {% import "v4/includes/service-links.njk" as services with context %}
-     {{ services.render("cards-links") }}    option C, MoJ cards with several links (regulator-index--search-cards)
+     {% import "v4/explorations/regulator-index/includes/service-links.njk" as services with context %}
+     {{ services.render("cards-links") }}    option C, MoJ cards with several links (explorations/regulator-index/search-cards)
      {{ services.render("service-list") }}   option A, links in a three-column grid
      {{ services.render("cards") }}          option B, MoJ cards, one link each
      {{ services.render("tasks") }}          option D, a task card per service with
-                                             a pending count (regulator-index--dashboard;
+                                             a pending count (explorations/regulator-index/dashboard;
                                              needs taskCounts from its route)
 
    Option C splits each submission service into its areas of work: the
