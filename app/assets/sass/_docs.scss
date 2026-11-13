@@ -789,6 +789,26 @@
   &--bad { background: #f6d7d2; color: #d4351c; }
 }
 
+// Positive and negative marks: a tick or cross in place of a list bullet.
+// Hidden text beside each says which; the colour only supports it. Top level,
+// so Markdown docs (.docs-content) get it as well as .app-doc artefacts.
+.app-doc-mark {
+  font-weight: 700;
+
+  &--good { color: #00703c; }
+  &--bad { color: #d4351c; }
+}
+
+li:has(> .app-doc-mark:first-child) {
+  position: relative;
+  list-style: none;
+
+  > .app-doc-mark:first-child {
+    position: absolute;
+    left: -1.4em;
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Copy to clipboard
 // ---------------------------------------------------------------------------
