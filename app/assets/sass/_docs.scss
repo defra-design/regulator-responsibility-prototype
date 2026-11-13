@@ -796,31 +796,39 @@
 // cross drawn at the same weight, filled with the GOV.UK green or red.
 .app-doc-mark {
   display: inline-block;
-  width: 1.2em;
-  height: 1em;
-  vertical-align: -0.15em;
+  width: 20px;
+  height: 1.5em; // fallback for 1lh
+  height: 1lh; // one line tall, so the icon centres on the item's first line
+  vertical-align: top;
   background-color: currentColor;
-  -webkit-mask: var(--app-doc-mark) no-repeat center / contain;
-  mask: var(--app-doc-mark) no-repeat center / contain;
+  -webkit-mask: var(--app-doc-mark) no-repeat center / var(--app-doc-mark-size);
+  mask: var(--app-doc-mark) no-repeat center / var(--app-doc-mark-size);
 
   &--good {
     --app-doc-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 15'%3E%3Cpath d='M5.9 9.6 2.5 6.1 0 8.7l5.9 6.1L18 2.7 15.5.2z'/%3E%3C/svg%3E");
+    --app-doc-mark-size: 20px auto;
     color: govuk-colour("green");
   }
 
   &--bad {
     --app-doc-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpath d='M2.5 0 7.5 5 12.5 0 15 2.5 10 7.5 15 12.5 12.5 15 7.5 10 2.5 15 0 12.5 5 7.5 0 2.5z'/%3E%3C/svg%3E");
+    --app-doc-mark-size: 16px auto;
     color: govuk-colour("red");
   }
 }
 
+// The icon replaces the bullet, in line with the heading above (the list's
+// 25px indent), with a clear gap before the text.
 li:has(> .app-doc-mark:first-child) {
   position: relative;
   list-style: none;
+  margin-bottom: govuk-spacing(3);
+  padding-left: 8px;
 
   > .app-doc-mark:first-child {
     position: absolute;
-    left: -1.4em;
+    top: 0;
+    left: -25px;
   }
 }
 
