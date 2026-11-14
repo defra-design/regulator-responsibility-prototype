@@ -1,7 +1,7 @@
 {# The organisation summary under the H1, on packaging data details and its
    Submission history page. Expects `submission` and `historyUrl`; set
-   hidePowerBi to leave out the Submission history and Power BI rows. The
-   Submission history row also needs the flag a21-previous-submissions. #}
+   hidePowerBi to leave out the links. Flag a21-previous-submissions on:
+   Submission history and Power BI rows; off: the Packaging data row. #}
 {% set orgSummaryRows = [
                 {
                     key: {
@@ -27,12 +27,21 @@
       key: { text: "Submission history" },
       value: { html: historyLinkHtml }
     }) %}
+    {% set powerBiLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="#" target="_blank" rel="noreferrer noopener">View (Opens in new tab)</a>{% endset %}
+    {% set _ = orgSummaryRows.push({
+      key: { text: "Power BI" },
+      value: { html: powerBiLinkHtml }
+    }) %}
+  {% else %}
+    {% set _ = orgSummaryRows.push({
+                    key: {
+                        text: "Packaging data"
+                    },
+                    value: {
+                        html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                    }
+                }) %}
   {% endif %}
-  {% set powerBiLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="#" target="_blank" rel="noreferrer noopener">View (Opens in new tab)</a>{% endset %}
-  {% set _ = orgSummaryRows.push({
-    key: { text: "Power BI" },
-    value: { html: powerBiLinkHtml }
-  }) %}
 {% endif %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
