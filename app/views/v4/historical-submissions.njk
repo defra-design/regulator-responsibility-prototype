@@ -1,0 +1,44 @@
+{# ============================================================
+   Submission history — a registration or packaging data submission's other
+   submissions, on a page of their own. Opened in a new tab from the
+   details page's "Submission history" row (flag a21-previous-submissions).
+   Brief: briefs/2026-11-13-v4-historical-submissions-page.md
+
+   Inputs (from the route):
+     submission    the submission the user came from (left out of the table)
+     section       "registration" or "packaging-data": which organisation
+                   summary and which table columns
+     backLinkHref  that submission's details page
+     history       rows from lib/v4/submission-history.js, newest first
+     downloadUrl   the file each row downloads
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Submission history - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = "Back" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ submission.orgName }}</span>
+  <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Submission history</h1>
+
+  {% set hidePowerBi = true %}
+  {% include "v4/" + section + "/includes/organisation-summary.njk" %}
+
+  <hr class="govuk-section-break govuk-section-break--l">
+
+  <h2 class="govuk-heading-m">Historical data submissions</h2>
+  {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
+  {{ submissionHistory({
+    rows: history,
+    showReference: section == "registration",
+    downloadHref: downloadUrl
+  }) }}
+{% endblock %}

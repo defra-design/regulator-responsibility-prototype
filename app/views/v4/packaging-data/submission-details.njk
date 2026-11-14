@@ -126,38 +126,7 @@
     <span class="govuk-caption-l govuk-!-margin-bottom-2">Manage packaging data submissions</span>
     <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ submission.orgName }}</h1>
 
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
-        {{ govukSummaryList({
-            rows: [
-                {
-                    key: {
-                        text: "Organisation type"
-                    },
-                    value: {
-                        text: submission.typeLabel or "Not provided"
-                    }
-                },
-                {
-                    key: {
-                        text: "Organisation ID"
-                    },
-                    value: {
-                        text: submission.orgId or "Not provided"
-                    }
-                },
-                {
-                    key: {
-                        text: "Packaging data"
-                    },
-                    value: {
-                        html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
-                    }
-                }
-            ]
-        }) }}
-      </div>
-    </div>
+    {% include "v4/packaging-data/includes/organisation-summary.njk" %}
 
     {# Led by what kind of submission this is and its own status, as on
        registration. #}
@@ -262,6 +231,16 @@
       {% endif %}
     {% endif %}
 
+    {# Feature flag a21-previous-submissions, off by default: a link to the
+       Submission history page, in a new tab. #}
+    {% if data['a21-previous-submissions'] == 'on' %}
+      {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">View submission history (opens in new tab)</a>{% endset %}
+      {% set _ = baseRows.push({
+        key: { text: "Submission history" },
+        value: { html: historyLinkHtml }
+      }) %}
+    {% endif %}
+
     {# As on certificate details: an h2 over a plain list, no summary card. #}
     <hr class="govuk-section-break govuk-section-break--l">
 
@@ -272,12 +251,6 @@
       </div>
     </div>
 
-    {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
-    {{ submissionHistory({
-      rows: history,
-      downloadHref: downloadUrl,
-      show: data['a21-previous-submissions'] == 'on'
-    }) }}
 
     {# Submission history, CSoC's component: every submission and decision in
        the case, with who took it, and the case notes, newest first. Notes

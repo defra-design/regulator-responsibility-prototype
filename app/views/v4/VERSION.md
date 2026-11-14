@@ -154,6 +154,20 @@ Submission history timeline, case notes included, on registration, packaging
 data and certificate details. The future allocation view is not a
 flag: the card's Future iteration buttons open it. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
 
+**Submission history page (14 Nov 2026).** With `a21-previous-submissions`
+on ("Showing previous submissions on the current submission" in the home
+page's feature flags), registration and packaging data details show a
+"Submission history" row in Submission details. Its link opens
+`/v4/registration/historical-submissions` or
+`/v4/packaging-data/historical-submissions` (same `ref`, and `size` for
+registration) in a new tab: the organisation summary without its Power BI
+row, then the submission's other submissions in `v4/macros/submission-history`.
+The page template is `historical-submissions.njk`; each section's summary is
+its `includes/organisation-summary.njk`, shared with the details page; the
+routes share `registrationCase` and `packagingCase` with the details routes.
+The section that sat on the details pages is gone. Brief:
+`briefs/2026-11-13-v4-historical-submissions-page.md`.
+
 **Previous submissions in the lists (feature toggle, 11 Nov 2026).** Off by
 default. `?resubmissions=tree` switches it on for the session and
 `?resubmissions=column` off. On registration and packaging data, every tab

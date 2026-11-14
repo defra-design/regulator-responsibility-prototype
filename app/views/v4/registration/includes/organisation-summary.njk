@@ -1,0 +1,60 @@
+{# The organisation summary under the H1, on registration details and its
+   Submission history page. Expects `submission`; set hidePowerBi to leave
+   out the Power BI row. #}
+{% set orgSummaryRows = [
+                {
+                    key: {
+                        text: "Registration type"
+                    },
+                    value: {
+                        text: submission.typeLabel or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Organisation ID"
+                    },
+                    value: {
+                        text: submission.orgId or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Application reference"
+                    },
+                    value: {
+                        text: submission.refNumber or "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Registered address"
+                    },
+                    value: {
+                        html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                    }
+                },
+                {
+                    key: {
+                        text: "Companies House number"
+                    },
+                    value: {
+                        html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                    }
+                }
+] %}
+{% if not hidePowerBi %}
+  {% set _ = orgSummaryRows.push({
+                    key: {
+                        text: "Power BI"
+                    },
+                    value: {
+                        html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                    }
+                }) %}
+{% endif %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukSummaryList({ rows: orgSummaryRows }) }}
+  </div>
+</div>

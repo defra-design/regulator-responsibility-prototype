@@ -1963,9 +1963,12 @@ function registerCdpMigrationRoutes (router) {
   //
   // Reached from the organisation name on the list. Decisions write to
   // option 2's own overrides bag, so the row moves tab on the way back.
-  router.get(BASE + '/registration/registration-details', function (req, res) {
+  // The registration at ?ref (and ?size) with this session's decisions, and
+  // the family its history lists. Shared by the details page and its
+  // Submission history page; null when there is no such submission.
+  function registrationCase (req) {
     var match = findRegistrationByRef(req.query.ref, req.query.size)
-    if (!match) return res.redirect(REG_LIST_URL)
+    if (!match) return null
 
     // The submission a re-submission replaces was either refused, meaning it
     // was never accepted, or cancelled, meaning it was accepted and then had to
@@ -1997,6 +2000,26 @@ function registerCdpMigrationRoutes (router) {
         .concat(registrations.resubmissionRowsOf(originalRef))
         .map(function (r) { return Object.assign({}, r, { displayStatus: r.registrationStatus }) }), req)
       : decided
+    return {
+      match: match,
+      submission: submission,
+      historyFamily: historyFamily,
+      downloadUrl: '/public/submission-files/organisation-details/' + fileName,
+      history: submissionHistory.registrationHistory(historyFamily, submission.refNumber, REGISTRATION_TAG_CLASSES)
+    }
+  }
+
+  // ?size goes along, as a reference can repeat across sizes.
+  function regCaseQuery (req, ref) {
+    return '?ref=' + encodeURIComponent(ref) + (req.query.size ? '&size=' + encodeURIComponent(req.query.size) : '')
+  }
+
+  router.get(BASE + '/registration/registration-details', function (req, res) {
+    var c = registrationCase(req)
+    if (!c) return res.redirect(REG_LIST_URL)
+    var match = c.match
+    var submission = c.submission
+    var historyFamily = c.historyFamily
     var ref = submission.refNumber
 
     var grantSuccess = req.session.data[REG_SESSION.GRANT_SUCCESS] === ref
@@ -2015,8 +2038,8 @@ function registerCdpMigrationRoutes (router) {
       listUrl: regListUrlFor(req, submission, match.typeLabel),
       decidable: decidable(req, match),
       cancellable: cancellable(req, match),
-      downloadUrl: '/public/submission-files/organisation-details/' + fileName,
-      history: submissionHistory.registrationHistory(historyFamily, submission.refNumber, REGISTRATION_TAG_CLASSES),
+      downloadUrl: c.downloadUrl,
+      historyUrl: REG_DETAILS_BASE + '/historical-submissions' + regCaseQuery(req, ref),
       grantSuccess: grantSuccess,
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
@@ -2025,6 +2048,21 @@ function registerCdpMigrationRoutes (router) {
       addCommentUrl: REG_DETAILS_BASE + '/add-note',
       commentError: takeCaseNoteError(req, registrationNotesKey(submission.refNumber)),
       activityLabels: REGISTRATION_ACTIVITY_LABELS,
+      version: version
+    })
+  })
+
+  // Submission history: the submission's earlier and later submissions on a
+  // page of their own, opened in a new tab from the details page.
+  router.get(BASE + '/registration/historical-submissions', function (req, res) {
+    var c = registrationCase(req)
+    if (!c) return res.redirect(REG_LIST_URL)
+    res.render(VIEW + '/historical-submissions', {
+      submission: c.submission,
+      section: 'registration',
+      backLinkHref: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, c.submission.refNumber),
+      downloadUrl: c.downloadUrl,
+      history: c.history,
       version: version
     })
   })
@@ -2667,15 +2705,31 @@ function registerCdpMigrationRoutes (router) {
     'resubmission-queried': 'Queried re-submission'
   }
 
-  router.get(BASE + '/packaging-data/submission-details', function (req, res) {
+  // The packaging data submission at ?ref with this session's decisions, and
+  // its history. Shared by the details page and its Submission history page;
+  // null when there is no such submission.
+  function packagingCase (req) {
     var row = findPackagingByRef(req.query.ref)
-    if (!row) return res.redirect(PD_LIST_URL)
-
+    if (!row) return null
     var submission = pdRowFor(req, row)
     submission = Object.assign({}, submission, {
       submittedStamp: formatSubmittedStamp(submission),
       packagingDataFile: packagingFileName(submission)
     })
+    // The original and its re-submissions, decisions applied.
+    var family = withPackagingOverrides(pdSubmissions.family(loadPackagingData(), row), req)
+    return {
+      submission: submission,
+      downloadUrl: '/public/submission-files/packaging-data/' +
+        (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
+      history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES, family)
+    }
+  }
+
+  router.get(BASE + '/packaging-data/submission-details', function (req, res) {
+    var c = packagingCase(req)
+    if (!c) return res.redirect(PD_LIST_URL)
+    var submission = c.submission
     var ref = submission.refNumber
 
     var acceptSuccess = req.session.data[PD_SESSION.ACCEPT_SUCCESS] === ref
@@ -2684,17 +2738,14 @@ function registerCdpMigrationRoutes (router) {
     if (acceptSuccess) delete req.session.data[PD_SESSION.ACCEPT_SUCCESS]
     if (rejectSuccess) delete req.session.data[PD_SESSION.REJECT_SUCCESS]
     if (querySuccess) delete req.session.data[PD_SESSION.QUERY_SUCCESS]
-    // The original and its re-submissions, decisions applied.
-    var family = withPackagingOverrides(pdSubmissions.family(loadPackagingData(), row), req)
 
     res.render(VIEW + '/packaging-data/submission-details', {
       submission: submission,
       allocation: pdAllocation.detailLocals(req, ref),
       detailsBase: PD_DETAILS_BASE,
       listUrl: pdListUrlFor(req, submission),
-      downloadUrl: '/public/submission-files/packaging-data/' +
-        (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
-      history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES, family),
+      downloadUrl: c.downloadUrl,
+      historyUrl: PD_DETAILS_BASE + '/historical-submissions?ref=' + encodeURIComponent(ref),
       // Who took each action and when, as on registration.
       activity: registrationActivity(req, [submission], ref, {
         overrides: getPackagingOverrides(req),
@@ -2708,6 +2759,20 @@ function registerCdpMigrationRoutes (router) {
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
       querySuccess: querySuccess,
+      version: version
+    })
+  })
+
+  // Submission history, as for registration.
+  router.get(BASE + '/packaging-data/historical-submissions', function (req, res) {
+    var c = packagingCase(req)
+    if (!c) return res.redirect(PD_LIST_URL)
+    res.render(VIEW + '/historical-submissions', {
+      submission: c.submission,
+      section: 'packaging-data',
+      backLinkHref: pdDetailsUrlFor(c.submission.refNumber),
+      downloadUrl: c.downloadUrl,
+      history: c.history,
       version: version
     })
   })
