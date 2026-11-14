@@ -231,16 +231,6 @@
       {% endif %}
     {% endif %}
 
-    {# Feature flag a21-previous-submissions, off by default: a link to the
-       Submission history page, in a new tab. #}
-    {% if data['a21-previous-submissions'] == 'on' %}
-      {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">View submission history (opens in new tab)</a>{% endset %}
-      {% set _ = baseRows.push({
-        key: { text: "Submission history" },
-        value: { html: historyLinkHtml }
-      }) %}
-    {% endif %}
-
     {# As on certificate details: an h2 over a plain list, no summary card. #}
     <hr class="govuk-section-break govuk-section-break--l">
 
