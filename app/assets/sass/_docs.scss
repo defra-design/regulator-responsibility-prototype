@@ -799,6 +799,31 @@
   white-space: nowrap;
 }
 
+// In a table cell a pill sits on its own line, so it never wraps in among a
+// link or a sentence, with space below so stacked pills (one per gap) breathe.
+// .app-doc-inline keeps a run of pills in a line, as a key does.
+.docs-content td,
+.app-doc main td {
+  .govuk-tag,
+  .status {
+    display: block;
+    width: fit-content;
+    margin-bottom: govuk-spacing(2);
+  }
+
+  .app-doc-inline .govuk-tag,
+  .app-doc-inline .status {
+    display: inline-block;
+    margin-bottom: 0;
+  }
+
+  // A reference above its pill (CSA-S-124) stays on one line.
+  a:has(+ .govuk-tag),
+  a:has(+ .status) {
+    white-space: nowrap;
+  }
+}
+
 // Rating pills for audits, readiness docs and refinement packs: compact, one
 // line, so a table of them stays calm. Text always carries the rating; the
 // colour only supports it. Top level of both doc templates, so Markdown docs
