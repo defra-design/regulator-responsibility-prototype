@@ -785,18 +785,41 @@
   }
 }
 
-// Rating pills for audits and readiness docs. Text always carries the rating;
-// the colour only supports it.
-.app-doc .status {
-  display: inline-block;
-  padding: 1px 8px;
-  border-radius: 3px;
+// Every GOV.UK tag inside a doc's content is a compact pill too, keeping its
+// colour: generated docs (scenarios and gaps) and copies of service statuses
+// read calmer in long tables. The chrome's phase banner sits outside, so it
+// keeps the service's tag.
+.docs-content .govuk-tag,
+.app-doc main .govuk-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
 
-  &--good { background: #cce2d8; color: #00703c; }
-  &--warn { background: #fcd7b3; color: #b35900; }
-  &--bad { background: #f6d7d2; color: #d4351c; }
+// Rating pills for audits, readiness docs and refinement packs: compact, one
+// line, so a table of them stays calm. Text always carries the rating; the
+// colour only supports it. Top level of both doc templates, so Markdown docs
+// (.docs-content) get it too. Not for copies of the prototype's own status
+// tags: those stay govuk-tag, as the service shows them.
+.app-doc .status,
+.docs-content .status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: baseline;
+
+  &--good { background: #cce2d8; color: #005a30; }
+  &--warn { background: #fcd7b3; color: #6e3619; }
+  &--bad { background: #f6d7d2; color: #942514; }
+  &--neutral { background: #e5e6e7; color: #383f43; }
+  &--info { background: #d2e2f1; color: #0c2d4a; }
 }
 
 // Positive and negative marks: a tick or cross in place of a list bullet.

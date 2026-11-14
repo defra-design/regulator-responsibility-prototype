@@ -36,8 +36,11 @@ The output is one short Markdown document, the pack, built from
 - Write for design and product, not developers: say what the user sees and
   does, and which need or requirement it meets. No file paths, line
   numbers or code fixes in the pack.
-- Show every status as a GOV.UK tag from the pack's key, so a reader can
-  see at a glance whether it is in a good place. Put lists in tables.
+- Show every status as a status pill from the pack's key
+  (`<strong class="status status--good|warn|bad|neutral|info">`), so a
+  reader can see at a glance whether it is in a good place. Not GOV.UK
+  tags: those are for copies of the service's own statuses. One pill per
+  cell at most; open questions need no pill. Put lists in tables.
 - Never answer a question for the team. If no source settles it, it is a
   question.
 - Tag every claim with the tags in the pack's key: `grounded`,
@@ -210,7 +213,7 @@ For each, say:
 
 Group the questions under the running order's items, then "For people
 outside the room", then "Closed". Link each to its gap in the scenarios
-doc, with the gap's severity tag.
+doc, with the gap's severity pill.
 
 If the prototype has a bug, list it under "What the prototype needs to
 change" for the tester. Do not fix it.
@@ -227,7 +230,7 @@ Give each one a readiness line, and the pack one overall:
   through, not counting scenarios already tested (Matt Wynne and Dan North,
   not GDS)
 
-Show each as a tag, and the overall one as the pack's Verdict. It is a
+Show each as a pill, and the overall one as the pack's Verdict. It is a
 judgement, not a gate. Put the running order in the pack: ready
 items first, each with what to open and its blocking questions. Allow
 about 25 minutes an item (not GDS). If the items do not fit the session

@@ -6,26 +6,26 @@
 
 | | |
 |---|---|
-| Verdict | [One tag: Ready to discuss / Needs team decisions / Answer the Before questions first / Too big: split] [One sentence] |
+| Verdict | [One pill: Ready to discuss / Needs team decisions / Answer the Before questions first / Too big: split] [One sentence] |
 | Updated | [Date]. Prepared [date]. [Not yet refined / Refined (date)] |
 | Session | [Date, time and length] |
 | In the room | [Roles only] |
 | Requirements | [IDs and link], [date] |
 | See it | [Prototype link] |
-| Key | <strong class="govuk-tag govuk-tag--green">Met</strong> in place and tested<br><strong class="govuk-tag govuk-tag--yellow">Needs a decision</strong> the team decides<br><strong class="govuk-tag govuk-tag--red">Missing</strong> not covered yet<br><strong class="govuk-tag govuk-tag--grey">Not tested</strong> not checked recently<br><strong class="govuk-tag govuk-tag--blue">Closed</strong> answered |
+| Key | <strong class="status status--good">Met</strong> in place and tested · <strong class="status status--warn">Needs a decision</strong> the team decides · <strong class="status status--bad">Missing</strong> not covered yet · <strong class="status status--neutral">Not tested</strong> not checked recently · <strong class="status status--info">Closed</strong> answered |
 
 ## Where it stands
 
 | Goal | Status | In short | Evidence |
 |---|---|---|---|
-| Requirements met | [Tag] | [How many met, and the exception] | [Link] |
-| User needs met | [Tag] | [How many met] | [User needs](#user-needs) below |
-| Edge and error cases | [Tag] | [Scenarios, working, gaps by severity] | [Link] |
-| Data states | [Tag] | [What has an example, what does not] | [Link] |
-| Wording | [Tag] | [What is open, question number] | [Link] |
-| Pictures for the session | [Tag] | [Sitemap, user flows, date captured] | [Links] |
-| Accessibility | [Tag] | [Date of the last report] | [Link] |
-| [Other relevant area] | [Tag] | [Question numbers] | — |
+| Requirements met | [Pill] | [How many met, and the exception] | [Link] |
+| User needs met | [Pill] | [How many met] | [User needs](#user-needs) below |
+| Edge and error cases | [Pill] | [Scenarios, working, gaps by severity] | [Link] |
+| Data states | [Pill] | [What has an example, what does not] | [Link] |
+| Wording | [Pill] | [What is open, question number] | [Link] |
+| Pictures for the session | [Pill] | [Sitemap, user flows, date captured] | [Links] |
+| Accessibility | [Pill] | [Date of the last report] | [Link] |
+| [Other relevant area] | [Pill] | [Question numbers] | — |
 
 Not relevant: [area: reason · area: reason]
 
@@ -39,49 +39,49 @@ From the [user needs log]([link]), quoted exactly.
 
 | ID | Users need | So that | Status | See it |
 |---|---|---|---|---|
-| [ID] | "[need, quoted]" | "[so that, quoted]" | [Tag] | [Prototype link] |
+| [ID] | "[need, quoted]" | "[so that, quoted]" | [Pill] | [Prototype link] |
 
 ## Rules the prototype follows
 
 | Rule | Status | Evidence |
 |---|---|---|
-| [One line] | [Works / Needs a decision tag] | [Scenario link, or source tag and link] |
+| [One line] | [Works / Needs a decision pill] | [Scenario link, or source tag and link] |
 
 ## Running order
 
 | Item | Open | Questions | Readiness |
 |---|---|---|---|
-| [1. Rule group or slice] | [Prototype link, who is signed in, starting state] | [Q numbers or none] | [Tag: Ready to discuss / Answer Q[n] first / Too big: split] |
+| [1. Rule group or slice] | [Prototype link, who is signed in, starting state] | [Q numbers or none] | [Pill: Ready to discuss / Answer Q[n] first / Too big: split] |
 
 About 25 minutes an item.
 
 ## Open questions
 
-Severity comes from the matching gap: <strong class="govuk-tag govuk-tag--orange">Medium</strong> needs an answer before development, <strong class="govuk-tag govuk-tag--grey">Low</strong> can follow. `prototype-only` means only the prototype shows it so far.
+Severity comes from the matching gap: <strong class="status status--warn">Medium</strong> needs an answer before development, <strong class="status status--neutral">Low</strong> can follow. "Prototype only" means only the prototype shows it so far.
 
 ### Item [1]: [title]
 
-| # | Question | Gap | Who answers | Status |
-|---|---|---|---|---|
-| Q1 | [Question] | [Scenario link and severity tag, or —] | [Role] | <strong class="govuk-tag govuk-tag--yellow">Open</strong> |
+| # | Question | Gap | Who answers |
+|---|---|---|---|
+| Q1 | [Question] | [Scenario link and severity pill, one per line, or —] | [Role] |
 
 ### For people outside the room
 
-| # | Question | Who answers | Status |
-|---|---|---|---|
-| Q[n] | [Question] | [Role] | [Open / Parked tag] |
+| # | Question | Who answers |
+|---|---|---|
+| Q[n] | [Question, "(parked)" if not needed for this work] | [Role] |
 
 ### Closed
 
 | # | Question | Answer |
 |---|---|---|
-| Q[n] | [Question] | <strong class="govuk-tag govuk-tag--blue">Closed</strong> [answer, who, date] |
+| Q[n] | [Question] | <strong class="status status--info">Closed</strong> [answer, who, date] |
 
 ## What the prototype needs to change
 
 | Change | Status | Gap |
 |---|---|---|
-| [One line, for the tester] | [Tag] | [Scenario link] |
+| [One line, for the tester] | [Pill] | [Scenario link] |
 
 ## Since the last pack
 
@@ -91,7 +91,7 @@ Severity comes from the matching gap: <strong class="govuk-tag govuk-tag--orange
 
 | # | Assumption | Status | How we'll check |
 |---|---|---|---|
-| A1 | [Statement] | <strong class="govuk-tag govuk-tag--grey">Not tested</strong> | [Research, data or policy] |
+| A1 | [Statement] | <strong class="status status--neutral">Not tested</strong> | [Research, data or policy] |
 
 <!-- After the session, add: -->
 
