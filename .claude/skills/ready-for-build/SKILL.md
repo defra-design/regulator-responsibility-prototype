@@ -17,8 +17,7 @@ description: >
   templates, macros and styles against that repository's conventions and the
   GOV.UK Design System, and, with the user's agreement, updates the prototype
   to fit. Writes the overall Ready / Not ready verdict at the top of the
-  scenarios and gaps doc, so one doc holds the verdict and its evidence,
-  then writes a short,
+  scenarios and gaps doc, beside its evidence. Then writes a short,
   visual build guide for developers: what changes, what each feature must do,
   its scenarios, and front-end code examples in the live repository's shape.
   Use when the user asks to "get a feature ready for build", "is this ready
@@ -140,9 +139,10 @@ every scenario cites one.
   existing build guides, any states model. Use the newest agreed set of
   requirements only, and cite its IDs. An older set's IDs may mean something
   else now: note any you find in the old catalogue and map them across.
-- **A refinement pack** for the feature, if there is one: each open question
-  a real user situation reaches becomes a gap here, with the pack's question
-  in `gap.question`, so the two never disagree.
+- **Open questions from refinement** (a pack or notes the team wrote for a
+  refinement or three amigos session), if there are any: each one a real
+  user situation reaches becomes a gap here, with the question in
+  `gap.question`, so the two never disagree.
 <!-- repo-only -->
 - **Briefs** for the feature in `briefs/`: their Scenarios tables, written by
   the `business-analyst` agent before the build, seed the catalogue. Carry each
@@ -294,7 +294,7 @@ Trace the feature back to what it is supposed to satisfy.
 - Here: the feature's **requirements docs** (e.g. `/docs/certificates-of-compliance/requirements/*`, with IDs like `AU-1`, `BU-2`), the **central user needs log** at `/docs/caseworking/research/regulator-user-needs` (IDs `MON` monitoring and auto-flagging, `CWM` casework management, `INV` active investigation and comparison, `ENG` engagement and contact, `AUD` audit inspection, `NFR` cross-cutting and non-functional; two-digit numbers such as `CWM-04`), the folder `README.md`, and any `product requirements` doc.
 <!-- /repo-only -->
 - List **every** linked requirement / user-need ID in scope for this feature, from the newest agreed set. Flag any ID from an older set that now means something else.
-- For each: is it **met** by the prototype? Point to where (a page link). Mark **Met / Partial / Not met / Out of scope (with reason)**. If the project keeps one requirements doc with each ID's status, update it there and link to it rather than copying the table.
+- For each: is it **met** by the prototype? Point to where (a page link). Mark **Met / Partial / Not met / Out of scope (with reason)**. If the project keeps one requirements doc with each ID's status, offer to update it there (ask first) and link to it rather than copying the table.
 - Spawn the **`qa-reviewer`** agent to verify requirements against the implementation and catch integration gaps. Ask it to report only: this review changes nothing.
 - Flag any requirement with **no** corresponding UI, and any UI with no backing requirement.
 
@@ -452,11 +452,16 @@ the prototype runs. Show the list of changes and get a yes before making them.
   go stale. Write, in plain words:
   - **Verdict**, with the date: Ready / Not ready. If not ready, what is
     missing in one sentence.
-  - **One line per gate**: requirements met (link the requirements doc if the
-    project has one), error, empty and edge cases (the scenario totals and
+  - **One line per gate**: requirements met (link the requirements doc if it is on
+    the prototype; otherwise name it), error, empty and edge cases (the scenario totals and
     the gaps by severity), data states, accessibility (link the
     accessibility-review report and its date).
   - **Not checked**, and anything left out of scope on purpose.
+
+  `summary` goes on the page as written, so write it in your own words.
+  Refer to gaps by their ID; never copy gap, question or refinement text
+  into it. Link only to paths on the prototype: name an outside
+  requirements doc, don't link it.
 
   The doc's gap table is the prioritised gaps, and its Decisions needed list
   is the open questions. Live-service fit goes in the build guide, not here.

@@ -55,9 +55,9 @@ The output is one short Markdown document, the pack, built from
   | `status--info` | Closed |
 
   The docs stylesheet lays pills out: in a table cell each pill drops onto
-  its own line under the link or sentence before it, with space between, so
-  write a gap cell as link then pill, one after another, with no commas or
-  `<br>`. A key keeps each pill beside its meaning by wrapping each item in
+  its own line under the link or sentence before it, with space between.
+  In a table cell that holds gap links, write each link followed by its
+  pill, with no commas or `<br>` between them. A key keeps each pill beside its meaning by wrapping each item in
   `<span class="app-doc-inline">`, as the template does. Say "(prototype
   only)" in plain text, not as a code tag.
 - Never answer a question for the team. If no source settles it, it is a
