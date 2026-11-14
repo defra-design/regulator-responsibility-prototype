@@ -45,7 +45,7 @@ From the [user needs log]([link]), quoted exactly.
 
 | Rule | Status | Evidence |
 |---|---|---|
-| [One line] | [Works / Needs a decision pill] | [Scenario link, or source tag and link] |
+| [One line] | [Works / Needs a decision pill] | [Scenario link, or the source in words and its link] |
 
 ## Running order
 
@@ -85,7 +85,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 
 ## Since the last pack
 
-- [What changed: moved IDs, wrong tags, rows that no longer hold. Delete this section if there is no earlier pack.]
+- [What changed: moved IDs, wrong sources, rows that are no longer true. Delete this section if there is no earlier pack.]
 
 ## Assumptions
 
