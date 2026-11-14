@@ -811,16 +811,28 @@
     margin-bottom: govuk-spacing(2);
   }
 
+  // One line of a stacked list, such as a key: the pill with its meaning beside it.
+  .app-doc-inline {
+    display: block;
+    margin-bottom: govuk-spacing(1);
+  }
+
   .app-doc-inline .govuk-tag,
   .app-doc-inline .status {
     display: inline-block;
     margin-bottom: 0;
   }
 
-  // A reference above its pill (CSA-S-124) stays on one line.
+  // A reference above its pill (CSA-S-124) stays on one line, with a gap
+  // before the pill.
   a:has(+ .govuk-tag),
   a:has(+ .status) {
     white-space: nowrap;
+  }
+
+  a + .govuk-tag,
+  a + .status {
+    margin-top: govuk-spacing(1);
   }
 }
 

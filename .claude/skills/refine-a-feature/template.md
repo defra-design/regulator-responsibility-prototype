@@ -12,7 +12,7 @@
 | In the room | [Roles only] |
 | Requirements | [IDs and link], [date] |
 | See it | [Prototype link] |
-| Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place and tested · <strong class="status status--warn">Needs a decision</strong> the team decides · <strong class="status status--bad">Missing</strong> not covered yet · <strong class="status status--neutral">Not tested</strong> not checked recently · <strong class="status status--info">Closed</strong> answered</span> |
+| Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place and tested</span><span class="app-doc-inline"><strong class="status status--warn">Needs a decision</strong> the team decides</span><span class="app-doc-inline"><strong class="status status--bad">Missing</strong> not covered yet</span><span class="app-doc-inline"><strong class="status status--neutral">Not tested</strong> not checked recently</span><span class="app-doc-inline"><strong class="status status--info">Closed</strong> answered</span> |
 
 ## Where it stands
 
@@ -63,7 +63,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 
 | # | Question | Gap | Who answers |
 |---|---|---|---|
-| Q1 | [Question] | [Scenario link and severity pill for each gap, or —] | [Role] |
+| Q1 | [Question] | [ID](/docs/[topic]/audits/[feature]-prototype-gaps#[ID]) <strong class="status status--warn">Medium</strong>[ID](/docs/[topic]/audits/[feature]-prototype-gaps#[ID]) <strong class="status status--neutral">Low</strong> | [Role] |
 
 ### For people outside the room
 
