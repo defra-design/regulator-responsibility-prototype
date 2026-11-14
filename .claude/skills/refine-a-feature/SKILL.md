@@ -6,7 +6,9 @@ description: >
   areas the team will need to talk about (users and needs, journey, rules,
   states, data, content, accessibility, security, operations, success),
   links to where the prototype shows each one, and lists what is still open
-  as questions for the right person. After the session, records what was
+  as questions for the right person. Brings the evidence up to date first
+  (scenarios and gaps, sitemap, user flows), so one request gives one pack:
+  the doc the team opens. After the session, records what was
   decided and what the prototype needs to change. It does not write user
   stories, acceptance criteria or estimates: that is the team's job. Use
   when the user says "/refine-a-feature", "prep for refinement", "three
@@ -17,7 +19,9 @@ description: >
 # refine-a-feature
 
 Make sure a refinement session starts with a prototype that covers the main
-areas, and a short list of open questions.
+areas, and a short list of open questions. The pack is the one doc to share:
+it links to the evidence (scenarios and gaps with their verdict, sitemap,
+user flows, requirements) rather than repeating it.
 
 The team does the refining. This skill gives them a prototype to point at
 and the questions worth their time. It does not write their stories,
@@ -138,10 +142,35 @@ they exist for the area:
 - the `service-assessment-check` doc: the team's dated answers for points
   9, 10 and 14
 
-It is out of date if the pages it tested have changed since its date
-(check the version history). If one is missing or out of date, rate from
-what exists, mark the area
-Partly (not tested) and offer that skill. Never block the run on it.
+It is out of date if the pages it tested, or the requirements, have
+changed since its date (check the version history and any change records).
+
+**Bring the evidence up to date yourself, so one request gives the team
+everything.** Say what you are refreshing and why, then:
+
+- **Scenarios doc missing or out of date:** run `ready-for-build`'s
+  "Scenarios and gaps" stage (build or re-check the catalogue, then stop).
+  Its verdict and gaps feed "Where it stands"; link to them, never copy them.
+- **Sitemap or user flows out of date:** re-capture them with the
+  `sitemap-diagram` and `userflow-diagram` skills' refresh steps, then check
+  every screen was captured. If none exist, ask whether to make them: they
+  need the user to say which journeys.
+- **Accessibility report out of date:** do not re-run it here, because it
+  fixes the prototype. Mark Accessibility as Not tested and offer it.
+- **Model of states:** read it if it exists; the scenarios doc's Data states
+  journey covers the rest.
+
+If a refresh cannot run (the prototype is not running, a capture fails),
+rate from what exists, mark the area Not tested, and say so. Never block
+the pack on it.
+<!-- repo-only -->
+
+Here the sitemap and flows refresh with
+`node .claude/skills/userflow-diagram/refresh-flow.js <slug> --force` and the
+area's sitemap script (for allocation, `node scripts/capture-allocation-sitemaps.js`).
+A step that needs a feature flag sets it in its first URL. Commit the
+refreshed evidence with the pack.
+<!-- /repo-only -->
 <!-- repo-only -->
 
 Run the `business-analyst` agent on the area and map its scenarios,

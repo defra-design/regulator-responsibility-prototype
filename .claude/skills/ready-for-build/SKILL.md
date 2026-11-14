@@ -16,8 +16,9 @@ description: >
   front-end repository is on this computer, it also checks the prototype's
   templates, macros and styles against that repository's conventions and the
   GOV.UK Design System, and, with the user's agreement, updates the prototype
-  to fit. Produces a gap
-  report with an overall Ready / Not ready verdict, then writes a short,
+  to fit. Writes the overall Ready / Not ready verdict at the top of the
+  scenarios and gaps doc, so one doc holds the verdict and its evidence,
+  then writes a short,
   visual build guide for developers: what changes, what each feature must do,
   its scenarios, and front-end code examples in the live repository's shape.
   Use when the user asks to "get a feature ready for build", "is this ready
@@ -92,6 +93,14 @@ List every scenario the feature should handle, test each one in the running
 prototype, and keep the list as a catalogue. Gates 1 to 3 are judged on it, the
 user sees its gaps first, and the build guide's scenario tables come from it.
 
+**Write it for the people deciding: design and product.** Say what the user
+sees and does, and which need or requirement it meets. Gaps say what is
+missing for the user and the decision needed, not a code fix. Keep file paths,
+line numbers and code out of the catalogue's text; give them to the user in
+chat when they help. Something only a hand-made request can reach is not a
+gap; a real situation that reaches it (a list left open while someone else
+decides the case) is.
+
 **You write the catalogue. A script builds the doc from it.**
 
 ```bash
@@ -128,7 +137,12 @@ every scenario cites one.
 - **Memory and project notes**: decisions the team has made (these become
   `team-decision` sources) and rules already settled.
 - **Research and analysis**: user needs, research findings, requirement docs,
-  existing build guides, any states model.
+  existing build guides, any states model. Use the newest agreed set of
+  requirements only, and cite its IDs. An older set's IDs may mean something
+  else now: note any you find in the old catalogue and map them across.
+- **A refinement pack** for the feature, if there is one: each open question
+  a real user situation reaches becomes a gap here, with the pack's question
+  in `gap.question`, so the two never disagree.
 <!-- repo-only -->
 - **Briefs** for the feature in `briefs/`: their Scenarios tables, written by
   the `business-analyst` agent before the build, seed the catalogue. Carry each
@@ -153,6 +167,13 @@ scenario found twice is listed once, with both lenses.
 
 For a large feature, run the five lenses as separate agents in parallel, each
 given the sources, then merge and remove duplicates.
+
+Group the `state-x-page` scenarios that check each state on its own, one per
+combination (every status, by who holds the record, by type of user or
+record), under a journey called `Data states`. A combination no record shows
+is a `no-example-data` gap. Scenarios for a later release go under journeys
+that start `Future release:`, listed last, so the first release reads on its
+own.
 
 Each scenario is one entry in `scenarios`:
 
@@ -227,6 +248,8 @@ questions that need a decision.
 
 ### Re-check an existing catalogue
 
+- Find what changed since the catalogue's `generated` date: the version
+  history of the pages it tests, and any newer requirements or decisions.
 - Re-test every `gap`, and every scenario whose pages or rules changed.
 - A gap that now works: `result: "pass"`, move `gap` to `resolvedGap`, and
   add `fixed: { "date": "YYYY-MM-DD", "how": "..." }`. The doc shows how it
@@ -270,8 +293,8 @@ Trace the feature back to what it is supposed to satisfy.
 <!-- repo-only -->
 - Here: the feature's **requirements docs** (e.g. `/docs/certificates-of-compliance/requirements/*`, with IDs like `AU-1`, `BU-2`), the **central user needs log** at `/docs/caseworking/research/regulator-user-needs` (IDs `MON` monitoring and auto-flagging, `CWM` casework management, `INV` active investigation and comparison, `ENG` engagement and contact, `AUD` audit inspection, `NFR` cross-cutting and non-functional; two-digit numbers such as `CWM-04`), the folder `README.md`, and any `product requirements` doc.
 <!-- /repo-only -->
-- List **every** linked requirement / user-need ID in scope for this feature.
-- For each: is it **met** by the prototype? Point to where (`file:line` / route). Mark **Met / Partial / Not met / Out of scope (with reason)**.
+- List **every** linked requirement / user-need ID in scope for this feature, from the newest agreed set. Flag any ID from an older set that now means something else.
+- For each: is it **met** by the prototype? Point to where (a page link). Mark **Met / Partial / Not met / Out of scope (with reason)**. If the project keeps one requirements doc with each ID's status, update it there and link to it rather than copying the table.
 - Spawn the **`qa-reviewer`** agent to verify requirements against the implementation and catch integration gaps. Ask it to report only: this review changes nothing.
 - Flag any requirement with **no** corresponding UI, and any UI with no backing requirement.
 
@@ -416,26 +439,36 @@ the prototype runs. Show the list of changes and get a yes before making them.
 3. **Scenarios and gaps** — build or re-check the catalogue, build its doc, and show the user the gaps ("Scenarios and gaps" above). For a gaps-only check, stop here.
 4. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4. Spawn the relevant quality agents **in parallel** (`route-checker`, `design-reviewer`, `content-designer`, `qa-reviewer`), and ask each to report only.<!-- repo-only --> Here also `persona-journey-tracer`.<!-- /repo-only -->
 5. **Check the front end against the live service** ("Fit the front end to the live service").
-6. **Score** each gate, supporting dimension and the live-service fit: **PASS** / **GAP** (with `file:line` + the fix) / **N/A**.
-7. **Report** with an overall verdict.
+6. **Score** each gate, supporting dimension and the live-service fit: **PASS** / **GAP** / **N/A**. Give the user `file:line` and the fix in chat; the doc says what the user sees.
+7. **Report**: write the verdict into the scenarios doc's summary (see Output), rebuild it, and give the user its address.
 8. **Prepare the prototype** for build: fix the gaps the user wants fixed, including the live-service fit. Show each code change and get a yes before making it.
 9. **Write the build guide** (below), once the prototype is in the state developers will build from.
 
 ## Output
 
-- **Full review** → write it to a file. Ask the user where to save it. If they have no preference, use `build-readiness/<feature>-build-readiness.md` in the project. Use plain headings, with the verdict in bold at the top.
+- **Full review** → the verdict goes at the top of the scenarios doc, in the
+  catalogue's `doc.summary`, then rebuild. One doc holds the verdict and its
+  evidence, so they never disagree, and there is no separate review file to
+  go stale. Write, in plain words:
+  - **Verdict**, with the date: Ready / Not ready. If not ready, what is
+    missing in one sentence.
+  - **One line per gate**: requirements met (link the requirements doc if the
+    project has one), error, empty and edge cases (the scenario totals and
+    the gaps by severity), data states, accessibility (link the
+    accessibility-review report and its date).
+  - **Not checked**, and anything left out of scope on purpose.
+
+  The doc's gap table is the prioritised gaps, and its Decisions needed list
+  is the open questions. Live-service fit goes in the build guide, not here.
 <!-- repo-only -->
-  Here it goes in the docs library instead: copy `app/docs/_template.html` to `app/docs/<topic>/audits/<area>-build-readiness.html`, title it `<Area> build readiness` (with what it covers after a colon where an area has several, for example `Allocation build readiness: CSoC`, file `allocation-build-readiness-csoc.html`), and give the user its URL. (It is a point-in-time verdict: archive it to `app/docs/<topic>/archive/` once its gaps close and the build guide is handed over. Follows the project's "human-facing deliverables → docs library" rule; obey the docs house style — no callout boxes, plain headings, a bold statement block for the verdict.)
+  Here the scenarios doc is the `<Area> prototype gaps` doc in
+  `app/docs/<topic>/audits/`. Older separate `*-build-readiness.html` docs are
+  archived in `app/docs/<topic>/archive/`; do not write new ones. The
+  refinement pack (`refine-a-feature`) links to this verdict rather than
+  repeating it.
 <!-- /repo-only -->
-- **Scenarios and gaps** → the catalogue and its doc (see "Scenarios and gaps"). Link the doc from the review.
+- **Scenarios and gaps** only → the catalogue and its doc, with no verdict.
 - **Quick check** → a short chat summary is fine.
-
-Structure the report as:
-
-- **Verdict** — Ready / Not ready. If not ready, the blockers in one line each.
-- **Gate results** — a row per gate: PASS / GAP, with the specific findings and `file:line`.
-- **Requirements trace** — a table of every linked requirement / user-need ID → Met / Partial / Not met / Out of scope, with where.
-- **Prioritised gaps** — Blocker (stops build) / Should-fix / Nice-to-have, each with the fix.
 
 A gap is not a failure — it is a decision to make and record before build. Be
 specific and honest: if a flow is broken or a requirement is unmet, say so with

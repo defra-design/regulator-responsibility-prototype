@@ -179,9 +179,10 @@ Here: copy `app/docs/_template.html` to
 `/docs/<topic>/audits/<section>-service-standard-readiness`. List it under its
 section in `DOCS_SECTIONS` in `app/routes.js` (in `docs`, never `key`). Follow
 the docs house style and the report shape of
-`app/docs/certificates-of-compliance/audits/allocation-build-readiness-csoc.html`.
-Use `.status--good`, `--warn` and `--bad` for the ratings, and a grey one for
-Cannot assess from here.
+`app/docs/certificates-of-compliance/archive/allocation-build-readiness-csoc.html`
+(archived; ready-for-build now puts its verdict at the top of the
+`*prototype-gaps*` doc). Use `.status--good`, `--warn` and `--bad` for the
+ratings, and `.status--neutral` for Cannot assess from here.
 <!-- /repo-only -->
 
 If the section already has a report, update it and add what changed, rather
