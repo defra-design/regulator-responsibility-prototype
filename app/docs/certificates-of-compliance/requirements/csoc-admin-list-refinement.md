@@ -12,7 +12,7 @@
 | In the room | Product manager, business analyst, developer, tester, interaction designer, content designer |
 | Requirements | [CA-01 to CA-14](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements), 13 November 2026, one role |
 | See it | [Certificates list, admin user](/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user) |
-| Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place and tested</span><span class="app-doc-inline"><strong class="status status--warn">Needs a decision</strong> the team decides</span><span class="app-doc-inline"><strong class="status status--bad">Missing</strong> not covered yet</span><span class="app-doc-inline"><strong class="status status--neutral">Not tested</strong> not checked recently</span><span class="app-doc-inline"><strong class="status status--info">Closed</strong> answered</span> |
+| Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place, with proof (a test, a report or a dated team answer)</span><span class="app-doc-inline"><strong class="status status--warn">Needs a decision</strong> the team has to decide how it works</span><span class="app-doc-inline"><strong class="status status--bad">Missing</strong> not covered yet</span><span class="app-doc-inline"><strong class="status status--neutral">Not tested</strong> not checked recently</span><span class="app-doc-inline"><strong class="status status--info">Closed</strong> answered</span> |
 
 ## Where it stands
 

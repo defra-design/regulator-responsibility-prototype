@@ -12,7 +12,7 @@
 | In the room | [Roles only] |
 | Requirements | [IDs and link], [date] |
 | See it | [Prototype link] |
-| Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place and tested</span><span class="app-doc-inline"><strong class="status status--warn">Needs a decision</strong> the team decides</span><span class="app-doc-inline"><strong class="status status--bad">Missing</strong> not covered yet</span><span class="app-doc-inline"><strong class="status status--neutral">Not tested</strong> not checked recently</span><span class="app-doc-inline"><strong class="status status--info">Closed</strong> answered</span> |
+| Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place, with proof (a test, a report or a dated team answer)</span><span class="app-doc-inline"><strong class="status status--warn">Needs a decision</strong> the team has to decide how it works</span><span class="app-doc-inline"><strong class="status status--bad">Missing</strong> not covered yet</span><span class="app-doc-inline"><strong class="status status--neutral">Not tested</strong> not checked recently</span><span class="app-doc-inline"><strong class="status status--info">Closed</strong> answered</span> |
 
 ## Where it stands
 
@@ -51,7 +51,7 @@ From the [user needs log]([link]), quoted exactly.
 
 | Item | Open | Questions | Readiness |
 |---|---|---|---|
-| [1. Rule group or slice] | [Prototype link, who is signed in, starting state] | [Q numbers or none] | [Pill: Ready to discuss / Answer Q[n] first / Too big: split] |
+| [1. A group of rules or a part of the feature] | [Prototype link, who is signed in, starting state] | [Q numbers or none] | [Pill: Ready to discuss / Answer the Before questions first (or Answer Q[n] first) / Too big: split] |
 
 About 25 minutes an item.
 
@@ -63,7 +63,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 
 | # | Question | Gap | Who answers |
 |---|---|---|---|
-| Q1 | [Question] | [ID](/docs/[topic]/audits/[feature]-prototype-gaps#[ID]) <strong class="status status--warn">Medium</strong>[ID](/docs/[topic]/audits/[feature]-prototype-gaps#[ID]) <strong class="status status--neutral">Low</strong> | [Role] |
+| Q1 | [Question] | [ID]([link to the gap]) <strong class="status status--warn">Medium</strong>[ID]([link to the gap]) <strong class="status status--neutral">Low</strong> | [Role] |
 
 ### For people outside the room
 
@@ -75,7 +75,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 
 | # | Question | Answer |
 |---|---|---|
-| Q[n] | [Question] | <strong class="status status--info">Closed</strong> [answer, who, date] |
+| Q[n] | [Question] | <strong class="status status--info">Closed</strong> [answer, role, date] |
 
 ## What the prototype needs to change
 

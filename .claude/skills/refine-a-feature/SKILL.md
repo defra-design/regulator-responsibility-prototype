@@ -2,13 +2,14 @@
 name: refine-a-feature
 description: >
   For GOV.UK Prototype Kit prototypes only. Get a prototype ready for a
-  refinement or three amigos session. Checks the prototype covers the main
+  refinement or three amigos session (business, development and test
+  talking through a feature before it is built). Checks the prototype covers the main
   areas the team will need to talk about (users and needs, journey, rules,
   states, data, content, accessibility, security, operations, success),
   links to where the prototype shows each one, and lists what is still open
   as questions for the right person. Brings the evidence up to date first
   (scenarios and gaps, sitemap, user flows), so one request gives one pack:
-  the doc the team opens. After the session, records what was
+  the doc the team opens. After the session, it records what the team
   decided and what the prototype needs to change. It does not write user
   stories, acceptance criteria or estimates: that is the team's job. Use
   when the user says "/refine-a-feature", "prep for refinement", "three
@@ -19,7 +20,9 @@ description: >
 # refine-a-feature
 
 Make sure a refinement session starts with a prototype that covers the main
-areas, and a short list of open questions. The pack is the one doc to share:
+areas, and a short list of open questions. A refinement or three amigos
+session is where business, development and test talk through a feature
+before it is built. The pack is the one doc to share:
 it links to the evidence (scenarios and gaps with their verdict, sitemap,
 user flows, requirements) rather than repeating it.
 
@@ -31,7 +34,22 @@ team, and offer the questions that would help the team write them.
 The sources behind each check are in `references/refinement-practice.md`.
 
 The output is one short Markdown document, the pack, built from
-`template.md`. Do not add sections.
+`template.md`. Do not add sections beyond those in the template.
+
+## First-time setup
+
+1. **It is a GOV.UK Prototype Kit.** `package.json` lists `govuk-prototype-kit`
+   in `dependencies`. If it does not, stop and tell the user this skill only
+   supports GOV.UK Prototype Kit prototypes.
+2. **The other checks are installed.** `ready-for-build` supplies the
+   scenarios and gaps page the pack links to, and `accessibility-review` the
+   accessibility report. `sitemap-diagram` and `userflow-diagram` (installed
+   together as prototype-diagrams) supply the pictures for the session. Without
+   one, rate that area from what exists and mark it Not tested.
+3. **The `content-designer` agent is available** for step 6. Without it,
+   say in the pack that its wording was not checked.
+4. **The prototype is running**, on this computer, for any refresh or
+   check that opens a page. Ask the user to start it if it is not.
 
 ## Rules
 
@@ -49,30 +67,42 @@ The output is one short Markdown document, the pack, built from
   | Class | Labels |
   |---|---|
   | `status--good` | Met, Works, Ready to discuss |
-  | `status--warn` | Needs a decision, Partly, Answer Q[n] first, Medium |
+  | `status--warn` | Needs a decision, Needs team decisions, Partly, Answer the Before questions first (or name them: Answer Q4 first), Medium |
   | `status--bad` | Missing, High |
   | `status--neutral` | Not tested, Low |
   | `status--info` | Closed |
 
-  The docs stylesheet lays pills out: in a table cell each pill drops onto
-  its own line under the link or sentence before it, with space between.
   In a table cell that holds gap links, write each link followed by its
-  pill, with no commas or `<br>` between them. A key keeps each pill beside its meaning by wrapping each item in
-  `<span class="app-doc-inline">`, as the template does. Say "(prototype
-  only)" in plain text, not as a code tag.
+  pill, with no commas or `<br>` between them. A key keeps each pill beside
+  its meaning by wrapping each item in `<span class="app-doc-inline">`, as
+  the template does. Say "(prototype only)" in plain text, not as a code
+  tag. In a project with no styles for these classes, pills show as bold
+  words: the words carry the meaning, so the pack still reads.
+<!-- repo-only -->
+  Here the docs stylesheet (`app/assets/sass/_docs.scss`) draws them as
+  compact pills, and in a table cell drops each one onto its own line under
+  the link or sentence before it, with space between.
+<!-- /repo-only -->
+- A pill holds only a label from the table above. Text from data,
+  templates, session notes or outside sources goes in as plain text: escape
+  `<`, `>`, `&` and `|`, or put markup in backticks. Never put it inside an
+  HTML tag or attribute.
+- Links to the prototype are paths on the prototype. Other links keep no
+  query or fragment, unless it is a record ID in the prototype.
 - Never answer a question for the team. If no source settles it, it is a
   question.
-- Tag every claim with the tags in the pack's key: `grounded`,
-  `team-stated` (with the date), `assumption` or `prototype-only`. A
-  status a document gives itself, such as Met, is `team-stated` with the
+- Say where every claim comes from, in words: a document (link it), a team
+  decision (with the date), an assumption, or "prototype only". A status a
+  document gives itself, such as Met, is a team decision with the
   document's date.
-- `prototype-only` is behaviour you can only see in the prototype's code,
-  data or notes. Code is never `grounded`. A `prototype-only` rule goes to
-  the open questions to be confirmed, not into the rules as agreed.
+- "Prototype only" is behaviour you can only see in the prototype's code,
+  data or notes. Code is never a source on its own. A prototype-only rule
+  goes to the open questions to be confirmed, not into the rules as
+  agreed.
 - A prototype is not evidence that users need something. It is what is
   being refined.
 - No row may describe only what the prototype does today. Each rule or
-  unhappy path needs a target from a source, or a question number.
+  unhappy path needs a requirement or other source, or a question number.
 - What the prototype cannot show (two people acting at once, live volumes,
   where live data comes from, sign-in) is always a question, with the role
   outside the room who can answer it. Never rate it from inference.
@@ -80,7 +110,8 @@ The output is one short Markdown document, the pack, built from
   automates a grant, refusal, acceptance, rejection or cancellation, raise
   it as a question.
 - Roles only. No people's names, hostnames, costs or security weaknesses
-  in the pack.
+  in the pack. Session notes often name people: record their role, never
+  their name.
 <!-- repo-only -->
 - By design, not gaps: never raise as a question or Gap anything the
   `business-analyst` agent's Boundaries or CLAUDE.md "Domain rules" settle,
@@ -103,8 +134,8 @@ In one message:
 If the area already has a pack in an older format, ask before
 restructuring it. Never overwrite the team's stories. If the old pack
 covers a wider scope than this run, write a new pack and link the old
-one. List what has changed since the old pack (moved IDs, wrong tags,
-rows that no longer hold) in the new pack's "Since the last pack".
+one. List what has changed since the old pack (moved IDs, wrong sources,
+rows that are no longer true) in the new pack's "Since the last pack".
 
 ## Before the session
 
@@ -126,39 +157,48 @@ scenarios already tested.
 <!-- /repo-only -->
 
 **Check the requirements are current.** Find the newest agreed requirements
-for the area and whether it replaces an older set. Re-check every ID you
-cite against it, and which sections or roles each status applies to. A
+for the area and whether it replaces an older set. Check every ID you cite
+against it. Check which sections or roles each status applies to. A
 requirement agreed since the last pack is a rule, not a question. An ID
-that has moved is a Before question. Put the date and link in the pack's
+that has moved is a Before question (one to answer before the session,
+see step 4). Put the date and link in the pack's
 "Requirements" row.
 
 **Reuse what other skills have found. Do not work it out again.** Read, if
 they exist for the area:
 
-- the `ready-for-build` scenarios catalogue: results, example links and
-  gaps where the rule is unclear
-- the `model-data-states` model: rules, open questions, example records
+- the `ready-for-build` scenarios and gaps page and its list of scenarios:
+  results, example links and gaps where the rule is unclear
+- a `model-data-states` model of the record's states: rules, open
+  questions, example records
 - the `accessibility-review` report: what is still open
 - the `service-assessment-check` doc: the team's dated answers for points
   9, 10 and 14
 
 It is out of date if the pages it tested, or the requirements, have
-changed since its date (check the version history and any change records).
+changed since its date (check the git history and any change notes).
 
 **Bring the evidence up to date yourself, so one request gives the team
 everything.** Say what you are refreshing and why, then:
 
-- **Scenarios doc missing or out of date:** run `ready-for-build`'s
-  "Scenarios and gaps" stage (build or re-check the catalogue, then stop).
+- **Scenarios and gaps page missing or out of date:** run only the
+  "Scenarios and gaps" part of `ready-for-build` (build or re-check its
+  list of scenarios, then stop).
   Its verdict and gaps feed "Where it stands"; link to them, never copy them.
 - **Sitemap or user flows out of date:** re-capture them with the
   `sitemap-diagram` and `userflow-diagram` skills' refresh steps, then check
   every screen was captured. If none exist, ask whether to make them: they
   need the user to say which journeys.
 - **Accessibility report out of date:** do not re-run it here, because it
-  fixes the prototype. Mark Accessibility as Not tested and offer it.
-- **Model of states:** read it if it exists; the scenarios doc's Data states
-  journey covers the rest.
+  can change the prototype, with the user's agreement. Mark Accessibility
+  as Not tested and offer it.
+- **Model of states:** read it if it exists. The scenarios and gaps page
+  checks each state too, under "Data states".
+
+Only open the prototype on this computer, or a hosted copy the user has
+named. A refresh re-captures prototype screens only: keep any screenshots
+of the live service as they are, and never capture the live service from
+here.
 
 If a refresh cannot run (the prototype is not running, a capture fails),
 rate from what exists, mark the area Not tested, and say so. Never block
@@ -182,7 +222,7 @@ Before you state anything about the prototype:
 - Read the code for each section, role and branch. Say where a rule holds
   and where it does not.
 - If a requirement and the code disagree, it is a question. Quote both.
-- Open a record in the running prototype only when no catalogue or model
+- Open a record in the running prototype only when no scenario or model
   already gives an example link for it. Use a new browser session so you
   see the starting data, and say who is signed in, their scope, the date
   and the record's state.
@@ -191,8 +231,10 @@ Before you state anything about the prototype:
 ### 2. Check coverage
 
 Go through each area. Mark it Covered, Partly, Gap or Not relevant. In the
-pack's "Where it stands" table, show Covered as Met, Partly as Needs a
-decision, Partly (not tested) as Not tested, and Gap as Missing.
+pack's "Where it stands" table, show Covered as Met, Partly as Partly,
+Partly (not tested) as Not tested (say "partly" in the In short column),
+and Gap as Missing. Use Needs a decision for an area whose gaps wait on a
+team decision.
 
 - **Covered** needs proof: a tested result with an example link, an
   `accessibility-review` report, or a dated answer from the team. Reading
@@ -219,8 +261,7 @@ For a service used only by staff, assisted digital is Not relevant: say so
 with that reason ([assisted digital support](https://www.gov.uk/service-manual/helping-people-to-use-your-service/assisted-digital-support-introduction)).
 
 **Unhappy paths.** Keep what happens the same and vary what is true
-before it (Dan North's method, not GDS). Use this list to find what the
-scenarios already found missed. Each one that is missing becomes a
+before it. Use this list to find what the scenarios missed. Each one that is missing becomes a
 question, and the States row lists their numbers:
 
 - each status the record can be in
@@ -251,12 +292,12 @@ security. Ask only what the sources could not answer.
 For each, say:
 
 - **When:** Before (answer before the session, by the day before), In the
-  room, or Park (not needed for this work). A question for anyone not in
+  room, or Park (not needed for this work, so set aside). A question for anyone not in
   the room is Before.
 - **Blocks:** which item it holds up, or nothing.
 
-Group the questions under the running order's items, then "For people
-outside the room", then "Closed". Link each to its gap in the scenarios
+Group the questions under the running order's items (step 5), then "For
+people outside the room", then "Closed". Link each to its gap in the scenarios
 doc, with the gap's severity pill.
 
 If the prototype has a bug, list it under "What the prototype needs to
@@ -264,27 +305,30 @@ change" for the tester. Do not fix it.
 
 ### 5. Readiness and running order
 
-Split the work into items to discuss: a rule group or slice, not a story.
-Give each one a readiness line, and the pack one overall:
+Split the work into items to discuss: a group of rules or a part of the
+feature, not a story. Give each one a readiness label, and the pack one
+overall, its Verdict:
 
 - **Ready to discuss**
+- **Needs team decisions** (the pack overall: open questions block
+  development, though every item can be discussed)
 - **Answer the Before questions first**
-- **Too big: split** — many open questions on one item, one rule with many
-  examples, or more than five or six examples the room needs to talk
-  through, not counting scenarios already tested (Matt Wynne and Dan North,
-  not GDS)
+- **Too big: split**, when one of these is true:
+  - one item has many open questions
+  - one rule has many examples
+  - the room would need to talk through more than five or six examples,
+    not counting scenarios already tested
 
-Show each as a pill, and the overall one as the pack's Verdict. It is a
-judgement, not a gate. Put the running order in the pack: ready
-items first, each with what to open and its blocking questions. Allow
-about 25 minutes an item (not GDS). If the items do not fit the session
+Show each as a pill. It is a judgement, not a gate. Put the running order
+in the pack: ready items first, each with what to open and its blocking
+questions. Allow about 25 minutes for each item. If the items do not fit the session
 length, suggest a second session.
 
 ### 6. Check your work
 
 Give a new agent the pack, the Rules above, the unhappy-path list and the
 evidence you read. Tell it to only read. Ask it to check every claim, link
-and `file:line` that a catalogue or model does not already settle, and to
+and `file:line` that the scenarios or a model do not already settle, and to
 find missed states, rules and questions. Check its biggest claims
 yourself. Tell the user what you added and what you rejected, with
 reasons.
@@ -296,7 +340,8 @@ only what they agree.
 ### 7. Save and report
 
 Ask where to save it. If the user has no preference, use
-`refinement/<YYYY-MM-DD>-<slug>.md`.
+`refinement/<YYYY-MM-DD>-<feature>.md`, with the feature as a short
+lower-case name.
 <!-- repo-only -->
 Here, use `app/docs/<topic>/requirements/<feature>-refinement.md`, served at
 `/docs/<topic>/requirements/<feature>-refinement`. Keep the
@@ -306,21 +351,21 @@ Here, use `app/docs/<topic>/requirements/<feature>-refinement.md`, served at
 Tell the user where the pack is, the verdict, how many of the
 relevant areas are Met, the gaps, and the three questions that most
 need answers. If a gap should be fixed in the prototype before the
-session, offer a brief: a short plan for the change, made with the
-`brief` skill.
+session, offer a short plan for the change.<!-- repo-only --> Here, that is a brief, made with the `brief` skill.<!-- /repo-only -->
 
 ## After the session
 
 1. Read the pack and the notes. Ask about anything you cannot place.
-2. Record each decision with the role that made it and the date, tagged
-   `team-stated`, and the question it closes. Leave unanswered questions
-   open.
-3. Update Where it stands, the rules, the question statuses and the verdict to match.
-4. List items the team split off, one line each.
-5. List what the prototype needs to change, one line each.
-6. Offer one brief that covers those changes. Its starting inputs are the
-   decisions, and any wording agreed in the session goes in its Content
-   table, verbatim.
+2. Add the template's Decisions table. Record each decision with the role
+   that made it, the date and the question it closes, and move that
+   question to Closed. Leave unanswered questions open.
+3. Update the Where it stands table, the rules, the assumptions and the
+   verdict so they match.
+4. Add the template's Split off section: items the team split off, one
+   line each.
+5. Update What the prototype needs to change, one line each.
+6. Offer one plan that covers those changes. Its starting inputs are the
+   decisions, and any wording agreed in the session goes in it, verbatim.<!-- repo-only --> Here, the plan is a brief (`brief` skill), with agreed wording in its Content table.<!-- /repo-only -->
 
 The team's stories and acceptance criteria live in their own tools. Link to
 them if the user gives you the links.

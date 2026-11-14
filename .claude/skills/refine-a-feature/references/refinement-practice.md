@@ -12,7 +12,7 @@ The skill links each coverage area to its Service Standard point (SKILL.md, step
 <!-- repo-only -->
 The full points, with what each means at alpha, beta and live, are in `.claude/skills/service-assessment-check/references/service-standard.md`.
 <!-- /repo-only -->
-If that file is not installed, use the [Service Standard](https://www.gov.uk/service-manual/service-standard) itself.
+Otherwise link to the [Service Standard](https://www.gov.uk/service-manual/service-standard) in the pack; there is no need to open it.
 
 ## 2. GOV.UK Service Manual
 
@@ -132,15 +132,13 @@ https://www.mountaingoatsoftware.com/blog/the-dangers-of-a-definition-of-ready
 
 Each question is tied to its source. A question marked **(synthesis)** is ours.
 
-Each question is tied to its source. Where a question is my own extrapolation it is marked **(synthesis)**.
-
 **Product and business**
 - What problem are we trying to solve, and for whom? (Agile Alliance; Point 1)
 - Which user need IDs does this meet? What is the evidence, and what is an assumption? (Service Manual, user needs)
 - How will we know it worked: which metric moves? (Point 10)
 - What is the smallest slice that delivers value, and what can we defer or throw away? (Wynne)
 - Which legal or policy rules apply, and who can confirm them? (Point 2)
-- Is any decision here one with legal effect, and who makes it? (**synthesis**, from the project's AI-playbook rule; Point 6)
+- Is any decision here one with legal effect, and who makes it? (**synthesis**: a decision with legal effect stays with a person; Point 6)
 
 **Design and user**
 - Who are all the actors, including caseworkers, admins and support staff? (Service Manual, user needs)
