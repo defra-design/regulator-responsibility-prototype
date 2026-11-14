@@ -238,53 +238,12 @@
       background-image: url("#{$moj-plugin-images}icon-close-cross-black.svg");
     }
 
-    // Selected filters as Material 3 input chips
-    // (m3.material.io/components/chips): 32px high, 8px corners, 1px
-    // outline, label then a trailing remove icon, the whole chip one target.
-    // Hover tints the chip rather than inverting it; focus stays GOV.UK's.
-    .moj-filter-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: govuk-spacing(2);
-
-      li {
-        margin-right: 0;
-      }
-    }
-
-    .moj-filter__tag {
-      display: inline-flex;
-      align-items: center;
-      box-sizing: border-box;
-      min-height: 32px;
-      margin-top: 0;
-      padding: 0 govuk-spacing(2) 0 govuk-spacing(3);
-      border-color: govuk-colour("black", $variant: "tint-25");
-      border-radius: 8px;
-
-      &:hover {
-        color: govuk-colour("black");
-        background-color: govuk-colour("black", $variant: "tint-95");
-      }
-
-      &:focus {
-        border-color: govuk-functional-colour(focus-text);
-        outline: 3px solid transparent;
-        box-shadow: 0 0 0 1px govuk-functional-colour(focus-text);
-      }
-
-      &::after {
-        width: 12px;
-        height: 12px;
-        margin-left: govuk-spacing(2);
-        background-image: url("#{$moj-plugin-images}icon-tag-remove-cross.svg");
-        background-repeat: no-repeat;
-        background-size: contain;
-      }
+    .moj-filter__tag::after {
+      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross.svg");
     }
 
     .moj-filter__tag:hover::after {
-      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross.svg");
+      background-image: url("#{$moj-plugin-images}icon-tag-remove-cross-white.svg");
     }
 
     // Every piece of text in the filter panel at 16px. Weights are untouched.
@@ -355,6 +314,10 @@
     .moj-filter__selected .moj-filter-tags {
       margin-right: govuk-spacing(4);
       margin-bottom: 0;
+    }
+
+    .moj-filter__selected .moj-filter-tags li:last-child {
+      margin-right: 0;
     }
 
     // Each group's options in one row. GOV.UK has an inline modifier for
