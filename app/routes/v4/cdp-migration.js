@@ -121,7 +121,7 @@ var REGISTRATION_TAB_STATUSES = ['Pending', 'Queried', 'Granted', 'Refused', 'Ca
 
 var REVIEW_TAG_CLASSES = {
   'Pending': '',
-  'Accepted': 'govuk-tag--teal',
+  'Accepted': 'govuk-tag--green',
   'Rejected': 'govuk-tag--red'
 }
 
