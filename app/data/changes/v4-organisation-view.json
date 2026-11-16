@@ -1,0 +1,60 @@
+{
+  "slug": "v4-organisation-view",
+  "title": "Add an organisation view: one page for everything about a producer",
+  "type": "new",
+  "categories": ["logic", "visual", "data"],
+  "date": "2026-11-16",
+  "summary": "A design exploration under /v4/explorations/, not release work. No release page links to it.",
+  "why": "Regulators doing compliance checks look back at a producer's earlier submissions and compare them, but that data is spread across RPD, Power BI and the submitted files, and RPD shows only the last 6 months.\n\n**What it does**\n\n- Search by organisation name or ID, within the regulator's own nation, opens one page for that producer.\n- A compact header gives Organisation ID, type, Producer size, nation, address, Companies House number and Contact.\n- Areas: Summary, People on account, Registration, Packaging, Certificates and statements of compliance, Payments and Case notes. Each goes back 5 years.\n- Summary is a timeline of what needs attention: open cases with who holds each, and Assign when unassigned; certificates not submitted; overdue payments.\n- Packaging and registration can be compared year on year, and H1 against H2. Only a change outside a threshold is flagged.\n- Payments shows what was paid, and what is outstanding or overdue.\n\n**Three layouts to test**\n\n- Areas across the top, in a side column, or as cards that each open their own page.\n\n**What is not real yet**\n\n- Placeholder copy, not to write requirements around: [Button label], [Description] on cards, the payment statuses ([Status 1] to [Status 3]) and columns, the red comparison tag ([Tag]) and the threshold line ([Body]).\n- A missing registration or packaging submission is not shown on Summary until the team says how one is known (assumption).\n- Earlier years are sample data.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["INV-01", "INV-02", "INV-04", "INV-06", "INV-07"],
+  "pages": [
+    { "label": "Search, areas across the top", "url": "/v4/explorations/organisation-view?layout=sub&persona=admin-user" },
+    { "label": "Summary, areas across the top", "url": "/v4/explorations/organisation-view/organisation?id=101112&layout=sub&persona=admin-user" },
+    { "label": "Packaging, side navigation", "url": "/v4/explorations/organisation-view/organisation?id=101112&layout=side&section=packaging&persona=admin-user" },
+    { "label": "Cards", "url": "/v4/explorations/organisation-view/organisation?id=101112&layout=cards&persona=admin-user" },
+    { "label": "Comparison results", "url": "/v4/explorations/organisation-view/results?id=000114&type=packaging&layout=sub&persona=admin-user" }
+  ],
+  "samples": [
+    {
+      "label": "Search",
+      "image": "changes/v4-organisation-view/after--search.png",
+      "caption": "Search by organisation name or ID.",
+      "alt": "A single question page asking for the name or ID of the organisation, with a text input and a Continue button.",
+      "url": "/v4/explorations/organisation-view?layout=sub&persona=admin-user",
+      "fit": true
+    },
+    {
+      "label": "Summary, areas across the top",
+      "image": "changes/v4-organisation-view/after--summary-navigation-across-the-top.png",
+      "caption": "Summary is a timeline of open cases, with who holds each.",
+      "alt": "A to Z Catering Supplies Limited: a header of organisation details, navigation across the top, and a Summary timeline listing a pending packaging submission and a pending registration re-submission, each assigned to Sarah Sheridan.",
+      "url": "/v4/explorations/organisation-view/organisation?id=101112&layout=sub&persona=admin-user",
+      "fit": true
+    },
+    {
+      "label": "Packaging, side navigation",
+      "image": "changes/v4-organisation-view/after--packaging-side-navigation.png",
+      "caption": "Every packaging submission back to 2020, with its status and a download.",
+      "alt": "The same organisation with navigation in a side column. The Packaging area lists 13 submissions from January to June 2020 to July to December 2025, with columns Submission period, Date submitted, Submission type, Submission status and Download.",
+      "url": "/v4/explorations/organisation-view/organisation?id=101112&layout=side&section=packaging&persona=admin-user",
+      "fit": true
+    },
+    {
+      "label": "Cards",
+      "image": "changes/v4-organisation-view/after--cards.png",
+      "caption": "One card per area, each with its latest item. Card descriptions are placeholders.",
+      "alt": "The same organisation with seven cards: Summary, People on account, Registration, Packaging, Certificates and statements of compliance, Payments and Case notes, each showing its latest item and a [Description] placeholder.",
+      "url": "/v4/explorations/organisation-view/organisation?id=101112&layout=cards&persona=admin-user",
+      "fit": true
+    },
+    {
+      "label": "Comparison results",
+      "image": "changes/v4-organisation-view/after--comparison-results.png",
+      "caption": "Only changes outside a threshold are flagged. The red tag and the threshold line are placeholders.",
+      "alt": "Comparison results for Betapack Limited, July to December 2025 against July to December 2024: three flagged findings, then a side-by-side table of tonnage by material with Change and Flag columns.",
+      "url": "/v4/explorations/organisation-view/results?id=000114&type=packaging&layout=sub&persona=admin-user",
+      "fit": true
+    }
+  ]
+}

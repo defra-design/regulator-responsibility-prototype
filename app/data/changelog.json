@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T21:22:46.101Z",
+  "generatedAt": "2026-11-16T17:51:35.374Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -3577,6 +3577,23 @@
     ],
     "caseworking-historical-certificates": [
       {
+        "slug": null,
+        "title": "feat(v4): organisation view, one page for everything about a producer",
+        "body": "A search by name or ID within the regulator's nation opens one page: a\ncompact header (Producer size, Contact, Companies House link) and the\nproducer's data by area, in three navigation layouts (across the top, side,\ncards). Summary is a timeline of what needs attention: open cases with who\nholds each and Assign, certificates not submitted and overdue payments.\nPeople on account in tabs, registration with its H1, packaging, certificates,\npayments and case notes. Five previous years on every v4 page.\n\nComparison POC reused with the engine fixed in place (missing period, H1 v\nH2 guard, 10 t floor, tests). producerSize added to every direct producer\nwith data checks; 000114 data defects fixed.\n\nBrief: briefs/2026-11-12-organisation-view.md",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T09:25:45Z",
+        "fileCount": 33,
+        "commits": [
+          {
+            "sha": "4f6dac2251fc2834a5203e2560f8aaa89ec41fa7",
+            "shortSha": "4f6dac2",
+            "subject": "feat(v4): organisation view, one page for everything about a producer",
+            "isoDate": "2026-11-13T09:25:45Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f6dac2251fc2834a5203e2560f8aaa89ec41fa7"
+          }
+        ]
+      },
+      {
         "slug": "moj-scrollable-pane-tables",
         "title": "refactor(v3): MoJ scrollable pane around every table",
         "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
@@ -5131,6 +5148,363 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "Revert \"feat(v4): approved people search lists pending applications with the list's columns\"",
+        "body": "This reverts commit 69c993c7. The search is for finding any organisation\nto remove or nominate someone, so it must cover every organisation.\n\nCopy-from-user: chat 16 Nov 2026, \"actually revert the change\" (restores the search table's wording before 69c993c7)",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T16:54:46Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "6259788fcefc5fc3c3fa17405ae6049d6e1f5ac3",
+            "shortSha": "6259788",
+            "subject": "Revert \"feat(v4): approved people search lists pending applications with the list's columns\"",
+            "isoDate": "2026-11-16T16:54:46Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6259788fcefc5fc3c3fa17405ae6049d6e1f5ac3"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): approved people search lists pending applications with the list's columns",
+        "body": "Search now finds pending applications by organisation name or ID, oldest\nfirst, with Organisation, Organisation ID, Date submitted, Applications,\nApplication type and, for the admin user, Assigned to. Organisations with\nno pending application no longer appear. A basic user finds only their own.\nThe Applications cell moves to a macro shared by the tabs and the results.\n\nCopy-from-user: chat 16 Nov 2026, chose the columns Date submitted, Applications, Application type, Assigned to",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T16:51:54Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "69c993c788d2441ff7fae186b933bb7b4eceefa8",
+            "shortSha": "69c993c",
+            "subject": "feat(v4): approved people search lists pending applications with the list's columns",
+            "isoDate": "2026-11-16T16:51:54Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/69c993c788d2441ff7fae186b933bb7b4eceefa8"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): approved people admin list drops the status column and Completed tab",
+        "body": "An application is Pending until it is decided, so on the admin user's\napproved people list every open row has the same status: the Application\nstatus column goes, and so does the Completed tab. The admin user has\nUnassigned, Assigned to me and Assigned to team; ?tab=completed opens\nUnassigned. The basic user keeps To action and Completed, with the status\ncolumn. Registration, packaging data and certificates are unchanged.\n\nThe shared allocation cells take a noStatus option; the allocation layer\ntakes adminOmitTabs.",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T14:49:40Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "9efc88e85503e41c9279ef72690b6d62698ac794",
+            "shortSha": "9efc88e",
+            "subject": "feat(v4): approved people admin list drops the status column and Completed tab",
+            "isoDate": "2026-11-16T14:49:40Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9efc88e85503e41c9279ef72690b6d62698ac794"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(v4): approved people's Accepted tag is green, not teal",
+        "body": "Matches registration and packaging data, where Accepted is green.",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T14:42:11Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "e0872b1b70cb60e95d1fcf91afedd793a64f6df7",
+            "shortSha": "e0872b1",
+            "subject": "style(v4): approved people's Accepted tag is green, not teal",
+            "isoDate": "2026-11-16T14:42:11Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e0872b1b70cb60e95d1fcf91afedd793a64f6df7"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(v4): Remove link on the organisation page is not bold",
+        "body": "",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T14:37:03Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "a026b7163b8696647f36f4f5ccf8ff8a54d9605b",
+            "shortSha": "a026b71",
+            "subject": "style(v4): Remove link on the organisation page is not bold",
+            "isoDate": "2026-11-16T14:37:03Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a026b7163b8696647f36f4f5ccf8ff8a54d9605b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "style(v4): transfer link on the organisation page at 16px, as the Companies House link",
+        "body": "",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T14:36:27Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "15a47cc5a00e23836174b370bbfae54969689595",
+            "shortSha": "15a47cc",
+            "subject": "style(v4): transfer link on the organisation page at 16px, as the Companies House link",
+            "isoDate": "2026-11-16T14:36:27Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15a47cc5a00e23836174b370bbfae54969689595"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): approved people say applications on every allocation screen",
+        "body": "The basic user's tabs, the allocation errors and banners, bulk assign,\nassign by number and the list's status column said \"submission\" on\napproved and delegated people, where these are applications for people.\nThe admin tabs already took the section's noun; now the shared allocation\nscreens do too, through wf.copy.noun ('submission' by default).\nRegistration, packaging data and certificates are unchanged.\n\nThe approved people list's status column reads \"Application status\".\n\nCopy-from-user: chat, 16 Nov 2026 (\"update this as noted\": submissions to applications on approved people; Application status column agreed in chat)",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T14:36:26Z",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "24257acdf5273b27c57381ba6444cfb9aeb6309b",
+            "shortSha": "24257ac",
+            "subject": "fix(v4): approved people say applications on every allocation screen",
+            "isoDate": "2026-11-16T14:36:26Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/24257acdf5273b27c57381ba6444cfb9aeb6309b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): nominee list leaves out a rejected applicant",
+        "body": "After rejecting an organisation's approved person application, the\n\"select new approved person\" list still offered that applicant, because\nit is built from everyone on the organisation's record. Anyone whose\napplication is Rejected, in the data or this session, is now left out.\n\nChecked on 000103: rejecting John Irvine, then nominating, lists Adam\nCoates, Mark Drinkhill, Harry Taylor, Katie Mitchell and Someone new.",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T14:23:22Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "fe7da67caa13cae5e9881aa0110b801e6b7e947a",
+            "shortSha": "fe7da67",
+            "subject": "fix(v4): nominee list leaves out a rejected applicant",
+            "isoDate": "2026-11-16T14:23:22Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fe7da67caa13cae5e9881aa0110b801e6b7e947a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): hide the re-submission suffix on registration references",
+        "body": "A re-submission's reference carries -R1, -R2 as a key for the prototype's\ndata only. A displayRef filter strips it wherever v4 shows a registration\nreference: the list, search results, the details summary and the regulator\nindex dashboard exploration. Links and form values keep the full key.",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T11:57:09Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "730bb113b4371800840b39edeb7540106b0f4f70",
+            "shortSha": "730bb11",
+            "subject": "fix(v4): hide the re-submission suffix on registration references",
+            "isoDate": "2026-11-16T11:57:09Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/730bb113b4371800840b39edeb7540106b0f4f70"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): one feature flag for submission history",
+        "body": "\"Showing previous submissions on the current submission\"\n(a21-previous-submissions) now turns on all of submission history: the\ntimeline on registration, packaging data and certificate details, and the\nSubmission history and Power BI rows and page on registration and\npackaging data. The separate \"Submission history\" checkbox and\na21-submission-history go.\n\nCopy-from-user: chat, 16 Nov 2026 (merge the two flags; keep \"Showing previous submissions on the current submission\")",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T08:19:42Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "04c7fcaa7ea1aa135626ecdbd420656c168cd3a0",
+            "shortSha": "04c7fca",
+            "subject": "feat(v4): one feature flag for submission history",
+            "isoDate": "2026-11-16T08:19:42Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/04c7fcaa7ea1aa135626ecdbd420656c168cd3a0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): Power BI link says \"(opens in new tab)\" in sentence case",
+        "body": "Matches every other new-tab link in the prototype.\n\nCopy-from-user: chat, 14 Nov 2026 (\"ensure we use (opens in new tab) everywhere\"; sentence case)",
+        "date": "2026-11-14",
+        "isoDate": "2026-11-14T17:10:49Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "236274e363682d663949754db0017f0321a96644",
+            "shortSha": "236274e",
+            "subject": "fix(v4): Power BI link says \"(opens in new tab)\" in sentence case",
+            "isoDate": "2026-11-14T17:10:49Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/236274e363682d663949754db0017f0321a96644"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): packaging data Power BI row follows the previous submissions flag",
+        "body": "Flag off, the summary keeps its original Packaging data row; flag on, it\nshows the Submission history and Power BI rows instead.\n\nCopy-from-user: chat, 14 Nov 2026 (\"ensure the power bi change also only shows on the feature flag\"); the Packaging data row is restored verbatim",
+        "date": "2026-11-14",
+        "isoDate": "2026-11-14T17:09:35Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "359439a260304dc7e472c2c717bddbeba1727c74",
+            "shortSha": "359439a",
+            "subject": "fix(v4): packaging data Power BI row follows the previous submissions flag",
+            "isoDate": "2026-11-14T17:09:35Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/359439a260304dc7e472c2c717bddbeba1727c74"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): packaging data summary links to Submission history and Power BI",
+        "body": "The organisation summary on packaging data details replaces its \"Packaging\ndata\" Power BI sentence with two rows: Submission history (the link to the\nSubmission history page, flag a21-previous-submissions on) and Power BI\n(View, opens in a new tab). The Submission history row leaves the\nSubmission details list. The Submission history page shows neither row.\n\nCopy-from-user: chat, 14 Nov 2026 (\"Changes to Submission history\", \"another one called Power BI - then the row is View (Opens in new tab)\")",
+        "date": "2026-11-14",
+        "isoDate": "2026-11-14T17:08:27Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "327e3f7eae1f25aa08255c6b23100ac0207b8d8e",
+            "shortSha": "327e3f7",
+            "subject": "feat(v4): packaging data summary links to Submission history and Power BI",
+            "isoDate": "2026-11-14T17:08:27Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/327e3f7eae1f25aa08255c6b23100ac0207b8d8e"
+          }
+        ]
+      },
+      {
+        "slug": "v4-submission-history-page",
+        "title": "feat(v4): submission history opens on its own page, in a new tab",
+        "body": "Registration and packaging data details lose the Previous submissions\nsection. With the previous submissions flag on, Submission details gains a\n\"Submission history\" row whose link opens a new page in a new tab: the\norganisation name as caption, the organisation summary (no Power BI row),\nthen \"Historical data submissions\" and the same table, its registration\ncolumn now \"Reference number\".\n\nThe organisation summaries move into an include per section, shared by\nboth pages, and each section's case lookup into one function the details\nand Submission history routes share.\n\nBrief: briefs/2026-11-13-v4-historical-submissions-page.md",
+        "date": "2026-11-14",
+        "isoDate": "2026-11-14T17:05:15Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "1107acdf366cf8b29c95322e544fdaf82d2f12f2",
+            "shortSha": "1107acd",
+            "subject": "feat(v4): submission history opens on its own page, in a new tab",
+            "isoDate": "2026-11-14T17:05:15Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1107acdf366cf8b29c95322e544fdaf82d2f12f2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): previous submissions sit in a details, closed by default",
+        "body": "Registration and packaging data details: the Previous submissions section is\nnow one govukDetails, its summary the section's existing heading, so the page\nstays compact until someone opens it. Still behind a21-previous-submissions.\n\nCopy-from-user: chose \"Details\" in chat, 13 Nov 2026; summary reuses the existing heading \"Previous submissions\"",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T16:13:34Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "2b358351522789f76c850a0da147e4bb6bb7c0e6",
+            "shortSha": "2b35835",
+            "subject": "feat(v4): previous submissions sit in a details, closed by default",
+            "isoDate": "2026-11-13T16:13:34Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b358351522789f76c850a0da147e4bb6bb7c0e6"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): Submission history behind a feature flag, off by default",
+        "body": "The Submission history timeline (events and case notes) on registration,\npackaging data and certificate details now shows only with the flag on:\n\"Submission history\" in the home page's feature flags, or\n?a21-submission-history=on. Certificates keep showActivity, so switching the\nflag off does not bring back the Current year section.\n\nCopy-from-user: asked in chat, 13 Nov 2026, to \"add submission history as a feature flag\" (checkbox label \"Submission history\", the section's existing heading)",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T16:03:45Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "1506f7e525e1809dbce62e62f5da0b23f9f402da",
+            "shortSha": "1506f7e",
+            "subject": "feat(v4): Submission history behind a feature flag, off by default",
+            "isoDate": "2026-11-13T16:03:45Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1506f7e525e1809dbce62e62f5da0b23f9f402da"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): packaging data queried events get a label; decide comment matches the code",
+        "body": "The packaging data activity had no label for a query, so a Queried event\nshowed blank. The approved people organisation page comment said only the\nholder can decide; canDecide lets anyone who can open the request decide.\n\nCopy-from-user: chose \"Follow the PD pattern\" in chat, 13 Nov 2026 ('Queried packaging data'; 'Queried re-submission' reused from registration)",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T15:59:25Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "400724e5f5ab051cb6b001d0338a375ea7c2531b",
+            "shortSha": "400724e",
+            "subject": "fix(v4): packaging data queried events get a label; decide comment matches the code",
+            "isoDate": "2026-11-13T15:59:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/400724e5f5ab051cb6b001d0338a375ea7c2531b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): Previous submissions on registration and packaging details behind a feature flag",
+        "body": "The card stays hidden by default. A new checkbox in the home page's\nfeature flags (a21-previous-submissions) shows it on both details pages.\nThe checkbox label and hint are placeholders until the copy is agreed.",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T12:14:25Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "da21cce8fb89d72467a5dfc56619855acec9f9dd",
+            "shortSha": "da21cce",
+            "subject": "feat(v4): Previous submissions on registration and packaging details behind a feature flag",
+            "isoDate": "2026-11-13T12:14:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/da21cce8fb89d72467a5dfc56619855acec9f9dd"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "refactor(v4): design explorations move to /v4/explorations/",
+        "body": "Regulator index options A–D and the organisation view sat beside release\nwork in v4. They now live under app/views/v4/explorations/ (URLs\n/v4/explorations/…), so the v4 root holds only release work and its\nfirst-release feature flags. Old paths redirect 301 with their query.\nOption D's route stays in cdp-migration.js, as it reads that file's\nloaders. No wording, data or shared code changes; the 28 moved pages\nrender identically apart from their URLs.\n\nBrief: briefs/2026-11-13-v4-explorations-folder.md",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T10:36:59Z",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "b8f67a513854b86601365f4e8fdd9ae24dbabca8",
+            "shortSha": "b8f67a5",
+            "subject": "refactor(v4): design explorations move to /v4/explorations/",
+            "isoDate": "2026-11-13T10:36:59Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b8f67a513854b86601365f4e8fdd9ae24dbabca8"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): back links, decision guards and export status on registration and packaging",
+        "body": "- Details back links return to the lane and tab the row sits in for the\n  signed-in user (tabFor in the allocation layer). Registration lost lane\n  and tab; packaging sent queried rows to Completed and held rows to\n  Unassigned.\n- Registration grant, query and refuse only while Pending or Queried, in\n  the template and the routes. A Cancelled or decided row could be granted.\n- Registration cancel not while a re-submission is open, so a\n  re-submission never follows a Cancelled original.\n- Packaging accept, query and reject not on a query a re-submission has\n  answered, in the template and the routes.\n- Registration export writes a re-submission's own status, Accepted or\n  Rejected, not Granted or Refused.\n- VERSION.md allocation table matches the code.",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T10:11:02Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "2ba6a44d2a03ddb0b8ab7f1176c67b05a2de5e8e",
+            "shortSha": "2ba6a44",
+            "subject": "fix(v4): back links, decision guards and export status on registration and packaging",
+            "isoDate": "2026-11-13T10:11:02Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2ba6a44d2a03ddb0b8ab7f1176c67b05a2de5e8e"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): organisation view, one page for everything about a producer",
+        "body": "A search by name or ID within the regulator's nation opens one page: a\ncompact header (Producer size, Contact, Companies House link) and the\nproducer's data by area, in three navigation layouts (across the top, side,\ncards). Summary is a timeline of what needs attention: open cases with who\nholds each and Assign, certificates not submitted and overdue payments.\nPeople on account in tabs, registration with its H1, packaging, certificates,\npayments and case notes. Five previous years on every v4 page.\n\nComparison POC reused with the engine fixed in place (missing period, H1 v\nH2 guard, 10 t floor, tests). producerSize added to every direct producer\nwith data checks; 000114 data defects fixed.\n\nBrief: briefs/2026-11-12-organisation-view.md",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T09:25:45Z",
+        "fileCount": 33,
+        "commits": [
+          {
+            "sha": "4f6dac2251fc2834a5203e2560f8aaa89ec41fa7",
+            "shortSha": "4f6dac2",
+            "subject": "feat(v4): organisation view, one page for everything about a producer",
+            "isoDate": "2026-11-13T09:25:45Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f6dac2251fc2834a5203e2560f8aaa89ec41fa7"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(v4): Assigned tab is always two tables; v1 removed",
         "body": "With the Cancelled tab flag on, the Assigned tab is Assigned to me then\nAssigned to others, each sorted as every list is. v1's custom sort, the\nnoSortTiebreak option, the a21-assigned-view toggle and its feature flag\ncheckbox go. Flag off, nothing changes.\n\nBrief: briefs/2026-11-12-v4-certificates-tabs-wrap.md",
         "date": "2026-11-12",
@@ -5279,363 +5653,6 @@
             "subject": "feat(v4): 1280px on every page behind a feature flag; feature flags on the regulator index",
             "isoDate": "2026-11-12T10:01:48Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c503799595602c66fd37bdbe8ba3532cce08586d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): previous submission rows in high contrast and at larger font sizes",
-        "body": "Accessibility review of the tree rows. Tree lines now show in Windows\nHigh Contrast (forced colours), and the 14px text is 0.875rem so it\nfollows the browser's default font size. No change at default settings.\nResults in the brief's Verification section.\n\nBrief: briefs/2026-11-11-v4-resubmission-tree-rows.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T09:08:31Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "eb7934f1beb5d1ac610fd3623734c680d4d880ce",
-            "shortSha": "eb7934f",
-            "subject": "fix(v4): previous submission rows in high contrast and at larger font sizes",
-            "isoDate": "2026-11-12T09:08:31Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/eb7934f1beb5d1ac610fd3623734c680d4d880ce"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): re-submissions in every registration and packaging tab",
-        "body": "Sample data only. The admin user now holds two producers with\nre-submissions in each list (seedFamilyHolders), so Assigned to me is no\nlonger empty. The basic user is the seeded decider of three decided\nre-submissions (Waste Management Assessment Services; Valpak, which she\nholds), so her Completed tab has some.\n\nBrief: briefs/2026-11-11-v4-resubmission-tree-rows.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T08:46:19Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "d7549bec8f3ec4d84e718456c428cfce04aa43d1",
-            "shortSha": "d7549be",
-            "subject": "feat(v4): re-submissions in every registration and packaging tab",
-            "isoDate": "2026-11-12T08:46:19Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d7549bec8f3ec4d84e718456c428cfce04aa43d1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): grey tags on previous submissions; re-submissions in Unassigned",
-        "body": "Previous submissions' status tags are grey, so they read as history beside\nthe re-submission's own status. Bowland Foods and Imperial Polythene gain a\nPending re-submission in registration and packaging data, from producers\nnobody holds, so Unassigned shows re-submissions too. The seed leaves those\ntwo producers out (seedUnassignedFamilies), so no other case's holder moves.\n\nBrief: briefs/2026-11-11-v4-resubmission-tree-rows.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T08:31:24Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "8aa5e307f7f40b2d3f8f404ad5b3b293e06fb3a7",
-            "shortSha": "8aa5e30",
-            "subject": "feat(v4): grey tags on previous submissions; re-submissions in Unassigned",
-            "isoDate": "2026-11-12T08:31:24Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8aa5e307f7f40b2d3f8f404ad5b3b293e06fb3a7"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): previous submissions under each re-submission, behind a feature toggle",
-        "body": "Registration and packaging data lists, every tab, both personas and search.\nWith ?resubmissions=tree (kept for the session; ?resubmissions=column turns\nit off, off by default) each re-submission shows \"Re-submission\" under its\nname and its previous submissions on a tree line beneath it, newest first:\nView submission, date submitted and status. They replace the Submission type\ncolumn and registration Completed's Re-submission status column. Previous\nsubmission rows stay with their re-submission through sorting and paging.\n\nData, toggle or not: registration chains of 2 and 3 (shared with v3),\npackaging chains of 2 and 3, and a packaging Queried submission answered by\na re-submission moves to Completed, still tagged Queried. Seeded holders\nshift for a few existing cases because rows were added.\n\nDesign options C, D and E recorded in \"How we display re-submissions\".\n\nBrief: briefs/2026-11-11-v4-resubmission-tree-rows.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T08:25:44Z",
-        "fileCount": 14,
-        "commits": [
-          {
-            "sha": "9c83c4bfc16b332c9964c1476e30627c2534c5d9",
-            "shortSha": "9c83c4b",
-            "subject": "feat(v4): previous submissions under each re-submission, behind a feature toggle",
-            "isoDate": "2026-11-12T08:25:44Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9c83c4bfc16b332c9964c1476e30627c2534c5d9"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): registration and packaging details use sections, as certificate details does",
-        "body": "Registration and packaging data details drop their summary cards. Each\nsection (Submission details, Payment details, Producer and Regulator\ncomments, the hidden Previous submissions) is now an h2 over a plain\nsummary list or text in a two-thirds column, with an invisible large\nsection break between sections, as on certificate details. Caption and H1\ntake certificate details' classes on registration, packaging data and\norganisation details. Organisation details keeps its person cards.\nWording unchanged.\n\nBrief: briefs/2026-11-11-v4-detail-pages-match-certificates.md",
-        "date": "2026-11-11",
-        "isoDate": "2026-11-11T15:45:11Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "6a7039bb088218d1132dcea50a7c12c585082415",
-            "shortSha": "6a7039b",
-            "subject": "feat(v4): registration and packaging details use sections, as certificate details does",
-            "isoDate": "2026-11-11T15:45:11Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6a7039bb088218d1132dcea50a7c12c585082415"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): basic user's CSoC Completed tab drops Actioned by",
-        "body": "It is their own work queue, so every row is theirs.",
-        "date": "2026-11-11",
-        "isoDate": "2026-11-11T15:21:37Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "197817f8ba326606a84216087d6408f1b19b9d44",
-            "shortSha": "197817f",
-            "subject": "fix(v4): basic user's CSoC Completed tab drops Actioned by",
-            "isoDate": "2026-11-11T15:21:37Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/197817f8ba326606a84216087d6408f1b19b9d44"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Completed tabs head the name column Actioned by; CSoC Completed drops cancellation columns",
-        "body": "Open work is assigned; accepted or cancelled work was actioned. Every v4\nCompleted tab (CSoC admin and basic user, registration, packaging data,\napproved persons) now heads the column Actioned by. Assigned to team and\nsearch keep Assigned to.\n\nCSoC Completed (admin and basic user) no longer shows Date cancelled,\nReason or Re-submission status: the report and the details page carry them.\n\nCopy-from-user: chat, 11 Nov 2026 (\"Assigned to change to Actioned by\")",
-        "date": "2026-11-11",
-        "isoDate": "2026-11-11T15:18:18Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "b430db42d079b9bf4ed736cdb34b51fa369d981b",
-            "shortSha": "b430db4",
-            "subject": "feat(v4): Completed tabs head the name column Actioned by; CSoC Completed drops cancellation columns",
-            "isoDate": "2026-11-11T15:18:18Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b430db42d079b9bf4ed736cdb34b51fa369d981b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): running text and summary lists in two-thirds columns",
-        "body": "Text on every v4 page (declaration, Regulation 43, inset and warning\ntext, comments, tab descriptions, the Power BI paragraph and the approved\npeople panel) now sits in a two-thirds column, so it lines up with the\nsummary list and goes full width on smaller screens. The top summary list\non registration, packaging data and organisation details moves into a\ntwo-thirds column, as certificates already had. Replaces the 75-character\nCSS cap. Wording unchanged.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
-        "date": "2026-11-11",
-        "isoDate": "2026-11-11T12:02:35Z",
-        "fileCount": 13,
-        "commits": [
-          {
-            "sha": "7099d03b3f9e6fcfbcb230728f97db25165393b1",
-            "shortSha": "7099d03",
-            "subject": "feat(v4): running text and summary lists in two-thirds columns",
-            "isoDate": "2026-11-11T12:02:35Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7099d03b3f9e6fcfbcb230728f97db25165393b1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): 1280-pixel page width on list pages",
-        "body": "Every v4 list page, the allocation screens reached from them and the\norganisation search results now set widePage, which widens the header,\nnavigation, content and footer to 1280 pixels with GOV.UK Frontend's\nwidth container mixin. Every column now shows for both users on screens\n1366 pixels or wider. Paragraphs keep to about 75 characters a line.\nDetail and decision pages stay at 960.\n\nOption C from the wide tables design options doc.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
-        "date": "2026-11-11",
-        "isoDate": "2026-11-11T11:51:44Z",
-        "fileCount": 13,
-        "commits": [
-          {
-            "sha": "39d3a63377e29d1162e8e49f9a296f1f5bc20fea",
-            "shortSha": "39d3a63",
-            "subject": "feat(v4): 1280-pixel page width on list pages",
-            "isoDate": "2026-11-11T11:51:44Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/39d3a63377e29d1162e8e49f9a296f1f5bc20fea"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): cancellation detail on the basic user's Completed tab too",
-        "body": "The basic user's Completed tab gets Date cancelled, Reason and\nRe-submission status, as the admin user's did in 7efa5253. A basic\nuser's Completed is one row per certificate they decided, so a cancelled\nrow shows their own latest cancellation. The row fields come from one\ncancellationFields helper shared with the admin list.\n\nBrief: briefs/2026-11-09-v4-csoc-cancelled-submissions.md",
-        "date": "2026-11-10",
-        "isoDate": "2026-11-10T09:48:45Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "6235c4f34fdcadfb58cb228ab03b18abe7e823bf",
-            "shortSha": "6235c4f",
-            "subject": "feat(v4): cancellation detail on the basic user's Completed tab too",
-            "isoDate": "2026-11-10T09:48:45Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6235c4f34fdcadfb58cb228ab03b18abe7e823bf"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): cancellation detail on the admin user's Completed tab",
-        "body": "Why: team leads need to see, for each cancelled certificate or statement,\nwhen and why it was cancelled and whether the producer has re-submitted,\nwithout downloading the report. Cancelled submissions are already in\nCompleted, so a separate Cancelled tab would repeat them; sorting on\nSubmission status groups them.\n\n- Completed (admin user only) gains Date cancelled, Reason and\n  Re-submission status after Submission status. Accepted rows read\n  \"Not applicable\". Only a producer's latest cancellation shows the\n  re-submission's status; earlier ones read Cancelled.\n- New columns sort by date, A–Z, and Not submitted / Pending /\n  Accepted / Cancelled, with Not applicable last on the first click.\n- v4 text and tag cells take an optional noDataText, as date cells do.\n- Options doc with all three options considered.\n\nBasic user, other tabs, search, the download and v3 are unchanged.\n\nBrief: briefs/2026-11-09-v4-csoc-cancelled-submissions.md",
-        "date": "2026-11-10",
-        "isoDate": "2026-11-10T09:43:25Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "7efa525383f3154789467af24b75724e512def21",
-            "shortSha": "7efa525",
-            "subject": "feat(v4): cancellation detail on the admin user's Completed tab",
-            "isoDate": "2026-11-10T09:43:25Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7efa525383f3154789467af24b75724e512def21"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
-        "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
-        "date": "2026-11-09",
-        "isoDate": "2026-11-09T18:45:17Z",
-        "fileCount": 18,
-        "commits": [
-          {
-            "sha": "0a11ec21465a21cc9dae2833986d9765e2c1a0ed",
-            "shortSha": "0a11ec2",
-            "subject": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
-            "isoDate": "2026-11-09T18:45:17Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0a11ec21465a21cc9dae2833986d9765e2c1a0ed"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): sort and page every list as the live service does, oldest first",
-        "body": "Why v4's lists sorted on the day only, put names Z–A on newest-first\ntabs, kept the previous on-screen order on a click tie, forgot the sort on\nreload, and showed 50 rows a page with every page number. v3 main's\ncertificates list already matches the live service; v4 keeps its own\noldest-first work tabs (team decision, 3 Nov 2026).\n\n- Certificates, registration, packaging data and approved persons, admin\n  and basic user: dates sort by day and time, oldest first on work tabs,\n  newest first on Completed; organisation name A–Z breaks exact ties in\n  either direction, on load and on a click.\n- The sort is remembered per list, lane and tab; 20 rows a page with the\n  live service's page links.\n- Approved and delegated person applications get a time of day (943),\n  distinct within a day. Registration and packaging data use the times\n  already in the data.\n- A missing percentage on the basic user's certificates list shows No\n  data (none missing today).\n\nOnly certificates have a live-service equivalent; the other three follow\nthe same rules for consistency. No v3 page changes.\n\nBrief: briefs/2026-11-09-v4-list-sorting-matches-live-service.md",
-        "date": "2026-11-09",
-        "isoDate": "2026-11-09T14:01:18Z",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "823a7524fdcaf214aa48a4711aa3c92b19ab87d3",
-            "shortSha": "823a752",
-            "subject": "fix(v4): sort and page every list as the live service does, oldest first",
-            "isoDate": "2026-11-09T14:01:18Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/823a7524fdcaf214aa48a4711aa3c92b19ab87d3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4-approved-persons): show Organisation ID on the applications list",
-        "body": "Why the case data sheet ticks Organisation ID for every list; approved\npersons was the only v4 list without it. Sits after Organisation, as on\nregistration and packaging data.",
-        "date": "2026-11-05",
-        "isoDate": "2026-11-05T10:11:52Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "f6cbb4d45244dd470e78e23a91e883b4c6224447",
-            "shortSha": "f6cbb4d",
-            "subject": "feat(v4-approved-persons): show Organisation ID on the applications list",
-            "isoDate": "2026-11-05T10:11:52Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f6cbb4d45244dd470e78e23a91e883b4c6224447"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): hide Previous submissions on registration and packaging data details, documented in a build guide",
-        "body": "Why the Previous submissions card is not ready to build yet, so it is\nswitched off on both v4 details pages with one flag in the component\n(showPreviousSubmissions). The new build guide records what it shows,\nits registration and packaging data variants, the scenarios and the\nfront-end code, so it can be shown again.",
-        "date": "2026-11-04",
-        "isoDate": "2026-11-04T15:39:32Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "1afdb5820439a94ea4508bb1cb3a3e217694dee4",
-            "shortSha": "1afdb58",
-            "subject": "feat(v4): hide Previous submissions on registration and packaging data details, documented in a build guide",
-            "isoDate": "2026-11-04T15:39:32Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1afdb5820439a94ea4508bb1cb3a3e217694dee4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(v4): VERSION.md drops the sketches row after the sketch-to-prototype revert",
-        "body": "Why the sketch-to-prototype skill and its v4 sketches folder were\nreverted on 3 Nov 2026, so the file map no longer lists them.",
-        "date": "2026-11-04",
-        "isoDate": "2026-11-04T15:08:08Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "20d9aef83ccd4176c12f03402b41d528dabe9ac4",
-            "shortSha": "20d9aef",
-            "subject": "docs(v4): VERSION.md drops the sketches row after the sketch-to-prototype revert",
-            "isoDate": "2026-11-04T15:08:08Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/20d9aef83ccd4176c12f03402b41d528dabe9ac4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): one decision pattern across registration, packaging and approved people",
-        "body": "Why a buttons-and-links audit of v4 found the decision journeys behaved\ndifferently. Now accept and grant ask yes or no first; query, refuse and\nreject are done once the reason is written, which is confirmation enough.\n\n- Registration refuse applies straight from the reason page; the yes/no\n  confirm page is gone.\n- Approved people accept gets its own yes/no page instead of accepting\n  from the organisation page in one click.\n- Query buttons say Continue; Cancel is a plain link on every decision page.\n- The offline payment button sits in a form, so it submits.\n- Approved people accept and reject headings name the person's application.",
-        "date": "2026-11-04",
-        "isoDate": "2026-11-04T12:52:06Z",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "d180c476aa31f3b3806a29d24301b9ad7bba47c7",
-            "shortSha": "d180c47",
-            "subject": "feat(v4): one decision pattern across registration, packaging and approved people",
-            "isoDate": "2026-11-04T12:52:06Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d180c476aa31f3b3806a29d24301b9ad7bba47c7"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): notification badge on organisation tabs with a pending application",
-        "body": "Why a pending delegated person sat in the second tab and nothing on the\nfirst said an application was waiting there. Each tab now carries an MoJ\nnotification badge with the count of applications waiting for a\ndecision. Tabs are written out, as govukTabs labels cannot hold HTML.",
-        "date": "2026-11-03",
-        "isoDate": "2026-11-03T21:55:40Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "343e4be7c8e5713af54b5c83ad2a10be52a285ff",
-            "shortSha": "343e4be",
-            "subject": "feat(v4): notification badge on organisation tabs with a pending application",
-            "isoDate": "2026-11-03T21:55:40Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/343e4be7c8e5713af54b5c83ad2a10be52a285ff"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): CSoC Completed tab says which relevant year it covers",
-        "body": "Why the admin user's Completed tab on certificates now says \"These are\ncompleted submissions for the 2026 relevant year.\" The shared list takes\nan optional per-tab description through its existing labels option.",
-        "date": "2026-11-03",
-        "isoDate": "2026-11-03T21:50:51Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "a0529d7c9b90ca6fa405de2b3a74c0394d6df47c",
-            "shortSha": "a0529d7",
-            "subject": "feat(v4): CSoC Completed tab says which relevant year it covers",
-            "isoDate": "2026-11-03T21:50:51Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a0529d7c9b90ca6fa405de2b3a74c0394d6df47c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): organisation search limited to the regulator's nation",
-        "body": "Why the manage organisation search and the approved people list search\nfound organisations another regulator is responsible for. Both now keep\nto the signed-in regulator's nation (England for the Environment Agency),\nand a link to another nation's organisation goes back to the search.",
-        "date": "2026-11-03",
-        "isoDate": "2026-11-03T21:50:51Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "e69a08cba416e3f8eeb92bc1b0c3e8cf44609902",
-            "shortSha": "e69a08c",
-            "subject": "feat(v4): organisation search limited to the regulator's nation",
-            "isoDate": "2026-11-03T21:50:51Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e69a08cba416e3f8eeb92bc1b0c3e8cf44609902"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Completed tab points to the organisation details page for history",
-        "body": "Why the admin user's Completed tab on registration, packaging data and\napproved people keeps 12 months, so its line now reads \"Showing\nsubmissions from the last 12 months. Find historical submissions on the\norganisation details page\", linked to the organisation search.",
-        "date": "2026-11-03",
-        "isoDate": "2026-11-03T21:50:50Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "50bd6b2caa6f09cc468ef0145d30f517f83a814a",
-            "shortSha": "50bd6b2",
-            "subject": "feat(v4): Completed tab points to the organisation details page for history",
-            "isoDate": "2026-11-03T21:50:50Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/50bd6b2caa6f09cc468ef0145d30f517f83a814a"
           }
         ]
       }
@@ -6616,6 +6633,23 @@
       }
     ],
     "caseworking-data-comparison": [
+      {
+        "slug": null,
+        "title": "feat(v4): organisation view, one page for everything about a producer",
+        "body": "A search by name or ID within the regulator's nation opens one page: a\ncompact header (Producer size, Contact, Companies House link) and the\nproducer's data by area, in three navigation layouts (across the top, side,\ncards). Summary is a timeline of what needs attention: open cases with who\nholds each and Assign, certificates not submitted and overdue payments.\nPeople on account in tabs, registration with its H1, packaging, certificates,\npayments and case notes. Five previous years on every v4 page.\n\nComparison POC reused with the engine fixed in place (missing period, H1 v\nH2 guard, 10 t floor, tests). producerSize added to every direct producer\nwith data checks; 000114 data defects fixed.\n\nBrief: briefs/2026-11-12-organisation-view.md",
+        "date": "2026-11-13",
+        "isoDate": "2026-11-13T09:25:45Z",
+        "fileCount": 33,
+        "commits": [
+          {
+            "sha": "4f6dac2251fc2834a5203e2560f8aaa89ec41fa7",
+            "shortSha": "4f6dac2",
+            "subject": "feat(v4): organisation view, one page for everything about a producer",
+            "isoDate": "2026-11-13T09:25:45Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f6dac2251fc2834a5203e2560f8aaa89ec41fa7"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "data(schemes): compliance schemes show their scheme name, not the operator's",
