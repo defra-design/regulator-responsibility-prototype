@@ -148,10 +148,12 @@ the Caseworking in CDP card, held in the session. `POST /v4/feature-flags`
 writes the session keys the URL toggles use: `a21-page-width` (`wide` puts
 every v4 page, chrome included, at 1280 pixels through `app-page--wide` in
 `layouts/v4.njk`; off, every page is 960) and `a21-resubmission-view` (previous
-submissions, below). Both off by default. `a21-submission-history` (`on`,
-off by default; also `?a21-submission-history=on`, 13 Nov 2026) shows the
-Submission history timeline, case notes included, on registration, packaging
-data and certificate details. The future allocation view is not a
+submissions, below). Both off by default. `a21-previous-submissions` (`on`, off by
+default; "Showing previous submissions on the current submission", or
+`?a21-previous-submissions=on`) is one flag for submission history: the
+timeline, case notes included, on registration, packaging data and
+certificate details, and the Submission history page and rows below (merged
+16 Nov 2026; `a21-submission-history` is gone). The future allocation view is not a
 flag: the card's Future iteration buttons open it. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
 
 **Submission history page (14 Nov 2026).** With `a21-previous-submissions`
