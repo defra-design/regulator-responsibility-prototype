@@ -281,7 +281,7 @@
                 <h2 class="govuk-summary-card__title">{{ person.name }}</h2>
                 {% if tab.canRemove and (not app or app.status == "Accepted") %}
                   <div class="govuk-summary-card__actions">
-                    <a class="govuk-link" href="{{ moBase }}/confirm-remove?id={{ organisation.orgId }}&personId={{ person.id }}">Remove<span class="govuk-visually-hidden"> ({{ person.name }})</span></a>
+                    <a class="govuk-link govuk-!-font-weight-regular" href="{{ moBase }}/confirm-remove?id={{ organisation.orgId }}&personId={{ person.id }}">Remove<span class="govuk-visually-hidden"> ({{ person.name }})</span></a>
                   </div>
                 {% endif %}
               </div>
