@@ -1,6 +1,6 @@
 ---
 title: Organisation view
-status: done
+status: building
 started: 2026-11-12
 area: v4 organisation view
 ---
