@@ -1,0 +1,26 @@
+{
+  "slug": "v4-approved-people-applications",
+  "title": "Say applications on the approved people list, and drop the admin user's status column and Completed tab",
+  "type": "change",
+  "categories": ["content", "logic", "visual"],
+  "date": "2026-11-16",
+  "why": "The v4 approved people screens called each item a submission, but approved and delegated people are applications for people, not data submissions. The admin user's list also had a status column that read Pending on every open row.\n\n**What changed**\n\n- Every allocation screen on approved people now says applications: the tab summaries, the basic user's tabs, the allocation errors and banners, bulk assign and assign by number.\n- The status column on the basic user's list is now Application status, not Submission status.\n- The admin user's list has no status column. An application stays Pending until it is decided, so every open row showed the same tag.\n- The admin user's list has no Completed tab. It has Unassigned, Assigned to me and Assigned to team. A link to the old Completed tab opens Unassigned.\n- The basic user keeps To action and Completed, with the status column.\n- Accepted is now green, not teal, as it is on registration and packaging data.\n\n**Not changed**\n\n- Registration, packaging data and certificates keep \"submission\", their status columns and their Completed tabs.\n\n**Open question**\n\n- With no Completed tab, the admin user cannot list decided applications. The history of approved people is an open question (CA-03) in the side by side.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["CWM-04", "CWM-07", "CWM-16"],
+  "pages": [
+    { "label": "Approved people list, admin user", "url": "/v4/approved-persons?persona=admin-user" },
+    { "label": "Approved people list, basic user", "url": "/v4/approved-persons?persona=basic-user" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Admin user list: no status column or Completed tab",
+      "before": "changes/v4-approved-people-applications/before--admin-user-list.png",
+      "after": "changes/v4-approved-people-applications/after--admin-user-list.png"
+    },
+    {
+      "label": "Basic user list: applications and Application status",
+      "before": "changes/v4-approved-people-applications/before--basic-user-list.png",
+      "after": "changes/v4-approved-people-applications/after--basic-user-list.png"
+    }
+  ]
+}
