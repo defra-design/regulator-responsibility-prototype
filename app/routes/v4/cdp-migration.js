@@ -205,6 +205,7 @@ function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSor
   // The tabs this persona sees, from the one shared definition, each with
   // its rows: the templates loop over them, so order and copy live there.
   var tabSpecs = isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs(allocation.noun)
+  if (isAdmin) tabSpecs = tabSpecs.filter(function (spec) { return allocation.adminOmitTabs.indexOf(spec.id) === -1 })
   var OWN_DATA = { 'to-action': 'toActionTab', completed: 'completedTab' }
   locals.allocTabs = tabSpecs.map(function (spec) {
     return Object.assign({}, spec, {
@@ -689,6 +690,9 @@ var apAllocation = allocationLayer.createAllocation({
   workloadCaption: 'Caseload by basic user and application status',
   headlineHeading: 'Pending applications',
   noun: 'application',
+  // An application is only ever Pending until decided, so the admin user's
+  // list is open work only: no Completed tab (16 Nov 2026).
+  adminOmitTabs: ['completed'],
   // The enrolment team is much smaller than the other processes', and every
   // pending application is already with someone, in batches of 10.
   teamSize: 4,

@@ -897,6 +897,8 @@ function createAllocation (config) {
     wf: wf,
     // What a case is called on the list: 'submission' or 'application'.
     noun: config.noun || 'submission',
+    // Admin tabs a list leaves out, by id.
+    adminOmitTabs: config.adminOmitTabs || [],
     keys: keys,
     stamp: stamp,
     byHolder: byHolder,

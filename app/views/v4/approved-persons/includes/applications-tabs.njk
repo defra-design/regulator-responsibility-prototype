@@ -29,8 +29,8 @@
 {# 2.1: option 2's tabs, word for word, with allocation added through the 2.1
    allocation cells. The admin user's tabs follow who holds the work, as on
    certificates: Unassigned (Assign, Assign to me), Assigned to team and
-   Assigned to me (Unassign), then Completed (Accepted, Rejected, read-only, with whoever
-   decided it). The basic user sees their own caseload only: "To action"
+   Assigned to me (Unassign). No Completed tab and no status column for the
+   admin user: every open application is Pending (16 Nov 2026). The basic user sees their own caseload only: "To action"
    (Pending) and "Completed" (what they decided). The option 2 notes above
    describe the tabs before allocation.
    Extra inputs: unassignedTab, teamTab, mineTab, toActionTab, completedTab,
@@ -72,7 +72,7 @@
                first. MoJ's sortable table honours aria-sort on init, it does not re-sort. #}
             <th class="govuk-table__header" scope="col" aria-sort="{{ 'descending' if id == 'completed' else 'ascending' }}" data-type="date">Date submitted</th>
             <th class="govuk-table__header" scope="col" aria-sort="none">Applications</th>
-            {{ alloc.headTrail(kind, "Application type") }}
+            {{ alloc.headTrail(kind, "Application type", kind != 'own') }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -90,7 +90,7 @@
                   {% for t in app.types %}<li>{{ t }}</li>{% endfor %}
                 </ul>
               </td>
-              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType) }}
+              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType, kind != 'own') }}
             </tr>
           {% endfor %}
         </tbody>
