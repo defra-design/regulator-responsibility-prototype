@@ -204,7 +204,7 @@ function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSor
   locals.completedTab = buildTab(completed.slice().sort(sort))
   // The tabs this persona sees, from the one shared definition, each with
   // its rows: the templates loop over them, so order and copy live there.
-  var tabSpecs = isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs()
+  var tabSpecs = isAdmin ? allocationWorkflows.adminTabs(allocation.noun) : allocationWorkflows.ownWorkTabs(allocation.noun)
   var OWN_DATA = { 'to-action': 'toActionTab', completed: 'completedTab' }
   locals.allocTabs = tabSpecs.map(function (spec) {
     return Object.assign({}, spec, {

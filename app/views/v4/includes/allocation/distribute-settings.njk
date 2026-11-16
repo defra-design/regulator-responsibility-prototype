@@ -14,7 +14,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {% if errors %}Error: {% endif %}Bulk assign submissions – pEPR case management – GOV.UK
+  {% if errors %}Error: {% endif %}Bulk assign {{ noun or "submission" }}s – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -22,6 +22,8 @@
 {% endblock %}
 
 {% block content %}
+  {# What a case is called: "submission", or "application" on approved people. #}
+  {% set _n = noun or "submission" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -40,7 +42,7 @@
             }) }}
           {% endif %}
 
-          <h1 class="govuk-heading-l">Assign pending submissions</h1>
+          <h1 class="govuk-heading-l">Assign pending {{ _n }}s</h1>
 
           <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="distribute-remaining-counter">
             <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} left to assign
@@ -57,7 +59,7 @@
 
           <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set submissions per team member</caption>
+              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set {{ _n }}s per team member</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th class="govuk-table__header" scope="col">Team member</th>
@@ -78,7 +80,7 @@
                           <span class="govuk-visually-hidden">Error:</span> {{ _fieldError }}
                         </p>
                       {% endif %}
-                      <input class="govuk-input govuk-input--width-3{% if _fieldError %} govuk-input--error{% endif %}" id="count-{{ member.id }}" name="count-{{ member.id }}" type="text" value="{{ member.value }}" inputmode="numeric" spellcheck="false" aria-label="Submissions to assign to {{ member.name }}"{% if _describedBy %} aria-describedby="{{ _describedBy | trim }}"{% endif %} data-distribute-count-input>
+                      <input class="govuk-input govuk-input--width-3{% if _fieldError %} govuk-input--error{% endif %}" id="count-{{ member.id }}" name="count-{{ member.id }}" type="text" value="{{ member.value }}" inputmode="numeric" spellcheck="false" aria-label="{{ _n | capitalize }}s to assign to {{ member.name }}"{% if _describedBy %} aria-describedby="{{ _describedBy | trim }}"{% endif %} data-distribute-count-input>
                     </td>
                   </tr>
                 {% endfor %}
@@ -94,13 +96,13 @@
 
         {% elif teamMembers and teamMembers.length > 0 %}
 
-          <h1 class="govuk-heading-l">All submissions are assigned</h1>
-          <p class="govuk-body">There are no unassigned submissions to distribute.</p>
+          <h1 class="govuk-heading-l">All {{ _n }}s are assigned</h1>
+          <p class="govuk-body">There are no unassigned {{ _n }}s to distribute.</p>
 
         {% else %}
 
           <h1 class="govuk-heading-l">No basic users available</h1>
-          <p class="govuk-body">You need at least one basic user on your team before you can bulk assign submissions. Add a basic user, or contact your service administrator.</p>
+          <p class="govuk-body">You need at least one basic user on your team before you can bulk assign {{ _n }}s. Add a basic user, or contact your service administrator.</p>
 
         {% endif %}
 

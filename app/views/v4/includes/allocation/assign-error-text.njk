@@ -5,22 +5,24 @@
    by the checkboxes (submissions-tabs.njk).
 
    assignError   { action, problem, count, reason }
-   copy          wf.copy, for alreadyAssignedSuffix
+   copy          wf.copy, for alreadyAssignedSuffix and noun ("submission",
+                 or "application" on approved people)
    ============================================================ #}
 {% macro assignErrorText (assignError, copy) -%}
+  {%- set _n = copy.noun or 'submission' -%}
   {%- if assignError.problem == 'empty' -%}
-    {%- if assignError.action == 'assign-caseworker' -%}Select a submission to assign to a basic user
-    {%- elif assignError.action == 'unassign' -%}Select a submission to unassign
-    {%- else -%}Select a submission to assign to you
+    {%- if assignError.action == 'assign-caseworker' -%}Select a {{ _n }} to assign to a basic user
+    {%- elif assignError.action == 'unassign' -%}Select a {{ _n }} to unassign
+    {%- else -%}Select a {{ _n }} to assign to you
     {%- endif -%}
   {%- elif assignError.problem == 'already-unassigned' -%}
-    {{- "This submission is already unassigned" if assignError.count == 1 else "These submissions are already unassigned" -}}
+    {{- ("This " + _n + " is already unassigned") if assignError.count == 1 else ("These " + _n + "s are already unassigned") -}}
   {%- elif assignError.problem == 'already-assigned' -%}
     {%- if assignError.action == 'assign-caseworker' -%}
-      {{- ("This submission is already assigned" + copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned" -}}
+      {{- ("This " + _n + " is already assigned" + copy.alreadyAssignedSuffix) if assignError.count == 1 else ("These " + _n + "s are already assigned") -}}
     {%- elif assignError.reason == 'self' -%}
-      {{- ("This submission is already assigned to you" + copy.alreadyAssignedSuffix) if assignError.count == 1 else "These submissions are already assigned to you" -}}
-    {%- else -%}You must unassign a submission before you can assign it to yourself
+      {{- ("This " + _n + " is already assigned to you" + copy.alreadyAssignedSuffix) if assignError.count == 1 else ("These " + _n + "s are already assigned to you") -}}
+    {%- else -%}You must unassign a {{ _n }} before you can assign it to yourself
     {%- endif -%}
   {%- endif -%}
 {%- endmacro %}

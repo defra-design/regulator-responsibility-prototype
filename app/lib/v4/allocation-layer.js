@@ -226,7 +226,9 @@ function createAllocation (config) {
       assignBannerSuffix: '',
       alreadyAssignedSuffix: '.',
       selfAssignBannerLink: false,
-      mineUnassignLabel: 'Unassign'
+      mineUnassignLabel: 'Unassign',
+      // What a case is called: 'submission', or 'application' on approved people.
+      noun: config.noun || 'submission'
     }
   }
 
@@ -650,6 +652,7 @@ function createAllocation (config) {
         subNavValue: value,
         poolCount: unallocatedPool(rows).length,
         currentCaseload: workloadFor(req, value, rows, [member])[0].totalAllocated || 0,
+        noun: wf.copy.noun,
         formAction: config.urlBase + '/assign-count',
         cancelHref: listUrl(value, 'unassigned'),
         version: 'v4'
@@ -672,11 +675,11 @@ function createAllocation (config) {
       var raw = String(req.body['assign-count'] || '').trim()
       var count = parseInt(raw, 10)
       var error = null
-      if (raw === '' || isNaN(count)) error = 'Enter how many submissions to assign'
+      if (raw === '' || isNaN(count)) error = 'Enter how many ' + wf.copy.noun + 's to assign'
       else if (count < 1) error = 'Enter a number of 1 or more'
       else if (count > locals.poolCount) {
         error = 'There ' + (locals.poolCount === 1 ? 'is' : 'are') + ' only ' + locals.poolCount +
-          ' pending submission' + (locals.poolCount === 1 ? '' : 's') + ' to allocate'
+          ' pending ' + wf.copy.noun + (locals.poolCount === 1 ? '' : 's') + ' to allocate'
       }
       if (error) {
         locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
@@ -741,6 +744,7 @@ function createAllocation (config) {
         selection: pending.ids ? pending.ids.join(',') : '',
         selectionTab: pending.tab || '',
         statusCaption: config.headlineHeading,
+        noun: wf.copy.noun,
         errors: errors,
         producerType: value,
         formAction: dUrl + '/distribute-settings',
@@ -773,8 +777,8 @@ function createAllocation (config) {
       var total = Object.keys(counts).reduce(function (n, id) { return n + counts[id] }, 0)
       var fieldIds = Object.keys(fieldErrors)
       var groupError = null
-      if (!fieldIds.length && total < 1) groupError = 'Assign at least one submission to a basic user'
-      else if (!fieldIds.length && total > pool.length) groupError = 'You can only assign ' + pool.length + ' submission' + (pool.length === 1 ? '' : 's') + ' total'
+      if (!fieldIds.length && total < 1) groupError = 'Assign at least one ' + wf.copy.noun + ' to a basic user'
+      else if (!fieldIds.length && total > pool.length) groupError = 'You can only assign ' + pool.length + ' ' + wf.copy.noun + (pool.length === 1 ? '' : 's') + ' total'
       if (fieldIds.length || groupError) {
         var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
         if (groupError) summary.push({ text: groupError, href: '#count-' + members[0].id })
@@ -807,6 +811,7 @@ function createAllocation (config) {
         shortfall: reconciled.shortfall,
         producerType: value,
         settingsHref: settingsUrl(value),
+        noun: wf.copy.noun,
         formAction: dUrl + '/distribute-review',
         version: 'v4'
       })

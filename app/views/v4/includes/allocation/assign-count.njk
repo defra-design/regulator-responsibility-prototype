@@ -15,7 +15,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Assign submissions — Admin user — pEPR – GOV.UK
+  {{ "Error: " if errors }}Assign {{ noun or "submission" }}s — Admin user — pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -23,6 +23,7 @@
 {% endblock %}
 
 {% block content %}
+  {% set _n = noun or "submission" %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -33,7 +34,7 @@
       }) }}
     {% endif %}
 
-    <h1 class="govuk-heading-l">Assign pending submissions to {{ memberName }}</h1>
+    <h1 class="govuk-heading-l">Assign pending {{ _n }}s to {{ memberName }}</h1>
 
     <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="assign-counter">
       <strong>{{ poolCount }}</strong> of {{ poolCount }} left to assign
@@ -47,11 +48,11 @@
 
       {{ govukInput({
         label: {
-          text: "Submissions to assign",
+          text: (_n | capitalize) + "s to assign",
           classes: "govuk-label--m"
         },
         hint: {
-          text: "You can assign up to " + (poolCount | numComma) + ". " + memberName + " currently has " + (currentCaseload | numComma) + " submissions."
+          text: "You can assign up to " + (poolCount | numComma) + ". " + memberName + " currently has " + (currentCaseload | numComma) + " " + _n + "s."
         },
         id: "assign-count",
         name: "assign-count",
@@ -63,7 +64,7 @@
       }) }}
 
       <div class="govuk-button-group">
-        {{ govukButton({ text: "Assign submissions" }) }}
+        {{ govukButton({ text: "Assign " + _n + "s" }) }}
         <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
       </div>
     </form>

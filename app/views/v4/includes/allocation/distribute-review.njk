@@ -19,6 +19,7 @@
 {% endblock %}
 
 {% block content %}
+  {% set _n = noun or "submission" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -31,7 +32,7 @@
             { text: item.name },
             { text: item.casesToAssign, format: "numeric" },
             {
-              html: '<a class="govuk-link" href="' + settingsHref + '">Change<span class="govuk-visually-hidden"> submissions to be assigned to ' + item.name + '</span></a>',
+              html: '<a class="govuk-link" href="' + settingsHref + '">Change<span class="govuk-visually-hidden"> ' + _n + 's to be assigned to ' + item.name + '</span></a>',
               classes: "govuk-!-text-align-right"
             }
           ]), reviewRows) %}
@@ -41,7 +42,7 @@
       {# Shown before Confirm, so the counts can be changed. #}
       {% if shortfall %}
         {{ govukWarningText({
-          html: shortfall + ' submission' + ('s have' if shortfall != 1 else ' has') + ' been assigned to someone else since you set the numbers, so ' + totalToAssign + ' will be assigned. <a class="govuk-link" href="' + settingsHref + '">Change the numbers</a> if you need to.'
+          html: shortfall + ' ' + _n + ('s have' if shortfall != 1 else ' has') + ' been assigned to someone else since you set the numbers, so ' + totalToAssign + ' will be assigned. <a class="govuk-link" href="' + settingsHref + '">Change the numbers</a> if you need to.'
         }) }}
       {% endif %}
 

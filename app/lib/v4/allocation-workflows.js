@@ -85,8 +85,9 @@ function assignedToColumn (opts) {
 
 // The two own-work tabs a basic user sees. Copy and labels are the same in
 // every workflow — "To action" and "Completed", the certificates journey's
-// labels, settled for every process on 13 October 2026.
-function ownWorkTabs () {
+// labels, settled for every process on 13 October 2026. `noun` as adminTabs'.
+function ownWorkTabs (noun) {
+  var n = noun || 'submission'
   return [
     {
       id: 'to-action',
@@ -94,9 +95,9 @@ function ownWorkTabs () {
       dataKey: 'mineTab',
       sortColumn: 'date',
       sortDir: 'ascending',
-      summaryText: 'submission{n_s} to action',
-      captionText: 'Active submissions',
-      emptyText: 'You have no submissions to action.'
+      summaryText: n + '{n_s} to action',
+      captionText: 'Active ' + n + 's',
+      emptyText: 'You have no ' + n + 's to action.'
     },
     {
       id: 'completed',
@@ -104,9 +105,9 @@ function ownWorkTabs () {
       dataKey: 'mineCompletedTab',
       sortColumn: 'date',
       sortDir: 'descending',
-      summaryText: 'completed submission{n_s}',
-      captionText: 'Completed submissions',
-      emptyText: 'No completed submissions.'
+      summaryText: 'completed ' + n + '{n_s}',
+      captionText: 'Completed ' + n + 's',
+      emptyText: 'No completed ' + n + 's.'
     }
   ]
 }

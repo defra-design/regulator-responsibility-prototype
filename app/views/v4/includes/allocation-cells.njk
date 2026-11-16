@@ -85,7 +85,7 @@
   {% if typeLabel %}
     <th class="govuk-table__header" scope="col" aria-sort="none">{{ typeLabel }}</th>
   {% endif %}
-  <th class="govuk-table__header" scope="col" aria-sort="none">Submission status</th>
+  <th class="govuk-table__header" scope="col" aria-sort="none">{{ ((allocWf.copy.noun if allocWf and allocWf.copy else "") or "submission") | capitalize }} status</th>
   {% if kind not in ['unassigned', 'mine', 'own'] %}
     <th class="govuk-table__header" scope="col" aria-sort="none">{{ "Actioned by" if kind == 'completed' else "Assigned to" }}</th>
   {% endif %}
