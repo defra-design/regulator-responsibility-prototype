@@ -112,7 +112,7 @@ var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future
   return all.concat(((model.summary && model.summary[key]) || []).map(function (f) { return Object.assign({ type: key }, f) }))
 }, [])
 
-var navItems = [['how', 'How to read this'], ['summary', 'What we found']]
+var navItems = [['how', 'Summary'], ['summary', 'What we found']]
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
 
@@ -202,7 +202,7 @@ ${navItems}
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
           <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in the current service.</p>
           <section id="how">
-            <h2 class="govuk-heading-l">How to read this</h2>
+            <h2 class="govuk-heading-l">Summary</h2>
             ${model.intro && model.intro[1] ? '<p class="govuk-body">' + esc(model.intro[1]) + '</p>' : ''}
             <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the whole page to Mural</button>
           </section>
