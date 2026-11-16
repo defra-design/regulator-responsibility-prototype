@@ -1474,10 +1474,14 @@ function nominationItems (orgId, req) {
   //   nothing on screen to tell them apart. The first record wins, and the
   //   four tabs are read approved, delegated, admin, basic, so the most
   //   senior record is the one offered.
+  //   A rejected applicant never got the role, so is not offered as the
+  //   replacement either.
   var seenNames = {}
+  var overrides = getApplicationOverrides(req)
   membersFor(orgId, req).forEach(function (person) {
     if (person.id === removedId) return
     if (removedName && person.name === removedName) return
+    if (withApplicationOverride(person, overrides).status === 'Rejected') return
     if (seenNames[person.name]) return
     seenNames[person.name] = true
     items.push({
