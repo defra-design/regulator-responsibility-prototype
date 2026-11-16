@@ -102,13 +102,34 @@
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
                  no array filters, so .push() is the way. #}
+              {# The list's columns, with Assigned to for the admin user only, as
+                 on registration: a basic user's results are all their own. #}
+              {% import "v4/includes/allocation-cells.njk" as searchAlloc with context %}
+              {% import "v4/approved-persons/includes/applications-cell.njk" as appCell %}
+              {% set searchHead = [
+                { text: "Organisation" },
+                { text: "Organisation ID" },
+                { text: "Date submitted" },
+                { text: "Applications" },
+                { text: "Application type" }
+              ] %}
+              {% if a21.isAdmin %}
+                {% set _ = searchHead.push({ text: "Assigned to" }) %}
+              {% endif %}
               {% set searchRows = [] %}
               {% for app in searchResults %}
-                {% set orgLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ app.href }}">{{ app.organisation }}</a>{% endset %}
-                {% set searchRows = (searchRows.push([
+                {% set orgLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}">{{ app.organisation }}</a>{% endset %}
+                {% set searchRow = [
                   { html: orgLinkHtml },
-                  { text: app.submissionId }
-                ]), searchRows) %}
+                  { text: app.submissionId },
+                  { text: app.applicationDate or '—' },
+                  { html: appCell.applicationsCell(app) },
+                  { text: app.requestType }
+                ] %}
+                {% if a21.isAdmin %}
+                  {% set _ = searchRow.push({ html: searchAlloc.searchAssigned(app) }) %}
+                {% endif %}
+                {% set searchRows = (searchRows.push(searchRow), searchRows) %}
               {% endfor %}
 
               <div class="moj-scrollable-pane" role="region" tabindex="0">
@@ -116,10 +137,7 @@
                   caption: "Search results",
                   captionClasses: "govuk-visually-hidden",
                   classes: "v4-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
-                  head: [
-                    { text: "Organisation" },
-                    { text: "Organisation ID" }
-                  ],
+                  head: searchHead,
                   rows: searchRows
                 }) }}
               </div>

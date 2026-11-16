@@ -1,0 +1,10 @@
+{# The Applications cell, shared by the list's tabs and its search results:
+   whether the request holds one application or several, so a two-person
+   request stands out without a type filter, then its types as a list so a
+   screen reader hears "list, 2 items". #}
+{% macro applicationsCell(app) %}
+  <p class="govuk-body govuk-!-font-size-16 govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ "Multiple applications" if app.people | length > 1 else "Single application" }}</p>
+  <ul class="govuk-list govuk-!-font-size-16 govuk-!-margin-bottom-0">
+    {% for t in app.types %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+{% endmacro %}

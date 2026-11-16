@@ -2361,26 +2361,21 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true)), {
       transferred: transferred,
       searchTerm: searchTerm,
-      // A basic user's search finds the organisations of their own requests.
-      searchResults: organisationSearchResults(searchTerm).filter(function (org) {
-        if (allocationLayer.isAdmin(req)) return true
-        return ownSearch(req, requests).some(function (r) { return String(r.submissionId) === String(org.submissionId) })
-      }),
+      searchResults: applicationSearchResults(req, requests, searchTerm),
       version: version
     }))
   })
 
-  // The list's search finds every organisation, not only those with a request.
-  // Each result opens the one organisation page, which shows its people and
-  // open applications.
-  function organisationSearchResults (searchTerm) {
-    return searchOrganisations(searchTerm).map(function (org) {
-      return {
-        organisation: org.orgName,
-        submissionId: org.orgId,
-        href: orgUrlFor(org.orgId)
-      }
-    })
+  // The list's search finds pending applications only, oldest first as the
+  // work tabs, with the list's columns (16 Nov 2026). A basic user's search
+  // finds only their own.
+  function applicationSearchResults (req, requests, searchTerm) {
+    if (!searchTerm) return []
+    var q = searchTerm.toLowerCase()
+    return ownSearch(req, requests).filter(function (r) {
+      return r.applicationStatus === 'Pending' &&
+        (String(r.organisation || '').toLowerCase().indexOf(q) !== -1 || String(r.submissionId || '').indexOf(q) !== -1)
+    }).sort(newestFirst('applicationAt', 'organisation', true))
   }
 
   // ------------------------------------------
