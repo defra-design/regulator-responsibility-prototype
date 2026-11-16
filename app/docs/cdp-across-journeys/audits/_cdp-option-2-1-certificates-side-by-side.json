@@ -5,7 +5,7 @@
   "heading": "View certificates and statements of compliance",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
-    "The current-service screens were captured from the certificates and statements of compliance (CSoC) service on CDP dev on 28 September 2026, 1280 pixels wide. The Option 2.1 screens were captured from the prototype at /v4/certificates-of-compliance on 4 November 2026, 1280 pixels wide at twice the resolution, in a fresh session, with the admin user on the first-release view. The two use different test data.",
+    "The current-service screens were captured from the certificates and statements of compliance (CSoC) service on CDP dev on 28 September 2026, 1280 pixels wide. The Option 2.1 screens were captured from the prototype at /v4/certificates-of-compliance on 4 November 2026, 1280 pixels wide at twice the resolution, in a fresh session, with the admin user on the first-release view. The two use different test data. Every Option 2.1 screen was captured again on 16 November 2026, 1280 pixels wide at twice the resolution, in a fresh session with every feature flag off, after Completed took an Actioned by column and Submission history went behind a feature flag.",
     "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does (missing), does it in a way that needs changing (change), has a gap the team will explore first (design exploration), or comes only with the team lead and caseworker roles (future release). Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
@@ -54,6 +54,22 @@
         "type": "future",
         "text": "A basic user sees only their own work, as To action and Completed. In the first release the admin user is the only role delivered.",
         "source": "app/views/v4/VERSION.md (Option 2.1 card splits the first release from the future iteration, 3 November 2026); user needs CWM-21 and CWM-23",
+        "sourceKind": "team-decision"
+      }
+    ],
+    "explore": [
+      {
+        "type": "explore",
+        "text": "A design option, behind a feature flag (12 November 2026), splits Completed into Accepted and Cancelled tabs, with the date, who cancelled and why, and merges Assigned to me and Assigned to team into one Assigned tab so the tabs fit on one line. The outcome tabs analysis (13 November 2026) recommends one tab pattern on every list instead. By default Completed no longer shows the cancellation date, reason or re-submission status (11 November 2026); the report and details page carry them.",
+        "source": "Change record /changes/v4-cancelled-tab-design-option; /docs/cdp-across-journeys/design-options/outcome-tabs-analysis",
+        "sourceKind": "grounded"
+      }
+    ],
+    "question": [
+      {
+        "type": "question",
+        "text": "Where, and how, are assignments and unassignments recorded? CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
+        "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
         "sourceKind": "team-decision"
       }
     ]
@@ -158,7 +174,7 @@
           "flags": [
             {
               "type": "meets",
-              "text": "Completed shows who decided each certificate.",
+              "text": "Completed shows who decided each certificate, in an Actioned by column (11 November 2026).",
               "source": "User need CWM-23; csoc-allocation-build-guide.html section 2",
               "sourceKind": "grounded"
             },
@@ -166,6 +182,12 @@
               "type": "meets",
               "text": "Cancelled certificates are listed too, with a Cancelled tag. The current service has no list of cancelled certificates.",
               "source": "~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/01-browse (tabs Pending, Accepted, Not submitted); csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "A design option, behind a feature flag (12 November 2026), splits Completed into Accepted and Cancelled tabs, with the date, who cancelled and why, and merges Assigned to me and Assigned to team into one Assigned tab so the tabs fit on one line. The outcome tabs analysis (13 November 2026) recommends one tab pattern on every list instead. By default Completed no longer shows the cancellation date, reason or re-submission status (11 November 2026); the report and details page carry them.",
+              "source": "Change record /changes/v4-cancelled-tab-design-option; /docs/cdp-across-journeys/design-options/outcome-tabs-analysis",
               "sourceKind": "grounded"
             }
           ]
@@ -362,7 +384,7 @@
         {
           "id": "details-pending",
           "title": "Pending certificate",
-          "note": "Different organisations. Option 2.1 keeps the current service’s certificate and obligations, drops the Current year section, and adds Previous years and Submission history. Nothing says who it is assigned to.",
+          "note": "Different organisations. Option 2.1 keeps the current service’s certificate and obligations, drops the Current year section, and adds Previous years, with Submission history behind a feature flag that is off by default. Nothing says who it is assigned to.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-certificates-side-by-side/current-service--details-pending.png",
             "alt": "The current service’s 2026 certificate of compliance for PULE HILL LODGE LUXURY KENNELS LTD: recycling obligations Not met, submission status Pending, submitted on 15 September 2026 at 14:59, organisation and contact details, the declaration, a recycling obligations table by material in tonnes with plastic, steel, glass and paper not met, a glass breakdown, a Current year section saying No previous submissions, and Accept certificate and Cancel certificate buttons.",
@@ -388,9 +410,9 @@
               "sourceKind": "grounded"
             },
             {
-              "type": "meets",
-              "text": "Submission history records notes and decisions with who took them.",
-              "source": "User need CWM-25; Prototype: /v4/certificates-of-compliance/admin-user/certificate-details",
+              "type": "explore",
+              "text": "Submission history, the notes and decisions with who took them, is behind a feature flag and off by default since 13 November 2026.",
+              "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md",
               "sourceKind": "grounded"
             },
             {

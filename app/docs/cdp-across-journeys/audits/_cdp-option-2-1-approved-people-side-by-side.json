@@ -5,7 +5,7 @@
   "heading": "Approved and delegated people",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's two filters, organisation name and application type, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
-    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The Assigned to team screen was captured again on 4 November 2026, after the work tabs moved to oldest first.",
+    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The Assigned to team screen was captured again on 4 November 2026, after the work tabs moved to oldest first. Every Option 2.1 screen was captured again on 16 November 2026, 1280 pixels wide at twice the resolution, in a fresh session with every feature flag off, after Completed took an Actioned by column and Submission history went behind a feature flag.",
     "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
   ],
   "summary": {
@@ -18,7 +18,7 @@
       },
       {
         "type": "meets",
-        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
@@ -30,7 +30,7 @@
       },
       {
         "type": "meets",
-        "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+        "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
         "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
         "sourceKind": "grounded"
       },
@@ -62,6 +62,12 @@
         "type": "meets",
         "text": "A tab with an application waiting to be accepted or rejected carries a red MoJ notification badge with the count, so a pending delegated person in the second tab shows from the first.",
         "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The organisation search finds only organisations in the regulator's own nation (England for the Environment Agency), and a link to another nation's organisation goes back to the search.",
+        "source": "RPD regulators' pain points #30; Prototype: organisation search limited to the regulator's nation, built 3 November 2026 (app/lib/v4/regulator-nation.js; team decision 3 November 2026)",
         "sourceKind": "grounded"
       }
     ],
@@ -101,27 +107,29 @@
     "change": [
       {
         "type": "change",
-        "text": "The nominee list offers the applicant who has just been rejected as approved person.",
-        "source": "Option 2.1 screen (nominate after rejecting John Irvine)",
-        "sourceKind": "inferred"
-      },
-      {
-        "type": "change",
         "text": "The basic user's counts and table captions, the allocation error messages and the assign screens say submissions, where these are applications for people. The admin user's tabs and buttons now say applications.",
         "source": "Team decision: submissions are data, applications are people (feedback-submissions-vs-applications)",
         "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "The organisation search finds only organisations in the regulator's own nation (England for the Environment Agency), and a link to another nation's organisation goes back to the search.",
-        "source": "RPD regulators' pain points #30; Prototype: organisation search limited to the regulator's nation, built 3 November 2026 (app/lib/v4/regulator-nation.js; team decision 3 November 2026)",
-        "sourceKind": "grounded"
       },
       {
         "type": "change",
         "text": "Accepted and rejected requests are listed for the admin user, but whether regulators want historical applications at all, and where, is still an open question.",
         "source": "Option 2.1 requirements log APP-Q01",
         "sourceKind": "grounded"
+      }
+    ],
+    "question": [
+      {
+        "type": "question",
+        "text": "Do regulators need a history of earlier applications in the system? The organisation page shows a pending application, but not earlier applications or who decided them, which the agreed requirement to view the submission history of a case (CA-03) would cover. Past applications are kept in grey IT today. They are not needed in the system for compliance, and approved people is about the right people having the right access, so it is not a clear need yet, though a history could be useful for auditing.",
+        "source": "Team discussion, 16 November 2026; Requirements log CA-03 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation)",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "question",
+        "text": "Where, and how, are assignments and unassignments recorded? CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
+        "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
+        "sourceKind": "team-decision"
       }
     ]
   },
@@ -203,7 +211,7 @@
           "flags": [
             {
               "type": "meets",
-              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
@@ -221,7 +229,7 @@
             },
             {
               "type": "meets",
-              "text": "A Type column says whether each request is New or a Change, which the current service does not show.",
+              "text": "An Application type column says whether each request is New or a Change, which the current service does not show. An Organisation ID column follows the organisation name (5 November 2026).",
               "source": "RPD regulators' pain points #29",
               "sourceKind": "grounded"
             },
@@ -283,7 +291,7 @@
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+              "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
               "sourceKind": "grounded"
             },

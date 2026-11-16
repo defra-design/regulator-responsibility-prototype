@@ -5,14 +5,14 @@
   "heading": "Manage packaging data submissions",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
-    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The list and details screens were captured again on 4 November 2026, after the work tabs moved to oldest first and the details page gained Submission history.",
+    "Option 2.1 screens were captured from the prototype on 21 October 2026, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, 1280 pixels wide. Current-service screens come from rwd-dev9, captured on 28 September 2026, and from the Option 2 side by side. The two use different test data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The list and details screens were captured again on 4 November 2026, after the work tabs moved to oldest first and the details page gained Submission history. Every Option 2.1 screen was captured again on 16 November 2026, 1280 pixels wide at twice the resolution, in a fresh session with every feature flag off, after Completed took an Actioned by column and Submission history went behind a feature flag.",
     "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Open question: the team has not yet agreed the need exists. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
     "explore": [
       {
         "type": "explore",
-        "text": "The newest submission for a period supersedes the earlier ones, but what happens to the original once a re-submission arrives (its status, whether it can still be decided, how the pages show it) is still to work out.",
+        "text": "The newest submission for a period supersedes the earlier ones, but what happens to the original once a re-submission arrives (its status, whether it can still be decided, how the pages show it) is still to work out (SUB-Q01 in the requirements log, raised 16 November 2026).",
         "source": "Requirements log SUB-04; Team decision, 3 November 2026",
         "sourceKind": "team-decision"
       },
@@ -33,6 +33,12 @@
         "text": "A search cannot be narrowed. The current service combines a name or ID with status, type, year or period; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
         "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
         "sourceKind": "team-decision"
+      },
+      {
+        "type": "explore",
+        "text": "Submission history, the submission and each decision with who took it and when, and an “Add a note” form for case notes, is behind a feature flag and off by default since 13 November 2026. With it off, the details page still says who accepted or rejected the submission and when, but shows no notes. With it on, the summary links to a Submission history page of the submission’s other submissions, in a new tab, beside the Power BI row (14 November 2026).",
+        "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md; /v4/packaging-data/submission-details (Accepted by and Accepted date rows)",
+        "sourceKind": "grounded"
       }
     ],
     "meets": [
@@ -50,7 +56,7 @@
       },
       {
         "type": "meets",
-        "text": "A regulator can query a packaging data submission, which the current service cannot. The producer answers by re-submitting, and a queried submission stays work with whoever holds it.",
+        "text": "A regulator can query a packaging data submission, which the current service cannot. The producer answers by re-submitting. A queried submission stays work with whoever holds it until a re-submission answers it; then it moves to Completed, still tagged Queried.",
         "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026",
         "sourceKind": "team-decision"
       },
@@ -62,7 +68,7 @@
       },
       {
         "type": "meets",
-        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
         "sourceKind": "grounded"
       },
@@ -74,7 +80,7 @@
       },
       {
         "type": "meets",
-        "text": "Completed holds decided submissions (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+        "text": "Completed holds decided submissions (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
         "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
         "sourceKind": "grounded"
       },
@@ -95,12 +101,6 @@
         "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
         "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
         "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "The details page has CSoC's Submission history: the submission and each decision with who took it and when, and an “Add a note” form for case notes, newest first. It records actions, not who holds the submission.",
-        "source": "Prototype: /v4/registration/registration-details and /v4/packaging-data/submission-details, built 22 October 2026, using CSoC's Submission history component (/v4/certificates-of-compliance/admin-user/certificate-details)",
-        "sourceKind": "grounded"
       },
       {
         "type": "meets",
@@ -169,7 +169,14 @@
         "sourceKind": "team-decision"
       }
     ],
-    "missing": [],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "Only the current submission can be seen from the case by default, where the agreed requirement asks to view the submission history of a case (CA-03).",
+        "source": "Requirements log CA-03 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation)",
+        "sourceKind": "grounded"
+      }
+    ],
     "question": [
       {
         "text": "Do regulators need to filter by submission year or submission period? Option 2.1 has no such filter, only a sortable Submission period column, and the active queues mix periods: in the Direct producers: Large lane, Assigned to team holds 49 January to June 2025 submissions and 5 July to December 2025. The current service filters by year, then by the periods in that year. But if work is allocated and each person then works their own queue in any order, the period may not matter: their submissions are already in their work queue.",
@@ -179,6 +186,20 @@
       {
         "text": "Do regulators still need filters, and if so, which ones? The current service applies every filter group at once, for example compliance schemes, Accepted, 2025 and July to December 2025. Option 2.1 combines only a lane with a holder tab, and the rest is sorting one column at a time. Now that work is allocated and organised into lanes and holder tabs, a caseworker works through their own queue, so finding submissions by filter may matter less. If some filters are still needed, which of the current groups are they: organisation name, organisation ID, organisation type, submission status, submission year or submission period?",
         "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "question",
+        "text": "Where, and how, are assignments and unassignments recorded? CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
+        "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
+        "sourceKind": "team-decision"
+      }
+    ],
+    "change": [
+      {
+        "type": "change",
+        "text": "Business Analysis answered on 13 November 2026 that a cancelled case that is resubmitted goes back to Unassigned as a new submission. In Option 2.1 a packaging data re-submission goes to whoever holds that half of the producer’s packaging data, and arrives in Unassigned only when nobody does.",
+        "source": "Requirements log ALC-Q02 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); app/lib/v4/allocation-layer.js",
         "sourceKind": "grounded"
       }
     ]
@@ -394,7 +415,7 @@
           "flags": [
             {
               "type": "meets",
-              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team and Completed; Unassigned has no such column, as every row there is unassigned.",
+              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
               "sourceKind": "grounded"
             },
@@ -472,7 +493,7 @@
           "flags": [
             {
               "type": "meets",
-              "text": "Completed holds decided submissions (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Assigned to. A line under the count says so and links to the organisation details page for older ones.",
+              "text": "Completed holds decided submissions (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
               "sourceKind": "grounded"
             },
@@ -537,7 +558,7 @@
         {
           "id": "details-pending-admin",
           "title": "Pending submission, admin user",
-          "note": "Same fields and order, with a submission type row added. The status moves from a tag in the card header to the first row, the cannot-resubmit line becomes warning text, a Query button sits between Accept and Reject, and nothing says who the submission is assigned to.",
+          "note": "The same fields, laid out in sections as certificate details is (11 November 2026): an organisation summary with a Power BI row, then the submission details for the period, with a submission type row added. The status moves from a tag in the card header to a row, the cannot-resubmit line becomes warning text, a Query button sits between Accept and Reject, and nothing says who the submission is assigned to.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-packaging-data-details-gaps/before--current-service-pending.png",
             "alt": "The current service's packaging data submission details page for VALPAK LIMITED, under the caption Manage packaging data submissions. Above the card sit organisation type Compliance scheme, organisation ID 101601, and a Packaging data heading saying that to view a summary of the packaging data and any previous submissions, log in to Power BI. A card headed Submission details - January to June 2024 submission period carries a PENDING tag on the right of its header and lists time and date of submission 12:51pm on 04 September 2024, submitted by CSFirstName CSLastName, account role Approved Person, telephone, email, and a packaging data row naming POM_CS_VALPAK_2024P1.csv with a Download link. Below the card a grey-bar inset says the organisation cannot resubmit until this submission has been actioned, followed by Accept and Reject buttons and a Go back to all submissions link.",
@@ -552,7 +573,7 @@
           "flags": [
             {
               "type": "meets",
-              "text": "A regulator can query a packaging data submission, which the current service cannot. The producer answers by re-submitting, and a queried submission stays work with whoever holds it.",
+              "text": "A regulator can query a packaging data submission, which the current service cannot. The producer answers by re-submitting. A queried submission stays work with whoever holds it until a re-submission answers it; then it moves to Completed, still tagged Queried.",
               "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026",
               "sourceKind": "team-decision"
             },
@@ -570,7 +591,7 @@
             },
             {
               "type": "explore",
-              "text": "The newest submission for a period supersedes the earlier ones, but what happens to the original once a re-submission arrives (its status, whether it can still be decided, how the pages show it) is still to work out.",
+              "text": "The newest submission for a period supersedes the earlier ones, but what happens to the original once a re-submission arrives (its status, whether it can still be decided, how the pages show it) is still to work out (SUB-Q01 in the requirements log, raised 16 November 2026).",
               "source": "Requirements log SUB-04; Team decision, 3 November 2026",
               "sourceKind": "team-decision"
             },
@@ -587,15 +608,21 @@
               "sourceKind": "team-decision"
             },
             {
-              "type": "meets",
-              "text": "The details page has CSoC's Submission history: the submission and each decision with who took it and when, and an “Add a note” form for case notes, newest first. It records actions, not who holds the submission.",
-              "source": "Prototype: /v4/registration/registration-details and /v4/packaging-data/submission-details, built 22 October 2026, using CSoC's Submission history component (/v4/certificates-of-compliance/admin-user/certificate-details)",
+              "type": "explore",
+              "text": "Submission history, the submission and each decision with who took it and when, and an “Add a note” form for case notes, is behind a feature flag and off by default since 13 November 2026. With it off, the details page still says who accepted or rejected the submission and when, but shows no notes. With it on, the summary links to a Submission history page of the submission’s other submissions, in a new tab, beside the Power BI row (14 November 2026).",
+              "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md; /v4/packaging-data/submission-details (Accepted by and Accepted date rows)",
               "sourceKind": "grounded"
             },
             {
               "type": "meets",
-              "text": "Previous submissions are hidden on the details page for now, as they are not ready to build: as in the current service, the Power BI line points to earlier submissions. The card’s design is kept in the Previous submissions build guide (/docs/cdp-across-journeys/requirements/v4-previous-submissions-build-guide).",
-              "source": "Prototype: showPreviousSubmissions flag, commit 1afdb582, 4 November 2026; /docs/cdp-across-journeys/requirements/v4-previous-submissions-build-guide",
+              "text": "Previous submissions are not on the details page by default: as in the current service, the Power BI row points to earlier submissions. With the submission history feature flag on, a Submission history link opens them on their own page. The earlier card’s design is kept in the Previous submissions build guide (/docs/cdp-across-journeys/requirements/v4-previous-submissions-build-guide).",
+              "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md; briefs/2026-11-13-v4-historical-submissions-page.md",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "Behind a feature toggle, off by default (11 November 2026), each re-submission shows its previous submissions beneath it on a tree line, newest first, in place of the Submission type column, in every tab and in search.",
+              "source": "Prototype: ?resubmissions=tree; app/views/v4/VERSION.md; briefs/2026-11-11-v4-resubmission-tree-rows.md",
               "sourceKind": "grounded"
             }
           ]
