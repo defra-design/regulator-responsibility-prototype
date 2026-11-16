@@ -8,8 +8,9 @@
 // or a placeholder where one side has no equivalent, then the flags saying
 // whether Option 2.1 meets the need, is missing it, needs changing, needs
 // design exploration or comes in a future release. Every
-// section, and the whole page, has a "Copy to Mural" button: one area with a
-// row per pair (title and both screenshots; the flags stay on the page).
+// pair has a "Copy to Mural" button for its two screens, and the whole page one
+// for every pair: one area with a row per pair (title and both screenshots;
+// the flags stay on the page).
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -96,6 +97,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     if (!p.current) noCurrent++
     return '<div class="sbs-pair" id="' + esc(s.id + '--' + p.id) + '">' +
       '<h3 class="govuk-heading-m">' + esc(p.title) + '</h3>' +
+      '<p class="govuk-body"><button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-mural-pair="' + esc(s.id + '--' + p.id) + '">Copy to Mural</button></p>' +
       '<div class="govuk-grid-row compare">' +
       '<div class="govuk-grid-column-one-half">' + side('Current service', p.current, 'No equivalent in the current service') + '</div>' +
       '<div class="govuk-grid-column-one-half">' + side('Option 2.1', p.proposed, 'No equivalent in Option 2.1') + '</div>' +
@@ -104,7 +106,6 @@ var sectionsHtml = (model.sections || []).map(function (s) {
   return '<section id="' + esc(s.id) + '">' +
     '<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
     '<h2 class="govuk-heading-l">' + esc(s.title) + '</h2>' +
-    '<p class="govuk-body"><button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-mural-section="' + esc(s.id) + '">Copy to Mural</button></p>' +
     pairs + '</section>'
 }).join('\n')
 
@@ -123,6 +124,7 @@ var muralModel = (model.sections || []).map(function (s) {
     title: s.title,
     pairs: (s.pairs || []).map(function (p) {
       return {
+        id: s.id + '--' + p.id,
         title: p.title,
         current: p.current ? safeUrl(p.current.src) : null,
         proposed: p.proposed ? safeUrl(p.proposed.src) : null,
@@ -171,7 +173,7 @@ var html = `<!DOCTYPE html>
     main section > h2 { margin-bottom: 20px; }
     main .govuk-list > li { margin-bottom: 10px; }
     @media print {
-      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, [data-mural-section], [data-mural-all] { display: none; }
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer, [data-mural-pair], [data-mural-all] { display: none; }
     }
   </style>
 </head>
@@ -241,6 +243,7 @@ ${exportClient}
       var queue = Promise.resolve()
       sections.forEach(function (s) {
         queue = queue.then(function () {
+          if (!s.title) return // a single pair has no section heading
           widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: COL_W * 2 + GAP, h: 70, size: 48, lines: [{ text: s.title, bold: true }] }))
           y += 110
         })
@@ -286,10 +289,11 @@ ${exportClient}
       return queue.then(function () { return M.clipboardHtml(M.inArea(widgets, now)) })
     }
 
-    document.querySelectorAll('[data-mural-section]').forEach(function (btn) {
-      var s = MODEL.filter(function (x) { return x.id === btn.getAttribute('data-mural-section') })
+    document.querySelectorAll('[data-mural-pair]').forEach(function (btn) {
+      var pair = null
+      MODEL.forEach(function (s) { s.pairs.forEach(function (p) { if (p.id === btn.getAttribute('data-mural-pair')) pair = p }) })
       var cached = null
-      M.wireButton(btn, function () { return cached || (cached = buildRows(s)) }, s[0].title)
+      M.wireButton(btn, function () { return cached || (cached = buildRows([{ pairs: [pair] }])) }, pair.title)
     })
     var all = document.querySelector('[data-mural-all]')
     var cachedAll = null
