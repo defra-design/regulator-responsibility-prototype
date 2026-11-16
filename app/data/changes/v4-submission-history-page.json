@@ -1,0 +1,56 @@
+{
+  "slug": "v4-submission-history-page",
+  "title": "Move submission history to its own page, behind one feature flag",
+  "type": "change",
+  "categories": ["logic", "visual"],
+  "date": "2026-11-16",
+  "summary": "A design option behind a feature flag, off by default. With the flag off, the details pages show no submission history at all.",
+  "why": "Registration and packaging data details always showed the Submission history timeline, and the producer's earlier submissions had been hidden since 4 November. Shown on the page, they made it long, and a caseworker could not keep them open beside the case.\n\n**With the flag on**\n\n- Registration details has a Submission history row in Submission details. Packaging data details has it in the organisation summary, with a Power BI row (View, opens in a new tab) in place of the Power BI sentence.\n- The link opens a Submission history page in a new tab: the organisation name as caption, the organisation summary, then a Historical data submissions table. On registration, that table's column says Reference number.\n- The table lists the producer's earlier years and this submission's original and re-submissions, newest first. It leaves out the submission being looked at.\n- The Submission history timeline (events and case notes) shows on registration, packaging data and certificate details.\n\n**With the flag off (the default)**\n\n- No Submission history row, no page and no timeline on any of the three details pages.\n\n**Also**\n\n- A re-submission's reference no longer shows -R1 or -R2. The suffix is a key for the prototype's data only.\n\n**What is not real yet**\n\n- Earlier years are sample data, and every Download serves the same sample file.\n- To see it: tick \"Showing previous submissions on the current submission\" in the feature flags on the home page, or add ?a21-previous-submissions=on to a details page's address.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["INV-04", "CWM-23"],
+  "pages": [
+    { "label": "Registration details, flag on", "url": "/v4/registration/registration-details?ref=R25EP1011121314-R1&persona=admin-user&a21-previous-submissions=on" },
+    { "label": "Packaging data details, flag on", "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948&persona=admin-user&a21-previous-submissions=on" },
+    { "label": "Registration submission history page", "url": "/v4/registration/historical-submissions?ref=R25EP1011121314-R1&persona=admin-user&a21-previous-submissions=on" },
+    { "label": "Packaging data submission history page", "url": "/v4/packaging-data/historical-submissions?ref=R26EP9045344948&persona=admin-user&a21-previous-submissions=on" },
+    { "label": "Registration details, flag off", "url": "/v4/registration/registration-details?ref=R25EP1011121314-R1&persona=admin-user&a21-previous-submissions=off" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration details (after: flag on)",
+      "before": "changes/v4-submission-history-page/before--registration-details.png",
+      "after": "changes/v4-submission-history-page/after--registration-details.png"
+    },
+    {
+      "label": "Packaging data details (after: flag on)",
+      "before": "changes/v4-submission-history-page/before--packaging-data-details.png",
+      "after": "changes/v4-submission-history-page/after--packaging-data-details.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "The new registration Submission history page",
+      "image": "changes/v4-submission-history-page/after--registration-submission-history-page.png",
+      "caption": "Opens in a new tab from the Submission history row.",
+      "alt": "Submission history page for A to Z Catering Supplies Limited: the organisation summary, then a Historical data submissions table with columns Relevant year, Reference number, Date submitted, Submission type, Submission status and a Download link.",
+      "url": "/v4/registration/historical-submissions?ref=R25EP1011121314-R1&persona=admin-user&a21-previous-submissions=on",
+      "fit": true
+    },
+    {
+      "label": "The new packaging data Submission history page",
+      "image": "changes/v4-submission-history-page/after--packaging-data-submission-history-page.png",
+      "caption": "Packaging data shows Submission period in place of the year and reference.",
+      "alt": "Submission history page for Beckenham Optical Limited: Organisation type and Organisation ID, then a Historical data submissions table with columns Submission period, Date submitted, Submission type, Submission status and a Download link.",
+      "url": "/v4/packaging-data/historical-submissions?ref=R26EP9045344948&persona=admin-user&a21-previous-submissions=on",
+      "fit": true
+    },
+    {
+      "label": "Registration details with the flag off",
+      "image": "changes/v4-submission-history-page/after--registration-details-flag-off.png",
+      "caption": "The default: no Submission history row and no timeline.",
+      "alt": "Registration details for A to Z Catering Supplies Limited with no Submission history row and no Submission history section above the decision buttons.",
+      "url": "/v4/registration/registration-details?ref=R25EP1011121314-R1&persona=admin-user&a21-previous-submissions=off",
+      "fit": true
+    }
+  ]
+}
