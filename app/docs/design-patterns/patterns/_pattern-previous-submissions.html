@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Previous data submissions</title>
+  <meta name="description" content="Show an organisation&rsquo;s earlier submissions, previous years and re-submissions, so caseworkers can compare data over time.">
+  <meta name="artifact-type" content="reference">
+  <meta name="artifact-date" content="2026-11-16">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <!-- The real compiled GOV.UK Frontend + app stylesheet — same as the rest of the docs. -->
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="patterns" class="govuk-back-link">Patterns</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <!-- MoJ side navigation, not a bespoke one: it is the same job, and it
+               brings the responsive behaviour and GDS focus states with it. The
+               title is a `p`, not a heading — it sits above the `h1`. -->
+          <nav class="moj-side-navigation" aria-label="Design patterns">
+            <p class="moj-side-navigation__title"><a class="govuk-link" href="patterns">Patterns</a></p>
+            <ul class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="_pattern-submission-history">Submission history</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--active"><a href="_pattern-previous-submissions" aria-current="page">Previous data submissions</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-allocation">Allocation</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-workload-overview">Workload overview</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-submissions-list">Submissions list</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-header-with-navigation">Header and service navigation</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+          <h1 class="govuk-heading-xl">Previous data submissions</h1>
+          <p class="govuk-body-l">Show an organisation&rsquo;s earlier submissions, from previous years and re-submissions, so caseworkers can find data to compare against when they check compliance.</p>
+
+          <h2 class="govuk-heading-l" id="example">Example</h2>
+          <p class="govuk-body">On the registration details and packaging data details pages, the &lsquo;Submission history&rsquo; row opens this page in a new tab. The page shows the organisation summary first. It then lists every other submission for that organisation, newest first, each with a download.</p>
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Registration previous submissions</span>
+              <a class="govuk-link" href="/v4/registration/historical-submissions?ref=R25EP0568997273&amp;a21-previous-submissions=on" target="_blank" rel="noopener">Open registration previous submissions in a new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v4/registration/historical-submissions?ref=R25EP0568997273&amp;a21-previous-submissions=on" title="Registration previous submissions example" height="900" loading="lazy"></iframe>
+          </div>
+          <div class="x-example">
+            <div class="x-example__bar">
+              <span class="x-example__label">Packaging data previous submissions</span>
+              <a class="govuk-link" href="/v4/packaging-data/historical-submissions?ref=R25EP0568961716&amp;a21-previous-submissions=on" target="_blank" rel="noopener">Open packaging data previous submissions in a new tab</a>
+            </div>
+            <iframe class="x-example__frame" src="/v4/packaging-data/historical-submissions?ref=R25EP0568961716&amp;a21-previous-submissions=on" title="Packaging data previous submissions example" height="900" loading="lazy"></iframe>
+          </div>
+
+          <h2 class="govuk-heading-l" id="not-submission-history">How this differs from submission history</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li><a class="govuk-link" href="_pattern-submission-history">submission history</a> shows what has happened to the submission in front of you: whether it was queried, assigned or decided, and its case notes</li>
+            <li>previous submissions are the organisation&rsquo;s earlier data, from previous years and re-submissions, that caseworkers compare against</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="when-to-use">When to use this pattern</h2>
+          <p class="govuk-body">Regulators say: &ldquo;I need to see what data a producer has submitted for previous years, so that I can compare their data over time&rdquo; (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-04</a>).</p>
+          <p class="govuk-body">Sources differ on what the service keeps today. One says historic packaging submissions are now available and registration data is kept for 6 months. Another says registration, brand and partner data are overwritten within a year. This still needs confirming for each data type (<a class="govuk-link" href="/docs/cdp-across-journeys/research/rpd-regulators-pain-points">RPD regulators&rsquo; pain points</a>).</p>
+          <p class="govuk-body">Use this pattern when caseworkers need to compare a submission with what the organisation sent before. For example:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>to check this year&rsquo;s packaging data against last year&rsquo;s</li>
+            <li>to see what a re-submission replaced</li>
+            <li>to find the data an organisation sent in an earlier year</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="when-not-to-use">When not to use this pattern</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>do not use it to record actions on a case &ndash; use <a class="govuk-link" href="_pattern-submission-history">submission history</a></li>
+            <li>do not use it to compare the data itself &ndash; it lists submissions, it does not show what changed between them</li>
+          </ul>
+
+          <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>open it in a new tab from the details page, and say so in the link text, so caseworkers can switch between the case and its previous submissions</li>
+            <li>show the organisation summary at the top, so it is clear whose submissions these are</li>
+            <li>list previous years and re-submissions in one table, newest first</li>
+            <li>leave out the submission on the details page, as it is already open in the other tab</li>
+            <li>show every submission as its own row, with &lsquo;First submission&rsquo; or &lsquo;Re-submission&rsquo; and its status tag</li>
+            <li>keep each data type&rsquo;s own statuses: registration and packaging data use different status words</li>
+            <li>give each row a download, with visually hidden text naming the row</li>
+            <li>show &lsquo;No data&rsquo; when there is nothing to list</li>
+          </ul>
+
+          <div class="govuk-inset-text">
+            This pattern is used on v4 registration and packaging data details. It sits behind the feature flag &lsquo;Showing previous submissions on the current submission&rsquo;.
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- govuk-frontend's own JS: the header menu button, the skip link and, on the
+       implementation page, the code tabs. Without it every tab panel renders
+       stacked, which is how govuk-tabs degrades. -->
+  <script type="module">
+    import { initAll } from '/plugin-assets/govuk-frontend/dist/govuk/govuk-frontend.min.js'
+    initAll()
+  </script>
+</body>
+</html>
