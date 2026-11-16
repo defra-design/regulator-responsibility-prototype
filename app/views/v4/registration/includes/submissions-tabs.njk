@@ -90,7 +90,7 @@
               {# Link cells need data-sort-value or MoJ's sortable table sorts on the markup. #}
               <td class="govuk-table__cell" data-sort-value="{{ reg.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/registration/registration-details?ref={{ reg.refNumber | urlencode }}{% if reg.size %}&size={{ reg.size }}{% endif %}">{{ reg.orgName }}</a>{% if resubmissionTree %}{{ prevSubs.marker(reg) }}{% endif %}</td>
               <td class="govuk-table__cell">{{ reg.orgId }}</td>
-              <td class="govuk-table__cell">{{ reg.refNumber }}</td>
+              <td class="govuk-table__cell">{{ reg.refNumber | displayRef }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submittedAt }}">{{ reg.date or '—' }}</td>
               <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
               {% if id == 'completed' and not resubmissionTree %}

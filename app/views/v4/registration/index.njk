@@ -114,7 +114,7 @@
                 {% set searchRow = [
                   { html: regNameHtml },
                   { text: reg.orgId },
-                  { text: reg.refNumber },
+                  { text: reg.refNumber | displayRef },
                   { text: reg.laneLabel }
                 ] %}
                 {% if not resubmissionTree %}

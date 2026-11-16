@@ -108,3 +108,9 @@ addFilter('tagColourClass', function (colour) {
   if (!colour || colour === 'blue' || colour === 'light-blue') return ''
   return 'govuk-tag--' + colour
 })
+
+// A re-submission's reference carries a -R1, -R2 suffix: a key for the
+// prototype's data only, never shown to users (16 Nov 2026).
+addFilter('displayRef', function (ref) {
+  return ref ? String(ref).replace(/-R\d+$/, '') : ref
+})

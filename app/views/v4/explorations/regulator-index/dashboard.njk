@@ -103,7 +103,7 @@
                   <td class="govuk-table__cell" data-sort-value="{{ i.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="{{ href }}">{{ i.orgName }}</a></td>
                   <td class="govuk-table__cell">{{ i.orgId }}</td>
                   {% if kind == "registration" %}
-                    <td class="govuk-table__cell">{{ i.refNumber }}</td>
+                    <td class="govuk-table__cell">{{ i.refNumber | displayRef }}</td>
                   {% else %}
                     <td class="govuk-table__cell" data-sort-value="{{ i.typeLabel }}">{{ i.typeLabel }}</td>
                   {% endif %}
