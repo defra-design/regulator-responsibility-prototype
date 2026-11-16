@@ -5,7 +5,7 @@
   "heading": "Approved and delegated people",
   "intro": [
     "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's two filters, organisation name and application type, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
-    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The Assigned to team screen was captured again on 4 November 2026, after the work tabs moved to oldest first. Every Option 2.1 screen was captured again on 16 November 2026, 1280 pixels wide at twice the resolution, in a fresh session with every feature flag off, after Completed took an Actioned by column and Submission history went behind a feature flag.",
+    "The sections follow the jobs: applications, accepting, rejecting or transferring, finding an organisation, removing and nominating, then allocation, which only Option 2.1 has. Option 2.1 screens were captured from the prototype on 21 October 2026 at 1280 pixels wide, and the list screens again on 3 November 2026, after allocation moved to tabs by who holds the work, as the admin user and the basic user. Current-service screens come from rwd-dev9 on 28 September 2026, some reused from the Option 2 comparison. The organisations differ because the prototype holds its own data. The admin user's Completed tabs were captured again on 3 November 2026, after they were limited to the last 12 months. The Assigned to team screen was captured again on 4 November 2026, after the work tabs moved to oldest first. Every Option 2.1 screen was captured again on 16 November 2026, 1280 pixels wide at twice the resolution, in a fresh session with every feature flag off, after Completed took an Actioned by column and Submission history went behind a feature flag. The admin user's list and the basic user's To action tab were captured again later the same day, after the admin user's list lost its Completed tab and status column and the basic user's list said applications.",
     "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
   ],
   "summary": {
@@ -18,20 +18,14 @@
       },
       {
         "type": "meets",
-        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+        "text": "In the first release everyone gets the same list, with three tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only). Assigned to shows on Assigned to team; Unassigned has no such column, as every row there is unassigned. Every application on the list is Pending, so it has no Completed tab and no Application status column (16 November 2026).",
+        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)",
         "sourceKind": "grounded"
       },
       {
         "type": "meets",
         "text": "Anyone ticks applications on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked applications straight away, and Unassign returns them to Unassigned.",
         "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
         "sourceKind": "grounded"
       },
       {
@@ -104,15 +98,14 @@
       }
     ],
     "missing": [],
-    "change": [
-      {
-        "type": "change",
-        "text": "Accepted and rejected requests are listed for the admin user, but whether regulators want historical applications at all, and where, is still an open question.",
-        "source": "Option 2.1 requirements log APP-Q01",
-        "sourceKind": "grounded"
-      }
-    ],
+    "change": [],
     "question": [
+      {
+        "type": "question",
+        "text": "Accepted and rejected requests are no longer listed for the admin user (16 November 2026). Whether regulators want historical applications at all, and where, is still an open question.",
+        "source": "Option 2.1 requirements log APP-Q01; Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)",
+        "sourceKind": "team-decision"
+      },
       {
         "type": "question",
         "text": "Do regulators need a history of earlier applications in the system? The organisation page shows a pending application, but not earlier applications or who decided them, which the agreed requirement to view the submission history of a case (CA-03) would cover. Past applications are kept in grey IT today. They are not needed in the system for compliance, and approved people is about the right people having the right access, so it is not a clear need yet, though a history could be useful for auditing.",
@@ -198,15 +191,15 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and four tabs: Unassigned (5), Assigned to me (0), Assigned to team (25) and Completed (79). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, date submitted, applications (Single or Multiple), application type and submission status.",
+            "alt": "Option 2.1's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and three tabs: Unassigned (5), Assigned to me (0) and Assigned to team (25). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, organisation ID, date submitted, applications (Single or Multiple) and application type. There is no status column.",
             "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "text": "In the first release everyone gets the same list, with three tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only). Assigned to shows on Assigned to team; Unassigned has no such column, as every row there is unassigned. Every application on the list is Pending, so it has no Completed tab and no Application status column (16 November 2026).",
+              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)",
               "sourceKind": "grounded"
             },
             {
@@ -252,7 +245,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-assigned-to-team.png",
-            "alt": "The same page on the Assigned to team tab, with an Unassign button above a table with a tick box per row and columns for organisation, date submitted, applications, application type, submission status and assigned to, which names the basic user who holds each request.",
+            "alt": "The same page on the Assigned to team tab, with an Unassign button above a table with a tick box per row and columns for organisation, organisation ID, date submitted, applications, application type and assigned to, which names the basic user who holds each request.",
             "url": "/v4/approved-persons/index?persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -262,38 +255,6 @@
               "text": "Team workload, with each caseworker's pending, accepted and rejected applications, and sharing a number of applications at once come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision"
-            }
-          ]
-        },
-        {
-          "id": "admin-completed",
-          "title": "Completed tab, admin user",
-          "note": "The current list shows pending applications only. Option 2.1 keeps accepted and rejected requests in one read-only tab. It keeps the last 12 months.",
-          "current": null,
-          "proposed": {
-            "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-completed.png",
-            "alt": "The same page on the Completed tab, with no tick boxes or buttons. Columns are organisation, date submitted, applications, application type, submission status and assigned to, which names who decided each request. Under the count a line reads \"Showing applications from the last 12 months. Find historical applications on the organisation details page\", with the last words a link.",
-            "url": "/v4/approved-persons/index?persona=admin-user#completed",
-            "persona": "Admin user"
-          },
-          "flags": [
-            {
-              "type": "meets",
-              "text": "Completed holds decided requests (Accepted, Rejected) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
-              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
-              "sourceKind": "grounded"
-            },
-            {
-              "type": "future",
-              "text": "A caseworker's Completed holds only what they decided.",
-              "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
-            },
-            {
-              "type": "change",
-              "text": "The link to historical applications opens the organisation search, and the organisation details page it leads to lists approved and delegated people, not past applications. For now, older decided applications are only found with the list's own search.",
-              "source": "app/views/v4/manage-organisation/organisation-details.njk (no submissions on the page); Prototype: /v4 list search runs over every submission, not just the last 12 months (app/routes/v4/cdp-migration.js)",
-              "sourceKind": "grounded"
             }
           ]
         }
@@ -314,7 +275,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--basic-to-action.png",
-            "alt": "Option 2.1's Manage applications page for the basic user, Sarah Sheridan. Two tabs, To action (5) and Completed (54). To action says 5 submissions to action above a table, oldest first, with columns for organisation, date submitted, applications, application type and submission status. There are no tick boxes or allocation buttons.",
+            "alt": "Option 2.1's Manage applications page for the basic user, Sarah Sheridan. Two tabs, To action (5) and Completed (54). To action says 5 applications to action above a table, oldest first, with columns for organisation, organisation ID, date submitted, applications, application type and application status. There are no tick boxes or allocation buttons.",
             "url": "/v4/approved-persons/index?persona=basic-user",
             "persona": "Basic user"
           },
