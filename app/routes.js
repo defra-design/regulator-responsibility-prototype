@@ -1044,8 +1044,28 @@ function buildDocsIndex () {
         groups: s.groups ? groupDocs(s.groups, moreDocs, byName) : null
       };
     }).filter(function (s) { return s.docs.length; }),
-    archive: all.filter(function (d) { return d.archived; }).sort(newestFirst)
+    archive: all.filter(function (d) { return d.archived; }).sort(newestFirst),
+    briefGroups: listBriefs()
   };
+}
+
+// briefs/*.md grouped for the /docs card. A saved-for-later brief is a draft, so draft = not started.
+const briefsDir = path.join(__dirname, '..', 'briefs');
+const BRIEF_GROUPS = [
+  { title: 'Not started', statuses: ['draft'] },
+  { title: 'In progress', statuses: ['agreed', 'building'] },
+  { title: 'Complete', statuses: ['done'] }
+];
+function listBriefs () {
+  if (!fs.existsSync(briefsDir)) return [];
+  const briefs = fs.readdirSync(briefsDir).filter(function (f) { return f.endsWith('.md') && f[0] !== '_'; }).map(function (f) {
+    const md = fs.readFileSync(path.join(briefsDir, f), 'utf8');
+    const field = function (k) { return (new RegExp('^' + k + ':\\s*(.+)$', 'm').exec(md) || [])[1] || ''; };
+    return { href: '/docs/briefs/' + f.replace(/\.md$/, ''), title: field('title') || f, status: field('status').trim() || 'draft', started: field('started') };
+  }).sort(function (a, b) { return b.started.localeCompare(a.started); });
+  return BRIEF_GROUPS.map(function (g) {
+    return { title: g.title, docs: briefs.filter(function (b) { return g.statuses.indexOf(b.status) !== -1; }) };
+  }).filter(function (g) { return g.docs.length; });
 }
 
 /**
@@ -1207,6 +1227,25 @@ router.post('/docs-editor/save', function (req, res) {
   const result = docsEditor.applyEdits(html, payload.edits);
   fs.writeFileSync(full, result.html, 'utf8');
   return res.json({ ok: true, applied: result.applied });
+});
+
+/**
+ * One brief from briefs/, rendered like a markdown doc.
+ *
+ * Route: GET /docs/briefs/:file
+ */
+router.get('/docs/briefs/:file', function (req, res, next) {
+  const file = req.params.file;
+  const mdPath = path.join(briefsDir, file + '.md');
+  if (!SAFE_DOC_SEGMENT.test(file) || file[0] === '_' || !fs.existsSync(mdPath)) return next();
+  const markdown = fs.readFileSync(mdPath, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+  const titleMatch = markdown.match(/^#\s+(.+)$/m);
+  return res.render('docs', {
+    title: titleMatch ? titleMatch[1] : humaniseSlug(file),
+    content: sanitiseHtml(docsMarkdown.render(markdown).html),
+    backLink: '/docs#briefs',
+    backLinkText: 'notes and thinking'
+  });
 });
 
 /**

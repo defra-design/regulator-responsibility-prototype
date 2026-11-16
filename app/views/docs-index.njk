@@ -69,6 +69,15 @@
         {% for section in sections %}
           {{ card(section.slug, section.title, section.description, section.keyDocs, section.moreDocs, section.groups) }}
         {% endfor %}
+        {% if briefGroups.length %}
+          <section class="app-docs-card" id="briefs" aria-labelledby="briefs-heading">
+            <h2 class="govuk-heading-m" id="briefs-heading">Briefs</h2>
+            {% for group in briefGroups %}
+              <h3 class="govuk-heading-s">{{ group.title }}</h3>
+              {{ docLinks(group.docs) }}
+            {% endfor %}
+          </section>
+        {% endif %}
         {% if archive.length %}
           {{ card("archive", "Archive", null, [], archive) }}
         {% endif %}
