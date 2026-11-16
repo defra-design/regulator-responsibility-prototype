@@ -37,7 +37,6 @@
    a21, allocActionBase. #}
 
 {% import "v4/includes/allocation-cells.njk" as alloc with context %}
-{% import "v4/approved-persons/includes/applications-cell.njk" as appCell %}
 
 {# ----- Macro: render one tab panel ----- #}
 {% macro renderTabPanel (id, tab, summaryText, captionText, emptyText, activeTab, kind) %}
@@ -83,7 +82,14 @@
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell">{{ app.submissionId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationAt }}">{{ app.applicationDate or '—' }}</td>
-              <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">{{ appCell.applicationsCell(app) }}</td>
+              <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">
+                {# Whether the request holds one application or several, so a
+                   two-person request stands out without a type filter. #}
+                <p class="govuk-body govuk-!-font-size-16 govuk-!-font-weight-bold govuk-!-margin-bottom-1">{{ "Multiple applications" if app.people | length > 1 else "Single application" }}</p>
+                <ul class="govuk-list govuk-!-font-size-16 govuk-!-margin-bottom-0">
+                  {% for t in app.types %}<li>{{ t }}</li>{% endfor %}
+                </ul>
+              </td>
               {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType, kind != 'own') }}
             </tr>
           {% endfor %}
