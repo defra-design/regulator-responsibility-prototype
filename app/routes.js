@@ -805,7 +805,15 @@ const DOCS_SECTIONS = [
     slug: 'cdp-migration',
     title: 'CDP move & improve',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    key: ['cdp-option-2-1-requirements-log', 'resubmissions-display', 'list-filters', 'regulator-index-layout-design-options', 'manage-people-design-options', 'wide-tables-design-options']
+    // Grouped by workflow (user, 17 Nov 2026): the card opens on the first group.
+    key: [],
+    groups: [
+      { title: 'Across journeys', docs: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'v4-allocation-refinement'] },
+      { title: 'Registration', docs: ['cdp-option-2-1-registration-side-by-side'] },
+      { title: 'Packaging data', docs: ['cdp-option-2-1-packaging-data-side-by-side'] },
+      { title: 'Approved and delegated people', docs: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options'] },
+      { title: 'CSoC', docs: ['csoc-option-2-1-needs-and-gaps', 'current-service-certificates-requirements'] }
+    ]
   },
   {
     slug: 'allocation',
