@@ -50,12 +50,7 @@
       {% if subNavValue and wf.subNav %}
         <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
       {% endif %}
-      {% set mojSearchButton %}
-        {{ govukButton({
-          text: "Search",
-          classes: "moj-search__button"
-        }) }}
-      {% endset %}
+      {% set mojSearchButton %}{% include "v4/includes/search-button.njk" %}{% endset %}
       {{ govukInput({
         inputWrapper: { classes: "moj-search__input-wrapper" },
         formGroup: { afterInput: { html: mojSearchButton } },

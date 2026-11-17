@@ -15,14 +15,9 @@
    ============================================================ #}
 <div class="v4-people-search govuk-!-margin-bottom-6" data-people-search="{{ peopleSearchItems }}" hidden>
   <div class="moj-search v4-search-flush">
-    {% set _peopleSearchButton %}
-      {{ govukButton({
-        text: "Search",
-        type: "button",
-        classes: "moj-search__button",
-        attributes: { "data-people-search-button": "" }
-      }) }}
-    {% endset %}
+    {% set searchButtonType = "button" %}
+    {% set searchButtonAttributes = { "data-people-search-button": "" } %}
+    {% set _peopleSearchButton %}{% include "v4/includes/search-button.njk" %}{% endset %}
     {{ govukInput({
       inputWrapper: { classes: "moj-search__input-wrapper" },
       formGroup: { afterInput: { html: _peopleSearchButton }, classes: "govuk-!-margin-bottom-0" },

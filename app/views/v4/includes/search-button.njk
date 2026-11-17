@@ -1,0 +1,26 @@
+{# ============================================================
+   Search button — the MoJ search component's inline icon button
+   (https://design-patterns.service.justice.gov.uk/components/search/), one
+   copy for every v4 search box. Same markup the mojSearch macro writes with
+   iconButton: true; pages build the form by hand because they carry hidden
+   fields the macro has no slot for.
+
+   Use as the input's afterInput:
+     {% set mojSearchButton %}{% include "v4/includes/search-button.njk" %}{% endset %}
+   Optional:
+     searchButtonType        "button" when the search filters on the page
+     searchButtonAttributes  extra attributes for the button
+   ============================================================ #}
+{% set _searchIcon %}
+  <svg width="20" height="20" viewBox="0 0 21 20" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8.90102 14.4683C12.385 14.4683 15.2093 11.644 15.2093 8.16005C15.2093 4.6761 12.385 1.85181 8.90102 1.85181C5.41707 1.85181 2.59277 4.6761 2.59277 8.16005C2.59277 11.644 5.41707 14.4683 8.90102 14.4683Z" stroke="currentColor" stroke-width="2.22222"/>
+    <path d="M13.2349 12.8584L19.5909 19.2144" stroke="currentColor" stroke-width="2.22222"/>
+  </svg>
+  <span class="govuk-visually-hidden">Search</span>
+{% endset %}
+{{ govukButton({
+  html: _searchIcon,
+  type: searchButtonType,
+  classes: "moj-search__button moj-search__button--icon",
+  attributes: searchButtonAttributes
+}) }}

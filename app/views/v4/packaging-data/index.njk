@@ -64,12 +64,7 @@
           <form method="get" action="{{ pagePath }}">
             <input type="hidden" name="tab" value="{{ activeTab }}">
             <input type="hidden" name="producer-type" value="{{ producerType }}">
-            {% set mojSearchButton %}
-              {{ govukButton({
-                text: "Search",
-                classes: "moj-search__button"
-              }) }}
-            {% endset %}
+            {% set mojSearchButton %}{% include "v4/includes/search-button.njk" %}{% endset %}
             {{ govukInput({
               inputWrapper: { classes: "moj-search__input-wrapper" },
               formGroup: { afterInput: { html: mojSearchButton } },
