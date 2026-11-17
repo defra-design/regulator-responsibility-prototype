@@ -30,6 +30,7 @@ var workflows = require('../../lib/v4/allocation-workflows')
 var workloadLib = require('../../lib/v4/allocation-workload')
 var listView = require('../../lib/v4/allocation-list-view')
 var allocationLayer = require('../../lib/v4/allocation-layer')
+var searchTermRules = require('../../lib/v4/search-term')
 var certificateState = require('../../lib/state/certificates')
 var WF = workflows.certificates
 // The relevant year the list page is scoped to ("2026 relevant year" in the
@@ -321,10 +322,12 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var reason = req.body['cancel-reason']
     if (!CANCEL_REASON_TEMPLATES[reason]) {
+      // Names the document as the page's legend does: a compliance scheme files a statement.
+      var cancelError = 'Select why you are cancelling this ' + (cert.type === 'compliance-scheme' ? 'statement' : 'certificate')
       return res.render(view + '/cancel-certificate', locals(cert, {
         errors: {
-          summary: [{ text: 'Select why you are cancelling this certificate', href: '#cancel-reason' }],
-          cancelReason: { text: 'Select why you are cancelling this certificate' }
+          summary: [{ text: cancelError, href: '#cancel-reason' }],
+          cancelReason: { text: cancelError }
         }
       }))
     }
@@ -1351,9 +1354,12 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
   // the user clicks Search without typing anything — that's the error case.
   var rawSearch = req.query['mvp-coc-search']
   var searchTerm = String(rawSearch || '').trim()
+  // Empty uses the list's own wording (wf.searchErrorText); too short, the production service's.
   var searchError = typeof rawSearch !== 'undefined' && !searchTerm
+  var searchErrorText = searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null
+  if (searchErrorText) searchError = true
   var searchResults = []
-  if (searchTerm) {
+  if (searchTerm && !searchErrorText) {
     searchResults = filterBySearch(scopedCerts, searchTerm).reduce(function (rows, cert) {
       var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBase))
       // A cancelled submission keeps the name of whoever cancelled it — a
@@ -1395,7 +1401,7 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
       return rows
     }, [])
   }
-  return { searchTerm: searchTerm, searchError: searchError, searchResults: searchResults }
+  return { searchTerm: searchTerm, searchError: searchError, searchErrorText: searchErrorText, searchResults: searchResults }
 }
 
 // ============================================

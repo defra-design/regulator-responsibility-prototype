@@ -19,7 +19,7 @@
    organisation, not only those with a request. #}
 
 {% block pageTitle %}
-  Manage approved and delegated people – pEPR – GOV.UK
+  {% if searchError %}Error: {% endif %}Manage approved and delegated people – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -60,6 +60,12 @@
           <p class="govuk-body">You can nominate an approved person, or remove approved and delegated people</p>
         </div>
       </div>
+      {% if searchError %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [{ text: searchError, href: "#option-2-ap-search" }]
+        }) }}
+      {% endif %}
       <div class="v4-search-panel govuk-!-margin-bottom-4">
         <search class="moj-search v4-search-flush">
           {# Explicit action drops any hash from the current URL (tabs set
@@ -85,6 +91,7 @@
                 text: "Search by organisation name or ID",
                 classes: "moj-search__label govuk-!-font-weight-bold"
               },
+              errorMessage: { text: searchError } if searchError else undefined,
               attributes: {
                 spellcheck: "false",
                 autocomplete: "off"
@@ -94,7 +101,7 @@
         </search>
 
         <div data-results>
-          {% if searchTerm %}
+          {% if searchTerm and not searchError %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
               {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
               <a href="{{ pagePath }}?tab={{ activeTab }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>

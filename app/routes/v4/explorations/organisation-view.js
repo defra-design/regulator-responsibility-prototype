@@ -16,6 +16,7 @@
 // so this page and the lists cannot disagree.
 
 var submissionHistory = require('../../../lib/v4/submission-history')
+var searchTermRules = require('../../../lib/v4/search-term')
 var payments = require('../../../lib/data/payments')
 var buildPreviousCertificates = require('../../../lib/data/certificates').buildPreviousCertificates
 var engine = require('../../../lib/data-comparison-engine')
@@ -250,9 +251,10 @@ function registerOrganisationViewRoutes (router, d) {
 
   router.post(PATH + '/index', function (req, res) {
     var layout = layoutOf(req.body.layout)
-    if (!String(req.session.data[SESSION.SEARCH] || '').trim()) {
+    var searchTerm = String(req.session.data[SESSION.SEARCH] || '').trim()
+    if (!searchTerm || searchTermRules.tooShort(searchTerm)) {
       // Error wording as /manage-organisation's search (cdp-migration.js).
-      var errText = 'Enter an organisation name or ID'
+      var errText = searchTerm ? searchTermRules.minLengthText : 'Enter an organisation name or ID'
       return res.render(VIEW + '/index', {
         layout: layout,
         errors: { search: { text: errText } },

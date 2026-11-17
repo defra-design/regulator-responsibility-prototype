@@ -8,7 +8,7 @@
    See registration/includes/submissions-tabs.njk for the tabs. #}
 
 {% block pageTitle %}
-  Manage registration submissions – pEPR – GOV.UK
+  {% if searchError %}Error: {% endif %}Manage registration submissions – pEPR – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -47,6 +47,12 @@
       {# ============================================================ #}
       {# Search                                                        #}
       {# ============================================================ #}
+      {% if searchError %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [{ text: searchError, href: "#option-2-reg-search" }]
+        }) }}
+      {% endif %}
       <div class="v4-search-panel govuk-!-margin-bottom-4">
         <search class="moj-search v4-search-flush">
           {# Explicit action drops any hash from the current URL (tabs set
@@ -73,6 +79,7 @@
                 text: "Search by organisation name, ID or reference number",
                 classes: "moj-search__label govuk-!-font-weight-bold"
               },
+              errorMessage: { text: searchError } if searchError else undefined,
               attributes: {
                 spellcheck: "false",
                 autocomplete: "off"
@@ -82,7 +89,7 @@
         </search>
 
         <div data-results>
-          {% if searchTerm %}
+          {% if searchTerm and not searchError %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
               {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
               <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>

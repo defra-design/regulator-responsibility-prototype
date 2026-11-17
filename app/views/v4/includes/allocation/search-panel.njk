@@ -18,7 +18,8 @@
      activeTab
    Optional:
      subNavValue       current sub-nav selection, preserved across the search
-     searchError       true when Search was submitted with an empty box
+     searchError       true when Search was submitted empty or too short
+     searchErrorText   the too-short message; empty uses wf.searchErrorText
      searchShowAssignedTo  add an Assigned to column to the results
    ============================================================ #}
 
@@ -29,11 +30,12 @@
   {% set _clearHref = _clearHref + "&" + wf.subNav.param + "=" + subNavValue %}
 {% endif %}
 
+{% set _searchErrorText = searchErrorText or wf.searchErrorText %}
 {% if searchError %}
   {{ govukErrorSummary({
     titleText: "There is a problem",
     errorList: [
-      { text: wf.searchErrorText, href: "#" + dataSourceId + "-input" }
+      { text: _searchErrorText, href: "#" + dataSourceId + "-input" }
     ]
   }) }}
 {% endif %}
@@ -66,7 +68,7 @@
           text: wf.searchLabel,
           classes: "moj-search__label govuk-!-font-weight-bold"
         },
-        errorMessage: { text: wf.searchErrorText } if searchError else undefined,
+        errorMessage: { text: _searchErrorText } if searchError else undefined,
         attributes: {
           spellcheck: "false",
           autocomplete: "off"
@@ -78,7 +80,7 @@
   {# Live results container — the search module overwrites this as soon as the
      user types. Server-rendered fallback below for no-JS. #}
   <div data-results>
-    {% if searchTerm %}
+    {% if searchTerm and not searchError %}
       <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
         {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
         <a href="{{ _clearHref }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>

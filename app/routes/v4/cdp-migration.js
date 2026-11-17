@@ -95,6 +95,7 @@ var enrichCertificates = require('../../lib/data/certificates').enrichCertificat
 // Each regulator's pools hold only the producers in its own nation.
 var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
 var submissionHistory = require('../../lib/v4/submission-history')
+var searchTermRules = require('../../lib/v4/search-term')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
@@ -1883,6 +1884,7 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/registration/index', Object.assign(alloc, {
       producerType: producerType,
       searchTerm: searchTerm,
+      searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
       // Searched across every lane, not only this one — see allRegistrations.
       // Per-field matching rules — see searchRegistrations.
       // An organisation that has not registered carries "Not submitted". It is
@@ -2364,6 +2366,7 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true)), {
       transferred: transferred,
       searchTerm: searchTerm,
+      searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
       // A basic user's search finds the organisations of their own requests.
       searchResults: organisationSearchResults(searchTerm).filter(function (org) {
         if (allocationLayer.isAdmin(req)) return true
@@ -2597,6 +2600,7 @@ function registerCdpMigrationRoutes (router) {
       producerType: producerType,
       pdSubNav: Object.keys(PD_LANES).map(function (lane) { return { value: lane, label: PD_LANES[lane] } }),
       searchTerm: searchTerm,
+      searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
       // Across both producer types, as registration's search covers all its
       // lanes, stamped so the admin user sees who holds each result.
       searchResults: (function (results) {
@@ -2962,8 +2966,8 @@ function registerCdpMigrationRoutes (router) {
     // the errors held in session, is what the registration and packaging data
     // journeys in this file already do. Error wording carried from v1 — the
     // live service's error states are not captured.
-    if (!searchTerm) {
-      var errText = 'Enter an organisation name or ID'
+    if (!searchTerm || searchTermRules.tooShort(searchTerm)) {
+      var errText = searchTerm ? searchTermRules.minLengthText : 'Enter an organisation name or ID'
       return res.render(VIEW + '/manage-organisation/index',
         moView('index', '/' + version + BASE + '/regulator-index', {
           errors: { 'a21org-search': { text: errText } },
