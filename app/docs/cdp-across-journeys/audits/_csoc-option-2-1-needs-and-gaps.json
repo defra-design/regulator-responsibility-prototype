@@ -49,11 +49,6 @@
         "sourceKind": "grounded"
       },
       {
-        "text": "By default the details page shows no history for the year. v3 main’s Current year section is hidden, and Submission history, which replaces it, is behind a flag that is off. Seeing who worked on a certificate last (CWM-03) and the audit trail (CWM-24) depend on it.",
-        "source": "app/views/v4/includes/detail-body.njk (showActivity, a21-previous-submissions); app/views/v3/includes/detail-body.njk (Current year)",
-        "sourceKind": "grounded"
-      },
-      {
         "text": "Neither v3 main nor Option 2.1 has notifications of new work, priority, area teams, workload by area or automatic allocation by location (CWM-01, CWM-06, CWM-09, CWM-11, CWM-14, CWM-18). None is in the agreed requirements CA-01 to CA-14.",
         "source": "User needs log; requirements log CA-01 to CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation)",
         "sourceKind": "grounded"
@@ -470,9 +465,9 @@
           "id": "CWM-03",
           "text": "I need to see who worked on a producer last",
           "v3": "partly",
-          "type": "missing",
-          "finding": "Both name who accepted or cancelled the certificate (Accepted by / Cancelled by). By default v4 drops v3's Current year table, which lists who did each action in the year. The Submission history timeline is behind a flag that is off. Previous years has no name column in either version.",
-          "source": "app/views/v4/includes/detail-status-block.njk:107-134; app/views/v4/includes/detail-body.njk:182,201-209; app/views/v3/includes/detail-body.njk:159-162; app/views/v4/macros/coc-previous-years/template.njk:79-88",
+          "type": "meets",
+          "finding": "Current year shows who accepted or cancelled each submission this year, as v3 main does (17 November 2026). The page does not say who the certificate is assigned to now (ALC-Q06), and Previous years has no name column in either version.",
+          "source": "app/views/v4/includes/detail-body.njk (Current year unless a21-previous-submissions is on); app/routes/v4/certificates-of-compliance.js (buildCurrentYearHistory, as main); commit ea6ec481, 17 November 2026; requirements log ALC-Q06",
           "sourceKind": "grounded"
         },
         {
@@ -660,8 +655,8 @@
           "text": "I need to see an audit trail of actions and comments",
           "v3": "partly",
           "type": "question",
-          "finding": "v3 main's Current year table shows each acceptance and cancellation, with who and why. v4 replaces it with Submission history, which records assignments, unassignments, decisions and notes, but it is behind a flag that is off by default. By default v4 shows only the latest decision. Where assignments are recorded is open (ALC-Q05, CA-14).",
-          "source": "app/views/v4/includes/detail-body.njk:182,201-209; app/views/v3/includes/detail-body.njk:159-162; requirements log CA-14, ALC-Q05",
+          "finding": "By default Current year records each acceptance and cancellation, with who and why, as v3 main does (17 November 2026). Assignments, unassignments and notes are recorded only in Submission history, behind a flag that is off by default. Where assignments are recorded is open (ALC-Q05, CA-14).",
+          "source": "app/views/v4/includes/detail-body.njk (Current year unless a21-previous-submissions is on); app/routes/v4/certificates-of-compliance.js (buildCurrentYearHistory, as main); commit ea6ec481, 17 November 2026; requirements log CA-14, ALC-Q05",
           "sourceKind": "team-decision"
         },
         {
@@ -722,9 +717,9 @@
           "id": "INV-06",
           "text": "I need to be able to see the history of a producer's system activity and notes",
           "v3": "partly",
-          "type": "explore",
-          "finding": "v3 shows the current year's actions. v4's activity and notes timeline is behind a flag that is off by default, and by default the Current year table is gone too.",
-          "source": "app/views/v4/includes/detail-body.njk:182,201-209",
+          "type": "meets",
+          "finding": "Current year shows the year’s actions, as v3 main does (17 November 2026). Notes come only with Submission history, behind a flag that is off by default.",
+          "source": "app/views/v4/includes/detail-body.njk (Current year unless a21-previous-submissions is on); app/routes/v4/certificates-of-compliance.js (buildCurrentYearHistory, as main); commit ea6ec481, 17 November 2026",
           "sourceKind": "grounded"
         },
         {
@@ -833,8 +828,8 @@
           "text": "As a Regulatory Officer, I find it difficult to see what has changed between a producer's submissions, resubmissions and reporting periods because the service has no comparison function and resubmissions overwrite previous files … (INV-01)",
           "v3": "partly",
           "type": "missing",
-          "finding": "v3 has no comparison, but its Current year section lists every submission in the year, including a cancelled one, so each can be opened. With the flag off, v4 has no Current year section, so cancelled submissions can only be reached from Completed or search.",
-          "source": "app/views/v3/includes/detail-body.njk (Current year); app/views/v4/includes/detail-body.njk lines 182 and 202; app/views/v4/VERSION.md (Compare data not carried across)",
+          "finding": "Each cancelled submission this year can be opened from Current year again, as in v3 main (17 November 2026). Neither version compares submissions, so what changed between them is still found by hand.",
+          "source": "app/views/v4/includes/detail-body.njk (Current year unless a21-previous-submissions is on); app/routes/v4/certificates-of-compliance.js (buildCurrentYearHistory, as main); commit ea6ec481, 17 November 2026; app/views/v4/VERSION.md (Compare data not carried across)",
           "sourceKind": "grounded"
         },
         {
@@ -1165,9 +1160,9 @@
         {
           "id": "Details",
           "text": "A Current year section shows this year's submissions, including earlier cancelled ones.",
-          "type": "explore",
-          "finding": "Hidden in v4. The Submission history timeline replaces it only when the a21-previous-submissions flag is on, off by default, so by default the page shows no history for the year.",
-          "source": "app/views/v3/includes/detail-body.njk; app/views/v4/includes/detail-body.njk (showActivity)",
+          "type": "meets",
+          "finding": "Shown on both personas’ details pages while the Submission history flag is off, from the same helper as main (17 November 2026). With the flag on, Submission history replaces it.",
+          "source": "app/views/v4/includes/detail-body.njk (Current year unless a21-previous-submissions is on); app/routes/v4/certificates-of-compliance.js (buildCurrentYearHistory, as main); commit ea6ec481, 17 November 2026",
           "sourceKind": "grounded"
         },
         {
