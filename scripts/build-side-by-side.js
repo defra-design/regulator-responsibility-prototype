@@ -10,9 +10,10 @@
 // design exploration or comes in a future release. Every
 // pair has a "Copy to Mural" button for its two screens, and the whole page one
 // for every pair: one area with a row per pair (title and both screenshots;
-// the flags stay on the page). An optional `coverage` list adds tables after
-// "What we found": each row a need, pain point or feature, its v3 main status
-// and its Option 2.1 flag, gaps first.
+// the flags stay on the page). An optional `findings` list turns the page into
+// a register to work through: findings grouped into what to resolve, what
+// comes later, what changed on purpose and what Option 2.1 does, with the
+// screens after them. A finding with a `resolution` moves to Resolved.
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -65,47 +66,75 @@ function check () {
       })
     })
   })
-  ;(model.coverage || []).forEach(function (c) {
-    ;(c.rows || []).forEach(function (r) {
-      if (!FLAG[r.type]) problems.push(c.id + '/' + r.id + ': unknown flag type ' + r.type)
-    })
+  var ids = {}
+  ;(model.findings || []).forEach(function (f) {
+    if (!GROUP[f.group]) problems.push(f.id + ': unknown group ' + f.group)
+    if (ids[f.id]) problems.push(f.id + ': duplicate id')
+    ids[f.id] = true
   })
   return problems
 }
 
-var FLAG_ORDER = ['missing', 'change', 'question', 'explore', 'future', 'meets']
-var V3 = { yes: 'Yes', partly: 'Partly', no: 'No' }
-
-// One coverage table: what is checked, v3 main (when the rows say), the
-// Option 2.1 flag and the finding with its source. Gaps first.
-function coverageSection (c) {
-  var rows = (c.rows || []).slice().sort(function (a, b) { return FLAG_ORDER.indexOf(a.type) - FLAG_ORDER.indexOf(b.type) })
-  var hasV3 = rows.some(function (r) { return r.v3 })
-  var counts = FLAG_ORDER.filter(function (k) { return rows.some(function (r) { return r.type === k }) }).map(function (k) {
-    return rows.filter(function (r) { return r.type === k }).length + ' ' + FLAG[k].label.toLowerCase()
-  }).join(', ')
-  var na = c.notApplicable || []
-  return '<section id="' + esc(c.id) + '">' +
-    '<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
-    '<h2 class="govuk-heading-l">' + esc(c.title) + '</h2>' +
-    (c.note ? '<p class="govuk-body">' + esc(c.note) + '</p>' : '') +
-    '<p class="govuk-body">' + rows.length + ' checked: ' + esc(counts) + '.</p>' +
-    '<div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table sbs-flags sbs-cov">' +
-    '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(c.title) + '</caption>' +
-    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">' + esc(c.itemHeader || 'Need') + '</th>' +
-    (hasV3 ? '<th scope="col" class="govuk-table__header">v3 main</th>' : '') +
-    '<th scope="col" class="govuk-table__header">Option 2.1</th><th scope="col" class="govuk-table__header">' + esc(c.findingHeader || 'Finding') + '</th></tr></thead>' +
-    '<tbody class="govuk-table__body">' + rows.map(function (r) {
-      return '<tr class="govuk-table__row"><td class="govuk-table__cell sbs-need">' + (r.id ? '<strong>' + esc(r.id) + '</strong> ' : '') + esc(r.text) + '</td>' +
-        (hasV3 ? '<td class="govuk-table__cell">' + esc(V3[r.v3] || '') + '</td>' : '') +
-        '<td class="govuk-table__cell"><strong class="govuk-tag ' + FLAG[r.type].tag + '">' + FLAG[r.type].label + '</strong></td>' +
-        '<td class="govuk-table__cell">' + esc(r.finding) + '<span class="src">' + esc(r.source || '') + (r.sourceKind === 'inferred' ? ' (inferred)' : '') + '</span></td></tr>'
-    }).join('') + '</tbody></table></div>' +
-    (na.length ? '<details class="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">Not applicable to this journey (' + na.length + ')</span></summary><div class="govuk-details__text"><ul class="govuk-list">' +
-      na.map(function (n) { return '<li><strong>' + esc(n.id) + '</strong>: ' + esc(n.why) + '</li>' }).join('') + '</ul></div></details>' : '') +
-    '</section>'
+// Findings groups, in page order. The first four are what the team resolves.
+var GROUP = {
+  gap: { title: 'Gaps', note: 'Option 2.1 does not do it, and nobody has decided to leave it out.' },
+  change: { title: 'Needs changing', note: 'Option 2.1 does it, but loses something.' },
+  question: { title: 'Open questions', note: 'Needs a team decision before build.' },
+  dropped: { title: 'Left out on purpose: confirm', note: 'Decided, but it leaves needs or requirements unmet. Confirm the decision still stands.' },
+  later: { title: 'Later', note: 'Design exploration or a future release. Not in the first release.' },
+  decided: { title: 'Changed on purpose', note: 'Different from the current service by decision. No action needed.' },
+  meets: { title: 'What Option 2.1 does', note: 'Like the current service, or better.' }
 }
-var coverageHtml = (model.coverage || []).map(coverageSection).join('\n')
+var TO_RESOLVE = ['gap', 'change', 'question', 'dropped']
+var findings = model.findings || []
+var openFindings = findings.filter(function (f) { return !f.resolution })
+function inGroup (g) { return openFindings.filter(function (f) { return f.group === g }) }
+
+// One findings table: ID, the finding with its source, what it affects and,
+// for findings to resolve, the decision needed (or the decision made).
+function findingsTable (rows, caption, col) {
+  if (!rows.length) return '<p class="govuk-body">None.</p>'
+  return '<table class="govuk-table sbs-flags sbs-reg">' +
+    '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(caption) + '</caption>' +
+    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Finding</th><th scope="col" class="govuk-table__header">Affects</th>' +
+    (col ? '<th scope="col" class="govuk-table__header">' + esc(col) + '</th>' : '') + '</tr></thead>' +
+    '<tbody class="govuk-table__body">' + rows.map(function (f) {
+      var last = col === 'Decision' ? esc(f.resolution.decision) + '<span class="src">' + esc([f.resolution.by, f.resolution.date].filter(Boolean).join(', ')) + '</span>' : esc(f.decide)
+      return '<tr class="govuk-table__row" id="' + esc(f.id.toLowerCase()) + '"><td class="govuk-table__cell"><strong>' + esc(f.id) + '</strong></td>' +
+        '<td class="govuk-table__cell sbs-finding"><strong>' + esc(f.title) + '</strong><br>' + esc(f.detail) + '<span class="src">' + esc(f.source || '') + '</span></td>' +
+        '<td class="govuk-table__cell sbs-affects">' + esc((f.raisedBy || []).join(', ')) + '</td>' +
+        (col ? '<td class="govuk-table__cell">' + last + '</td>' : '') + '</tr>'
+    }).join('') + '</tbody></table>'
+}
+
+function groupSection (id, g, col) {
+  var rows = inGroup(g)
+  return '<section id="' + id + '"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
+    '<h2 class="govuk-heading-l">' + esc(GROUP[g].title) + ' (' + rows.length + ')</h2><p class="govuk-body">' + esc(GROUP[g].note) + '</p>' +
+    findingsTable(rows, GROUP[g].title, col) + '</section>'
+}
+
+var resolved = findings.filter(function (f) { return f.resolution })
+var findingsHtml = !findings.length ? '' :
+  '<section id="resolve"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
+  '<h2 class="govuk-heading-l">To resolve (' + TO_RESOLVE.reduce(function (n, g) { return n + inGroup(g).length }, 0) + ')</h2>' +
+  TO_RESOLVE.map(function (g) {
+    var rows = inGroup(g)
+    return '<h3 class="govuk-heading-m govuk-!-margin-top-8" id="' + g + '">' + esc(GROUP[g].title) + ' (' + rows.length + ')</h3>' +
+      '<p class="govuk-body">' + esc(GROUP[g].note) + '</p>' + findingsTable(rows, GROUP[g].title, 'To decide')
+  }).join('') +
+  '<h3 class="govuk-heading-m govuk-!-margin-top-8" id="resolved">Resolved (' + resolved.length + ')</h3>' +
+  '<p class="govuk-body">Findings the team has decided, with the decision.</p>' + findingsTable(resolved, 'Resolved', 'Decision') +
+  '</section>' +
+  groupSection('later', 'later') + groupSection('decided', 'decided') + groupSection('meets', 'meets') +
+  '<section id="screens"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
+  '<h2 class="govuk-heading-l">Screens side by side</h2>' +
+  '<p class="govuk-body">The current service (left) beside the Option 2.1 screen that does the same job (right), for reference.</p>' +
+  '<button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the screens to Mural</button></section>'
+
+function groupCounts (groups) {
+  return groups.map(function (g) { return inGroup(g).length + ' ' + GROUP[g].title.toLowerCase().replace(/: confirm$/, ' to confirm') }).join(', ')
+}
 
 // One compact table of flags: tag, what we found, where it came from.
 function flagTable (flags, caption) {
@@ -154,8 +183,9 @@ var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future
   return all.concat(((model.summary && model.summary[key]) || []).map(function (f) { return Object.assign({ type: key }, f) }))
 }, [])
 
-var navItems = [['how', 'Summary'], ['summary', 'What we found']]
-  .concat((model.coverage || []).map(function (c) { return [c.id, c.title] }))
+var navItems = (findings.length
+  ? [['how', 'Summary'], ['resolve', 'To resolve'], ['later', 'Later'], ['decided', 'Changed on purpose'], ['meets', 'What Option 2.1 does'], ['screens', 'Screens side by side']]
+  : [['how', 'Summary'], ['summary', 'What we found']])
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
 
@@ -210,8 +240,8 @@ var html = `<!DOCTYPE html>
     .sbs-flags .govuk-table__header { background: #f3f2f1; padding: 10px; }
     .sbs-flags .govuk-table__cell { padding: 10px; vertical-align: top; }
     .sbs-flags .govuk-table__cell:first-child { white-space: nowrap; width: 1%; }
-    .sbs-cov .sbs-need { width: 35%; }
-    .sbs-cov .govuk-table__cell:first-child { white-space: normal; }
+    .sbs-reg .sbs-finding { width: 45%; }
+    .sbs-reg .sbs-affects { width: 20%; font-size: 14px; }
     .sbs-flags .sbs-src { width: 30%; font-size: 14px; color: #505a5f; overflow-wrap: anywhere; }
     main section + section { margin-top: 60px; }
     main section > h2 { margin-bottom: 20px; }
@@ -246,6 +276,16 @@ ${navItems}
         <div class="govuk-grid-column-three-quarters">
           <span class="govuk-caption-l">${esc(model.caption || 'Option 2.1 and the current service')}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
+${findings.length ? `
+          <p class="govuk-body-l">${TO_RESOLVE.reduce(function (n, g) { return n + inGroup(g).length }, 0)} findings to resolve: ${esc(groupCounts(TO_RESOLVE))}. ${resolved.length} resolved.</p>
+          <section id="how">
+            <h2 class="govuk-heading-l">Summary</h2>
+            ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}
+            <p class="govuk-body">${inGroup('meets').length} things Option 2.1 does like the current service or better, ${inGroup('decided').length} changed on purpose, and ${inGroup('later').length} for later.</p>
+            <h3 class="govuk-heading-s">Sources</h3>
+            <ul class="govuk-list govuk-list--bullet">${(model.sources || []).map(function (x) { return '<li><a class="govuk-link" href="' + esc(safeUrl(x.url)) + '">' + esc(x.label) + '</a>' + (x.ids ? ': ' + esc(x.ids) : '') + '</li>' }).join('')}</ul>
+          </section>
+${findingsHtml}` : `
           <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in the current service.</p>
           <section id="how">
             <h2 class="govuk-heading-l">Summary</h2>
@@ -255,8 +295,7 @@ ${navItems}
           <section id="summary">
             <h2 class="govuk-heading-l">What we found</h2>
             ${flagTable(summaryFlags, 'What we found')}
-          </section>
-${coverageHtml}
+          </section>`}
 ${sectionsHtml}
         </div>
       </div>
