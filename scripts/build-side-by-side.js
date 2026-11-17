@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// Builds an "Option 2.1 and the current service side by side" doc from its
+// Builds an "CDP re-platform and the current service side by side" doc from its
 // JSON model, next to the model: _<slug>.json -> <slug>.html.
 //
 //   node scripts/build-side-by-side.js app/docs/cdp-across-journeys/audits/_<slug>.json
 //
-// Each pair shows the current service on the left and Option 2.1 on the right,
+// Each pair shows the current service on the left and CDP re-platform on the right,
 // or a placeholder where one side has no equivalent, then the flags saying
-// whether Option 2.1 meets the need, is missing it, needs changing, needs
+// whether CDP re-platform meets the need, is missing it, needs changing, needs
 // design exploration or comes in a future release. Every
 // pair has a "Copy to Mural" button for its two screens, and the whole page one
 // for every pair: one area with a row per pair (title and both screenshots;
 // the flags stay on the page). An optional `findings` list turns the page into
 // a register to work through: findings grouped into what to resolve, what
-// comes later, what changed on purpose and what Option 2.1 does, with the
+// comes later, what changed on purpose and what CDP re-platform does, with the
 // screens after them. A finding with a `resolution` moves to Resolved.
 // Never edit the HTML by hand: change the model and rebuild.
 
@@ -77,13 +77,13 @@ function check () {
 
 // Findings groups, in page order. The first four are what the team resolves.
 var GROUP = {
-  gap: { title: 'Gaps', note: 'Option 2.1 does not do it, and nobody has decided to leave it out.' },
-  change: { title: 'Needs changing', note: 'Option 2.1 does it, but loses something.' },
+  gap: { title: 'Gaps', note: 'CDP re-platform does not do it, and nobody has decided to leave it out.' },
+  change: { title: 'Needs changing', note: 'CDP re-platform does it, but loses something.' },
   question: { title: 'Open questions', note: 'Needs a team decision before build.' },
   dropped: { title: 'Left out on purpose: confirm', note: 'Decided, but it leaves needs or requirements unmet. Confirm the decision still stands.' },
   later: { title: 'Later', note: 'Design exploration or a future release. Not in the first release.' },
   decided: { title: 'Changed on purpose', note: 'Different from the current service by decision. No action needed.' },
-  meets: { title: 'What Option 2.1 does', note: 'Like the current service, or better.' }
+  meets: { title: 'What CDP re-platform does', note: 'Like the current service, or better.' }
 }
 var TO_RESOLVE = ['gap', 'change', 'question', 'dropped']
 var findings = model.findings || []
@@ -129,7 +129,7 @@ var findingsHtml = !findings.length ? '' :
   groupSection('later', 'later') + groupSection('decided', 'decided') + groupSection('meets', 'meets') +
   '<section id="screens"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
   '<h2 class="govuk-heading-l">Screens side by side</h2>' +
-  '<p class="govuk-body">The current service (left) beside the Option 2.1 screen that does the same job (right), for reference.</p>' +
+  '<p class="govuk-body">The current service (left) beside the CDP re-platform screen that does the same job (right), for reference.</p>' +
   '<button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the screens to Mural</button></section>'
 
 function groupCounts (groups) {
@@ -170,7 +170,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
       '<p class="govuk-body"><button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-mural-pair="' + esc(s.id + '--' + p.id) + '">Copy to Mural</button></p>' +
       '<div class="govuk-grid-row compare">' +
       '<div class="govuk-grid-column-one-half">' + side('Current service', p.current, 'No equivalent in the current service') + '</div>' +
-      '<div class="govuk-grid-column-one-half">' + side('Option 2.1', p.proposed, 'No equivalent in Option 2.1') + '</div>' +
+      '<div class="govuk-grid-column-one-half">' + side('CDP re-platform', p.proposed, 'No equivalent in CDP re-platform') + '</div>' +
       '</div>' + flagTable(p.flags, p.title + ': flags') + '</div>'
   }).join('\n')
   return '<section id="' + esc(s.id) + '">' +
@@ -184,7 +184,7 @@ var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future
 }, [])
 
 var navItems = (findings.length
-  ? [['how', 'Summary'], ['resolve', 'To resolve'], ['later', 'Later'], ['decided', 'Changed on purpose'], ['meets', 'What Option 2.1 does'], ['screens', 'Screens side by side']]
+  ? [['how', 'Summary'], ['resolve', 'To resolve'], ['later', 'Later'], ['decided', 'Changed on purpose'], ['meets', 'What CDP re-platform does'], ['screens', 'Screens side by side']]
   : [['how', 'Summary'], ['summary', 'What we found']])
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
@@ -274,14 +274,14 @@ ${navItems}
           </nav>
         </div>
         <div class="govuk-grid-column-three-quarters">
-          <span class="govuk-caption-l">${esc(model.caption || 'Option 2.1 and the current service')}</span>
+          <span class="govuk-caption-l">${esc(model.caption || 'CDP re-platform and the current service')}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
 ${findings.length ? `
           <p class="govuk-body-l">${TO_RESOLVE.reduce(function (n, g) { return n + inGroup(g).length }, 0)} findings to resolve: ${esc(groupCounts(TO_RESOLVE))}. ${resolved.length} resolved.</p>
           <section id="how">
             <h2 class="govuk-heading-l">Summary</h2>
             ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}
-            <p class="govuk-body">${inGroup('meets').length} things Option 2.1 does like the current service or better, ${inGroup('decided').length} changed on purpose, and ${inGroup('later').length} for later.</p>
+            <p class="govuk-body">${inGroup('meets').length} things CDP re-platform does like the current service or better, ${inGroup('decided').length} changed on purpose, and ${inGroup('later').length} for later.</p>
             <h3 class="govuk-heading-s">Sources</h3>
             <ul class="govuk-list govuk-list--bullet">${(model.sources || []).map(function (x) { return '<li><a class="govuk-link" href="' + esc(safeUrl(x.url)) + '">' + esc(x.label) + '</a>' + (x.ids ? ': ' + esc(x.ids) : '') + '</li>' }).join('')}</ul>
           </section>
@@ -335,10 +335,10 @@ ${exportClient}
           queue = queue.then(function () {
             widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: COL_W * 2 + GAP, h: 50, size: 32, lines: [{ text: p.title, bold: true }] }))
             widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Current service', bold: true }] }))
-            widgets.push(M.text({ id: nid(), order: n, now: now, x: COL_W + GAP, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'Option 2.1' + (p.persona ? ', ' + p.persona.toLowerCase() : ''), bold: true }] }))
+            widgets.push(M.text({ id: nid(), order: n, now: now, x: COL_W + GAP, y: y + 60, w: COL_W, h: 30, size: 20, lines: [{ text: 'CDP re-platform' + (p.persona ? ', ' + p.persona.toLowerCase() : ''), bold: true }] }))
             var top = y + 100
             return shot(p.current, 0, top, 'No equivalent in the current service').then(function (h1) {
-              return shot(p.proposed, COL_W + GAP, top, 'No equivalent in Option 2.1').then(function (h2) {
+              return shot(p.proposed, COL_W + GAP, top, 'No equivalent in CDP re-platform').then(function (h2) {
                 y = top + Math.max(h1, h2) + 150
               })
             })

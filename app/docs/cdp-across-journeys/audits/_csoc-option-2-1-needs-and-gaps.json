@@ -1,22 +1,22 @@
 {
   "slug": "csoc-option-2-1-needs-and-gaps",
-  "title": "CSoC in Option 2.1: needs and gaps",
-  "description": "Every CSoC finding in one place: what the Option 2.1 proposal does, what it does not, and what the team needs to decide. Consolidates the current service requirements, the live service gap analysis, v3 main, the user needs and the pain points.",
-  "heading": "CSoC in Option 2.1: needs and gaps",
+  "title": "CSoC in CDP re-platform: needs and gaps",
+  "description": "Every CSoC finding in one place: what the CDP re-platform proposal does, what it does not, and what the team needs to decide. Consolidates the current service requirements, the live service gap analysis, v3 main, the user needs and the pain points.",
+  "heading": "CSoC in CDP re-platform: needs and gaps",
   "intro": [
-    "What the Option 2.1 proposal for certificates and statements of compliance (CSoC) does and does not do, as one list to work through. Each finding has an ID, says what Option 2.1 does, names the requirements, user needs and pain points it affects, and says what the team needs to decide. When the team decides, the decision is recorded against the finding and it moves to Resolved.",
+    "What the CDP re-platform proposal for certificates and statements of compliance (CSoC) does and does not do, as one list to work through. Each finding has an ID, says what CDP re-platform does, names the requirements, user needs and pain points it affects, and says what the team needs to decide. When the team decides, the decision is recorded against the finding and it moves to Resolved.",
     "Checked against the running prototype on 17 November 2026: the admin user’s list, search, details, accept and cancel pages, for direct producers and compliance schemes. The first release is the admin user only. Nothing here is signed off."
   ],
   "sections": [
     {
       "id": "list",
       "title": "Certificates list, admin user",
-      "note": "The current service tabs the list by submission status. In Option 2.1 the admin user’s list tabs by who holds the work.",
+      "note": "The current service tabs the list by submission status. In CDP re-platform the admin user’s list tabs by who holds the work.",
       "pairs": [
         {
           "id": "list-unassigned",
           "title": "Opening tab, direct producers",
-          "note": "The current service opens on Pending, newest first, with Recycling obligations, Percentage met and a Download list (CSV) link. Option 2.1 opens on Unassigned, oldest first. Each row has a tick box, and Submission status replaces the obligation columns. Assign and Assign to me sit above the table.",
+          "note": "The current service opens on Pending, newest first, with Recycling obligations, Percentage met and a Download list (CSV) link. CDP re-platform opens on Unassigned, oldest first. Each row has a tick box, and Submission status replaces the obligation columns. Assign and Assign to me sit above the table.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-pending.png",
             "alt": "The current service’s View certificates and statements of compliance page, captioned 2026 relevant year, signed in as Emily Baker. A search by organisation name or ID, Direct producers and Compliance schemes sub-navigation, then three tabs: Pending (1), Accepted (0) and Not submitted (2095). Pending shows 1 pending submissions, a Download list (CSV) link and a table with columns for organisation name, organisation ID, recycling obligations, percentage met and date submitted: PULE HILL LODGE LUXURY KENNELS LTD, 166360, Not met, 0%, 15th September 2026.",
@@ -24,7 +24,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-unassigned.png",
-            "alt": "Option 2.1's View certificates and statements of compliance page for the admin user, Rachel Adams, with the same caption, search and sub-navigation, and a Download report (Excel) button above the tabs. Four tabs: Unassigned (244), Assigned to me (5), Assigned to team (60) and Completed (56). Unassigned shows 244 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status, oldest first from 15 December 2026, every row Pending, then pagination.",
+            "alt": "CDP re-platform's View certificates and statements of compliance page for the admin user, Rachel Adams, with the same caption, search and sub-navigation, and a Download report (Excel) button above the tabs. Four tabs: Unassigned (244), Assigned to me (5), Assigned to team (60) and Completed (56). Unassigned shows 244 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status, oldest first from 15 December 2026, every row Pending, then pagination.",
             "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release&persona=admin-user",
             "persona": "Admin user"
           }
@@ -32,7 +32,7 @@
         {
           "id": "list-assigned-to-me",
           "title": "Assigned to me tab",
-          "note": "The current service has no assignment. Option 2.1 gives the admin user their own pending work, with Unassign.",
+          "note": "The current service has no assignment. CDP re-platform gives the admin user their own pending work, with Unassign.",
           "current": null,
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-assigned-to-me.png",
@@ -44,7 +44,7 @@
         {
           "id": "list-assigned-to-team",
           "title": "Assigned to team tab",
-          "note": "The current service has no assignment. Option 2.1 lists every pending certificate someone holds, with who holds it.",
+          "note": "The current service has no assignment. CDP re-platform lists every pending certificate someone holds, with who holds it.",
           "current": null,
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-assigned-to-team.png",
@@ -56,7 +56,7 @@
         {
           "id": "list-completed",
           "title": "Completed tab against Accepted",
-          "note": "The current service lists accepted certificates only. Option 2.1’s Completed holds accepted and cancelled ones, with a tag and who decided each one.",
+          "note": "The current service lists accepted certificates only. CDP re-platform’s Completed holds accepted and cancelled ones, with a tag and who decided each one.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-accepted.png",
             "alt": "The current service’s list on the Accepted tab: 0 accepted submissions, a Download list (CSV) link and the line No accepted submissions yet. Submissions you accept will be listed here.",
@@ -64,7 +64,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-completed.png",
-            "alt": "Option 2.1's list on the Completed tab, showing 56 completed submissions and the line These are completed submissions for the 2026 relevant year. The table has no tick boxes or buttons, and columns for organisation name, organisation ID, date submitted, submission status as a teal Accepted or yellow Cancelled tag, and assigned to.",
+            "alt": "CDP re-platform's list on the Completed tab, showing 56 completed submissions and the line These are completed submissions for the 2026 relevant year. The table has no tick boxes or buttons, and columns for organisation name, organisation ID, date submitted, submission status as a teal Accepted or yellow Cancelled tag, and assigned to.",
             "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed&view=first-release&persona=admin-user",
             "persona": "Admin user"
           }
@@ -72,7 +72,7 @@
         {
           "id": "list-not-submitted",
           "title": "Not submitted tab",
-          "note": "The current service lists every producer yet to submit, with No data for obligations. Option 2.1 has no tab for them.",
+          "note": "The current service lists every producer yet to submit, with No data for obligations. CDP re-platform has no tab for them.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-not-submitted.png",
             "alt": "The current service’s list on the Not submitted tab: 2095 not submitted, a Download list (CSV) link and a table with columns for organisation name, organisation ID, recycling obligations and percentage met, every row No data and 0%, sorted by percentage met and paged over 105 pages.",
@@ -83,7 +83,7 @@
         {
           "id": "list-schemes",
           "title": "Compliance schemes",
-          "note": "The current service has no pending schemes on CDP dev. Option 2.1 shows schemes with the same core columns as direct producers.",
+          "note": "The current service has no pending schemes on CDP dev. CDP re-platform shows schemes with the same core columns as direct producers.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-schemes.png",
             "alt": "The current service’s list on Compliance schemes: tabs Pending (0), Accepted (1) and Not submitted (2125). Pending shows 0 pending submissions, a Download list (CSV) link and the line No submissions waiting for review. New submissions will appear here as they arrive.",
@@ -91,7 +91,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-schemes.png",
-            "alt": "Option 2.1's list on Compliance schemes for the admin user. Tabs: Unassigned (4), Assigned to me (0), Assigned to team (9) and Completed (7). Unassigned shows 4 unassigned submissions with Assign and Assign to me above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status.",
+            "alt": "CDP re-platform's list on Compliance schemes for the admin user. Tabs: Unassigned (4), Assigned to me (0), Assigned to team (9) and Completed (7). Unassigned shows 4 unassigned submissions with Assign and Assign to me above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status.",
             "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=unassigned&view=first-release&persona=admin-user",
             "persona": "Admin user"
           }
@@ -101,7 +101,7 @@
     {
       "id": "assign",
       "title": "Bulk assign, admin user",
-      "note": "The current service has no way to share out work. Option 2.1 does it in two steps from the rows ticked on Unassigned.",
+      "note": "The current service has no way to share out work. CDP re-platform does it in two steps from the rows ticked on Unassigned.",
       "pairs": [
         {
           "id": "assign-numbers",
@@ -110,7 +110,7 @@
           "current": null,
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--bulk-assign-numbers.png",
-            "alt": "Option 2.1's Assign pending submissions page, saying 3 of 3 left to assign. A table lists each team member with their workload and a To assign box set to 0: Sarah Sheridan 17, James Cooper 7, Priya Patel 7 and seven more, then Rachel Adams (you) 7. A green Continue button.",
+            "alt": "CDP re-platform's Assign pending submissions page, saying 3 of 3 left to assign. A table lists each team member with their workload and a To assign box set to 0: Sarah Sheridan 17, James Cooper 7, Priya Patel 7 and seven more, then Rachel Adams (you) 7. A green Continue button.",
             "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
             "persona": "Admin user"
           }
@@ -122,7 +122,7 @@
           "current": null,
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--bulk-assign-check.png",
-            "alt": "Option 2.1's Review what you are assigning page. A Proposed bulk assignment table lists Sarah Sheridan being assigned 2 and James Cooper 1, each with a Change link, and a green Confirm button.",
+            "alt": "CDP re-platform's Review what you are assigning page. A Proposed bulk assignment table lists Sarah Sheridan being assigned 2 and James Cooper 1, each with a Change link, and a green Confirm button.",
             "url": "/v4/certificates-of-compliance/distribute-review",
             "persona": "Admin user"
           }
@@ -132,12 +132,12 @@
     {
       "id": "search",
       "title": "Search, admin user",
-      "note": "Both show results under the search box. Option 2.1 swaps the obligation columns for Date submitted and Assigned to.",
+      "note": "Both show results under the search box. CDP re-platform swaps the obligation columns for Date submitted and Assigned to.",
       "pairs": [
         {
           "id": "search-name",
           "title": "Search by organisation name",
-          "note": "The current service is searched for LIMITED, Option 2.1 for Ace. Both are cropped to the top of the results.",
+          "note": "The current service is searched for LIMITED, CDP re-platform for Ace. Both are cropped to the top of the results.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--search.png",
             "alt": "The current service’s list with LIMITED in the search box: 623 results for LIMITED with a Clear search link and the line Showing the first 100 results. Refine your search to narrow them down. The results table has columns for organisation name, organisation ID, submission status, recycling obligations and percentage met. Every row shown is Not submitted, No data and 0%.",
@@ -145,7 +145,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--search.png",
-            "alt": "Option 2.1's list with Ace in the search box and 2 results for Ace with a Clear search link. The results table has columns for organisation name, organisation ID, submission status, date submitted and assigned to: NP Aerospace Limited, Pending, Unassigned, and Ace Casual Ltd, Pending, Sarah Sheridan, both 20 December 2026. The tabs follow below.",
+            "alt": "CDP re-platform's list with Ace in the search box and 2 results for Ace with a Clear search link. The results table has columns for organisation name, organisation ID, submission status, date submitted and assigned to: NP Aerospace Limited, Pending, Unassigned, and Ace Casual Ltd, Pending, Sarah Sheridan, both 20 December 2026. The tabs follow below.",
             "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=Ace&view=first-release&persona=admin-user",
             "persona": "Admin user"
           }
@@ -160,7 +160,7 @@
         {
           "id": "basic-to-action",
           "title": "To action tab",
-          "note": "The current service shows everyone every certificate. Option 2.1 shows the basic user only what is assigned to them, with the obligation columns kept and no allocation controls.",
+          "note": "The current service shows everyone every certificate. CDP re-platform shows the basic user only what is assigned to them, with the obligation columns kept and no allocation controls.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-pending.png",
             "alt": "The current service’s list on the Pending tab, which shows every pending certificate to everyone: here 1 pending submission.",
@@ -168,7 +168,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--basic--list-to-action.png",
-            "alt": "Option 2.1's list for the basic user, Sarah Sheridan, with two tabs: To action (10) and Completed (5). To action shows 10 submissions to action with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted and submission status. No tick boxes or buttons.",
+            "alt": "CDP re-platform's list for the basic user, Sarah Sheridan, with two tabs: To action (10) and Completed (5). To action shows 10 submissions to action with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted and submission status. No tick boxes or buttons.",
             "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&persona=basic-user",
             "persona": "Basic user"
           }
@@ -184,7 +184,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--basic--list-completed.png",
-            "alt": "Option 2.1's list for the basic user on the Completed tab, showing 5 completed submissions with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted, submission status and assigned to.",
+            "alt": "CDP re-platform's list for the basic user on the Completed tab, showing 5 completed submissions with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted, submission status and assigned to.",
             "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&persona=basic-user#completed",
             "persona": "Basic user"
           }
@@ -199,7 +199,7 @@
         {
           "id": "details-pending",
           "title": "Pending certificate",
-          "note": "Different organisations. Option 2.1 keeps the current service’s certificate, obligations and Current year, and adds Previous years. Nothing says who it is assigned to.",
+          "note": "Different organisations. CDP re-platform keeps the current service’s certificate, obligations and Current year, and adds Previous years. Nothing says who it is assigned to.",
           "current": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--details-pending.png",
             "alt": "The current service’s 2026 certificate of compliance for PULE HILL LODGE LUXURY KENNELS LTD: recycling obligations Not met, submission status Pending, submitted on 15 September 2026 at 14:59, organisation and contact details, the declaration, a recycling obligations table by material in tonnes with plastic, steel, glass and paper not met, a glass breakdown, a Current year section saying No previous submissions, and Accept certificate and Cancel certificate buttons.",
@@ -207,7 +207,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--details-pending.png",
-            "alt": "Option 2.1’s certificate for Adare SEC Limited, viewed by the admin user, with the same certificate details, declaration and obligations tables as the current service. A Current year section says No previous submissions, and a Previous years table lists 2025, 2024 and 2023 with links to each certificate. Then Accept certificate and Cancel certificate buttons.",
+            "alt": "CDP re-platform’s certificate for Adare SEC Limited, viewed by the admin user, with the same certificate details, declaration and obligations tables as the current service. A Current year section says No previous submissions, and a Previous years table lists 2025, 2024 and 2023 with links to each certificate. Then Accept certificate and Cancel certificate buttons.",
             "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900128&persona=admin-user",
             "persona": "Admin and basic user"
           }
@@ -215,7 +215,7 @@
       ]
     }
   ],
-  "caption": "Option 2.1 against the current service, v3 main, user needs and pain points",
+  "caption": "CDP re-platform against the current service, v3 main, user needs and pain points",
   "date": "2026-11-17",
   "sources": [
     {
@@ -244,7 +244,7 @@
       "ids": "#1 to #45"
     },
     {
-      "label": "Option 2.1 requirements log",
+      "label": "CDP re-platform requirements log",
       "url": "/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation",
       "ids": "CA-01 to CA-14, ALC-Q"
     },
@@ -318,7 +318,7 @@
       "id": "CS-06",
       "group": "gap",
       "title": "No Welsh version",
-      "detail": "The current service has an English | Cymraeg switch. Option 2.1 shows the switch, but Cymraeg links nowhere and there is no Welsh content. The same gap is on every v4 area.",
+      "detail": "The current service has an English | Cymraeg switch. CDP re-platform shows the switch, but Cymraeg links nowhere and there is no Welsh content. The same gap is on every v4 area.",
       "raisedBy": [
         "COC-01 (header)",
         "ADP-39",
@@ -357,7 +357,7 @@
       "id": "CS-09",
       "group": "change",
       "title": "A producer that has not submitted shows Met or Not met",
-      "detail": "The details page of a producer yet to submit shows Recycling obligations Met or Not met, and a Declaration heading with No data. Its search result says No data. The current service shows No data and no Declaration section. Option 2.1 copies v3 main here.",
+      "detail": "The details page of a producer yet to submit shows Recycling obligations Met or Not met, and a Declaration heading with No data. Its search result says No data. The current service shows No data and no Declaration section. CDP re-platform copies v3 main here.",
       "raisedBy": [
         "COC-05-04",
         "COC-05-06"
@@ -396,7 +396,7 @@
       "id": "CS-12",
       "group": "question",
       "title": "The Excel report will not match the tabs",
-      "detail": "Option 2.1 links to v3 main’s export, which covers every UK nation and has no Assigned to column, while every Option 2.1 list holds only the regulator’s own nation.",
+      "detail": "CDP re-platform links to v3 main’s export, which covers every UK nation and has no Assigned to column, while every CDP re-platform list holds only the regulator’s own nation.",
       "raisedBy": [
         "Pain point #30",
         "Pain point #37"
@@ -412,7 +412,7 @@
       "raisedBy": [
         "v3 main"
       ],
-      "decide": "Design these pages for Option 2.1, or keep linking to v3 main?",
+      "decide": "Design these pages for CDP re-platform, or keep linking to v3 main?",
       "source": "Prototype: links from Current year and Previous years"
     },
     {
@@ -430,7 +430,7 @@
       "id": "CS-15",
       "group": "dropped",
       "title": "No Not submitted tab",
-      "detail": "The current service lists every organisation yet to submit (2,095 direct producers on CDP dev). In Option 2.1 they can be found only by search or in the Excel report. After a cancellation, the producer leaves the work tabs until it submits again.",
+      "detail": "The current service lists every organisation yet to submit (2,095 direct producers on CDP dev). In CDP re-platform they can be found only by search or in the Excel report. After a cancellation, the producer leaves the work tabs until it submits again.",
       "raisedBy": [
         "INV-05",
         "Pain point #3",
@@ -467,7 +467,7 @@
       "id": "CS-17",
       "group": "dropped",
       "title": "No reminders to organisations that have not submitted",
-      "detail": "Neither the current service nor Option 2.1 sends reminders. Cancelling still sends the cancellation email.",
+      "detail": "Neither the current service nor CDP re-platform sends reminders. Cancelling still sends the cancellation email.",
       "raisedBy": [
         "Pain point #15",
         "ENG-04"

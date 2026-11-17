@@ -1,12 +1,12 @@
 {
   "slug": "cdp-option-2-1-registration-side-by-side",
-  "title": "Manage registration submissions: Option 2.1 and the current service side by side",
-  "description": "Every registration screen in Option 2.1, for the admin user and the basic user, set against the current live service, with what allocation meets, misses or changes.",
+  "title": "Manage registration submissions: CDP re-platform and the current service side by side",
+  "description": "Every registration screen in CDP re-platform, for the admin user and the basic user, set against the current live service, with what allocation meets, misses or changes.",
   "heading": "Manage registration submissions",
   "intro": [
-    "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
-    "The goal of this page is to make sure no functionality is lost as registration moves from Azure to CDP. Each screen of the current service sits beside the same job in Option 2.1, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
-    "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), has a gap the team will explore as a design option first (design exploration), or comes only with the team lead and caseworker roles (future release). In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
+    "The main job of this page is to compare what the current service does with what CDP re-platform does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what CDP re-platform offers in its place, and what is left uncovered. Each pair puts a current-service screen (left) beside the CDP re-platform screen that does the same job (right), for both CDP re-platform personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
+    "The goal of this page is to make sure no functionality is lost as registration moves from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
+    "Flags say whether CDP re-platform meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), has a gap the team will explore as a design option first (design exploration), or comes only with the team lead and caseworker roles (future release). In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
   ],
   "summary": {
     "meets": [
@@ -172,7 +172,7 @@
       },
       {
         "type": "explore",
-        "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+        "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; CDP re-platform's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
         "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
         "sourceKind": "team-decision"
       }
@@ -207,7 +207,7 @@
       },
       {
         "type": "question",
-        "text": "Do you still need filters? The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. Option 2.1 combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
+        "text": "Do you still need filters? The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. CDP re-platform combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
         "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters); assumption, user, 17 November 2026",
         "sourceKind": "grounded"
       }
@@ -217,12 +217,12 @@
     {
       "id": "filters",
       "title": "Filters and search",
-      "note": "The current service has one list behind a Filter options panel of seven groups: organisation name, organisation ID or reference number, registration type, producer size, submission status, resubmission status and relevant year. Option 2.1 has no filter panel. It offers a search box, four lanes and the holder tabs, with sortable columns. Each pair takes one current filter and the Option 2.1 screen that does its job.",
+      "note": "The current service has one list behind a Filter options panel of seven groups: organisation name, organisation ID or reference number, registration type, producer size, submission status, resubmission status and relevant year. CDP re-platform has no filter panel. It offers a search box, four lanes and the holder tabs, with sortable columns. Each pair takes one current filter and the CDP re-platform screen that does its job.",
       "pairs": [
         {
           "id": "filter-name",
           "title": "Organisation name",
-          "note": "Current: the Organisation name filter, a part match (\"LTD\" returns 168 pages). Option 2.1: the one search box, here for \"Limited\".",
+          "note": "Current: the Organisation name filter, a part match (\"LTD\" returns 168 pages). CDP re-platform: the one search box, here for \"Limited\".",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-searched.png",
             "alt": "The current service's Manage registration submissions page with LTD typed in the Organisation name filter and no other filter set. Below the filter panel, a table of twenty pending submissions whose names contain LTD, newest first, paged to 168 pages.",
@@ -230,7 +230,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-search-name.png",
-            "alt": "Option 2.1's Manage registration submissions page for the admin user with Limited in the search box. A line says 251 results for \"Limited\" with a Clear search link, above one table with columns organisation name, organisation ID, reference number, producer type, submission type, submission status and assigned to. Rows come from every lane and every status, granted, refused, accepted and pending among them, with no sorting or pagination. The screenshot shows the top of the page.",
+            "alt": "CDP re-platform's Manage registration submissions page for the admin user with Limited in the search box. A line says 251 results for \"Limited\" with a Clear search link, above one table with columns organisation name, organisation ID, reference number, producer type, submission type, submission status and assigned to. Rows come from every lane and every status, granted, refused, accepted and pending among them, with no sorting or pagination. The screenshot shows the top of the page.",
             "url": "/v4/registration/index?reg-search=Limited&persona=admin-user",
             "persona": "Admin user"
           },
@@ -249,7 +249,7 @@
             },
             {
               "type": "explore",
-              "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; Option 2.1's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+              "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; CDP re-platform's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
               "sourceKind": "team-decision"
             }
@@ -258,7 +258,7 @@
         {
           "id": "filter-id-reference",
           "title": "Organisation ID or reference number",
-          "note": "Current: one box for either. Option 2.1: the same search box, here for a reference with a re-submission.",
+          "note": "Current: one box for either. CDP re-platform: the same search box, here for a reference with a re-submission.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
             "alt": "The current service's Manage registration submissions page as it opens, with the Filter options panel showing the Organisation ID or reference number box, empty, among the seven filter groups, above a table of twenty pending submissions.",
@@ -266,7 +266,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-search-reference.png",
-            "alt": "Option 2.1's registration list with R25EP1011121314 in the search box. Two results: A to Z Catering Supplies Limited's first submission, Granted, and its re-submission R25EP1011121314-R1, Pending, both held by Sarah Sheridan.",
+            "alt": "CDP re-platform's registration list with R25EP1011121314 in the search box. Two results: A to Z Catering Supplies Limited's first submission, Granted, and its re-submission R25EP1011121314-R1, Pending, both held by Sarah Sheridan.",
             "url": "/v4/registration/index?reg-search=R25EP1011121314&persona=admin-user",
             "persona": "Admin user"
           },
@@ -282,7 +282,7 @@
         {
           "id": "filter-type-size",
           "title": "Registration type and producer size",
-          "note": "Current: two checkbox groups, compliance scheme or direct producer, and large or small. Option 2.1: four lanes, here Compliance schemes: Large.",
+          "note": "Current: two checkbox groups, compliance scheme or direct producer, and large or small. CDP re-platform: four lanes, here Compliance schemes: Large.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-compliance-scheme.png",
             "alt": "The current service's registration list filtered to Registration type: Compliance scheme, showing compliance schemes of both sizes together, newest first, twenty to a page.",
@@ -290,7 +290,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-lane-scheme-large.png",
-            "alt": "Option 2.1's registration list on the Compliance schemes: Large lane, Assigned to team tab: nine submissions, Pending and Queried, from 2026 and 2027, each with who holds it.",
+            "alt": "CDP re-platform's registration list on the Compliance schemes: Large lane, Assigned to team tab: nine submissions, Pending and Queried, from 2026 and 2027, each with who holds it.",
             "url": "/v4/registration/index?producer-type=compliance-scheme-large&persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -312,7 +312,7 @@
         {
           "id": "filter-status-active",
           "title": "Submission status: Pending and Queried",
-          "note": "Current: tick Pending or Queried. Option 2.1: both statuses share the holder tabs, here Assigned to team sorted by Submission status.",
+          "note": "Current: tick Pending or Queried. CDP re-platform: both statuses share the holder tabs, here Assigned to team sorted by Submission status.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-queried.png",
             "alt": "The current service's registration list filtered to Submission status: Queried, listing only queried submissions.",
@@ -320,7 +320,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-team-by-status.png",
-            "alt": "Option 2.1's registration list on the Direct producers: Large lane, Assigned to team tab, sorted by Submission status: pending submissions and the one queried submission in a single list of 31.",
+            "alt": "CDP re-platform's registration list on the Direct producers: Large lane, Assigned to team tab, sorted by Submission status: pending submissions and the one queried submission in a single list of 31.",
             "url": "/v4/registration/index?persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -342,7 +342,7 @@
         {
           "id": "filter-status-decided",
           "title": "Submission status: Granted, Refused and Cancelled",
-          "note": "Current: tick Granted, Refused or Cancelled. Option 2.1: all three are in Completed, here sorted by Submission status.",
+          "note": "Current: tick Granted, Refused or Cancelled. CDP re-platform: all three are in Completed, here sorted by Submission status.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-granted.png",
             "alt": "The current service's registration list filtered to Submission status: Granted, twenty to a page, 94 pages.",
@@ -350,7 +350,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-completed-by-status.png",
-            "alt": "Option 2.1's Completed tab, 323 completed submissions, sorted by Submission status: accepted re-submissions, then a cancelled one, then granted submissions, paged 50 at a time over 7 pages. The table has scrolled sideways to the sorted column. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
+            "alt": "CDP re-platform's Completed tab, 323 completed submissions, sorted by Submission status: accepted re-submissions, then a cancelled one, then granted submissions, paged 50 at a time over 7 pages. The table has scrolled sideways to the sorted column. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
             "url": "/v4/registration/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
@@ -366,7 +366,7 @@
         {
           "id": "filter-resubmission",
           "title": "Resubmission status",
-          "note": "Current: tick Pending, Accepted or Rejected to list originals by their re-submission's status. Option 2.1: each re-submission is its own row; here two pending ones end Assigned to team.",
+          "note": "Current: tick Pending, Accepted or Rejected to list originals by their re-submission's status. CDP re-platform: each re-submission is its own row; here two pending ones end Assigned to team.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-resubmission-pending.png",
             "alt": "The current service's registration list filtered to Resubmission status: Pending. Every row is a granted original with a pending resubmission, 17 pages.",
@@ -374,7 +374,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-assigned-to-team.png",
-            "alt": "Option 2.1's Assigned to team tab with two re-submissions, references ending -R1, at the bottom, oldest first, marked Re-submission in the Submission type column.",
+            "alt": "CDP re-platform's Assigned to team tab with two re-submissions, references ending -R1, at the bottom, oldest first, marked Re-submission in the Submission type column.",
             "url": "/v4/registration/index?persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -396,7 +396,7 @@
         {
           "id": "filter-year",
           "title": "Relevant year",
-          "note": "Current: tick 2025, 2026 or 2027. Option 2.1: a sortable Relevant year column, here sorted on Unassigned.",
+          "note": "Current: tick 2025, 2026 or 2027. CDP re-platform: a sortable Relevant year column, here sorted on Unassigned.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
             "alt": "The current service's registration list as it opens, with the Relevant year checkboxes, 2025, 2026 and 2027, at the foot of the Filter options panel. No capture of the year filter applied exists.",
@@ -404,7 +404,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--filter-unassigned-by-year.png",
-            "alt": "Option 2.1's Unassigned tab sorted by Relevant year: one 2026 submission, then 31 for 2027.",
+            "alt": "CDP re-platform's Unassigned tab sorted by Relevant year: one 2026 submission, then 31 for 2027.",
             "url": "/v4/registration/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -420,7 +420,7 @@
         {
           "id": "filter-combined",
           "title": "Combining filters, keeping them, and exporting",
-          "note": "Current: every group applies together and stays set. Option 2.1: lane and tab only, nothing stays set, and a whole-lane download.",
+          "note": "Current: every group applies together and stays set. CDP re-platform: lane and tab only, nothing stays set, and a whole-lane download.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
             "alt": "The current service's Filter options panel with all seven groups above Apply filters and Clear filters. There is no Export on this page.",
@@ -428,14 +428,14 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-unassigned.png",
-            "alt": "Option 2.1's registration list: search, four lanes, a Download report (CSV) button and the four holder tabs. There is no filter panel.",
+            "alt": "CDP re-platform's registration list: search, four lanes, a Download report (CSV) button and the four holder tabs. There is no filter panel.",
             "url": "/v4/registration/index?persona=admin-user",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "question",
-              "text": "Do you still need filters? The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. Option 2.1 combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
+              "text": "Do you still need filters? The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. CDP re-platform combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters); assumption, user, 17 November 2026",
               "sourceKind": "grounded"
             },
@@ -458,12 +458,12 @@
     {
       "id": "list",
       "title": "Registration list, admin user",
-      "note": "The current service opens unfiltered and filters by status; Option 2.1 opens on one lane and tabs by who holds the work: Unassigned, Assigned to me, Assigned to team and Completed.",
+      "note": "The current service opens unfiltered and filters by status; CDP re-platform opens on one lane and tabs by who holds the work: Unassigned, Assigned to me, Assigned to team and Completed.",
       "pairs": [
         {
           "id": "list-unassigned",
           "title": "Unassigned tab, admin user",
-          "note": "The current service lists every submission newest first with a filter panel. Option 2.1 opens on Unassigned: the submissions nobody holds yet, with a tick box per row and Assign and Assign to me above the table. Nothing sits above the tabs but a Download report (CSV) button.",
+          "note": "The current service lists every submission newest first with a filter panel. CDP re-platform opens on Unassigned: the submissions nobody holds yet, with a tick box per row and Assign and Assign to me above the table. Nothing sits above the tabs but a Download report (CSV) button.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-gaps/before--current-service.png",
             "alt": "The current service's Manage registration submissions page as it opens, with nothing filtered. A line says the list shows the current pending submissions and the latest actioned submissions, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID or reference number, registration type, producer size, submission status across five checkboxes, resubmission status, and relevant year 2025 to 2027, above Apply filters and Clear filters. Below it a table of twenty rows with columns for organisation and registration type, organisation ID and reference number, submission date and time, relevant year, submission status and resubmission status. Every organisation name is a link with its registration type beneath it — large producer, small producer, or compliance scheme large or small. Every row carries a blue PENDING tag and an empty resubmission status, newest submission first. Pagination runs to 249 pages.",
@@ -471,7 +471,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--list-unassigned.png",
-            "alt": "Option 2.1's Manage registration submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane. Under the Power BI line, the search box and the lanes is a Download report (CSV) button, then four tabs: Unassigned (32), Assigned to me (0), Assigned to team (31) and Completed (323). Unassigned shows 32 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status, oldest first. Every row is a Pending first submission. There is no Assigned to column.",
+            "alt": "CDP re-platform's Manage registration submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane. Under the Power BI line, the search box and the lanes is a Download report (CSV) button, then four tabs: Unassigned (32), Assigned to me (0), Assigned to team (31) and Completed (323). Unassigned shows 32 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status, oldest first. Every row is a Pending first submission. There is no Assigned to column.",
             "url": "/v4/registration/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -559,7 +559,7 @@
         {
           "id": "list-completed",
           "title": "Completed tab, admin user",
-          "note": "The current service shows decided submissions by filtering on status. Option 2.1 gathers Granted, Refused and Cancelled submissions in one read-only tab. It keeps the last 12 months.",
+          "note": "The current service shows decided submissions by filtering on status. CDP re-platform gathers Granted, Refused and Cancelled submissions in one read-only tab. It keeps the last 12 months.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/current-service--list-granted.png",
             "alt": "The current service's Manage registration submissions page filtered to Granted submissions. The Filter options panel has the Granted submission status box ticked. The table lists twenty rows, newest first, each with a green GRANTED submission status and a blue PENDING resubmission status, with organisation and registration type, organisation ID and reference number, submission date and time and relevant year. Pagination runs to 94 pages.",
@@ -616,7 +616,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--basic--list-to-action.png",
-            "alt": "Option 2.1's Manage registration submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Under the search box and lanes are two tabs, To action (9) and Completed (31). To action lists 9 submissions to action, oldest first, with columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status. The first is Queried and the rest Pending; the last is a re-submission. There are no tick boxes or allocation buttons.",
+            "alt": "CDP re-platform's Manage registration submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Under the search box and lanes are two tabs, To action (9) and Completed (31). To action lists 9 submissions to action, oldest first, with columns for organisation name, organisation ID, reference number, date submitted, relevant year, submission type and submission status. The first is Queried and the rest Pending; the last is a re-submission. There are no tick boxes or allocation buttons.",
             "url": "/v4/registration/index?persona=basic-user",
             "persona": "Basic user"
           },
@@ -650,7 +650,7 @@
         {
           "id": "details-pending",
           "title": "Pending submission, admin user",
-          "note": "Different organisations. Option 2.1 keeps option 2's fields, laid out in sections as certificate details is (11 November 2026): the organisation summary with a Power BI row, then Submission details, Payment details and the comments. The reference is an R-number, without a re-submission's suffix (16 November 2026), and the address is on one line. Grant, Query and Refuse show for the admin user on any submission, including one assigned to someone else, here Sarah Sheridan.",
+          "note": "Different organisations. CDP re-platform keeps option 2's fields, laid out in sections as certificate details is (11 November 2026): the organisation summary with a Power BI row, then Submission details, Payment details and the comments. The reference is an R-number, without a re-submission's suffix (16 November 2026), and the address is on one line. Grant, Query and Refuse show for the admin user on any submission, including one assigned to someone else, here Sarah Sheridan.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-registration-details-gaps/before--current-service-details.png",
             "alt": "The current service's registration submission details for JVR Hospitality Ltd. Organisation details at the top, with the application reference number as a UUID in a highlighted box and the registered address over four lines. Then a Submission details card showing Submitted on time: No, a Payment details card totalling £10,074 across an Application fee group and a Subsidiary fee group, Producer comment and Regulator comment cards, and Grant, Query and Refuse buttons.",
@@ -658,7 +658,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-registration-side-by-side/option-2-1--admin--details-pending.png",
-            "alt": "Option 2.1's registration details for Beckenham Optical Limited, viewed by the admin user, captioned Manage registration submissions. A summary list gives registration type, organisation ID, application reference R26EP9045344948, registered address on one line, Companies House number with a register link, and the Power BI line. A Submission details card shows submission type First submission, a blue Pending submission status, submitted time and date, submitted on time Yes, submitted by, account role, telephone, email, declared by and an organisation details file with a Download link. Then a Payment details card with an offline payment input, Producer comments and Regulator comments cards, a Submission history section with an Add a note box and one entry, Registration submitted on 16 September 2026, and green Grant registration, grey Query registration and red Refuse registration buttons, above a Go back to all submissions link. Nothing says who the submission is assigned to.",
+            "alt": "CDP re-platform's registration details for Beckenham Optical Limited, viewed by the admin user, captioned Manage registration submissions. A summary list gives registration type, organisation ID, application reference R26EP9045344948, registered address on one line, Companies House number with a register link, and the Power BI line. A Submission details card shows submission type First submission, a blue Pending submission status, submitted time and date, submitted on time Yes, submitted by, account role, telephone, email, declared by and an organisation details file with a Download link. Then a Payment details card with an offline payment input, Producer comments and Regulator comments cards, a Submission history section with an Add a note box and one entry, Registration submitted on 16 September 2026, and green Grant registration, grey Query registration and red Refuse registration buttons, above a Go back to all submissions link. Nothing says who the submission is assigned to.",
             "url": "/v4/registration/registration-details?ref=R26EP9045344948&persona=admin-user",
             "persona": "Admin user"
           },

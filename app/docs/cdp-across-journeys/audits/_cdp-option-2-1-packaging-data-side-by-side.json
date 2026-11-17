@@ -1,12 +1,12 @@
 {
   "slug": "cdp-option-2-1-packaging-data-side-by-side",
-  "title": "Manage packaging data submissions: Option 2.1 and the current service side by side",
-  "description": "Every Option 2.1 packaging data screen, for the admin user and the basic user, set against the current service’s screen for the same job.",
+  "title": "Manage packaging data submissions: CDP re-platform and the current service side by side",
+  "description": "Every CDP re-platform packaging data screen, for the admin user and the basic user, set against the current service’s screen for the same job.",
   "heading": "Manage packaging data submissions",
   "intro": [
-    "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the Option 2.1 screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
-    "The goal of this page is to make sure no functionality is lost as packaging data moves from Azure to CDP. Each screen of the current service sits beside the same job in Option 2.1, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
-    "Flags under each pair say whether Option 2.1 meets a current need, is missing something the current service does, or needs to change. Open question: the team has not yet agreed the need exists. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
+    "The main job of this page is to compare what the current service does with what CDP re-platform does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what CDP re-platform offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the CDP re-platform screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
+    "The goal of this page is to make sure no functionality is lost as packaging data moves from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
+    "Flags under each pair say whether CDP re-platform meets a current need, is missing something the current service does, or needs to change. Open question: the team has not yet agreed the need exists. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
   ],
   "summary": {
     "explore": [],
@@ -148,7 +148,7 @@
     "question": [
       {
         "type": "question",
-        "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. Option 2.1 has no filters, including year or period, only a sortable Submission period column.",
+        "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
         "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
         "sourceKind": "grounded"
       },
@@ -171,12 +171,12 @@
     {
       "id": "filters",
       "title": "Filters and search",
-      "note": "The current service has one list behind a Filter options panel of six groups: organisation name, organisation ID, organisation type, submission status, submission year and submission period, with Apply filters, Export and Clear filters. Option 2.1 has no filter panel. It offers a search box, three lanes and the holder tabs, with sortable columns. Each pair takes one current filter and the Option 2.1 screen that does its job.",
+      "note": "The current service has one list behind a Filter options panel of six groups: organisation name, organisation ID, organisation type, submission status, submission year and submission period, with Apply filters, Export and Clear filters. CDP re-platform has no filter panel. It offers a search box, three lanes and the holder tabs, with sortable columns. Each pair takes one current filter and the CDP re-platform screen that does its job.",
       "pairs": [
         {
           "id": "filter-name",
           "title": "Organisation name",
-          "note": "Current: a filter matching part of an organisation name. Option 2.1: one search box, here searching \"Limited\".",
+          "note": "Current: a filter matching part of an organisation name. CDP re-platform: one search box, here searching \"Limited\".",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-searched.png",
             "alt": "The current service's Manage packaging data submissions page with LTD in the Organisation name filter, listing matching submissions with organisation and type, organisation ID, submission date and time, submission period and status, twenty to a page.",
@@ -184,7 +184,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-search-name.png",
-            "alt": "Option 2.1's Manage packaging data submissions page with Limited in the search box, above one table of results with columns organisation name, organisation ID, producer type, date submitted, submission period, submission status and assigned to. The screenshot shows the top of the page.",
+            "alt": "CDP re-platform's Manage packaging data submissions page with Limited in the search box, above one table of results with columns organisation name, organisation ID, producer type, date submitted, submission period, submission status and assigned to. The screenshot shows the top of the page.",
             "url": "/v4/packaging-data/index?reg-search=Limited&persona=admin-user",
             "persona": "Admin user"
           },
@@ -206,7 +206,7 @@
         {
           "id": "filter-id",
           "title": "Organisation ID",
-          "note": "Current: a separate Organisation ID box. Option 2.1: the same search box, here with a full organisation ID pasted in.",
+          "note": "Current: a separate Organisation ID box. CDP re-platform: the same search box, here with a full organisation ID pasted in.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-pending.png",
             "alt": "The current service's packaging data list filtered to Pending, with the Organisation ID box in the Filter options panel.",
@@ -214,7 +214,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-search-id.png",
-            "alt": "Option 2.1's packaging data search for 900140: one result, Crediton Dairy Limited, with its producer type, date submitted, submission period, status and who holds it.",
+            "alt": "CDP re-platform's packaging data search for 900140: one result, Crediton Dairy Limited, with its producer type, date submitted, submission period, status and who holds it.",
             "url": "/v4/packaging-data/index?reg-search=900140&persona=admin-user",
             "persona": "Admin user"
           },
@@ -230,7 +230,7 @@
         {
           "id": "filter-type",
           "title": "Organisation type",
-          "note": "Current: direct producer or compliance scheme. Option 2.1: three lanes, here Compliance schemes.",
+          "note": "Current: direct producer or compliance scheme. CDP re-platform: three lanes, here Compliance schemes.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-compliance-scheme.png",
             "alt": "The current service's packaging data list filtered to Organisation type: Compliance scheme.",
@@ -238,7 +238,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-lane-schemes.png",
-            "alt": "Option 2.1's packaging data list on the Compliance schemes lane, Assigned to team tab, with who holds each submission.",
+            "alt": "CDP re-platform's packaging data list on the Compliance schemes lane, Assigned to team tab, with who holds each submission.",
             "url": "/v4/packaging-data/index?producer-type=compliance-scheme&persona=admin-user#team",
             "persona": "Admin user"
           },
@@ -260,7 +260,7 @@
         {
           "id": "filter-status",
           "title": "Submission status",
-          "note": "Current: tick Pending, Accepted or Rejected. Option 2.1: work tabs for pending, Completed for decided.",
+          "note": "Current: tick Pending, Accepted or Rejected. CDP re-platform: work tabs for pending, Completed for decided.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-accepted.png",
             "alt": "The current service's packaging data list filtered to Accepted, oldest first, 179 pages.",
@@ -268,7 +268,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-completed-by-status.png",
-            "alt": "Option 2.1's Completed tab on the Direct producers: Large lane, sorted by Submission status, accepted and rejected submissions grouped, paged 50 at a time. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
+            "alt": "CDP re-platform's Completed tab on the Direct producers: Large lane, sorted by Submission status, accepted and rejected submissions grouped, paged 50 at a time. Under the count a line reads \"Showing submissions from the last 12 months. Find historical submissions on the organisation details page\", with the last words a link.",
             "url": "/v4/packaging-data/index?persona=admin-user#completed",
             "persona": "Admin user"
           },
@@ -284,7 +284,7 @@
         {
           "id": "filter-year-period",
           "title": "Submission year and submission period",
-          "note": "Current: tick a year, then the periods in it. Option 2.1: a sortable Submission period column, here on Assigned to team.",
+          "note": "Current: tick a year, then the periods in it. CDP re-platform: a sortable Submission period column, here on Assigned to team.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-year-2026.png",
             "alt": "The current service's packaging data list filtered to Submission year 2026. Of twelve submission periods, from January to June 2023 to January to June 2026 including part-year and whole-year periods, only January to June 2026 can be ticked; the rest are greyed out.",
@@ -292,14 +292,14 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-filter-team-by-period.png",
-            "alt": "Option 2.1's Assigned to team tab sorted by Submission period: 49 January to June 2025 submissions, then 5 July to December 2025, in one list.",
+            "alt": "CDP re-platform's Assigned to team tab sorted by Submission period: 49 January to June 2025 submissions, then 5 July to December 2025, in one list.",
             "url": "/v4/packaging-data/index?persona=admin-user#team",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "question",
-              "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. Option 2.1 has no filters, including year or period, only a sortable Submission period column.",
+              "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
               "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
               "sourceKind": "grounded"
             },
@@ -314,7 +314,7 @@
         {
           "id": "filter-combined",
           "title": "Combining filters, keeping them, and exporting",
-          "note": "Current: filters combine and stay set. Option 2.1: lane and tab only, nothing stays set, and a whole-lane download.",
+          "note": "Current: filters combine and stay set. CDP re-platform: lane and tab only, nothing stays set, and a whole-lane download.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-pending.png",
             "alt": "The current service's Filter options panel with Apply filters, Export and Clear filters under the six filter groups.",
@@ -322,14 +322,14 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's packaging data list: search, three lanes, a Download report (CSV) button and the four holder tabs. There is no filter panel.",
+            "alt": "CDP re-platform's packaging data list: search, three lanes, a Download report (CSV) button and the four holder tabs. There is no filter panel.",
             "url": "/v4/packaging-data/index?persona=admin-user",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "question",
-              "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. Option 2.1 has no filters, including year or period, only a sortable Submission period column.",
+              "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
               "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
               "sourceKind": "grounded"
             },
@@ -352,12 +352,12 @@
     {
       "id": "list",
       "title": "Packaging data list, admin user",
-      "note": "The current service has one unfiltered list with a filter panel. Option 2.1 splits the same work into producer-type lanes, and tabs by who holds the work for the admin user.",
+      "note": "The current service has one unfiltered list with a filter panel. CDP re-platform splits the same work into producer-type lanes, and tabs by who holds the work for the admin user.",
       "pairs": [
         {
           "id": "unassigned-admin",
           "title": "Unassigned tab, admin user",
-          "note": "Current: every type and status, oldest first, with filters. Option 2.1: unassigned direct producer submissions, oldest first, with tick boxes.",
+          "note": "Current: every type and status, oldest first, with filters. CDP re-platform: unassigned direct producer submissions, oldest first, with tick boxes.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-packaging-data-gaps/before--current-service-pending.png",
             "alt": "The current service's Manage packaging data submissions page as it opens. A line says the list shows current pending submissions and actioned submissions for the last 6 months, with a link to log in to Power BI. A Filter options panel holds organisation name, organisation ID, organisation type, submission status, submission year and submission period, above Apply filters, Export and Clear filters. Below it a table of twenty rows with columns for organisation, organisation ID, submission date and time, submission period and status. Every organisation name is a link with its type beneath, every row is pending, and the oldest submission is first. Pagination runs to 464 pages.",
@@ -365,7 +365,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's Manage packaging data submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane, one of three lanes with Direct producers: Small and Compliance schemes. A Download report (CSV) button sits above four tabs: Unassigned (11), Assigned to me (0), Assigned to team (54) and Completed (318). Unassigned shows the unassigned submissions with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status.",
+            "alt": "CDP re-platform's Manage packaging data submissions page for the admin user, Rachel Adams, on the Direct producers: Large lane, one of three lanes with Direct producers: Small and Compliance schemes. A Download report (CSV) button sits above four tabs: Unassigned (11), Assigned to me (0), Assigned to team (54) and Completed (318). Unassigned shows the unassigned submissions with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status.",
             "url": "/v4/packaging-data/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -435,7 +435,7 @@
         {
           "id": "completed-admin",
           "title": "Completed tab, admin user",
-          "note": "Current: filter by status for decided submissions. Option 2.1: one read-only tab covering the last 12 months.",
+          "note": "Current: filter by status for decided submissions. CDP re-platform: one read-only tab covering the last 12 months.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/current-service--list-accepted.png",
             "alt": "The current service's Manage packaging data submissions page filtered to Accepted. The Filter options panel has organisation name and ID, organisation type, submission status with Accepted ticked, submission year and submission period. The table lists twenty rows, oldest first, with organisation and type, organisation ID, submission date and time, submission period and a green ACCEPTED status. Pagination runs to 179 pages.",
@@ -467,7 +467,7 @@
     {
       "id": "basic-list",
       "title": "Packaging data list, basic user",
-      "note": "Future release, with the team lead and caseworker roles: in the first release everyone gets the same list. The current service shows every regulator the same full list. Option 2.1 shows a basic user only their own cases.",
+      "note": "Future release, with the team lead and caseworker roles: in the first release everyone gets the same list. The current service shows every regulator the same full list. CDP re-platform shows a basic user only their own cases.",
       "pairs": [
         {
           "id": "to-action-basic",
@@ -480,7 +480,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--basic-to-action.png",
-            "alt": "Option 2.1's Manage packaging data submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Two tabs, To action (16) and Completed (31). To action lists their submissions, oldest first, with columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status. There are no tick boxes or allocation buttons.",
+            "alt": "CDP re-platform's Manage packaging data submissions page for the basic user, Sarah Sheridan, on the Direct producers: Large lane. Two tabs, To action (16) and Completed (31). To action lists their submissions, oldest first, with columns for organisation name, organisation ID, date submitted, submission period, submission type and submission status. There are no tick boxes or allocation buttons.",
             "url": "/v4/packaging-data/index?persona=basic-user",
             "persona": "Basic user"
           },
@@ -504,7 +504,7 @@
     {
       "id": "details",
       "title": "Submission details",
-      "note": "Option 2.1 keeps the current page’s fields and adds the status as a row, who decided and when. It shows no assignee and no activity.",
+      "note": "CDP re-platform keeps the current page’s fields and adds the status as a row, who decided and when. It shows no assignee and no activity.",
       "pairs": [
         {
           "id": "details-pending-admin",
@@ -517,7 +517,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-packaging-data-side-by-side/option-2-1--admin-details-pending.png",
-            "alt": "Option 2.1’s packaging data submission details page for Beckenham Optical Limited, captioned Manage packaging data submissions. Above the card, organisation type Large producer, organisation ID 900134 and the Power BI sentence. A card headed Submission details - January to June 2025 submission period lists submission type First submission, submission status Pending, time and date of submission 3:04pm on 16 September 2026, submitted by Ben Lindsay, account role Delegated Person, telephone, email and a packaging data file 900134-2025_large_H1_producer_POM.csv with a Download link. Then a Submission history section with an Add a note box and one entry, Packaging data submitted on 16 September 2026. Below, warning text saying Beckenham Optical Limited cannot resubmit until this submission has been actioned, Accept, Query and Reject buttons, and a Go back to all submissions link.",
+            "alt": "CDP re-platform’s packaging data submission details page for Beckenham Optical Limited, captioned Manage packaging data submissions. Above the card, organisation type Large producer, organisation ID 900134 and the Power BI sentence. A card headed Submission details - January to June 2025 submission period lists submission type First submission, submission status Pending, time and date of submission 3:04pm on 16 September 2026, submitted by Ben Lindsay, account role Delegated Person, telephone, email and a packaging data file 900134-2025_large_H1_producer_POM.csv with a Download link. Then a Submission history section with an Add a note box and one entry, Packaging data submitted on 16 September 2026. Below, warning text saying Beckenham Optical Limited cannot resubmit until this submission has been actioned, Accept, Query and Reject buttons, and a Go back to all submissions link.",
             "url": "/v4/packaging-data/submission-details?ref=R26EP9045344948&persona=admin-user",
             "persona": "Admin user"
           },

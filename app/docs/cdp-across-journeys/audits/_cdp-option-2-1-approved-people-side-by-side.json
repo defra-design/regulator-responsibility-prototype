@@ -1,12 +1,12 @@
 {
   "slug": "cdp-option-2-1-approved-people-side-by-side",
-  "title": "Approved and delegated people: Option 2.1 and the current service side by side",
-  "description": "Every screen of Option 2.1's approved and delegated people section, for the admin user and the basic user, set against the current service's two workflows.",
+  "title": "Approved and delegated people: CDP re-platform and the current service side by side",
+  "description": "Every screen of CDP re-platform's approved and delegated people section, for the admin user and the basic user, set against the current service's two workflows.",
   "heading": "Approved and delegated people",
   "intro": [
-    "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. It starts with the current service's two filters, organisation name and application type, one filter at a time: what each current filter does, what Option 2.1 offers in its place, and what is left uncovered. In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In Option 2.1 they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
-    "The goal of this page is to make sure no functionality is lost as approved and delegated people move from Azure to CDP. Each screen of the current service sits beside the same job in Option 2.1, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
-    "Each pair carries flags. Meets: Option 2.1 meets the need. Missing: the current service does something Option 2.1 cannot. Change: Option 2.1 does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
+    "The main job of this page is to compare what the current service does with what CDP re-platform does, and find any gaps in the new design. It starts with the current service's two filters, organisation name and application type, one filter at a time: what each current filter does, what CDP re-platform offers in its place, and what is left uncovered. In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In CDP re-platform they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
+    "The goal of this page is to make sure no functionality is lost as approved and delegated people move from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
+    "Each pair carries flags. Meets: CDP re-platform meets the need. Missing: the current service does something CDP re-platform cannot. Change: CDP re-platform does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
   ],
   "summary": {
     "meets": [
@@ -85,7 +85,7 @@
       {
         "type": "question",
         "text": "How do regulators see completed actions, and who actioned them? The organisation page does not show earlier applications or who decided them (CA-03). Assignments are not recorded (CA-14, ALC-Q05).",
-        "source": "Option 2.1 requirements log APP-Q01; Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs); Team discussion, 16 November 2026; Requirements log CA-03 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
+        "source": "CDP re-platform requirements log APP-Q01; Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs); Team discussion, 16 November 2026; Requirements log CA-03 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
         "sourceKind": "team-decision"
       },
       {
@@ -106,12 +106,12 @@
     {
       "id": "filters",
       "title": "Filters and search",
-      "note": "The current service's Filter options panel has two groups: organisation name and application type (approved person or delegated person). Option 2.1 has a search box and the holder tabs.",
+      "note": "The current service's Filter options panel has two groups: organisation name and application type (approved person or delegated person). CDP re-platform has a search box and the holder tabs.",
       "pairs": [
         {
           "id": "filter-name",
           "title": "Organisation name",
-          "note": "Current: the Organisation name filter narrows the applications list. Option 2.1: the search finds any organisation, with or without an application.",
+          "note": "Current: the Organisation name filter narrows the applications list. CDP re-platform: the search finds any organisation, with or without an application.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/current-service--list-searched.png",
             "alt": "The current service's applications list with LIMITED in the Organisation name filter, listing matching applications.",
@@ -119,7 +119,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-filter-search-name.png",
-            "alt": "Option 2.1's search for Limited: 335 results, a table of organisations with organisation name and ID only. Nothing says which have an application waiting.",
+            "alt": "CDP re-platform's search for Limited: 335 results, a table of organisations with organisation name and ID only. Nothing says which have an application waiting.",
             "url": "/v4/approved-persons/index?reg-search=Limited&persona=admin-user",
             "persona": "Admin user"
           },
@@ -135,7 +135,7 @@
         {
           "id": "filter-type",
           "title": "Application type",
-          "note": "Option 2.1 has no filter. The Application type column shows New or Change. No user need asks for a person-type filter.",
+          "note": "CDP re-platform has no filter. The Application type column shows New or Change. No user need asks for a person-type filter.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/current-service--list-delegated-person.png",
             "alt": "The current service's applications list filtered to Application type: Delegated person.",
@@ -143,7 +143,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's Unassigned tab, with Applications and Application type columns and no type filter.",
+            "alt": "CDP re-platform's Unassigned tab, with Applications and Application type columns and no type filter.",
             "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -154,12 +154,12 @@
     {
       "id": "applications",
       "title": "Applications list, admin user",
-      "note": "The current service's Manage applications for approved and delegated people list. In Option 2.1 the admin user's list tabs by who holds the work, and a basic user sees only their own.",
+      "note": "The current service's Manage applications for approved and delegated people list. In CDP re-platform the admin user's list tabs by who holds the work, and a basic user sees only their own.",
       "pairs": [
         {
           "id": "admin-unassigned",
           "title": "Unassigned tab, admin user",
-          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. Option 2.1 adds a search for any organisation and tabs by who holds the work, with one row per request, oldest first.",
+          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. CDP re-platform adds a search for any organisation and tabs by who holds the work, with one row per request, oldest first.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
             "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
@@ -167,7 +167,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
-            "alt": "Option 2.1's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and three tabs: Unassigned (5), Assigned to me (0) and Assigned to team (25). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, organisation ID, date submitted, applications (Single or Multiple) and application type. There is no status column.",
+            "alt": "CDP re-platform's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and three tabs: Unassigned (5), Assigned to me (0) and Assigned to team (25). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, organisation ID, date submitted, applications (Single or Multiple) and application type. There is no status column.",
             "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
             "persona": "Admin user"
           },
@@ -251,7 +251,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--basic-to-action.png",
-            "alt": "Option 2.1's Manage applications page for the basic user, Sarah Sheridan. Two tabs, To action (5) and Completed (54). To action says 5 applications to action above a table, oldest first, with columns for organisation, organisation ID, date submitted, applications, application type and application status. There are no tick boxes or allocation buttons.",
+            "alt": "CDP re-platform's Manage applications page for the basic user, Sarah Sheridan. Two tabs, To action (5) and Completed (54). To action says 5 applications to action above a table, oldest first, with columns for organisation, organisation ID, date submitted, applications, application type and application status. There are no tick boxes or allocation buttons.",
             "url": "/v4/approved-persons/index?persona=basic-user",
             "persona": "Basic user"
           },
@@ -270,12 +270,12 @@
     {
       "id": "decide",
       "title": "Accept, reject or transfer",
-      "note": "In the current service applications are decided on their own page. In Option 2.1 they are decided on the organisation page, on the card of the person who applied.",
+      "note": "In the current service applications are decided on their own page. In CDP re-platform they are decided on the organisation page, on the card of the person who applied.",
       "pairs": [
         {
           "id": "org-single",
           "title": "Request with one application",
-          "note": "The two screens show different organisations and person types: an approved person now, a delegated person in Option 2.1.",
+          "note": "The two screens show different organisations and person types: an approved person now, a delegated person in CDP re-platform.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-approved-persons-details-gaps/before--current-service-pending.png",
             "alt": "The current service's page for SOFTWARE QUALITY SOLUTIONS LIMITED. It lists organisation type Companies House Company, a registered address over three lines, Companies House number 06695311 and a View on Companies House register link, then Registered nation: England with the transfer link. Under Applications and an Approved person subheading, one card headed Matt Hayhurst lists company role Director, telephone and email, then the inset warning and Accept and Reject buttons.",
@@ -283,7 +283,7 @@
           },
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--org-single-delegated.png",
-            "alt": "Option 2.1's organisation page for Target Components Ltd as the admin user, with the same summary list and four tabs. The Approved person tab shows the organisation's accepted approved person with a Remove link; the pending delegated person is in the Delegated persons tab, whose label carries a red notification badge reading 1.",
+            "alt": "CDP re-platform's organisation page for Target Components Ltd as the admin user, with the same summary list and four tabs. The Approved person tab shows the organisation's accepted approved person with a Remove link; the pending delegated person is in the Delegated persons tab, whose label carries a red notification badge reading 1.",
             "url": "/v4/manage-organisation/organisation-details?id=900107&persona=admin-user",
             "persona": "Admin user"
           },
