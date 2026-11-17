@@ -1,0 +1,21 @@
+{
+  "slug": "v4-people-picker-a-z-with-search",
+  "title": "List 90 basic users A to Z, with a search, when assigning work",
+  "type": "change",
+  "categories": ["logic", "data", "content"],
+  "date": "2026-11-17",
+  "why": "The admin user picked people from a short list of 10 in no clear order, with no way to find someone by name, which does not reflect the size of a real team.\n\n**What changed**\n\n- Bulk assign and Assign to others now list the admin user first, as \"(you)\", then 90 basic users A to Z by first name.\n- A search above the list narrows the people shown as you type. Bulk assign's label is \"Search by team member name\". Assign to others' label is \"Search by basic user name\", the page's own term. The button says \"Search\".\n- When nobody matches, the page says \"Check the spelling, or search for part of the name.\"\n- A count typed for someone the search then hides is kept, and still counts towards what is left to assign.\n- Without JavaScript there is no search, and the full A to Z list shows.\n\n**Also**\n\n- Bulk assign now hands out the selected cases oldest first.\n- One team of 90 is used in every v4 section: registration, packaging data, approved people and both certificates lanes. Approved people no longer has its own team of 4.\n- Existing work is spread across more people, so many Workload figures are lower and some are 0.\n- The 90 names are made up. Team size has no research behind it: 90 is the team's figure.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["CWM-07", "CWM-17"],
+  "pages": [
+    { "label": "Assign pending submissions, certificates (direct producers)", "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer" },
+    { "label": "Assign pending submissions, certificates (compliance schemes)", "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=compliance-scheme" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Assign pending submissions",
+      "before": "changes/v4-people-picker-a-z-with-search/before--assign-pending-submissions.png",
+      "after": "changes/v4-people-picker-a-z-with-search/after--assign-pending-submissions.png"
+    }
+  ]
+}

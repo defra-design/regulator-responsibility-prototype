@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T17:51:35.374Z",
+  "generatedAt": "2026-11-17T11:23:28.077Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5148,6 +5148,57 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "feat(v4): people search wording on Bulk assign and Assign to others",
+        "body": "Replaces the placeholders with the content designer's wording, chosen by\nthe user: \"Search by team member name\" on Bulk assign, \"Search by basic user\nname\" on Assign to others (the page's own term), a \"Search\" button, and\n\"Check the spelling, or search for part of the name.\" when nobody matches.\n\nBrief: briefs/2026-11-17-v4-people-picker.md\nCopy-from-user: chat 17 Nov 2026, user chose the content designer's label and no-matches line, and gave \"Search\" for the button",
+        "date": "2026-11-17",
+        "isoDate": "2026-11-17T11:22:06Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "1b0dafbe407f1aaae8f18bc7213ca6624e1ab679",
+            "shortSha": "1b0dafb",
+            "subject": "feat(v4): people search wording on Bulk assign and Assign to others",
+            "isoDate": "2026-11-17T11:22:06Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b0dafbe407f1aaae8f18bc7213ca6624e1ab679"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): people pickers list the admin user then 90 basic users A to Z, with a search, and bulk assign hands out oldest first",
+        "body": "v4 gets its own roster of 90 basic users (app/data/v4-basic-users.json),\none for every allocation section and both certificates lanes; v2 and v3\nkeep team-config.json. Bulk assign and Assign to others list \"(you)\" first,\nthen everyone A to Z by first name, with a search that narrows the people\non the page (placeholder wording). Bulk assign hands the selected cases out\noldest first. Approved people lose their team of 4.\n\nBrief: briefs/2026-11-17-v4-people-picker.md",
+        "date": "2026-11-17",
+        "isoDate": "2026-11-17T11:21:08Z",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "7a13f16f9647f71ad2b1fb338b1b0c77c9264604",
+            "shortSha": "7a13f16",
+            "subject": "feat(v4): people pickers list the admin user then 90 basic users A to Z, with a search, and bulk assign hands out oldest first",
+            "isoDate": "2026-11-17T11:21:08Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7a13f16f9647f71ad2b1fb338b1b0c77c9264604"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): packaging data Completed no longer links to the organisation details page for history",
+        "body": "The organisation details page lists people, not past submissions, so the\nlink promised something it could not show. The side by side finding about\nit is removed too.\n\nCopy-from-user: chat 16 Nov 2026, \"remove from here and packaging pages\"",
+        "date": "2026-11-16",
+        "isoDate": "2026-11-16T20:37:18Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "7cd14e59a217068d5477711eaf5811569295a6a2",
+            "shortSha": "7cd14e5",
+            "subject": "fix(v4): packaging data Completed no longer links to the organisation details page for history",
+            "isoDate": "2026-11-16T20:37:18Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7cd14e59a217068d5477711eaf5811569295a6a2"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Revert \"feat(v4): approved people search lists pending applications with the list's columns\"",
         "body": "This reverts commit 69c993c7. The search is for finding any organisation\nto remove or nominate someone, so it must cover every organisation.\n\nCopy-from-user: chat 16 Nov 2026, \"actually revert the change\" (restores the search table's wording before 69c993c7)",
         "date": "2026-11-16",
@@ -5602,57 +5653,6 @@
             "subject": "feat: future allocation view is no longer a feature flag",
             "isoDate": "2026-11-12T10:48:07Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b5911edf4e088be28499afa4b6a212279ecaffa6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): previous submission links name the organisation; no blank cell",
-        "body": "From a screen reader simulation of the tree rows. The hidden\n\"Previous submissions, [organisation name]: \" moves inside the View\nsubmission link, so it makes sense in a links list. The row header\nspans the checkbox column instead of leaving a blank cell, and the\ntree moves over to match. No visible change; wording unchanged.\n\nBrief: briefs/2026-11-11-v4-resubmission-tree-rows.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T10:44:50Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "ef46536ffec7d4fd3e96dc0e71766ed40f5be9d6",
-            "shortSha": "ef46536",
-            "subject": "fix(v4): previous submission links name the organisation; no blank cell",
-            "isoDate": "2026-11-12T10:44:50Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ef46536ffec7d4fd3e96dc0e71766ed40f5be9d6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat: v4 feature flags move to the home page's Caseworking in CDP card",
-        "body": "The feature flags form moves from the v4 regulator index to the Caseworking\nin CDP card on the home page, with small checkboxes and a secondary button.\nSaving returns to the card. The Future iteration group stays.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T10:15:16Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "3753e102aab9b125e9f02a133a34bad98f714326",
-            "shortSha": "3753e10",
-            "subject": "feat: v4 feature flags move to the home page's Caseworking in CDP card",
-            "isoDate": "2026-11-12T10:15:16Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3753e102aab9b125e9f02a133a34bad98f714326"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): 1280px on every page behind a feature flag; feature flags on the regulator index",
-        "body": "Every v4 page is 1280 pixels wide when the page width flag is on, and 960\nwhen it is off (the default). The regulator index gets a feature flags form\nfor the page width, previous submissions and the future allocation view,\nheld in the session and written to the keys the URL toggles already use.\nThe index no longer resets the future view. The per-page widePage lines go.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T10:01:48Z",
-        "fileCount": 16,
-        "commits": [
-          {
-            "sha": "c503799595602c66fd37bdbe8ba3532cce08586d",
-            "shortSha": "c503799",
-            "subject": "feat(v4): 1280px on every page behind a feature flag; feature flags on the regulator index",
-            "isoDate": "2026-11-12T10:01:48Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c503799595602c66fd37bdbe8ba3532cce08586d"
           }
         ]
       }
