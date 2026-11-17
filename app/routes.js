@@ -1045,8 +1045,40 @@ function buildDocsIndex () {
       };
     }).filter(function (s) { return s.docs.length; }),
     archive: all.filter(function (d) { return d.archived; }).sort(newestFirst),
-    briefGroups: listBriefs()
+    briefGroups: listBriefs(),
+    recentDocs: recentlyUpdatedDocs(live)
   };
+}
+
+/**
+ * The 10 docs most recently changed in git, newest first (user, 17 Nov 2026).
+ * Git, not mtime, because mtime resets on every clone and deploy.
+ * shortcut: only the last 150 commits to app/docs are read, and uncommitted
+ * edits do not count; without git (a deploy with no .git) the list is empty.
+ */
+function recentlyUpdatedDocs (live) {
+  let log;
+  try {
+    log = require('child_process').execFileSync('git', ['log', '-n', '150', '--format=@%cs', '--name-only', '--', 'app/docs'],
+      { cwd: path.join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch (e) { return []; }
+  const byPath = {};
+  live.forEach(function (d) { byPath['app' + d.href.replace(/^\/docs/, '/docs')] = d; });
+  const seen = {};
+  const out = [];
+  let day = null;
+  log.split('\n').forEach(function (line) {
+    if (out.length >= 10 || !line) return;
+    if (line[0] === '@') { day = line.slice(1); return; }
+    const key = line.replace(/\.(md|html)$/, '');
+    const d = byPath[key];
+    if (!d || seen[key]) return;
+    seen[key] = true;
+    out.push(Object.assign({}, d, {
+      updated: new Date(day + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    }));
+  });
+  return out;
 }
 
 // briefs/*.md grouped for the /docs card. A saved-for-later brief is a draft, so draft = not started.

@@ -65,6 +65,16 @@
         </section>
       {% endmacro %}
 
+      {# The 10 docs most recently changed in git (user, 17 Nov 2026). #}
+      {% if recentDocs.length %}
+        <h2 class="govuk-heading-m">Recently updated</h2>
+        <ul class="govuk-list govuk-body-s govuk-!-margin-bottom-8">
+          {% for doc in recentDocs %}
+            <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a> <span class="govuk-hint govuk-!-font-size-16 govuk-!-display-inline">{{ doc.updated }}</span></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
       <div class="app-docs-cards">
         {% for section in sections %}
           {{ card(section.slug, section.title, section.description, section.keyDocs, section.moreDocs, section.groups) }}
