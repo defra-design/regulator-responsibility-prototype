@@ -106,9 +106,10 @@ From the `business-analyst` agent, 17 Nov 2026. Source key: AL `app/lib/v4/alloc
 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
-| Bulk assign, Assign to others | Search label | [Label] | Placeholder |
-| Bulk assign, Assign to others | Search button | [Button label] | Placeholder |
-| Bulk assign, Assign to others | No matches | [Body] | Placeholder |
+| Bulk assign | Search label | Search by team member name | content-designer, chosen by the user 17 Nov 2026 (user proposed "Search for a team member") |
+| Assign to others | Search label | Search by basic user name | content-designer, chosen by the user 17 Nov 2026 |
+| Bulk assign, Assign to others | Search button | Search | User, 17 Nov 2026; same as the v4 list search |
+| Bulk assign, Assign to others | No matches | Check the spelling, or search for part of the name. | content-designer, chosen by the user 17 Nov 2026; mirrors the v4 lists' no-results text |
 
 **Wording to remove**
 
@@ -116,7 +117,7 @@ From the `business-analyst` agent, 17 Nov 2026. Source key: AL `app/lib/v4/alloc
 |---|---|
 | None | |
 
-**Content designer check:** placeholders only, nothing to check against existing wording until the wording is agreed.
+**Content designer check:** 17 Nov 2026. Existing search labels start "Search by"; Assign to others says "basic user" in its title and heading, so its label uses the page's own term. The user chose the content designer's wording.
 
 ## 5. Plan
 

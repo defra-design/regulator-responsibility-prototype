@@ -11,12 +11,13 @@
    Expects:
      peopleSearchItems  CSS selector for one person: a table row or a radio
                         item. Its name is its first label or cell.
+     peopleSearchLabel  the search label, in the page's own word for people.
    ============================================================ #}
 <div class="v4-people-search govuk-!-margin-bottom-6" data-people-search="{{ peopleSearchItems }}" hidden>
   <div class="moj-search v4-search-flush">
     {% set _peopleSearchButton %}
       {{ govukButton({
-        text: "[Button label]",
+        text: "Search",
         type: "button",
         classes: "moj-search__button",
         attributes: { "data-people-search-button": "" }
@@ -29,7 +30,7 @@
       type: "search",
       classes: "moj-search__input",
       label: {
-        text: "[Label]",
+        text: peopleSearchLabel,
         classes: "moj-search__label govuk-!-font-weight-bold"
       },
       attributes: {
@@ -39,7 +40,7 @@
     }) }}
   </div>
   <div aria-live="polite">
-    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>[Body]</p>
+    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>Check the spelling, or search for part of the name.</p>
   </div>
 </div>
 <script>
