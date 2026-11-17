@@ -94,7 +94,7 @@ function coverageSection (c) {
     '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(c.title) + '</caption>' +
     '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">' + esc(c.itemHeader || 'Need') + '</th>' +
     (hasV3 ? '<th scope="col" class="govuk-table__header">v3 main</th>' : '') +
-    '<th scope="col" class="govuk-table__header">Option 2.1</th><th scope="col" class="govuk-table__header">Finding</th></tr></thead>' +
+    '<th scope="col" class="govuk-table__header">Option 2.1</th><th scope="col" class="govuk-table__header">' + esc(c.findingHeader || 'Finding') + '</th></tr></thead>' +
     '<tbody class="govuk-table__body">' + rows.map(function (r) {
       return '<tr class="govuk-table__row"><td class="govuk-table__cell sbs-need">' + (r.id ? '<strong>' + esc(r.id) + '</strong> ' : '') + esc(r.text) + '</td>' +
         (hasV3 ? '<td class="govuk-table__cell">' + esc(V3[r.v3] || '') + '</td>' : '') +
