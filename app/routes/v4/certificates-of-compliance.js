@@ -668,6 +668,7 @@ function buildActivityFor (req, orgId, cert, urls) {
 // 2.1 show the same Previous years as main and option 2. The copy this
 // replaced had drifted: a scheme's Not submitted year read differently.
 var buildPreviousCertificates = require('../../lib/data/certificates').buildPreviousCertificates
+var buildCurrentYearHistory = require('../../lib/data/certificates').buildCurrentYearHistory
 
 function _orgHash (str) {
   var h = 0
@@ -1723,7 +1724,9 @@ function registerM3AllocationRoutes (router) {
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
 
     res.render(version + ROUTE_ROOT + '/admin-user/certificate-details', {
-      cert: cert,
+      // Current year's rows, as main builds them; the activity below reads
+      // the raw history.
+      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null) }),
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
@@ -1956,7 +1959,9 @@ function registerM3AllocationRoutes (router) {
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
 
     res.render(version + ROUTE_ROOT + '/basic-user/certificate-details', {
-      cert: cert,
+      // Current year's rows, as main builds them; the activity below reads
+      // the raw history.
+      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null) }),
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,

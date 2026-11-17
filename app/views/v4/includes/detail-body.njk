@@ -177,9 +177,11 @@
 
     {# Submission history section. Not on a cancelled submission, as on
        cancelled-submission-body.njk: the year's history lives on the current
-       submission only. The allocation journeys show their Activity timeline
-       instead, further down. #}
-    {% if not showActivity and cert.reviewStatus != 'Cancelled' %}
+       submission only. On the allocation journeys it shows until their
+       Submission history (flag a21-previous-submissions) replaces it, further
+       down (user, 17 Nov 2026). #}
+    {% set _submissionHistoryOn = showActivity and data['a21-previous-submissions'] == 'on' %}
+    {% if not _submissionHistoryOn and cert.reviewStatus != 'Cancelled' %}
       <hr class="govuk-section-break govuk-section-break--l">
 
       <h2 class="govuk-heading-m">Current year</h2>
@@ -199,7 +201,7 @@
     }) }}
 
     {# Feature flag a21-previous-submissions, off by default. #}
-    {% if showActivity and data['a21-previous-submissions'] == 'on' %}
+    {% if _submissionHistoryOn %}
       <hr class="govuk-section-break govuk-section-break--l">
 
       {# Activity — system events + case notes (allocation extra). Each
