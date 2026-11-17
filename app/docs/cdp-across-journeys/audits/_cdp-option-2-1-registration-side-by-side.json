@@ -105,6 +105,12 @@
         "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
         "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
         "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "Queried and Pending submissions sit together in Unassigned, Assigned to me and Assigned to team. Sort by Submission status to group and count them. The goal is to work through your queue, not to find only queried submissions.",
+        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md; user, 17 November 2026",
+        "sourceKind": "team-decision"
       }
     ],
     "future": [
@@ -180,12 +186,6 @@
       }
     ],
     "missing": [
-      {
-        "type": "missing",
-        "text": "There is no way to list only Queried or only Pending submissions, or count them. Both sit together in Unassigned, Assigned to me and Assigned to team, so a regulator following up queries sorts Submission status and scans. The current service lists them with one tick. The status tabs that covered this were replaced by the holder tabs on 3 November 2026.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md",
-        "sourceKind": "grounded"
-      },
       {
         "type": "missing",
         "text": "Filters cannot be combined. The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. Option 2.1 combines only a lane with a holder tab; everything else is sorting one column at a time.",
@@ -327,10 +327,10 @@
           },
           "flags": [
             {
-              "type": "missing",
-              "text": "There is no way to list only Queried or only Pending submissions, or count them. Both sit together in Unassigned, Assigned to me and Assigned to team, so a regulator following up queries sorts Submission status and scans. The current service lists them with one tick. The status tabs that covered this were replaced by the holder tabs on 3 November 2026.",
-              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md",
-              "sourceKind": "grounded"
+              "type": "meets",
+              "text": "Queried and Pending submissions sit together in Unassigned, Assigned to me and Assigned to team. Sort by Submission status to group and count them. The goal is to work through your queue, not to find only queried submissions.",
+              "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md; user, 17 November 2026",
+              "sourceKind": "team-decision"
             },
             {
               "type": "meets",
