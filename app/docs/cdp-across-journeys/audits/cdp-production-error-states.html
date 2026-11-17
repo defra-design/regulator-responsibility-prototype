@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Error states audit: CDP production</title>
+  <meta name="description" content="Every error message in the CDP production regulators front end (waste-packaging-regulators-fe): the page, the use case and the exact wording, with screenshots and whether v4 says the same.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-11-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <!-- Thumbnails only: a tall capture shows its top in the table; the link opens it whole. -->
+  <style>
+    .app-doc main td img { display: block; max-height: 360px; object-fit: cover; object-position: top; border: 1px solid #b1b4b6; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#patterns">Patterns</a></li>
+              <li class="moj-side-navigation__item"><a href="#certificates-of-compliance">CSoC</a></li>
+              <li class="moj-side-navigation__item"><a href="#service-errors">Service error pages</a></li>
+              <li class="moj-side-navigation__item"><a href="#method">How this was made</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">Error states audit</h1>
+
+          <nav class="moj-sub-navigation" aria-label="Sub navigation">
+            <ul class="moj-sub-navigation__list">
+              <li class="moj-sub-navigation__item"><a class="moj-sub-navigation__link" href="/docs/cdp-across-journeys/audits/v4-error-states">v4 prototype</a></li>
+              <li class="moj-sub-navigation__item"><a class="moj-sub-navigation__link" aria-current="page" href="/docs/cdp-across-journeys/audits/cdp-production-error-states">CDP production</a></li>
+            </ul>
+          </nav>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Every error message in the CDP production regulators front end, <code>waste-packaging-regulators-fe</code>. Today it covers certificates and statements of compliance (CSoC) only, so it has 5 validation errors, 1 email preview page with 6 messages, and 5 service error pages. Each row says whether the v4 prototype uses the same words.</p>
+            <p class="govuk-body">Messages are quoted exactly as the code has them. <code>{help desk email}</code> and <code>{date and time}</code> are filled in at runtime.</p>
+          </section>
+
+          <section id="patterns">
+            <h2 class="govuk-heading-l">Patterns</h2>
+            <table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--m">Patterns in production, and against v4</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Pattern</th><th scope="col" class="govuk-table__header">What we see</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Error summary and page title</strong><strong class="status status--good">Consistent</strong></td><td class="govuk-table__cell">Every validation error uses the error summary titled “There is a problem”, with the same words inline, as in v4. Page titles start “Error: ”.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Naming the document</strong><strong class="status status--warn">Different in v4</strong></td><td class="govuk-table__cell">Production’s cancel error names the document: “certificate” for a direct producer, “statement” for a compliance scheme. v4 always says “certificate”.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Search length</strong><strong class="status status--warn">Not in v4</strong></td><td class="govuk-table__cell">Production rejects searches under 3 characters with “Enter at least 3 characters”. v4 has no minimum, so it has no such error.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Service error pages</strong><strong class="status status--neutral">Not in v4</strong></td><td class="govuk-table__cell">Production has GOV.UK-style error pages (not found, access denied, problem with the service, unavailable, sign in failed), each ending with the help desk email. The v4 prototype has none of these; they would come from production.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Two styles of message</strong><strong class="status status--warn">Inconsistent</strong></td><td class="govuk-table__cell">Validation errors are short instructions with no full stop (“Select yes or no”). The email preview messages are full sentences with full stops, most starting “We could not find…”.</td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><strong>Welsh</strong><strong class="status status--neutral">Not in v4</strong></td><td class="govuk-table__cell">Production has Welsh for its validation errors, for example “Mae problem” and “Rhowch o leiaf 3 nod”. v4 is English only.</td></tr></tbody></table>
+          </section>
+
+          <section id="certificates-of-compliance">
+            <h2 class="govuk-heading-l">Certificates and statements of compliance</h2>
+            <table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--m">CSoC: 6 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">Use case</th><th scope="col" class="govuk-table__header">Error message</th><th scope="col" class="govuk-table__header">Shown as</th><th scope="col" class="govuk-table__header">v4 prototype</th><th scope="col" class="govuk-table__header">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Certificates and statements of compliance (list)<br><code>/?type={type}&amp;tab={tab}</code></td><td class="govuk-table__cell">Selects Search with the search box empty or only spaces</td><td class="govuk-table__cell">Enter an organisation name or ID</td><td class="govuk-table__cell">Error summary and inline</td><td class="govuk-table__cell"><strong class="status status--good">Same in v4</strong>v4 uses the same words on the CSoC lists, manage organisation search and the organisation view search.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/search-empty.png"><img src="/public/images/docs/cdp-production-error-states/search-empty.png" width="320" alt="Screenshot: Certificates and statements of compliance (list) showing Enter an organisation name or ID"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificates and statements of compliance (list)<br><code>/?type={type}&amp;tab={tab}</code></td><td class="govuk-table__cell">Searches with fewer than 3 characters</td><td class="govuk-table__cell">Enter at least 3 characters</td><td class="govuk-table__cell">Error summary and inline</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong>v4 searches with any length.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/search-too-short.png"><img src="/public/images/docs/cdp-production-error-states/search-too-short.png" width="320" alt="Screenshot: Certificates and statements of compliance (list) showing Enter at least 3 characters"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Accept certificate or statement<br><code>/{organisationId}/{documentType}/{id}/accept</code></td><td class="govuk-table__cell">Selects Continue without choosing yes or no</td><td class="govuk-table__cell">Select yes or no</td><td class="govuk-table__cell">Error summary and inline</td><td class="govuk-table__cell"><strong class="status status--good">Same in v4</strong>Every v4 accept and grant confirmation says this.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/accept.png"><img src="/public/images/docs/cdp-production-error-states/accept.png" width="320" alt="Screenshot: Accept certificate or statement showing Select yes or no"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancel certificate (choose reason)<br><code>/{organisationId}/certificate/{id}/cancel/reason</code></td><td class="govuk-table__cell">Selects Continue on a direct producer’s certificate without choosing a reason</td><td class="govuk-table__cell">Select why you are cancelling this certificate</td><td class="govuk-table__cell">Error summary and inline</td><td class="govuk-table__cell"><strong class="status status--good">Same in v4</strong></td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/cancel-reason-certificate.png"><img src="/public/images/docs/cdp-production-error-states/cancel-reason-certificate.png" width="320" alt="Screenshot: Cancel certificate (choose reason) showing Select why you are cancelling this certificate"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancel statement (choose reason)<br><code>/{organisationId}/statement/{id}/cancel/reason</code></td><td class="govuk-table__cell">Selects Continue on a compliance scheme’s statement without choosing a reason</td><td class="govuk-table__cell">Select why you are cancelling this statement</td><td class="govuk-table__cell">Error summary and inline</td><td class="govuk-table__cell"><strong class="status status--warn">Different in v4</strong>v4 says “this certificate” for a statement too. Production fills in the document type.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/cancel-reason-statement.png"><img src="/public/images/docs/cdp-production-error-states/cancel-reason-statement.png" width="320" alt="Screenshot: Cancel statement (choose reason) showing Select why you are cancelling this statement"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancellation email preview unavailable<br><code>/{organisationId}/{documentType}/{id}/cancel/email-preview</code></td><td class="govuk-table__cell">Opens the cancellation email preview when it cannot be built. One message per cause; the last is the fallback for any other cause</td><td class="govuk-table__cell"><strong>Heading:</strong> Cancellation email preview unavailable<ul class="govuk-list govuk-list--bullet"><li>We could not find any recipient email addresses for this organisation.</li><li>We could not find an email template for the selected cancellation reason.</li><li>We could not find the compliance declaration for this preview.</li><li>The selected cancellation reason is not valid.</li><li>The cancellation email preview is unavailable because GOV.UK Notify is not configured for this environment.</li><li>The cancellation email preview is unavailable.</li></ul></td><td class="govuk-table__cell">Standalone page, no service header</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong>v4 has no email preview.</td><td class="govuk-table__cell"><span class="status status--neutral">Not captured</span>The page is only reached when the backend cannot build the email, which the local mock data does not do.</td></tr></tbody></table>
+          </section>
+
+          <section id="service-errors">
+            <h2 class="govuk-heading-l">Service error pages</h2>
+            <p class="govuk-body">Shown across the whole service, not one journey.</p>
+            <table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--m">Service error pages: 5</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">Use case</th><th scope="col" class="govuk-table__header">Error message</th><th scope="col" class="govuk-table__header">Shown as</th><th scope="col" class="govuk-table__header">v4 prototype</th><th scope="col" class="govuk-table__header">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Page not found<br><code>Any address the service does not have</code></td><td class="govuk-table__cell">Opens an address that does not exist</td><td class="govuk-table__cell"><strong>Heading:</strong> Page not found<br>If you typed the web address, check it is correct.<br>If you pasted the web address, check you copied the entire address.<br>If the web address is correct or you selected a link or a button, email {help desk email}.</td><td class="govuk-table__cell">Error page (404)</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong></td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/error-404.png"><img src="/public/images/docs/cdp-production-error-states/error-404.png" width="320" alt="Screenshot: Page not found showing Heading: Page not foundIf you typed the web address, check it is correct.If you pasted the web address, check you copied the entire address.If the web address is correct or you selected a link or a button, email {help desk email}."></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Access denied<br><code>Any page</code></td><td class="govuk-table__cell">Signs in without the regulator role</td><td class="govuk-table__cell"><strong>Heading:</strong> You do not have permission to access this page<br>Email {help desk email} if you need help.</td><td class="govuk-table__cell">Error page (403)</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong></td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/error-403.png"><img src="/public/images/docs/cdp-production-error-states/error-403.png" width="320" alt="Screenshot: Access denied showing Heading: You do not have permission to access this pageEmail {help desk email} if you need help."></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Problem with the service<br><code>Any page</code></td><td class="govuk-table__cell">Something goes wrong in the service or a backend, other than it being down</td><td class="govuk-table__cell"><strong>Heading:</strong> Sorry, there is a problem with the service<br>Try again later.<br>Email {help desk email} if you need help.</td><td class="govuk-table__cell">Error page (500 and any other status)</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong></td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/error-500.png"><img src="/public/images/docs/cdp-production-error-states/error-500.png" width="320" alt="Screenshot: Problem with the service showing Heading: Sorry, there is a problem with the serviceTry again later.Email {help desk email} if you need help."></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Service unavailable<br><code>Any page</code></td><td class="govuk-table__cell">A backend is down or busy, or the service is shut for maintenance</td><td class="govuk-table__cell"><strong>Heading:</strong> Sorry, the service is unavailable<br>Try again later. <em>(or, for planned maintenance:)</em> You will be able to use the service from {date and time}.<br>Email {help desk email} if you need help.</td><td class="govuk-table__cell">Error page (503)</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong>The screenshot shows the version without a return time.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/error-503.png"><img src="/public/images/docs/cdp-production-error-states/error-503.png" width="320" alt="Screenshot: Service unavailable showing Heading: Sorry, the service is unavailableTry again later. (or, for planned maintenance:) You will be able to use the service from {date and time}.Email {help desk email} if you need help."></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Sign in failed<br><code>/sign-in-failed</code></td><td class="govuk-table__cell">Signing in fails</td><td class="govuk-table__cell"><strong>Heading:</strong> Sorry, there was a problem signing you in<br>Try to sign in again.<br>Email {help desk email} if you need help.</td><td class="govuk-table__cell">Error page</td><td class="govuk-table__cell"><strong class="status status--neutral">Not in v4</strong></td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-states/sign-in-failed.png"><img src="/public/images/docs/cdp-production-error-states/sign-in-failed.png" width="320" alt="Screenshot: Sign in failed showing Heading: Sorry, there was a problem signing you inTry to sign in again.Email {help desk email} if you need help."></a></td></tr></tbody></table>
+          </section>
+
+          <section id="method">
+            <h2 class="govuk-heading-l">How this was made</h2>
+            <p class="govuk-body">Taken from <code>waste-packaging-regulators-fe</code> at commit <code>c99c3b8</code> (11 November 2026): <code>src/server/locales/en.json</code>, the CSoC route controllers and templates, and <code>src/server/common/helpers/errors.js</code>. Screenshots were taken from the service running locally with its mock data and stub sign-in, by submitting each form the way the use case describes. The service error pages come from its own error page previews. The local dev server could not build its stylesheet, so the screenshots use the same stylesheet built separately; the pages are otherwise as served.</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
