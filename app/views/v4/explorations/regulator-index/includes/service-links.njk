@@ -16,6 +16,11 @@
      {{ services.render("tasks") }}          option D, a task card per service with
                                              a pending count (explorations/regulator-index/dashboard;
                                              needs taskCounts from its route)
+     {{ services.render("stats") }}          option F, a tile per service with its pending
+                                             count (explorations/regulator-index/summary;
+                                             needs taskCounts from its route)
+     {{ services.render("cards", 3) }}       the second argument sets the card heading level
+                                             (default 2), for cards under a section heading
 
    Option C splits each submission service into its areas of work: the
    current year and pending submissions, and previous years. Previous years
@@ -29,7 +34,7 @@
    announce them as lists.
    ============================================================ #}
 
-{% macro render(layout) %}
+{% macro render(layout, level) %}
   {% set base = "/" + version + "" %}
   {% set _services = [
     { href: base + "/manage-account/index", section: "account", name: "Manage your account", description: "Add or remove team members from your account" },
@@ -40,7 +45,22 @@
     { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), section: "submissions", task: "certificates", title: "Certificates and statements of compliance", name: "View certificates and statements of compliance", description: "View, accept or cancel certificates and statements of compliance", links: [ { href: base + "/certificates-of-compliance/" + a21.persona + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), text: "Review current submissions" }, { href: "#", text: "View previous years" } ] }
   ] %}
 
-  {% if layout == "tasks" %}
+  {% if layout == "stats" %}
+    {# Option F — a tile per review queue: the service name, its pending
+       count and option C's first link, after the pEPR batteries regulator
+       home page (screenshot supplied 17 Nov 2026). #}
+    <ul class="govuk-grid-row app-card-group" role="list">
+      {% for s in _services %}{% if s.task %}
+        <li class="govuk-grid-column-one-quarter app-card-group__item">
+          <div class="app-stat-tile">
+            <h3 class="govuk-body app-stat-tile__label">{{ s.title }}</h3>
+            <p class="govuk-heading-xl govuk-!-margin-bottom-4">{{ taskCounts[s.task] }}</p>
+            <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link govuk-link--no-visited-state" href="{{ s.links[0].href }}">{{ s.links[0].text }}<span class="govuk-visually-hidden">: {{ s.title }}</span></a></p>
+          </div>
+        </li>
+      {% endif %}{% endfor %}
+    </ul>
+  {% elif layout == "tasks" %}
     {# Option D — one full-width card per service with a review queue, shown
        even when the count is 0, after
        the pEPR batteries regulator dashboard (screenshot supplied 20 Oct
@@ -107,9 +127,9 @@
       {% for s in _services %}
         <li class="govuk-grid-column-one-third app-card-group__item">
           <div class="app-card app-card--clickable">
-            <h2 class="govuk-heading-m app-card__heading">
+            <h{{ level or 2 }} class="govuk-heading-m app-card__heading">
               <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ s.href }}">{{ s.name }}</a>
-            </h2>
+            </h{{ level or 2 }}>
             <p class="govuk-body app-card__description">{{ s.description }}</p>
           </div>
         </li>

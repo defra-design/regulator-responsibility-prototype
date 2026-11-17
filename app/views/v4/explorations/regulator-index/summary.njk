@@ -1,0 +1,39 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# Design option for the 2.1 regulator index — not the live page.
+   Option F: summary tiles, after the pEPR batteries regulator home page
+   (screenshot supplied 17 Nov 2026). A tinted band with the page heading,
+   then, on a grey background, a tile per review queue with its pending count,
+   then option B's cards. The counts come from the route
+   (app/routes/v4/cdp-migration.js, shared with option D), so this page is
+   not auto-served. New wording is placeholder copy in square brackets.
+   Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
+
+{# The band and grey background run edge to edge, so main loses its padding. #}
+{% set mainClasses = "govuk-!-padding-top-0 govuk-!-padding-bottom-0" %}
+
+{% block pageTitle %}
+  pEPR: Regulators' Service – pEPR – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% import "v4/explorations/regulator-index/includes/service-links.njk" as services with context %}
+
+<div class="app-full-bleed app-full-bleed--green govuk-!-padding-top-6 govuk-!-padding-bottom-6">
+  <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">[Heading]</h1>
+  <p class="govuk-body-l govuk-!-margin-bottom-0">[Body]</p>
+</div>
+
+<div class="app-full-bleed app-full-bleed--grey govuk-!-padding-top-8 govuk-!-padding-bottom-6">
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-6">[Heading]</h2>
+  {{ services.render("stats") }}
+
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-6">[Heading]</h2>
+  {{ services.render("cards", 3) }}
+</div>
+{% endblock %}

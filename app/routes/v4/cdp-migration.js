@@ -1724,13 +1724,14 @@ function registerCdpMigrationRoutes (router) {
   // of each submission service's cases are pending, from the same rows and
   // shared decisions the lists use. Kept here because it reads this file's
   // loaders (briefs/2026-11-13-v4-explorations-folder.md, option A).
-  router.get(BASE + '/explorations/regulator-index/dashboard', function (req, res) {
+  // Option F (summary) shows the same counts as tiles.
+  router.get(BASE + '/explorations/regulator-index/:layout(dashboard|summary)', function (req, res) {
     function pending (rows, field) {
       return rows.filter(function (r) { return r[field] === 'Pending' }).length
     }
     var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
       .filter(function (c) { return inRegulatorPool(c.orgId) })
-    res.render(VIEW + '/explorations/regulator-index/dashboard', {
+    res.render(VIEW + '/explorations/regulator-index/' + req.params.layout, {
       queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csoc),
       taskCounts: {
         registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),

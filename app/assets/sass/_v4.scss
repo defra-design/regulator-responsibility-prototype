@@ -2249,6 +2249,40 @@
     margin-bottom: govuk-spacing(3);
   }
 
+  // Option F — a section whose background runs to the window's edges while
+  // its content stays in the width container. The shadow paints the colour
+  // sideways and the clip trims it top and bottom, with no horizontal scroll.
+  .app-full-bleed {
+    clip-path: inset(0 -100vmax);
+  }
+
+  .app-full-bleed--green {
+    background-color: govuk-colour("green", $variant: "tint-95");
+    box-shadow: 0 0 0 100vmax govuk-colour("green", $variant: "tint-95");
+  }
+
+  .app-full-bleed--grey {
+    background-color: govuk-colour("black", $variant: "tint-95");
+    box-shadow: 0 0 0 100vmax govuk-colour("black", $variant: "tint-95");
+  }
+
+  // Option F — a tile per review queue: a blue rule on top, the service
+  // name, its count large, then a link.
+  .app-stat-tile {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: govuk-spacing(5);
+    padding: govuk-spacing(4);
+    border-top: 5px solid govuk-colour("blue");
+    background-color: govuk-colour("white");
+  }
+
+  .app-stat-tile__label {
+    margin-top: 0;
+    margin-bottom: govuk-spacing(3);
+    color: govuk-functional-colour(secondary-text);
+  }
+
   // Every v4 page at 1280 pixels when the page width feature flag is on
   // (`a21-page-width`, set in layouts/v4.njk); widens the header,
   // navigation, content and footer together.
