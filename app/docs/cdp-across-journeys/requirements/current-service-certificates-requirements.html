@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>View certificates and statements of compliance: current service requirements</title>
+  <meta name="description" content="Page by page, what the current pEPR Regulators' Service does when a regulator views, accepts or cancels a certificate or statement of compliance, as testable requirements traced to the captured screens.">
+  <meta name="artifact-type" content="report">
+  <meta name="artifact-date" content="2026-11-16">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#journey-map">Journey map</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-01">COC-01 List</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-02">COC-02 Search results</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-03">COC-03 Certificate details</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-04">COC-04 Statement details</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-05">COC-05 Not submitted details</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-06">COC-06 Accept confirmation</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#coc-07">COC-07 Cancel reason</a></li>
+              <li class="moj-side-navigation__item"><a href="#known-issues">Known issues in the current service</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-captured">Not captured</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Current pEPR Regulators' Service</span>
+          <h1 class="govuk-heading-xl">View certificates and statements of compliance: requirements</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">This journey, on the CDP host, is where a regulator sees each organisation's certificate of compliance (direct producers) or statement of compliance (compliance schemes) for a relevant year, and accepts or cancels it. Users are regulator staff in the signed-in regulator's own nation; the capture was made as an Environment Agency user.</p>
+            <p class="govuk-body">7 pages: a list split by organisation type and by status tab (Pending, Accepted, Not submitted), its search results, three kinds of details page, an "Are you sure" page for accepting, and a reason page for cancelling. The main actions are search, sort, page through, download a list as CSV, open an organisation, accept a certificate, and cancel a certificate or statement.</p>
+            <p class="govuk-body">Screen files are in <code>~/capture-a-site/pepr-regulators-screens/08-certificates-of-compliance/</code>; sources below give the path inside that folder. "Flow-file header" means the header comment of <code>scripts/site-flows/rwd-dev9-regulators.js</code>. Captured on CDP dev; no action was ever confirmed.</p>
+          </section>
+
+          <section id="journey-map">
+            <h2 class="govuk-heading-l">Journey map</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Every page in the journey, in order</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Page ID</th>
+                  <th scope="col" class="govuk-table__header">Page (H1 pattern)</th>
+                  <th scope="col" class="govuk-table__header">URL pattern</th>
+                  <th scope="col" class="govuk-table__header">Reached from</th>
+                  <th scope="col" class="govuk-table__header">Leads to</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-01</td>
+                  <td class="govuk-table__cell">"View certificates and statements of compliance"</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance?type=:type&amp;tab=:tab&amp;page=:n&amp;sort=:column[asc|desc]</code></td>
+                  <td class="govuk-table__cell">Service home (<strong>Inferred</strong>: the capture opened the URL directly); "Back to all submissions" on COC-03, COC-04, COC-05 (<strong>Inferred</strong>)</td>
+                  <td class="govuk-table__cell">COC-02 ("Search"); COC-03, COC-04 or COC-05 (organisation name link); CSV file ("Download list (CSV)", not followed); "Back" (not followed)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-02</td>
+                  <td class="govuk-table__cell">"View certificates and statements of compliance" with search results</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance?type=:type&amp;tab=:tab&amp;search=:term</code></td>
+                  <td class="govuk-table__cell">COC-01 ("Search")</td>
+                  <td class="govuk-table__cell">COC-03, COC-04 or COC-05 (organisation name link, <strong>Inferred</strong>); COC-01 ("Clear search", not followed)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-03</td>
+                  <td class="govuk-table__cell">[organisation name], caption "[year] certificate of compliance"</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance/:id/certificate/:id</code></td>
+                  <td class="govuk-table__cell">COC-01, Direct producers, Pending or Accepted tab</td>
+                  <td class="govuk-table__cell">COC-06 ("Accept certificate"); COC-07 ("Cancel certificate"); COC-01 ("Back to all submissions", not followed)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-04</td>
+                  <td class="govuk-table__cell">[organisation name], caption "[year] statement of compliance"</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance/:id/statement/:id</code></td>
+                  <td class="govuk-table__cell">COC-01, Compliance schemes, Pending or Accepted tab</td>
+                  <td class="govuk-table__cell">COC-07 ("Cancel statement"); an earlier submission ("View submission (opens in new tab)", not captured); accept statement confirmation (not captured); COC-01 ("Back to all submissions", not followed)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-05</td>
+                  <td class="govuk-table__cell">[organisation name], caption "[year] certificate of compliance" or "[year] statement of compliance", status Not submitted</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance/:id</code></td>
+                  <td class="govuk-table__cell">COC-01, Not submitted tab (either organisation type)</td>
+                  <td class="govuk-table__cell">COC-01 ("Back to all submissions", not followed). No actions.</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-06</td>
+                  <td class="govuk-table__cell">"Are you sure you want to accept this certificate for [organisation name]?"</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance/:id/certificate/:id/accept</code></td>
+                  <td class="govuk-table__cell">COC-03 ("Accept certificate")</td>
+                  <td class="govuk-table__cell">Not followed in capture ("Continue" never pressed)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">COC-07</td>
+                  <td class="govuk-table__cell">"Why are you cancelling [organisation name]'s certificate?" or "…'s statement?"</td>
+                  <td class="govuk-table__cell"><code>/certificates-of-compliance/:id/certificate/:id/cancel/reason</code>, <code>/certificates-of-compliance/:id/statement/:id/cancel/reason</code></td>
+                  <td class="govuk-table__cell">COC-03 ("Cancel certificate"); COC-04 ("Cancel statement")</td>
+                  <td class="govuk-table__cell">Not followed in capture: next step unverified</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="govuk-heading-m">Status words on screen</h3>
+            <p class="govuk-body">The live service uses the CSoC vocabulary: "Pending", "Accepted", "Cancelled" and "Not submitted". "Cancelled" never appears as a list tab; it shows only as an action in a details page's history. The service calls the compliance year the "relevant year". Recycling obligations use "Met", "Not met" and "No data"; Regulation 43 uses "Compliant" and "No data".</p>
+          </section>
+
+          <!-- COC-01 -->
+          <section id="coc-01">
+            <h2 class="govuk-heading-l">COC-01 View certificates and statements of compliance (list)</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Lists every organisation's certificate or statement for the relevant year, split by organisation type and submission status, so a regulator can find one to review.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Header: the regulator's name ("Environment Agency"), the signed-in user's name, "Sign out", and "English" | "Cymraeg".</li>
+              <li>"Back" link.</li>
+              <li>Caption "2026 relevant year" and H1 "View certificates and statements of compliance".</li>
+              <li>Search: label "Search by organisation name or ID", a text input and a "Search" button.</li>
+              <li>Organisation type navigation: "Direct producers" and "Compliance schemes", the selected one underlined.</li>
+              <li>Status tabs, each with a count: "Pending (n)", "Accepted (n)", "Not submitted (n)".</li>
+              <li>In each tab panel: a count heading with the number in bold ("2 pending submissions", "0 accepted submissions", "2094 not submitted", "1 accepted submissions"), then a "Download list (CSV)" link.</li>
+              <li>Direct producers, Pending: columns "Organisation name" (link), "Organisation ID", "Recycling obligations" (tag, sortable), "Percentage met" (sortable), "Date submitted" (sortable, sorted newest first by default).</li>
+              <li>Direct producers, Not submitted: columns "Organisation name" (link), "Organisation ID", "Recycling obligations" (sortable, plain text "No data"), "Percentage met" (sortable, "0%", sorted ascending by default). No "Date submitted" column.</li>
+              <li>Compliance schemes, Accepted: columns "Organisation name" (link), "Organisation ID", "Recycling obligations" (tag, sortable), "Regulation 43" (tag, sortable), "Date submitted" (sortable, newest first by default). No "Percentage met" column.</li>
+              <li>Compliance schemes, Not submitted: columns "Organisation name" (link), "Organisation ID", "Recycling obligations" (sortable, sorted ascending by default, "No data"), "Regulation 43" (not sortable, "No data").</li>
+              <li>Tag values seen in lists: Recycling obligations "Not met" (red); Regulation 43 "Compliant" (green).</li>
+              <li>Date submitted shown with an ordinal day, in the form "Dth Month YYYY".</li>
+              <li>Pagination at 20 rows a page: on page 1 "1", "2", "⋯", the last page number, "Next"; on page 2 "Previous", "1", "2", "3", "⋯", the last page number, "Next".</li>
+              <li>Footer: "Get help" with the customer service email, telephone and opening hours; "Accessibility statement", "Cookies", "Privacy".</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Search": shows search results above the tabs (COC-02).</li>
+              <li>"Direct producers" / "Compliance schemes": switches organisation type; the tabs and counts change.</li>
+              <li>Status tabs: switch between Pending, Accepted and Not submitted.</li>
+              <li>Sortable column headers: sort by that column; an arrow shows the direction; unsorted sortable columns show a double arrow.</li>
+              <li>Organisation name: opens the details page: COC-03 (direct producer, submitted), COC-04 (compliance scheme, submitted) or COC-05 (not submitted).</li>
+              <li>"Download list (CSV)": downloads the tab's list. Not followed in capture.</li>
+              <li>Pagination "Previous", "Next" and page numbers: move between pages.</li>
+              <li>"Back": not followed in capture.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Pending with rows (direct producers): <code>01-browse/01-list-direct-producers-pending.png</code>.</li>
+              <li>Accepted, empty (direct producers): "No accepted submissions yet. Submissions you accept will be listed here." <code>01-browse/02-list-direct-producers-accepted.png</code>.</li>
+              <li>Pending, empty (compliance schemes): "No submissions waiting for review. New submissions will appear here as they arrive." <code>01-browse/07-list-compliance-schemes-pending.png</code>.</li>
+              <li>Accepted with rows (compliance schemes): <code>01-browse/08-list-compliance-schemes-accepted.png</code>.</li>
+              <li>Not submitted, paged: page 1 and page 2 (direct producers), page 1 (compliance schemes): <code>01-browse/03-…</code>, <code>04-…</code>, <code>09-…</code>.</li>
+              <li>Sorted by "Recycling obligations", descending: <code>01-browse/05-list-sorted-recycling-obligations.png</code>.</li>
+              <li>Empty tab panels still show the count heading and "Download list (CSV)", with no table.</li>
+              <li>Not seen: direct producers Accepted with rows; compliance schemes Pending with rows; a Cancelled list; any error.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-01 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-01</td><td class="govuk-table__cell">The page must show the relevant year as a caption ("2026 relevant year") above the H1 "View certificates and statements of compliance".</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-02</td><td class="govuk-table__cell">The page must let the user switch between "Direct producers" and "Compliance schemes", each with its own status tabs and counts.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 01-browse/07-list-compliance-schemes-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-03</td><td class="govuk-table__cell">Each organisation type must have three status tabs, "Pending", "Accepted" and "Not submitted", each showing its count in brackets, including a count of 0.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 01-browse/07-list-compliance-schemes-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-04</td><td class="govuk-table__cell">The list has no tab for cancelled certificates or statements.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 01-browse/08-list-compliance-schemes-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-05</td><td class="govuk-table__cell">Each tab panel must start with a count heading, number in bold: "[n] pending submissions", "[n] accepted submissions" or "[n] not submitted".</td><td class="govuk-table__cell">01-browse/01-…, 02-…, 03-list-direct-producers-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-06</td><td class="govuk-table__cell">Each tab panel must offer "Download list (CSV)", including when the tab is empty.</td><td class="govuk-table__cell">01-browse/02-list-direct-producers-accepted.png; 01-browse/07-list-compliance-schemes-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-07</td><td class="govuk-table__cell">The direct producers Pending tab must show "Organisation name", "Organisation ID", "Recycling obligations", "Percentage met" and "Date submitted".</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-08</td><td class="govuk-table__cell">The direct producers Accepted tab must show the same columns as Pending. <strong>Inferred</strong>: the tab had no rows.</td><td class="govuk-table__cell">01-browse/02-list-direct-producers-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-09</td><td class="govuk-table__cell">The direct producers Not submitted tab must show "Organisation name", "Organisation ID", "Recycling obligations" and "Percentage met", with no date column.</td><td class="govuk-table__cell">01-browse/03-list-direct-producers-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-10</td><td class="govuk-table__cell">The compliance schemes Accepted tab must show "Organisation name", "Organisation ID", "Recycling obligations", "Regulation 43" and "Date submitted"; "Regulation 43" takes the place of "Percentage met".</td><td class="govuk-table__cell">01-browse/08-list-compliance-schemes-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-11</td><td class="govuk-table__cell">The compliance schemes Not submitted tab must show "Organisation name", "Organisation ID", "Recycling obligations" and "Regulation 43", with no date column.</td><td class="govuk-table__cell">01-browse/09-list-compliance-schemes-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-12</td><td class="govuk-table__cell">The compliance schemes Pending tab must show the same columns as compliance schemes Accepted. <strong>Inferred</strong>: the tab had no rows.</td><td class="govuk-table__cell">01-browse/07-list-compliance-schemes-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-13</td><td class="govuk-table__cell">Each organisation name must be a link to that organisation's details page for the relevant year.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; flow-file run function (row selector <code>main table a[href*="/certificates-of-compliance/"]</code>)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-14</td><td class="govuk-table__cell">For a submitted certificate or statement, "Recycling obligations" must show as a tag ("Not met" seen) and, for schemes, "Regulation 43" as a tag ("Compliant" seen).</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 01-browse/08-list-compliance-schemes-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-15</td><td class="govuk-table__cell">For an organisation that has not submitted, "Recycling obligations" and "Regulation 43" must show plain text "No data", and "Percentage met" shows "0%".</td><td class="govuk-table__cell">01-browse/03-list-direct-producers-not-submitted.png; 01-browse/09-list-compliance-schemes-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-16</td><td class="govuk-table__cell">"Percentage met" must show a whole-number percentage.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-17</td><td class="govuk-table__cell">The Pending and Accepted tabs must open sorted by "Date submitted", newest first.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 01-browse/08-list-compliance-schemes-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-18</td><td class="govuk-table__cell">The direct producers Not submitted tab must open sorted by "Percentage met", ascending; the compliance schemes Not submitted tab by "Recycling obligations", ascending.</td><td class="govuk-table__cell">01-browse/03-list-direct-producers-not-submitted.png; 01-browse/09-list-compliance-schemes-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-19</td><td class="govuk-table__cell">The user must be able to sort by "Recycling obligations", "Percentage met", "Date submitted" and, on the schemes Accepted tab, "Regulation 43", in either direction. "Organisation name" and "Organisation ID" are not sortable.</td><td class="govuk-table__cell">01-browse/05-list-sorted-recycling-obligations.png; 01-browse/08-list-compliance-schemes-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-20</td><td class="govuk-table__cell">The sorted column must show an arrow for its direction; other sortable columns show a double arrow.</td><td class="govuk-table__cell">01-browse/05-list-sorted-recycling-obligations.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-21</td><td class="govuk-table__cell">A chosen sort is kept when the list is next shown without a sort in the URL. <strong>Inferred</strong> from the lower list on the search screen keeping the previous screen's sort.</td><td class="govuk-table__cell">01-browse/06-list-searched.png; 01-browse/05-list-sorted-recycling-obligations.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-22</td><td class="govuk-table__cell">A list longer than 20 rows must be paged at 20 rows a page, with "Previous", "Next", the first and last page numbers and the pages either side of the current one.</td><td class="govuk-table__cell">01-browse/03-list-direct-producers-not-submitted.png; 01-browse/04-list-direct-producers-not-submitted-page-2.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-23</td><td class="govuk-table__cell">An empty Pending tab must say "No submissions waiting for review. New submissions will appear here as they arrive."</td><td class="govuk-table__cell">01-browse/07-list-compliance-schemes-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-24</td><td class="govuk-table__cell">An empty Accepted tab must say "No accepted submissions yet. Submissions you accept will be listed here."</td><td class="govuk-table__cell">01-browse/02-list-direct-producers-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-25</td><td class="govuk-table__cell">"Date submitted" must show the date only, with an ordinal day ("Dth Month YYYY").</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-26</td><td class="govuk-table__cell">The search, labelled "Search by organisation name or ID" with a "Search" button, must sit above the organisation type navigation on every tab.</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 01-browse/07-list-compliance-schemes-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-01-27</td><td class="govuk-table__cell">The list shows only organisations for the signed-in regulator's nation. <strong>Inferred</strong>: the header names one regulator and scheme rows were England ones; not tested.</td><td class="govuk-table__cell">01-browse/09-list-compliance-schemes-not-submitted.png</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- COC-02 -->
+          <section id="coc-02">
+            <h2 class="govuk-heading-l">COC-02 Search results</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Finds organisations by name or ID and shows their submission status in one table, above the usual tabs.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Everything on COC-01, with the search term kept in the input.</li>
+              <li>A results line: "623 results for "LIMITED"." with the term in bold, then a "Clear search" link.</li>
+              <li>"Showing the first 100 results. Refine your search to narrow them down."</li>
+              <li>A results table: "Organisation name" (link), "Organisation ID", "Submission status" (tag, "Not submitted" seen, grey), "Recycling obligations" ("No data" seen), "Percentage met" ("0%" seen). No headers are sortable.</li>
+              <li>100 rows with no pagination, in organisation name order.</li>
+              <li>Below the results: the organisation type navigation, the status tabs and the tab's list, unfiltered (full count, page 1 of the full list, the previous sort kept).</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Search" again with a new term.</li>
+              <li>"Clear search": removes the results. Not followed in capture.</li>
+              <li>Organisation name in a result: opens the details page. <strong>Inferred</strong>: the names are links; not followed.</li>
+              <li>Everything in the lower list works as on COC-01.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>More than 100 matches: capped at 100, with the "Showing the first 100 results" line. <code>01-browse/06-list-searched.png</code> (search term "LIMITED", Direct producers, Not submitted tab).</li>
+              <li>Not seen: fewer than 100 matches, no matches, an empty search, a search by organisation ID, a search from Compliance schemes, rows with a status other than Not submitted.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-02 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-01</td><td class="govuk-table__cell">The user must be able to search by organisation name or organisation ID. Search by ID is <strong>Inferred</strong> from the label; only a name term was captured.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-02</td><td class="govuk-table__cell">A name search must match the term anywhere in the organisation name.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-03</td><td class="govuk-table__cell">The results must say how many matched, in the form "[n] results for "[term]".", with the term in bold.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-04</td><td class="govuk-table__cell">The results must offer a "Clear search" link.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-05</td><td class="govuk-table__cell">When more than 100 organisations match, only the first 100 must be shown, with "Showing the first 100 results. Refine your search to narrow them down."</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-06</td><td class="govuk-table__cell">The results table must show "Organisation name", "Organisation ID", "Submission status", "Recycling obligations" and "Percentage met".</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-07</td><td class="govuk-table__cell">Each result must show its submission status as a tag, so results can span statuses. Statuses other than "Not submitted" are <strong>Inferred</strong>.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-08</td><td class="govuk-table__cell">The search term must stay in the search input after searching.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-02-09</td><td class="govuk-table__cell">The organisation type navigation, the status tabs and the unfiltered tab list must still show below the results.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- COC-03 -->
+          <section id="coc-03">
+            <h2 class="govuk-heading-l">COC-03 Certificate details (direct producer, submitted)</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Shows a direct producer's submitted certificate of compliance, its recycling obligations by material and its history, so the regulator can accept or cancel it.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Back to all submissions" link.</li>
+              <li>Caption "2026 certificate of compliance"; H1 the organisation name.</li>
+              <li>Inset text: "The information on this certificate was correct at the time of submission."</li>
+              <li>First summary list: "Recycling obligations" (tag, "Not met" seen), "Submission status" (tag, "Pending" seen, blue), "Submitted on" (date and time, "D Month YYYY at HH:MM").</li>
+              <li>Second summary list: "Organisation type" ("Direct producer"), "Organisation ID", "Company number" with a "View on Companies House" link, "Name on account", "Email address", "Phone number".</li>
+              <li>"Declaration": "[name] signed the declaration to verify that:" then three bullets: "they are an approved or delegated person who is eligible to submit this certificate of compliance on behalf of [organisation name]", "the information they submitted is accurate", "they understand that they may face enforcement action if they submit false or misleading information".</li>
+              <li>"Recycling obligations": "All values are in tonnes." and a table with columns "Material", "Recycling obligations to meet", "Tonnage awaiting acceptance", "Tonnage accepted", "Tonnage outstanding", "Status". Rows "Aluminium", "Glass", "Paper, board or fibre-based composite material", "Plastic", "Steel", "Wood", and a bold "Totals" row. Status tags "Not met" (red) and "No data" (grey) seen.</li>
+              <li>"Glass recycling obligation breakdown": same columns, rows "Glass remelt", "Remaining glass", "Totals".</li>
+              <li>"Current year": "No previous submissions".</li>
+              <li>Buttons: "Accept certificate" (primary) and "Cancel certificate" (secondary).</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Accept certificate": opens COC-06. The buttons are links styled as buttons (flow-file header).</li>
+              <li>"Cancel certificate": opens COC-07.</li>
+              <li>"View on Companies House": not followed in capture.</li>
+              <li>"Back to all submissions": not followed in capture.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Pending, no earlier submissions: <code>02-view/01-detail-certificate-pending.png</code>.</li>
+              <li>Not seen: Accepted (the direct producers Accepted tab had no rows, so <code>detail-certificate-accepted</code> was never captured); a certificate with history rows; obligations "Met".</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-03 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-01</td><td class="govuk-table__cell">The page must show the relevant year and document type as a caption ("2026 certificate of compliance") above the organisation name as H1.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-02</td><td class="govuk-table__cell">The page must say "The information on this certificate was correct at the time of submission."</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-03</td><td class="govuk-table__cell">The page must show the overall "Recycling obligations" status as a tag, the "Submission status" as a tag and "Submitted on" with date and time.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-04</td><td class="govuk-table__cell">The page must show "Organisation type", "Organisation ID", "Company number", "Name on account", "Email address" and "Phone number".</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-05</td><td class="govuk-table__cell">The company number must have a "View on Companies House" link.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-06</td><td class="govuk-table__cell">The page must show who signed the declaration and the three things they declared, worded as in Content shown.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-07</td><td class="govuk-table__cell">The page must show, for each of the six materials and in total, the tonnes of obligation to meet, awaiting acceptance, accepted and outstanding, and a status tag, with "All values are in tonnes."</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-08</td><td class="govuk-table__cell">The page must break glass down into "Glass remelt" and "Remaining glass", with the same columns and a total.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-09</td><td class="govuk-table__cell">The "Totals" row status must be "Not met" when any material is "Not met".</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-10</td><td class="govuk-table__cell">Under "Current year", a certificate with no earlier submissions must say "No previous submissions".</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-11</td><td class="govuk-table__cell">A Pending certificate must offer "Accept certificate" (primary) and "Cancel certificate" (secondary).</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-12</td><td class="govuk-table__cell">An Accepted certificate must offer "Cancel certificate" only. <strong>Inferred</strong> from the accepted statement (COC-04); no accepted certificate was captured.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-03-13</td><td class="govuk-table__cell">The page must link "Back to all submissions".</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- COC-04 -->
+          <section id="coc-04">
+            <h2 class="govuk-heading-l">COC-04 Statement details (compliance scheme, submitted)</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Shows a compliance scheme's submitted statement of compliance, its Regulation 43 declaration, its recycling obligations and its history, so the regulator can accept or cancel it.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Back to all submissions" link.</li>
+              <li>Caption "2026 statement of compliance"; H1 the organisation name.</li>
+              <li>Inset text: "The information on this statement was correct at the time of submission."</li>
+              <li>First summary list: "Regulation 43" (tag, "Compliant" seen, green), "Recycling obligations" (tag, "Not met" seen), "Submission status" (tag, "Accepted" seen, green), "Submitted on", "Accepted by" (a person's name), "Accepted date" (date and time).</li>
+              <li>Second summary list: "Organisation type" ("Compliance scheme"), "Organisation ID", "Company number" with "View on Companies House", "Name on account", "Email address", "Phone number".</li>
+              <li>"Regulation 43": "[organisation name] declared they have complied with all other requirements in regulation 43."</li>
+              <li>"Declaration": "[name] signed the declaration to verify that:" then "they are an approved or delegated person who is eligible to submit this statement of compliance on behalf of [organisation name]", "the information they submitted is accurate", "they understand that they may face enforcement action if they submit false or misleading information".</li>
+              <li>"Recycling obligations" and "Glass recycling obligation breakdown" tables as on COC-03. Status tags "Met" (green), "Not met" (red) and "No data" (grey) seen.</li>
+              <li>"Current year" history table: "Date actioned", "Action", "By", "Reason", and an unheaded column. Rows newest first. An "Accepted" row (green tag, reason "Not applicable") and a "Cancelled" row (yellow tag, the reason, and "View submission (opens in new tab)").</li>
+              <li>Button: "Cancel statement" (secondary). No accept button on an accepted statement.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Cancel statement": opens COC-07.</li>
+              <li>"View submission (opens in new tab)": opens the earlier, cancelled submission in a new tab. Not captured: the flow looks for a second "View submission" link and found only one.</li>
+              <li>"Accept statement" on a pending statement: not captured (no pending statements).</li>
+              <li>"View on Companies House" and "Back to all submissions": not followed in capture.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Accepted, after an earlier submission was cancelled: <code>02-view/03-detail-statement-accepted.png</code>.</li>
+              <li>Not seen: Pending (the compliance schemes Pending tab had no rows, so <code>detail-statement-pending</code> was never captured); Regulation 43 other than "Compliant"; a statement with no history.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-04 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-01</td><td class="govuk-table__cell">The page must show the caption "2026 statement of compliance" above the organisation name as H1.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-02</td><td class="govuk-table__cell">The page must say "The information on this statement was correct at the time of submission."</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-03</td><td class="govuk-table__cell">The page must show "Regulation 43" as a tag before "Recycling obligations" and "Submission status".</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-04</td><td class="govuk-table__cell">An accepted statement must show "Accepted by" (the person) and "Accepted date" (date and time).</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-05</td><td class="govuk-table__cell">The page must show the same organisation details as COC-03, with "Organisation type" "Compliance scheme".</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-06</td><td class="govuk-table__cell">The page must show the scheme's Regulation 43 declaration under a "Regulation 43" heading.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-07</td><td class="govuk-table__cell">The declaration must name the statement of compliance, not the certificate, in its first bullet.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-08</td><td class="govuk-table__cell">The page must show the recycling obligations and glass breakdown tables as on COC-03 (COC-03-07 to COC-03-09).</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-09</td><td class="govuk-table__cell">Under "Current year", the page must list every action on the statement this year, newest first, with "Date actioned" (date and time), "Action" (tag), "By" and "Reason".</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-10</td><td class="govuk-table__cell">An "Accepted" history row must show "Not applicable" as its reason.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-11</td><td class="govuk-table__cell">A "Cancelled" history row must show the cancellation reason and a "View submission (opens in new tab)" link to the cancelled submission.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-12</td><td class="govuk-table__cell">An accepted statement must offer "Cancel statement" and no accept action.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-13</td><td class="govuk-table__cell">A pending statement must offer "Accept statement" and "Cancel statement". <strong>Inferred</strong> from the flow file, which looks for both labels; no pending statement was captured.</td><td class="govuk-table__cell">Flow-file run function (labels "Accept statement", "Cancel statement")</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-04-14</td><td class="govuk-table__cell">After a cancellation, the scheme can submit again, and the new statement is accepted on the same page with the cancellation kept in its history. <strong>Inferred</strong> from the history rows; the re-submission itself was not seen.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- COC-05 -->
+          <section id="coc-05">
+            <h2 class="govuk-heading-l">COC-05 Details for an organisation that has not submitted</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Shows what is known about a direct producer or compliance scheme that has not yet submitted its certificate or statement, with live figures that change until it submits.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Back to all submissions" link.</li>
+              <li>Caption "2026 certificate of compliance" (direct producer) or "2026 statement of compliance" (compliance scheme); H1 the organisation name.</li>
+              <li>Inset text, direct producer: "This certificate is not submitted so the information will update if changed by the producer."</li>
+              <li>Inset text, compliance scheme: "This statement is not submitted so the information will update if changed by the compliance scheme."</li>
+              <li>First summary list: compliance scheme only, "Regulation 43" "No data"; then "Recycling obligations" "No data" (plain text) and "Submission status" (tag "Not submitted", grey). No "Submitted on".</li>
+              <li>Second summary list: "Organisation type", "Organisation ID", "Company number" with "View on Companies House", "Email address", "Phone number". No "Name on account".</li>
+              <li>Compliance scheme only: "Regulation 43" heading with "No data".</li>
+              <li>No "Declaration" section.</li>
+              <li>"Recycling obligations" and "Glass recycling obligation breakdown" tables as on COC-03, every value 0 and every status "No data".</li>
+              <li>"Current year": "No previous submissions".</li>
+              <li>No action buttons.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Back to all submissions" and "View on Companies House": not followed in capture.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Direct producer, not submitted: <code>02-view/02-detail-direct-producer-not-submitted.png</code>.</li>
+              <li>Compliance scheme, not submitted: <code>02-view/04-detail-compliance-scheme-not-submitted.png</code>.</li>
+              <li>Not seen: a not-submitted organisation with obligations already calculated, or with an earlier cancelled submission.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-05 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-01</td><td class="govuk-table__cell">A regulator must be able to open the details of an organisation that has not submitted.</td><td class="govuk-table__cell">02-view/02-detail-direct-producer-not-submitted.png; 02-view/04-detail-compliance-scheme-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-02</td><td class="govuk-table__cell">The page must say the information will update until submission, naming the producer or the compliance scheme, as worded in Content shown.</td><td class="govuk-table__cell">02-view/02-…; 02-view/04-…</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-03</td><td class="govuk-table__cell">The "Submission status" must be the tag "Not submitted", and there must be no "Submitted on".</td><td class="govuk-table__cell">02-view/02-detail-direct-producer-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-04</td><td class="govuk-table__cell">"Recycling obligations", and for a scheme "Regulation 43", must show plain text "No data".</td><td class="govuk-table__cell">02-view/02-…; 02-view/04-detail-compliance-scheme-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-05</td><td class="govuk-table__cell">The page must show organisation type, ID, company number with "View on Companies House", email address and phone number, but not "Name on account".</td><td class="govuk-table__cell">02-view/02-…; 02-view/04-…</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-06</td><td class="govuk-table__cell">The page must not show a declaration.</td><td class="govuk-table__cell">02-view/02-…; 02-view/04-…</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-07</td><td class="govuk-table__cell">The obligation tables must still show, with each material's status "No data" when no obligation is known.</td><td class="govuk-table__cell">02-view/02-…; 02-view/04-…</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-05-08</td><td class="govuk-table__cell">The page must offer no accept or cancel action.</td><td class="govuk-table__cell">02-view/02-…; 02-view/04-…</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- COC-06 -->
+          <section id="coc-06">
+            <h2 class="govuk-heading-l">COC-06 Accept certificate confirmation</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Asks the regulator to confirm before a certificate is accepted.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Page title "Accept certificate — [organisation name]".</li>
+              <li>"Back" link.</li>
+              <li>H1 as the question: "Are you sure you want to accept this certificate for [organisation name]?"</li>
+              <li>Radios "Yes" and "No", neither selected.</li>
+              <li>"Continue" button.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Continue" with "Yes": accepts the certificate. Not followed in capture.</li>
+              <li>"Continue" with "No": <strong>Inferred</strong> to return to COC-03. Not followed in capture.</li>
+              <li>"Back": not followed in capture.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Unanswered: <code>03-accept/01-confirm-certificate.png</code>.</li>
+              <li>Not seen: an empty submit and its error, the statement version, and the page after "Continue".</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-06 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-06-01</td><td class="govuk-table__cell">Accepting a certificate must go through a confirmation page before anything changes.</td><td class="govuk-table__cell">03-accept/01-confirm-certificate.png; flow-file header ("Accept opens an "Are you sure" page")</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-06-02</td><td class="govuk-table__cell">The confirmation must name the organisation in the question "Are you sure you want to accept this certificate for [organisation name]?"</td><td class="govuk-table__cell">03-accept/01-confirm-certificate.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-06-03</td><td class="govuk-table__cell">The user must answer "Yes" or "No" and press "Continue"; no answer is preselected.</td><td class="govuk-table__cell">03-accept/01-confirm-certificate.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-06-04</td><td class="govuk-table__cell">Accepting a statement has the same confirmation step. <strong>Inferred</strong>: the flow captures "Accept statement" the same way, but no pending statement existed.</td><td class="govuk-table__cell">Flow-file run function</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- COC-07 -->
+          <section id="coc-07">
+            <h2 class="govuk-heading-l">COC-07 Cancel reason</h2>
+
+            <h3 class="govuk-heading-m">Purpose</h3>
+            <p class="govuk-body">Asks why a certificate or statement is being cancelled, from a fixed set of reasons.</p>
+
+            <h3 class="govuk-heading-m">Content shown</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Page title "Cancel certificate — [organisation name]" or "Cancel statement — [organisation name]".</li>
+              <li>"Back" link.</li>
+              <li>H1 as the question: "Why are you cancelling [organisation name]'s certificate?" or "Why are you cancelling [organisation name]'s statement?"</li>
+              <li>Certificate radios, label then hint:
+                <ul class="govuk-list govuk-list--bullet">
+                  <li>"Not signed by correct person": "Name entered is not an approved or delegated person"</li>
+                  <li>"Recycling obligations changed": "For example, the producer resubmitted packaging data"</li>
+                  <li>"Producer can meet recycling obligations": "Certificate submitted as not met with time to acquire PRNs or PERNs"</li>
+                  <li>"Producer requested to cancel": "For example, to update information and resubmit"</li>
+                </ul>
+              </li>
+              <li>Statement radios, label then hint:
+                <ul class="govuk-list govuk-list--bullet">
+                  <li>"Not signed by correct person": "Name entered is not an approved or delegated person"</li>
+                  <li>"Recycling obligations changed": "For example, the compliance scheme resubmitted packaging data"</li>
+                  <li>"Compliance scheme can meet recycling obligations": "Statement submitted with time to acquire PRNs or PERNs"</li>
+                  <li>"Compliance scheme requested to cancel": "For example, to update information and resubmit"</li>
+                </ul>
+              </li>
+              <li>"Continue" button. No free-text field and no "Other" option on this page.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Actions</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Continue": not followed in capture. The next step is unverified, so the page was never submitted, not even empty (flow-file run function).</li>
+              <li>"Back": not followed in capture.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">States</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>Certificate, unanswered: <code>04-cancel/01-reason-certificate.png</code> (from a pending certificate).</li>
+              <li>Statement, unanswered: <code>04-cancel/02-reason-statement.png</code> (from an accepted statement).</li>
+              <li>Not seen: validation errors, and anything after "Continue".</li>
+            </ul>
+
+            <h3 class="govuk-heading-m">Requirements</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">COC-07 requirements</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-07-01</td><td class="govuk-table__cell">A regulator must be able to start cancelling a pending certificate.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png; 04-cancel/01-reason-certificate.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-07-02</td><td class="govuk-table__cell">A regulator must be able to start cancelling an accepted statement.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png; 04-cancel/02-reason-statement.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-07-03</td><td class="govuk-table__cell">The cancel journey must ask for one reason, named in the H1 question with the organisation's name and the document type.</td><td class="govuk-table__cell">04-cancel/01-…; 04-cancel/02-…</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-07-04</td><td class="govuk-table__cell">The certificate reasons must be the four listed in Content shown, each with its hint, worded for a producer.</td><td class="govuk-table__cell">04-cancel/01-reason-certificate.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-07-05</td><td class="govuk-table__cell">The statement reasons must be the four listed in Content shown, each with its hint, worded for a compliance scheme.</td><td class="govuk-table__cell">04-cancel/02-reason-statement.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">COC-07-06</td><td class="govuk-table__cell">The reason chosen must appear as the "Reason" of the "Cancelled" row in the details page's history. <strong>Inferred</strong>: the one cancelled row seen shows free text rather than one of the four labels, so a later step may ask for more detail.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="known-issues">
+            <h2 class="govuk-heading-l">Known issues in the current service</h2>
+            <p class="govuk-body">Things seen in the capture that a new design should not copy.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Known issues</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Issue</th>
+                  <th scope="col" class="govuk-table__header">Source</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A material with an obligation of 0 shows "Met" on one row and "No data" on another in the same statement (Aluminium "Met", Wood "No data", both 0 throughout).</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Not-submitted rows show "Percentage met" as "0%" next to "No data" for recycling obligations, so a percentage is shown when there is nothing to measure it against.</td><td class="govuk-table__cell">01-browse/03-list-direct-producers-not-submitted.png; 01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The count heading does not change for one: "1 accepted submissions".</td><td class="govuk-table__cell">01-browse/08-list-compliance-schemes-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Dates use two formats: the list uses an ordinal day ("Dth Month YYYY"), the details page "D Month YYYY at HH:MM".</td><td class="govuk-table__cell">01-browse/01-list-direct-producers-pending.png; 02-view/01-detail-certificate-pending.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Tonnages above 999 have no thousands separator.</td><td class="govuk-table__cell">02-view/01-detail-certificate-pending.png; 02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search shows at most 100 results with no paging and no sorting, and the full unfiltered list still renders below, so the page becomes very long.</td><td class="govuk-table__cell">01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A sort chosen earlier carries over to a later visit without being asked for. <strong>Inferred</strong> from the lower list on the search screen.</td><td class="govuk-table__cell">01-browse/05-list-sorted-recycling-obligations.png; 01-browse/06-list-searched.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The organisation name in the list row and the H1 of its details page can differ for the same organisation ID.</td><td class="govuk-table__cell">01-browse/09-list-compliance-schemes-not-submitted.png (first row); 02-view/04-detail-compliance-scheme-not-submitted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The history table's link column has no header.</td><td class="govuk-table__cell">02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">There is no list of cancelled certificates or statements; a cancellation is only visible in one organisation's history.</td><td class="govuk-table__cell">01-browse/01-…, 08-list-compliance-schemes-accepted.png; 02-view/03-detail-statement-accepted.png</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Accept and Cancel are links styled as buttons, so they are found as links, not buttons.</td><td class="govuk-table__cell">Flow-file header ("Accept/Cancel are &lt;a role=button&gt;")</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="not-captured">
+            <h2 class="govuk-heading-l">Not captured</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Steps and states not captured, and why</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">What</th>
+                  <th scope="col" class="govuk-table__header">Why</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Direct producers Accepted tab with rows, and an accepted certificate's details page</td><td class="govuk-table__cell">The tab had no rows on CDP dev (01-browse/02-list-direct-producers-accepted.png).</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Compliance schemes Pending tab with rows, a pending statement's details page, and the accept statement confirmation</td><td class="govuk-table__cell">The tab had no rows on CDP dev (01-browse/07-list-compliance-schemes-pending.png).</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The earlier submission opened by "View submission (opens in new tab)"</td><td class="govuk-table__cell">The flow opens the second "View submission" link on the history; only one existed.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The page after "Continue" on COC-06, including what "No" does</td><td class="govuk-table__cell">The confirmation is never answered (flow-file header).</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The page after "Continue" on COC-07, and whether cancelling has its own confirmation or a free-text reason step</td><td class="govuk-table__cell">The step after the reason is unverified, so it is never submitted (flow-file header).</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Validation errors on COC-06 and COC-07</td><td class="govuk-table__cell">Empty submits are not made on a page one step from changing data (flow-file header, "Empty submits").</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">"Download list (CSV)" and the file's contents</td><td class="govuk-table__cell">Downloads are not included by design (flow-file header).</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search with no matches, an empty search, search by organisation ID, and search on Compliance schemes</td><td class="govuk-table__cell">Only one search, by name on direct producers, was captured.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Sorting by "Percentage met", "Date submitted" or "Regulation 43" by hand, and the last page of a list</td><td class="govuk-table__cell">Only one sort and pages 1 and 2 were captured.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Where "Back" on the list, and "Back to all submissions", lead</td><td class="govuk-table__cell">Not followed; the capture opened pages by URL.</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Other relevant years, and the Cymraeg version</td><td class="govuk-table__cell">No year switch was seen on the page; language was captured only for home.</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
