@@ -10,7 +10,9 @@
 // design exploration or comes in a future release. Every
 // pair has a "Copy to Mural" button for its two screens, and the whole page one
 // for every pair: one area with a row per pair (title and both screenshots;
-// the flags stay on the page).
+// the flags stay on the page). An optional `coverage` list adds tables after
+// "What we found": each row a need, pain point or feature, its v3 main status
+// and its Option 2.1 flag, gaps first.
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -63,8 +65,47 @@ function check () {
       })
     })
   })
+  ;(model.coverage || []).forEach(function (c) {
+    ;(c.rows || []).forEach(function (r) {
+      if (!FLAG[r.type]) problems.push(c.id + '/' + r.id + ': unknown flag type ' + r.type)
+    })
+  })
   return problems
 }
+
+var FLAG_ORDER = ['missing', 'change', 'question', 'explore', 'future', 'meets']
+var V3 = { yes: 'Yes', partly: 'Partly', no: 'No' }
+
+// One coverage table: what is checked, v3 main (when the rows say), the
+// Option 2.1 flag and the finding with its source. Gaps first.
+function coverageSection (c) {
+  var rows = (c.rows || []).slice().sort(function (a, b) { return FLAG_ORDER.indexOf(a.type) - FLAG_ORDER.indexOf(b.type) })
+  var hasV3 = rows.some(function (r) { return r.v3 })
+  var counts = FLAG_ORDER.filter(function (k) { return rows.some(function (r) { return r.type === k }) }).map(function (k) {
+    return rows.filter(function (r) { return r.type === k }).length + ' ' + FLAG[k].label.toLowerCase()
+  }).join(', ')
+  var na = c.notApplicable || []
+  return '<section id="' + esc(c.id) + '">' +
+    '<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
+    '<h2 class="govuk-heading-l">' + esc(c.title) + '</h2>' +
+    (c.note ? '<p class="govuk-body">' + esc(c.note) + '</p>' : '') +
+    '<p class="govuk-body">' + rows.length + ' checked: ' + esc(counts) + '.</p>' +
+    '<div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table sbs-flags sbs-cov">' +
+    '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(c.title) + '</caption>' +
+    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">' + esc(c.itemHeader || 'Need') + '</th>' +
+    (hasV3 ? '<th scope="col" class="govuk-table__header">v3 main</th>' : '') +
+    '<th scope="col" class="govuk-table__header">Option 2.1</th><th scope="col" class="govuk-table__header">Finding</th></tr></thead>' +
+    '<tbody class="govuk-table__body">' + rows.map(function (r) {
+      return '<tr class="govuk-table__row"><td class="govuk-table__cell sbs-need">' + (r.id ? '<strong>' + esc(r.id) + '</strong> ' : '') + esc(r.text) + '</td>' +
+        (hasV3 ? '<td class="govuk-table__cell">' + esc(V3[r.v3] || '') + '</td>' : '') +
+        '<td class="govuk-table__cell"><strong class="govuk-tag ' + FLAG[r.type].tag + '">' + FLAG[r.type].label + '</strong></td>' +
+        '<td class="govuk-table__cell">' + esc(r.finding) + '<span class="src">' + esc(r.source || '') + (r.sourceKind === 'inferred' ? ' (inferred)' : '') + '</span></td></tr>'
+    }).join('') + '</tbody></table></div>' +
+    (na.length ? '<details class="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">Not applicable to this journey (' + na.length + ')</span></summary><div class="govuk-details__text"><ul class="govuk-list">' +
+      na.map(function (n) { return '<li><strong>' + esc(n.id) + '</strong>: ' + esc(n.why) + '</li>' }).join('') + '</ul></div></details>' : '') +
+    '</section>'
+}
+var coverageHtml = (model.coverage || []).map(coverageSection).join('\n')
 
 // One compact table of flags: tag, what we found, where it came from.
 function flagTable (flags, caption) {
@@ -114,6 +155,7 @@ var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future
 }, [])
 
 var navItems = [['how', 'Summary'], ['summary', 'What we found']]
+  .concat((model.coverage || []).map(function (c) { return [c.id, c.title] }))
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
 
@@ -168,6 +210,8 @@ var html = `<!DOCTYPE html>
     .sbs-flags .govuk-table__header { background: #f3f2f1; padding: 10px; }
     .sbs-flags .govuk-table__cell { padding: 10px; vertical-align: top; }
     .sbs-flags .govuk-table__cell:first-child { white-space: nowrap; width: 1%; }
+    .sbs-cov .sbs-need { width: 35%; }
+    .sbs-cov .govuk-table__cell:first-child { white-space: normal; }
     .sbs-flags .sbs-src { width: 30%; font-size: 14px; color: #505a5f; overflow-wrap: anywhere; }
     main section + section { margin-top: 60px; }
     main section > h2 { margin-bottom: 20px; }
@@ -200,7 +244,7 @@ ${navItems}
           </nav>
         </div>
         <div class="govuk-grid-column-three-quarters">
-          <span class="govuk-caption-l">Option 2.1 and the current service</span>
+          <span class="govuk-caption-l">${esc(model.caption || 'Option 2.1 and the current service')}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
           <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in the current service.</p>
           <section id="how">
@@ -212,6 +256,7 @@ ${navItems}
             <h2 class="govuk-heading-l">What we found</h2>
             ${flagTable(summaryFlags, 'What we found')}
           </section>
+${coverageHtml}
 ${sectionsHtml}
         </div>
       </div>

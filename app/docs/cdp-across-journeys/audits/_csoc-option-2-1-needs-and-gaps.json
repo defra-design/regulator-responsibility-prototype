@@ -1,0 +1,1241 @@
+{
+  "slug": "csoc-option-2-1-needs-and-gaps",
+  "title": "CSoC in Option 2.1: needs and gaps",
+  "description": "Certificates and statements of compliance (CSoC) with allocation in Option 2.1, checked against the current service screen by screen, against v3 main, and against the regulator user needs and pain points that apply, with what is met and what is missing.",
+  "heading": "CSoC in Option 2.1: needs and gaps",
+  "intro": [
+    "The main job of this page is to compare what the current service does with what Option 2.1 does, and find any gaps in the new design. Each pair puts a current-service screen (left) beside the Option 2.1 screen that does the same job (right), for both Option 2.1 personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
+    "The goal of this page is to make sure no functionality is lost, and the needs that apply are met, as CSoC moves from Azure to CDP. It checks Option 2.1 three ways: against the regulator user needs and pain points that apply to CSoC, against v3 main (the prototype’s CSoC design until now), and against the current service screen by screen. Flags say what is met, missing, needs changing or still open.",
+    "Flags say whether Option 2.1 meets a need the current service meets today (meets), cannot do something the current service does (missing), does it in a way that needs changing (change), has a gap the team will explore first (design exploration), or comes only with the team lead and caseworker roles (future release). Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
+  ],
+  "summary": {
+    "meets": [
+      {
+        "type": "meets",
+        "text": "The admin user can share out work from the list: tick rows, Assign, set how many each person gets, check and confirm. The current service has no way to share out work.",
+        "source": "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html, section 3; user needs CWM-04 and CWM-07 in app/docs/caseworking/research/_user-needs.json",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "The work tabs open oldest first, so the oldest certificates are assigned and worked first. The current service opens newest first.",
+        "source": "User need CWM-13 in app/docs/caseworking/research/_user-needs.json; team decision 3 November 2026 (all v4 work tabs oldest first)",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "meets",
+        "text": "The details page is the same for both personas and keeps the current service’s certificate and obligations, with Accept certificate and Cancel certificate. It adds the last 3 compliance years.",
+        "source": "Prototype: /v4/certificates-of-compliance/admin-user/certificate-details and basic-user/certificate-details, 4 November 2026; ~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/02-view/01-detail-certificate-pending.png; user needs CWM-05 and CWM-25",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "meets",
+        "text": "Completed lists cancelled certificates as well as accepted ones, with who decided each. The current service lists accepted certificates only.",
+        "source": "~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/01-browse (tabs Pending, Accepted, Not submitted); csoc-allocation-build-guide.html section 1",
+        "sourceKind": "grounded"
+      }
+    ],
+    "missing": [
+      {
+        "type": "missing",
+        "text": "There is no Not submitted tab. The current service lists every producer yet to submit (2,095 direct producers on CDP dev); Option 2.1’s admin tabs hold only submitted work.",
+        "source": "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html, section 1 (\"Do not show Not submitted as a tab\"); ~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/01-browse/03-list-direct-producers-not-submitted.png",
+        "sourceKind": "grounded"
+      },
+      {
+        "type": "missing",
+        "text": "The admin user's list and search drop Recycling obligations, Percentage met and, for schemes, Regulation 43, so non-compliance cannot be spotted from the list. They stay on the details page.",
+        "source": "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html, section 2 (they are for reviewing, not allocating, and the APIs cannot supply them yet)",
+        "sourceKind": "grounded"
+      },
+      {
+        "text": "By default the details page shows no history for the year. v3 main’s Current year section is hidden, and Submission history, which replaces it, is behind a flag that is off. Seeing who worked on a certificate last (CWM-03) and the audit trail (CWM-24) depend on it.",
+        "source": "app/views/v4/includes/detail-body.njk (showActivity, a21-previous-submissions); app/views/v3/includes/detail-body.njk (Current year)",
+        "sourceKind": "grounded"
+      },
+      {
+        "text": "Neither v3 main nor Option 2.1 has notifications of new work, priority, area teams, workload by area or automatic allocation by location (CWM-01, CWM-06, CWM-09, CWM-11, CWM-14, CWM-18). None is in the agreed requirements CA-01 to CA-14.",
+        "source": "User needs log; requirements log CA-01 to CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation)",
+        "sourceKind": "grounded"
+      }
+    ],
+    "future": [
+      {
+        "type": "future",
+        "text": "A basic user sees only their own work, as To action and Completed. In the first release the admin user is the only role delivered.",
+        "source": "app/views/v4/VERSION.md (Option 2.1 card splits the first release from the future iteration, 3 November 2026); user needs CWM-21 and CWM-23",
+        "sourceKind": "team-decision"
+      }
+    ],
+    "explore": [
+      {
+        "type": "explore",
+        "text": "A design option, behind a feature flag (12 November 2026), splits Completed into Accepted and Cancelled tabs, with the date, who cancelled and why, and merges Assigned to me and Assigned to team into one Assigned tab so the tabs fit on one line. The outcome tabs analysis (13 November 2026) recommends one tab pattern on every list instead. By default Completed no longer shows the cancellation date, reason or re-submission status (11 November 2026); the report and details page carry them.",
+        "source": "Change record /changes/v4-cancelled-tab-design-option; /docs/cdp-across-journeys/design-options/outcome-tabs-analysis",
+        "sourceKind": "grounded"
+      }
+    ],
+    "question": [
+      {
+        "type": "question",
+        "text": "Where, and how, are assignments and unassignments recorded? CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
+        "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "type": "question",
+        "text": "Should the details page say who the certificate is assigned to? Today the page does not say, so the admin user has to go back to the list to find out. One option is an Assigned to row in the summary list, giving the name or Unassigned. An open question for allocation as a whole (ALC-Q06).",
+        "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026",
+        "sourceKind": "team-decision"
+      },
+      {
+        "text": "Download report (Excel) links to v3 main’s export, which covers every UK nation and has no Assigned to column, so its counts will not match Option 2.1’s own-nation tabs. Should the CDP report be scoped to the regulator’s nation and say who holds each certificate?",
+        "source": "app/views/v4/certificates-of-compliance/includes/report-download.njk; app/routes/v3/main-coc.js buildAllExport (filters by producer type only)",
+        "sourceKind": "grounded"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "list",
+      "title": "Certificates list, admin user",
+      "note": "The current service tabs the list by submission status. In Option 2.1 the admin user’s list tabs by who holds the work.",
+      "pairs": [
+        {
+          "id": "list-unassigned",
+          "title": "Opening tab, direct producers",
+          "note": "The current service opens on Pending, newest first, with Recycling obligations, Percentage met and a Download list (CSV) link. Option 2.1 opens on Unassigned, oldest first. Each row has a tick box, and Submission status replaces the obligation columns. Assign and Assign to me sit above the table.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-pending.png",
+            "alt": "The current service’s View certificates and statements of compliance page, captioned 2026 relevant year, signed in as Emily Baker. A search by organisation name or ID, Direct producers and Compliance schemes sub-navigation, then three tabs: Pending (1), Accepted (0) and Not submitted (2095). Pending shows 1 pending submissions, a Download list (CSV) link and a table with columns for organisation name, organisation ID, recycling obligations, percentage met and date submitted: PULE HILL LODGE LUXURY KENNELS LTD, 166360, Not met, 0%, 15th September 2026.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-unassigned.png",
+            "alt": "Option 2.1's View certificates and statements of compliance page for the admin user, Rachel Adams, with the same caption, search and sub-navigation, and a Download report (Excel) button above the tabs. Four tabs: Unassigned (244), Assigned to me (5), Assigned to team (60) and Completed (56). Unassigned shows 244 unassigned submissions with green Assign and grey Assign to me buttons above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status, oldest first from 15 December 2026, every row Pending, then pagination.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Unassigned shows the work nobody holds yet, so the admin user can share it out from the list.",
+              "source": "csoc-allocation-build-guide.html sections 1 and 3; user needs CWM-04, CWM-07 and CWM-16",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "Recycling obligations and Percentage met are not on the admin user's list. They stay on the details page.",
+              "source": "csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "One Download report (Excel) button above the tabs replaces each tab’s Download list (CSV) link.",
+              "source": "csoc-allocation-build-guide.html, Changes required (\"A Download list (CSV) link in each tab: Removed\")",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-assigned-to-me",
+          "title": "Assigned to me tab",
+          "note": "The current service has no assignment. Option 2.1 gives the admin user their own pending work, with Unassign.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-assigned-to-me.png",
+            "alt": "The same page on the Assigned to me tab, showing 5 assigned to you with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user sees what is assigned to them in one place.",
+              "source": "User needs CWM-20 and CWM-21; csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-assigned-to-team",
+          "title": "Assigned to team tab",
+          "note": "The current service has no assignment. Option 2.1 lists every pending certificate someone holds, with who holds it.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-assigned-to-team.png",
+            "alt": "The same page on the Assigned to team tab, showing 60 submissions assigned to the team with a grey Unassign button above a table with a tick box per row and columns for organisation name, organisation ID, date submitted, submission status and assigned to, which names the person who holds each one.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user sees which certificates are assigned, and to whom, and can unassign without a reason.",
+              "source": "User needs CWM-08 and CWM-16; csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-completed",
+          "title": "Completed tab against Accepted",
+          "note": "The current service lists accepted certificates only. Option 2.1’s Completed holds accepted and cancelled ones, with a tag and who decided each one.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-accepted.png",
+            "alt": "The current service’s list on the Accepted tab: 0 accepted submissions, a Download list (CSV) link and the line No accepted submissions yet. Submissions you accept will be listed here.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-completed.png",
+            "alt": "Option 2.1's list on the Completed tab, showing 56 completed submissions and the line These are completed submissions for the 2026 relevant year. The table has no tick boxes or buttons, and columns for organisation name, organisation ID, date submitted, submission status as a teal Accepted or yellow Cancelled tag, and assigned to.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Completed shows who decided each certificate, in an Actioned by column (11 November 2026).",
+              "source": "User need CWM-23; csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "Cancelled certificates are listed too, with a Cancelled tag. The current service has no list of cancelled certificates.",
+              "source": "~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/01-browse (tabs Pending, Accepted, Not submitted); csoc-allocation-build-guide.html section 1",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "A design option, behind a feature flag (12 November 2026), splits Completed into Accepted and Cancelled tabs, with the date, who cancelled and why, and merges Assigned to me and Assigned to team into one Assigned tab so the tabs fit on one line. The outcome tabs analysis (13 November 2026) recommends one tab pattern on every list instead. By default Completed no longer shows the cancellation date, reason or re-submission status (11 November 2026); the report and details page carry them.",
+              "source": "Change record /changes/v4-cancelled-tab-design-option; /docs/cdp-across-journeys/design-options/outcome-tabs-analysis",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-not-submitted",
+          "title": "Not submitted tab",
+          "note": "The current service lists every producer yet to submit, with No data for obligations. Option 2.1 has no tab for them.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-not-submitted.png",
+            "alt": "The current service’s list on the Not submitted tab: 2095 not submitted, a Download list (CSV) link and a table with columns for organisation name, organisation ID, recycling obligations and percentage met, every row No data and 0%, sorted by percentage met and paged over 105 pages.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": null,
+          "flags": [
+            {
+              "type": "missing",
+              "text": "There is no Not submitted tab, so the admin user cannot see from the list who has yet to submit.",
+              "source": "csoc-allocation-build-guide.html section 1 (\"Do not show Not submitted as a tab\"); ~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/01-browse/03-list-direct-producers-not-submitted.png",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "list-schemes",
+          "title": "Compliance schemes",
+          "note": "The current service has no pending schemes on CDP dev. Option 2.1 shows schemes with the same core columns as direct producers.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-schemes.png",
+            "alt": "The current service’s list on Compliance schemes: tabs Pending (0), Accepted (1) and Not submitted (2125). Pending shows 0 pending submissions, a Download list (CSV) link and the line No submissions waiting for review. New submissions will appear here as they arrive.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--list-schemes.png",
+            "alt": "Option 2.1's list on Compliance schemes for the admin user. Tabs: Unassigned (4), Assigned to me (0), Assigned to team (9) and Completed (7). Unassigned shows 4 unassigned submissions with Assign and Assign to me above a table with a tick box per row and columns for organisation name, organisation ID, date submitted and submission status.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=unassigned&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "missing",
+              "text": "Regulation 43 and Recycling obligations are not on the admin user's scheme list.",
+              "source": "csoc-allocation-build-guide.html section 2; commit 1ed3add0, 2 November 2026",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assign",
+      "title": "Bulk assign, admin user",
+      "note": "The current service has no way to share out work. Option 2.1 does it in two steps from the rows ticked on Unassigned.",
+      "pairs": [
+        {
+          "id": "assign-numbers",
+          "title": "Set how many each person gets",
+          "note": "Three rows ticked on Unassigned, then Assign.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--bulk-assign-numbers.png",
+            "alt": "Option 2.1's Assign pending submissions page, saying 3 of 3 left to assign. A table lists each team member with their workload and a To assign box set to 0: Sarah Sheridan 17, James Cooper 7, Priya Patel 7 and seven more, then Rachel Adams (you) 7. A green Continue button.",
+            "url": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The admin user assigns several certificates at once, seeing each person's current workload.",
+              "source": "User needs CWM-07 and CWM-17; csoc-allocation-build-guide.html section 3",
+              "sourceKind": "grounded"
+            }
+          ]
+        },
+        {
+          "id": "assign-check",
+          "title": "Check and confirm",
+          "note": "Sarah Sheridan gets two and James Cooper gets one.",
+          "current": null,
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--bulk-assign-check.png",
+            "alt": "Option 2.1's Review what you are assigning page. A Proposed bulk assignment table lists Sarah Sheridan being assigned 2 and James Cooper 1, each with a Change link, and a green Confirm button.",
+            "url": "/v4/certificates-of-compliance/distribute-review",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The split is checked before it is confirmed, with a Change link back to the numbers.",
+              "source": "csoc-allocation-build-guide.html section 3",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Search, admin user",
+      "note": "Both show results under the search box. Option 2.1 swaps the obligation columns for Date submitted and Assigned to.",
+      "pairs": [
+        {
+          "id": "search-name",
+          "title": "Search by organisation name",
+          "note": "The current service is searched for LIMITED, Option 2.1 for Ace. Both are cropped to the top of the results.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--search.png",
+            "alt": "The current service’s list with LIMITED in the search box: 623 results for LIMITED with a Clear search link and the line Showing the first 100 results. Refine your search to narrow them down. The results table has columns for organisation name, organisation ID, submission status, recycling obligations and percentage met. Every row shown is Not submitted, No data and 0%.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--search.png",
+            "alt": "Option 2.1's list with Ace in the search box and 2 results for Ace with a Clear search link. The results table has columns for organisation name, organisation ID, submission status, date submitted and assigned to: NP Aerospace Limited, Pending, Unassigned, and Ace Casual Ltd, Pending, Sarah Sheridan, both 20 December 2026. The tabs follow below.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=Ace&view=first-release&persona=admin-user",
+            "persona": "Admin user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "Search results say who holds each certificate, with no assign or unassign actions.",
+              "source": "csoc-allocation-build-guide.html section 2; user need CWM-16",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "missing",
+              "text": "Recycling obligations and Percentage met are not in the admin user's search results.",
+              "source": "csoc-allocation-build-guide.html section 2",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-list",
+      "title": "Certificates list, basic user",
+      "note": "A basic user sees only their own work. Future release: the first release delivers the admin user only.",
+      "pairs": [
+        {
+          "id": "basic-to-action",
+          "title": "To action tab",
+          "note": "The current service shows everyone every certificate. Option 2.1 shows the basic user only what is assigned to them, with the obligation columns kept and no allocation controls.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-pending.png",
+            "alt": "The current service’s list on the Pending tab, which shows every pending certificate to everyone: here 1 pending submission.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--basic--list-to-action.png",
+            "alt": "Option 2.1's list for the basic user, Sarah Sheridan, with two tabs: To action (10) and Completed (5). To action shows 10 submissions to action with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted and submission status. No tick boxes or buttons.",
+            "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&persona=basic-user",
+            "persona": "Basic user"
+          },
+          "flags": [
+            {
+              "type": "future",
+              "text": "A basic user sees only their own work, as To action and Completed.",
+              "source": "csoc-allocation-build-guide.html section 4; user needs CWM-21 and CWM-23; app/views/v4/VERSION.md (first release is the admin user only)",
+              "sourceKind": "team-decision"
+            }
+          ]
+        },
+        {
+          "id": "basic-completed",
+          "title": "Completed tab",
+          "note": "What the basic user decided, with who decided it.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--list-accepted.png",
+            "alt": "The current service’s list on the Accepted tab, with 0 accepted submissions.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--basic--list-completed.png",
+            "alt": "Option 2.1's list for the basic user on the Completed tab, showing 5 completed submissions with columns for organisation name, organisation ID, recycling obligations, percentage met, date submitted, submission status and assigned to.",
+            "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&persona=basic-user#completed",
+            "persona": "Basic user"
+          },
+          "flags": [
+            {
+              "type": "future",
+              "text": "A basic user's Completed holds what they decided, not what is assigned to them.",
+              "source": "csoc-allocation-build-guide.html section 4",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "Certificate details",
+      "note": "The same page for both personas.",
+      "pairs": [
+        {
+          "id": "details-pending",
+          "title": "Pending certificate",
+          "note": "Different organisations. Option 2.1 keeps the current service’s certificate and obligations, drops the Current year section, and adds Previous years, with Submission history behind a feature flag that is off by default. Nothing says who it is assigned to.",
+          "current": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/current-service--details-pending.png",
+            "alt": "The current service’s 2026 certificate of compliance for PULE HILL LODGE LUXURY KENNELS LTD: recycling obligations Not met, submission status Pending, submitted on 15 September 2026 at 14:59, organisation and contact details, the declaration, a recycling obligations table by material in tonnes with plastic, steel, glass and paper not met, a glass breakdown, a Current year section saying No previous submissions, and Accept certificate and Cancel certificate buttons.",
+            "label": "CDP dev, 28 September 2026"
+          },
+          "proposed": {
+            "src": "/public/images/docs/csoc-option-2-1-needs-and-gaps/option-2-1--admin--details-pending.png",
+            "alt": "Option 2.1’s certificate for Adare SEC Limited, viewed by the admin user, with the same certificate details, declaration and obligations tables. There is no Current year section; a Previous years table lists 2025, 2024 and 2023. Below it, a Submission history section with an Add a note box, an Add note button and No data, then Accept certificate and Cancel certificate buttons.",
+            "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900128&persona=admin-user",
+            "persona": "Admin and basic user"
+          },
+          "flags": [
+            {
+              "type": "meets",
+              "text": "The details page keeps the certificate and obligations figures the current service shows, including the obligations the admin user’s list drops.",
+              "source": "Prototype: /v4/certificates-of-compliance/admin-user/certificate-details, 4 November 2026; ~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/02-view/01-detail-certificate-pending.png",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "meets",
+              "text": "A Previous years table shows the last 3 compliance years. The current service shows only the current year.",
+              "source": "Prototype: /v4/certificates-of-compliance/admin-user/certificate-details; ~/Desktop/rwd-dev9-screens/08-certificates-of-compliance/02-view/01-detail-certificate-pending.png",
+              "sourceKind": "grounded"
+            },
+            {
+              "type": "explore",
+              "text": "Submission history, the notes and decisions with who took them, is behind a feature flag and off by default since 13 November 2026.",
+              "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md",
+              "sourceKind": "grounded"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "user-needs",
+      "title": "User needs",
+      "itemHeader": "User need",
+      "note": "Each regulator user need that applies to viewing, allocating or deciding CSoC, from the user needs log (/docs/caseworking/research/regulator-user-needs), set against v3 main and Option 2.1. The need is quoted from the log’s \"I need...\" column.",
+      "rows": [
+        {
+          "id": "CWM-01",
+          "text": "I need to be notified about new work coming in",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "Unassigned lists the new work, as v3's Pending tab does. Neither version tells the regulator when new work arrives, and the v4 regulator index shows no counts.",
+          "source": "app/lib/v4/allocation-workflows.js:124 (Unassigned tab); app/views/v4/regulator-index.njk:49-50; app/routes/v3/main-coc.js:321-325",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-02",
+          "text": "I need to search for a producer or compliance scheme",
+          "v3": "yes",
+          "type": "change",
+          "finding": "Search finds certificates and adds an Assigned to column. Results have no Assign action, so to assign a certificate it has found, the admin user has to find it again on Unassigned.",
+          "source": "app/views/v4/certificates-of-compliance/admin-user/certificates.njk:24-25 (searchShowAssignedTo); csoc-allocation-build-guide.html section 2 ('with no assign or unassign actions')",
+          "sourceKind": "inferred"
+        },
+        {
+          "id": "CWM-03",
+          "text": "I need to see who worked on a producer last",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "Both name who accepted or cancelled the certificate (Accepted by / Cancelled by). By default v4 drops v3's Current year table, which lists who did each action in the year. The Submission history timeline is behind a flag that is off. Previous years has no name column in either version.",
+          "source": "app/views/v4/includes/detail-status-block.njk:107-134; app/views/v4/includes/detail-body.njk:182,201-209; app/views/v3/includes/detail-body.njk:159-162; app/views/v4/macros/coc-previous-years/template.njk:79-88",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-04",
+          "text": "I need to asign submissions to myself or others",
+          "v3": "no",
+          "type": "meets",
+          "finding": "The admin user can Assign to me, or Assign to others, from Unassigned. v3 main has no allocation. Basic users never self-assign; that is by design.",
+          "source": "app/lib/v4/allocation-layer.js register(); requirements log CA-06, CA-07; csoc-allocation-build-guide.html section 3",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-05",
+          "text": "I need to easily view the details of a submission",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "The details page keeps v3's certificate, status, declaration and obligations. The admin list drops the obligation columns because they are for reviewing, not allocating (team decision). The page does not say who holds the certificate (ALC-Q06).",
+          "source": "app/views/v4/includes/detail-body.njk; csoc-allocation-build-guide.html section 2; requirements log CA-02, ALC-Q06",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-06",
+          "text": "I need to assign submissions to an area team",
+          "v3": "no",
+          "type": "missing",
+          "finding": "Neither version has area teams. Work goes to people only, within the regulator's own nation. Area teams are not in the agreed CA-01 to CA-14.",
+          "source": "app/lib/v4/allocation-layer.js; requirements log allocation table CA-01 to CA-14",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-07",
+          "text": "I need to assign a number of submissions at once across my team",
+          "v3": "no",
+          "type": "meets",
+          "finding": "The admin user ticks rows, sets how many each person gets, then checks and confirms. Select all covers every page.",
+          "source": "app/views/v4/includes/allocation/distribute-settings.njk, distribute-review.njk; requirements log CA-08, CA-09",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-08",
+          "text": "I need to unassign submissions from caseworkers and myself",
+          "v3": "no",
+          "type": "meets",
+          "finding": "Unassign on Assigned to me and on Assigned to team sends rows back to Unassigned, without asking for a reason.",
+          "source": "app/lib/v4/allocation-workflows.js:125-128; app/routes/v4/certificates-of-compliance.js:2782; requirements log CA-10, CA-11",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-09",
+          "text": "I need producers to be allocated based on their location",
+          "v3": "no",
+          "type": "missing",
+          "finding": "Each regulator's pool holds only producers in its own nation. Nothing allocates automatically, so the admin user still assigns every certificate by hand.",
+          "source": "app/routes/v4/certificates-of-compliance.js:689-691 (inRegulatorPool); app/lib/v4/regulator-nation.js; app/views/v4/VERSION.md",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-10",
+          "text": "I need to be able to assign and unassign work",
+          "v3": "no",
+          "type": "meets",
+          "finding": "The admin user can Assign to me and Unassign. For the basic user, no self-assign is by design and is not a gap.",
+          "source": "app/lib/v4/allocation-workflows.js:124-128; requirements log CA-06, CA-10",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-11",
+          "text": "I need to prioritise submissions",
+          "v3": "no",
+          "type": "missing",
+          "finding": "Neither version has a way to mark a certificate as a priority. v4 orders work by date only.",
+          "source": "app/lib/v4/allocation-workflows.js:124-130",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-12",
+          "text": "I need to order work by different variables",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "The tables are MoJ sortable tables in both versions. On v4's Assigned to team, the Assigned to column can be sorted too.",
+          "source": "app/views/v4/includes/allocation/_table-cells.njk:110; app/views/v3/macros/coc-submissions-tabs/template.njk; requirements log CA-04",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-13",
+          "text": "I need to see the oldest submissions first",
+          "v3": "no",
+          "type": "meets",
+          "finding": "Every v4 work tab opens oldest first, and Completed opens newest first. v3 main opens Pending and Accepted newest first.",
+          "source": "app/routes/v4/certificates-of-compliance.js:944-947; app/lib/v4/allocation-workflows.js:124-130; app/routes/v3/main-coc.js:321-325 (byNewestThenName); team decision 3 Nov 2026",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "CWM-14",
+          "text": "I need to see what submissions are a priority",
+          "v3": "no",
+          "type": "missing",
+          "finding": "Neither version flags priority. v3's list at least shows Not met obligations. v4's admin list drops them, so priority can only be judged by date.",
+          "source": "csoc-allocation-build-guide.html section 2; app/lib/v4/allocation-workflows.js:200-202",
+          "sourceKind": "inferred"
+        },
+        {
+          "id": "CWM-15",
+          "text": "I need to see the workload across the team",
+          "v3": "no",
+          "type": "meets",
+          "finding": "In the first release, Assigned to team lists who holds what, and the bulk assign screen shows each person's workload. The Team workload panel is only in the future view (?view=future).",
+          "source": "app/routes/v4/certificates-of-compliance.js:1631-1640 (futureView); app/views/v4/includes/allocation/allocation-panel--allocation-first.njk:62; requirements log CA-04",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-16",
+          "text": "I need to see which submissions are assigned or unassigned",
+          "v3": "no",
+          "type": "meets",
+          "finding": "The Unassigned, Assigned to me and Assigned to team tabs, and search, show who holds each certificate. The details page does not say (ALC-Q06).",
+          "source": "app/lib/v4/allocation-workflows.js:124-130; requirements log CA-01, ALC-Q06",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-17",
+          "text": "I need to see the workload by individual team member",
+          "v3": "no",
+          "type": "meets",
+          "finding": "The bulk assign screen shows each person's current workload. Assigned to team can be sorted by Assigned to.",
+          "source": "app/views/v4/includes/allocation/distribute-settings.njk:66-74; requirements log CA-04",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-18",
+          "text": "I need to see the workload by geographical area",
+          "v3": "no",
+          "type": "missing",
+          "finding": "No view breaks workload down by area. The nation filter only limits the pool to the regulator's own nation.",
+          "source": "app/lib/v4/regulator-nation.js; app/views/v4/includes/allocation/allocation-panel--allocation-first.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-19",
+          "text": "I need to comment on a submission",
+          "v3": "no",
+          "type": "explore",
+          "finding": "v4 has an Add a note field in Submission history, but it is behind the a21-previous-submissions flag, which is off by default. v3 main has no notes.",
+          "source": "app/views/v4/includes/allocation/activity.njk:37-54; app/views/v4/includes/detail-body.njk:201-209; app/routes/v4/cdp-migration.js:1713",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-20",
+          "text": "I need to see and sort my work in one place",
+          "v3": "no",
+          "type": "meets",
+          "finding": "Assigned to me holds the admin user's own pending work, oldest first and sortable. The basic user's To action is future release.",
+          "source": "app/lib/v4/allocation-workflows.js:125; requirements log CA-05",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-21",
+          "text": "I need to see what's assigned to me",
+          "v3": "no",
+          "type": "meets",
+          "finding": "The admin user has an Assigned to me tab. The basic user's own-work list (To action, Completed) comes in a future release.",
+          "source": "app/lib/v4/allocation-workflows.js:89-104,125; app/views/v4/VERSION.md (first release admin user only)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-22",
+          "text": "I need to be able to change the status of cases allocated to me",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "Accept or cancel moves a certificate from Assigned to me to Completed, so to-do and done are clear. There is no 'picked up' or in-progress state. The EA does not want caseworkers changing case status themselves, so this need may be out of date.",
+          "source": "app/lib/v4/allocation-workflows.js:124-130; app/views/v4/includes/detail-action-buttons.njk; user needs log assessment, 12 October 2026",
+          "sourceKind": "inferred"
+        },
+        {
+          "id": "CWM-23",
+          "text": "I need to see submissions I've completed",
+          "v3": "partly",
+          "type": "meets",
+          "finding": "Completed lists accepted and cancelled certificates, with Actioned by. v3 lists only accepted ones unless the Cancelled tab flag is on. The basic user's own Completed is future release.",
+          "source": "app/lib/v4/allocation-workflows.js:130; app/routes/v3/main-coc.js:139 (SHOW_CANCELLED_TAB = false)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-24",
+          "text": "I need to see an audit trail of actions and comments",
+          "v3": "partly",
+          "type": "question",
+          "finding": "v3 main's Current year table shows each acceptance and cancellation, with who and why. v4 replaces it with Submission history, which records assignments, unassignments, decisions and notes, but it is behind a flag that is off by default. By default v4 shows only the latest decision. Where assignments are recorded is open (ALC-Q05, CA-14).",
+          "source": "app/views/v4/includes/detail-body.njk:182,201-209; app/views/v3/includes/detail-body.njk:159-162; requirements log CA-14, ALC-Q05",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "CWM-25",
+          "text": "I need to easily view the details of a submission",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "The same details page as v3, with Accept certificate and Cancel certificate. The admin user can decide any case, assigned or not.",
+          "source": "app/views/v4/includes/detail-body.njk:216-219; app/routes/v4/certificates-of-compliance.js:283-354; requirements log CA-12, CA-13",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "CWM-26",
+          "text": "I need to see comments added to the submission",
+          "v3": "no",
+          "type": "explore",
+          "finding": "Notes show in Submission history only when the a21-previous-submissions flag is on, and it is off by default.",
+          "source": "app/views/v4/includes/detail-body.njk:201-209; app/views/v4/includes/allocation/activity.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "MON-01",
+          "text": "I need to be shown when there are irregularities in the data a producer has submitted",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "v3's list shows Recycling obligations and Percentage met (Regulation 43 for schemes), so a Not met certificate stands out before it is opened. v4's admin list and search drop these columns; they stay on the details page.",
+          "source": "csoc-allocation-build-guide.html section 2; app/lib/v4/allocation-workflows.js:200-202",
+          "sourceKind": "inferred"
+        },
+        {
+          "id": "MON-02",
+          "text": "I need to be shown when there are irregularities in submitted data across the programme",
+          "v3": "partly",
+          "type": "meets",
+          "finding": "Both versions have the same Download report (Excel) of certificate outcomes; v4 links to main's export. Neither flags anomalies automatically.",
+          "source": "app/views/v4/certificates-of-compliance/includes/report-download.njk; app/routes/v3/main-coc.js:1140 (export-all)",
+          "sourceKind": "inferred"
+        },
+        {
+          "id": "INV-04",
+          "text": "I need to see what data a producer has submitted for previous years",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "Both details pages have a Previous years table (the last 3 relevant years), linking to each year's certificate.",
+          "source": "app/views/v4/includes/detail-body.njk:192-199; app/views/v4/macros/coc-previous-years/template.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "INV-05",
+          "text": "I need to see how a producer is progressing with submissions within a relevant year",
+          "v3": "yes",
+          "type": "missing",
+          "finding": "v3 has a Not submitted tab listing every producer that has yet to submit. v4's admin tabs hold only submitted work, so a producer who has not submitted can only be found by search.",
+          "source": "app/routes/v3/main-coc.js:344 (notSubmitted tab); app/lib/v4/allocation-workflows.js:124-130; csoc-allocation-build-guide.html section 1 ('Do not show Not submitted as a tab')",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "INV-06",
+          "text": "I need to be able to see the history of a producer's system activity and notes",
+          "v3": "partly",
+          "type": "explore",
+          "finding": "v3 shows the current year's actions. v4's activity and notes timeline is behind a flag that is off by default, and by default the Current year table is gone too.",
+          "source": "app/views/v4/includes/detail-body.njk:182,201-209",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "INV-08",
+          "text": "I need to see current contact details for a producer",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "Both versions show name on account, email address and phone number on the details page.",
+          "source": "app/views/v4/includes/detail-status-block.njk (same as app/views/v3/includes/detail-status-block.njk)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "ENG-04",
+          "text": "I need to notify producers and schemes of actions taken by the regulator",
+          "v3": "partly",
+          "type": "meets",
+          "finding": "Cancelling shows the same cancellation email preview as v3. Neither version notifies on accept; auto-email triggers are out of scope.",
+          "source": "app/routes/v4/certificates-of-compliance.js:172-196,346-351; app/views/v4/VERSION.md",
+          "sourceKind": "grounded"
+        }
+      ],
+      "notApplicable": [
+        {
+          "id": "MON-03",
+          "why": "configurable data checks, not CSoC casework"
+        },
+        {
+          "id": "MON-04",
+          "why": "payments"
+        },
+        {
+          "id": "MON-05",
+          "why": "payments"
+        },
+        {
+          "id": "INV-01",
+          "why": "packaging data comparison"
+        },
+        {
+          "id": "INV-02",
+          "why": "single producer view, not CSoC"
+        },
+        {
+          "id": "INV-03",
+          "why": "company profile check belongs to registration"
+        },
+        {
+          "id": "INV-07",
+          "why": "payments"
+        },
+        {
+          "id": "ENG-01",
+          "why": "producer contact, not CSoC lists"
+        },
+        {
+          "id": "ENG-02",
+          "why": "chasing producers, not viewing, allocating or deciding"
+        },
+        {
+          "id": "ENG-03",
+          "why": "reminder logging"
+        },
+        {
+          "id": "AUD-01",
+          "why": "site audits"
+        },
+        {
+          "id": "AUD-02",
+          "why": "site audits"
+        },
+        {
+          "id": "AUD-03",
+          "why": "site audits"
+        },
+        {
+          "id": "NFR-01",
+          "why": "platform data freshness"
+        },
+        {
+          "id": "NFR-02",
+          "why": "platform data trust"
+        },
+        {
+          "id": "NFR-03",
+          "why": "reporting queries"
+        }
+      ]
+    },
+    {
+      "id": "pain-points",
+      "title": "Pain points",
+      "itemHeader": "Pain point",
+      "note": "Each RPD regulator pain point that applies to CSoC, from the pain points doc (/docs/cdp-across-journeys/research/rpd-regulators-pain-points), numbered as there and quoted up to its \"resulting in\" clause. Whether one applies to CSoC is our judgement: none names CSoC.",
+      "rows": [
+        {
+          "id": "#1",
+          "text": "As a Regulatory Officer, I find it difficult to see a producer's historic registration and data submissions in RPD because actioned submissions drop out of the service after 6 months and resubmissions overwrite earlier versions … (INV-04)",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "Both details pages show a Previous years table covering the last 3 compliance years, linking to each year's certificate.",
+          "source": "app/views/v3/includes/detail-body.njk (Previous years); app/views/v4/includes/detail-body.njk; buildPreviousCertificates in app/routes/v4/certificates-of-compliance.js",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#2",
+          "text": "As a Regulatory Officer, I find it difficult to see what has changed between a producer's submissions, resubmissions and reporting periods because the service has no comparison function and resubmissions overwrite previous files … (INV-01)",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "v3 has no comparison, but its Current year section lists every submission in the year, including a cancelled one, so each can be opened. With the flag off, v4 has no Current year section, so cancelled submissions can only be reached from Completed or search.",
+          "source": "app/views/v3/includes/detail-body.njk (Current year); app/views/v4/includes/detail-body.njk lines 182 and 202; app/views/v4/VERSION.md (Compare data not carried across)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#3",
+          "text": "As a Regulatory Officer, I find it difficult to see where a producer is in the upload, payment and submission process because RPD labels files as 'submitted' when they have only been uploaded, and doesn't show an 'uploaded' status … (INV-05)",
+          "v3": "yes",
+          "type": "missing",
+          "finding": "Only seeing who has yet to submit applies to CSoC. v3 has a Not submitted tab listing every producer yet to submit. v4's admin tabs leave it out, though v4 search still finds producers who have not submitted.",
+          "source": "getSimplifiedTabsData in app/routes/v3/main-coc.js; adminTabs in app/lib/v4/allocation-workflows.js; csoc-allocation-build-guide.html section 1 ('Do not show Not submitted as a tab')",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#4",
+          "text": "As a Regulatory Officer, I find it difficult to get a complete, consistent picture of a producer because information is spread across RPD, Power BI, local spreadsheets and trackers with no single source of truth … (INV-02)",
+          "v3": "partly",
+          "type": "explore",
+          "finding": "Both details pages bring together the certificate, obligations by material, contact details, the declaration and previous years, for CSoC only. v4 is exploring an organisation view that adds a certificates section and notes across journeys.",
+          "source": "app/views/v3/includes/detail-body.njk; app/views/v4/explorations/organisation-view/includes/section-certificates.njk; app/views/v4/VERSION.md",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#6",
+          "text": "As a Regulatory Officer, I find it difficult to find correct contact details for a producer because contact details aren't validated and there are several different address types … (INV-08)",
+          "v3": "partly",
+          "type": "meets",
+          "finding": "v4 shows what v3 shows: Name on account, Email address and Phone number. Validating those details is an account matter, not something CSoC can fix.",
+          "source": "app/views/v3/includes/detail-status-block.njk; app/views/v4/includes/detail-status-block.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#8",
+          "text": "As a Team Leader, I find it difficult to see what new work has come in and allocate it because RPD has no case management or workflow, so new events aren't surfaced and work is tracked in spreadsheets … (CWM-04)",
+          "v3": "no",
+          "type": "meets",
+          "finding": "v3 main has no allocation. In v4 the admin user sees Unassigned, Assigned to me, Assigned to team and Completed, and can bulk assign with each person's workload shown. The basic user's own work list is future release, and the details page does not say who holds a certificate (ALC-Q06).",
+          "source": "app/lib/v4/allocation-workflows.js (adminTabs); app/lib/v4/allocation-layer.js; csoc-allocation-build-guide.html sections 1 and 3",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#9",
+          "text": "As a Regulatory Officer, I find it difficult to find and order the submissions I need to work on because lists are sorted by upload date rather than submission date, filters are missing or clumsy, and data for a single submission is hard to isolate … (CWM-12)",
+          "v3": "partly",
+          "type": "meets",
+          "finding": "v3 has sortable columns, search and producer-type sub-navigation, but opens newest first. v4 keeps sorting and search, and opens every work tab oldest first.",
+          "source": "byNewestThenName in app/routes/v3/main-coc.js; adminTabs in app/lib/v4/allocation-workflows.js; team decision 3 November 2026",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "#10",
+          "text": "As a Regulatory Officer, I find it difficult to record notes, decisions and communications against a producer because the comments field only replays query or rejection comments and there are no compliance notes or communication records … (CWM-19)",
+          "v3": "partly",
+          "type": "explore",
+          "finding": "v3 records who accepted or cancelled, when, and why, but has no notes. v4 shows the same by default. Case notes and a timeline that logs assignments sit behind a flag that is off by default. Where assignments are recorded is open (ALC-Q05, CA-14).",
+          "source": "app/views/v3/includes/detail-status-block.njk; app/views/v4/includes/detail-body.njk line 202; app/views/v4/VERSION.md (feature flags)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#13",
+          "text": "As a Regulatory Officer, I find it difficult to quickly identify which submissions need regulatory attention because there are no automated checks or flags, so every submission has to be reviewed manually … (MON-01)",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "v3's list shows Recycling obligations, Percentage met and, for schemes, Regulation 43, so a Not met certificate stands out. v4's admin list and search drop these columns; they stay on the details page.",
+          "source": "getSimplifiedTabsData in app/routes/v3/main-coc.js; csoc-allocation-build-guide.html section 2",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#14",
+          "text": "As a Regulatory Officer, I find it difficult to identify risks, patterns and trends across all producers because the service only supports a case-by-case view … (MON-02)",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "Both offer one Excel report covering every producer. Neither shows patterns across producers inside the service.",
+          "source": "export-all routes in app/routes/v3/main-coc.js; app/views/v4/certificates-of-compliance/includes/report-download.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#15",
+          "text": "As a Regulatory Officer, I find it difficult to make sure producers know what they need to do and when because the service sends no notifications, reminders or prompts for open windows, missing data, unpaid fees or incomplete steps … (ENG-02)",
+          "v3": "partly",
+          "type": "missing",
+          "finding": "Both send the producer a cancellation email. Neither sends reminders to producers who have not submitted; automatic emails are out of the prototype's scope by team decision. v4 also has no Not submitted list to chase from.",
+          "source": "app/views/v3/certificates-of-compliance/main/email-cancelled.njk; app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk; team decision: auto-email triggers out of scope",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "#30",
+          "text": "As a Regulatory Officer, I find it difficult to act only on producers that my nation regulates because the organisation list shows producers from all four nations …",
+          "v3": "no",
+          "type": "meets",
+          "finding": "v3 main lists every nation's producers. v4 limits every certificates list, count, search, assignment and details page to the signed-in regulator's nation.",
+          "source": "inRegulatorPool in app/routes/v4/certificates-of-compliance.js; app/lib/v4/regulator-nation.js",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "#37",
+          "text": "As a Regulatory Officer, I find it difficult to get registration and submission data out of the service in a usable form because registration data can't be exported as a list and downloads come as PDF or need cleaning …",
+          "v3": "yes",
+          "type": "meets",
+          "finding": "The sources are about registration and packaging data, but CSoC has the same export job. Both have one Download report (Excel) button above the tabs.",
+          "source": "app/views/v4/certificates-of-compliance/includes/report-download.njk; csoc-allocation-build-guide.html, Changes required",
+          "sourceKind": "grounded"
+        }
+      ],
+      "notApplicable": [
+        {
+          "id": "#5",
+          "why": "audit preparation, not CSoC review"
+        },
+        {
+          "id": "#7",
+          "why": "registration re-upload after a query; CSoC has no query"
+        },
+        {
+          "id": "#11",
+          "why": "payments"
+        },
+        {
+          "id": "#12",
+          "why": "upload validation"
+        },
+        {
+          "id": "#16",
+          "why": "data pipeline and extracts"
+        },
+        {
+          "id": "#17",
+          "why": "Power BI reports"
+        },
+        {
+          "id": "#18",
+          "why": "fees"
+        },
+        {
+          "id": "#19",
+          "why": "scheme registration fees"
+        },
+        {
+          "id": "#20",
+          "why": "fee adjustments"
+        },
+        {
+          "id": "#21",
+          "why": "payment after upload"
+        },
+        {
+          "id": "#22",
+          "why": "producer upload errors"
+        },
+        {
+          "id": "#23",
+          "why": "producer's view of the service"
+        },
+        {
+          "id": "#24",
+          "why": "direct registrant support"
+        },
+        {
+          "id": "#25",
+          "why": "audit report uploads"
+        },
+        {
+          "id": "#26",
+          "why": "account deactivation"
+        },
+        {
+          "id": "#27",
+          "why": "registration cancellation"
+        },
+        {
+          "id": "#28",
+          "why": "change of approved person"
+        },
+        {
+          "id": "#29",
+          "why": "approved person rejection"
+        },
+        {
+          "id": "#31",
+          "why": "account email reuse"
+        },
+        {
+          "id": "#32",
+          "why": "enrolment validation"
+        },
+        {
+          "id": "#33",
+          "why": "organisation users and roles"
+        },
+        {
+          "id": "#34",
+          "why": "multiple approved persons"
+        },
+        {
+          "id": "#35",
+          "why": "company and personal detail changes"
+        },
+        {
+          "id": "#36",
+          "why": "company structures"
+        },
+        {
+          "id": "#38",
+          "why": "registration and packaging page labels"
+        },
+        {
+          "id": "#39",
+          "why": "producer-facing wording"
+        },
+        {
+          "id": "#40",
+          "why": "Power BI usability"
+        },
+        {
+          "id": "#41",
+          "why": "login sessions"
+        },
+        {
+          "id": "#42",
+          "why": "packaging data file model"
+        },
+        {
+          "id": "#43",
+          "why": "public register, out of scope"
+        },
+        {
+          "id": "#44",
+          "why": "roadmap governance"
+        },
+        {
+          "id": "#45",
+          "why": "overarching framing"
+        }
+      ]
+    },
+    {
+      "id": "v3-main",
+      "title": "v3 main",
+      "itemHeader": "What v3 main does",
+      "note": "Everything v3 main, the prototype’s CSoC design until now, does for a regulator, and whether Option 2.1 carries it over. Gaps marked \"Deliberately dropped\" were decided in the CSoC allocation build guide.",
+      "rows": [
+        {
+          "id": "List",
+          "text": "The list is tabbed by submission status: Pending, Accepted and Not submitted, each with its count.",
+          "type": "change",
+          "finding": "The admin user's tabs show who holds the work: Unassigned, Assigned to me, Assigned to team and Completed, opening on Unassigned. Completed holds accepted and cancelled certificates, with Actioned by.",
+          "source": "app/views/v3/macros/coc-submissions-tabs/template.njk; app/lib/v4/allocation-workflows.js (adminTabs); csoc-allocation-build-guide.html section 1",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "List",
+          "text": "A Not submitted tab lists every producer yet to submit, and any cancelled producer that needs to submit again.",
+          "type": "missing",
+          "finding": "Deliberately dropped: nothing has arrived to allocate. A producer who has not submitted can be found only by search, or in the Excel report.",
+          "source": "app/routes/v3/main-coc.js getSimplifiedTabsData (notSubmittedData); app/lib/v4/allocation-workflows.js; csoc-allocation-build-guide.html section 1 ('Do not show Not submitted as a tab')",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "List",
+          "text": "Every row shows Recycling obligations, and Percentage met (direct producers) or Regulation 43 (schemes).",
+          "type": "missing",
+          "finding": "Deliberately dropped from the admin user's list and search; they stay on the details page and in the Excel report. The basic user's list keeps them (future release), but for schemes shows Regulation 43 without Recycling obligations, unlike v3.",
+          "source": "app/views/v3/macros/coc-submissions-tabs/template.njk; app/lib/v4/allocation-workflows.js columnsFor (2 November 2026); csoc-allocation-build-guide.html sections 2 and 4",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "List",
+          "text": "A Cancelled tab, off by default, gives one row per cancellation with who cancelled it, why, and the re-submission status.",
+          "type": "explore",
+          "finding": "Behind the a21-cancelled-tab flag, off by default, admin user only. With the flag off, cancellations sit on Completed.",
+          "source": "app/routes/v3/main-coc.js (SHOW_CANCELLED_TAB = false); app/routes/v4/certificates-of-compliance.js (CANCELLED_TAB_SPECS)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "List",
+          "text": "Direct producers and Compliance schemes sub-navigation, Direct producers by default.",
+          "type": "meets",
+          "finding": "The same two lanes and default on both personas' lists.",
+          "source": "app/views/v3/includes/certificates-page-header.njk; app/lib/v4/allocation-workflows.js PRODUCER_TYPE_SUB_NAV",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "List",
+          "text": "Pending and Accepted open newest first. Every column sorts, the sort is remembered per tab, 20 rows a page.",
+          "type": "change",
+          "finding": "Work tabs open oldest first and Completed newest first. The remembered sort and 20-row pages are kept.",
+          "source": "app/views/v4/includes/allocation/_table-cells.njk; app/lib/v4/allocation-workflows.js; team decision 3 November 2026",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "List",
+          "text": "The list holds every producer, whichever UK nation it is in.",
+          "type": "change",
+          "finding": "Every v4 list, count, search and assignment holds only the signed-in regulator's nation.",
+          "source": "app/routes/v4/certificates-of-compliance.js enrichCertificates (inRegulatorPool); app/views/v4/VERSION.md (21 October 2026)",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "List",
+          "text": "A banner after the deadline; the open tab is remembered and the details back link returns to it.",
+          "type": "meets",
+          "finding": "Both personas show the same banner. The admin back link returns to the remembered tab; the basic user's carries the producer type only.",
+          "source": "app/views/v4/certificates-of-compliance/admin-user/certificates.njk, basic-user/certificates.njk, admin-user/certificate-details.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Search",
+          "text": "Search by organisation name or ID, one row per submission, with status, obligation figures and Date submitted.",
+          "type": "change",
+          "finding": "Same search, plus an error for an empty search. Admin results drop the obligation figures and add Assigned to, with no Assign action. A basic user's search finds only their own work.",
+          "source": "app/routes/v4/certificates-of-compliance.js buildSearchVars; app/lib/v4/allocation-workflows.js searchColumnsFor; csoc-allocation-build-guide.html sections 2 and 4",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Details",
+          "text": "Status summary, organisation details, Regulation 43, Declaration and Recycling obligations by material, with glass remelt.",
+          "type": "meets",
+          "finding": "v4's copies match main; only layout wrappers and accessible names differ.",
+          "source": "app/views/v3/includes/detail-status-block.njk, detail-body.njk, detail-materials.njk; the v4 includes of the same names",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Details",
+          "text": "For a producer that has not submitted, the page shows Not submitted, No data and no actions.",
+          "type": "meets",
+          "finding": "Same page. With no Not submitted tab, the admin user reaches it only through search.",
+          "source": "app/views/v3/includes/detail-body.njk (isMonitoring); app/views/v4/includes/detail-body.njk",
+          "sourceKind": "inferred"
+        },
+        {
+          "id": "Details",
+          "text": "A Current year section shows this year's submissions, including earlier cancelled ones.",
+          "type": "explore",
+          "finding": "Hidden in v4. The Submission history timeline replaces it only when the a21-previous-submissions flag is on, off by default, so by default the page shows no history for the year.",
+          "source": "app/views/v3/includes/detail-body.njk; app/views/v4/includes/detail-body.njk (showActivity)",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Details",
+          "text": "A Previous years table for the last 3 compliance years, each linking to that year's certificate.",
+          "type": "meets",
+          "finding": "Same table. The link redirects to v3 main's producer certificate page.",
+          "source": "app/views/v3/macros/coc-previous-years/template.njk; app/routes/v4/certificates-of-compliance.js producer-certificate",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Accept",
+          "text": "Accept a Pending certificate: a yes or no question, an error if neither is chosen, then a banner and Accepted by.",
+          "type": "meets",
+          "finding": "Same template, guard, error and banner, written to the same decision store. Anyone who can open the case can decide it.",
+          "source": "app/routes/v3/main-coc.js accept-certificate; app/routes/v4/certificates-of-compliance.js registerDecisionRoutes; requirements log CA-13",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Cancel",
+          "text": "Cancel a Pending or Accepted certificate: reason, check answers, email preview, confirm, banner.",
+          "type": "meets",
+          "finding": "Same pages, reasons, guards and banner.",
+          "source": "app/views/v4/certificates-of-compliance/cancel-certificate*.njk; app/routes/v4/certificates-of-compliance.js registerDecisionRoutes",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Cancel",
+          "text": "After a cancellation the producer moves to Not submitted, needing to submit again.",
+          "type": "change",
+          "finding": "The cancelled row goes to Completed, tagged Cancelled, and the allocation is released. The new certificate lands on Unassigned when it arrives. Nothing shows on the work tabs until then.",
+          "source": "app/routes/v4/certificates-of-compliance.js returnCancelledCaseToPot; csoc-allocation-build-guide.html section 1",
+          "sourceKind": "team-decision"
+        },
+        {
+          "id": "Other",
+          "text": "Pages for a cancelled submission's snapshot, the cancellation email sent, and a previous year's certificate.",
+          "type": "question",
+          "finding": "v4 links to main's pages, so the regulator leaves v4's layout and the back links return to v3 main. Copy them into v4 or not?",
+          "source": "app/routes/v4/certificates-of-compliance.js submissionUrlsFor, producer-certificate; app/views/v4/VERSION.md",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Report",
+          "text": "One Download report (Excel) button above the tabs: one row per producer, with status (including Not submitted), obligations, Regulation 43, who accepted and cancellations.",
+          "type": "meets",
+          "finding": "Same button on both personas' lists, linking to v3 main's export. For now it is the only place the admin user sees non-submitters and obligation figures across the list.",
+          "source": "app/views/v4/certificates-of-compliance/includes/report-download.njk; app/routes/v3/main-coc.js buildAllExport",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Report",
+          "text": "The Excel file is scoped by producer type only.",
+          "type": "question",
+          "finding": "Because v4 links to main's export, the file covers every UK nation and has no Assigned to column, so its counts will not match v4's own-nation tabs.",
+          "source": "app/routes/v3/main-coc.js buildAllExport (filters by type only); app/views/v4/certificates-of-compliance/includes/report-download.njk",
+          "sourceKind": "grounded"
+        },
+        {
+          "id": "Other",
+          "text": "No allocation; scenarios.json puts allocation, chaser emails and auto or bulk accept out of scope.",
+          "type": "change",
+          "finding": "v4 adds allocation for the admin user only. It still has no chaser emails and no auto or bulk accept.",
+          "source": "app/views/v3/certificates-of-compliance/main/scenarios.json; app/views/v4/VERSION.md",
+          "sourceKind": "grounded"
+        }
+      ]
+    }
+  ],
+  "caption": "Option 2.1 against the current service, v3 main, user needs and pain points"
+}
