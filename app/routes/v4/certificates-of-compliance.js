@@ -125,6 +125,7 @@ var alloc = allocationLayer.createAllocation({
     return enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).filter(function (c) { return c.type === lane })
   },
   teamFor: function (req, lane) { return getTeamMembers(lane) },
+  oldestFirst: byKeyThenName('submittedAt'),
   nameFor: function (id) {
     var hit = getAllTeamMembers().filter(function (m) { return m.id === id })[0]
     return hit ? hit.name : null
@@ -721,32 +722,17 @@ function addAllocationData (certs, allocations, teamMembers) {
 // HELPER: Get caseworkers for a producer type
 // ============================================
 //
-// CoC allocation runs two separate caseworker teams, split by producer type.
-// Direct producers keep the established roster (the same people who appear
-// across the admin/basic-user personas and the other process views).
-// Compliance schemes are worked by a separate, smaller team of four — distinct
-// people, so allocating on the compliance-schemes view surfaces different names.
-var COMPLIANCE_SCHEME_CASEWORKERS = [
-  { name: 'Aisha Rahman', id: 'cocs-cw-01' },
-  { name: 'George Bennett', id: 'cocs-cw-02' },
-  { name: 'Chloe Morgan', id: 'cocs-cw-03' },
-  { name: 'Nathan Reed', id: 'cocs-cw-04' }
-]
-
-function getTeamMembers (producerType) {
-  if (producerType === 'compliance-scheme') return COMPLIANCE_SCHEME_CASEWORKERS
-  return teamConfig.teams['compliance-schemes'].members.caseworker
+// Both producer types are worked by v4's one roster of basic users (brief
+// 2026-11-17-v4-people-picker, which retired the schemes' own team of four).
+function getTeamMembers () {
+  return allocationLayer.basicUsers()
 }
 
-// Full roster — both producer-type teams plus team lead(s). Used for resolving
-// the "Assigned to" name (a team lead can hold cases too, and a case can belong
-// to either team); the producer-type-scoped getTeamMembers() stays the source
-// for distribute/assign pickers.
+// The roster plus the team lead(s), for resolving an "Assigned to" name (a
+// team lead can hold cases too).
 function getAllTeamMembers () {
-  var members = teamConfig.teams['compliance-schemes'].members
-  return (members.caseworker || [])
-    .concat(members['team-lead'] || [])
-    .concat(COMPLIANCE_SCHEME_CASEWORKERS)
+  return allocationLayer.basicUsers()
+    .concat(teamConfig.teams['compliance-schemes'].members['team-lead'] || [])
 }
 
 // ============================================
@@ -808,19 +794,20 @@ function seedAllocationsIfEmpty (req) {
     allocations[dpNotSubmitted[dn].orgId] = dpOthers[dn % dpOthers.length].id
   }
 
-  // Compliance schemes — worked by the separate four-person team, but the
-  // basic-user persona (cs-cw-01) also carries a compliance-scheme caseload so
-  // their "Your tasks" compliance-scheme view is populated. Give cs-cw-01 a
-  // starting pile of 5 pending schemes, round-robin a further 4 across the
-  // four-person team, and leave the rest unallocated to bulk-assign.
+  // Compliance schemes — the basic-user persona (cs-cw-01) carries a
+  // compliance-scheme caseload so their "Your tasks" compliance-scheme view is
+  // populated. Give cs-cw-01 a starting pile of 5 pending schemes, round-robin
+  // a further 4 across the rest of the roster, and leave the rest unallocated
+  // to bulk-assign.
   var basicUserId = dpTeam[0].id
   var csCerts = inFlight.filter(function (c) { return c.type === 'compliance-scheme' })
   var ci = 0
   for (; ci < 5 && ci < csCerts.length; ci++) {
     allocations[csCerts[ci].orgId] = basicUserId
   }
-  for (var cc = 0; cc < 4 && ci < csCerts.length && csTeam.length > 0; cc++, ci++) {
-    allocations[csCerts[ci].orgId] = csTeam[cc % csTeam.length].id
+  var csOthers = csTeam.slice(1)
+  for (var cc = 0; cc < 4 && ci < csCerts.length && csOthers.length > 0; cc++, ci++) {
+    allocations[csCerts[ci].orgId] = csOthers[cc % csOthers.length].id
   }
 
   // A not-submitted compliance scheme also sits with the basic user (chasing

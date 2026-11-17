@@ -1,0 +1,78 @@
+{# ============================================================
+   People search — narrows the people already listed on a picker page as you
+   type. Used by Bulk assign (distribute-settings) and Assign to others
+   (assign-to-basic-user). Nothing goes to the server: the input has no name,
+   so it never posts, and Enter filters rather than submitting the form.
+
+   Hidden until its script runs, so without JavaScript the full A-Z list
+   shows. A hidden person's count still posts, and a checked radio stays
+   visible, so a filter never loses what was entered.
+
+   Expects:
+     peopleSearchItems  CSS selector for one person: a table row or a radio
+                        item. Its name is its first label or cell.
+   ============================================================ #}
+<div class="v4-people-search govuk-!-margin-bottom-6" data-people-search="{{ peopleSearchItems }}" hidden>
+  <div class="moj-search v4-search-flush">
+    {% set _peopleSearchButton %}
+      {{ govukButton({
+        text: "[Button label]",
+        type: "button",
+        classes: "moj-search__button",
+        attributes: { "data-people-search-button": "" }
+      }) }}
+    {% endset %}
+    {{ govukInput({
+      inputWrapper: { classes: "moj-search__input-wrapper" },
+      formGroup: { afterInput: { html: _peopleSearchButton }, classes: "govuk-!-margin-bottom-0" },
+      id: "people-search-input",
+      type: "search",
+      classes: "moj-search__input",
+      label: {
+        text: "[Label]",
+        classes: "moj-search__label govuk-!-font-weight-bold"
+      },
+      attributes: {
+        spellcheck: "false",
+        autocomplete: "off"
+      }
+    }) }}
+  </div>
+  <div aria-live="polite">
+    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>[Body]</p>
+  </div>
+</div>
+<script>
+  // After the page is parsed: the search sits above the people it filters.
+  document.addEventListener('DOMContentLoaded', function () {
+    var root = document.querySelector('[data-people-search]')
+    if (!root) return
+    var input = root.querySelector('#people-search-input')
+    var empty = root.querySelector('[data-people-search-empty]')
+    var items = Array.prototype.slice.call(document.querySelectorAll(root.getAttribute('data-people-search')))
+    if (!items.length) return
+    // The govukInput macro writes name=""; with no name the input never posts.
+    input.removeAttribute('name')
+    root.hidden = false
+    // Case, spaces and apostrophes don't matter: "obrien" finds O'Brien.
+    function norm (s) { return String(s).toLowerCase().replace(/['’]/g, '').replace(/\s+/g, ' ').trim() }
+    var names = items.map(function (item) { return norm((item.querySelector('label, td') || item).textContent) })
+    function filter () {
+      var q = norm(input.value)
+      var shown = 0
+      items.forEach(function (item, i) {
+        var checked = item.querySelector('input:checked')
+        var match = !q || names[i].indexOf(q) !== -1 || !!checked
+        // style.display, not hidden: a radio item's display: flex would win.
+        item.style.display = match ? '' : 'none'
+        if (match) shown++
+      })
+      empty.hidden = shown > 0
+    }
+    input.addEventListener('input', filter)
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); filter() }
+    })
+    root.querySelector('[data-people-search-button]').addEventListener('click', filter)
+  })
+</script>

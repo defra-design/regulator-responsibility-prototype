@@ -96,6 +96,15 @@ They are the same two people v3's registration, packaging data and enrolment
 allocation explorations use, from the compliance-schemes team in
 `app/data/team-config.json`.
 
+The basic users work can go to are v4's own roster of 90,
+`app/data/v4-basic-users.json`, one for every section and both certificates
+lanes (team-config.json stays as v2 and v3 read it). Its order matters: the
+first is the basic user persona, and the seed hands work out in that order.
+Bulk assign and Assign to others list the admin user first, then everyone A
+to Z by first name, with a search that narrows the people on the page
+(`includes/allocation/people-search.njk`). Bulk assign hands the selected
+cases out oldest first. Brief: `briefs/2026-11-17-v4-people-picker.md`.
+
 ## Each regulator's own nation
 
 Since 21 Oct 2026 every v4 pool holds only the producers in the signed-in

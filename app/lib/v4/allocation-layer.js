@@ -39,6 +39,9 @@
 // ============================================
 
 var teamConfig = require('../../data/team-config.json')
+// v4's own basic users (brief 2026-11-17-v4-people-picker): team-config.json
+// stays as v2 and v3 read it. The team lead still comes from team-config.
+var V4_BASIC_USERS = require('../../data/v4-basic-users.json').members
 var workloadLib = require('./allocation-workload')
 var navigation = require('../navigation')
 
@@ -67,12 +70,18 @@ var PERSONAS = {
 }
 
 function basicUsers () {
-  return teamConfig.teams[TEAM].members.caseworker || []
+  return V4_BASIC_USERS
 }
 
 function everyone () {
-  var members = teamConfig.teams[TEAM].members
-  return (members.caseworker || []).concat(members['team-lead'] || [])
+  return V4_BASIC_USERS.concat(teamConfig.teams[TEAM].members['team-lead'] || [])
+}
+
+// How the people pickers list people: the signed-in admin user first, then
+// everyone else A to Z by first name. Display only: the roster's own order
+// decides who the seed hands work to, so it is never sorted in place.
+function pickerOrder (people, you) {
+  return [you].concat(people.slice().sort(function (a, b) { return a.name.localeCompare(b.name) }))
 }
 
 function nameFor (id) {
@@ -161,6 +170,9 @@ function futureView (req) {
 //   allRows(req)     every row the section has, every lane, decisions applied
 //   rowsFor(req, v)  the rows on one sub-navigation lane
 //   teamSize         optional: only the first n basic users work this section
+//   oldestFirst(a, b) optional: sorts rows oldest first, as the list's work
+//                    tabs do. Bulk assign hands the selected cases out in
+//                    this order (user, 17 Nov 2026)
 //   seedBatch        optional: seed EVERY pending case, n to a person in turn
 //   familyKeyOf(row) optional: the producer a row belongs to, or null. Every
 //                    row of one producer is held by the same person, so a
@@ -409,6 +421,7 @@ function createAllocation (config) {
   function bulkPool (req, rows) {
     var pending = req.session.data[keys.PENDING_ASSIGN]
     var pool = unallocatedPool(rows)
+    if (config.oldestFirst) pool = pool.slice().sort(config.oldestFirst)
     if (!pending || !pending.ids || !pending.ids.length) return pool
     return pool.filter(function (r) { return pending.ids.indexOf(r[config.idField]) !== -1 })
   }
@@ -532,7 +545,7 @@ function createAllocation (config) {
     // share themselves.
     function assignable (req, value) {
       var user = req.session.data.currentUser || {}
-      return teamFor(req, value).concat([{ name: (user.name || 'Unknown user') + ' (you)', id: user.id }])
+      return pickerOrder(teamFor(req, value), { name: (user.name || 'Unknown user') + ' (you)', id: user.id })
     }
 
     function settingsUrl (value) {
@@ -869,7 +882,7 @@ function createAllocation (config) {
     var user = req.session.data.currentUser || {}
     var bag = allocations(req)
     var active = config.allRows(req).filter(isActive)
-    return teamFor(req, laneValue).concat([{ name: (user.name || 'Unknown user') + ' (you)', id: user.id }]).map(function (m) {
+    return pickerOrder(teamFor(req, laneValue), { name: (user.name || 'Unknown user') + ' (you)', id: user.id }).map(function (m) {
       return { id: m.id, name: m.name, awaitingReview: active.filter(function (r) { return bag[r[config.idField]] === m.id }).length }
     })
   }
@@ -922,5 +935,6 @@ module.exports = {
   futureView: futureView,
   LIST_VIEW_KEY: LIST_VIEW_KEY,
   basicUsers: basicUsers,
+  pickerOrder: pickerOrder,
   createAllocation: createAllocation
 }

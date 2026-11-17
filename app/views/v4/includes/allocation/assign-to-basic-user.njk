@@ -54,6 +54,10 @@
           }), radioItems) %}
         {% endfor %}
 
+        {% set peopleSearchItems = "#assign-to-people .govuk-radios__item" %}
+        {% include "v4/includes/allocation/people-search.njk" %}
+
+        <div id="assign-to-people">
         {{ govukRadios({
           name: "assign-to",
           fieldset: {
@@ -66,6 +70,7 @@
           errorMessage: errors.assignTo if errors,
           items: radioItems
         }) }}
+        </div>
 
         <details class="govuk-details govuk-!-margin-bottom-6">
           <summary class="govuk-details__summary">

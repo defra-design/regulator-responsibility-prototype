@@ -598,6 +598,7 @@ var regAllocation = allocationLayer.createAllocation({
   idLabel: 'Reference number',
   nameLabel: 'Organisation name',
   statusField: 'registrationStatus',
+  oldestFirst: newestFirst('submittedAt', 'orgName', true),
   poolStatus: 'Pending',
   activeStatuses: ['Pending', 'Queried'],
   workloadColumns: [
@@ -647,6 +648,7 @@ var pdAllocation = allocationLayer.createAllocation({
   idLabel: 'Organisation ID',
   nameLabel: 'Organisation name',
   statusField: 'packagingStatus',
+  oldestFirst: newestFirst('submittedAt', 'orgName', true),
   poolStatus: 'Pending',
   // A queried submission stays work, with whoever queried it.
   activeStatuses: ['Pending', 'Queried'],
@@ -693,10 +695,10 @@ var apAllocation = allocationLayer.createAllocation({
   // An application is only ever Pending until decided, so the admin user's
   // list is open work only: no Completed tab (16 Nov 2026).
   adminOmitTabs: ['completed'],
-  // The enrolment team is much smaller than the other processes', and every
-  // pending application is already with someone, in batches of 10.
-  teamSize: 4,
+  // Every pending application is already with someone, in batches of 10.
+  // One roster for every section (brief 2026-11-17-v4-people-picker).
   seedBatch: 10,
+  oldestFirst: newestFirst('applicationAt', 'organisation', true),
   seedUnassigned: 5,
   subNavParam: null,
   allRows: function (req) { return loadRequests(req) },
