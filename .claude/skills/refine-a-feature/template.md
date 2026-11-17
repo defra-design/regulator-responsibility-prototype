@@ -18,6 +18,7 @@
 
 | Goal | Status | In short | Evidence |
 |---|---|---|---|
+| Nothing lost from today | [Pill] | [Findings to resolve by group, and how many resolved] | [Link to the findings register] |
 | Requirements met | [Pill] | [How many met, and the exception] | [Link] |
 | User needs met | [Pill] | [How many met] | [User needs](#user-needs) below |
 | Edge and error cases | [Pill] | [Scenarios, working, gaps by severity] | [Link] |

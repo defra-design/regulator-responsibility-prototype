@@ -49,6 +49,12 @@ const missing = sections.filter(function (h) { return !new RegExp('^## ' + h + '
 check(missing.length === 0, 'the template has every section' + (missing.length ? ': missing ' + missing.join(', ') : ''))
 check(/^\| Verdict \|/m.test(template) && /^\| Key \|/m.test(template), 'the template opens with a Verdict and a Key')
 
+// 3b. The findings register template has every group the audit step names
+const audit = read(path.join(SKILL, 'audit-template.md'))
+const groups = ['## To resolve', '### Gaps', '### Needs changing', '### Open questions', '### Left out on purpose: confirm', '### Resolved', '## Later', '## Changed on purpose', '## What the proposal does']
+const missingGroups = groups.filter(function (h) { return audit.split('\n').indexOf(h) === -1 })
+check(missingGroups.length === 0 && skill.indexOf('audit-template.md') !== -1, 'the findings register template has every group' + (missingGroups.length ? ': missing ' + missingGroups.join(', ') : ''))
+
 // 4. Every pill the template uses is one the instructions define, and the key shows all five
 const defined = ['good', 'warn', 'bad', 'neutral', 'info']
 check(defined.every(function (c) { return skill.indexOf('`status--' + c + '`') !== -1 }), 'SKILL.md defines the five pill colours')
@@ -59,4 +65,4 @@ const key = (template.match(/^\| Key \|.*$/m) || [''])[0]
 check(defined.every(function (c) { return key.indexOf('status--' + c) !== -1 }), 'the key shows all five pills')
 
 // 5. Nothing meant only for the project it was built in is left
-check((skill + template).indexOf('<!-- repo' + '-only') === -1, 'no project-only blocks are left in the installed skill')
+check((skill + template + audit).indexOf('<!-- repo' + '-only') === -1, 'no project-only blocks are left in the installed skill')
