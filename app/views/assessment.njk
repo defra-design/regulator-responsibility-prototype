@@ -24,6 +24,83 @@
       <h1 class="govuk-heading-l">{{ feature.title }}</h1>
       <p class="govuk-body">{{ assessmentTag({ status: "ready" if feature.ready else "not-ready" }) }}</p>
 
+      {# The work list, in order: what blocks, what changed under, what was never run.
+         Resolved one at a time in the CLI; each decision goes into the item's own doc. #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">To do</h2>
+      {% if feature.todo.length %}
+        <p class="govuk-body">Each of these blocks Ready for build.</p>
+        <ol class="govuk-list govuk-list--number govuk-list--spaced">
+          {% for t in feature.todo %}
+            <li class="govuk-!-margin-bottom-6">
+              {% if t.kind == "resolve" %}
+                <strong class="govuk-tag govuk-tag--orange">Resolve</strong>
+                <a class="govuk-link" href="{{ t.href }}">{{ t.id }}</a>{% if t.title %} {{ t.title }}{% endif %}
+                {% if t.detail %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">{{ t.detail }}</p>{% endif %}
+                {% if t.decide %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1"><strong>Decide:</strong> {{ t.decide }}</p>{% endif %}
+                <p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">From {{ t.source }}</p>
+              {% elif t.kind == "recheck" %}
+                <strong class="govuk-tag govuk-tag--yellow">Re-check</strong>
+                <a class="govuk-link" href="{{ t.href }}">{{ t.title }}</a>
+                <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">Changed since {{ t.assessed | displayDate }}</p>
+                <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">
+                  {% if t.type == "scenarios" %}Re-test its gaps and every scenario these changes touch, with ready-for-build.
+                  {% elif t.type == "accessibility" %}Run accessibility-review again on the changed pages.
+                  {% elif t.type == "register" %}Check each finding against the prototype again, with refine-a-feature.
+                  {% elif t.type == "states" %}Run model-data-states again.
+                  {% else %}Check each requirement's status against the prototype again.{% endif %}</p>
+                {% set changeList %}
+                  <ul class="govuk-list govuk-body-s">
+                    {% for c in t.changes %}
+                      <li><code>{{ c.sha }}</code> {{ c.date | displayDate }}: {{ c.subject }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endset %}
+                {{ govukDetails({
+                  summaryText: t.changes.length + (" change" if t.changes.length == 1 else " changes"),
+                  html: changeList,
+                  classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
+                }) }}
+              {% elif t.kind == "missing" %}
+                <strong class="govuk-tag govuk-tag--grey">File missing</strong>
+                {{ t.title }}
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Assess</strong>
+                {% if t.key == "register" %}
+                  Doing the right thing: no findings register. Run refine-a-feature to audit old against new.
+                {% elif t.key == "scenarios" %}
+                  Built the right way: no scenarios and gaps. Run ready-for-build to list and test the scenarios.
+                {% else %}
+                  Built the right way: no accessibility check. Run accessibility-review.
+                {% endif %}
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="govuk-body">Nothing to do</p>
+      {% endif %}
+
+      {% if feature.notBlocking.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Not blocking</h2>
+        <p class="govuk-body">Medium and low gaps: decisions to make before build, but they don't block it.</p>
+        {% set notBlockingList %}
+          <ol class="govuk-list govuk-list--spaced">
+            {% for i in feature.notBlocking %}
+              <li class="govuk-!-margin-bottom-4">
+                <strong class="govuk-tag govuk-tag--{{ 'orange' if i.severity == 'medium' else 'grey' }}">{{ "Medium" if i.severity == "medium" else "Low" }}</strong>
+                <a class="govuk-link" href="{{ i.href }}">{{ i.id }}</a> {{ i.title }}
+                {% if i.detail %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">{{ i.detail }}</p>{% endif %}
+                {% if i.decide %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0"><strong>Decide:</strong> {{ i.decide }}</p>{% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        {% endset %}
+        {{ govukDetails({
+          summaryText: feature.notBlocking.length + (" item" if feature.notBlocking.length == 1 else " items"),
+          html: notBlockingList
+        }) }}
+      {% endif %}
+
       {% for l in lenses %}
         <h2 class="govuk-heading-m govuk-!-margin-top-8">{{ l.heading }}</h2>
         <p class="govuk-body">{{ l.hint }}</p>
@@ -41,7 +118,7 @@
               {% endif %}
             {% endset %}
             {% set rows = (rows.push([
-              { html: '<a class="govuk-link" href="' + c.href + '">' + (c.title | escape) + '</a>' },
+              { html: '<a class="govuk-link" href="' + c.href + ('#' + c.hash if c.hash else '') + '">' + (c.title | escape) + '</a>' },
               { html: statusCell },
               { text: c.assessed | displayDate if c.assessed else "" }
             ]), rows) %}

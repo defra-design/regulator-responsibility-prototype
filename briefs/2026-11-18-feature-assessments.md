@@ -155,6 +155,26 @@ The user asked Claude to provide interim wording on 18 Nov 2026 (decision 5). Al
 | feature page | Missing evidence, after the doc's name | – File missing | Claude, interim (user, 18 Nov 2026) |
 | /assessments | Browser tab title, before the service name | Assessments – prototype | Claude, interim (user, 18 Nov 2026) |
 | feature page | Browser tab title, after the feature name | – Assessments – prototype | Claude, interim (user, 18 Nov 2026) |
+| feature page | H2 | To do | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Intro under To do | Each of these blocks Ready for build. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Item tag | Resolve | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Label before the decision | Decide: | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Line under a Resolve item, before the doc's name | From | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Re-check action, scenarios | Re-test its gaps and every scenario these changes touch, with ready-for-build. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Re-check action, accessibility | Run accessibility-review again on the changed pages. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Re-check action, register | Check each finding against the prototype again, with refine-a-feature. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Re-check action, states | Run model-data-states again. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Re-check action, requirements | Check each requirement's status against the prototype again. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Details summary | [N] change / [N] changes | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Item tag | Assess | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Assess, no register | Doing the right thing: no findings register. Run refine-a-feature to audit old against new. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Assess, no scenarios | Built the right way: no scenarios and gaps. Run ready-for-build to list and test the scenarios. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Assess, no accessibility | Built the right way: no accessibility check. Run accessibility-review. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Empty To do | Nothing to do | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | H2 | Not blocking | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Intro under Not blocking | Medium and low gaps: decisions to make before build, but they don't block it. | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Details summary | [N] item / [N] items | Claude, interim (user, 18 Nov 2026: To do list) |
+| feature page | Severity tags | Medium / Low | Existing: `.claude/skills/ready-for-build/build-scenarios-doc.js:15` |
 | /assessments, feature page | Feature names | The eight names in the "Features and their children" table, without the brackets | Claude, interim (user, 18 Nov 2026) |
 
 **Wording to remove**

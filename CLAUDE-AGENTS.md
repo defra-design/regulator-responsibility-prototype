@@ -131,14 +131,14 @@ Once a feature is in the prototype and before engineers build it, the `refine-a-
 
 One place says where each feature is up to: `/assessments` (index) and `/assessments/<feature>`, worked out on each request by `app/utils/find-assessments.js` from the registry `app/docs/_assessments.json` and git. Brief: `briefs/2026-11-18-feature-assessments.md`.
 
-Each feature answers two questions from its children. The children are existing docs; the registry only lists them.
+Each feature page opens with a numbered **To do** list (Resolve: each blocking item with what to decide · Re-check: each child changed since it was assessed, with the commits · Assess: each missing check), then **Not blocking** (medium and low gaps). It then answers two questions from its children. The children are existing docs; the registry only lists them.
 
 | Lens | Child type | What it compares | Produced by | Open count read from |
 |---|---|---|---|---|
 | Doing the right thing | `register` | Agreed requirements, user needs, pain points, the live service and its code, the earlier design | `refine-a-feature` → `scripts/build-side-by-side.js` | Findings to resolve (gap, change, question, dropped, unresolved), or flags missing, change, question, explore |
-| Doing the right thing | `requirements` | Status of an agreed requirements set | hand, by the run that checks it | `<meta name="assessment-open">` |
+| Doing the right thing | `requirements` | Status of an agreed requirements set | hand, by the run that checks it | The child's `items` in the registry |
 | Built the right way | `scenarios` | Every scenario, broken flow, error and empty state and persona view: **the bug register** | `ready-for-build` → `build-scenarios-doc.js` | High-severity gaps only |
-| Built the right way | `accessibility` | WCAG 2.2 AA | `accessibility-review` | `<meta name="assessment-open">` |
+| Built the right way | `accessibility` | WCAG 2.2 AA | `accessibility-review` | The child's `items` in the registry (each Fail — A or AA) |
 | Built the right way | `states` (optional) | Data against the state rules | `model-data-states` | Not counted yet; used for staleness |
 
 **Rules (user, 18 Nov 2026):**
@@ -148,6 +148,14 @@ Each feature answers two questions from its children. The children are existing 
 - Ready for build only when both lenses are Clear.
 
 **Working with it:**
+- **Working through a feature's To do** ("go through v4 allocation", "resolve the to-do list"): take the items in the page's order, one at a time, with the four-option picker from memory `feedback-analysis-doc-triage` (agree, fix now · challenge or void · open question · future release). Record each decision in the item's own doc, never on the page:
+  - register finding → its `resolution` in the JSON, then rebuild
+  - scenario gap → re-test, then `pass` with `resolvedGap`/`fixed`, or `notAGap`
+  - requirements or accessibility item → the doc itself, then remove the item from the child's `items` in the registry
+  - Re-check → re-run that child's assessment, then set its `assessed`
+
+  Reload `/assessments/<feature>` after each so the list stays the source of truth.
+- Hand-written children (requirements, accessibility) list their open items in the registry as `items` (`id`, `title`, optional `detail`, `decide`, `anchor`), quoted word for word from the doc by the run that assessed them. Generated children are read from their JSON.
 - Asked to audit, check gaps, run scenarios or check accessibility: find the feature in the registry, update its child of that type, set `assessed`, and say what the page now shows. A new child only where the feature has none of that type. A new feature entry only for work going to build.
 - QA, route and persona findings that are real bugs: offer to add them as `gap` scenarios to the feature's scenarios child. Otherwise they stay in chat.
 - Build guides, refinement packs, flows, sitemaps and source docs are **evidence**: listed on the feature page, never carrying their own build verdict.

@@ -12,16 +12,17 @@ const { assess, REGISTRY } = require('../../app/utils/find-assessments')
 const ROOT = path.join(__dirname, '..', '..')
 
 const scenarios = (...severities) => JSON.stringify({
-  scenarios: [{ result: 'pass' }].concat(severities.map(s => ({ result: 'gap', gap: { severity: s } })))
+  scenarios: [{ result: 'pass' }].concat(severities.map((s, i) => ({ id: 'S-' + i, result: 'gap', gap: { severity: s } })))
 })
-const html = open => '<title>Doc</title>' + (open === undefined ? '' : `<meta name="assessment-open" content="${open}">`)
+const html = () => '<title>Doc</title>'
 
-// files: { path: text }; changed: true | false | null for every sha
+// files: { path: text }; changed: true | false | null (no git) for every sha
+const COMMIT = { sha: 'def1234', date: '2026-11-02', subject: 'feat: a change' }
 function run (children, files, changed = false) {
   const registry = { features: [{ slug: 'f', title: 'F', paths: ['app/views/f'], children, evidence: [] }] }
   return assess(registry, {
     read: f => (f in files ? files[f] : null),
-    changed: () => changed
+    log: () => (changed === null ? null : changed ? [COMMIT] : [])
   })[0]
 }
 
@@ -32,7 +33,7 @@ const a11y = { lens: 'way', type: 'accessibility', doc: 'a.html', assessed: at }
 const clearFiles = {
   'r.html': html(), 'r.json': JSON.stringify({ findings: [] }),
   's.html': html(), 's.json': scenarios('medium'),
-  'a.html': html(0)
+  'a.html': html()
 }
 
 test('S1: no right-thing child is Not assessed and not ready', () => {
@@ -99,9 +100,33 @@ test('S11: everything clear and unchanged is Ready for build', () => {
   expect(run([reg, scen, a11y], clearFiles).ready).toBe(true)
 })
 
-test('hand-written children read their count from assessment-open', () => {
-  const f = run([reg, scen, a11y], Object.assign({}, clearFiles, { 'a.html': html(3) }))
-  expect(f.way).toMatchObject({ status: 'open', open: 3 })
+test('hand-written children count the items the registry lists for them', () => {
+  const f = run([reg, scen, Object.assign({}, a11y, { items: [{ id: 'A1', title: 'x' }, { id: 'A2', title: 'y' }] })], clearFiles)
+  expect(f.way).toMatchObject({ status: 'open', open: 2 })
+})
+
+test('To do lists what blocks, then what changed, then what was never run, each actionable', () => {
+  const findings = [{ id: 'CS-01', group: 'gap', title: 'T', detail: 'D', decide: 'Q?' }]
+  const files = Object.assign({}, clearFiles, {
+    'r.json': JSON.stringify({ findings }),
+    's.json': JSON.stringify({ scenarios: [{ id: 'S-1', result: 'gap', situation: 'Sit', gap: { severity: 'high', gap: 'G', question: 'Q2?' } }] })
+  })
+  const f = run([reg, scen], files, true)
+  expect(f.todo.map(t => t.kind)).toEqual(['resolve', 'resolve', 'recheck', 'recheck', 'assess'])
+  expect(f.todo[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01' })
+  expect(f.todo[1]).toMatchObject({ id: 'S-1', title: 'Sit', detail: 'G', decide: 'Q2?', href: 's#S-1' })
+  expect(f.todo[2].changes).toEqual([COMMIT])
+  expect(f.todo[4]).toMatchObject({ kind: 'assess', key: 'accessibility' })
+})
+
+test('medium and low gaps are listed as not blocking, never in To do', () => {
+  const f = run([reg, scen, a11y], Object.assign({}, clearFiles, { 's.json': scenarios('medium', 'low') }))
+  expect(f.todo).toEqual([])
+  expect(f.notBlocking.map(i => i.severity)).toEqual(['medium', 'low'])
+})
+
+test('a feature with no children is told to run all three assessments', () => {
+  expect(run([], {}).todo.map(t => t.key)).toEqual(['register', 'scenarios', 'accessibility'])
 })
 
 describe('the registry', () => {
