@@ -257,30 +257,29 @@
   "findings": [
     {
       "id": "CS-01",
-      "group": "gap",
+      "group": "later",
       "title": "Nothing tells the team new work has arrived",
       "detail": "Unassigned lists new certificates, but nothing notifies the admin user, and the v4 regulator index shows no counts.",
       "raisedBy": [
         "CWM-01"
       ],
-      "decide": "Is a notification, or a count on the regulator index, needed in the first release? It is not in CA-01 to CA-14.",
-      "source": "app/views/v4/regulator-index.njk; requirements log CA-01 to CA-14"
+      "source": "app/views/v4/regulator-index.njk; requirements log CA-01 to CA-14; future release, team decision 18 Nov 2026"
     },
     {
       "id": "CS-02",
-      "group": "gap",
+      "group": "question",
       "title": "No way to mark or see priority",
       "detail": "Work is ordered by date only. With the obligation columns gone from the admin list (CS-16), a Not met certificate does not stand out either.",
       "raisedBy": [
         "CWM-11",
         "CWM-14"
       ],
-      "decide": "Is priority needed for CSoC, and if so, what makes a certificate a priority?",
+      "decide": "Is priority needed for CSoC, and if so, what makes a certificate a priority? Team note, 18 Nov 2026: \"This is an open question for CSoC - but for future allocation in caseworking priority will come from the flagging on data validation and compliance checks in the system which is a future release\"",
       "source": "User needs log; requirements log CA-01 to CA-14"
     },
     {
       "id": "CS-03",
-      "group": "gap",
+      "group": "later",
       "title": "No area teams, allocation by location or workload by area",
       "detail": "Work goes to people only, within the regulator’s own nation. Nothing allocates automatically, and no view breaks workload down by area.",
       "raisedBy": [
@@ -288,31 +287,28 @@
         "CWM-09",
         "CWM-18"
       ],
-      "decide": "Confirm these are out of scope for the first release. None is in CA-01 to CA-14.",
-      "source": "User needs log; requirements log CA-01 to CA-14"
+      "source": "User needs log; requirements log CA-01 to CA-14; future release, team decision 18 Nov 2026"
     },
     {
       "id": "CS-04",
-      "group": "gap",
+      "group": "later",
       "title": "Nothing shows what changed between submissions",
       "detail": "Each cancelled submission this year can be opened from Current year, but nothing compares it with the new one, so changes are found by hand.",
       "raisedBy": [
         "Pain point #2"
       ],
-      "decide": "Is comparing submissions in scope for CSoC? A draft brief, Comparing previous submissions, covers it.",
-      "source": "briefs/2026-11-16-compare-previous-submissions.md; prototype, Current year on certificate details"
+      "source": "briefs/2026-11-16-compare-previous-submissions.md; prototype, Current year on certificate details; future release, team decision 18 Nov 2026: \"comparing data submissions is a future design challenge to solve\""
     },
     {
       "id": "CS-05",
-      "group": "gap",
+      "group": "later",
       "title": "No view of patterns across producers",
       "detail": "The Download report (Excel) is the only view across producers. Nothing in the service shows trends or flags anomalies.",
       "raisedBy": [
         "Pain point #14",
         "MON-02"
       ],
-      "decide": "Is the Excel report enough for the first release?",
-      "source": "Prototype: Download report (Excel) on the list"
+      "source": "Prototype: Download report (Excel) on the list; future release, team decision 18 Nov 2026"
     },
     {
       "id": "CS-06",
@@ -327,7 +323,12 @@
         "MOR-44"
       ],
       "decide": "Confirm Welsh content is in the build plan.",
-      "source": "app/views/v4/includes/language-selector.njk; current-service-certificates-requirements, COC-01 Content shown"
+      "source": "app/views/v4/includes/language-selector.njk; current-service-certificates-requirements, COC-01 Content shown",
+      "resolution": {
+        "decision": "Void: \"we dont need to include welsh langugae in the prototype for now we can remove this\"",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-07",
@@ -340,18 +341,22 @@
         "MOR-40"
       ],
       "decide": "Use the platform’s general error page, or design a message for a failed decision?",
-      "source": "live-service-v4-gap-analysis (cross-cutting gaps); current-service-certificates-requirements, Not captured"
+      "source": "live-service-v4-gap-analysis (cross-cutting gaps); current-service-certificates-requirements, Not captured",
+      "resolution": {
+        "decision": "Fixed: if accepting or cancelling does not save, the regulator returns to certificate details, nothing changes, and an error summary shows. The message is [Placeholder] copy until it is written. Add ?v4-save-fails=yes to any page to try it.",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-08",
-      "group": "change",
+      "group": "later",
       "title": "A certificate found by search cannot be assigned from the results",
       "detail": "Search results say who holds each certificate but have no Assign action, so the admin user has to find it again on Unassigned.",
       "raisedBy": [
         "CWM-02"
       ],
-      "decide": "Add Assign to the search results, or accept the extra step?",
-      "source": "Prototype: admin list with a search"
+      "source": "Prototype: admin list with a search; future release, team decision 18 Nov 2026"
     },
     {
       "id": "CS-09",
@@ -363,7 +368,12 @@
         "COC-05-06"
       ],
       "decide": "Show No data until the producer submits, as the current service does?",
-      "source": "Prototype: certificate-details?orgId=100049 (v4 and v3 main); current-service-certificates-requirements, COC-05"
+      "source": "Prototype: certificate-details?orgId=100049 (v4 and v3 main); current-service-certificates-requirements, COC-05",
+      "resolution": {
+        "decision": "Fixed in CDP re-platform: until the producer submits, the Recycling obligations row says No data, as the Declaration section already does. Submission status stays Not submitted. Team note: \"fix it, but show no data for submission status and for the declaration section\"",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-10",
@@ -376,7 +386,12 @@
         "ALC-Q06"
       ],
       "decide": "Add an Assigned to row (a name, or Unassigned) to the summary list?",
-      "source": "Requirements log ALC-Q06"
+      "source": "Requirements log ALC-Q06",
+      "resolution": {
+        "decision": "Fixed: the admin user’s certificate details shows an Assigned to row (a name, or Unassigned) once the producer has submitted. A basic user sees only their own cases, so their page does not show it.",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-11",
@@ -389,7 +404,7 @@
         "Pain point #10",
         "ALC-Q05"
       ],
-      "decide": "Where does the audit trail of assignments live, and who sees it?",
+      "decide": "Where does the audit trail of assignments live, and who sees it? For the BA and product owner (CA-14), team decision 18 Nov 2026.",
       "source": "Requirements log CA-14 and ALC-Q05; flag a21-previous-submissions"
     },
     {
@@ -402,7 +417,12 @@
         "Pain point #37"
       ],
       "decide": "Scope the report to the regulator’s nation and add who holds each certificate?",
-      "source": "Prototype: Download report (Excel); v3 main export"
+      "source": "Prototype: Download report (Excel); v3 main export",
+      "resolution": {
+        "decision": "Reworked: the current report has every column reporting needs. CDP re-platform gets its own copy with the same information, plus an Assigned to column before Accepted by. Team note: \"THe current report has al the correct columns and information needed for reporting. lets make a new version for v4 which has all the same information so w can iterate safely in the future. we can just add another column which is assigned to. This can go before Accepted by\"",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-13",
@@ -413,7 +433,12 @@
         "v3 main"
       ],
       "decide": "Design these pages for CDP re-platform, or keep linking to v3 main?",
-      "source": "Prototype: links from Current year and Previous years"
+      "source": "Prototype: links from Current year and Previous years",
+      "resolution": {
+        "decision": "Agreed: CDP re-platform gets its own copies of the cancelled submission, the cancellation email and a previous year’s certificate, word for word, with back links that stay in CDP re-platform.",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-14",
@@ -424,11 +449,16 @@
         "CWM-22"
       ],
       "decide": "Is CWM-22 still a need for CSoC, or can it be retired?",
-      "source": "User needs log, CWM-22"
+      "source": "User needs log, CWM-22",
+      "resolution": {
+        "decision": "Void for CSoC: being assigned shows who is working a certificate, and the Environment Agency does not want caseworkers changing case status. CWM-22 stays in the needs log for other journeys.",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-15",
-      "group": "dropped",
+      "group": "question",
       "title": "No Not submitted tab",
       "detail": "The current service lists every organisation yet to submit (2,095 direct producers on CDP dev). In CDP re-platform they can be found only by search or in the Excel report. After a cancellation, the producer leaves the work tabs until it submits again.",
       "raisedBy": [
@@ -440,12 +470,12 @@
         "COC-01-11",
         "COC-01-18"
       ],
-      "decide": "Confirm: who chases organisations that have not submitted, and from where?",
+      "decide": "Who chases organisations that have not submitted, and from where? For the regulators’ compliance and enforcement leads, team decision 18 Nov 2026.",
       "source": "csoc-allocation-build-guide.html, section 1 (\"Do not show Not submitted as a tab\")"
     },
     {
       "id": "CS-16",
-      "group": "dropped",
+      "group": "question",
       "title": "No obligation columns on the admin list and search",
       "detail": "Recycling obligations, Percentage met and, for schemes, Regulation 43 are not on the admin user’s list or search results, so non-compliance cannot be spotted before opening a certificate. They stay on the details page and in the Excel report.",
       "raisedBy": [
@@ -460,7 +490,7 @@
         "COC-01-19",
         "COC-02-06"
       ],
-      "decide": "Confirm, or bring them back once the APIs can supply them?",
+      "decide": "What is the value of bringing them back, and the effort once the APIs can supply them? Team note, 18 Nov 2026: \"We know this isnt feasible now due to technical constraint, but we need to understand the value and effort it takes to bring it back in the future\"",
       "source": "csoc-allocation-build-guide.html, section 2 (for reviewing, not allocating; the APIs cannot supply them yet)"
     },
     {
@@ -473,7 +503,12 @@
         "ENG-04"
       ],
       "decide": "Confirm automatic emails stay out of scope.",
-      "source": "Team decision: automatic email triggers out of scope"
+      "source": "Team decision: automatic email triggers out of scope",
+      "resolution": {
+        "decision": "Void: \"We havent automated email reminders in the service so we can remove this\"",
+        "by": "Team decision",
+        "date": "18 Nov 2026"
+      }
     },
     {
       "id": "CS-18",
