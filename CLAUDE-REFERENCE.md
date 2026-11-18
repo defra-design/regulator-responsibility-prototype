@@ -742,7 +742,7 @@ For single inputs, the label IS the heading (`isPageHeading: true` + `classes: "
 - **Limit displayed data to 15–25 items** using `.slice()` in route handlers.
 - **Apply generous spacing** — `govuk-spacing(4)` to `govuk-spacing(6)` for custom containers.
 - **Always apply `govuk-link` class** to links in custom components.
-- **Search boxes**: icon-only button (magnifying glass SVG) flush against input, no gap.
+- **Search boxes**: MoJ search component (https://design-patterns.service.justice.gov.uk/components/search/), inline layout with the icon button (`iconButton: true`). Keep MoJ's own spacing and width — no custom SCSS. v4's shared button: `v4/includes/search-button.njk`.
 
 ### Data conventions
 

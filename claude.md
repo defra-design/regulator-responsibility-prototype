@@ -89,7 +89,7 @@ Full wording and code for each: CLAUDE-REFERENCE.md "Front-end rules".
 - Every table sits in `<div class="moj-scrollable-pane" role="region" tabindex="0">`, with no `aria-label`.
 - One MoJ module per `data-module` — wrap the second in its own div.
 - SCSS: GOV.UK utility class, then mixin, then combined classes, only then custom SCSS, inside the version's `.vN { }` wrapper.
-- Design: efficiency over one-thing-per-page; GOV.UK macros and grid, not raw HTML or custom grid; sentence case; `govukTable` for lists, stacked full-width sections, 15–25 rows; `govuk-link` on links in custom components; generous spacing (`govuk-spacing(4)`–`(6)`); search boxes have an icon-only button flush against the input.
+- Design: efficiency over one-thing-per-page; GOV.UK macros and grid, not raw HTML or custom grid; sentence case; `govukTable` for lists, stacked full-width sections, 15–25 rows; `govuk-link` on links in custom components; generous spacing (`govuk-spacing(4)`–`(6)`); search boxes use the MoJ search component, inline layout with the icon button, no custom spacing.
 - Components: radios over selects; inline radios only for yes/no; never a date picker; a caption on every table; `format: "numeric"` only for purely numeric data; `visuallyHiddenText` on change links; `behaviour: "exclusive"` for "None"; "Select all that apply" hint on checkboxes; `govukErrorSummary` plus inline `errorMessage`; for a single question the label or legend is the H1.
 - Data: `orgName` for organisations, `name` for people; `refNumber` only on registration submissions; check fields exist; `spellcheck: false` on names, references, codes and emails; `autocomplete` attributes.
 

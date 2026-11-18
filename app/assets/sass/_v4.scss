@@ -320,25 +320,6 @@
     }
   }
 
-  // MoJ Frontend 11 search: the button sits inside .moj-search__input-wrapper
-  // (a flex row) next to the input. The input takes half the row, the button
-  // sits flush against it.
-  .v4-search-flush {
-    .moj-search__input-wrapper > .moj-search__input {
-      flex: 0 1 50%;
-    }
-
-    .moj-search__button {
-      margin-left: 0;
-    }
-
-    @include govuk-media-query($until: tablet) {
-      .moj-search__input-wrapper > .moj-search__input {
-        flex: 1 1 auto;
-      }
-    }
-  }
-
   // MoJ filter layout, used by the two registration filter variants in
   // cdp-migration/registration/ (index--moj-filter, index--moj-filter-side).
   .v4-filter-layout {
@@ -457,12 +438,6 @@
       .moj-filter__header-action {
         display: none;
       }
-    }
-  }
-
-  .v4-search-flush--full-width {
-    .moj-search__input-wrapper > .moj-search__input {
-      flex: 1 1 auto;
     }
   }
 
