@@ -378,10 +378,9 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     res.redirect(detailsUrl(orgId))
   })
 
-  // A Previous years link. A bad address (unknown organisation, a year with no
-  // certificate) returns to this journey rather than to v3.
-  // shortcut: a good one opens v3's producer certificate page, as v4 linked
-  // before; copy that page into v4 if it needs v4's layout.
+  // A Previous years link: the certificate or statement as the producer saw
+  // it. v4's own copy of main's page (CSOC-02). A bad address (unknown
+  // organisation, a year with no certificate) returns to this journey.
   router.get(path + '/producer-certificate', function (req, res) {
     var orgId = req.query.orgId
     var year = parseInt(req.query.year, 10)
@@ -389,7 +388,34 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var entry = buildPreviousCertificates(cert).find(function (e) { return e.year === year })
     if (!entry || entry.submissionStatus !== 'Submitted') return res.redirect(detailsUrl(orgId))
-    res.redirect('/v3/certificates-of-compliance/main/producer-certificate?orgId=' + encodeURIComponent(orgId) + '&year=' + year)
+    res.render(view + '/producer-certificate', locals(cert, producerCertificateLocals(cert, entry, year)))
+  })
+
+  // A cancelled submission, as it was when it was cancelled. v4's own copy of
+  // main's page (CSOC-02). ?cancellation=<n> picks which, oldest first; without
+  // it, the most recent. Nothing cancelled: back to details.
+  router.get(path + '/cancelled-submission', function (req, res) {
+    applyPersonaForJourney(req, personaKey)
+    var cert = certFor(req, res, req.query.orgId)
+    if (!cert) return
+    var data = cancelledSubmissionLocals(cert, req.query.cancellation, submissionUrlsFor(cert, base))
+    if (!data) return res.redirect(detailsUrl(cert.orgId))
+    res.render(view + '/cancelled-submission', locals(data.cert, data))
+  })
+
+  // The cancellation email sent to the producer. v4's own copy of main's page
+  // (CSOC-02).
+  router.get(path + '/email-cancelled', function (req, res) {
+    applyPersonaForJourney(req, personaKey)
+    var cert = certFor(req, res, req.query.orgId)
+    if (!cert) return
+    // A cancellation made in this session holds its reason and note in the
+    // overrides; one in the data has them on the certificate.
+    var override = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[cert.orgId] || {}
+    res.render(view + '/email-cancelled', locals(cert, {
+      cancelReason: override.cancelReason || cert.cancelReason || null,
+      cancelNote: override.cancelNote || cert.cancelNote || null
+    }))
   })
 }
 
@@ -399,6 +425,159 @@ function saveFails (req, orgId) {
   if (req.session.data['v4-save-fails'] !== 'yes') return false
   req.session.data[SESSION_KEYS.SAVE_FAILED] = orgId
   return true
+}
+
+// ============================================
+// v4's copies of main's cancelled submission and producer certificate pages
+// (CSOC-02, decided 18 Nov 2026). Copied from app/routes/v3/main-coc.js
+// (getCancelledSubmissionData, the producer-certificate route and the two
+// historical helpers) so v4 can change them without touching main.
+// ============================================
+
+// The cancelled submission's snapshot: the cert overlaid with that
+// cancellation's own details. Null when nothing was cancelled.
+function cancelledSubmissionLocals (cert, at, urls) {
+  var cancellations = (cert.submissionHistory || []).filter(function (entry) {
+    return entry.action === 'Cancelled'
+  })
+  if (!cancellations.length) return null
+
+  at = parseInt(at, 10)
+  var entry = (at >= 0 && cancellations[at]) ? cancellations[at] : cancellations[cancellations.length - 1]
+  // Only the submission the producer is on now owns the cert's submission date.
+  var isCurrent = cert.reviewStatus === 'Cancelled' &&
+    entry === cancellations[cancellations.length - 1]
+
+  // When this submission arrived — the date the history table and the report
+  // give it. Its time is known only when the date is the cert's own.
+  var cancelledEvents = cocUtils.buildEventLog(cert, urls).filter(function (event) {
+    return event.action === 'Cancelled'
+  })
+  var submittedOn = (cancelledEvents[cancellations.indexOf(entry)] || {}).submittedDateIso || null
+  var ownParsed = cert.submissionDate ? new Date(cert.submissionDate) : null
+  var ownDate = ownParsed && !isNaN(ownParsed.getTime()) ? ownParsed.toISOString().split('T')[0] : null
+  var keepsTime = isCurrent && submittedOn && submittedOn === ownDate
+
+  var snapshot = Object.assign({}, cert, {
+    reviewStatus: 'Cancelled',
+    reviewedBy: entry.by || null,
+    reviewDate: entry.date || null,
+    actionTime: entry.time || null,
+    cancelReason: entry.reason || cert.cancelReason || null,
+    submissionDate: submittedOn,
+    submissionTime: keepsTime ? cert.submissionTime : null,
+    // The current year up to and including this cancellation; its own is unlinked.
+    submissionHistory: buildCurrentYearHistory(cert, cancellations.indexOf(entry), urls)
+  })
+
+  return {
+    cert: snapshot,
+    obligationStatus: snapshot.obligationStatus,
+    breakdown: snapshot.breakdown,
+    isMonitoring: false
+  }
+}
+
+function historicalHash (seed) {
+  var h = 0
+  for (var i = 0; i < seed.length; i++) {
+    h = ((h << 5) - h) + seed.charCodeAt(i)
+    h = h & h
+  }
+  return Math.abs(h)
+}
+
+// A material breakdown consistent with the year's overall status: Met means
+// every material met; Not met means at least one material not met.
+function buildHistoricalBreakdown (cert, year, isMet) {
+  if (!cert.breakdown || cert.breakdown.length === 0) return []
+
+  if (isMet) {
+    return cert.breakdown.map(function (m) {
+      var acquired = Math.max(m.acquiredTonnes || 0, m.obligationTonnes || 0)
+      return Object.assign({}, m, {
+        acquiredTonnes: acquired,
+        awaitingTonnes: 0,
+        shortfall: 0,
+        status: 'met'
+      })
+    })
+  }
+
+  var alreadyHasShortfall = cert.breakdown.some(function (m) { return m.status === 'not-met' })
+  if (alreadyHasShortfall) return cert.breakdown
+
+  // Only a material with an obligation can fall short of it.
+  var candidates = []
+  cert.breakdown.forEach(function (m, idx) { if ((m.obligationTonnes || 0) > 0) candidates.push(idx) })
+  if (candidates.length === 0) return cert.breakdown
+  var pickIdx = candidates[historicalHash(cert.orgId + '-shortfall-' + year) % candidates.length]
+  return cert.breakdown.map(function (m, idx) {
+    if (idx === pickIdx) {
+      var shortfall = Math.max(1, Math.round((m.obligationTonnes || 0) * 0.15))
+      var obligation = m.obligationTonnes || 0
+      return Object.assign({}, m, {
+        acquiredTonnes: Math.max(0, obligation - shortfall),
+        awaitingTonnes: 0,
+        shortfall: shortfall,
+        status: 'not-met'
+      })
+    }
+    return m
+  })
+}
+
+// Everything comes off the Previous years row for that year, so the page
+// cannot disagree with the row that linked to it.
+function producerCertificateLocals (cert, entry, year) {
+  var isMet = entry.obligationStatus === 'Met'
+  var breakdown = buildHistoricalBreakdown(cert, year, isMet)
+
+  function row (label, obligation, awaiting, accepted) {
+    var outstanding = Math.max(0, obligation - accepted)
+    return { label: label, obligation: obligation, awaiting: awaiting, accepted: accepted, outstanding: outstanding, met: outstanding === 0 }
+  }
+  function totals (rows) {
+    return rows.reduce(function (t, r) {
+      t.obligation += r.obligation
+      t.awaiting += r.awaiting
+      t.accepted += r.accepted
+      t.outstanding += r.outstanding
+      return t
+    }, { label: 'Totals', obligation: 0, awaiting: 0, accepted: 0, outstanding: 0 })
+  }
+
+  var materialRows = breakdown.map(function (m) {
+    return row(m.materialLabel, m.obligationTonnes || 0, m.awaitingTonnes || 0, m.acquiredTonnes || 0)
+  })
+  var materialTotals = totals(materialRows)
+  materialTotals.met = materialTotals.outstanding === 0
+
+  // Glass splits into remelt (75%) and remaining glass, as on details.
+  var glass = breakdown.find(function (m) { return m.materialKey === 'glass' }) || {}
+  var glassObligation = glass.obligationTonnes || 0
+  var glassAwaiting = glass.awaitingTonnes || 0
+  var glassAccepted = glass.acquiredTonnes || 0
+  var remelt = row('Glass remelt', Math.round(glassObligation * 0.75), Math.round(glassAwaiting * 0.75), Math.round(glassAccepted * 0.75))
+  var remaining = row('Remaining glass', glassObligation - remelt.obligation, glassAwaiting - remelt.awaiting, glassAccepted - remelt.accepted)
+  var glassRows = [remelt, remaining]
+  var glassTotals = totals(glassRows)
+  glassTotals.met = glassTotals.outstanding === 0
+
+  return {
+    cert: cert,
+    year: year,
+    isStatement: cert.type === 'compliance-scheme',
+    isMet: isMet,
+    reg43Met: entry.reg43Status === 'Compliant',
+    submissionDate: entry.submissionDate,
+    nameOnAccount: (cert.contact && cert.contact.name) || '',
+    signatoryName: (cert.signer && cert.signer.name) || '',
+    materialRows: materialRows,
+    materialTotals: materialTotals,
+    glassRows: glassRows,
+    glassTotals: glassTotals
+  }
 }
 
 // A cancellation ends the current submission; the producer must make a
@@ -707,6 +886,9 @@ function _orgHash (str) {
 // list, count and assignment here reads the filtered set.
 var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
 var enrichAllCertificates = require('../../lib/data/certificates').enrichCertificates
+var buildCurrentYearSubmissions = require('../../lib/data/certificates').buildCurrentYearSubmissions
+var buildEventLog = require('../../lib/data/certificates').buildEventLog
+var reportWorkbook = require('../../lib/report-workbook')
 function enrichCertificates (overrides) {
   return enrichAllCertificates(overrides).filter(function (c) { return inRegulatorPool(c.orgId) })
 }
@@ -1343,7 +1525,8 @@ function journeyBaseFor (persona) {
 function submissionUrlsFor (cert, journeyBase) {
   return {
     detailsUrl: journeyBase + '/certificate-details?orgId=' + encodeURIComponent(cert.orgId),
-    snapshotUrl: '/v3/certificates-of-compliance/main/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
+    // v4's own copy of main's page (CSOC-02), under the persona's journey.
+    snapshotUrl: journeyBase + '/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
   }
 }
 
@@ -1748,7 +1931,7 @@ function registerM3AllocationRoutes (router) {
     res.render(version + ROUTE_ROOT + '/admin-user/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
-      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null) }),
+      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor('admin-user'))) }),
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
@@ -1986,7 +2169,7 @@ function registerM3AllocationRoutes (router) {
     res.render(version + ROUTE_ROOT + '/basic-user/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
-      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null) }),
+      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor('basic-user'))) }),
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
@@ -2798,7 +2981,137 @@ function getCaseworkerItems (req, currentUserId, ver) {
 }
 
 // Register this instance's routes, or only those routeFilter keeps.
+// ------------------------------------------
+// GET /export-all — the Download report (Excel), CDP re-platform's own copy
+// ------------------------------------------
+//
+// A copy of v3 main's export-all (app/routes/v3/main-coc.js, buildAllExport),
+// so this one can change without touching main (CSOC-01, decided 18 Nov 2026).
+// Same rows and columns, plus Assigned to before Accepted by. Every UK nation,
+// as main's: only producers in this regulator's pool can hold an assignee, so
+// the rest leave Assigned to empty. Main's one-row-per-submission design
+// variant and its ?period=closed read are not copied: nothing here links to them.
+function buildCsocReport (req, res, next) {
+  var producerType = req.query['producer-type']
+  if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') {
+    producerType = 'direct-producer'
+  }
+  var isCs = producerType === 'compliance-scheme'
+
+  seedAllocationsIfEmpty(req)
+  var certs = addAllocationData(
+    enrichAllCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}),
+    req.session.data[SESSION_KEYS.ALLOCATIONS] || {},
+    getTeamMembers()
+  )
+    .filter(function (cert) { return cert.type === producerType })
+    .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
+
+  // Each producer's period, resolved once: where it is now, how many times it
+  // has been cancelled, and every decision in order.
+  var rows = certs.map(function (cert) {
+    var submissions = buildCurrentYearSubmissions(cert)
+    var current = submissions[submissions.length - 1]
+    var decisions = buildEventLog(cert)
+    return {
+      cert: cert,
+      status: current.status,
+      submissionDate: current.date,
+      cancellationEvents: decisions.filter(function (d) { return d.action === 'Cancelled' }),
+      statusesWhenCancelled: submissions
+        .filter(function (s) { return s.status === 'Cancelled' })
+        .map(function (s) { return s.statusWhenCancelled }),
+      decisions: decisions
+    }
+  })
+
+  // What was done to the submission the producer is on now. Empty, not
+  // "No data": a spreadsheet reads an empty cell as nothing.
+  var currentAction = function (r, field) {
+    if (r.status !== 'Accepted') return ''
+    var last = r.decisions[r.decisions.length - 1] || {}
+    return last[field] || ''
+  }
+
+  var columns = [
+    { label: 'Organisation name', value: function (r) { return r.cert.orgName } },
+    { label: 'Organisation ID', value: function (r) { return r.cert.orgId } },
+    { label: 'Status', value: function (r) { return r.status } }
+  ]
+
+  if (isCs) {
+    columns.push({
+      label: 'Regulation 43',
+      value: function (r) {
+        if (r.status === 'Not submitted') return ''
+        return r.cert.reg43Status === 'compliant' ? 'Compliant' : 'Not compliant'
+      }
+    })
+  }
+
+  columns.push(
+    { label: 'Recycling obligations', value: function (r) { return r.cert.obligationStatus === 'met' ? 'Met' : 'Not met' } },
+    { label: 'Percentage met', value: function (r) { return r.cert.obligationPercent } },
+    {
+      label: 'Total obligation (tonnes)',
+      value: function (r) {
+        return (r.cert.breakdown || []).reduce(function (sum, m) {
+          return sum + (m.obligationTonnes || 0)
+        }, 0)
+      }
+    },
+    {
+      label: 'Date submitted',
+      value: function (r) { return r.submissionDate ? formatDisplayDate(r.submissionDate) : '' }
+    },
+    { label: 'Date accepted', value: function (r) { return currentAction(r, 'date') } },
+    // Who holds the producer's case now, as the lists show it (CSOC-01).
+    { label: 'Assigned to', value: function (r) { return r.cert.allocatedToName || '' } },
+    { label: 'Accepted by', value: function (r) { return currentAction(r, 'by') } },
+    { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } }
+  )
+
+  // One block per cancellation, oldest first, as far as the most cancelled
+  // producer goes. Variable width, so it goes last.
+  var longest = rows.reduce(function (most, row) {
+    return Math.max(most, row.cancellationEvents.length)
+  }, 0)
+  for (var step = 0; step < longest; step++) {
+    ;(function (at) {
+      var label = 'Cancellation ' + (at + 1)
+      var nth = function (list) { return list[at] }
+      var cancellation = function (r) { return nth(r.cancellationEvents) || {} }
+      columns.push(
+        { label: 'Date submitted', group: label, value: function (r) { return cancellation(r).submittedDate || '' } },
+        { label: 'Date cancelled', group: label, value: function (r) { return cancellation(r).date || '' } },
+        { label: 'Cancelled by', group: label, value: function (r) { return cancellation(r).by || '' } },
+        { label: 'Reason', group: label, value: function (r) { return cancellation(r).reason || '' } },
+        { label: 'Status when cancelled', group: label, value: function (r) { return nth(r.statusesWhenCancelled) || '' } }
+      )
+    })(step)
+  }
+
+  var downloadedOn = new Date()
+  var pad = function (n) { return String(n).padStart(2, '0') }
+  var fileDate = pad(downloadedOn.getDate()) + '-' + pad(downloadedOn.getMonth() + 1) +
+    '-' + downloadedOn.getFullYear()
+  var filename = COMPLIANCE_YEAR + '-csoc-' +
+    (isCs ? 'compliance-schemes' : 'direct-producers') + '-all-' + fileDate + '.xlsx'
+
+  reportWorkbook.buildGroupedSheetWorkbook({
+    columns: columns,
+    rows: rows.map(function (row) {
+      return columns.map(function (col) { return col.value(row) })
+    })
+  }).then(function (body) {
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
+    res.send(body)
+  }).catch(function (err) { next(err) })
+}
+
 function register (router) {
+  router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
   // The shared allocation routes: assign, unassign, assign to me and assign
   // by count under the admin user's path, bulk assign under the journey's.
   // Assigned tab (Cancelled tab flag on): each table's Unassign acts on that table's ticked

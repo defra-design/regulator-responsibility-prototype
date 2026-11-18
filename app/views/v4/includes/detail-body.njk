@@ -233,7 +233,7 @@
     {# Prototype helper: persistent link to view the email sent to the organisation #}
     {% if cert.reviewStatus == 'Cancelled' %}
       <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-        <a href="/v3/certificates-of-compliance/main/email-cancelled?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
+        <a href="{{ journeyBase + '/email-cancelled' if journeyBase else '/v3/certificates-of-compliance/main/email-cancelled' }}?orgId={{ cert.orgId }}" class="govuk-link">View the email sent to {{ cert.orgName }}</a>
       </p>
     {% endif %}
 

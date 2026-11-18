@@ -128,8 +128,11 @@ function buildCurrentYearSubmissions (cert) {
 // A cancelled submission's page is a snapshot: its Current year stops at that
 // submission's own cancellation, so nothing that happened after it — a later
 // acceptance, cancellation or re-submission — is listed there.
-function buildCurrentYearHistory (cert, viewing) {
-  var urls = submissionUrlsFor(cert)
+//
+// urls (optional): { snapshotUrl } for the cancelled submission links. v4
+// passes its own so they stay in v4 (CSOC-02); main's are the default.
+function buildCurrentYearHistory (cert, viewing, urls) {
+  urls = urls || submissionUrlsFor(cert)
   var submissions = buildCurrentYearSubmissions(cert)
   var rows = []
   var isSnapshot = viewing !== null && viewing !== undefined

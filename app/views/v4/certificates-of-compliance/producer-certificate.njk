@@ -1,0 +1,205 @@
+{# The certificate or statement of compliance as the producer sees it,
+   recreated from the producer prototype (producer-responsibility-prototype,
+   app/views/csoc/): certificate-of-compliance-met, -not-met,
+   statement-of-compliance-met and -not-met. Wording is carried across
+   verbatim from those four pages; only the year, the organisation's details
+   and the figures come from this prototype's data. One deliberate change:
+   the certificate's declaration says "approved or delegated person", as the
+   statement and this prototype's details page do, where the producer
+   prototype's certificate says "approved person" (agreed 15 Oct 2026).
+
+   Opened in a new tab from the "Previous years" table
+   (v3/macros/coc-previous-years) on every CSoC details page.
+
+   Context (from the route):
+     cert            the organisation
+     year            the relevant year of this certificate
+     isStatement     a compliance scheme, so a statement of compliance
+     isMet           that year's recycling obligations were met
+     reg43Met        a scheme's Regulation 43 outcome for that year
+     submissionDate  when that year's certificate was submitted
+     nameOnAccount, signatoryName
+     materialRows, materialTotals, glassRows, glassTotals
+                     { label, obligation, awaiting, accepted, outstanding, met } #}
+{# v4's own copy of v3 main's producer-certificate page (CSOC-02, decided
+   18 Nov 2026), so v4 can change it without touching main. #}
+{% extends "layouts/" + version + ".njk" %}
+
+{% set docType = "statement" if isStatement else "certificate" %}
+{% set metStatus = "met" if isMet else "not-met" %}
+
+{% block pageTitle %}
+  {{ year }} {{ docType }} of compliance – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{# Opened in a new tab, so there is nothing to go back to. #}
+{% block beforeContent %}{% endblock %}
+
+{% macro statusTag(met) %}
+  {%- if met -%}
+    {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+  {%- else -%}
+    {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+  {%- endif -%}
+{% endmacro %}
+
+{% macro obligationsTable(caption, rows, totals) %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    <table class="govuk-table v3-certificate-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">{{ caption }}</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Material</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for r in rows %}
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">{{ r.label }}</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.obligation | numComma }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.awaiting | numComma }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.accepted | numComma }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.outstanding | numComma }}</td>
+            <td class="govuk-table__cell">{{ statusTag(r.met) }}</td>
+          </tr>
+        {% endfor %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">{{ totals.label }}</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ totals.obligation | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ totals.awaiting | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ totals.accepted | numComma }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ totals.outstanding | numComma }}</td>
+          <td class="govuk-table__cell">{{ statusTag(totals.met) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}
+
+{% block content %}
+
+  <span class="govuk-caption-xl">Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</span>
+  <h1 class="govuk-heading-xl">{{ year }} {{ docType }} of compliance</h1>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if isStatement %}
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "Compliance scheme" },          value: { text: cert.orgName } },
+            { key: { text: "Compliance scheme operator" }, value: { text: "Hanley Analytics South West Ltd" } },
+            { key: { text: "Organisation ID" },            value: { text: cert.orgId } },
+            { key: { text: "Address" },                    value: { html: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP" } },
+            { key: { text: "Name on account" },            value: { text: nameOnAccount } },
+            { key: { text: "Date of submission" },         value: { text: submissionDate } },
+            { key: { text: "Regulator" },                  value: { text: "Environment Agency" } }
+          ]
+        }) }}
+      {% else %}
+        {{ govukSummaryList({
+          rows: [
+            { key: { text: "Organisation name" },    value: { text: cert.orgName } },
+            { key: { text: "Organisation ID" },       value: { text: cert.orgId } },
+            { key: { text: "Address" },               value: { html: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP" } },
+            { key: { text: "Name on account" },       value: { text: nameOnAccount } },
+            { key: { text: "Date of submission" },    value: { text: submissionDate } },
+            { key: { text: "Regulator" },             value: { text: "Environment Agency" } }
+          ]
+        }) }}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if isStatement %}
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Compliance status</h2>
+
+    {% if isMet and reg43Met %}
+      <div class="v3-certificate-status v3-certificate-status--met">
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0">Compliant with regulation 43 requirements</p>
+      </div>
+
+      <p class="govuk-body">{{ cert.orgName }} met its {{ year }} recycling obligations and complied with all other regulation 43 requirements.</p>
+    {% else %}
+      <div class="v3-certificate-status v3-certificate-status--not-met">
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0">Not compliant with regulation 43 requirements</p>
+      </div>
+
+      <p class="govuk-body">
+        {% if metStatus == 'met' and not reg43Met %}
+          {{ cert.orgName }} met its {{ year }} recycling obligations but did not comply with all other regulation 43 requirements.
+        {% elif metStatus != 'met' and reg43Met %}
+          {{ cert.orgName }} did not meet its {{ year }} recycling obligations but did comply with all other regulation 43 requirements.
+        {% else %}
+          {{ cert.orgName }} did not meet its {{ year }} recycling obligations or comply with all other regulation 43 requirements.
+        {% endif %}
+      </p>
+    {% endif %}
+  {% else %}
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Recycling obligations status</h2>
+
+    {% if isMet %}
+      <div class="v3-certificate-status v3-certificate-status--met">
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0">Recycling obligations met</p>
+      </div>
+    {% else %}
+      <div class="v3-certificate-status v3-certificate-status--not-met">
+        <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0">Recycling obligations not met</p>
+      </div>
+    {% endif %}
+  {% endif %}
+
+  <h2 class="govuk-heading-l govuk-!-margin-top-8">Recycling obligations</h2>
+  {% if isMet and not isStatement %}
+    <p class="govuk-body">All values are shown in whole tonnes.</p>
+  {% else %}
+    <p class="govuk-body">All values are in tonnes.</p>
+  {% endif %}
+
+  {{ obligationsTable("Recycling obligations", materialRows, materialTotals) }}
+
+  <h3 class="govuk-heading-m">Glass recycling obligation breakdown</h3>
+
+  {{ obligationsTable("Glass recycling obligation breakdown", glassRows, glassTotals) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Declaration</h2>
+
+      {% if isStatement %}
+        <p class="govuk-body">By entering your name and submitting this statement of compliance, you are verifying:</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>you are an approved or delegated person who is eligible to submit this statement of compliance on behalf of {{ cert.orgName }}</li>
+          <li>the information you are submitting is accurate</li>
+          <li>you understand that you may face enforcement action if you submit false or misleading information</li>
+        </ul>
+
+        <p class="govuk-body govuk-!-margin-bottom-8">Statement verified by: <strong>{{ signatoryName }}</strong></p>
+      {% else %}
+        <p class="govuk-body">By entering your name and submitting this certificate of compliance, you are verifying:</p>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>you are an approved or delegated person who is eligible to submit this certificate of compliance on behalf of {{ cert.orgName }}</li>
+          <li>the information you are submitting is accurate</li>
+          <li>you understand that you may face enforcement action if you submit false or misleading information</li>
+        </ul>
+
+        <p class="govuk-body govuk-!-margin-bottom-8">Certificate verified by: <strong>{{ signatoryName }}</strong></p>
+      {% endif %}
+
+      {{ govukButton({
+        text: "Download this " + docType + " as a PDF",
+        href: "#",
+        classes: "govuk-button--secondary"
+      }) }}
+
+    </div>
+  </div>
+
+{% endblock %}

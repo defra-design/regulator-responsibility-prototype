@@ -75,11 +75,12 @@ decisions:
 | CSoC helpers | `app/lib/coc-utils.js`, `app/lib/coc-report.js`, `app/utils/date-utils.js` | Obligation and report maths, not design |
 | Chrome plumbing | `app/lib/branding.js`, `app/lib/navigation.js`, `app/lib/rbac.js` | Defra header, account menu, team lookup |
 
-Links that still open v3 pages: the certificate report download (Excel), the
-cancelled-submission snapshot, the producer's certificate for a previous year,
-the cancellation email, and the footer's "Advance past deadline" tool. They
-are main's pages, and point at `/v3/certificates-of-compliance/main/`
-explicitly.
+The certificate report download (Excel), the cancelled-submission snapshot,
+the producer's certificate for a previous year and the cancellation email are
+v4's own copies of main's (CSOC-01 and CSOC-02, 18 Nov 2026), under each
+persona's journey; the report adds Assigned to. Still v3: the footer's
+"Advance past deadline" tool, which points at
+`/v3/certificates-of-compliance/main/` explicitly.
 
 ## Who you are
 

@@ -1,0 +1,18 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{% block pageTitle %}
+  Cancelled submission – {{ cert.orgName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back to all submissions",
+    href: journeyBase + "/certificates?producer-type=" + cert.type
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {# v4's own copy of main's cancelled submission page (CSOC-02). The route
+     sets journeyBase to the persona's root, so links stay in its journey. #}
+  {% include "v4/includes/cancelled-submission-body.njk" %}
+{% endblock %}
