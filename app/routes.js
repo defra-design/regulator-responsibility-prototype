@@ -812,7 +812,7 @@ const DOCS_SECTIONS = [
       { title: 'Registration', docs: ['cdp-option-2-1-registration-side-by-side'] },
       { title: 'Packaging data', docs: ['cdp-option-2-1-packaging-data-side-by-side'] },
       { title: 'Approved and delegated people', docs: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options'] },
-      { title: 'CSoC', docs: ['csoc-option-2-1-needs-and-gaps', 'current-service-certificates-requirements'] }
+      { title: 'CSoC', docs: ['current-service-certificates-requirements'] }
     ]
   },
   {
