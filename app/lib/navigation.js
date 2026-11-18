@@ -134,6 +134,7 @@ function buildDocsNavigation (req) {
     { text: 'Notes and thinking', href: '/docs', current: within('/docs') && !isBuildGuide && !isPatterns },
     { text: 'Change log', href: '/changes', current: within('/changes') },
     { text: 'Build guides', href: '/build-guides', current: within('/build-guides') || isBuildGuide },
+    { text: 'Assessments', href: '/assessments', current: within('/assessments') },
     { text: 'Patterns', href: '/docs/design-patterns/patterns/patterns', current: isPatterns }
   ]
 }

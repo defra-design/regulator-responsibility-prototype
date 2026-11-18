@@ -195,6 +195,13 @@ Here it goes in the docs library instead: copy `app/docs/_template.html` to
 `app/docs/<topic>/audits/<feature>-accessibility.html`, set
 `<meta name="artifact-type" content="audit">` and the date, and give the user
 the `/docs/<topic>/audits/<feature>-accessibility` URL. No `.callout` boxes.
+The report is the feature's accessibility child at `/assessments/<feature>`
+(CLAUDE-AGENTS.md "Feature assessments"). If the feature already lists one,
+update that file rather than writing another. Put the number of Fail — A and
+Fail — AA findings in `<meta name="assessment-open" content="N">` (0 when it
+meets AA), then in `app/docs/_assessments.json` add or update the child
+(`lens: "way"`, `type: "accessibility"`) and set its `assessed` to today and
+the short sha of HEAD.
 <!-- /repo-only -->
 
 Structure it as:

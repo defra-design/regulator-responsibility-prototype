@@ -1,0 +1,74 @@
+{% extends "layouts/main.html" %}
+{% from "macros/assessment-tag/macro.njk" import assessmentTag %}
+
+{# One feature's assessment: both lenses, their child docs and the evidence.
+   Worked out on each request by app/utils/find-assessments.js. #}
+
+{% block pageTitle %}
+  {{ feature.title }} – Assessments – {{ serviceName }} prototype
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Assessments", href: "/assessments" }) }}
+{% endblock %}
+
+{% block content %}
+  {% set lenses = [
+    { heading: "Doing the right thing", hint: "Checked against requirements, user needs, pain points and the live service.", lens: feature.thing },
+    { heading: "Built the right way", hint: "Checked for bugs, error and empty states, and accessibility.", lens: feature.way }
+  ] %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <span class="govuk-caption-l">Assessment</span>
+      <h1 class="govuk-heading-l">{{ feature.title }}</h1>
+      <p class="govuk-body">{{ assessmentTag({ status: "ready" if feature.ready else "not-ready" }) }}</p>
+
+      {% for l in lenses %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">{{ l.heading }}</h2>
+        <p class="govuk-body">{{ l.hint }}</p>
+        <p class="govuk-body">{{ assessmentTag({ status: l.lens.status, open: l.lens.open }) }}</p>
+
+        {% if l.lens.children.length %}
+          {% set rows = [] %}
+          {% for c in l.lens.children %}
+            {% set statusCell %}
+              {{ assessmentTag({ status: c.status, open: c.open }) }}
+              {% if c.changed === true %}
+                <p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">Changed since {{ c.assessed | displayDate }}</p>
+              {% elif c.changed !== true and c.changed !== false and c.status != "missing" %}
+                <p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">Can't check for changes here</p>
+              {% endif %}
+            {% endset %}
+            {% set rows = (rows.push([
+              { html: '<a class="govuk-link" href="' + c.href + '">' + (c.title | escape) + '</a>' },
+              { html: statusCell },
+              { text: c.assessed | displayDate if c.assessed else "" }
+            ]), rows) %}
+          {% endfor %}
+          <div class="moj-scrollable-pane" role="region" tabindex="0">
+            {{ govukTable({
+              caption: l.heading,
+              captionClasses: "govuk-visually-hidden",
+              head: [{ text: "Assessment" }, { text: "Status" }, { text: "Assessed" }],
+              rows: rows
+            }) }}
+          </div>
+        {% else %}
+          <p class="govuk-body">None yet</p>
+        {% endif %}
+      {% endfor %}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Evidence</h2>
+      {% if feature.evidence.length %}
+        <ul class="govuk-list govuk-list--bullet">
+          {% for e in feature.evidence %}
+            <li>{% if e.missing %}{{ e.title }} – File missing{% else %}<a class="govuk-link" href="{{ e.href }}">{{ e.title }}</a>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="govuk-body">None yet</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

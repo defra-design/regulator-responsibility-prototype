@@ -66,8 +66,21 @@ function report (dir) {
     '\nIf the user\'s message is about this work, start your reply by saying which stage it is at and what comes next, and stop at any stage that needs their agreement. If it is about something else, mention the open brief in one line at the end.\n'
 }
 
+// One line on feature assessments (/assessments), so where each feature is up
+// to is in view without opening the page. Brief 2026-11-18-feature-assessments.
+function assessmentsLine () {
+  const features = require('../app/utils/find-assessments').findAssessments()
+  const ready = features.filter(f => f.ready).length
+  const recheck = features.filter(f => f.thing.status === 'recheck' || f.way.status === 'recheck' ||
+    f.thing.children.concat(f.way.children).some(c => c.changed === true)).map(f => f.title)
+  return `Assessments (/assessments): ${ready} of ${features.length} features ready for build` +
+    (recheck.length ? `; changed since last assessed: ${recheck.join(', ')}` : '') +
+    '. Any audit, gap check, scenarios run or accessibility check updates a child listed in app/docs/_assessments.json, never a new doc.\n'
+}
+
 if (require.main === module) {
   try { process.stdout.write(report(DIR)) } catch (e) { /* never block a prompt */ }
+  try { process.stdout.write(assessmentsLine()) } catch (e) { /* never block a prompt */ }
 }
 
 module.exports = { nextStep, sections }

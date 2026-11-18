@@ -23,7 +23,7 @@ Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`
 
 **Rules — keep the library small:**
 1. **Update before you create.** Before writing a doc, open the section's key docs and the area's running doc (the CDP requirements log, the area's design-options doc, the checklist, the requirements) and add to it. Start a new doc only for a genuinely new question.
-2. **Point-in-time work doesn't go in the library.** Before/after audits, consistency and drift checks, QA and review outputs go in a change record (`record-a-change`) or stay in chat. `ready-for-build` output (scenarios and gaps, build readiness) is evidence for the build guide, never a key doc; archive the build-readiness verdict once its gaps close. `service-assessment-check` output (Service Standard readiness) is the same kind of exception: it lives in `audits/`, never a key doc, and is updated on each re-check.
+2. **Point-in-time work doesn't go in the library.** Before/after audits, consistency and drift checks, QA and review outputs go in a change record (`record-a-change`) or stay in chat. Assessments are the exception: each one is a **child of a feature** in `app/docs/_assessments.json` (see "Feature assessments" below), lives in the topic's `audits/` (or `requirements/` for a requirements status), and is updated in place on each re-check. No separate build-readiness doc and no verdict in any doc: the verdict is worked out at `/assessments`. `service-assessment-check` output (Service Standard readiness) lives in `audits/`, is updated on each re-check, and reads its evidence from `/assessments`.
 3. **Superseded means archived, in the same commit.** When an option, version or feature is replaced or archived in the prototype, or a doc is merged into another, move the old doc to `<topic>/archive/` (or delete it if nothing links to it and it can be regenerated) and link to it from whatever replaced it. A merged doc's old name goes in `DOCS_RENAMED` (value may carry `#section`) so its URL keeps working.
 4. **Place it.** A doc in a new place, or one that should be a key doc, goes in `DOCS_SECTIONS` in the same commit — don't leave it to land by folder default by accident.
 5. **Date and describe it.** Every HTML doc carries `<meta name="artifact-date">` (bump it on a real change) and a `<meta name="description">` saying the question it answers. The order within a section reads the date, not file time.
@@ -126,6 +126,33 @@ The stages are in CLAUDE.md, "How we work: stages". Agents slot in:
 7. **Verify** — the post-change reviewers above, then `qa-reviewer` walks the brief's scenarios, then `doc-reviewer`.
 
 Once a feature is in the prototype and before engineers build it, the `refine-a-feature` skill prepares the refinement or three amigos session. Its decisions feed the next brief.
+
+### Feature assessments
+
+One place says where each feature is up to: `/assessments` (index) and `/assessments/<feature>`, worked out on each request by `app/utils/find-assessments.js` from the registry `app/docs/_assessments.json` and git. Brief: `briefs/2026-11-18-feature-assessments.md`.
+
+Each feature answers two questions from its children. The children are existing docs; the registry only lists them.
+
+| Lens | Child type | What it compares | Produced by | Open count read from |
+|---|---|---|---|---|
+| Doing the right thing | `register` | Agreed requirements, user needs, pain points, the live service and its code, the earlier design | `refine-a-feature` → `scripts/build-side-by-side.js` | Findings to resolve (gap, change, question, dropped, unresolved), or flags missing, change, question, explore |
+| Doing the right thing | `requirements` | Status of an agreed requirements set | hand, by the run that checks it | `<meta name="assessment-open">` |
+| Built the right way | `scenarios` | Every scenario, broken flow, error and empty state and persona view: **the bug register** | `ready-for-build` → `build-scenarios-doc.js` | High-severity gaps only |
+| Built the right way | `accessibility` | WCAG 2.2 AA | `accessibility-review` | `<meta name="assessment-open">` |
+| Built the right way | `states` (optional) | Data against the state rules | `model-data-states` | Not counted yet; used for staleness |
+
+**Rules (user, 18 Nov 2026):**
+- A lens with no child is Not assessed. Built the right way needs scenarios **and** accessibility.
+- Only high-severity scenario gaps block.
+- Any commit to the feature's `paths` since a child's `assessed.sha` shows "Changed since <date>" and blocks Ready. A rebuild or wording change never updates `assessed`: only an assessment run does, setting `date` and the short sha of HEAD.
+- Ready for build only when both lenses are Clear.
+
+**Working with it:**
+- Asked to audit, check gaps, run scenarios or check accessibility: find the feature in the registry, update its child of that type, set `assessed`, and say what the page now shows. A new child only where the feature has none of that type. A new feature entry only for work going to build.
+- QA, route and persona findings that are real bugs: offer to add them as `gap` scenarios to the feature's scenarios child. Otherwise they stay in chat.
+- Build guides, refinement packs, flows, sitemaps and source docs are **evidence**: listed on the feature page, never carrying their own build verdict.
+- `npm test` checks the registry is valid and every listed file exists. It never fails because a feature lacks a child.
+- On Heroku there is no git, so the page says it can't check for changes.
 
 ---
 

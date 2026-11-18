@@ -24,8 +24,10 @@ description: >
   to build", "check this design / folder / flow is ready for build",
   "build-readiness check", "ready for handover", "write a build guide",
   "scenarios and gaps", "what scenarios are we missing", "find the gaps in
-  X", "does the prototype cover every case", "QA say we miss scenarios", or
-  hands a feature over for engineering. For a gaps-only check, stop after
+  X", "does the prototype cover every case", "QA say we miss scenarios",
+  "assess this feature", "where are we up to with X", "is the prototype
+  doing the right thing", "is it built the right way", or hands a feature
+  over for engineering. For a gaps-only check, stop after
   the scenarios and gaps doc.
 ---
 
@@ -85,6 +87,32 @@ Before reviewing, confirm you know:
 - **Which target.** If unclear, ask.<!-- repo-only --> Also which version(s) (`baseline`/`v1`/`v2`/`v3`) and feature folder (e.g. `app/views/v3/certificates-of-compliance/allocation/`).<!-- /repo-only -->
 - Read its context: the views, the routes in `app/routes.js` (and any files it loads), any `README.md` beside the views, and the data it uses.<!-- repo-only --> Here also `app/routes/{version}/`, `app/views/{version}/VERSION.md` and any dated snapshots.<!-- /repo-only -->
 - Note every place it branches on who is signed in, their role, or session data.<!-- repo-only --> Here: `currentUser` / team / role / `assignedTo`.<!-- /repo-only -->
+<!-- repo-only -->
+
+## The feature's assessment (this repo)
+
+This skill is the entry point for "where is this feature up to". Every
+assessment here is a child of one feature in `app/docs/_assessments.json`,
+shown at `/assessments/<feature>` (model and rules: CLAUDE-AGENTS.md
+"Feature assessments"). Before anything else:
+
+1. Find the feature in the registry and open `/assessments/<feature>`. Tell
+   the user both lenses, the verdict, and which children say "Changed since".
+   No entry and the work is going to build: add one (slug, title, the
+   narrowest `paths` that cover its pages, routes and lib files, children,
+   evidence).
+2. Run only what is missing or changed, each into the feature's existing
+   child of that type, never a new doc:
+   - Doing the right thing → `refine-a-feature` step 2 (the findings register).
+   - Scenarios and gaps → this skill's catalogue (below). Real bugs found by
+     QA, route or persona agents go in as `gap` scenarios.
+   - Accessibility → the `accessibility-review` skill.
+   - States, where status rules matter → `model-data-states`.
+3. After each run, set that child's `assessed` to today's date and the short
+   sha of `git rev-parse --short HEAD`. Only an assessment run does this;
+   a rebuild or wording change never does.
+4. Reload `/assessments/<feature>` and report what it shows.
+<!-- /repo-only -->
 
 ## Scenarios and gaps: the evidence for Gates 1 to 3
 
@@ -440,7 +468,7 @@ the prototype runs. Show the list of changes and get a yes before making them.
 4. **Run the checks** — do the functional checks against the running prototype, and run the accessibility-review skill for Gate 4. Spawn the relevant quality agents **in parallel** (`route-checker`, `design-reviewer`, `content-designer`, `qa-reviewer`), and ask each to report only.<!-- repo-only --> Here also `persona-journey-tracer`.<!-- /repo-only -->
 5. **Check the front end against the live service** ("Fit the front end to the live service").
 6. **Score** each gate, supporting dimension and the live-service fit: **PASS** / **GAP** / **N/A**. Give the user `file:line` and the fix in chat; the doc says what the user sees.
-7. **Report**: write the verdict into the scenarios doc's summary (see Output), rebuild it, and give the user its address.
+7. **Report**: write the verdict into the scenarios doc's summary (see Output), rebuild it, and give the user its address.<!-- repo-only --> Here: no verdict in the doc; set `assessed` on the children you re-checked and give the `/assessments/<feature>` address.<!-- /repo-only -->
 8. **Prepare the prototype** for build: fix the gaps the user wants fixed, including the live-service fit. Show each code change and get a yes before making it.
 9. **Write the build guide** (below), once the prototype is in the state developers will build from.
 
@@ -466,11 +494,16 @@ the prototype runs. Show the list of changes and get a yes before making them.
   The doc's gap table is the prioritised gaps, and its Decisions needed list
   is the open questions. Live-service fit goes in the build guide, not here.
 <!-- repo-only -->
-  Here the scenarios doc is the `<Area> prototype gaps` doc in
-  `app/docs/<topic>/audits/`. Older separate `*-build-readiness.html` docs are
-  archived in `app/docs/<topic>/archive/`; do not write new ones. The
-  refinement pack (`refine-a-feature`) links to this verdict rather than
-  repeating it.
+  Here the verdict is **not** written into any doc. It is worked out at
+  `/assessments/<feature>` from the feature's children, so it can never go
+  stale or disagree. Instead: keep the scenarios doc's `summary` to scope,
+  the gate lines and Not checked (no "Verdict" line), set `assessed` on each
+  child this run re-checked (see "The feature's assessment"), and give the
+  user the `/assessments/<feature>` address. The scenarios doc is the
+  `<Area> prototype gaps` doc in `app/docs/<topic>/audits/`. Separate
+  `*-build-readiness.html` docs are archived; do not write new ones. The
+  refinement pack and the build guide link to `/assessments/<feature>`
+  rather than repeating a verdict.
 <!-- /repo-only -->
 - **Scenarios and gaps** only → the catalogue and its doc, with no verdict.
 - **Quick check** → a short chat summary is fine.
@@ -498,7 +531,9 @@ Any file with that name is listed automatically on **Build guides**
 (`/build-guides`, next to Bugs in the docs navigation;
 `app/utils/find-build-guides.js`). Copy the styles from the reference guide,
 `app/docs/certificates-of-compliance/requirements/csoc-reporting-build-guide.html`
-(`.shot`, `.compare`).
+(`.shot`, `.compare`). The guide carries no ready / not ready line: it links
+to `/assessments/<feature>`, and is listed there as evidence (add it to the
+feature's `evidence` in `app/docs/_assessments.json`).
 <!-- /repo-only -->
 
 ### Structure

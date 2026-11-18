@@ -66,6 +66,7 @@ const {
 } = require('./utils/find-changes');
 const { findBugs, findBugBySlug } = require('./utils/find-bugs');
 const { findBuildGuides } = require('./utils/find-build-guides');
+const { findAssessments } = require('./utils/find-assessments');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
 
@@ -820,11 +821,9 @@ const DOCS_SECTIONS = [
     title: 'Allocation',
     description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
     // CSoC's allocation docs moved to its milestones (12 Nov 2026).
-    key: ['allocation-prototype-gaps-registration-packaging-approved-people', 'allocation-build-readiness-registration-packaging-approved-people'],
-    docs: [
-      'allocation-prototype-gaps-registration-packaging-approved-people',
-      'allocation-build-readiness-registration-packaging-approved-people'
-    ]
+    // The readiness doc moved to the archive (18 Nov 2026): verdicts live at /assessments.
+    key: ['allocation-prototype-gaps-registration-packaging-approved-people'],
+    docs: ['allocation-prototype-gaps-registration-packaging-approved-people']
   },
   {
     slug: 'certificates-of-compliance',
@@ -1339,6 +1338,23 @@ router.get('/bugs/:slug', function (req, res, next) {
  */
 router.get('/build-guides', function (req, res) {
   res.render('build-guides', { guides: findBuildGuides() });
+});
+
+/**
+ * Feature assessments: where each feature is up to before it goes to build.
+ * Worked out on each request from app/docs/_assessments.json and git.
+ *
+ * Route: GET /assessments, GET /assessments/:feature
+ * Templates: views/assessments.njk, views/assessment.njk
+ */
+router.get('/assessments', function (req, res) {
+  res.render('assessments', { features: findAssessments() });
+});
+
+router.get('/assessments/:feature', function (req, res, next) {
+  const feature = findAssessments().find(function (f) { return f.slug === req.params.feature; });
+  if (!feature) return next();
+  res.render('assessment', { feature: feature });
 });
 
 /**

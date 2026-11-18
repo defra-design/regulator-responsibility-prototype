@@ -1,0 +1,155 @@
+{
+  "_about": "Feature assessments (brief 2026-11-18-feature-assessments). One entry per feature. Each child is an existing assessment doc: lens 'thing' (doing the right thing) or 'way' (built the right way); type register | requirements | scenarios | accessibility | states. 'data' is the JSON the doc is generated from, if any. 'assessed' is set only by an assessment run (ready-for-build, refine-a-feature, accessibility-review, model-data-states), never by a rebuild or wording change. 'paths' are the prototype files whose changes make the feature need a re-check. Read by app/utils/find-assessments.js, served at /assessments.",
+  "features": [
+    {
+      "slug": "v4-allocation",
+      "title": "v4 allocation",
+      "paths": [
+        "app/views/v4/includes/allocation",
+        "app/views/v4/includes/allocation-cells.njk",
+        "app/views/v4/includes/allocation-messages.njk",
+        "app/views/v4/includes/allocation-panel.njk",
+        "app/lib/v4/allocation-layer.js",
+        "app/lib/v4/allocation-list-view.js",
+        "app/lib/v4/allocation-workflows.js",
+        "app/lib/v4/allocation-workload.js",
+        "app/lib/v4/regulator-nation.js",
+        "app/views/v4/registration/index.njk",
+        "app/views/v4/packaging-data/index.njk",
+        "app/views/v4/approved-persons/index.njk",
+        "app/views/v4/certificates-of-compliance",
+        "app/routes/v4/cdp-migration.js",
+        "app/routes/v4/certificates-of-compliance.js"
+      ],
+      "children": [
+        { "lens": "thing", "type": "requirements", "doc": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html", "assessed": { "date": "2026-11-13", "sha": "268b5fd7b4b8b20028840d8fa26c0232723bce3e" } },
+        { "lens": "way", "type": "scenarios", "doc": "app/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people.html", "data": "app/docs/cdp-across-journeys/audits/_v4-allocation-lists-scenarios.json", "assessed": { "date": "2026-11-03", "sha": "49cd92203f7040215ea839e70d8fd9dada3c4e65" } },
+        { "lens": "way", "type": "scenarios", "doc": "app/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc.html", "data": "app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json", "assessed": { "date": "2026-11-13", "sha": "268b5fd7b4b8b20028840d8fa26c0232723bce3e" } },
+        { "lens": "way", "type": "accessibility", "doc": "app/docs/cdp-across-journeys/archive/allocation-build-readiness-registration-packaging-approved-people.html", "hash": "gates", "assessed": { "date": "2026-11-03", "sha": "49cd92203f7040215ea839e70d8fd9dada3c4e65" } },
+        { "lens": "way", "type": "accessibility", "doc": "app/docs/certificates-of-compliance/archive/allocation-build-readiness-csoc.html", "hash": "gates", "assessed": { "date": "2026-11-02", "sha": "05d5f60b7ffbb2b9bdad20e38a17c11862c0c282" } }
+      ],
+      "evidence": [
+        "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html",
+        "app/docs/cdp-across-journeys/requirements/v4-allocation-lists-build-guide.html",
+        "app/docs/certificates-of-compliance/requirements/csoc-allocation-build-guide.html",
+        "app/docs/cdp-across-journeys/requirements/v4-allocation-refinement.md",
+        "app/docs/certificates-of-compliance/requirements/csoc-admin-list-refinement.md",
+        "app/docs/certificates-of-compliance/audits/allocation-sitemap-csoc.html"
+      ]
+    },
+    {
+      "slug": "v4-csoc",
+      "title": "v4 CSoC",
+      "paths": [
+        "app/views/v4/certificates-of-compliance",
+        "app/routes/v4/certificates-of-compliance.js"
+      ],
+      "children": [
+        { "lens": "thing", "type": "register", "doc": "app/docs/cdp-across-journeys/archive/csoc-option-2-1-needs-and-gaps.html", "data": "app/docs/cdp-across-journeys/archive/_csoc-option-2-1-needs-and-gaps.json", "assessed": { "date": "2026-11-18", "sha": "c60facc7cea1901d6b07a25d7479a2f8cb4461be" } }
+      ],
+      "evidence": [
+        "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html",
+        "app/docs/cdp-across-journeys/requirements/current-service-certificates-requirements.html",
+        "app/docs/cdp-across-journeys/audits/error-states.html"
+      ]
+    },
+    {
+      "slug": "v4-registration",
+      "title": "v4 registration",
+      "paths": [
+        "app/views/v4/registration",
+        "app/views/v4/includes/manage-registration",
+        "app/routes/v4/cdp-migration.js"
+      ],
+      "children": [
+        { "lens": "thing", "type": "register", "doc": "app/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side.html", "data": "app/docs/cdp-across-journeys/audits/_cdp-option-2-1-registration-side-by-side.json", "assessed": { "date": "2026-11-17", "sha": "bd2163e0" } }
+      ],
+      "evidence": [
+        "app/docs/cdp-across-journeys/audits/live-service-v4-gap-analysis.html",
+        "app/docs/cdp-across-journeys/requirements/live-regulator-service-requirements.html",
+        "app/docs/cdp-across-journeys/audits/error-states.html"
+      ]
+    },
+    {
+      "slug": "v4-packaging-data",
+      "title": "v4 packaging data",
+      "paths": [
+        "app/views/v4/packaging-data",
+        "app/lib/v4/packaging-submissions.js",
+        "app/routes/v4/cdp-migration.js"
+      ],
+      "children": [
+        { "lens": "thing", "type": "register", "doc": "app/docs/cdp-across-journeys/audits/cdp-option-2-1-packaging-data-side-by-side.html", "data": "app/docs/cdp-across-journeys/audits/_cdp-option-2-1-packaging-data-side-by-side.json", "assessed": { "date": "2026-11-16", "sha": "3f7fb2c0" } }
+      ],
+      "evidence": [
+        "app/docs/cdp-across-journeys/audits/live-service-v4-gap-analysis.html",
+        "app/docs/cdp-across-journeys/requirements/live-regulator-service-requirements.html",
+        "app/docs/cdp-across-journeys/audits/error-states.html"
+      ]
+    },
+    {
+      "slug": "v4-approved-people",
+      "title": "v4 approved people",
+      "paths": [
+        "app/views/v4/approved-persons",
+        "app/routes/v4/cdp-migration.js"
+      ],
+      "children": [
+        { "lens": "thing", "type": "register", "doc": "app/docs/cdp-across-journeys/audits/cdp-option-2-1-approved-people-side-by-side.html", "data": "app/docs/cdp-across-journeys/audits/_cdp-option-2-1-approved-people-side-by-side.json", "assessed": { "date": "2026-11-16", "sha": "90afc997" } }
+      ],
+      "evidence": [
+        "app/docs/cdp-across-journeys/audits/live-service-v4-gap-analysis.html",
+        "app/docs/cdp-across-journeys/requirements/live-regulator-service-requirements.html",
+        "app/docs/cdp-across-journeys/audits/error-states.html"
+      ]
+    },
+    {
+      "slug": "v4-organisation",
+      "title": "v4 organisation",
+      "paths": [
+        "app/views/v4/organisation-view",
+        "app/views/v4/manage-organisation",
+        "app/views/v4/manage-account"
+      ],
+      "children": [],
+      "evidence": [
+        "app/docs/cdp-across-journeys/audits/live-service-v4-gap-analysis.html",
+        "briefs/2026-11-12-organisation-view.md"
+      ]
+    },
+    {
+      "slug": "v4-submission-history",
+      "title": "v4 submission history",
+      "paths": [
+        "app/lib/v4/submission-history.js",
+        "app/views/v4/macros/submission-history",
+        "app/views/v4/includes/detail-submission-history.njk",
+        "app/views/v4/historical-submissions.njk"
+      ],
+      "children": [],
+      "evidence": [
+        "app/docs/cdp-across-journeys/requirements/v4-previous-submissions-build-guide.html"
+      ]
+    },
+    {
+      "slug": "v3-csoc-main",
+      "title": "v3 CSoC main",
+      "paths": [
+        "app/views/v3/certificates-of-compliance/main",
+        "app/routes/v3/main",
+        "app/routes/v3/main-coc.js",
+        "app/lib/data",
+        "app/lib/state"
+      ],
+      "children": [
+        { "lens": "way", "type": "scenarios", "doc": "app/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps.html", "data": "app/docs/certificates-of-compliance/audits/_csoc-scenarios.json", "assessed": { "date": "2026-10-20", "sha": "46edb5283bc0ac153f202650d71dd9215b75f241" } },
+        { "lens": "way", "type": "states", "doc": "app/docs/certificates-of-compliance/reference/csoc-states.html", "data": "app/docs/certificates-of-compliance/reference/csoc-states.model.json", "assessed": { "date": "2026-10-15", "sha": "1bbf3af1455ddb0f819f301871a991c280f6ecbc" } }
+      ],
+      "evidence": [
+        "app/docs/certificates-of-compliance/audits/mvp-screen-sitemap.html",
+        "app/docs/certificates-of-compliance/requirements/current-year-build-guide.html",
+        "app/docs/certificates-of-compliance/requirements/previous-years-build-guide.html"
+      ]
+    }
+  ]
+}

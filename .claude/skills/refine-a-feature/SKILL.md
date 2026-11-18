@@ -313,6 +313,15 @@ Baselines here: live service screens in `~/capture-a-site/`, written up as
 `app/docs/<topic>/requirements/current-service-<feature>-requirements.html`;
 the live regulator service's code at `/docs/cdp-across-journeys/requirements/live-regulator-service-requirements`;
 the earlier design is v3 main for certificates of compliance.
+
+The register is the feature's **Doing the right thing** child at
+`/assessments/<feature>` (CLAUDE-AGENTS.md "Feature assessments"). Find the
+feature in `app/docs/_assessments.json` first and update the register it
+already lists (an existing side by side gains a `findings` list), rather
+than starting another. Every relevant requirement ID, user need ID, RPD
+pain point and live service requirement gets a row. After the audit, set the
+child's `assessed` to today and the short sha of HEAD; a new register is
+added to the feature's `children` with `lens: "thing"`, `type: "register"`.
 <!-- /repo-only -->
 
 ### 3. Check coverage
@@ -441,6 +450,10 @@ short lower-case name. Keep one register per feature and update it.
 Here, use `app/docs/<topic>/requirements/<feature>-refinement.md`, served at
 `/docs/<topic>/requirements/<feature>-refinement`. Keep the
 `<!-- description: -->` line. If the area already has a pack, update it.
+The pack's verdict is about the session (Ready to discuss, Needs team
+decisions, Too big: split), never about build: link to
+`/assessments/<feature>` for that, and add the pack to the feature's
+`evidence` in `app/docs/_assessments.json`.
 <!-- /repo-only -->
 
 Tell the user where the register and the pack are, how many findings are to

@@ -1,0 +1,41 @@
+{% extends "layouts/main.html" %}
+{% from "macros/assessment-tag/macro.njk" import assessmentTag %}
+
+{# Feature assessments: where each feature is up to before it goes to build.
+   Worked out on each request by app/utils/find-assessments.js from
+   app/docs/_assessments.json. Brief: briefs/2026-11-18-feature-assessments.md. #}
+
+{% block pageTitle %}
+  Assessments – {{ serviceName }} prototype
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-l">Assessments</h1>
+      <p class="govuk-body">Where each feature is up to before it goes to build.</p>
+
+      {% set rows = [] %}
+      {% for f in features %}
+        {% set thingTag %}{{ assessmentTag({ status: f.thing.status, open: f.thing.open }) }}{% endset %}
+        {% set wayTag %}{{ assessmentTag({ status: f.way.status, open: f.way.open }) }}{% endset %}
+        {% set verdictTag %}{{ assessmentTag({ status: "ready" if f.ready else "not-ready" }) }}{% endset %}
+        {% set rows = (rows.push([
+          { html: '<a class="govuk-link" href="/assessments/' + f.slug + '">' + (f.title | escape) + '</a>' },
+          { html: thingTag },
+          { html: wayTag },
+          { html: verdictTag }
+        ]), rows) %}
+      {% endfor %}
+
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        {{ govukTable({
+          caption: "Features",
+          captionClasses: "govuk-visually-hidden",
+          head: [{ text: "Feature" }, { text: "Doing the right thing" }, { text: "Built the right way" }, { text: "Verdict" }],
+          rows: rows
+        }) }}
+      </div>
+    </div>
+  </div>
+{% endblock %}

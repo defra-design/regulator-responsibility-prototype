@@ -108,7 +108,7 @@ Work through each point's **Check** list in the reference.
 | User needs | `app/docs/caseworking/research/_user-needs.json`, `/docs/caseworking/research/regulator-user-needs` |
 | Pain points | `app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html` (primary research only) |
 | Journeys and channels | `app/docs/shared/overview/regulator-process-map.html`, `app/docs/shared/overview/grey-it-process-flow.html`, `app/docs/cdp-across-journeys/flows/regulator-journeys.html` |
-| Build readiness and gaps | `app/docs/*/audits/*build-readiness*.html`, `*scenarios-and-gaps*.html`, `*prototype-gaps*.html` |
+| Feature assessments | `/assessments` and `/assessments/<feature>` (registry `app/docs/_assessments.json`): each feature's verdict, its two lenses and the child docs behind them. Read these, not the child docs one by one |
 | Iteration | `app/data/changes/`, `app/data/milestones.json`, `app/views/{version}/VERSION.md` |
 | Roles and access | `app/docs/shared/guidance/rpd_roles.md` |
 | AI and automation | `app/docs/shared/guidance/ai-playbook.md` |
@@ -180,8 +180,7 @@ Here: copy `app/docs/_template.html` to
 section in `DOCS_SECTIONS` in `app/routes.js` (in `docs`, never `key`). Follow
 the docs house style and the report shape of
 `app/docs/certificates-of-compliance/archive/allocation-build-readiness-csoc.html`
-(archived; ready-for-build now puts its verdict at the top of the
-`*prototype-gaps*` doc). Use `.status--good`, `--warn` and `--bad` for the
+(archived; build verdicts now live only at `/assessments`). Use `.status--good`, `--warn` and `--bad` for the
 ratings, and `.status--neutral` for Cannot assess from here.
 <!-- /repo-only -->
 

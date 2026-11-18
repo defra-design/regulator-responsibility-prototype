@@ -96,6 +96,7 @@ Before saying it is done:
 - `node scripts/check-copy.js` passes, so each wording in the brief's Content section matches the prototype exactly.
 - Walk each scenario in the running prototype.
 - Open the changed pages and give the user a table of their URLs.
+- If the feature is on `/assessments`, open `/assessments/<feature>` and tell the user which children now say "Changed since" and need a re-check. Don't re-assess as part of the brief unless its plan says so.
 
 Record the results in the brief's Verification section, including any failure, and show the output.
 

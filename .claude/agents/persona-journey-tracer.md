@@ -159,3 +159,7 @@ End with:
 - Do not invent personas: v3's come from `team-config.json`, v4's from `PERSONAS` in `app/lib/v4/allocation-layer.js`.
 - Do not flag a v4 rule as a gap when VERSION.md records it as a team decision (for example the basic user deciding a case they do not hold).
 - Do not flag stylistic differences between personas as bugs (that's `design-reviewer`'s job).
+
+## Feature assessments
+
+When a finding is a real bug in a feature listed in `app/docs/_assessments.json` (served at `/assessments`), say which feature and suggest adding it as a `gap` scenario to that feature's scenarios child, so it is tracked in one place. Do not write the scenario yourself; anything else stays in your report.
