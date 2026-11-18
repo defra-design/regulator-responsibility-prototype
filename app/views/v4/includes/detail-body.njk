@@ -20,7 +20,7 @@
   actions" in CLAUDE.md.
 
   Reads from the caller's context, all set by the route:
-    cert, obligationStatus, breakdown, activeTab, acceptSuccess, cancelSuccess,
+    cert, obligationStatus, breakdown, activeTab, acceptSuccess, cancelSuccess, saveFailed,
     isMonitoring, deadlinePassed, previousCertificates, stickyFooter
   Allocation journeys also: assignSuccess, activity, addCommentUrl,
     commentError, journeyBase — and set showActivity before including.
@@ -40,6 +40,14 @@
         errorList: [
           { text: "Enter a note", href: "#comment-text" }
         ]
+      }) }}
+    {% endif %}
+
+    {# A decision that did not save (CS-07): nothing changed. [Placeholder] copy. #}
+    {% if saveFailed %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "[Error message]" }]
       }) }}
     {% endif %}
 

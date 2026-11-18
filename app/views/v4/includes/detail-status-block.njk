@@ -9,6 +9,8 @@
     cert             — the certificate object
     obligationStatus — 'met' | 'not-met'
     isMonitoring     — true when submissionStatus is 'Not submitted' or 'Late'
+  Optional:
+    showAssignedTo   — add an Assigned to row (admin user details)
 
   Do NOT use on historical-certificate-details or cancelled-submission — they
   are fixed-state (historical uses "Submitted" rather than "Submitted on"), and
@@ -17,7 +19,10 @@
 
 {# Build obligation status tag — shown for all producer types #}
 {% set obligationTagHtml %}
-{% if obligationStatus == 'met' %}
+{# Not submitted yet: the obligation is not known until the producer submits (CS-09). #}
+{% if isMonitoring %}
+  <span class="govuk-hint">No data</span>
+{% elif obligationStatus == 'met' %}
   {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
 {% elif obligationStatus == 'not-met' %}
   {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
@@ -91,6 +96,19 @@
     html: submissionStatusTagHtml
   }
 }), statusRows) %}
+
+{# Who holds it (CS-10): admin user only, set by their page; a basic user sees only their own cases. #}
+{% if showAssignedTo and not isMonitoring %}
+  {% set assignedToHtml %}{% if cert.allocatedToName %}{{ cert.allocatedToName }}{% else %}<span class="govuk-hint">Unassigned</span>{% endif %}{% endset %}
+  {% set statusRows = (statusRows.push({
+    key: {
+      text: "Assigned to"
+    },
+    value: {
+      html: assignedToHtml
+    }
+  }), statusRows) %}
+{% endif %}
 
 {% if not isMonitoring %}
   {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}

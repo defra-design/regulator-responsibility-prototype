@@ -86,6 +86,8 @@ var SESSION_KEYS = {
   UNASSIGN_EVENTS: KEY_PREFIX + 'unassign-events',
   ACCEPT_SUCCESS: KEY_PREFIX + 'accept-success',
   CANCEL_SUCCESS: KEY_PREFIX + 'cancel-success',
+  // A decision that did not save (CS-07). Set by ?v4-save-fails=yes on any page.
+  SAVE_FAILED: KEY_PREFIX + 'save-failed',
   CANCEL_REASON: KEY_PREFIX + 'cancel-reason',
   // The admin list's tab, so details' back link returns to it.
   TAB: KEY_PREFIX + 'tab'
@@ -304,6 +306,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
       }))
     }
     if (choice !== 'yes') return res.redirect(detailsUrl(orgId))
+    if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
     certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
     res.redirect(detailsUrl(orgId))
@@ -364,6 +367,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!CANCEL_REASON_TEMPLATES[reasonKey]) {
       return res.redirect(base + '/cancel-certificate?orgId=' + encodeURIComponent(orgId))
     }
+    if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
     certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(reasonKey, cert))
     // The re-submission the producer now owes is fresh, unassigned work, so it
     // returns to the pot rather than staying with whoever cancelled it. The
@@ -387,6 +391,14 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!entry || entry.submissionStatus !== 'Submitted') return res.redirect(detailsUrl(orgId))
     res.redirect('/v3/certificates-of-compliance/main/producer-certificate?orgId=' + encodeURIComponent(orgId) + '&year=' + year)
   })
+}
+
+// The prototype has no back end to fail, so ?v4-save-fails=yes stands in for a
+// decision that does not save: nothing changes and details shows an error.
+function saveFails (req, orgId) {
+  if (req.session.data['v4-save-fails'] !== 'yes') return false
+  req.session.data[SESSION_KEYS.SAVE_FAILED] = orgId
+  return true
 }
 
 // A cancellation ends the current submission; the producer must make a
@@ -1705,6 +1717,8 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   router.get(ROUTE_ROOT + '/admin-user/certificate-details', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
+    // Opened straight from a link, details still shows who holds it (CS-10).
+    seedAllocationsIfEmpty(req)
     var orgId = req.query.orgId
     var allCerts = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     var allocations = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -1728,6 +1742,8 @@ function registerM3AllocationRoutes (router) {
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
     if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+    var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
+    if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
     res.render(version + ROUTE_ROOT + '/admin-user/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
@@ -1738,6 +1754,7 @@ function registerM3AllocationRoutes (router) {
       isMonitoring: isMonitoring,
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
+      saveFailed: saveFailed,
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
@@ -1963,6 +1980,8 @@ function registerM3AllocationRoutes (router) {
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
     if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+    var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
+    if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
     res.render(version + ROUTE_ROOT + '/basic-user/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
@@ -1975,6 +1994,7 @@ function registerM3AllocationRoutes (router) {
       isUnallocated: isUnallocated,
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
+      saveFailed: saveFailed,
       journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
@@ -2239,6 +2259,8 @@ function registerM3AllocationRoutes (router) {
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
     if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+    var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
+    if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
     res.render(SO_VIEW + '/certificate-details', {
       cert: cert,
@@ -2249,6 +2271,7 @@ function registerM3AllocationRoutes (router) {
       isUnallocated: isUnallocated,
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
+      saveFailed: saveFailed,
       journeyBase: SO_BASE,
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
@@ -2679,6 +2702,8 @@ function registerM3AllocationRoutes (router) {
     var cancelSuccess = req.session.data[SESSION_KEYS.CANCEL_SUCCESS] === orgId
     if (acceptSuccess) delete req.session.data[SESSION_KEYS.ACCEPT_SUCCESS]
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
+    var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
+    if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
     res.render(PA_VIEW + '/certificate-details', {
       cert: cert,
@@ -2688,6 +2713,7 @@ function registerM3AllocationRoutes (router) {
       isMine: isMine,
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
+      saveFailed: saveFailed,
       journeyBase: PA_BASE,
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
