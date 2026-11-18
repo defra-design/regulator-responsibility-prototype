@@ -1,0 +1,29 @@
+{
+  "slug": "v4-search-moj-icon-button",
+  "title": "Use the MoJ search component, with an icon button, for every v4 search box",
+  "type": "change",
+  "categories": ["visual"],
+  "date": "2026-11-18",
+  "milestones": ["cdp-migration-option-2-1"],
+  "why": "The v4 search boxes had a green Search text button pushed flush against a half-width input, which is not how the MoJ search component looks.\n\n**What changed**\n\n- Every v4 search box now uses the MoJ search component's inline layout with the icon button: a magnifying glass in place of the word Search.\n- The input fills the width it sits in, with MoJ's own gap before the button. No custom spacing.\n- Screen readers still hear the button as Search.\n- How search works is unchanged: the same search terms, results and Clear search link.\n\n**Where**\n\n- The search on every allocation list: certificates and statements of compliance, registration, packaging data and approved people.\n- The team member search on Bulk assign and Assign to others.\n- The organisation search on the regulator index dashboard exploration.\n\n**Not changed**\n\n- The Manage organisation search page asks a question with a Continue button, so it keeps its own layout.",
+  "pages": [
+    { "label": "Certificates and statements of compliance (admin user)", "url": "/v4/certificates-of-compliance/admin-user/certificates?tab=pending" },
+    { "label": "Registration submissions", "url": "/v4/registration/index" },
+    { "label": "Packaging data submissions", "url": "/v4/packaging-data/index" },
+    { "label": "Approved and delegated people", "url": "/v4/approved-persons/index" },
+    { "label": "Bulk assign (team member search)", "url": "/v4/registration/distribute-settings" },
+    { "label": "Regulator index dashboard (exploration)", "url": "/v4/explorations/regulator-index/dashboard" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "List search",
+      "before": "changes/v4-search-moj-icon-button/before--list-search.png",
+      "after": "changes/v4-search-moj-icon-button/after--list-search.png"
+    },
+    {
+      "label": "Team member search",
+      "before": "changes/v4-search-moj-icon-button/before--people-search.png",
+      "after": "changes/v4-search-moj-icon-button/after--people-search.png"
+    }
+  ]
+}

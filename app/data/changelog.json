@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T11:23:28.077Z",
+  "generatedAt": "2026-11-18T08:46:56.959Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5147,6 +5147,91 @@
     ],
     "cdp-migration-option-2-1": [
       {
+        "slug": "v4-search-moj-icon-button",
+        "title": "style(v4): search boxes keep MoJ search's own spacing and width",
+        "body": "Drops v4-search-flush (input at half width, button flush against it) so\nevery v4 search box is the MoJ search component as published: inline\nlayout, icon button, MoJ's own gap and full-width input. The project rule\nin CLAUDE.md and CLAUDE-REFERENCE.md now says the same.",
+        "date": "2026-11-18",
+        "isoDate": "2026-11-18T08:45:52Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "f2e00a85f3b94b377251d7a3831552891c75aff9",
+            "shortSha": "f2e00a8",
+            "subject": "style(v4): search boxes keep MoJ search's own spacing and width",
+            "isoDate": "2026-11-18T08:45:52Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f2e00a85f3b94b377251d7a3831552891c75aff9"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): every search box uses the MoJ search inline icon button",
+        "body": "One shared button (v4/includes/search-button.njk), the same markup the\nmojSearch macro writes with iconButton: true. Replaces the \"Search\" text\nbutton on the list search panel, registration, packaging data, approved\npeople, the people search on bulk assign and assign to others, and the\nregulator index dashboard exploration. \"Search\" stays as the button's\nvisually hidden name.",
+        "date": "2026-11-17",
+        "isoDate": "2026-11-17T18:22:30Z",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "0578b46777703c9dfecba0d80945a967a0a69dc2",
+            "shortSha": "0578b46",
+            "subject": "feat(v4): every search box uses the MoJ search inline icon button",
+            "isoDate": "2026-11-17T18:22:30Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0578b46777703c9dfecba0d80945a967a0a69dc2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): search needs at least 3 characters and the cancel error names a statement, as in CDP production",
+        "body": "Every v4 search (registration, packaging data, approved and delegated\npeople, CSoC admin and basic user lists, manage organisation, organisation\nview) now shows \"Enter at least 3 characters\" for a 1 or 2 character term,\nas waste-packaging-regulators-fe does. The CSoC cancel reason error says\n\"statement\" for a compliance scheme. Both error states audit pages updated.\n\nCopy-from-user: chat, 17 Nov 2026, pasted from the CDP production error states audit",
+        "date": "2026-11-17",
+        "isoDate": "2026-11-17T14:49:43Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "d3cd36148ff4b316c575a88b2231d110861dbf94",
+            "shortSha": "d3cd361",
+            "subject": "fix(v4): search needs at least 3 characters and the cancel error names a statement, as in CDP production",
+            "isoDate": "2026-11-17T14:49:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d3cd36148ff4b316c575a88b2231d110861dbf94"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): regulator index option F, summary tiles after the batteries home page",
+        "body": "A tinted heading band, a tile per review queue with option D's pending\ncount, then option B's cards, on a grey background. New wording is\nplaceholders; service names, descriptions and links are existing copy.\nListed in the regulator index layout design options doc.",
+        "date": "2026-11-17",
+        "isoDate": "2026-11-17T14:33:46Z",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "1f418dc40f2f4b80e998f9fd2d9ee64b9b5f4b63",
+            "shortSha": "1f418dc",
+            "subject": "feat(v4): regulator index option F, summary tiles after the batteries home page",
+            "isoDate": "2026-11-17T14:33:46Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1f418dc40f2f4b80e998f9fd2d9ee64b9b5f4b63"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): CSoC certificate details show Current year until the Submission history flag replaces it",
+        "body": "With a21-previous-submissions off (the default), the admin and basic user\ncertificate details show Current year (each acceptance and cancellation this\nyear, with who, why and the cancelled submission's link) above Previous years,\nas main does, from the same lib/data helper. With the flag on, Submission\nhistory replaces Current year; Previous years stays either way (user, 17 Nov\n2026).",
+        "date": "2026-11-17",
+        "isoDate": "2026-11-17T13:44:59Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "ea6ec481516aee7d1012fccd4ce4cfc2e8064aa7",
+            "shortSha": "ea6ec48",
+            "subject": "feat(v4): CSoC certificate details show Current year until the Submission history flag replaces it",
+            "isoDate": "2026-11-17T13:44:59Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ea6ec481516aee7d1012fccd4ce4cfc2e8064aa7"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "feat(v4): people search wording on Bulk assign and Assign to others",
         "body": "Replaces the placeholders with the content designer's wording, chosen by\nthe user: \"Search by team member name\" on Bulk assign, \"Search by basic user\nname\" on Assign to others (the page's own term), a \"Search\" button, and\n\"Check the spelling, or search for part of the name.\" when nobody matches.\n\nBrief: briefs/2026-11-17-v4-people-picker.md\nCopy-from-user: chat 17 Nov 2026, user chose the content designer's label and no-matches line, and gave \"Search\" for the button",
@@ -5568,91 +5653,6 @@
             "subject": "refactor(v4): Assigned tab is always two tables; v1 removed",
             "isoDate": "2026-11-12T21:16:39Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e1232bec16b4fdc77b5cbbca2a2693072bb8f301"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Assigned tab v2, two tables, behind a toggle",
-        "body": "With the Cancelled tab flag on, ?a21-assigned-view=split (or \"Assigned tab\nas two tables\" on the home page feature flags) shows the Assigned tab as\ntwo tables: Assigned to me, then Assigned to others. Each sorts as the\nlists always have (oldest first, ties A to Z, sort remembered), so v2 needs\nnone of v1's custom sort. Each has its own Unassign, which acts on that\ntable's ticked rows only. v1, one custom-sorted table, stays the default.\n\nA tab can now hold several tables (tab data `sections`), each with its own\nheading, buttons and columns. Flag off, nothing changes.\n\nBrief: briefs/2026-11-12-v4-certificates-tabs-wrap.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T21:11:49Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "914ba444ce6cc9d9bf0e8f641cf85c0b78d76d00",
-            "shortSha": "914ba44",
-            "subject": "feat(v4): Assigned tab v2, two tables, behind a toggle",
-            "isoDate": "2026-11-12T21:11:49Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/914ba444ce6cc9d9bf0e8f641cf85c0b78d76d00"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): Assigned tab opens with your own cases first, oldest first under each person",
-        "body": "With the Cancelled tab flag on, the merged Assigned tab opens with the\nsigned-in admin user's cases, then everyone else's A to Z, oldest first\nunder each person. Clicking Assigned to sorts A to Z, then Z to A, keeping\neach person's cases oldest first. The tab no longer remembers a clicked\nsort, which had been restoring an old order over the default. A tab spec\ncan now turn off the A to Z tiebreak (noSortTiebreak); only this tab does.\nFlag off, nothing changes.\n\nBrief: briefs/2026-11-12-v4-certificates-tabs-wrap.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T18:58:21Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "1b3655b6daa715632c6e646f87f448e4924c847c",
-            "shortSha": "1b3655b",
-            "subject": "fix(v4): Assigned tab opens with your own cases first, oldest first under each person",
-            "isoDate": "2026-11-12T18:58:21Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b3655b6daa715632c6e646f87f448e4924c847c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Assigned tab opens grouped by person, then A to Z",
-        "body": "With the Cancelled tab flag on, the merged Assigned tab on the admin user's\ncertificates list opens sorted by Assigned to, with organisations A to Z\nunder each person. The first click on Assigned to sorts A to Z, the next\nZ to A.\n\nBrief: briefs/2026-11-12-v4-certificates-tabs-wrap.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T16:37:08Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "cb69999d97718e3ad8cf56dcbf6ce0f63930271f",
-            "shortSha": "cb69999",
-            "subject": "feat(v4): Assigned tab opens grouped by person, then A to Z",
-            "isoDate": "2026-11-12T16:37:08Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cb69999d97718e3ad8cf56dcbf6ce0f63930271f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Cancelled tab back on the certificates list, behind a feature flag",
-        "body": "With the flag on (?a21-cancelled-tab=on, or the home page's feature flags),\nthe admin user's certificates list splits Completed into Accepted and a\nCancelled tab with v3 main's columns: Date cancelled, Cancelled by, Reason\nand Re-submission status. So the tabs fit on one line at 960 pixels,\nAssigned to me and Assigned to team merge into one Assigned tab; the admin\nuser finds their own work by sorting on Assigned to. ?tab=mine opens it.\n\nFlag off, the list is unchanged. Registration, packaging data, approved\npeople, the basic user and v3 are untouched.\n\nBrief: briefs/2026-11-12-v4-certificates-tabs-wrap.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T16:33:06Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "502d866d8862ae1468a40a2922c83cdb094506dd",
-            "shortSha": "502d866",
-            "subject": "feat(v4): Cancelled tab back on the certificates list, behind a feature flag",
-            "isoDate": "2026-11-12T16:33:06Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/502d866d8862ae1468a40a2922c83cdb094506dd"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat: future allocation view is no longer a feature flag",
-        "body": "The Future iteration buttons on the Caseworking in CDP card already open\nthe future allocation view, so its checkbox comes out of the feature flags.\nSaving the flags no longer touches the view, and the v4 regulator index\nresets it again, so the First release Admin user button opens the\nfirst-release lists.\n\nBrief: briefs/2026-11-11-v4-list-pages-1280-width.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T10:48:07Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "b5911edf4e088be28499afa4b6a212279ecaffa6",
-            "shortSha": "b5911ed",
-            "subject": "feat: future allocation view is no longer a feature flag",
-            "isoDate": "2026-11-12T10:48:07Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b5911edf4e088be28499afa4b6a212279ecaffa6"
           }
         ]
       }
