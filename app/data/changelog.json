@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T08:46:56.959Z",
+  "generatedAt": "2026-11-19T21:56:22.764Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5147,6 +5147,57 @@
     ],
     "cdp-migration-option-2-1": [
       {
+        "slug": null,
+        "title": "feat(data): every producer has its own registration and packaging data files",
+        "body": "One seeded generator (app/lib/generated-submissions.js) builds a producer's\norganisation details and packaging data files on request, for each year from\nregistration 2024 (small producers from 2025), with re-submissions and planted\ndeviations from the EA checklists. Nothing is stored.\n\n- v4 details pages and every Submission history row download the producer's\n  own file; the generator decides which previous years a producer has\n- the compare data engine reads the generator for every producer, keeping the\n  three hand-set ones (123456, 000114, 552103) and the thresholds\n- the submission files viewer opens a producer's file by org, kind and key\n- a scheme file holds 20 to 40 members from the public register\n\nBrief: briefs/2026-11-19-generated-submission-files.md",
+        "date": "2026-11-19",
+        "isoDate": "2026-11-19T21:53:32Z",
+        "fileCount": 15,
+        "commits": [
+          {
+            "sha": "23050c126116d8958e8ec2997ba3eba99a2bace7",
+            "shortSha": "23050c1",
+            "subject": "feat(data): every producer has its own registration and packaging data files",
+            "isoDate": "2026-11-19T21:53:32Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/23050c126116d8958e8ec2997ba3eba99a2bace7"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4): CSoC report and borrowed pages become v4's own copies",
+        "body": "CSOC-01: the Download report (Excel) is v4's own copy of main's export-all,\nat /v4/certificates-of-compliance/export-all, with the same rows and\ncolumns plus Assigned to before Accepted by. Checked cell for cell against\nmain's file for both producer types.\n\nCSOC-02: the cancelled submission, the cancellation email and a previous\nyear's certificate are v4's own copies of main's pages, word for word,\nunder each persona's journey, so back links stay in v4.\nbuildCurrentYearHistory takes an optional urls argument so v4's Current\nyear links its own pages; main's default is unchanged (snapshot: no v3\npage changed).",
+        "date": "2026-11-18",
+        "isoDate": "2026-11-18T14:21:46Z",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "640859cb190ac74910a46dd2a8e060d9778cebae",
+            "shortSha": "640859c",
+            "subject": "feat(v4): CSoC report and borrowed pages become v4's own copies",
+            "isoDate": "2026-11-18T14:21:46Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/640859cb190ac74910a46dd2a8e060d9778cebae"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): CSoC details — failed save message, No data before submission, Assigned to row",
+        "body": "From the CSoC findings register run-through, 18 Nov 2026:\n- CS-07: if accepting or cancelling does not save, details shows an error\n  summary and nothing changes. [Placeholder] message. ?v4-save-fails=yes\n  stands in for the failure.\n- CS-09: until the producer submits, the Recycling obligations row says\n  No data.\n- CS-10: the admin user's details shows Assigned to (a name, or\n  Unassigned) once the producer has submitted. Details seeds allocations\n  so a direct link shows the right person.",
+        "date": "2026-11-18",
+        "isoDate": "2026-11-18T13:33:11Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "850fb55533f2617925243b31fba5b50d67bc3ec4",
+            "shortSha": "850fb55",
+            "subject": "fix(v4): CSoC details — failed save message, No data before submission, Assigned to row",
+            "isoDate": "2026-11-18T13:33:11Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/850fb55533f2617925243b31fba5b50d67bc3ec4"
+          }
+        ]
+      },
+      {
         "slug": "v4-search-moj-icon-button",
         "title": "style(v4): search boxes keep MoJ search's own spacing and width",
         "body": "Drops v4-search-flush (input at half width, button flush against it) so\nevery v4 search box is the MoJ search component as published: inline\nlayout, icon button, MoJ's own gap and full-width input. The project rule\nin CLAUDE.md and CLAUDE-REFERENCE.md now says the same.",
@@ -5602,57 +5653,6 @@
             "subject": "refactor(v4): design explorations move to /v4/explorations/",
             "isoDate": "2026-11-13T10:36:59Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b8f67a513854b86601365f4e8fdd9ae24dbabca8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): back links, decision guards and export status on registration and packaging",
-        "body": "- Details back links return to the lane and tab the row sits in for the\n  signed-in user (tabFor in the allocation layer). Registration lost lane\n  and tab; packaging sent queried rows to Completed and held rows to\n  Unassigned.\n- Registration grant, query and refuse only while Pending or Queried, in\n  the template and the routes. A Cancelled or decided row could be granted.\n- Registration cancel not while a re-submission is open, so a\n  re-submission never follows a Cancelled original.\n- Packaging accept, query and reject not on a query a re-submission has\n  answered, in the template and the routes.\n- Registration export writes a re-submission's own status, Accepted or\n  Rejected, not Granted or Refused.\n- VERSION.md allocation table matches the code.",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T10:11:02Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "2ba6a44d2a03ddb0b8ab7f1176c67b05a2de5e8e",
-            "shortSha": "2ba6a44",
-            "subject": "fix(v4): back links, decision guards and export status on registration and packaging",
-            "isoDate": "2026-11-13T10:11:02Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2ba6a44d2a03ddb0b8ab7f1176c67b05a2de5e8e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): organisation view, one page for everything about a producer",
-        "body": "A search by name or ID within the regulator's nation opens one page: a\ncompact header (Producer size, Contact, Companies House link) and the\nproducer's data by area, in three navigation layouts (across the top, side,\ncards). Summary is a timeline of what needs attention: open cases with who\nholds each and Assign, certificates not submitted and overdue payments.\nPeople on account in tabs, registration with its H1, packaging, certificates,\npayments and case notes. Five previous years on every v4 page.\n\nComparison POC reused with the engine fixed in place (missing period, H1 v\nH2 guard, 10 t floor, tests). producerSize added to every direct producer\nwith data checks; 000114 data defects fixed.\n\nBrief: briefs/2026-11-12-organisation-view.md",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T09:25:45Z",
-        "fileCount": 33,
-        "commits": [
-          {
-            "sha": "4f6dac2251fc2834a5203e2560f8aaa89ec41fa7",
-            "shortSha": "4f6dac2",
-            "subject": "feat(v4): organisation view, one page for everything about a producer",
-            "isoDate": "2026-11-13T09:25:45Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f6dac2251fc2834a5203e2560f8aaa89ec41fa7"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v4): Assigned tab is always two tables; v1 removed",
-        "body": "With the Cancelled tab flag on, the Assigned tab is Assigned to me then\nAssigned to others, each sorted as every list is. v1's custom sort, the\nnoSortTiebreak option, the a21-assigned-view toggle and its feature flag\ncheckbox go. Flag off, nothing changes.\n\nBrief: briefs/2026-11-12-v4-certificates-tabs-wrap.md",
-        "date": "2026-11-12",
-        "isoDate": "2026-11-12T21:16:39Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "e1232bec16b4fdc77b5cbbca2a2693072bb8f301",
-            "shortSha": "e1232be",
-            "subject": "refactor(v4): Assigned tab is always two tables; v1 removed",
-            "isoDate": "2026-11-12T21:16:39Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e1232bec16b4fdc77b5cbbca2a2693072bb8f301"
           }
         ]
       }
@@ -6635,6 +6635,23 @@
     "caseworking-data-comparison": [
       {
         "slug": null,
+        "title": "feat(data): every producer has its own registration and packaging data files",
+        "body": "One seeded generator (app/lib/generated-submissions.js) builds a producer's\norganisation details and packaging data files on request, for each year from\nregistration 2024 (small producers from 2025), with re-submissions and planted\ndeviations from the EA checklists. Nothing is stored.\n\n- v4 details pages and every Submission history row download the producer's\n  own file; the generator decides which previous years a producer has\n- the compare data engine reads the generator for every producer, keeping the\n  three hand-set ones (123456, 000114, 552103) and the thresholds\n- the submission files viewer opens a producer's file by org, kind and key\n- a scheme file holds 20 to 40 members from the public register\n\nBrief: briefs/2026-11-19-generated-submission-files.md",
+        "date": "2026-11-19",
+        "isoDate": "2026-11-19T21:53:32Z",
+        "fileCount": 15,
+        "commits": [
+          {
+            "sha": "23050c126116d8958e8ec2997ba3eba99a2bace7",
+            "shortSha": "23050c1",
+            "subject": "feat(data): every producer has its own registration and packaging data files",
+            "isoDate": "2026-11-19T21:53:32Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/23050c126116d8958e8ec2997ba3eba99a2bace7"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(v4): organisation view, one page for everything about a producer",
         "body": "A search by name or ID within the regulator's nation opens one page: a\ncompact header (Producer size, Contact, Companies House link) and the\nproducer's data by area, in three navigation layouts (across the top, side,\ncards). Summary is a timeline of what needs attention: open cases with who\nholds each and Assign, certificates not submitted and overdue payments.\nPeople on account in tabs, registration with its H1, packaging, certificates,\npayments and case notes. Five previous years on every v4 page.\n\nComparison POC reused with the engine fixed in place (missing period, H1 v\nH2 guard, 10 t floor, tests). producerSize added to every direct producer\nwith data checks; 000114 data defects fixed.\n\nBrief: briefs/2026-11-12-organisation-view.md",
         "date": "2026-11-13",
@@ -6973,6 +6990,23 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "feat(docs): one assessment page per feature, at /assessments",
+        "body": "Audits, readiness checks, gap analyses and build verdicts were spread over\nabout 30 docs, most out of date. Each feature now has one entry in\napp/docs/_assessments.json, listing the docs that already assess it as\nchildren. /assessments works out, on each request, whether the feature is\ndoing the right thing (findings register or requirements) and built the\nright way (scenarios and accessibility), and whether it is ready for build.\n\n- Rules (user, 18 Nov 2026): only high-severity gaps block, accessibility is\n  required, and any change to the feature's pages since a child was\n  assessed means a re-check. No verdict is written into any doc.\n- The allocation lists' readiness doc moves to the archive and stays as the\n  accessibility child. The CSoC allocation gaps doc loses its verdict line.\n- brief-status prints one Assessments line on every message.\n- CLAUDE.md, CLAUDE-AGENTS.md, five skills and three agents route every\n  audit to the feature's child, never a new doc.\n\nBrief: briefs/2026-11-18-feature-assessments.md",
+        "date": "2026-11-18",
+        "isoDate": "2026-11-18T17:01:12Z",
+        "fileCount": 32,
+        "commits": [
+          {
+            "sha": "9867b75e776c857a0e16acf371a0b7fcbf029383",
+            "shortSha": "9867b75",
+            "subject": "feat(docs): one assessment page per feature, at /assessments",
+            "isoDate": "2026-11-18T17:01:12Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9867b75e776c857a0e16acf371a0b7fcbf029383"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Figma MCP stuff",
@@ -7561,23 +7595,6 @@
             "subject": "feat(v3): brand the whole version with the Defra internal chrome",
             "isoDate": "2026-08-19T10:46:00+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ec1f222998cb1b602dddd39daef47e08cda4ee74"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(defra-internal): how to port the components into a service",
-        "body": "Why the page showed the params and the wiring but not what actually has to\ntravel, so \"copy the template in\" was a reasonable reading and a wrong one.\nThree things move — the component folder, the SCSS partial, the font tokens —\nand one line has to be added on the way.\n\nRecords the two version traps found by testing the port rather than assuming it:\ngovuk-tint/govuk-shade are gone in GOV.UK Frontend 6 and fail silently, and the\npartial needs its own `@use` for GOV.UK Frontend because a service runs the\nmodule system where this kit runs legacy @import. That line cannot live here —\nSass errors on the duplicate settings — so it is documented instead.\n\nAlso notes what is safe: the crest, the helpers, the service-navigation classes,\nslots.end and aria-current are the same on both majors.",
-        "date": "2026-08-18",
-        "isoDate": "2026-08-18T11:05:55+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "59b2c029651ad5b8c6fbf08c48b1ce576429157e",
-            "shortSha": "59b2c02",
-            "subject": "docs(defra-internal): how to port the components into a service",
-            "isoDate": "2026-08-18T11:05:55+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/59b2c029651ad5b8c6fbf08c48b1ce576429157e"
           }
         ]
       }
