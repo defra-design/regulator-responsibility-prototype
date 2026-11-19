@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>CSoC prototype gaps: v4</title>
+  <meta name="description" content="Every scenario for reviewing and deciding a v4 certificate or statement, whether the prototype handles it, and what is missing.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-11-19">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+    .app-muted { color: #505a5f; }
+    .app-scroll { overflow-x: auto; }
+    .app-catalogue td:first-child { white-space: nowrap; }
+    .govuk-table__row:target { background: #fff7bf; }
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-blocking">Not blocking</a></li>
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">CSoC</span>
+          <h1 class="govuk-heading-xl">CSoC prototype gaps: v4</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc">allocation prototype gaps for CSoC</a>.</p>
+            <p class="govuk-body"><strong>Scenarios.</strong> 59 scenarios: 55 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).</p>
+            <p class="govuk-body"><strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check.</p>
+            <p class="govuk-body">
+              <strong class="status status--warn">Open question</strong>&nbsp;3
+              <strong class="status status--neutral">No example data</strong>&nbsp;1
+              <strong class="status status--good">Met</strong>&nbsp;55
+            </p>
+            <h3 class="govuk-heading-m">How the list was made</h3>
+            <ol class="govuk-list govuk-list--number">
+              <li>Started from the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">v3 main scenarios</a>, because v4 CSoC follows main's decisions, and kept the ones about reviewing and deciding.</li>
+              <li>Added the decisions in the <a class="govuk-link" href="/docs/cdp-across-journeys/archive/csoc-option-2-1-needs-and-gaps">CSoC needs and gaps register</a> (CS-07, CS-09, CS-10, CS-12, CS-13) and v4's own search.</li>
+              <li>Tested each one in the running prototype with a fresh session, as the admin user unless it says basic user.</li>
+            </ol>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="not-blocking">
+            <h2 class="govuk-heading-l">Not blocking</h2>
+            <div class="app-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Not blocking</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Severity</th>
+                  <th scope="col" class="govuk-table__header">Decide</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-044">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4C-S-044">S044</a></td>
+                  <td class="govuk-table__cell">The snapshot shows what was submitted, not today's figures<br><span class="govuk-body-s app-muted">The cancelled submission copies the signer, materials and totals from the current record, not from the submission that was cancelled, while its inset says the information was correct at the time of submission.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Should a cancelled submission keep its own figures, which the data does not hold yet, or show today's and say so?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-054">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4C-S-054">S054</a></td>
+                  <td class="govuk-table__cell">The report holds only the regulator's own nation<br><span class="govuk-body-s app-muted">The report lists organisations from every UK nation, while every v4 list, search and details page holds only the regulator's own nation. An admin user can download other regulators' organisations, with blank Assigned to.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Should Download report (Excel) hold only the regulator's own nation, like every v4 list?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-013">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4C-S-013">S013</a></td>
+                  <td class="govuk-table__cell">Signed by a delegated person<br><span class="govuk-body-s app-muted">The details page calls the signer &quot;Name on account&quot;, but the cancelled submission calls the same row &quot;Approved person&quot; or &quot;Delegated person&quot;. The role shows on one page and not the other.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Which label should name the signer, on both pages?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-019">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4C-S-019">S019</a></td>
+                  <td class="govuk-table__cell">Empty materials and empty previous years<br><span class="govuk-body-s app-muted">No record shows a certificate with no materials or no previous years, and v4 has no way to show the empty state, so nobody can check what it looks like.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Add a record, or the showEmpty switch main has, so the empty state can be opened.</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
+            <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
+            <h3 class="govuk-heading-m" id="j-search">Search</h3>
+            <p class="govuk-body">6 scenarios, 6 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Search scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-001">
+                  <td class="govuk-table__cell">S001</td>
+                  <td class="govuk-table__cell">Search by organisation name, full ID or part of an ID</td>
+                  <td class="govuk-table__cell">Each finds COVESTRO UK LIMITED (100032), in one results table with its status, date submitted and who holds it. Name search ignores case.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=covestro">Open example<span class="govuk-visually-hidden"> for S001</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-002">
+                  <td class="govuk-table__cell">S002</td>
+                  <td class="govuk-table__cell">Search with no results</td>
+                  <td class="govuk-table__cell">Says 0 results for the term, with a Clear search link and a hint to check the spelling. No table.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=zzzz">Open example<span class="govuk-visually-hidden"> for S002</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-003">
+                  <td class="govuk-table__cell">S003</td>
+                  <td class="govuk-table__cell">Search term with spaces round it, or with HTML in it</td>
+                  <td class="govuk-table__cell">The term is trimmed and still finds 100032. HTML is shown as text, never rendered.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=%20%20100032%20%20">Open example<span class="govuk-visually-hidden"> for S003</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-004">
+                  <td class="govuk-table__cell">S004</td>
+                  <td class="govuk-table__cell">Empty search</td>
+                  <td class="govuk-table__cell">An error asks for an organisation name or ID; nothing else changes.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=">Open example<span class="govuk-visually-hidden"> for S004</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-005">
+                  <td class="govuk-table__cell">S005</td>
+                  <td class="govuk-table__cell">A producer cancelled before has a row for each submission</td>
+                  <td class="govuk-table__cell">Searching Aston lists the current Pending submission and each cancelled one, each with its own status, newest first.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=Aston">Open example<span class="govuk-visually-hidden"> for S005</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-006">
+                  <td class="govuk-table__cell">S006</td>
+                  <td class="govuk-table__cell">Search finds only organisations in the regulator's own nation</td>
+                  <td class="govuk-table__cell">A producer regulated by another nation is not found, and opening its details by address returns to the list.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900000">Open example<span class="govuk-visually-hidden"> for S006</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-certificate-details">Certificate details</h3>
+            <p class="govuk-body">15 scenarios, 13 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Certificate details scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-007">
+                  <td class="govuk-table__cell">S007</td>
+                  <td class="govuk-table__cell">Pending, met, no decisions yet: the full details page</td>
+                  <td class="govuk-table__cell">Caption &quot;2026 certificate of compliance&quot;. Says the information was correct at submission. Status Met, Pending, Assigned to, Submitted on, company details, declaration, materials with glass breakdown, Current year &quot;No previous submissions&quot;, Previous years, Accept and Cancel buttons.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-008">
+                  <td class="govuk-table__cell">S008</td>
+                  <td class="govuk-table__cell">Not met on one material only: percentage never shows as met</td>
+                  <td class="govuk-table__cell">Overall Not met; only the short material is Not met, with its outstanding tonnage.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101095">Open example<span class="govuk-visually-hidden"> for S008</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-009">
+                  <td class="govuk-table__cell">S009</td>
+                  <td class="govuk-table__cell">Overall Met means every material is Met</td>
+                  <td class="govuk-table__cell">Every material is Met with nothing outstanding.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100455">Open example<span class="govuk-visually-hidden"> for S009</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-010">
+                  <td class="govuk-table__cell">S010</td>
+                  <td class="govuk-table__cell">Accepted, met, never cancelled</td>
+                  <td class="govuk-table__cell">Accepted, with Accepted by and Accepted date; Cancel stays, Accept is gone.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105226">Open example<span class="govuk-visually-hidden"> for S010</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-011">
+                  <td class="govuk-table__cell">S011</td>
+                  <td class="govuk-table__cell">Accepted with obligations not met</td>
+                  <td class="govuk-table__cell">Accepted and Not met together: accepted means received and reviewed, not compliant.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105449">Open example<span class="govuk-visually-hidden"> for S011</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-012">
+                  <td class="govuk-table__cell">S012</td>
+                  <td class="govuk-table__cell">Cancelled certificate opened directly</td>
+                  <td class="govuk-table__cell">Cancelled, with Cancelled by, date and reason. No Accept or Cancel.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300">Open example<span class="govuk-visually-hidden"> for S012</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-014">
+                  <td class="govuk-table__cell">S014</td>
+                  <td class="govuk-table__cell">Scheme with recycling not met is Regulation 43 not compliant</td>
+                  <td class="govuk-table__cell">Regulation 43 Not compliant and recycling Not met, consistently.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900013">Open example<span class="govuk-visually-hidden"> for S014</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-015">
+                  <td class="govuk-table__cell">S015</td>
+                  <td class="govuk-table__cell">Scheme not submitted: Regulation 43 and obligations say No data</td>
+                  <td class="govuk-table__cell">Never Compliant or Not compliant before a statement arrives. Recycling obligations and Regulation 43 say No data. No buttons, and no Assigned to row.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900015">Open example<span class="govuk-visually-hidden"> for S015</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-016">
+                  <td class="govuk-table__cell">S016</td>
+                  <td class="govuk-table__cell">Direct producer never submitted</td>
+                  <td class="govuk-table__cell">Not submitted, with Recycling obligations &quot;No data&quot; and Submission status &quot;Not submitted&quot;. No buttons.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100049">Open example<span class="govuk-visually-hidden"> for S016</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-017">
+                  <td class="govuk-table__cell">S017</td>
+                  <td class="govuk-table__cell">Previous years shows the last 3 compliance years</td>
+                  <td class="govuk-table__cell">Each year with its date, status and obligations, and a link to a submitted year's certificate that opens in a new tab. A year not submitted says &quot;Not applicable&quot; for its date.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S017</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-018">
+                  <td class="govuk-table__cell">S018</td>
+                  <td class="govuk-table__cell">Missing company number</td>
+                  <td class="govuk-table__cell">Says &quot;No data&quot;, with no Companies House link.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300">Open example<span class="govuk-visually-hidden"> for S018</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-020">
+                  <td class="govuk-table__cell">S020</td>
+                  <td class="govuk-table__cell">Very long organisation name</td>
+                  <td class="govuk-table__cell">The name wraps in the heading and the list without overflowing.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=102796">Open example<span class="govuk-visually-hidden"> for S020</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-021">
+                  <td class="govuk-table__cell">S021</td>
+                  <td class="govuk-table__cell">Who holds the certificate</td>
+                  <td class="govuk-table__cell">The admin user's details page has an Assigned to row: a name, or Unassigned.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101095">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-accept">Accept</h3>
+            <p class="govuk-body">9 scenarios, 9 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Accept scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-022">
+                  <td class="govuk-table__cell">S022</td>
+                  <td class="govuk-table__cell">Accept a pending, met certificate</td>
+                  <td class="govuk-table__cell">Back on details with a &quot;Certificate accepted&quot; banner. Accepted, with Accepted by the current user and the date. Current year gains an Accepted row.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S022</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-023">
+                  <td class="govuk-table__cell">S023</td>
+                  <td class="govuk-table__cell">The success banner shows once</td>
+                  <td class="govuk-table__cell">The banner shows on the first load only; after a refresh it is gone and the status stays Accepted.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S023</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-024">
+                  <td class="govuk-table__cell">S024</td>
+                  <td class="govuk-table__cell">Accept a certificate that says obligations not met</td>
+                  <td class="govuk-table__cell">Accepted the same way; obligations stay Not met.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=101095">Open example<span class="govuk-visually-hidden"> for S024</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-025">
+                  <td class="govuk-table__cell">S025</td>
+                  <td class="govuk-table__cell">Accept a compliance scheme statement</td>
+                  <td class="govuk-table__cell">&quot;Statement accepted&quot; banner, and every label says statement.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=900011">Open example<span class="govuk-visually-hidden"> for S025</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-026">
+                  <td class="govuk-table__cell">S026</td>
+                  <td class="govuk-table__cell">Answer No</td>
+                  <td class="govuk-table__cell">Back on details, still Pending, no banner.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S026</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-027">
+                  <td class="govuk-table__cell">S027</td>
+                  <td class="govuk-table__cell">Continue with nothing selected</td>
+                  <td class="govuk-table__cell">The same page with an error summary and an inline &quot;Select yes or no&quot; linked to the radios.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S027</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-028">
+                  <td class="govuk-table__cell">S028</td>
+                  <td class="govuk-table__cell">Accept reached by address for a certificate that cannot be accepted</td>
+                  <td class="govuk-table__cell">Refused: goes to details, which offers no Accept.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100049">Open example<span class="govuk-visually-hidden"> for S028</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-029">
+                  <td class="govuk-table__cell">S029</td>
+                  <td class="govuk-table__cell">Accept sent twice (back and resend)</td>
+                  <td class="govuk-table__cell">One acceptance only.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S029</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-030">
+                  <td class="govuk-table__cell">S030</td>
+                  <td class="govuk-table__cell">Saving the decision fails</td>
+                  <td class="govuk-table__cell">Back on details with an error summary saying it did not save; nothing changes.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032&amp;v4-save-fails=yes">Open example<span class="govuk-visually-hidden"> for S030</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-cancel">Cancel</h3>
+            <p class="govuk-body">12 scenarios, 12 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Cancel scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-031">
+                  <td class="govuk-table__cell">S031</td>
+                  <td class="govuk-table__cell">Cancel a pending certificate</td>
+                  <td class="govuk-table__cell">&quot;Certificate cancelled&quot; banner once. Cancelled, with by, date and reason. No buttons. The re-submission it leaves owing goes back to Unassigned.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S031</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-032">
+                  <td class="govuk-table__cell">S032</td>
+                  <td class="govuk-table__cell">Each reason carries to the check page and the email</td>
+                  <td class="govuk-table__cell">The chosen reason shows on the check page and in the email preview.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036">Open example<span class="govuk-visually-hidden"> for S032</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-033">
+                  <td class="govuk-table__cell">S033</td>
+                  <td class="govuk-table__cell">Cancel a scheme statement</td>
+                  <td class="govuk-table__cell">Statement wording throughout, and a &quot;Statement cancelled&quot; banner.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=900013">Open example<span class="govuk-visually-hidden"> for S033</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-034">
+                  <td class="govuk-table__cell">S034</td>
+                  <td class="govuk-table__cell">Continue with no reason chosen</td>
+                  <td class="govuk-table__cell">Error summary and an inline error; the check page cannot be reached.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S034</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-035">
+                  <td class="govuk-table__cell">S035</td>
+                  <td class="govuk-table__cell">Check page with no reason, or one left from another organisation</td>
+                  <td class="govuk-table__cell">Sends the user back to choose a reason.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100045">Open example<span class="govuk-visually-hidden"> for S035</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-036">
+                  <td class="govuk-table__cell">S036</td>
+                  <td class="govuk-table__cell">Confirm and send sent twice</td>
+                  <td class="govuk-table__cell">No second cancellation and no second email.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036">Open example<span class="govuk-visually-hidden"> for S036</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-037">
+                  <td class="govuk-table__cell">S037</td>
+                  <td class="govuk-table__cell">Cancel reached by address for a certificate that cannot be cancelled</td>
+                  <td class="govuk-table__cell">Refused: goes to details.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105300">Open example<span class="govuk-visually-hidden"> for S037</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-038">
+                  <td class="govuk-table__cell">S038</td>
+                  <td class="govuk-table__cell">Cancel a certificate already accepted</td>
+                  <td class="govuk-table__cell">Allowed: Cancelled with reason.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105226">Open example<span class="govuk-visually-hidden"> for S038</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-039">
+                  <td class="govuk-table__cell">S039</td>
+                  <td class="govuk-table__cell">Accept, then cancel in the same session</td>
+                  <td class="govuk-table__cell">Current year holds Accepted then Cancelled; only the cancel banner shows.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S039</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-040">
+                  <td class="govuk-table__cell">S040</td>
+                  <td class="govuk-table__cell">The email sent after a cancellation</td>
+                  <td class="govuk-table__cell">Gives the reason, its note, and says to resubmit before 31 January of the year after the compliance year.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/email-cancelled?orgId=105300">Open example<span class="govuk-visually-hidden"> for S040</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-041">
+                  <td class="govuk-table__cell">S041</td>
+                  <td class="govuk-table__cell">Cancellation email for a certificate never cancelled</td>
+                  <td class="govuk-table__cell">No &quot;has been cancelled&quot; email for a certificate that was not cancelled.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/email-cancelled?orgId=100032">Open example<span class="govuk-visually-hidden"> for S041</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-042">
+                  <td class="govuk-table__cell">S042</td>
+                  <td class="govuk-table__cell">Saving the cancellation fails</td>
+                  <td class="govuk-table__cell">Back on details with an error summary; nothing is cancelled and no email is sent.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036&amp;v4-save-fails=yes">Open example<span class="govuk-visually-hidden"> for S042</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-cancelled-submission">Cancelled submission</h3>
+            <p class="govuk-body">5 scenarios, 4 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Cancelled submission scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-043">
+                  <td class="govuk-table__cell">S043</td>
+                  <td class="govuk-table__cell">Each cancelled submission of a producer cancelled twice</td>
+                  <td class="govuk-table__cell">Each shows its own Cancelled by, date and reason.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100167&amp;cancellation=1">Open example<span class="govuk-visually-hidden"> for S043</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-045">
+                  <td class="govuk-table__cell">S045</td>
+                  <td class="govuk-table__cell">Back links stay in v4</td>
+                  <td class="govuk-table__cell">The cancelled submission, the email and a previous year's certificate link back within v4, never to v3 main.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=105300">Open example<span class="govuk-visually-hidden"> for S045</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-046">
+                  <td class="govuk-table__cell">S046</td>
+                  <td class="govuk-table__cell">Snapshot address for an organisation never cancelled</td>
+                  <td class="govuk-table__cell">Redirects to certificate details.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100032">Open example<span class="govuk-visually-hidden"> for S046</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-047">
+                  <td class="govuk-table__cell">S047</td>
+                  <td class="govuk-table__cell">Cancellation number out of range or not a number</td>
+                  <td class="govuk-table__cell">Shows the latest cancellation, with no error.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100167&amp;cancellation=5">Open example<span class="govuk-visually-hidden"> for S047</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-re-submission">Re-submission</h3>
+            <p class="govuk-body">3 scenarios, 3 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Re-submission scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-048">
+                  <td class="govuk-table__cell">S048</td>
+                  <td class="govuk-table__cell">Cancelled, nothing sent since: the re-submission owed</td>
+                  <td class="govuk-table__cell">Opened from the list, details shows the owed submission as Not submitted, never as Cancelled.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S048</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-049">
+                  <td class="govuk-table__cell">S049</td>
+                  <td class="govuk-table__cell">Re-submission pending after a cancellation</td>
+                  <td class="govuk-table__cell">Pending with the re-submission's date. Current year lists the earlier cancellation with a link.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100172">Open example<span class="govuk-visually-hidden"> for S049</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-050">
+                  <td class="govuk-table__cell">S050</td>
+                  <td class="govuk-table__cell">Accept a re-submission after cancellations</td>
+                  <td class="govuk-table__cell">Current year, newest first: Accepted above each Cancelled row.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105">Open example<span class="govuk-visually-hidden"> for S050</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-current-year">Current year</h3>
+            <p class="govuk-body">2 scenarios, 2 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Current year scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-051">
+                  <td class="govuk-table__cell">S051</td>
+                  <td class="govuk-table__cell">No decisions yet</td>
+                  <td class="govuk-table__cell">Current year says &quot;No previous submissions&quot; with no table.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S051</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-052">
+                  <td class="govuk-table__cell">S052</td>
+                  <td class="govuk-table__cell">Cancelled, accepted, then cancelled again</td>
+                  <td class="govuk-table__cell">Every decision, newest first, each cancellation linking to its own snapshot in v4.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100167">Open example<span class="govuk-visually-hidden"> for S052</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-download-report">Download report</h3>
+            <p class="govuk-body">2 scenarios, 1 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Download report scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-053">
+                  <td class="govuk-table__cell">S053</td>
+                  <td class="govuk-table__cell">Download report (Excel) for the producer type</td>
+                  <td class="govuk-table__cell">An Excel file of that producer type, one row per organisation, with an Assigned to column before Accepted by.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S053</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-basic-user">Basic user</h3>
+            <p class="govuk-body">2 scenarios, 2 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Basic user scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-055">
+                  <td class="govuk-table__cell">S055</td>
+                  <td class="govuk-table__cell">A basic user opens and decides a certificate</td>
+                  <td class="govuk-table__cell">The basic user's details page offers Accept and Cancel on a Pending certificate, and the decision works the same way.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S055</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-056">
+                  <td class="govuk-table__cell">S056</td>
+                  <td class="govuk-table__cell">The basic user's details page has no Assigned to row</td>
+                  <td class="govuk-table__cell">Only the admin user's page shows who holds it; a basic user sees only their own cases.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S056</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-errors-and-edge-cases">Errors and edge cases</h3>
+            <p class="govuk-body">3 scenarios, 3 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Errors and edge cases scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4C-S-057">
+                  <td class="govuk-table__cell">S057</td>
+                  <td class="govuk-table__cell">Unknown or missing organisation ID on any page</td>
+                  <td class="govuk-table__cell">Redirects to the list, with no error.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=999999">Open example<span class="govuk-visually-hidden"> for S057</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-058">
+                  <td class="govuk-table__cell">S058</td>
+                  <td class="govuk-table__cell">A previous year's certificate with a bad year</td>
+                  <td class="govuk-table__cell">A year that is not a number, or has no certificate, returns to details.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/producer-certificate?orgId=100032&amp;year=abc">Open example<span class="govuk-visually-hidden"> for S058</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-059">
+                  <td class="govuk-table__cell">S059</td>
+                  <td class="govuk-table__cell">Narrow screen on details</td>
+                  <td class="govuk-table__cell">At 320px wide the details page reflows with no sideways page scroll; wide tables scroll in their own area.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S059</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+          </section>
+
+          <p class="govuk-body-s">Checked against the prototype on 19 November 2026. The full list, with steps and sources for each scenario, is in <code>app/docs/certificates-of-compliance/audits/_v4-csoc-scenarios.json</code>.</p>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
