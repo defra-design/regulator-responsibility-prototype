@@ -30,6 +30,7 @@ You are given the change, its area (version and folder) and any team decisions t
 7. `app/docs/shared/guidance/PEPR_GUIDANCE.md` and `PEPR_REGULATIONS.md` for dates and legal rules. Cite the regulation number.
 8. The routes, lib and data the change touches, so you can say whether the prototype handles each scenario today.
 9. Any refinement pack for the area: `app/docs/*/requirements/*-refinement.md`. Its decisions are settled, so build on them; its open questions stay open unless a newer source answers them.
+10. The regulators' own working spreadsheets (Grey IT): `app/assets/spreadsheets/Grey IT spreadsheets/` and `app/assets/spreadsheets/Compliance checklists/`. They show how regulators do this work today outside RPD. Glob both folders for one that covers the same process as the change. You cannot open an `.xlsx`: use the tab summary the caller gives you, and cite the file and tab. Keep the spreadsheet's own status words; never swap them for the prototype's. If no spreadsheet covers the process, or one does and you were given no summary, say so under "Questions for the team" so the caller can ask the user to add one.
 
 ## Check the change is clear
 
@@ -112,7 +113,7 @@ Keep it to the questions that change the scenarios, usually 1 to 5. Otherwise re
 - [Scenarios deliberately out of scope, and why.]
 
 ## Sources read
-- [Each source in "Read first", 1 to 9, with its path and what it gave: the IDs, sections or regulation numbers used, or "nothing for this change". A source you could not find is listed as not found.]
+- [Each source in "Read first", 1 to 10, with its path and what it gave: the IDs, sections or regulation numbers used, or "nothing for this change". A source you could not find is listed as not found.]
 ```
 
 A report without "Sources read", or with a source in "Read first" missing from it, is not finished.

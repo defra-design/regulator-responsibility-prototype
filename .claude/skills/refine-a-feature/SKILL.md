@@ -183,6 +183,14 @@ scenarios already tested.
 | Domain rules | CLAUDE.md, and CLAUDE-REFERENCE.md "Domain rules" |
 | Tested scenarios | `app/docs/*/audits/_*-scenarios.json`, `*scenarios-and-gaps*.html`, `*prototype-gaps*.html` |
 | Requirements and decisions | `app/docs/*/requirements/`, memory, `briefs/`, `app/data/changes/` |
+| The regulators' own working spreadsheets (Grey IT): how they do this work today outside RPD | `app/assets/spreadsheets/Grey IT spreadsheets/`, `app/assets/spreadsheets/Compliance checklists/` |
+
+Find the spreadsheet that covers the same process and read every tab, hidden
+ones too (`exceljs` is installed). Check what the regulators track there
+against the proposal, and cite the file and tab on each finding. Keep the
+spreadsheet's own status words. If none covers the process, ask the user once
+whether they can add one, then carry on. Pass a tab summary to any agent you
+spawn: agents cannot open an `.xlsx`.
 <!-- /repo-only -->
 
 **Check the requirements are current.** Find the newest agreed requirements

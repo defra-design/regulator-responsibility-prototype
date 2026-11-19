@@ -180,6 +180,15 @@ every scenario cites one.
 - **Briefs** for the feature in `briefs/`: their Scenarios tables, written by
   the `business-analyst` agent before the build, seed the catalogue. Carry each
   across with its source, so this step checks them rather than finds them.
+- **The regulators' own working spreadsheets (Grey IT)** in
+  `app/assets/spreadsheets/Grey IT spreadsheets/` and
+  `app/assets/spreadsheets/Compliance checklists/`: how regulators do this work
+  today outside RPD. Find the one that covers the same process and read every
+  tab, hidden ones too (`exceljs` is installed). Each column, status, deadline
+  and code the regulators track is a scenario to check, with the file and tab
+  as its source. Keep the spreadsheet's own status words. If none covers the
+  process, ask the user once whether they can add one, then carry on. Pass a
+  tab summary to any agent you spawn: agents cannot open an `.xlsx`.
 <!-- /repo-only -->
 - **Guidance and regulations** linked from the project or given by the user.
   Read the copy in the project where there is one, and fetch an outside page
