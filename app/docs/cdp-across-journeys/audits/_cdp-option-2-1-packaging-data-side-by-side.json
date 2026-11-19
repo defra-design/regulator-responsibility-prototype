@@ -4,169 +4,8 @@
   "description": "Every CDP re-platform packaging data screen, for the admin user and the basic user, set against the current service’s screen for the same job.",
   "heading": "Manage packaging data submissions",
   "intro": [
-    "The main job of this page is to compare what the current service does with what CDP re-platform does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what CDP re-platform offers in its place, and what is left uncovered. Each row sets a current-service screen (left) against the CDP re-platform screen that does the same job (right), for both the admin user and the basic user. Where one side has no equivalent, it says so.",
-    "The goal of this page is to make sure no functionality is lost as packaging data moves from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
-    "Flags under each pair say whether CDP re-platform meets a current need, is missing something the current service does, or needs to change. Open question: the team has not yet agreed the need exists. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each names its source and whether it is grounded in a source, a team decision, or inferred."
+    "The goal of this page is to make sure no functionality is lost as packaging data moves from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question."
   ],
-  "summary": {
-    "explore": [],
-    "meets": [
-      {
-        "type": "meets",
-        "text": "Cancelled registrations no longer show as packaging data submissions.",
-        "source": "Prototype: app/lib/v4/packaging-submissions.js; Team decision, 3 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Each re-submission has its own row and page. The earlier submission stays unchanged.",
-        "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Filters clear between visits, so rows cannot silently drop off the list (NFR-03).",
-        "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "In the first release every user sees four tabs: Unassigned, Assigned to me, Assigned to team and Completed.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Tick submissions, then select Assign to share them across the team. Assign to me takes them straight away.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Completed lists Accepted and Rejected submissions from the last 12 months, read-only.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "You accept or reject submissions as today. The details page now records who decided and when.",
-        "source": "User needs log, CWM-24, CWM-25",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A re-submission stays with the basic user who holds the producer's registration.",
-        "source": "Prototype: pdAllocation familyKeyOf in app/routes/v4/cdp-migration.js; app/views/v4/VERSION.md",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Work tabs open oldest first, so the oldest work is assigned and worked first (CWM-13).",
-        "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Anyone who can open a submission can accept or reject it. Each decision records who made it.",
-        "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A rejected submission shows whether a re-submission is required: Yes or No.",
-        "source": "Prototype: /v4/packaging-data/submission-details, built 22 October 2026; current-service screen ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/02-view/03-detail-rejected.png",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Search covers every lane and shows each submission's type, date, period and status. Admin users also see the holder.",
-        "source": "Prototype: app/views/v4/packaging-data/index.njk",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Search matches an organisation ID exactly. Reference numbers, which only registration uses, no longer match.",
-        "source": "Prototype: searchPackaging in app/routes/v4/cdp-migration.js; Team decision, 3 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Results show date submitted and period, so one producer's submissions can be told apart.",
-        "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; Team decision, 3 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Submission period sorts by date, so January to June 2026 follows July to December 2025.",
-        "source": "Prototype: periodSortKey in app/routes/v4/cdp-migration.js",
-        "sourceKind": "grounded"
-      },
-      {
-        "text": "Pending work is in the work tabs. Sort Completed by Submission status to group rejected submissions.",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed; team decision 4 November 2026 (sorting is enough to list rejected submissions)",
-        "sourceKind": "team-decision"
-      },
-      {
-        "text": "Download report (CSV) gives one file of every submission in the lane, for reporting.",
-        "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link); team decision 4 November 2026 (the download is one report of all submissions, for reporting, on packaging data, registration and approved people)",
-        "sourceKind": "team-decision"
-      }
-    ],
-    "future": [
-      {
-        "type": "future",
-        "text": "The ability to query a submission, which the current service cannot do. The producer answers by re-submitting (SUB-03).",
-        "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026; user, 16 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "Future release, for caseworkers: Completed shows only what they decided.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "Future release: a caseworker has their own To action and Completed lists (CWM-21, CWM-23).",
-        "source": "User needs log, CWM-21, CWM-23; Allocation roles and requirements, CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "Future release, for team leads: team workload, caseloads and assigning by number. Now, work spread shows on Assigned to team only.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "The ability to look back and compare data from previous submissions.",
-        "source": "User, 16 November 2026; briefs/2026-11-16-compare-previous-submissions.md",
-        "sourceKind": "team-decision"
-      }
-    ],
-    "missing": [],
-    "question": [
-      {
-        "type": "question",
-        "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "question",
-        "text": "Should the details page show who the submission is assigned to? Today the admin user goes back to the list to check (ALC-Q06).",
-        "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "question",
-        "text": "How do users want to organise submissions? Lanes split direct producers by size, which the current service cannot do. No single list shows both types (ALC-Q07).",
-        "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES; requirements log ALC-Q07; user, 16 November 2026",
-        "sourceKind": "grounded"
-      }
-    ],
-    "change": []
-  },
   "sections": [
     {
       "id": "filters",
@@ -193,13 +32,15 @@
               "type": "meets",
               "text": "Search matches part of an organisation name across every lane, showing lane, status and holder.",
               "source": "Prototype: /v4/packaging-data/index (search across lanes)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-26"
             },
             {
               "type": "meets",
               "text": "Results show date submitted and period, so one producer's submissions can be told apart.",
               "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-22"
             }
           ]
         },
@@ -223,7 +64,8 @@
               "type": "meets",
               "text": "Search matches an organisation ID exactly. Reference numbers, which only registration uses, no longer match.",
               "source": "Prototype: searchPackaging in app/routes/v4/cdp-migration.js; Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-21"
             }
           ]
         },
@@ -247,13 +89,15 @@
               "type": "meets",
               "text": "Each organisation type is one click. Direct producers split by size, which the current service cannot filter.",
               "source": "Prototype PD_LANES in app/routes/v4/cdp-migration.js; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (no size filter)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-27"
             },
             {
               "type": "question",
               "text": "How do users want to organise submissions? Lanes split direct producers by size, which the current service cannot do. No single list shows both types (ALC-Q07).",
               "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES; requirements log ALC-Q07; user, 16 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-03"
             }
           ]
         },
@@ -277,7 +121,8 @@
               "type": "meets",
               "text": "Pending work is in the work tabs. Sort Completed by Submission status to group rejected submissions.",
               "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed; team decision 4 November 2026 (sorting is enough to list rejected submissions)",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-24"
             }
           ]
         },
@@ -301,13 +146,15 @@
               "type": "question",
               "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
               "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-02"
             },
             {
               "type": "meets",
               "text": "Submission period sorts by date, so January to June 2026 follows July to December 2025.",
               "source": "Prototype: periodSortKey in app/routes/v4/cdp-migration.js",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-23"
             }
           ]
         },
@@ -331,19 +178,22 @@
               "type": "question",
               "text": "Do you still need filters, and which ones? Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
               "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-02"
             },
             {
               "type": "meets",
               "text": "Download report (CSV) gives one file of every submission in the lane, for reporting.",
               "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link); team decision 4 November 2026 (the download is one report of all submissions, for reporting, on packaging data, registration and approved people)",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-25"
             },
             {
               "type": "meets",
               "text": "Filters clear between visits, so rows cannot silently drop off the list (NFR-03).",
               "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-11"
             }
           ]
         }
@@ -374,37 +224,43 @@
               "type": "meets",
               "text": "In the first release every user sees four tabs: Unassigned, Assigned to me, Assigned to team and Completed.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-12"
             },
             {
               "type": "meets",
               "text": "Tick submissions, then select Assign to share them across the team. Assign to me takes them straight away.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-13"
             },
             {
               "type": "meets",
               "text": "Every column sorts, including Assigned to, so you can order work by name, ID, date or assignment.",
               "source": "User needs log, CWM-12",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-28"
             },
             {
               "type": "meets",
               "text": "Work tabs open oldest first, so the oldest work is assigned and worked first (CWM-13).",
               "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-17"
             },
             {
               "type": "meets",
               "text": "The list no longer says it shows only the last 6 months. Regulators called that cut-off out of date.",
               "source": "Prototype: /v4/packaging-data/index, 22 October 2026; app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain points 1 and 38",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-29"
             },
             {
               "type": "meets",
               "text": "The list shows only the Environment Agency's own English producers.",
               "source": "Team decision, 21 Oct 2026 (project-v4-regulator-nation-pools)",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-30"
             }
           ]
         },
@@ -428,7 +284,8 @@
               "type": "future",
               "text": "Future release, for team leads: team workload, caseloads and assigning by number. Now, work spread shows on Assigned to team only.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-07"
             }
           ]
         },
@@ -452,13 +309,15 @@
               "type": "meets",
               "text": "Completed lists Accepted and Rejected submissions from the last 12 months, read-only.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-14"
             },
             {
               "type": "future",
               "text": "Future release, for caseworkers: Completed shows only what they decided.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-05"
             }
           ]
         }
@@ -489,13 +348,15 @@
               "type": "future",
               "text": "Future release, for caseworkers: all their work is in one place (CWM-20, CWM-21).",
               "source": "User needs log, CWM-20, CWM-21; Allocation roles and requirements, CW-01; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-06"
             },
             {
               "type": "future",
               "text": "Future release: a caseworker works only their own queue and cannot assign work to themselves. Only the team lead allocates.",
               "source": "Team decision 22 October 2026; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-06"
             }
           ]
         }
@@ -526,41 +387,341 @@
               "type": "future",
               "text": "The ability to query a submission, which the current service cannot do. The producer answers by re-submitting (SUB-03).",
               "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026; user, 16 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-04"
             },
             {
               "type": "meets",
               "text": "Each re-submission has its own row and page. The earlier submission stays unchanged.",
               "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-10"
             },
             {
               "type": "meets",
               "text": "Cancelled registrations no longer show as packaging data submissions.",
               "source": "Prototype: app/lib/v4/packaging-submissions.js; Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-09"
             },
             {
               "type": "meets",
               "text": "You have the details to decide and allocate, as in the current service (CWM-05, CWM-25, TL-03).",
               "source": "User needs log, CWM-05, CWM-25; Allocation roles and requirements, TL-03",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-31"
             },
             {
               "type": "future",
               "text": "The ability to look back and compare data from previous submissions.",
               "source": "User, 16 November 2026; briefs/2026-11-16-compare-previous-submissions.md",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "PK-08"
             },
             {
               "type": "meets",
               "text": "Previous submissions are not on the details page. As today, the Power BI row points to them. With submission history on, a link opens them.",
               "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md; briefs/2026-11-13-v4-historical-submissions-page.md",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "PK-32"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "findings": [
+    {
+      "id": "PK-01",
+      "group": "gap",
+      "title": "Should the details page show who the submission is assigned to?",
+      "detail": "Today the admin user goes back to the list to check (ALC-Q06).",
+      "raisedBy": [
+        "ALC-Q06",
+        "CWM-16"
+      ],
+      "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026; CSoC answered it with an Assigned to row, team decision 18 November 2026 (CS-10); user, 19 November 2026",
+      "decide": "Add an Assigned to row to the admin user’s packaging data details, as on CSoC certificate details (CS-10)."
+    },
+    {
+      "id": "PK-02",
+      "group": "question",
+      "title": "Do you still need filters, and which ones?",
+      "detail": "Once work is allocated, each person works their own queue. CDP re-platform has no filters, including year or period, only a sortable Submission period column.",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (filter panel: six groups, one Apply filters); question raised by the team, 4 November 2026; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/08-list-filtered-year-2026.png (period options open only for the chosen year); prototype count 4 November 2026; question raised by the team, 4 November 2026"
+    },
+    {
+      "id": "PK-03",
+      "group": "question",
+      "title": "How do users want to organise submissions?",
+      "detail": "Lanes split direct producers by size, which the current service cannot do. No single list shows both types (ALC-Q07).",
+      "raisedBy": [
+        "ALC-Q07"
+      ],
+      "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/06-list-filtered-compliance-scheme.png, 07-list-filtered-direct-producer.png; prototype PD_LANES; requirements log ALC-Q07; user, 16 November 2026"
+    },
+    {
+      "id": "PK-04",
+      "group": "later",
+      "later": "future",
+      "title": "The ability to query a submission, which the current service cannot do.",
+      "detail": "The producer answers by re-submitting (SUB-03).",
+      "raisedBy": [],
+      "source": "Prototype: /v4/packaging-data/query-submission; requirements log SUB-03; Team decision, 3 November 2026; user, 16 November 2026"
+    },
+    {
+      "id": "PK-05",
+      "group": "later",
+      "later": "future",
+      "title": "Future release, for caseworkers: Completed shows only what they decided.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "PK-06",
+      "group": "later",
+      "later": "future",
+      "title": "Future release: a caseworker has their own To action and Completed lists (CWM-21, CWM-23).",
+      "detail": "",
+      "raisedBy": [
+        "CWM-21",
+        "CWM-23"
+      ],
+      "source": "User needs log, CWM-21, CWM-23; Allocation roles and requirements, CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "PK-07",
+      "group": "later",
+      "later": "future",
+      "title": "Future release, for team leads: team workload, caseloads and assigning by number.",
+      "detail": "Now, work spread shows on Assigned to team only.",
+      "raisedBy": [
+        "CWM-15",
+        "CWM-17"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "PK-08",
+      "group": "later",
+      "later": "future",
+      "title": "The ability to look back and compare data from previous submissions.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "User, 16 November 2026; briefs/2026-11-16-compare-previous-submissions.md"
+    },
+    {
+      "id": "PK-09",
+      "group": "meets",
+      "title": "Cancelled registrations no longer show as packaging data submissions.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: app/lib/v4/packaging-submissions.js; Team decision, 3 November 2026"
+    },
+    {
+      "id": "PK-10",
+      "group": "meets",
+      "title": "Each re-submission has its own row and page.",
+      "detail": "The earlier submission stays unchanged.",
+      "raisedBy": [],
+      "source": "Prototype: app/lib/v4/packaging-submissions.js; requirements log SUB-02, SUB-03; Team decision, 3 November 2026"
+    },
+    {
+      "id": "PK-11",
+      "group": "meets",
+      "title": "Filters clear between visits, so rows cannot silently drop off the list (NFR-03).",
+      "detail": "",
+      "raisedBy": [
+        "NFR-03"
+      ],
+      "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters)"
+    },
+    {
+      "id": "PK-12",
+      "group": "meets",
+      "title": "In the first release every user sees four tabs: Unassigned, Assigned to me, Assigned to team and Completed.",
+      "detail": "",
+      "raisedBy": [
+        "CWM-16"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "PK-13",
+      "group": "meets",
+      "title": "Tick submissions, then select Assign to share them across the team.",
+      "detail": "Assign to me takes them straight away.",
+      "raisedBy": [
+        "CWM-04",
+        "CWM-07",
+        "CWM-08"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "PK-14",
+      "group": "meets",
+      "title": "Completed lists Accepted and Rejected submissions from the last 12 months, read-only.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)"
+    },
+    {
+      "id": "PK-15",
+      "group": "meets",
+      "title": "You accept or reject submissions as today.",
+      "detail": "The details page now records who decided and when.",
+      "raisedBy": [
+        "CWM-24",
+        "CWM-25"
+      ],
+      "source": "User needs log, CWM-24, CWM-25"
+    },
+    {
+      "id": "PK-16",
+      "group": "meets",
+      "title": "A re-submission stays with the basic user who holds the producer's registration.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: pdAllocation familyKeyOf in app/routes/v4/cdp-migration.js; app/views/v4/VERSION.md"
+    },
+    {
+      "id": "PK-17",
+      "group": "meets",
+      "title": "Work tabs open oldest first, so the oldest work is assigned and worked first (CWM-13).",
+      "detail": "",
+      "raisedBy": [
+        "CWM-13"
+      ],
+      "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json"
+    },
+    {
+      "id": "PK-18",
+      "group": "meets",
+      "title": "Anyone who can open a submission can accept or reject it.",
+      "detail": "Each decision records who made it.",
+      "raisedBy": [],
+      "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)"
+    },
+    {
+      "id": "PK-19",
+      "group": "meets",
+      "title": "A rejected submission shows whether a re-submission is required: Yes or No.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4/packaging-data/submission-details, built 22 October 2026; current-service screen ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/02-view/03-detail-rejected.png"
+    },
+    {
+      "id": "PK-20",
+      "group": "meets",
+      "title": "Search covers every lane and shows each submission's type, date, period and status.",
+      "detail": "Admin users also see the holder.",
+      "raisedBy": [],
+      "source": "Prototype: app/views/v4/packaging-data/index.njk"
+    },
+    {
+      "id": "PK-21",
+      "group": "meets",
+      "title": "Search matches an organisation ID exactly.",
+      "detail": "Reference numbers, which only registration uses, no longer match.",
+      "raisedBy": [],
+      "source": "Prototype: searchPackaging in app/routes/v4/cdp-migration.js; Team decision, 3 November 2026"
+    },
+    {
+      "id": "PK-22",
+      "group": "meets",
+      "title": "Results show date submitted and period, so one producer's submissions can be told apart.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4/packaging-data/index?reg-search=Limited; Team decision, 3 November 2026"
+    },
+    {
+      "id": "PK-23",
+      "group": "meets",
+      "title": "Submission period sorts by date, so January to June 2026 follows July to December 2025.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: periodSortKey in app/routes/v4/cdp-migration.js"
+    },
+    {
+      "id": "PK-24",
+      "group": "meets",
+      "title": "Pending work is in the work tabs.",
+      "detail": "Sort Completed by Submission status to group rejected submissions.",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/04-list-filtered-accepted.png, 05-list-filtered-rejected.png; prototype /v4/packaging-data/index#completed; team decision 4 November 2026 (sorting is enough to list rejected submissions)"
+    },
+    {
+      "id": "PK-25",
+      "group": "meets",
+      "title": "Download report (CSV) gives one file of every submission in the lane, for reporting.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4/packaging-data/export-all; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (Export link); team decision 4 November 2026 (the download is one report of all submissions, for reporting, on packaging data, registration and approved people)"
+    },
+    {
+      "id": "PK-26",
+      "group": "meets",
+      "title": "Search matches part of an organisation name across every lane, showing lane, status and holder.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4/packaging-data/index (search across lanes)"
+    },
+    {
+      "id": "PK-27",
+      "group": "meets",
+      "title": "Each organisation type is one click.",
+      "detail": "Direct producers split by size, which the current service cannot filter.",
+      "raisedBy": [],
+      "source": "Prototype PD_LANES in app/routes/v4/cdp-migration.js; ~/Desktop/rwd-dev9-screens/05-packaging-data-submissions/01-browse/01-list.png (no size filter)"
+    },
+    {
+      "id": "PK-28",
+      "group": "meets",
+      "title": "Every column sorts, including Assigned to, so you can order work by name, ID, date or assignment.",
+      "detail": "",
+      "raisedBy": [
+        "CWM-12"
+      ],
+      "source": "User needs log, CWM-12"
+    },
+    {
+      "id": "PK-29",
+      "group": "meets",
+      "title": "The list no longer says it shows only the last 6 months.",
+      "detail": "Regulators called that cut-off out of date.",
+      "raisedBy": [],
+      "source": "Prototype: /v4/packaging-data/index, 22 October 2026; app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain points 1 and 38"
+    },
+    {
+      "id": "PK-30",
+      "group": "meets",
+      "title": "The list shows only the Environment Agency's own English producers.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Team decision, 21 Oct 2026 (project-v4-regulator-nation-pools)"
+    },
+    {
+      "id": "PK-31",
+      "group": "meets",
+      "title": "You have the details to decide and allocate, as in the current service (CWM-05, CWM-25, TL-03).",
+      "detail": "",
+      "raisedBy": [
+        "CWM-05",
+        "CWM-25"
+      ],
+      "source": "User needs log, CWM-05, CWM-25; Allocation roles and requirements, TL-03"
+    },
+    {
+      "id": "PK-32",
+      "group": "meets",
+      "title": "Previous submissions are not on the details page.",
+      "detail": "As today, the Power BI row points to them. With submission history on, a link opens them.",
+      "raisedBy": [],
+      "source": "Prototype: feature flags on the home page’s Caseworking in CDP card (a21-previous-submissions, merged 16 Nov 2026); app/views/v4/VERSION.md; briefs/2026-11-13-v4-historical-submissions-page.md"
+    }
+  ],
+  "date": "2026-11-19"
 }

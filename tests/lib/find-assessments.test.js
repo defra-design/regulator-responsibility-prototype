@@ -68,6 +68,12 @@ test('S5: register findings to resolve are counted; resolved and later ones are 
   expect(f.thing).toMatchObject({ status: 'open', open: 4 })
 })
 
+test('S6: a later finding keeps its kind: Design exploration or Future release, never blocking', () => {
+  const findings = [{ id: 'X-01', group: 'later', later: 'explore' }, { id: 'X-02', group: 'later', later: 'future' }, { id: 'X-03', group: 'later' }]
+  const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify({ findings }) }))
+  expect(f.thing.children[0].items.map(i => [i.pill.label, i.blocking])).toEqual([['Design exploration', false], ['Future release', false], ['Later', false]])
+})
+
 test('S5: a side by side with no findings counts missing, change and question flags', () => {
   const sbs = { sections: [{ pairs: [{ flags: [{ type: 'meets' }, { type: 'missing' }, { type: 'change' }, { type: 'explore' }, { type: 'future' }] }, { flags: [{ type: 'question' }] }] }] }
   const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify(sbs) }))

@@ -4,215 +4,8 @@
   "description": "Every registration screen in CDP re-platform, for the admin user and the basic user, set against the current live service, with what allocation meets, misses or changes.",
   "heading": "Manage registration submissions",
   "intro": [
-    "The main job of this page is to compare what the current service does with what CDP re-platform does, and find any gaps in the new design. It starts with the current service's filter options, which is where the two differ most, one filter at a time: what each current filter does, what CDP re-platform offers in its place, and what is left uncovered. Each pair puts a current-service screen (left) beside the CDP re-platform screen that does the same job (right), for both CDP re-platform personas: the admin user, Rachel Adams, and the basic user, Sarah Sheridan. Where one side has no screen that does the job, it says so.",
-    "The goal of this page is to make sure no functionality is lost as registration moves from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
-    "Flags say whether CDP re-platform meets a need the current service meets today (meets), cannot do something the current service does or a requirement asks for (missing), does it in a way that needs changing (change), has a gap the team will explore as a design option first (design exploration), or comes only with the team lead and caseworker roles (future release). In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and whether it is grounded in a document or screen, a team decision, or inferred."
+    "The goal of this page is to make sure no functionality is lost as registration moves from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question."
   ],
-  "summary": {
-    "meets": [
-      {
-        "type": "meets",
-        "text": "Download report (CSV) gives the whole lane, every status, with the status and contact details in the file, ready to filter in a spreadsheet. The current registration list has no export at all.",
-        "source": "Prototype: /v4/registration/export-all (app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (no Export)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list, which regulators named as a pain point (NFR-03).",
-        "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Anyone ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Completed holds decided submissions (Granted, Refused, Cancelled) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Each re-submission is its own row and page, so the earlier submission is not overwritten.",
-        "source": "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html SUB-02; app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain points 1 and 2",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Query and refuse require a reason, which the current service does not enforce.",
-        "source": "~/Desktop/rwd-dev9-screens/manifest.json notes on 04-query and 05-refuse",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Refusing asks for the reason, then “Are you sure you want to refuse this registration application?”, as the current service does.",
-        "source": "Prototype: /v4/registration/refuse-registration and refuse-registration-confirm, built 22 October 2026; current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/05-refuse/02-confirm.png",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Registration is allocated by producer: a queried submission or a re-submission stays with the basic user who holds the producer, and assigning or unassigning one moves all of that producer's submissions.",
-        "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A producer's packaging data goes to whoever holds its registration, and moves with it when the registration is assigned or unassigned.",
-        "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Each list row says whether it is a First submission or a Re-submission in a Submission type column, so a regulator can pick re-submissions out at a glance.",
-        "source": "Prototype: Submission type column, built 22 October 2026 (/changes/submission-type-column); /docs/cdp-across-journeys/design-options/resubmissions-display",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A re-submission is decided with “Accept re-submission” and “Reject re-submission”, recording Accepted or Rejected; only an original is granted or refused.",
-        "source": "Prototype: /v4/registration/registration-details on a re-submission, built 22 October 2026; team decision 22 October 2026 that re-submissions always use accept or reject; CLAUDE.md \"Status vocabularies\"",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A granted registration can be cancelled from its details page, as on the live service: “Cancel registration” asks why, then moves it to the Cancelled tab. A re-submission is never cancelled.",
-        "source": "Prototype: /v4/registration/cancel-registration, built 22 October 2026; current-service screens ~/Desktop/rwd-dev9-screens/04-registration-submissions/02-view/02-detail-granted.png and 08-cancel/01-reason.png",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Anyone who can open a submission can decide it, including a basic user on a submission someone else holds, for example from search. People work from their own queue, so this is a rare case, and every decision is recorded with who took it.",
-        "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
-        "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Unassigned lists every new Pending submission. A queried submission stays with whoever holds it, in Assigned to me or Assigned to team, where sorting by Submission status groups and counts them. The goal is to work through your queue, not to find only queried submissions.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md; user, 17 November 2026",
-        "sourceKind": "team-decision"
-      }
-    ],
-    "future": [
-      {
-        "type": "future",
-        "text": "A caseworker's Completed holds only what they decided.",
-        "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "A caseworker sees only their own work, split into To action and Completed.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03; user needs CWM-21 and CWM-23 in app/docs/caseworking/research/_user-needs.json; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "Team workload, with each caseworker's caseload by status, and assigning by number come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "The ability to look back and compare data from previous submissions.",
-        "source": "User, 16 November 2026; briefs/2026-11-16-compare-previous-submissions.md",
-        "sourceKind": "team-decision"
-      }
-    ],
-    "explore": [
-      {
-        "type": "explore",
-        "text": "Nothing counts pending re-submissions. Each re-submission is its own row of active work, marked Re-submission in a sortable Submission type column, but the current service's Resubmission status filter lists them all at once (about 340 on dev9), and the earlier filters analysis named this the one confirmed gap. Explore a count, as part of telling regulators new work has arrived (user need CWM-01).",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Resubmission status, CWM-01); user need CWM-01 in app/docs/caseworking/research/_user-needs.json",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "explore",
-        "text": "There is no Relevant year filter, only a sortable column. Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "explore",
-        "text": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
-        "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "explore",
-        "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list. Design exploration needed: surface it on the dashboard, and on the list or work queue, either as a count of new items or a New tag on each row.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "explore",
-        "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
-        "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png; Team decision, 3 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "explore",
-        "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; CDP re-platform's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
-        "sourceKind": "team-decision"
-      }
-    ],
-    "change": [
-      {
-        "type": "change",
-        "text": "Completed holds Granted, Refused and Cancelled together. Sorting Submission status groups them across all pages (50 rows a page), but there is no single-status list and no count of each. The current service filters to one or more of them, across every registration type.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/04-list-filtered-granted.png, 05-list-filtered-refused.png, 07-list-filtered-cancelled.png; prototype PaginatedSortableTable in app/assets/javascripts/application.js",
-        "sourceKind": "grounded"
-      }
-    ],
-    "missing": [],
-    "question": [
-      {
-        "type": "question",
-        "text": "Where, and how, are assignments and unassignments recorded? CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
-        "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "question",
-        "text": "Should the details page say who the submission is assigned to? Today the admin user has to go back to the list to find out. One option is an Assigned to row in the summary list, giving the name or Unassigned. An open question for allocation as a whole (ALC-Q06).",
-        "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "question",
-        "text": "How do users want to organise submissions? The lanes split registration type by producer size, so there is no list of every compliance scheme, every large producer, or everything at once, which the current service gives by ticking both boxes or none. A scheme's large and small submissions are separate submissions, so the split follows the data (ALC-Q07).",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png, 10-list-filtered-large-producer.png; CLAUDE.md status vocabularies (scheme large and small are separate submissions); requirements log ALC-Q07; user, 16 November 2026",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "question",
-        "text": "Do you still need filters? The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. CDP re-platform combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
-        "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters); assumption, user, 17 November 2026",
-        "sourceKind": "grounded"
-      }
-    ]
-  },
   "sections": [
     {
       "id": "filters",
@@ -239,19 +32,22 @@
               "type": "meets",
               "text": "Search matches any part of an organisation name, as the current filter does, and covers all four lanes at once, saying which lane each result is in, its status and who holds it.",
               "source": "Prototype: searchRegistrations in app/routes/v4/cdp-migration.js; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-34"
             },
             {
               "type": "explore",
               "text": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page. The current service pages a name search at 20 rows. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
               "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png; Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-11"
             },
             {
               "type": "explore",
               "text": "A search cannot be narrowed. The current service combines the organisation name or ID with any other filter, such as a name with Refused; CDP re-platform's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-12"
             }
           ]
         },
@@ -275,7 +71,8 @@
               "type": "meets",
               "text": "An organisation ID matches exactly, and a reference matches from its start, so a reference brings back its re-submissions and cancellations beside it and never another organisation that shares a run of digits.",
               "source": "Prototype: searchRegistrations in app/routes/v4/cdp-migration.js (comment on the 565758 search)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-35"
             }
           ]
         },
@@ -299,13 +96,15 @@
               "type": "meets",
               "text": "Every combination of registration type and size is one click, with a count on each tab, which the current service never shows.",
               "source": "Prototype lanes (SUB_NAV_LABELS in app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png (no counts)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-36"
             },
             {
               "type": "question",
               "text": "How do users want to organise submissions? The lanes split registration type by producer size, so there is no list of every compliance scheme, every large producer, or everything at once, which the current service gives by ticking both boxes or none. A scheme's large and small submissions are separate submissions, so the split follows the data (ALC-Q07).",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png, 10-list-filtered-large-producer.png; CLAUDE.md status vocabularies (scheme large and small are separate submissions); requirements log ALC-Q07; user, 16 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-05"
             }
           ]
         },
@@ -329,13 +128,15 @@
               "type": "meets",
               "text": "Unassigned lists every new Pending submission. A queried submission stays with whoever holds it, in Assigned to me or Assigned to team, where sorting by Submission status groups and counts them. The goal is to work through your queue, not to find only queried submissions.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md; user, 17 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-33"
             },
             {
               "type": "meets",
               "text": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it, so it is never lost among decided submissions.",
               "source": "Prototype: app/views/v4/VERSION.md (3 November 2026)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-22"
             }
           ]
         },
@@ -359,7 +160,8 @@
               "type": "change",
               "text": "Completed holds Granted, Refused and Cancelled together. Sorting Submission status groups them across all pages (50 rows a page), but there is no single-status list and no count of each. The current service filters to one or more of them, across every registration type.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/04-list-filtered-granted.png, 05-list-filtered-refused.png, 07-list-filtered-cancelled.png; prototype PaginatedSortableTable in app/assets/javascripts/application.js",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-01"
             }
           ]
         },
@@ -383,13 +185,15 @@
               "type": "meets",
               "text": "A pending re-submission is active work in its own row, with its own status, marked Re-submission in a sortable Submission type column. Completed shows each decided original's Re-submission status.",
               "source": "Prototype: /v4/registration/index; /changes/submission-type-column",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-37"
             },
             {
               "type": "explore",
               "text": "Nothing counts pending re-submissions. Each re-submission is its own row of active work, marked Re-submission in a sortable Submission type column, but the current service's Resubmission status filter lists them all at once (about 340 on dev9), and the earlier filters analysis named this the one confirmed gap. Explore a count, as part of telling regulators new work has arrived (user need CWM-01).",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Resubmission status, CWM-01); user need CWM-01 in app/docs/caseworking/research/_user-needs.json",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-07"
             }
           ]
         },
@@ -413,7 +217,8 @@
               "type": "explore",
               "text": "There is no Relevant year filter, only a sortable column. Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-08"
             }
           ]
         },
@@ -437,19 +242,22 @@
               "type": "question",
               "text": "Do you still need filters? The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. CDP re-platform combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters); assumption, user, 17 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-06"
             },
             {
               "type": "meets",
               "text": "Nothing stays filtered between visits. The current service's filters are sticky, one way rows silently drop off the list, which regulators named as a pain point (NFR-03).",
               "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-18"
             },
             {
               "type": "meets",
               "text": "Download report (CSV) gives the whole lane, every status, with the status and contact details in the file, ready to filter in a spreadsheet. The current registration list has no export at all.",
               "source": "Prototype: /v4/registration/export-all (app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (no Export)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-17"
             }
           ]
         }
@@ -480,49 +288,57 @@
               "type": "meets",
               "text": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only). Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-19"
             },
             {
               "type": "meets",
               "text": "Anyone ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm. Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-20"
             },
             {
               "type": "meets",
               "text": "Columns sort, and the list opens oldest first.",
               "source": "Team decision, 3 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-38"
             },
             {
               "type": "meets",
               "text": "Each list row says whether it is a First submission or a Re-submission in a Submission type column, so a regulator can pick re-submissions out at a glance.",
               "source": "Prototype: Submission type column, built 22 October 2026 (/changes/submission-type-column); /docs/cdp-across-journeys/design-options/resubmissions-display",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-28"
             },
             {
               "type": "meets",
               "text": "Each re-submission is its own row and its own details page, with the earlier submission left as it was.",
               "source": "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html SUB-02; app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain points 1 and 2 (re-submissions overwrite earlier versions in the current service)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-23"
             },
             {
               "type": "explore",
               "text": "There is no Relevant year filter, only a sortable column. Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
               "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-08"
             },
             {
               "type": "meets",
               "text": "The list holds only producers in the regulator's own nation, so an Environment Agency admin user allocates only English producers.",
               "source": "memory/project-v4-regulator-nation-pools.md",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-39"
             },
             {
               "type": "meets",
               "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
               "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-32"
             }
           ]
         },
@@ -546,13 +362,15 @@
               "type": "meets",
               "text": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-22"
             },
             {
               "type": "future",
               "text": "Team workload, with each caseworker's caseload by status, and assigning by number come with the team lead role and the allocation panel, shown now with ?view=future on the admin list. In the first release, how work is spread shows only on the Assigned to team tab.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-15"
             }
           ]
         },
@@ -576,25 +394,29 @@
               "type": "meets",
               "text": "Completed holds decided submissions (Granted, Refused, Cancelled) from the last 12 months, read-only, with whoever decided each row in Actioned by. A line under the count says so and links to the organisation details page for older ones.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-21"
             },
             {
               "type": "meets",
               "text": "Completed keeps the Re-submission status column the old Refused and Cancelled tabs had, for both personas, so a decided original still shows that a re-submission is pending.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-40"
             },
             {
               "type": "future",
               "text": "A caseworker's Completed holds only what they decided.",
               "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-13"
             },
             {
               "type": "change",
               "text": "The link to historical submissions opens the organisation search, and the organisation details page it leads to lists approved and delegated people, not past submissions. For now, older decided submissions are only found with the list's own search.",
               "source": "app/views/v4/manage-organisation/organisation-details.njk (no submissions on the page); Prototype: /v4 list search runs over every submission, not just the last 12 months (app/routes/v4/cdp-migration.js)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-02"
             }
           ]
         }
@@ -625,19 +447,22 @@
               "type": "explore",
               "text": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch. Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
               "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-09"
             },
             {
               "type": "explore",
               "text": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list. Design exploration needed: surface it on the dashboard, and on the list or work queue, either as a count of new items or a New tag on each row.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-10"
             },
             {
               "type": "future",
               "text": "A caseworker sees what is assigned to them in one place.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01; user needs CWM-20 and CWM-21 in app/docs/caseworking/research/_user-needs.json; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-14"
             }
           ]
         }
@@ -667,23 +492,402 @@
               "type": "meets",
               "text": "The details page carries the same submission, payment and contact details the current service shows.",
               "source": "User needs CWM-05, CWM-25 and INV-07 in app/docs/caseworking/research/_user-needs.json; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-03",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "RG-41"
             },
             {
               "type": "future",
               "text": "The ability to look back and compare data from previous submissions.",
               "source": "User, 16 November 2026; briefs/2026-11-16-compare-previous-submissions.md",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-16"
             },
             {
               "type": "question",
               "text": "Where, and how, are assignments and unassignments recorded? CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
               "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "RG-04"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "findings": [
+    {
+      "id": "RG-01",
+      "group": "change",
+      "title": "Completed holds Granted, Refused and Cancelled together.",
+      "detail": "Sorting Submission status groups them across all pages (50 rows a page), but there is no single-status list and no count of each. The current service filters to one or more of them, across every registration type.",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/04-list-filtered-granted.png, 05-list-filtered-refused.png, 07-list-filtered-cancelled.png; prototype PaginatedSortableTable in app/assets/javascripts/application.js"
+    },
+    {
+      "id": "RG-02",
+      "group": "change",
+      "title": "The link to historical submissions opens the organisation search, and the organisation details page it leads to lists approved and delegated people, not past submissions.",
+      "detail": "For now, older decided submissions are only found with the list's own search.",
+      "raisedBy": [],
+      "source": "app/views/v4/manage-organisation/organisation-details.njk (no submissions on the page); Prototype: /v4 list search runs over every submission, not just the last 12 months (app/routes/v4/cdp-migration.js)"
+    },
+    {
+      "id": "RG-03",
+      "group": "gap",
+      "title": "Should the details page say who the submission is assigned to?",
+      "detail": "Today the admin user has to go back to the list to find out. One option is an Assigned to row in the summary list, giving the name or Unassigned. An open question for allocation as a whole (ALC-Q06).",
+      "raisedBy": [
+        "ALC-Q06",
+        "CWM-16"
+      ],
+      "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026; CSoC answered it with an Assigned to row, team decision 18 November 2026 (CS-10); user, 19 November 2026",
+      "decide": "Add an Assigned to row to the admin user’s registration details, as on CSoC certificate details (CS-10)."
+    },
+    {
+      "id": "RG-04",
+      "group": "question",
+      "title": "Where, and how, are assignments and unassignments recorded?",
+      "detail": "CA-14 asks for every assignment, unassignment and decision with the date and time, the user, their role and their regulator. Registration, packaging data and approved people record decisions only; certificates also record assignments and unassignments, in Submission history, behind a feature flag that is off by default. An open question for allocation as a whole (ALC-Q05).",
+      "raisedBy": [
+        "CA-14",
+        "ALC-Q05"
+      ],
+      "source": "Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026"
+    },
+    {
+      "id": "RG-05",
+      "group": "question",
+      "title": "How do users want to organise submissions?",
+      "detail": "The lanes split registration type by producer size, so there is no list of every compliance scheme, every large producer, or everything at once, which the current service gives by ticking both boxes or none. A scheme's large and small submissions are separate submissions, so the split follows the data (ALC-Q07).",
+      "raisedBy": [
+        "ALC-Q07"
+      ],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png, 10-list-filtered-large-producer.png; CLAUDE.md status vocabularies (scheme large and small are separate submissions); requirements log ALC-Q07; user, 16 November 2026"
+    },
+    {
+      "id": "RG-06",
+      "group": "question",
+      "title": "Do you still need filters?",
+      "detail": "The current service applies every filter group at once, for example compliance schemes, small, Pending and 2026 in one list. CDP re-platform combines only a lane with a holder tab. Assumption: filters are not needed, because the list is for assigning work and working your own queue. You can sort by each column, search for an organisation, and download a report for analysis or reporting.",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (filter panel: seven groups, one Apply filters); assumption, user, 17 November 2026"
+    },
+    {
+      "id": "RG-07",
+      "group": "later",
+      "later": "explore",
+      "title": "Nothing counts pending re-submissions.",
+      "detail": "Each re-submission is its own row of active work, marked Re-submission in a sortable Submission type column, but the current service's Resubmission status filter lists them all at once (about 340 on dev9), and the earlier filters analysis named this the one confirmed gap. Explore a count, as part of telling regulators new work has arrived (user need CWM-01).",
+      "raisedBy": [
+        "CWM-01"
+      ],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/12-list-filtered-resubmission-pending.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Resubmission status, CWM-01); user need CWM-01 in app/docs/caseworking/research/_user-needs.json"
+    },
+    {
+      "id": "RG-08",
+      "group": "later",
+      "later": "explore",
+      "title": "There is no Relevant year filter, only a sortable column.",
+      "detail": "Two years are open at once (large producers register by 1 October, small by 1 April), and the prototype's active queues mix them: in the Compliance schemes: Large lane 6 of 9 submissions assigned to the team are 2026 and 3 are 2027. Sorting groups a year but cannot hide the other or count it. The need to filter by year was judged weak on 22 October 2026, so keep a year filter as a design option.",
+      "raisedBy": [
+        "INV-05"
+      ],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (Relevant year 2025 to 2027); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Relevant year: sort only); user need INV-05 in app/docs/caseworking/research/_user-needs.json; prototype count 3 November 2026"
+    },
+    {
+      "id": "RG-09",
+      "group": "later",
+      "later": "explore",
+      "title": "The admin user's tabs, and a basic user's To action and Completed lists, show one producer type at a time (large producers, small producers, scheme large or scheme small), so someone with work in more than one has to switch.",
+      "detail": "Open question: in England people work in teams on each process, but the devolved nations do not, so confirm whether to keep separate large and small producer lanes or show large and small together.",
+      "raisedBy": [],
+      "source": "Team view 22 October 2026; memory/project-allocation-workload-and-decided-cases.md (workload is everything assigned, within the producer type)"
+    },
+    {
+      "id": "RG-10",
+      "group": "later",
+      "later": "explore",
+      "title": "Nothing tells an admin user that new submissions or re-submissions have arrived, or tells a basic user that work has been assigned to them; both check their list.",
+      "detail": "Design exploration needed: surface it on the dashboard, and on the list or work queue, either as a count of new items or a New tag on each row.",
+      "raisedBy": [
+        "CWM-01"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html \"not covered\" table (CWM-01, notify a basic user when a case is assigned); app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain point 8; team view 22 October 2026 on where to surface it"
+    },
+    {
+      "id": "RG-11",
+      "group": "later",
+      "later": "explore",
+      "title": "Search results are one table with no sorting, no pagination and no Relevant year or Date submitted column: \"Limited\" returns 251 rows on one page.",
+      "detail": "The current service pages a name search at 20 rows. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+      "raisedBy": [],
+      "source": "Prototype: /v4/registration/index?reg-search=Limited; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png; Team decision, 3 November 2026"
+    },
+    {
+      "id": "RG-12",
+      "group": "later",
+      "later": "explore",
+      "title": "A search cannot be narrowed.",
+      "detail": "The current service combines the organisation name or ID with any other filter, such as a name with Refused; CDP re-platform's results offer no filters. Not needed for now: the main use of search is finding an exact ID or name, pasted in (Team decision, 3 November 2026). Revisit if needed.",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png; Team decision, 3 November 2026"
+    },
+    {
+      "id": "RG-13",
+      "group": "later",
+      "later": "future",
+      "title": "A caseworker's Completed holds only what they decided.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "RG-14",
+      "group": "later",
+      "later": "future",
+      "title": "A caseworker sees only their own work, split into To action and Completed.",
+      "detail": "",
+      "raisedBy": [
+        "CWM-21",
+        "CWM-23"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03; user needs CWM-21 and CWM-23 in app/docs/caseworking/research/_user-needs.json; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "RG-15",
+      "group": "later",
+      "later": "future",
+      "title": "Team workload, with each caseworker's caseload by status, and assigning by number come with the team lead role and the allocation panel, shown now with ?view=future on the admin list.",
+      "detail": "In the first release, how work is spread shows only on the Assigned to team tab.",
+      "raisedBy": [
+        "CWM-15",
+        "CWM-17"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "RG-16",
+      "group": "later",
+      "later": "future",
+      "title": "The ability to look back and compare data from previous submissions.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "User, 16 November 2026; briefs/2026-11-16-compare-previous-submissions.md"
+    },
+    {
+      "id": "RG-17",
+      "group": "meets",
+      "title": "Download report (CSV) gives the whole lane, every status, with the status and contact details in the file, ready to filter in a spreadsheet.",
+      "detail": "The current registration list has no export at all.",
+      "raisedBy": [],
+      "source": "Prototype: /v4/registration/export-all (app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/01-list.png (no Export)"
+    },
+    {
+      "id": "RG-18",
+      "group": "meets",
+      "title": "Nothing stays filtered between visits.",
+      "detail": "The current service's filters are sticky, one way rows silently drop off the list, which regulators named as a pain point (NFR-03).",
+      "raisedBy": [
+        "NFR-03"
+      ],
+      "source": "User need NFR-03 in app/docs/caseworking/research/_user-needs.json; memory reference-rwd-dev9-live-service.md (session-sticky filters); app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list)"
+    },
+    {
+      "id": "RG-19",
+      "group": "meets",
+      "title": "In the first release everyone gets the same list, with four tabs by who holds the work: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only) and Completed (read-only).",
+      "detail": "Assigned to shows on Assigned to team, and Completed heads the same column Actioned by (11 November 2026); Unassigned has no such column, as every row there is unassigned.",
+      "raisedBy": [
+        "CWM-16"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "RG-20",
+      "group": "meets",
+      "title": "Anyone ticks submissions on Unassigned and presses Assign to share them across the team: they say how many each person in the team gets, including themselves, review the split and confirm.",
+      "detail": "Assign to me takes ticked submissions straight away, and Unassign returns them to Unassigned.",
+      "raisedBy": [
+        "CWM-04",
+        "CWM-07",
+        "CWM-08"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "RG-21",
+      "group": "meets",
+      "title": "Completed holds decided submissions (Granted, Refused, Cancelled) from the last 12 months, read-only, with whoever decided each row in Actioned by.",
+      "detail": "A line under the count says so and links to the organisation details page for older ones.",
+      "raisedBy": [],
+      "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Prototype: admin user's Completed limited to the last 12 months, built 3 November 2026 (team decision 3 November 2026)"
+    },
+    {
+      "id": "RG-22",
+      "group": "meets",
+      "title": "A queried registration is still work: it stays on Assigned to me or Assigned to team with whoever queried it.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "RG-23",
+      "group": "meets",
+      "title": "Each re-submission is its own row and page, so the earlier submission is not overwritten.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html SUB-02; app/docs/cdp-across-journeys/research/rpd-regulators-pain-points.html pain points 1 and 2"
+    },
+    {
+      "id": "RG-24",
+      "group": "meets",
+      "title": "Query and refuse require a reason, which the current service does not enforce.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/manifest.json notes on 04-query and 05-refuse"
+    },
+    {
+      "id": "RG-25",
+      "group": "meets",
+      "title": "Refusing asks for the reason, then “Are you sure you want to refuse this registration application?”, as the current service does.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4/registration/refuse-registration and refuse-registration-confirm, built 22 October 2026; current-service screen ~/Desktop/rwd-dev9-screens/04-registration-submissions/05-refuse/02-confirm.png"
+    },
+    {
+      "id": "RG-26",
+      "group": "meets",
+      "title": "Registration is allocated by producer: a queried submission or a re-submission stays with the basic user who holds the producer, and assigning or unassigning one moves all of that producer's submissions.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02"
+    },
+    {
+      "id": "RG-27",
+      "group": "meets",
+      "title": "A producer's packaging data goes to whoever holds its registration, and moves with it when the registration is assigned or unassigned.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: app/lib/v4/allocation-layer.js (familyKeyOf, afterSave) and the registration and packaging data allocation in app/routes/v4/cdp-migration.js, built 22 October 2026; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01"
+    },
+    {
+      "id": "RG-28",
+      "group": "meets",
+      "title": "Each list row says whether it is a First submission or a Re-submission in a Submission type column, so a regulator can pick re-submissions out at a glance.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: Submission type column, built 22 October 2026 (/changes/submission-type-column); /docs/cdp-across-journeys/design-options/resubmissions-display"
+    },
+    {
+      "id": "RG-29",
+      "group": "meets",
+      "title": "A re-submission is decided with “Accept re-submission” and “Reject re-submission”, recording Accepted or Rejected; only an original is granted or refused.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4/registration/registration-details on a re-submission, built 22 October 2026; team decision 22 October 2026 that re-submissions always use accept or reject; CLAUDE.md \"Status vocabularies\""
+    },
+    {
+      "id": "RG-30",
+      "group": "meets",
+      "title": "A granted registration can be cancelled from its details page, as on the live service: “Cancel registration” asks why, then moves it to the Cancelled tab.",
+      "detail": "A re-submission is never cancelled.",
+      "raisedBy": [],
+      "source": "Prototype: /v4/registration/cancel-registration, built 22 October 2026; current-service screens ~/Desktop/rwd-dev9-screens/04-registration-submissions/02-view/02-detail-granted.png and 08-cancel/01-reason.png"
+    },
+    {
+      "id": "RG-31",
+      "group": "meets",
+      "title": "Anyone who can open a submission can decide it, including a basic user on a submission someone else holds, for example from search.",
+      "detail": "People work from their own queue, so this is a rare case, and every decision is recorded with who took it.",
+      "raisedBy": [],
+      "source": "Team decision 22 October 2026; prototype app/lib/v4/allocation-layer.js detailLocals (canDecide)"
+    },
+    {
+      "id": "RG-32",
+      "group": "meets",
+      "title": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13).",
+      "detail": "Completed opens newest first.",
+      "raisedBy": [
+        "CWM-13"
+      ],
+      "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json"
+    },
+    {
+      "id": "RG-33",
+      "group": "meets",
+      "title": "Unassigned lists every new Pending submission.",
+      "detail": "A queried submission stays with whoever holds it, in Assigned to me or Assigned to team, where sorting by Submission status groups and counts them. The goal is to work through your queue, not to find only queried submissions.",
+      "raisedBy": [],
+      "source": "~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/06-list-filtered-queried.png; app/docs/registration/design-options/registration-list-filters.html (written for the earlier status-tab list) (Submission status: covered by tabs); app/views/v4/VERSION.md; user, 17 November 2026"
+    },
+    {
+      "id": "RG-34",
+      "group": "meets",
+      "title": "Search matches any part of an organisation name, as the current filter does, and covers all four lanes at once, saying which lane each result is in, its status and who holds it.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: searchRegistrations in app/routes/v4/cdp-migration.js; ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/13-list-searched.png"
+    },
+    {
+      "id": "RG-35",
+      "group": "meets",
+      "title": "An organisation ID matches exactly, and a reference matches from its start, so a reference brings back its re-submissions and cancellations beside it and never another organisation that shares a run of digits.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: searchRegistrations in app/routes/v4/cdp-migration.js (comment on the 565758 search)"
+    },
+    {
+      "id": "RG-36",
+      "group": "meets",
+      "title": "Every combination of registration type and size is one click, with a count on each tab, which the current service never shows.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype lanes (SUB_NAV_LABELS in app/routes/v4/cdp-migration.js); ~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/08-list-filtered-compliance-scheme.png (no counts)"
+    },
+    {
+      "id": "RG-37",
+      "group": "meets",
+      "title": "A pending re-submission is active work in its own row, with its own status, marked Re-submission in a sortable Submission type column.",
+      "detail": "Completed shows each decided original's Re-submission status.",
+      "raisedBy": [],
+      "source": "Prototype: /v4/registration/index; /changes/submission-type-column"
+    },
+    {
+      "id": "RG-38",
+      "group": "meets",
+      "title": "Columns sort, and the list opens oldest first.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Team decision, 3 November 2026"
+    },
+    {
+      "id": "RG-39",
+      "group": "meets",
+      "title": "The list holds only producers in the regulator's own nation, so an Environment Agency admin user allocates only English producers.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "memory/project-v4-regulator-nation-pools.md"
+    },
+    {
+      "id": "RG-40",
+      "group": "meets",
+      "title": "Completed keeps the Re-submission status column the old Refused and Cancelled tabs had, for both personas, so a decided original still shows that a re-submission is pending.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "RG-41",
+      "group": "meets",
+      "title": "The details page carries the same submission, payment and contact details the current service shows.",
+      "detail": "",
+      "raisedBy": [
+        "CWM-05",
+        "CWM-25",
+        "INV-07"
+      ],
+      "source": "User needs CWM-05, CWM-25 and INV-07 in app/docs/caseworking/research/_user-needs.json; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-03"
+    }
+  ],
+  "date": "2026-11-19"
 }

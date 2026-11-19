@@ -136,7 +136,7 @@ Each feature page is one table, **What needs looking at** (user, 19 Nov 2026): e
 
 | Lens | Child type | What it compares | Produced by | Open count read from |
 |---|---|---|---|---|
-| Doing the right thing | `register` | Agreed requirements, user needs, pain points, the live service and its code, the earlier design | `refine-a-feature` → `scripts/build-side-by-side.js` | Findings to resolve (gap, change, question, dropped, unresolved), or flags missing, change, question. Later, Design exploration and Future release are listed as Not blocking |
+| Doing the right thing | `register` | Agreed requirements, user needs, pain points, the live service and its code, the earlier design | `refine-a-feature` → `scripts/build-side-by-side.js` | Findings to resolve (gap, change, question, dropped, unresolved). Later, Design exploration and Future release are listed as Not blocking |
 | Doing the right thing | `requirements` | Status of an agreed requirements set | hand, by the run that checks it | The child's `items` in the registry |
 | Built the right way | `scenarios` | Every scenario, broken flow, error and empty state and persona view: **the bug register** | `ready-for-build` → `build-scenarios-doc.js` | High-severity gaps only |
 | Built the right way | `accessibility` | WCAG 2.2 AA | `accessibility-review` | The child's `items` in the registry (each Fail — A or AA) |

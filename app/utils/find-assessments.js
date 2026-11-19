@@ -82,7 +82,7 @@ function itemsOf (child, dataText) {
     if (model.findings) {
       return model.findings.filter(function (f) { return !f.resolution && TO_RESOLVE.concat(LATER).indexOf(f.group) !== -1 }).map(function (f) {
         const blocking = TO_RESOLVE.indexOf(f.group) !== -1
-        return { id: f.id, title: f.title, detail: f.detail, decide: f.decide, pill: pill(FINDING[f.group]), blocking: blocking, anchor: String(f.id).toLowerCase() }
+        return { id: f.id, title: f.title, detail: f.detail, decide: f.decide, pill: pill(f.later ? FLAG[f.later] : FINDING[f.group]), blocking: blocking, anchor: String(f.id).toLowerCase() }
       })
     }
     const out = []

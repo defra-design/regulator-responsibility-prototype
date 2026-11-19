@@ -10,10 +10,12 @@
 // design exploration or comes in a future release. Every
 // pair has a "Copy to Mural" button for its two screens, and the whole page one
 // for every pair: one area with a row per pair (title and both screenshots;
-// the flags stay on the page). An optional `findings` list turns the page into
-// a register to work through: findings in the three sections of the docs
-// style guide (To resolve, Not blocking, Good to know), each with its pill,
-// then the screens. A finding with a `resolution` is Resolved, Good to know.
+// the flags stay on the page). The page is a findings register: `findings`
+// (required) in the three sections of the docs style guide (To resolve, Not
+// blocking, Good to know), each with its pill, then the screens. Each flag
+// names its finding (`finding`), so the screens link to the register. A finding
+// with a `resolution` is Resolved, Good to know; a later one may say `later`:
+// explore or future.
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -71,10 +73,14 @@ function check () {
       })
     })
   })
+  if (!(model.findings || []).length) problems.push('findings are required: every side by side is a findings register')
   var ids = {}
+  ;(model.findings || []).forEach(function (f) { ids[f.id] = false })
+  ;(model.sections || []).forEach(function (s) { (s.pairs || []).forEach(function (p) { (p.flags || []).forEach(function (f) { if (f.finding && !(f.finding in ids)) problems.push(s.id + '/' + p.id + ': flag names unknown finding ' + f.finding) }) }) })
   ;(model.findings || []).forEach(function (f) {
     if (!FINDING_PILL[f.group]) problems.push(f.id + ': unknown group ' + f.group)
     if (ids[f.id]) problems.push(f.id + ': duplicate id')
+    if (f.later && (f.group !== 'later' || ['explore', 'future'].indexOf(f.later) === -1)) problems.push(f.id + ': later must be explore or future, on a later finding')
     ids[f.id] = true
   })
   return problems
@@ -91,7 +97,8 @@ var resolved = findings.filter(function (f) { return f.resolution })
 
 // The pill for a finding: its group's, or Resolved once the team has decided it.
 var FINDING_PILL = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Later', decided: 'Changed on purpose', meets: 'Met' }
-function pillOf (f) { return f.resolution ? 'Resolved' : FINDING_PILL[f.group] }
+// A later finding may say which: explore (Design exploration) or future (Future release).
+function pillOf (f) { return f.resolution ? 'Resolved' : f.later ? FLAG[f.later].label : FINDING_PILL[f.group] }
 
 // The three sections of every assessment page (docs style guide): what blocks
 // build, what needs a decision but not before build, and what is good to know.
@@ -119,7 +126,7 @@ function findingsTable (rows, caption, col) {
     }).join('') + '</tbody></table>'
 }
 
-var findingsHtml = !findings.length ? '' :
+var findingsHtml =
   sections.map(function (sec) {
     return '<section id="' + sec.id + '"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
       '<h2 class="govuk-heading-l">' + esc(sec.title) + '</h2>' + findingsTable(sec.rows, sec.title, sec.col) + '</section>'
@@ -142,7 +149,7 @@ function flagTable (flags, caption) {
     '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(caption) + '</caption>' +
     '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Finding</th><th scope="col" class="govuk-table__header">Source</th></tr></thead>' +
     '<tbody class="govuk-table__body">' + flags.map(function (f) {
-      return '<tr class="govuk-table__row"><td class="govuk-table__cell">' + pill(FLAG[f.type].label) + '</td>' +
+      return '<tr class="govuk-table__row"><td class="govuk-table__cell">' + (f.finding ? '<a class="govuk-link" href="#' + esc(f.finding.toLowerCase()) + '">' + esc(f.finding) + '</a>' : '') + pill(FLAG[f.type].label) + '</td>' +
         '<td class="govuk-table__cell">' + esc(f.text) + '</td>' +
         '<td class="govuk-table__cell sbs-src">' + esc(f.source || '') + (f.sourceKind === 'inferred' ? ' (inferred)' : '') + '</td></tr>'
     }).join('') + '</tbody></table></div>'
@@ -178,13 +185,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     pairs + '</section>'
 }).join('\n')
 
-var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future'].reduce(function (all, key) {
-  return all.concat(((model.summary && model.summary[key]) || []).map(function (f) { return Object.assign({ type: key }, f) }))
-}, [])
-
-var navItems = (findings.length
-  ? [['how', 'Summary']].concat(sections.map(function (sec) { return [sec.id, sec.title] }), [['screens', 'Screens side by side']])
-  : [['how', 'Summary'], ['summary', 'What we found']])
+var navItems = [['how', 'Summary']].concat(sections.map(function (sec) { return [sec.id, sec.title] }), [['screens', 'Screens side by side']])
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
 
@@ -275,7 +276,6 @@ ${navItems}
         <div class="govuk-grid-column-three-quarters">
           <span class="govuk-caption-l">${esc(model.caption || 'CDP re-platform and the current service')}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
-${findings.length ? `
           <p class="govuk-body">
             ${countStrip}
           </p>
@@ -283,20 +283,10 @@ ${findings.length ? `
             <h2 class="govuk-heading-l">Summary</h2>
             ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}
             <p class="govuk-body">${inGroup('meets').length} things CDP re-platform does like the current service or better, ${inGroup('decided').length} changed on purpose, and ${inGroup('later').length} for later.</p>
-            <h3 class="govuk-heading-s">Sources</h3>
-            <ul class="govuk-list govuk-list--bullet">${(model.sources || []).map(function (x) { return '<li><a class="govuk-link" href="' + esc(safeUrl(x.url)) + '">' + esc(x.label) + '</a>' + (x.ids ? ': ' + esc(x.ids) : '') + '</li>' }).join('')}</ul>
+${(model.sources || []).length ? `            <h3 class="govuk-heading-s">Sources</h3>
+            <ul class="govuk-list govuk-list--bullet">${model.sources.map(function (x) { return '<li><a class="govuk-link" href="' + esc(safeUrl(x.url)) + '">' + esc(x.label) + '</a>' + (x.ids ? ': ' + esc(x.ids) : '') + '</li>' }).join('')}</ul>` : ''}
           </section>
-${findingsHtml}` : `
-          <p class="govuk-body-l">${pairCount} screens side by side, ${noCurrent} of them with no equivalent in the current service.</p>
-          <section id="how">
-            <h2 class="govuk-heading-l">Summary</h2>
-            ${model.intro && model.intro[1] ? '<p class="govuk-body">' + esc(model.intro[1]) + '</p>' : ''}
-            <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the whole page to Mural</button>
-          </section>
-          <section id="summary">
-            <h2 class="govuk-heading-l">What we found</h2>
-            ${flagTable(summaryFlags, 'What we found')}
-          </section>`}
+${findingsHtml}
 ${sectionsHtml}
         </div>
       </div>

@@ -109,6 +109,12 @@ Source: `challenge.md` (the adversarial review), section and item noted.
 **Questions for the team:**
 1. ~~S4 pill label~~: "No example data" (user, 19 Nov 2026).
 2. S7: the counts that disagree. Registration: change 1 vs 2, question 4 vs 3, explore 6 vs 7. Packaging: meets 17 vs 19, future 5 vs 6. Approved people: question 3 vs 1, meets 9 vs 7. These are settled one by one during the refine-a-feature re-run (Decision 3).
+   **Settled (user, 19 Nov 2026), with the picker.** Most of the gaps were duplicates: the same flag on two screens, or the same item worded differently. Met items found only on a screen join Good to know. The decisions:
+   - Registration: "The link to historical submissions…" (screen flag only) → Needs changing, RG-02.
+   - "Should the details page say who … is assigned to?" (summary only, on all three) → Not met, add an Assigned to row as on CSoC (CS-10): RG-03, PK-01, AP-01.
+   - Packaging: "a caseworker works only their own queue…" merges into the Future release item about the caseworker's own lists.
+   - Approved people: "How do regulators see completed actions…" stays Open question (AP-02). "Search finds only organisations in the regulator's nation…" stays Met.
+   - IDs: RG-, PK-, AP-, because REG- and PKG- already name live service requirements (this replaces the Assumption in section 1).
 
 ## 3. Approach
 
@@ -141,6 +147,8 @@ Wording that moves from one label to another. Every new label already exists on 
 | all tables | Columns | ID / Item / Status / Severity / Decide | Existing: brief 2026-11-18 Content |
 | scenarios pages, parent | Pill, no example data | No example data | User, 19 Nov 2026 |
 | parent | Column | Severity | Existing: `build-scenarios-doc.js:131` |
+| registers | Decide, RG-03 / PK-01 / AP-01 | Add an Assigned to row to the admin user’s registration details, as on CSoC certificate details (CS-10). / … packaging data details … / Add an Assigned to row for each pending application on the organisation page, as on CSoC certificate details (CS-10). | Claude, interim (user, 19 Nov 2026: "Not met: add it like CSoC") |
+| registers | Finding titles and details | The first sentence of each summary item or flag, verbatim, as its title, and the rest as its detail | Existing: the side-by-side models' `summary` and flags |
 | /docs index | After an assessment child's title | Assessment for [feature] | Claude, interim (user, 18 Nov 2026) |
 | /assessments | H2, table caption, link on feature page | Skills that update an assessment | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
 | /assessments | Columns | To / Ask Claude / Updates | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
@@ -163,6 +171,7 @@ Wording that moves from one label to another. Every new label already exists on 
 | scenarios pages | Totals table (Scenarios / Working in the prototype / Gaps / High / Medium / Low), replaced by the count strip; "Of the N gaps, …" and "Highest severity first."; H2 "Gaps", replaced by To resolve and Not blocking; H2 "Scenarios", replaced by Good to know; column "Result", replaced by Status |
 | registers | Group headings and notes (Gaps, Needs changing, Open questions, Left out on purpose: confirm, Later, Changed on purpose, What CDP re-platform does, Resolved, and their notes), replaced by the three sections and a Status pill per row; column "Finding", replaced by Item |
 | side by sides | Column "Flag", replaced by Status |
+| side by sides | "N screens side by side, N of them with no equivalent in the current service."; button "Copy the whole page to Mural", replaced by the register's "Copy the screens to Mural"; the intros' first and third paragraphs (never shown on the page) |
 | requirements doc | H3 "Gaps in the first release", which becomes "To resolve" with the same three bullets in a table |
 | parent | Severity pills High / Medium / Low become a text column |
 

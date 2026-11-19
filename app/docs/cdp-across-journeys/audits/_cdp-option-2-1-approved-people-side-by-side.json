@@ -4,104 +4,8 @@
   "description": "Every screen of CDP re-platform's approved and delegated people section, for the admin user and the basic user, set against the current service's two workflows.",
   "heading": "Approved and delegated people",
   "intro": [
-    "The main job of this page is to compare what the current service does with what CDP re-platform does, and find any gaps in the new design. It starts with the current service's two filters, organisation name and application type, one filter at a time: what each current filter does, what CDP re-platform offers in its place, and what is left uncovered. In the current service this work is two workflows: Manage applications for approved and delegated people, and Manage organisations and their approved person. In CDP re-platform they are one. One link opens the applications list. Its search finds any organisation, and one organisation page is where applications are accepted, rejected or transferred, the approved person removed, and a new one nominated.",
-    "The goal of this page is to make sure no functionality is lost as approved and delegated people move from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question.",
-    "Each pair carries flags. Meets: CDP re-platform meets the need. Missing: the current service does something CDP re-platform cannot. Change: CDP re-platform does it, but something needs changing. Future release: it comes only with the team lead and caseworker roles. In the first release every role gets the same functionality and the simple initial allocation. Each flag names its source and says whether it is grounded, a team decision or inferred."
+    "The goal of this page is to make sure no functionality is lost as approved and delegated people move from Azure to CDP. Each screen of the current service sits beside the same job in CDP re-platform, the CDP design, with flags for what is met, what is missing, what needs changing and what is still an open question."
   ],
-  "summary": {
-    "meets": [
-      {
-        "type": "meets",
-        "text": "One organisation page holds the company details, every person in its four tabs, and each pending application on the person it belongs to.",
-        "source": "User needs log INV-02; Manage people design options, option B",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "The admin user sees three tabs: Unassigned, Assigned to me, Assigned to team. Every application is pending, so there is no Completed tab or status column.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Tick applications, select Assign, choose how many each person gets, then confirm. Assign to me takes them straight away; Unassign returns them.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Transfer to another environmental regulator is a link on the registered nation row.",
-        "source": "Current-service screen 03-applications/05-transfer/01-choose-regulator",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "A new approved person can be nominated without removing anyone, from the organisation page, once nobody holds or is applying for the role.",
-        "source": "Manage people design options, option B",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "The queue shows only producers this regulator regulates. The current Environment Agency list also shows producers from other nations, such as a Glasgow company.",
-        "source": "RPD regulators' pain points #30; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
-        "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "meets",
-        "text": "Tabs with applications waiting to be accepted or rejected show a red count badge, even from another tab.",
-        "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
-        "sourceKind": "grounded"
-      },
-      {
-        "type": "meets",
-        "text": "Search finds only organisations in the regulator's nation. Confirm what happens when a user opens another nation's organisation.",
-        "source": "RPD regulators' pain points #30; Prototype: organisation search limited to the regulator's nation, built 3 November 2026 (app/lib/v4/regulator-nation.js; team decision 3 November 2026)",
-        "sourceKind": "grounded"
-      }
-    ],
-    "future": [
-      {
-        "type": "future",
-        "text": "In a future release, a caseworker sees only their own caseload, split into To action and Completed.",
-        "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "future",
-        "text": "A future release adds a team workload view for the team lead. In the first release, Assigned to team shows who holds each application.",
-        "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-        "sourceKind": "team-decision"
-      }
-    ],
-    "missing": [],
-    "change": [],
-    "question": [
-      {
-        "type": "question",
-        "text": "How do regulators see completed actions, and who actioned them? The organisation page does not show earlier applications or who decided them (CA-03). Assignments are not recorded (CA-14, ALC-Q05).",
-        "source": "CDP re-platform requirements log APP-Q01; Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs); Team discussion, 16 November 2026; Requirements log CA-03 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "question",
-        "text": "Should the organisation page show who each pending application is assigned to? One option is an Assigned to row (ALC-Q06).",
-        "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026",
-        "sourceKind": "team-decision"
-      },
-      {
-        "type": "question",
-        "text": "Do regulators need to search for applications? Search finds any organisation, so a regulator can remove or nominate someone, but the results do not show applications (APP-Q02).",
-        "source": "Requirements log APP-Q02 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons); team discussion, 16 November 2026; ~/Desktop/rwd-dev9-screens/03-applications/01-browse/05-list-searched.png (lists applications)",
-        "sourceKind": "team-decision"
-      }
-    ]
-  },
   "sections": [
     {
       "id": "filters",
@@ -128,7 +32,8 @@
               "type": "question",
               "text": "Do regulators need to search for applications? Search finds any organisation, so a regulator can remove or nominate someone, but the results do not show applications (APP-Q02).",
               "source": "Requirements log APP-Q02 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons); team discussion, 16 November 2026; ~/Desktop/rwd-dev9-screens/03-applications/01-browse/05-list-searched.png (lists applications)",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "AP-03"
             }
           ]
         },
@@ -176,37 +81,43 @@
               "type": "meets",
               "text": "The admin user sees three tabs: Unassigned, Assigned to me, Assigned to team. Every application is pending, so there is no Completed tab or status column.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "AP-07"
             },
             {
               "type": "meets",
               "text": "Tick applications, select Assign, choose how many each person gets, then confirm. Assign to me takes them straight away; Unassign returns them.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "AP-08"
             },
             {
               "type": "meets",
               "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
               "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "AP-12"
             },
             {
               "type": "meets",
               "text": "The Application type column shows New or Change, which the current service does not show. The Organisation ID column follows the name.",
               "source": "RPD regulators' pain points #29",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "AP-15"
             },
             {
               "type": "meets",
               "text": "The queue shows only producers this regulator regulates. The current Environment Agency list also shows producers from other nations, such as a Glasgow company.",
               "source": "RPD regulators' pain points #30; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "AP-11"
             },
             {
               "type": "meets",
               "text": "The queue shows live data. Today the team lead works from a Power BI copy, 2 to 3 days old.",
               "source": "User needs log NFR-01; project-where-teams-pull-new-submissions",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "AP-16"
             }
           ]
         },
@@ -230,7 +141,8 @@
               "type": "future",
               "text": "A future release adds a team workload view for the team lead. In the first release, Assigned to team shows who holds each application.",
               "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "AP-05"
             }
           ]
         }
@@ -260,7 +172,8 @@
               "type": "future",
               "text": "In a future release, a caseworker sees only their own caseload, split into To action and Completed.",
               "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
-              "sourceKind": "team-decision"
+              "sourceKind": "team-decision",
+              "finding": "AP-04"
             }
           ]
         }
@@ -292,11 +205,172 @@
               "type": "meets",
               "text": "Tabs with applications waiting to be accepted or rejected show a red count badge, even from another tab.",
               "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
-              "sourceKind": "grounded"
+              "sourceKind": "grounded",
+              "finding": "AP-13"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "findings": [
+    {
+      "id": "AP-01",
+      "group": "gap",
+      "title": "Should the organisation page show who each pending application is assigned to?",
+      "detail": "One option is an Assigned to row (ALC-Q06).",
+      "raisedBy": [
+        "ALC-Q06",
+        "CWM-16"
+      ],
+      "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026; CSoC answered it with an Assigned to row, team decision 18 November 2026 (CS-10); user, 19 November 2026",
+      "decide": "Add an Assigned to row for each pending application on the organisation page, as on CSoC certificate details (CS-10)."
+    },
+    {
+      "id": "AP-02",
+      "group": "question",
+      "title": "How do regulators see completed actions, and who actioned them?",
+      "detail": "The organisation page does not show earlier applications or who decided them (CA-03). Assignments are not recorded (CA-14, ALC-Q05).",
+      "raisedBy": [
+        "CA-03",
+        "CA-14",
+        "ALC-Q05"
+      ],
+      "source": "CDP re-platform requirements log APP-Q01; Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs); Team discussion, 16 November 2026; Requirements log CA-03 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026"
+    },
+    {
+      "id": "AP-03",
+      "group": "question",
+      "title": "Do regulators need to search for applications?",
+      "detail": "Search finds any organisation, so a regulator can remove or nominate someone, but the results do not show applications (APP-Q02).",
+      "raisedBy": [],
+      "source": "Requirements log APP-Q02 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons); team discussion, 16 November 2026; ~/Desktop/rwd-dev9-screens/03-applications/01-browse/05-list-searched.png (lists applications)"
+    },
+    {
+      "id": "AP-04",
+      "group": "later",
+      "later": "future",
+      "title": "In a future release, a caseworker sees only their own caseload, split into To action and Completed.",
+      "detail": "",
+      "raisedBy": [
+        "CWM-20",
+        "CWM-21",
+        "CWM-23"
+      ],
+      "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "AP-05",
+      "group": "later",
+      "later": "future",
+      "title": "A future release adds a team workload view for the team lead.",
+      "detail": "In the first release, Assigned to team shows who holds each application.",
+      "raisedBy": [
+        "CWM-15",
+        "CWM-17"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+    },
+    {
+      "id": "AP-06",
+      "group": "meets",
+      "title": "One organisation page holds the company details, every person in its four tabs, and each pending application on the person it belongs to.",
+      "detail": "",
+      "raisedBy": [
+        "INV-02"
+      ],
+      "source": "User needs log INV-02; Manage people design options, option B"
+    },
+    {
+      "id": "AP-07",
+      "group": "meets",
+      "title": "The admin user sees three tabs: Unassigned, Assigned to me, Assigned to team.",
+      "detail": "Every application is pending, so there is no Completed tab or status column.",
+      "raisedBy": [
+        "CWM-16"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)"
+    },
+    {
+      "id": "AP-08",
+      "group": "meets",
+      "title": "Tick applications, select Assign, choose how many each person gets, then confirm.",
+      "detail": "Assign to me takes them straight away; Unassign returns them.",
+      "raisedBy": [
+        "CWM-04",
+        "CWM-07",
+        "CWM-08"
+      ],
+      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+    },
+    {
+      "id": "AP-09",
+      "group": "meets",
+      "title": "Transfer to another environmental regulator is a link on the registered nation row.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Current-service screen 03-applications/05-transfer/01-choose-regulator"
+    },
+    {
+      "id": "AP-10",
+      "group": "meets",
+      "title": "A new approved person can be nominated without removing anyone, from the organisation page, once nobody holds or is applying for the role.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Manage people design options, option B"
+    },
+    {
+      "id": "AP-11",
+      "group": "meets",
+      "title": "The queue shows only producers this regulator regulates.",
+      "detail": "The current Environment Agency list also shows producers from other nations, such as a Glasgow company.",
+      "raisedBy": [],
+      "source": "RPD regulators' pain points #30; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)"
+    },
+    {
+      "id": "AP-12",
+      "group": "meets",
+      "title": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13).",
+      "detail": "Completed opens newest first.",
+      "raisedBy": [
+        "CWM-13"
+      ],
+      "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json"
+    },
+    {
+      "id": "AP-13",
+      "group": "meets",
+      "title": "Tabs with applications waiting to be accepted or rejected show a red count badge, even from another tab.",
+      "detail": "",
+      "raisedBy": [],
+      "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)"
+    },
+    {
+      "id": "AP-14",
+      "group": "meets",
+      "title": "Search finds only organisations in the regulator's nation.",
+      "detail": "Confirm what happens when a user opens another nation's organisation.",
+      "raisedBy": [],
+      "source": "RPD regulators' pain points #30; Prototype: organisation search limited to the regulator's nation, built 3 November 2026 (app/lib/v4/regulator-nation.js; team decision 3 November 2026)"
+    },
+    {
+      "id": "AP-15",
+      "group": "meets",
+      "title": "The Application type column shows New or Change, which the current service does not show.",
+      "detail": "The Organisation ID column follows the name.",
+      "raisedBy": [],
+      "source": "RPD regulators' pain points #29"
+    },
+    {
+      "id": "AP-16",
+      "group": "meets",
+      "title": "The queue shows live data.",
+      "detail": "Today the team lead works from a Power BI copy, 2 to 3 days old.",
+      "raisedBy": [
+        "NFR-01"
+      ],
+      "source": "User needs log NFR-01; project-where-teams-pull-new-submissions"
+    }
+  ],
+  "date": "2026-11-19"
 }
