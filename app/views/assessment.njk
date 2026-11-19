@@ -1,7 +1,10 @@
 {% extends "layouts/main.html" %}
 {% from "macros/assessment-tag/macro.njk" import assessmentTag %}
 
-{# One feature's assessment: both lenses, their child docs and the evidence.
+{# One feature's assessment: what needs looking at, then each section with its
+   source pages, their open items in a table per page, and the evidence.
+   Pills are the child pages' own (find-assessments.js copies them), so both
+   pages say the same. Passes are a count with a link: the child holds the list.
    Worked out on each request by app/utils/find-assessments.js. #}
 
 {% block pageTitle %}
@@ -14,9 +17,15 @@
 
 {% block content %}
   {% set lenses = [
-    { heading: "Doing the right thing", hint: "Checked against requirements, user needs, pain points and the live service.", lens: feature.thing },
-    { heading: "Built the right way", hint: "Checked for bugs, error and empty states, and accessibility.", lens: feature.way }
+    { id: "right-thing", heading: "Doing the right thing", hint: "Checked against requirements, user needs, pain points and the live service.", lens: feature.thing },
+    { id: "right-way", heading: "Built the right way", hint: "Checked for bugs, error and empty states, and accessibility.", lens: feature.way }
   ] %}
+  {% set missingText = {
+    register: "Doing the right thing: no findings register. Run refine-a-feature to audit old against new.",
+    scenarios: "Built the right way: no scenarios and gaps. Run ready-for-build to list and test the scenarios.",
+    accessibility: "Built the right way: no accessibility check. Run accessibility-review."
+  } %}
+  {% set missingName = { register: "Findings register", scenarios: "Scenarios and gaps", accessibility: "Accessibility check" } %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
@@ -24,119 +33,127 @@
       <h1 class="govuk-heading-l">{{ feature.title }}</h1>
       <p class="govuk-body">{{ assessmentTag({ status: "ready" if feature.ready else "not-ready" }) }}</p>
 
-      {# The work list, in order: what blocks, what changed under, what was never run.
-         Resolved one at a time in the CLI; each decision goes into the item's own doc. #}
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">To do</h2>
-      {% if feature.todo.length %}
-        <p class="govuk-body">Each of these blocks Ready for build.</p>
-        <ol class="govuk-list govuk-list--number govuk-list--spaced">
-          {% for t in feature.todo %}
-            <li class="govuk-!-margin-bottom-6">
-              {% if t.kind == "resolve" %}
-                <strong class="govuk-tag govuk-tag--orange">Resolve</strong>
-                <a class="govuk-link" href="{{ t.href }}">{{ t.id }}</a>{% if t.title %} {{ t.title }}{% endif %}
-                {% if t.detail %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">{{ t.detail }}</p>{% endif %}
-                {% if t.decide %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1"><strong>Decide:</strong> {{ t.decide }}</p>{% endif %}
-                <p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">From {{ t.source }}</p>
-              {% elif t.kind == "recheck" %}
-                <strong class="govuk-tag govuk-tag--yellow">Re-check</strong>
-                <a class="govuk-link" href="{{ t.href }}">{{ t.title }}</a>
-                <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">Changed since {{ t.assessed | displayDate }}</p>
-                <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">
-                  {% if t.type == "scenarios" %}Re-test its gaps and every scenario these changes touch, with ready-for-build.
-                  {% elif t.type == "accessibility" %}Run accessibility-review again on the changed pages.
-                  {% elif t.type == "register" %}Check each finding against the prototype again, with refine-a-feature.
-                  {% elif t.type == "states" %}Run model-data-states again.
-                  {% else %}Check each requirement's status against the prototype again.{% endif %}</p>
-                {% set changeList %}
-                  <ul class="govuk-list govuk-body-s">
-                    {% for c in t.changes %}
-                      <li><code>{{ c.sha }}</code> {{ c.date | displayDate }}: {{ c.subject }}</li>
-                    {% endfor %}
-                  </ul>
-                {% endset %}
-                {{ govukDetails({
-                  summaryText: t.changes.length + (" change" if t.changes.length == 1 else " changes"),
-                  html: changeList,
-                  classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
-                }) }}
-              {% elif t.kind == "missing" %}
-                <strong class="govuk-tag govuk-tag--grey">File missing</strong>
-                {{ t.title }}
-              {% else %}
-                <strong class="govuk-tag govuk-tag--grey">Assess</strong>
-                {% if t.key == "register" %}
-                  Doing the right thing: no findings register. Run refine-a-feature to audit old against new.
-                {% elif t.key == "scenarios" %}
-                  Built the right way: no scenarios and gaps. Run ready-for-build to list and test the scenarios.
-                {% else %}
-                  Built the right way: no accessibility check. Run accessibility-review.
-                {% endif %}
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      {% else %}
-        <p class="govuk-body">Nothing to do</p>
-      {% endif %}
-
-      {% if feature.notBlocking.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Not blocking</h2>
-        <p class="govuk-body">Medium and low gaps: decisions to make before build, but they don't block it.</p>
-        {% set notBlockingList %}
-          <ol class="govuk-list govuk-list--spaced">
-            {% for i in feature.notBlocking %}
-              <li class="govuk-!-margin-bottom-4">
-                <strong class="govuk-tag govuk-tag--{{ 'orange' if i.severity == 'medium' else 'grey' }}">{{ "Medium" if i.severity == "medium" else "Low" }}</strong>
-                <a class="govuk-link" href="{{ i.href }}">{{ i.id }}</a> {{ i.title }}
-                {% if i.detail %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-1">{{ i.detail }}</p>{% endif %}
-                {% if i.decide %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0"><strong>Decide:</strong> {{ i.decide }}</p>{% endif %}
-              </li>
-            {% endfor %}
-          </ol>
-        {% endset %}
-        {{ govukDetails({
-          summaryText: feature.notBlocking.length + (" item" if feature.notBlocking.length == 1 else " items"),
-          html: notBlockingList
+      {# One row per source page, and one per check never run. #}
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">What needs looking at</h2>
+      {% set summaryRows = [] %}
+      {% for l in lenses %}
+        {% for c in l.lens.children %}
+          {% set statusCell %}{{ assessmentTag({ status: c.status, open: c.open }) }}{% endset %}
+          {% set summaryRows = (summaryRows.push([
+            { html: '<a class="govuk-link" href="#' + l.id + '-' + loop.index + '">' + (c.title | escape) + '</a>' },
+            { text: l.heading },
+            { html: statusCell },
+            { text: c.assessed | displayDate if c.assessed else "" }
+          ]), summaryRows) %}
+        {% endfor %}
+        {% for m in l.lens.missing %}
+          {% set statusCell %}{{ assessmentTag({ status: "not-assessed" }) }}{% endset %}
+          {% set summaryRows = (summaryRows.push([
+            { text: missingName[m] },
+            { text: l.heading },
+            { html: statusCell },
+            { text: "" }
+          ]), summaryRows) %}
+        {% endfor %}
+      {% endfor %}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        {{ govukTable({
+          caption: "What needs looking at",
+          captionClasses: "govuk-visually-hidden",
+          head: [{ text: "Assessment" }, { text: "Section" }, { text: "Status" }, { text: "Assessed" }],
+          rows: summaryRows
         }) }}
-      {% endif %}
+      </div>
 
       {% for l in lenses %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">{{ l.heading }}</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">{{ l.heading }}</h2>
         <p class="govuk-body">{{ l.hint }}</p>
         <p class="govuk-body">{{ assessmentTag({ status: l.lens.status, open: l.lens.open }) }}</p>
 
-        {% if l.lens.children.length %}
-          {% set rows = [] %}
-          {% for c in l.lens.children %}
-            {% set statusCell %}
-              {{ assessmentTag({ status: c.status, open: c.open }) }}
-              {% if c.changed === true %}
-                <p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">Changed since {{ c.assessed | displayDate }}</p>
-              {% elif c.changed !== true and c.changed !== false and c.status != "missing" %}
-                <p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">Can't check for changes here</p>
-              {% endif %}
+        {% for m in l.lens.missing %}
+          <p class="govuk-body">{{ assessmentTag({ status: "not-assessed" }) }} {{ missingText[m] }}</p>
+        {% endfor %}
+
+        {% for c in l.lens.children %}
+          <h3 class="govuk-heading-m govuk-!-margin-top-7" id="{{ l.id }}-{{ loop.index }}">
+            <a class="govuk-link" href="{{ c.href }}{{ '#' + c.hash if c.hash }}">{{ c.title }}</a>
+          </h3>
+          <p class="govuk-body">
+            {{ assessmentTag({ status: c.status, open: c.open }) }}
+            {% if c.passes %}<strong class="govuk-tag govuk-tag--{{ c.passes.colour }}">{{ c.passes.label }}</strong> {{ c.passes.count }}{% endif %}
+          </p>
+
+          {% if c.changed === true %}
+            <p class="govuk-body govuk-!-margin-bottom-1">Changed since {{ c.assessed | displayDate }}</p>
+            <p class="govuk-body govuk-!-margin-bottom-1">
+              {% if c.type == "scenarios" %}Re-test its gaps and every scenario these changes touch, with ready-for-build.
+              {% elif c.type == "accessibility" %}Run accessibility-review again on the changed pages.
+              {% elif c.type == "register" %}Check each finding against the prototype again, with refine-a-feature.
+              {% elif c.type == "states" %}Run model-data-states again.
+              {% else %}Check each requirement's status against the prototype again.{% endif %}
+            </p>
+            {% set changeList %}
+              <ul class="govuk-list govuk-body-s">
+                {% for ch in c.changes %}
+                  <li><code>{{ ch.sha }}</code> {{ ch.date | displayDate }}: {{ ch.subject }}</li>
+                {% endfor %}
+              </ul>
             {% endset %}
-            {% set rows = (rows.push([
-              { html: '<a class="govuk-link" href="' + c.href + ('#' + c.hash if c.hash else '') + '">' + (c.title | escape) + '</a>' },
-              { html: statusCell },
-              { text: c.assessed | displayDate if c.assessed else "" }
-            ]), rows) %}
-          {% endfor %}
-          <div class="moj-scrollable-pane" role="region" tabindex="0">
-            {{ govukTable({
-              caption: l.heading,
-              captionClasses: "govuk-visually-hidden",
-              head: [{ text: "Assessment" }, { text: "Status" }, { text: "Assessed" }],
-              rows: rows
+            {{ govukDetails({
+              summaryText: c.changes.length + (" change" if c.changes.length == 1 else " changes"),
+              html: changeList
             }) }}
-          </div>
-        {% else %}
-          <p class="govuk-body">None yet</p>
-        {% endif %}
+          {% elif c.changed !== false and c.status != "missing" %}
+            <p class="govuk-body-s">Can't check for changes here</p>
+          {% endif %}
+
+          {# The child's open items: what blocks, then what doesn't, each with the child's own pill. #}
+          {% for group in [{ blocking: true, caption: "To resolve" }, { blocking: false, caption: "Not blocking" }] %}
+            {% set rows = [] %}
+            {% set hasDecide = false %}
+            {% for i in c.items %}
+              {% if i.blocking == group.blocking and i.decide %}{% set hasDecide = true %}{% endif %}
+            {% endfor %}
+            {% for i in c.items %}
+              {% if i.blocking == group.blocking %}
+                {% set itemCell %}{{ i.title }}{% if i.detail %}<p class="govuk-body-s govuk-!-margin-top-1 govuk-!-margin-bottom-0">{{ i.detail }}</p>{% endif %}{% endset %}
+                {% set row = [
+                  { html: '<a class="govuk-link" href="' + i.href + '">' + (i.id | escape) + '</a>' },
+                  { html: itemCell },
+                  { html: '<strong class="govuk-tag govuk-tag--' + i.pill.colour + '">' + (i.pill.label | escape) + '</strong>' }
+                ] %}
+                {% if hasDecide %}{% set row = (row.push({ text: i.decide or "" }), row) %}{% endif %}
+                {% set rows = (rows.push(row), rows) %}
+              {% endif %}
+            {% endfor %}
+            {% if rows.length %}
+              {% set itemTable %}
+                <div class="moj-scrollable-pane" role="region" tabindex="0">
+                  {{ govukTable({
+                    caption: group.caption,
+                    captionClasses: "govuk-table__caption--s",
+                    head: [{ text: "ID" }, { text: "Item" }, { text: "Status" }, { text: "Decide" }] if hasDecide else [{ text: "ID" }, { text: "Item" }, { text: "Status" }],
+                    rows: rows
+                  }) }}
+                </div>
+              {% endset %}
+              {% if group.blocking %}
+                {{ itemTable | safe }}
+              {% else %}
+                {{ govukDetails({
+                  summaryText: "Not blocking: " + rows.length + (" item" if rows.length == 1 else " items"),
+                  html: itemTable
+                }) }}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if not c.items.length and c.status != "missing" %}
+            <p class="govuk-body">Nothing to do</p>
+          {% endif %}
+        {% endfor %}
       {% endfor %}
 
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">Evidence</h2>
+      <h2 class="govuk-heading-l govuk-!-margin-top-9">Evidence</h2>
       {% if feature.evidence.length %}
         <ul class="govuk-list govuk-list--bullet">
           {% for e in feature.evidence %}

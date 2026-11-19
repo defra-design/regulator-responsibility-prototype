@@ -68,8 +68,8 @@ test('S5: register findings to resolve are counted; resolved and later ones are 
   expect(f.thing).toMatchObject({ status: 'open', open: 4 })
 })
 
-test('S5: a side by side with no findings counts missing, change, question and explore flags', () => {
-  const sbs = { sections: [{ pairs: [{ flags: [{ type: 'meets' }, { type: 'missing' }, { type: 'explore' }, { type: 'future' }] }, { flags: [{ type: 'question' }] }] }] }
+test('S5: a side by side with no findings counts missing, change and question flags', () => {
+  const sbs = { sections: [{ pairs: [{ flags: [{ type: 'meets' }, { type: 'missing' }, { type: 'change' }, { type: 'explore' }, { type: 'future' }] }, { flags: [{ type: 'question' }] }] }] }
   const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify(sbs) }))
   expect(f.thing.open).toBe(3)
 })
@@ -105,28 +105,37 @@ test('hand-written children count the items the registry lists for them', () => 
   expect(f.way).toMatchObject({ status: 'open', open: 2 })
 })
 
-test('To do lists what blocks, then what changed, then what was never run, each actionable', () => {
-  const findings = [{ id: 'CS-01', group: 'gap', title: 'T', detail: 'D', decide: 'Q?' }]
+test('each open item carries its source page, link and the child page\'s own pill', () => {
+  const findings = [{ id: 'CS-01', group: 'gap', title: 'T', detail: 'D', decide: 'Q?' }, { id: 'CS-02', group: 'later', title: 'L' }, { id: 'CS-03', group: 'meets', title: 'M' }]
   const files = Object.assign({}, clearFiles, {
     'r.json': JSON.stringify({ findings }),
-    's.json': JSON.stringify({ scenarios: [{ id: 'S-1', result: 'gap', situation: 'Sit', gap: { severity: 'high', gap: 'G', question: 'Q2?' } }] })
+    's.json': JSON.stringify({ scenarios: [{ id: 'S-1', result: 'pass' }, { id: 'S-2', result: 'gap', situation: 'Sit', gap: { severity: 'high', gap: 'G', question: 'Q2?' } }] })
   })
-  const f = run([reg, scen], files, true)
-  expect(f.todo.map(t => t.kind)).toEqual(['resolve', 'resolve', 'recheck', 'recheck', 'assess'])
-  expect(f.todo[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01' })
-  expect(f.todo[1]).toMatchObject({ id: 'S-1', title: 'Sit', detail: 'G', decide: 'Q2?', href: 's#S-1' })
-  expect(f.todo[2].changes).toEqual([COMMIT])
-  expect(f.todo[4]).toMatchObject({ kind: 'assess', key: 'accessibility' })
+  const f = run([reg, scen, a11y], files)
+  const [r] = f.thing.children
+  expect(r.items[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01', blocking: true, pill: { label: 'Missing', colour: 'red' } })
+  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Later', colour: 'grey' } })
+  expect(r.passes).toEqual({ label: 'Meets', colour: 'green', count: 1 })
+  const [s] = f.way.children
+  expect(s.items[0]).toMatchObject({ id: 'S-2', href: 's#S-2', blocking: true, pill: { label: 'High', colour: 'red' } })
+  expect(s.passes).toEqual({ label: 'Works', colour: 'green', count: 1 })
 })
 
-test('medium and low gaps are listed as not blocking, never in To do', () => {
+test('design exploration and future release flags are listed but never block', () => {
+  const sbs = { sections: [{ id: 'a', pairs: [{ id: 'p', flags: [{ type: 'explore' }, { type: 'future' }, { type: 'meets' }] }] }] }
+  const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify(sbs) }))
+  expect(f.thing.open).toBe(0)
+  expect(f.thing.children[0].items.map(i => i.pill.label)).toEqual(['Design exploration', 'Future release'])
+})
+
+test('medium and low gaps are listed as not blocking', () => {
   const f = run([reg, scen, a11y], Object.assign({}, clearFiles, { 's.json': scenarios('medium', 'low') }))
-  expect(f.todo).toEqual([])
-  expect(f.notBlocking.map(i => i.severity)).toEqual(['medium', 'low'])
+  expect(f.way.children[0].items.map(i => [i.pill.label, i.blocking])).toEqual([['Medium', false], ['Low', false]])
 })
 
 test('a feature with no children is told to run all three assessments', () => {
-  expect(run([], {}).todo.map(t => t.key)).toEqual(['register', 'scenarios', 'accessibility'])
+  const f = run([], {})
+  expect(f.thing.missing.concat(f.way.missing)).toEqual(['register', 'scenarios', 'accessibility'])
 })
 
 describe('the registry', () => {

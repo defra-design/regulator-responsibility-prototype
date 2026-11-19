@@ -175,12 +175,31 @@ The user asked Claude to provide interim wording on 18 Nov 2026 (decision 5). Al
 | feature page | Intro under Not blocking | Medium and low gaps: decisions to make before build, but they don't block it. | Claude, interim (user, 18 Nov 2026: To do list) |
 | feature page | Details summary | [N] item / [N] items | Claude, interim (user, 18 Nov 2026: To do list) |
 | feature page | Severity tags | Medium / Low | Existing: `.claude/skills/ready-for-build/build-scenarios-doc.js:15` |
+| feature page | H2 | What needs looking at | User, 19 Nov 2026 (chat: "what needs looking at") |
+| feature page | Column | Section | Claude, interim (user, 18 Nov 2026) |
+| feature page | Column | Item | Claude, interim (user, 18 Nov 2026) |
+| feature page | Table caption per source page | To resolve | Existing: `scripts/build-side-by-side.js:187` |
+| feature page | Details summary | Not blocking: [N] item / Not blocking: [N] items | Claude, interim (user, 18 Nov 2026) |
+| feature page | Pass pill, scenarios | Works | Existing: `.claude/skills/ready-for-build/build-scenarios-doc.js:14` |
+| feature page | Pass pill, registers | Meets | Existing: `scripts/build-side-by-side.js:32` |
+| feature page | Item pills | Missing / Needs changing / Design exploration / Open question / Future release | Existing: `scripts/build-side-by-side.js:32-40` |
+| feature page | Item pill, register Later | Later | Existing: `scripts/build-side-by-side.js:84` |
+| feature page | Item pill, register | Left out on purpose: confirm | Existing: `scripts/build-side-by-side.js:83` |
+| feature page | Requirements pills | Met / Partial / Not met | Existing: `app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html` tags |
+| feature page | Never-run checks in What needs looking at | Findings register / Scenarios and gaps / Accessibility check | Claude, interim (user, 18 Nov 2026) |
 | /assessments, feature page | Feature names | The eight names in the "Features and their children" table, without the brackets | Claude, interim (user, 18 Nov 2026) |
 
 **Wording to remove**
 
 | Page | Wording (exact) |
 |---|---|
+| feature page (19 Nov 2026: the To do list became per-source tables) | To do |
+| feature page (19 Nov 2026: the To do list became per-source tables) | Each of these blocks Ready for build. |
+| feature page (19 Nov 2026: the To do list became per-source tables) | Resolve |
+| feature page (19 Nov 2026: the To do list became per-source tables) | Decide: |
+| feature page (19 Nov 2026: the To do list became per-source tables) | From |
+| feature page (19 Nov 2026: the To do list became per-source tables) | Assess |
+| feature page (19 Nov 2026: the To do list became per-source tables) | Medium and low gaps: decisions to make before build, but they don't block it. |
 | /docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc (summary, from `_v4-csoc-allocation-scenarios.json` `doc.summary`) | The verdict line beginning "Verdict, 13 November 2026: not ready yet". The verdict moves to the feature page. |
 
 **Content designer check:** Not run. All wording is interim, by the user's choice.
