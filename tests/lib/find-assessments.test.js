@@ -74,6 +74,12 @@ test('S6: a later finding keeps its kind: Design exploration or Future release, 
   expect(f.thing.children[0].items.map(i => [i.pill.label, i.blocking])).toEqual([['Design exploration', false], ['Future release', false], ['Future release', false]])
 })
 
+test('each child counts its items by pill, for the summary of why a section is clear', () => {
+  const findings = [{ group: 'meets' }, { group: 'meets' }, { group: 'decided' }, { group: 'gap', resolution: { decision: 'Fixed' } }, { group: 'later', later: 'explore' }]
+  const f = run([reg, scen, a11y], Object.assign({}, clearFiles, { 'r.json': JSON.stringify({ findings }) }))
+  expect(f.thing.children[0].counts.map(c => [c.label, c.count])).toEqual([['Met', 2], ['Design exploration', 1], ['Changed on purpose', 1], ['Resolved', 1]])
+})
+
 test('S5: a side by side with no findings counts missing, change and question flags', () => {
   const sbs = { sections: [{ pairs: [{ flags: [{ type: 'meets' }, { type: 'missing' }, { type: 'change' }, { type: 'explore' }, { type: 'future' }] }, { flags: [{ type: 'question' }] }] }] }
   const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify(sbs) }))

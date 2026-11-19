@@ -32,6 +32,34 @@
       <h1 class="govuk-heading-l">{{ feature.title }}</h1>
       <p class="govuk-body">{{ assessmentTag({ status: "ready" if feature.ready else "not-ready" }) }}</p>
 
+      {# A clear section says why: each of its assessments, when it was
+         assessed, and its items counted by pill (user, 19 Nov 2026). #}
+      {% set clearRows = [] %}
+      {% for id in ["thing", "way"] %}
+        {% if feature[id].status == "clear" %}
+          {% for c in feature[id].children %}
+            {% set countsHtml %}{% for n in c.counts %}<strong class="status status--{{ n.status }}">{{ n.label }}</strong>&nbsp;{{ n.count }} {% endfor %}{% endset %}
+            {% set clearRows = (clearRows.push([
+              { text: sectionName[id] },
+              { html: '<a class="govuk-link" href="' + c.href + '">' + (c.title | escape) + '</a>' },
+              { text: c.assessed | displayDate },
+              { html: countsHtml }
+            ]), clearRows) %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+      {% if clearRows.length %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Why it's clear</h2>
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Why it's clear",
+            captionClasses: "govuk-visually-hidden",
+            head: [{ text: "Section" }, { text: "Assessment" }, { text: "Assessed" }, { text: "Result" }],
+            rows: clearRows
+          }) }}
+        </div>
+      {% endif %}
+
       <h2 class="govuk-heading-m govuk-!-margin-top-8">What needs looking at</h2>
       {% set rows = [] %}
       {% for r in feature.rows %}

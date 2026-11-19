@@ -126,18 +126,46 @@ function childStatus (child, deps) {
     hash: child.hash || '',
     assessed: child.assessed ? child.assessed.date : null,
     items: [],
-    passes: null
+    passes: null,
+    counts: []
   }
   if (docText === null || dataText === null) return Object.assign(out, { status: 'missing', open: 0, changed: null, changes: null })
   out.items = itemsOf(child, dataText).map(function (i) {
     return Object.assign(i, { href: out.href + '#' + (i.anchor || out.hash), source: out.title })
   })
   out.passes = passesOf(child, dataText)
+  out.counts = countsOf(child, dataText)
   out.open = out.items.filter(function (i) { return i.blocking }).length
   out.changes = child.assessed ? deps.log(child.assessed.sha) : null
   out.changed = out.changes === null ? null : out.changes.length > 0
   out.status = out.open > 0 ? 'open' : out.changed === true ? 'recheck' : 'clear'
   return out
+}
+
+// Every item on the child, counted by its pill in style guide order: what a
+// clear section shows as the reason it is clear (user, 19 Nov 2026).
+function countsOf (child, dataText) {
+  const labels = []
+  if (child.type === 'scenarios') {
+    JSON.parse(dataText).scenarios.forEach(function (s) {
+      labels.push(s.result === 'pass' ? 'Met' : s.result === 'removed' ? 'Removed' : (GAP_TYPE[(s.gap || {}).type] || 'Not met'))
+    })
+  } else if (child.type === 'register') {
+    const model = JSON.parse(dataText)
+    if (model.findings) {
+      model.findings.forEach(function (f) {
+        labels.push(f.resolution ? 'Resolved' : f.later ? FLAG[f.later] : f.group === 'decided' ? 'Changed on purpose' : f.group === 'meets' ? 'Met' : FINDING[f.group])
+      })
+    } else {
+      (model.sections || []).forEach(function (s) { (s.pairs || []).forEach(function (p) { (p.flags || []).forEach(function (f) { labels.push(FLAG[f.type]) }) }) })
+    }
+  } else if (child.type !== 'states') {
+    (child.items || []).forEach(function (i) { labels.push(i.pill || 'Not met') })
+    if (child.passes) for (let n = 0; n < child.passes.count; n++) labels.push(child.passes.label)
+  }
+  return Object.keys(PILLS).map(function (label) {
+    return Object.assign(pill(label), { count: labels.filter(function (l) { return l === label }).length })
+  }).filter(function (c) { return c.count })
 }
 
 function lensStatus (children, required) {
