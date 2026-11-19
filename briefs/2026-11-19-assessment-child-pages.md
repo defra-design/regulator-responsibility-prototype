@@ -1,6 +1,6 @@
 ---
 title: Assessment child pages, one presentation
-status: building
+status: done
 started: 2026-11-19
 area: Notes and thinking library: assessment child pages (registers, side by sides, scenarios and gaps, requirements), and /assessments
 ---
@@ -206,4 +206,12 @@ Wording that moves from one label to another. Every new label already exists on 
 
 ## 6. Verification
 
-Filled in during the Verify step.
+19 Nov 2026.
+
+- `npm test`: 15 suites, 229 tests passed, and all journey checks passed. That includes the parity test (S8), which checks that the parent and all 7 generated children (3 scenarios pages, 4 registers) list the same items and the same Met count, and the S6 test for Design exploration and Future release on later findings.
+- Packaged default unchanged (S9): rendering the three catalogues without `layout` gives output identical to the committed pages from before the change, and the builder's own test passes.
+- Rebuilt HTML compared: the side-by-side screen pairs and every other model key are identical before and after, apart from each flag's new `finding`. Removing the old layout changed the CSoC register by one blank line only.
+- Screenshots: both scenarios pages (Not blocking, Good to know), the CSoC register (To resolve, Good to know), the three side by sides, and `/assessments/v4-registration`.
+- Parent counts after the change: registration 6 to resolve (5 before: the user's two decisions add RG-02 and turn RG-03 into Not met); packaging data 3; approved people 3.
+- Snapshot: not run. `scripts/snapshot-v3.js` doesn't cover `/docs` or `/assessments`, and none of this brief's commits touched `app/views/v3`, `app/views/v4`, `app/lib` or `app/routes` (checked with `git show --name-only`).
+- Not done: S11 for the CSoC register (it has no screen flags). The three registers have not yet been re-checked against the prototype, so their `assessed` date is unchanged and `/assessments` still shows "Changed since".
