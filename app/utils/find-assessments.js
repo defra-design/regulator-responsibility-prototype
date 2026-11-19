@@ -37,14 +37,13 @@ const PILLS = {
   'Left out on purpose: confirm': 'warn',
   'Design exploration': 'neutral',
   'Future release': 'neutral',
-  'Later': 'neutral',
   'No example data': 'neutral',
   'Removed': 'neutral',
   'Changed on purpose': 'info',
   'Resolved': 'info'
 }
 const FLAG = { meets: 'Met', missing: 'Not met', change: 'Needs changing', explore: 'Design exploration', question: 'Open question', future: 'Future release' }
-const FINDING = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Later' }
+const FINDING = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Future release' }
 // A scenario gap's pill comes from its type; its severity is text beside it.
 const GAP_TYPE = { 'rule-unclear': 'Open question', 'no-example-data': 'No example data' }
 const SEVERITY = { high: 'High', medium: 'Medium', low: 'Low' }

@@ -96,7 +96,7 @@ function inGroup (g) { return openFindings.filter(function (f) { return f.group 
 var resolved = findings.filter(function (f) { return f.resolution })
 
 // The pill for a finding: its group's, or Resolved once the team has decided it.
-var FINDING_PILL = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Later', decided: 'Changed on purpose', meets: 'Met' }
+var FINDING_PILL = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Future release', decided: 'Changed on purpose', meets: 'Met' }
 // A later finding may say which: explore (Design exploration) or future (Future release).
 function pillOf (f) { return f.resolution ? 'Resolved' : f.later ? FLAG[f.later].label : FINDING_PILL[f.group] }
 

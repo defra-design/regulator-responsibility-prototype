@@ -71,7 +71,7 @@ test('S5: register findings to resolve are counted; resolved and later ones are 
 test('S6: a later finding keeps its kind: Design exploration or Future release, never blocking', () => {
   const findings = [{ id: 'X-01', group: 'later', later: 'explore' }, { id: 'X-02', group: 'later', later: 'future' }, { id: 'X-03', group: 'later' }]
   const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify({ findings }) }))
-  expect(f.thing.children[0].items.map(i => [i.pill.label, i.blocking])).toEqual([['Design exploration', false], ['Future release', false], ['Later', false]])
+  expect(f.thing.children[0].items.map(i => [i.pill.label, i.blocking])).toEqual([['Design exploration', false], ['Future release', false], ['Future release', false]])
 })
 
 test('S5: a side by side with no findings counts missing, change and question flags', () => {
@@ -120,7 +120,7 @@ test('each open item carries its source page, link, severity and its pill from t
   const f = run([reg, scen, a11y], files)
   const [r] = f.thing.children
   expect(r.items[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01', blocking: true, pill: { label: 'Not met', status: 'bad' } })
-  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Later', status: 'neutral' } })
+  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Future release', status: 'neutral' } })
   expect(r.passes).toEqual({ label: 'Met', status: 'good', count: 1 })
   const [s] = f.way.children
   expect(s.items[0]).toMatchObject({ id: 'S-2', href: 's#S-2', blocking: true, severity: 'High', pill: { label: 'Not met', status: 'bad' } })

@@ -301,7 +301,7 @@ proposal fixes is Changed on purpose.
 | Needs changing | The proposal does it, but loses something |
 | Open question | A team decision is needed before build |
 | Left out on purpose: confirm | Decided, with the decision and its date, but it leaves needs or requirements unmet. The team confirms it still stands |
-| Later | A design exploration or a future release |
+| Future release | Comes after the first release, or later work not yet placed in one |
 | Changed on purpose | Different from today by a decision. No action |
 | Meets | Like today, or better, with proof from the prototype |
 
