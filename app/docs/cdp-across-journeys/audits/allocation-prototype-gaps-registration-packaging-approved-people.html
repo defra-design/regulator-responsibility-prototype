@@ -52,9 +52,7 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
-              <li class="moj-side-navigation__item"><a href="#gaps">Gaps</a></li>
-              <li class="moj-side-navigation__item"><a href="#questions">Decisions needed</a></li>
-              <li class="moj-side-navigation__item"><a href="#scenarios">Scenarios</a></li>
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
             </ol>
           </nav>
         </div>
@@ -69,29 +67,9 @@
             <p class="govuk-body">Allocation on the v4 <a class="govuk-link" href="/v4/registration/index?persona=admin-user">registration</a>, <a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user">packaging data</a> and <a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user">approved people</a> lists, for the admin user and the basic user, after they moved to the certificates tabs on 3 November 2026: Unassigned, Assigned to me, Assigned to team and Completed. Certificates have their own <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc">allocation scenarios and gaps</a>.</p>
             <p class="govuk-body">The allocation panel and Team workload are the future option (<code>?view=future</code>) and are not covered.</p>
             <p class="govuk-body">The gaps found on 3 November 2026 were fixed or settled by team decisions the same day: queried registrations can be bulk assigned, bulk assign checks its counts, only the admin user can allocate, a basic user's search finds only their own cases, and packaging data January to June follows the registration while July to December is assigned on its own.</p>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Scenarios</th>
-                  <th scope="col" class="govuk-table__header">Working in the prototype</th>
-                  <th scope="col" class="govuk-table__header">Gaps</th>
-                  <th scope="col" class="govuk-table__header">High</th>
-                  <th scope="col" class="govuk-table__header">Medium</th>
-                  <th scope="col" class="govuk-table__header">Low</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">62</td>
-                  <td class="govuk-table__cell">62</td>
-                  <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">0</td>
-                </tr>
-              </tbody>
-            </table>
+            <p class="govuk-body">
+              <strong class="status status--good">Met</strong>&nbsp;62
+            </p>
             <h3 class="govuk-heading-m">How the list was made</h3>
             <ol class="govuk-list govuk-list--number">
               <li>Requirements came from the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a> (TL and CW IDs), the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log">CDP re-platform requirements log</a> (REG and PKG IDs), the user needs log, v4's VERSION.md and the team's recorded decisions.</li>
@@ -103,22 +81,8 @@
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
-          <section id="gaps">
-            <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">No gaps.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl">
-
-          <section id="questions">
-            <h2 class="govuk-heading-l">Decisions needed</h2>
-            <p class="govuk-body">No open questions.</p>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl">
-
-          <section id="scenarios">
-            <h2 class="govuk-heading-l">Scenarios</h2>
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
             <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
             <h3 class="govuk-heading-m" id="j-admin-list-tabs">Admin list tabs</h3>
             <p class="govuk-body">14 scenarios, 14 working.</p>
@@ -130,7 +94,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -139,98 +103,98 @@
                   <td class="govuk-table__cell">S001</td>
                   <td class="govuk-table__cell">Admin user opens a list and sees the work split by who holds it</td>
                   <td class="govuk-table__cell">Four tabs in this order: Unassigned, Assigned to me, Assigned to team, Completed, each with its count. The list opens on Unassigned.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S001</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-002">
                   <td class="govuk-table__cell">S002</td>
                   <td class="govuk-table__cell">Unassigned holds active work nobody holds, with Assign and Assign to me</td>
                   <td class="govuk-table__cell">Only Pending (and, on registration, Queried) rows with no holder. Columns end Submission status, with no Assigned to column (3 Nov 2026). Buttons: Assign, Assign to me. No Unassign.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S002</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-003">
                   <td class="govuk-table__cell">S003</td>
                   <td class="govuk-table__cell">Assigned to team holds active work a basic user holds, with Unassign only</td>
                   <td class="govuk-table__cell">Pending or Queried rows held by someone other than the admin user, with the holder named. Unassign is the only button.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S003</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-004">
                   <td class="govuk-table__cell">S004</td>
                   <td class="govuk-table__cell">Assigned to me holds the admin user's own active work</td>
                   <td class="govuk-table__cell">Their own Pending or Queried rows with a Submission status column and no Assigned to column. Unassign only. Decided cases are not here.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=mine">Open example<span class="govuk-visually-hidden"> for S004</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-005">
                   <td class="govuk-table__cell">S005</td>
                   <td class="govuk-table__cell">Completed lists every decided case with whoever decided it, and no allocation controls</td>
                   <td class="govuk-table__cell">Every decided row, tagged with its status, with the decider in Assigned to. No checkboxes or buttons.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S005</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-006">
                   <td class="govuk-table__cell">S006</td>
                   <td class="govuk-table__cell">A case decided in this session shows who decided it</td>
                   <td class="govuk-table__cell">The row moves to Completed with &quot;Rachel Adams&quot; in Assigned to.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S006</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-007">
                   <td class="govuk-table__cell">S007</td>
                   <td class="govuk-table__cell">Every tab has a Submission status column</td>
                   <td class="govuk-table__cell">Submission status is a column on all four tabs, as on certificates.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-008">
                   <td class="govuk-table__cell">S008</td>
                   <td class="govuk-table__cell">Tab count, summary line and rows agree, and a long tab shows 50 a page</td>
                   <td class="govuk-table__cell">The three numbers agree. More than 50 rows paginate.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S008</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-009">
                   <td class="govuk-table__cell">S009</td>
                   <td class="govuk-table__cell">A tab with nothing in it shows its empty text and no table or buttons</td>
                   <td class="govuk-table__cell">&quot;You have no submissions assigned to you.&quot; / &quot;You have no applications assigned to you.&quot; with no table or buttons.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S009</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-010">
                   <td class="govuk-table__cell">S010</td>
                   <td class="govuk-table__cell">An old link to a status tab opens Unassigned</td>
                   <td class="govuk-table__cell">The list opens on Unassigned, not a blank panel.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=pending">Open example<span class="govuk-visually-hidden"> for S010</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-011">
                   <td class="govuk-table__cell">S011</td>
                   <td class="govuk-table__cell">Without JavaScript every tab panel is in the page</td>
                   <td class="govuk-table__cell">All four panels render; three are hidden until chosen.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S011</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-012">
                   <td class="govuk-table__cell">S012</td>
                   <td class="govuk-table__cell">Lists sort by any column and work at phone width</td>
                   <td class="govuk-table__cell">Sortable headers carry aria-sort. No horizontal page scroll; every table sits in a scrollable pane.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S012</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-013">
                   <td class="govuk-table__cell">S013</td>
                   <td class="govuk-table__cell">Download report (CSV) on registration and packaging data is the admin user's only</td>
                   <td class="govuk-table__cell">Admin user: &quot;Download report (CSV)&quot; above the tabs on registration and packaging data. Basic user: none. Approved people has no download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S013</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-014">
                   <td class="govuk-table__cell">S014</td>
                   <td class="govuk-table__cell">The future view still shows the allocation panel</td>
                   <td class="govuk-table__cell">The allocation panel (To assign, Assigned, Team workload) shows above the tabs; the tabs are the same four.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;view=future">Open example<span class="govuk-visually-hidden"> for S014</span></a></td>
                 </tr>
               </tbody>
@@ -247,7 +211,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -256,49 +220,49 @@
                   <td class="govuk-table__cell">S015</td>
                   <td class="govuk-table__cell">A queried registration is still work, held by whoever queried it</td>
                   <td class="govuk-table__cell">It stays in the basic user's To action, tagged Queried. The admin user sees it in Assigned to team under the basic user's name.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S015</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-016">
                   <td class="govuk-table__cell">S016</td>
                   <td class="govuk-table__cell">Registration's Completed holds Granted, Refused and Cancelled with Re-submission status</td>
                   <td class="govuk-table__cell">Granted, Refused, Cancelled and decided re-submissions (Accepted, Rejected) together, tagged, with a Re-submission status column showing whether a refused or cancelled producer has re-submitted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S016</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-017">
                   <td class="govuk-table__cell">S017</td>
                   <td class="govuk-table__cell">Packaging data's Completed holds Accepted and Rejected</td>
                   <td class="govuk-table__cell">Accepted and Rejected rows, tagged, with the decider.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S017</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-018">
                   <td class="govuk-table__cell">S018</td>
                   <td class="govuk-table__cell">Approved people's Completed shows who decided each request</td>
                   <td class="govuk-table__cell">Accepted and Rejected requests with the decider in Assigned to.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S018</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-019">
                   <td class="govuk-table__cell">S019</td>
                   <td class="govuk-table__cell">Approved people's list has its own columns</td>
                   <td class="govuk-table__cell">Organisation, Date submitted, Applications (single or multiple, with types), Application type (New or Change), then Submission status and Assigned to.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user">Open example<span class="govuk-visually-hidden"> for S019</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-020">
                   <td class="govuk-table__cell">S020</td>
                   <td class="govuk-table__cell">A rejected approved person application shows in Completed</td>
                   <td class="govuk-table__cell">A Rejected row, tagged red, with whoever rejected it.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Two delegated people in app/data/submissions.json now have a Rejected application. A snapshot before and after showed only the v3 option 2 approved people counts change (Accepted 532 to 530, Rejected 0 to 2).</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S020</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-021">
                   <td class="govuk-table__cell">S021</td>
                   <td class="govuk-table__cell">Approved people's Unassigned tab has work to assign on arrival</td>
                   <td class="govuk-table__cell">Some pending requests are unassigned, so Assign and Assign to me can be shown.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: apAllocation seeds with seedUnassigned: 5, so five pending requests stay unassigned.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
                 </tr>
               </tbody>
@@ -315,7 +279,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -324,49 +288,49 @@
                   <td class="govuk-table__cell">S022</td>
                   <td class="govuk-table__cell">Admin user assigns selected rows through bulk assign</td>
                   <td class="govuk-table__cell">Assign goes into bulk assign with only the ticked rows in the pool (&quot;3 of 3 left to assign&quot;). Confirm lands on Assigned to team with &quot;3 submissions assigned&quot;.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S022</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-023">
                   <td class="govuk-table__cell">S023</td>
                   <td class="govuk-table__cell">Bulk assign refuses counts it cannot meet</td>
                   <td class="govuk-table__cell">An error on the page for each: more than the selection, nothing assigned, not a whole number. Nothing moves to review.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: The shared layer validates the counts as certificates does, with the same messages, and the settings page shows them in the error summary and on the fields.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S023</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-024">
                   <td class="govuk-table__cell">S024</td>
                   <td class="govuk-table__cell">An unassigned queried registration can be assigned to a basic user</td>
                   <td class="govuk-table__cell">Bulk assign opens with the queried row in the pool, and it can be given to a basic user.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Bulk assign draws from every active status (Pending and Queried), not Pending alone.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S024</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-025">
                   <td class="govuk-table__cell">S025</td>
                   <td class="govuk-table__cell">Admin user abandons bulk assign, then opens it again from the list</td>
                   <td class="govuk-table__cell">The old selection is gone: the pool is the whole unassigned lane.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S025</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-026">
                   <td class="govuk-table__cell">S026</td>
                   <td class="govuk-table__cell">Confirm is pressed twice</td>
                   <td class="govuk-table__cell">No second assignment; back to the list.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S026</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-027">
                   <td class="govuk-table__cell">S027</td>
                   <td class="govuk-table__cell">Assign is not offered on rows somebody holds</td>
                   <td class="govuk-table__cell">No Assign button on the tab. A posted held row is refused: &quot;This submission is already assigned.&quot;</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S027</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-062">
                   <td class="govuk-table__cell">S062</td>
                   <td class="govuk-table__cell">Admin user takes a share of a bulk assign themselves</td>
                   <td class="govuk-table__cell">The admin user is listed last in bulk assign; when every row goes to them, Confirm lands on Assigned to me.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S062</span></a></td>
                 </tr>
               </tbody>
@@ -383,7 +347,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -392,42 +356,42 @@
                   <td class="govuk-table__cell">S028</td>
                   <td class="govuk-table__cell">Admin user takes unassigned rows with Assign to me</td>
                   <td class="govuk-table__cell">&quot;1 submission assigned to you&quot;; the row moves to Assigned to me.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S028</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-029">
                   <td class="govuk-table__cell">S029</td>
                   <td class="govuk-table__cell">Admin user unassigns from Assigned to team and from Assigned to me</td>
                   <td class="govuk-table__cell">&quot;1 submission unassigned&quot;; the row returns to Unassigned. The list stays on the tab the action came from.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S029</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-030">
                   <td class="govuk-table__cell">S030</td>
                   <td class="govuk-table__cell">Assign to me on a row someone else holds</td>
                   <td class="govuk-table__cell">&quot;You must unassign a submission before you can assign it to yourself&quot;; nothing moves.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S030</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-031">
                   <td class="govuk-table__cell">S031</td>
                   <td class="govuk-table__cell">Unassign on a row nobody holds</td>
                   <td class="govuk-table__cell">&quot;This submission is already unassigned&quot;; nothing moves.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S031</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-032">
                   <td class="govuk-table__cell">S032</td>
                   <td class="govuk-table__cell">Assign to me on an unassigned queried registration</td>
                   <td class="govuk-table__cell">It moves to Assigned to me, still tagged Queried.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S032</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-033">
                   <td class="govuk-table__cell">S033</td>
                   <td class="govuk-table__cell">Assign to me with a submission that does not exist</td>
                   <td class="govuk-table__cell">Unknown ids are ignored; with none left, the nothing-selected error shows and no success banner.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Ticked ids are kept only when the section has them, on Assign, Assign to me and Unassign.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S033</span></a></td>
                 </tr>
               </tbody>
@@ -444,7 +408,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -453,35 +417,35 @@
                   <td class="govuk-table__cell">S034</td>
                   <td class="govuk-table__cell">A re-submission stays with whoever holds the producer</td>
                   <td class="govuk-table__cell">The re-submission arrives assigned to the same person, in Assigned to team.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S034</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-035">
                   <td class="govuk-table__cell">S035</td>
                   <td class="govuk-table__cell">H1 packaging data goes with its registration</td>
                   <td class="govuk-table__cell">The producer's January to June (H1) packaging data follows: unassigned with it, then in Assigned to me with it. July to December (H2) stays where it is.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S035</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-036">
                   <td class="govuk-table__cell">S036</td>
                   <td class="govuk-table__cell">A packaging data re-submission stays with whoever holds that half</td>
                   <td class="govuk-table__cell">It arrives assigned to whoever holds the producer's packaging data for that half (H1 with the registration, H2 on its own).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S036</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-037">
                   <td class="govuk-table__cell">S037</td>
                   <td class="govuk-table__cell">A cancelled registration is a record, not held with its producer</td>
                   <td class="govuk-table__cell">It shows its decider and does not move when the producer is assigned or unassigned.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S037</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-059">
                   <td class="govuk-table__cell">S059</td>
                   <td class="govuk-table__cell">Packaging data H2 is assigned on its own; H1 follows the registration</td>
                   <td class="govuk-table__cell">January to June (H1) packaging data moves with the registration. July to December (H2) does not: the admin user assigns it separately. Either can be unassigned and assigned again by hand if it was missed or needs to change.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Team decision: H1 goes with the registration, H2 is assigned on its own. H2 rows are keyed apart from the registration.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S059</span></a></td>
                 </tr>
               </tbody>
@@ -498,7 +462,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -507,49 +471,49 @@
                   <td class="govuk-table__cell">S038</td>
                   <td class="govuk-table__cell">Basic user sees only their own work, To action and Completed</td>
                   <td class="govuk-table__cell">Two tabs: To action (their active work, oldest first) and Completed. No checkboxes, buttons or Assigned to column.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S038</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-039">
                   <td class="govuk-table__cell">S039</td>
                   <td class="govuk-table__cell">Basic user's To action includes their queried registrations</td>
                   <td class="govuk-table__cell">Pending and Queried rows, tagged.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S039</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-040">
                   <td class="govuk-table__cell">S040</td>
                   <td class="govuk-table__cell">Basic user's Completed holds only what they decided</td>
                   <td class="govuk-table__cell">Cases they decided, whoever holds the producer now. Cases someone else decided are not there.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S040</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-041">
                   <td class="govuk-table__cell">S041</td>
                   <td class="govuk-table__cell">The basic user's lists agree with the admin user's</td>
                   <td class="govuk-table__cell">Every case in Sarah's To action is under her name on the admin list, and the reverse.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S041</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-042">
                   <td class="govuk-table__cell">S042</td>
                   <td class="govuk-table__cell">The header names the basic user</td>
                   <td class="govuk-table__cell">&quot;Sarah Sheridan&quot; in the header.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S042</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-060">
                   <td class="govuk-table__cell">S060</td>
                   <td class="govuk-table__cell">Basic user's To action lists same-date cases A to Z</td>
                   <td class="govuk-table__cell">Oldest first; cases on the same date by organisation name, A to Z.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: To action sorts oldest first with its own A to Z tie-break.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S060</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-061">
                   <td class="govuk-table__cell">S061</td>
                   <td class="govuk-table__cell">Basic user's registration Completed shows Re-submission status</td>
                   <td class="govuk-table__cell">The same Re-submission status column as the admin user's Completed.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Team decision, 3 Nov 2026: the column shows on both Completed tabs.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user&amp;tab=completed">Open example<span class="govuk-visually-hidden"> for S061</span></a></td>
                 </tr>
               </tbody>
@@ -566,7 +530,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -575,35 +539,35 @@
                   <td class="govuk-table__cell">S043</td>
                   <td class="govuk-table__cell">Basic user decides their own case</td>
                   <td class="govuk-table__cell">The decision is saved; the case moves to their Completed; the admin user sees it in Completed with the basic user's name.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S043</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-044">
                   <td class="govuk-table__cell">S044</td>
                   <td class="govuk-table__cell">Admin user decides a case a basic user holds</td>
                   <td class="govuk-table__cell">Allowed. The case moves to Completed with &quot;Rachel Adams&quot;.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=team">Open example<span class="govuk-visually-hidden"> for S044</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-045">
                   <td class="govuk-table__cell">S045</td>
                   <td class="govuk-table__cell">Basic user opens and decides a case someone else holds</td>
                   <td class="govuk-table__cell">Allowed and recorded against the basic user; it shows in their Completed.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S045</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-046">
                   <td class="govuk-table__cell">S046</td>
                   <td class="govuk-table__cell">Packaging data decisions return to the list on Completed</td>
                   <td class="govuk-table__cell">Back on the list, on the Completed tab, with the decision banner.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/packaging-data/index?persona=admin-user&amp;producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S046</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-047">
                   <td class="govuk-table__cell">S047</td>
                   <td class="govuk-table__cell">Registration and approved people decisions return to the case</td>
                   <td class="govuk-table__cell">Back on the registration details page or the organisation page, with its banner.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S047</span></a></td>
                 </tr>
               </tbody>
@@ -620,7 +584,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -629,28 +593,28 @@
                   <td class="govuk-table__cell">S048</td>
                   <td class="govuk-table__cell">Admin search shows who holds each result, with no allocation actions</td>
                   <td class="govuk-table__cell">Results carry an Assigned to column and no Assign or Unassign, as on certificates.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;reg-search=Limited">Open example<span class="govuk-visually-hidden"> for S048</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-049">
                   <td class="govuk-table__cell">S049</td>
                   <td class="govuk-table__cell">Basic user search finds only their own cases</td>
                   <td class="govuk-table__cell">Only cases assigned to them or that they decided, as on certificates. On approved people, only the organisations of their own requests.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Team decision, 3 Nov 2026: a basic user's search finds only cases they hold or decided, as on certificates.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user&amp;reg-search=Limited">Open example<span class="govuk-visually-hidden"> for S049</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-050">
                   <td class="govuk-table__cell">S050</td>
                   <td class="govuk-table__cell">Approved people search finds organisations, not requests</td>
                   <td class="govuk-table__cell">A list of organisations, each opening its organisation page; no Assigned to column.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?persona=admin-user&amp;reg-search=Limited">Open example<span class="govuk-visually-hidden"> for S050</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-051">
                   <td class="govuk-table__cell">S051</td>
                   <td class="govuk-table__cell">A search with no results</td>
                   <td class="govuk-table__cell">&quot;0 results for …&quot;, Clear search, and &quot;Check the spelling, or search for part of the organisation name or ID.&quot;</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;reg-search=zzzzqq">Open example<span class="govuk-visually-hidden"> for S051</span></a></td>
                 </tr>
               </tbody>
@@ -667,7 +631,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -676,28 +640,28 @@
                   <td class="govuk-table__cell">S052</td>
                   <td class="govuk-table__cell">A basic user cannot assign work to themselves</td>
                   <td class="govuk-table__cell">Refused: only the admin user allocates.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: Every allocation route sends a basic user back to their own list.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S052</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-053">
                   <td class="govuk-table__cell">S053</td>
                   <td class="govuk-table__cell">Basic user sees no allocation controls</td>
                   <td class="govuk-table__cell">No checkboxes, Assign, Assign to me, Unassign or Assigned to column.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=basic-user">Open example<span class="govuk-visually-hidden"> for S053</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-054">
                   <td class="govuk-table__cell">S054</td>
                   <td class="govuk-table__cell">Only the signed-in regulator's nation</td>
                   <td class="govuk-table__cell">Only producers in England: no Scottish, Welsh or Northern Irish producers in any tab, count or search.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S054</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-055">
                   <td class="govuk-table__cell">S055</td>
                   <td class="govuk-table__cell">v4 allocation is independent of v3</td>
                   <td class="govuk-table__cell">v3's assignments are unchanged (v4 uses a21-* session keys).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S055</span></a></td>
                 </tr>
               </tbody>
@@ -714,7 +678,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -723,21 +687,21 @@
                   <td class="govuk-table__cell">S056</td>
                   <td class="govuk-table__cell">Assign, Assign to me or Unassign with nothing ticked</td>
                   <td class="govuk-table__cell">An error summary (&quot;Select a submission to assign to a basic user&quot;, &quot;… to assign to you&quot;, &quot;… to unassign&quot;) linking to the tab's select-all, and the same message next to the checkboxes.<br><span class="govuk-body-s app-muted">Fixed on 3 November 2026: The three list templates wrap the active tab's table in an error group with the message, as the certificates tabs do.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S056</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-057">
                   <td class="govuk-table__cell">S057</td>
                   <td class="govuk-table__cell">The kit's _unchecked value is the only value posted</td>
                   <td class="govuk-table__cell">Treated as nothing ticked.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer">Open example<span class="govuk-visually-hidden"> for S057</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="VAL-S-058">
                   <td class="govuk-table__cell">S058</td>
                   <td class="govuk-table__cell">Select all ticks every row in the tab</td>
                   <td class="govuk-table__cell">Every row in the tab is ticked, including rows on other pages.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/registration/index?persona=admin-user&amp;producer-type=large-producer&amp;tab=unassigned">Open example<span class="govuk-visually-hidden"> for S058</span></a></td>
                 </tr>
               </tbody>

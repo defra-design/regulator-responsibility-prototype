@@ -112,6 +112,11 @@ shown at `/assessments/<feature>` (model and rules: CLAUDE-AGENTS.md
    sha of `git rev-parse --short HEAD`. Only an assessment run does this;
    a rebuild or wording change never does.
 4. Reload `/assessments/<feature>` and report what it shows.
+
+Every catalogue here sets `"layout": "assessment"` in its `doc` block, so the
+page has the shape of the docs style guide: a count strip, To resolve (high
+gaps), Not blocking (other gaps) and Good to know (the rest, by journey), with
+the shared pills. Keep it on any new catalogue.
 <!-- /repo-only -->
 
 ## Scenarios and gaps: the evidence for Gates 1 to 3

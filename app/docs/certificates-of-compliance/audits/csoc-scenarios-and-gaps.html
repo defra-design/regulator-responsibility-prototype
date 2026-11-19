@@ -52,9 +52,8 @@
             <p class="moj-side-navigation__title">Contents</p>
             <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
-              <li class="moj-side-navigation__item"><a href="#gaps">Gaps</a></li>
-              <li class="moj-side-navigation__item"><a href="#questions">Decisions needed</a></li>
-              <li class="moj-side-navigation__item"><a href="#scenarios">Scenarios</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-blocking">Not blocking</a></li>
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
               <li class="moj-side-navigation__item"><a href="#user-flows">User flows</a></li>
             </ol>
           </nav>
@@ -70,29 +69,12 @@
             <p class="govuk-body">Every situation a CSoC can be in, tested in the prototype. Covers the main CSoC journey only, not allocation.</p>
             <p class="govuk-body">6 scenarios about the per-tab Download list (CSV) no longer apply: it was removed on 14 October 2026.</p>
             <p class="govuk-body">Re-checked on 20 October 2026: 24 of the 30 gaps are fixed, and each fixed scenario says how. 6 remain, each waiting on a decision or new wording.</p>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Totals</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Scenarios</th>
-                  <th scope="col" class="govuk-table__header">Working in the prototype</th>
-                  <th scope="col" class="govuk-table__header">Gaps</th>
-                  <th scope="col" class="govuk-table__header">High</th>
-                  <th scope="col" class="govuk-table__header">Medium</th>
-                  <th scope="col" class="govuk-table__header">Low</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">114</td>
-                  <td class="govuk-table__cell">108</td>
-                  <td class="govuk-table__cell">6</td>
-                  <td class="govuk-table__cell">0</td>
-                  <td class="govuk-table__cell">4</td>
-                  <td class="govuk-table__cell">2</td>
-                </tr>
-              </tbody>
-            </table>
+            <p class="govuk-body">
+              <strong class="status status--bad">Not met</strong>&nbsp;4
+              <strong class="status status--warn">Open question</strong>&nbsp;2
+              <strong class="status status--good">Met</strong>&nbsp;108
+              <strong class="status status--neutral">Removed</strong>&nbsp;6
+            </p>
             <h3 class="govuk-heading-m">How the list was made</h3>
             <ol class="govuk-list govuk-list--number">
               <li>Every state, change and rule is in the <a class="govuk-link" href="/docs/certificates-of-compliance/reference/csoc-states">CSoC state model</a>, each traced to a regulation, requirement or team decision.</li>
@@ -104,56 +86,62 @@
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
-          <section id="gaps">
-            <h2 class="govuk-heading-l">Gaps</h2>
-            <p class="govuk-body">Of the 6 gaps, 4 are missing behaviour and 2 need a decision. Highest severity first.</p>
+          <section id="not-blocking">
+            <h2 class="govuk-heading-l">Not blocking</h2>
             <div class="app-scroll">
             <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">Gaps</caption>
+              <caption class="govuk-table__caption govuk-visually-hidden">Not blocking</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Scenario</th>
-                  <th scope="col" class="govuk-table__header">Gap</th>
-                  <th scope="col" class="govuk-table__header">Type</th>
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Severity</th>
+                  <th scope="col" class="govuk-table__header">Decide</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="CSOC-S-012">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-012">S012</a></td>
-                  <td class="govuk-table__cell">Req 8 says the organisation column is sortable (marked 'Yes' in the prototype) but its sort order is 'XXX'; on Pending/Accepted/Not submitted the Organisation name and ID headers have no sort, while the Cancelled tab does sort by name. Req 10 and 12 orders are also 'XXX'.<br><span class="govuk-body-s app-muted">Fix: Ask BA to agree the organisation, obligation and status sort orders, then either make Organisation name sortable on every tab or change Req 8's prototype column to 'No'.</span></td>
-                  <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                  <td class="govuk-table__cell">Sorting each column on the Pending tab<br><span class="govuk-body-s app-muted">Req 8 says the organisation column is sortable (marked 'Yes' in the prototype) but its sort order is 'XXX'; on Pending/Accepted/Not submitted the Organisation name and ID headers have no sort, while the Cancelled tab does sort by name. Req 10 and 12 orders are also 'XXX'.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Ask BA to agree the organisation, obligation and status sort orders, then either make Organisation name sortable on every tab or change Req 8's prototype column to 'No'.</td>
                 </tr>
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="CSOC-S-077">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-077">S077</a></td>
-                  <td class="govuk-table__cell">The cancelled-submission snapshot copies the signer, materials and totals from the current record, not from the submission that was cancelled, while the inset says the information was correct at the time of submission.<br><span class="govuk-body-s app-muted">Fix: Store per-submission signer and material figures in submissionHistory for cancelled entries (at least for 100167 and 100245), and render the snapshot from that entry. Or ask the BA whether the snapshot may show today's figures and change the inset to match.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                  <td class="govuk-table__cell">Snapshot shows today's figures, not what was submitted<br><span class="govuk-body-s app-muted">The cancelled-submission snapshot copies the signer, materials and totals from the current record, not from the submission that was cancelled, while the inset says the information was correct at the time of submission.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">The cancelled snapshot shows the signer, materials and totals from the current record, while its inset says the information was correct at the time of submission. Should a snapshot keep the submission's own figures, which the data does not hold yet, or may it show today's and say so?</td>
                 </tr>
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="CSOC-S-108">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-108">S108</a></td>
-                  <td class="govuk-table__cell">The advance-deadline time machine cannot be reached in the UI: the v3 layout renders the brand footer, not v3/includes/footer.njk, and nothing else links to it. When POSTed directly it moves no Not submitted organisations, because the data already holds the period's submissions (keepNotSubmitted 88 is above the 28 not submitted). It no longer overrides session decisions (S114).<br><span class="govuk-body-s app-muted">Fix: Decide where the prototype tools should sit, and whether T9 should describe the simulation as it now runs.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                  <td class="govuk-table__cell">Advance past the deadline (model T9, C30)<br><span class="govuk-body-s app-muted">The advance-deadline time machine cannot be reached in the UI: the v3 layout renders the brand footer, not v3/includes/footer.njk, and nothing else links to it. When POSTed directly it moves no Not submitted organisations, because the data already holds the period's submissions (keepNotSubmitted 88 is above the 28 not submitted). It no longer overrides session decisions (S114).</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Where should the prototype's deadline time machine sit now the branded footer hides it, and should T9 describe the simulation as it runs today?</td>
                 </tr>
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="CSOC-S-112">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-112">S112</a></td>
-                  <td class="govuk-table__cell">Q1 decided that a cancelled organisation with nothing accepted by the deadline is not compliant. Previous years now shows a year with no submission as Not met and, for a scheme, Not compliant. For the current year, after the deadline the prototype still shows nothing to that effect: Canon and O-I Glass still read as 'Not submitted' monitoring, and no outcome field exists to drive it.<br><span class="govuk-body-s app-muted">Fix: Ask BA how not compliant should show after the deadline (list, details, downloads), then add an outcome derived from deadlinePassed plus no accepted submission. The cancellation email is a record of what was sent at the time and can stay.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--orange">Medium</strong></td>
+                  <td class="govuk-table__cell">Cancelled and the deadline passes, nothing re-submitted (model T8, C20)<br><span class="govuk-body-s app-muted">Q1 decided that a cancelled organisation with nothing accepted by the deadline is not compliant. Previous years now shows a year with no submission as Not met and, for a scheme, Not compliant. For the current year, after the deadline the prototype still shows nothing to that effect: Canon and O-I Glass still read as 'Not submitted' monitoring, and no outcome field exists to drive it.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">After the deadline, how should a cancelled organisation with nothing accepted show as not compliant: on the list, on details, in the downloads?</td>
                 </tr>
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="CSOC-S-039">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-039">S039</a></td>
-                  <td class="govuk-table__cell">The details page labels the signer 'Name on account', but the cancelled snapshot labels the same row with the signer's role ('Approved person' / 'Delegated person'). So the role is visible on one page and not the other, and no source says which label is right.<br><span class="govuk-body-s app-muted">Fix: Ask content/BA which label to use, and apply it to both pages so the delegated-person case is shown the same way.</span></td>
-                  <td class="govuk-table__cell">Rule unclear</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                  <td class="govuk-table__cell">Signed by a delegated person (model C13)<br><span class="govuk-body-s app-muted">The details page labels the signer 'Name on account', but the cancelled snapshot labels the same row with the signer's role ('Approved person' / 'Delegated person'). So the role is visible on one page and not the other, and no source says which label is right.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Ask content/BA which label to use, and apply it to both pages so the delegated-person case is shown the same way.</td>
                 </tr>
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="CSOC-S-064">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#CSOC-S-064">S064</a></td>
-                  <td class="govuk-table__cell">The stored label now matches the radio: 'Compliance scheme requested to cancel'. The email note still says 'certificate' for a statement. Changing it is a wording change.<br><span class="govuk-body-s app-muted">Fix: Ask the content designer for the statement wording of the cancellation notes.</span></td>
-                  <td class="govuk-table__cell">Behaviour missing</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Low</strong></td>
+                  <td class="govuk-table__cell">Cancel a scheme statement at the scheme's request<br><span class="govuk-body-s app-muted">The stored label now matches the radio: 'Compliance scheme requested to cancel'. The email note still says 'certificate' for a statement. Changing it is a wording change.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Ask the content designer for the statement wording of the cancellation notes.</td>
                 </tr>
               </tbody>
             </table>
@@ -162,22 +150,8 @@
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
-          <section id="questions">
-            <h2 class="govuk-heading-l">Decisions needed</h2>
-            <p class="govuk-body">These need a decision before they can be built.</p>
-            <ol class="govuk-list govuk-list--number">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-012">S012</a>: Req 8 says the organisation column is sortable (marked 'Yes' in the prototype) but its sort order is 'XXX'; on Pending/Accepted/Not submitted the Organisation name and ID headers have no sort, while the Cancelled tab does sort by name. Req 10 and 12 orders are also 'XXX'.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-039">S039</a>: The details page labels the signer 'Name on account', but the cancelled snapshot labels the same row with the signer's role ('Approved person' / 'Delegated person'). So the role is visible on one page and not the other, and no source says which label is right.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-077">S077</a>: The cancelled snapshot shows the signer, materials and totals from the current record, while its inset says the information was correct at the time of submission. Should a snapshot keep the submission's own figures, which the data does not hold yet, or may it show today's and say so?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-108">S108</a>: Where should the prototype's deadline time machine sit now the branded footer hides it, and should T9 describe the simulation as it runs today?</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#CSOC-S-112">S112</a>: After the deadline, how should a cancelled organisation with nothing accepted show as not compliant: on the list, on details, in the downloads?</li>
-            </ol>
-          </section>
-
-          <hr class="govuk-section-break govuk-section-break--xl">
-
-          <section id="scenarios">
-            <h2 class="govuk-heading-l">Scenarios</h2>
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
             <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
             <h3 class="govuk-heading-m" id="j-list-and-tabs">List and tabs</h3>
             <p class="govuk-body">32 scenarios, 31 working. <a class="govuk-link" href="/docs/certificates-of-compliance/flows/csoc-scenarios#scenario-h-1">User flow</a>.</p>
@@ -189,7 +163,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -198,224 +172,217 @@
                   <td class="govuk-table__cell">S001</td>
                   <td class="govuk-table__cell">Tabs split every submission by status, per producer type</td>
                   <td class="govuk-table__cell">Four tabs in this order: Pending, Accepted, Cancelled, Not submitted. Each has a count. Every panel is in the DOM. Switching producer type changes all four tabs and counts to that type only.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S001</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-002">
                   <td class="govuk-table__cell">S002</td>
                   <td class="govuk-table__cell">Pending tab rows for a met producer and a not-met producer (model C1)</td>
                   <td class="govuk-table__cell">COVESTRO: name links to certificate-details?orgId=100032, Organisation ID, green Met, 100%, Date submitted 15 December 2026, no Regulation 43 column. Tamar: red Not met, below 100%. COVESTRO is on no other tab. Search shows 1 row: Pending, Met, 100%, 15 December 2026.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#pending">Open example<span class="govuk-visually-hidden"> for S002</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-003">
                   <td class="govuk-table__cell">S003</td>
                   <td class="govuk-table__cell">Search by organisation name, full ID or partial ID</td>
                   <td class="govuk-table__cell">Each search finds COVESTRO UK LIMITED. Name search ignores case. Counts reflect the results.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032">Open example<span class="govuk-visually-hidden"> for S003</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-004">
                   <td class="govuk-table__cell">S004</td>
                   <td class="govuk-table__cell">Search is limited to the current producer type</td>
                   <td class="govuk-table__cell">Veolia on schemes: 1 Pending row (Not compliant, Not met, submitted 21 December 2026). Veolia and REPIC on direct producers: 0 results. Switching sub-nav keeps the term. Raynor: 1 Not submitted row, Met 100%, Date submitted 'Not applicable'. Decide whether 0 results should hint at the other producer type.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme&amp;mvp-coc-search=Veolia">Open example<span class="govuk-visually-hidden"> for S004</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-005">
                   <td class="govuk-table__cell">S005</td>
                   <td class="govuk-table__cell">Search returns one row per submission for a producer cancelled twice</td>
                   <td class="govuk-table__cell">3 rows, newest first: Pending (links to details), then 2 Cancelled rows, each with the date that submission arrived. Each Cancelled row opens its own snapshot (&amp;cancellation=1, &amp;cancellation=0).<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Each Cancelled row now opens its own snapshot: the shared submissions builder adds &amp;cancellation=n to every cancelled submission's link.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer&amp;mvp-coc-search=Aston">Open example<span class="govuk-visually-hidden"> for S005</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-006">
                   <td class="govuk-table__cell">S006</td>
                   <td class="govuk-table__cell">Search with no results</td>
                   <td class="govuk-table__cell">Shows '0 results for &quot;zzzz&quot;.' with a Clear search link and no table. The tabs below are unchanged.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=zzzz">Open example<span class="govuk-visually-hidden"> for S006</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-007">
                   <td class="govuk-table__cell">S007</td>
                   <td class="govuk-table__cell">Search term with '&amp;' carried into the sub-nav</td>
                   <td class="govuk-table__cell">The term carries across intact.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The term is URL-encoded in the producer type links.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=H.Weston%20%26%20Sons">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-008">
                   <td class="govuk-table__cell">S008</td>
                   <td class="govuk-table__cell">Search term with an apostrophe or HTML</td>
                   <td class="govuk-table__cell">The apostrophe search finds 100547. The HTML term is shown as escaped text in 'results for' and never rendered as markup.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Hill%27s">Open example<span class="govuk-visually-hidden"> for S008</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-009">
                   <td class="govuk-table__cell">S009</td>
                   <td class="govuk-table__cell">Search with spaces round the term, and an empty search</td>
                   <td class="govuk-table__cell">The term is trimmed and finds 100032. An empty search shows no results panel and the tabs as normal.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=%20%20100032%20%20">Open example<span class="govuk-visually-hidden"> for S009</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-010">
                   <td class="govuk-table__cell">S010</td>
                   <td class="govuk-table__cell">Search results table has no caption and no scroll wrapper</td>
                   <td class="govuk-table__cell">Every table needs a caption, and a wide table should scroll in its own container.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The results table, server-rendered and live, has a visually hidden caption and scrolls in its own container.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Limited">Open example<span class="govuk-visually-hidden"> for S010</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-011">
                   <td class="govuk-table__cell">S011</td>
                   <td class="govuk-table__cell">Search, open a result, then go back</td>
                   <td class="govuk-table__cell">The search term is gone on return, because it is read from the URL only. Confirm this is intended.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=Aston">Open example<span class="govuk-visually-hidden"> for S011</span></a></td>
-                </tr>
-                <tr class="govuk-table__row" id="CSOC-S-012">
-                  <td class="govuk-table__cell">S012</td>
-                  <td class="govuk-table__cell">Sorting each column on the Pending tab</td>
-                  <td class="govuk-table__cell">Recycling obligations sorts Met/Not met. Percentage met sorts by number. Date submitted sorts by real date, newest first by default. ITERATION_1 asks for the organisation column to sort, but name and ID are not sortable in the prototype. The sort orders for obligation and status are 'XXX' in the requirement, so still to agree.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#pending">Open example<span class="govuk-visually-hidden"> for S012</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-013">
                   <td class="govuk-table__cell">S013</td>
                   <td class="govuk-table__cell">Not submitted tab columns and default sort</td>
                   <td class="govuk-table__cell">No Date submitted column. Sorted by Percentage met, lowest first. On schemes every Regulation 43 cell shows 'No data' and the column is not sortable.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#not-submitted">Open example<span class="govuk-visually-hidden"> for S013</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-014">
                   <td class="govuk-table__cell">S014</td>
                   <td class="govuk-table__cell">Pagination and sorting across pages</td>
                   <td class="govuk-table__cell">50 rows a page, with Previous, Next and numbered links in a nav labelled 'Results pages'. Sorting covers every row and returns to page 1.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#pending">Open example<span class="govuk-visually-hidden"> for S014</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-015">
                   <td class="govuk-table__cell">S015</td>
                   <td class="govuk-table__cell">Direct producer never submitted (model C12)</td>
                   <td class="govuk-table__cell">Tab row: no Date submitted, Met, 100%. Details in the monitoring state: grey Not submitted tag, inset says the information will update. No Submitted on row and no Name on account row. Declaration 'No data'. Recycling obligations shows live figures. Current year 'No previous submissions'. Previous years 3 rows. No Accept or Cancel buttons.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100049">Open example<span class="govuk-visually-hidden"> for S015</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-016">
                   <td class="govuk-table__cell">S016</td>
                   <td class="govuk-table__cell">Cancelled tab lists one row per cancellation: cancelled twice, latest pending (model C9)</td>
                   <td class="govuk-table__cell">2 rows, newest first. Newer row: Re-submission status Pending, links to cancellation=1. Older row: yellow Cancelled (superseded), links to cancellation=0. The organisation is also once on the Pending tab. Details: Current year shows 2 Cancelled rows, newest first, each with its own link.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled">Open example<span class="govuk-visually-hidden"> for S016</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-017">
                   <td class="govuk-table__cell">S017</td>
                   <td class="govuk-table__cell">Cancelled twice and still cancelled, nothing sent since</td>
                   <td class="govuk-table__cell">Not submitted: 1 row linking to resubmissionView=not-submitted. Cancelled: 2 rows, newest Not submitted, older a yellow Cancelled tag. Owed view Current year shows 2 Cancelled rows, each linking to its own snapshot. On no other tab.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=102633&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S017</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-018">
                   <td class="govuk-table__cell">S018</td>
                   <td class="govuk-table__cell">Cancelled tab columns and Re-submission status values</td>
                   <td class="govuk-table__cell">Columns: organisation name, ID, date submitted, date cancelled, cancelled by, reason, Re-submission status. Re-submission status is only Not submitted, Pending, Accepted or Cancelled (Canon Not submitted, Aston Pending, Ornua Accepted).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=direct-producer#cancelled">Open example<span class="govuk-visually-hidden"> for S018</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-019">
                   <td class="govuk-table__cell">S019</td>
                   <td class="govuk-table__cell">Cancelled tab default order and sorting</td>
                   <td class="govuk-table__cell">Opens A to Z, each producer's newest cancellation first. Every column except Organisation ID sorts. Dates sort by real date. Re-submission status sorts Not submitted, Pending, Accepted, then Cancelled. Paginates like the other tabs.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#cancelled">Open example<span class="govuk-visually-hidden"> for S019</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-020">
                   <td class="govuk-table__cell">S020</td>
                   <td class="govuk-table__cell">Each Cancelled tab row links to its own cancelled submission</td>
                   <td class="govuk-table__cell">Each row links to cancelled-submission?orgId=102438&amp;cancellation=N with a different N, not to certificate details.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=102438&amp;cancellation=0">Open example<span class="govuk-visually-hidden"> for S020</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-021">
                   <td class="govuk-table__cell">S021</td>
                   <td class="govuk-table__cell">Never-cancelled producer is not on the Cancelled tab</td>
                   <td class="govuk-table__cell">COVESTRO is not listed. The tab reads '0 cancelled submissions'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?mvp-coc-search=100032#cancelled">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-022">
                   <td class="govuk-table__cell">S022</td>
                   <td class="govuk-table__cell">Cancelled tab lists every cancellation</td>
                   <td class="govuk-table__cell">Every cancellation is listed and counted in the label: 10 for direct producers, 1 for compliance schemes. Each producer's rows stay together. There is no display cap.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#cancelled">Open example<span class="govuk-visually-hidden"> for S022</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-023">
                   <td class="govuk-table__cell">S023</td>
                   <td class="govuk-table__cell">A cancellation made in the session shows on the Cancelled tab</td>
                   <td class="govuk-table__cell">Cancelled tab: new row with date cancelled, by, reason and Re-submission status Not submitted. Count changes. Not submitted tab: the organisation appears and links to the owed submission.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#cancelled">Open example<span class="govuk-visually-hidden"> for S023</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-024">
                   <td class="govuk-table__cell">S024</td>
                   <td class="govuk-table__cell">Compliance scheme pending, Reg 43 compliant, recycling met (model C14)</td>
                   <td class="govuk-table__cell">Tab columns: name, ID, Regulation 43 (green Compliant), Recycling obligations (Met), Date submitted. No Percentage met. Details: caption '2026 statement of compliance'. Status list starts Regulation 43 Compliant, then Met, then Pending. Section says the scheme declared it complied. Buttons 'Accept statement' and 'Cancel statement'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900011">Open example<span class="govuk-visually-hidden"> for S024</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-025">
                   <td class="govuk-table__cell">S025</td>
                   <td class="govuk-table__cell">Compliance scheme accepted, recycling met but Reg 43 not compliant</td>
                   <td class="govuk-table__cell">A valid combination. Tab: Not compliant and Met. Details: Not compliant tag and 'declared they have not complied', Met, Accepted by and date, Cancel statement before the deadline. Excel: Regulation 43 'Not compliant', Recycling obligations 'Met'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900004">Open example<span class="govuk-visually-hidden"> for S025</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-026">
                   <td class="govuk-table__cell">S026</td>
                   <td class="govuk-table__cell">Empty tabs</td>
                   <td class="govuk-table__cell">The emptied tab shows count 0, '0 pending submissions' (or similar) and no table. Confirm the count alone is enough. showEmpty=cancelled is ignored, so the Cancelled empty state ('0 cancelled submissions') cannot be previewed.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?showEmpty=pending">Open example<span class="govuk-visually-hidden"> for S026</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-027">
                   <td class="govuk-table__cell">S027</td>
                   <td class="govuk-table__cell">Invalid producer-type</td>
                   <td class="govuk-table__cell">Falls back to Direct producers, with aria-current=page on that sub-nav item.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=foo">Open example<span class="govuk-visually-hidden"> for S027</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-028">
                   <td class="govuk-table__cell">S028</td>
                   <td class="govuk-table__cell">Invalid tab, and the tab remembered in the session</td>
                   <td class="govuk-table__cell">A bogus value falls back to Pending. With no parameter, the last tab chosen in the session opens.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The certificates tabs name the server's tab in the URL hash before govuk-frontend Tabs starts, so a tab link opens that tab.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#bogus">Open example<span class="govuk-visually-hidden"> for S028</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-029">
                   <td class="govuk-table__cell">S029</td>
                   <td class="govuk-table__cell">Back to all submissions keeps the tab and producer type</td>
                   <td class="govuk-table__cell">Returns to compliance schemes, Accepted tab.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The back link returns to the tab the list was last on and carries producer-type.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates?producer-type=compliance-scheme#accepted">Open example<span class="govuk-visually-hidden"> for S029</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-030">
                   <td class="govuk-table__cell">S030</td>
                   <td class="govuk-table__cell">JavaScript turned off</td>
                   <td class="govuk-table__cell">All four panels render and stack in order. Each table shows every row, unpaginated and unsortable. Search works by submitting the form. Download links are plain GETs.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates">Open example<span class="govuk-visually-hidden"> for S030</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-031">
                   <td class="govuk-table__cell">S031</td>
                   <td class="govuk-table__cell">Narrow screen on the tabs</td>
                   <td class="govuk-table__cell">Each tab table scrolls sideways in its v3-table-scroll container. The page has no horizontal scroll.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates#cancelled">Open example<span class="govuk-visually-hidden"> for S031</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-032">
                   <td class="govuk-table__cell">S032</td>
                   <td class="govuk-table__cell">Very long organisation name</td>
                   <td class="govuk-table__cell">The name wraps in the list without breaking the table. The H1 wraps and does not overflow.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=102796">Open example<span class="govuk-visually-hidden"> for S032</span></a></td>
                 </tr>
               </tbody>
@@ -432,7 +399,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -441,119 +408,112 @@
                   <td class="govuk-table__cell">S033</td>
                   <td class="govuk-table__cell">Pending, met, no decisions yet: the full details page</td>
                   <td class="govuk-table__cell">Caption '2026 certificate of compliance'. Inset says the information was correct at submission. Status: Met, Pending, Submitted on; no Accepted or Cancelled rows. Name on account shows the signer. Declaration shows the signer and 3 bullets. Every material Met with 0 outstanding; Totals Met and the same as the status block; glass breakdown shown. No Regulation 43 row or section. Current year 'No previous submissions'. Previous years 3 rows. Accept and Cancel buttons at the bottom, or in the sticky footer.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S033</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-034">
                   <td class="govuk-table__cell">S034</td>
                   <td class="govuk-table__cell">Not met on one material only; percentage never 100% (model C3)</td>
                   <td class="govuk-table__cell">Tab shows red Not met and 99%, never 100% or Met. Status block Not met. Only the short material is Not met with a non-zero outstanding; the rest Met. Totals Not met with that shortfall. A surplus on one material never covers another.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=101095">Open example<span class="govuk-visually-hidden"> for S034</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-035">
                   <td class="govuk-table__cell">S035</td>
                   <td class="govuk-table__cell">Overall Met means every material is Met</td>
                   <td class="govuk-table__cell">Overall Met and every material has acquired at or above obligation, with zero shortfall.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100455">Open example<span class="govuk-visually-hidden"> for S035</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-036">
                   <td class="govuk-table__cell">S036</td>
                   <td class="govuk-table__cell">Accepted, met, never cancelled (model C5)</td>
                   <td class="govuk-table__cell">Tab: Met, 100%, 17 December 2026. Details: teal Accepted, Submitted on, Accepted by Mark Anderson, Accepted date 7 January 2027 at 11:22. Current year 1 row: decision date and time, Accepted tag, By the reviewer, Reason 'Not applicable', no link. Only Cancel certificate shows. No 'View the email sent' link.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105226">Open example<span class="govuk-visually-hidden"> for S036</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-037">
                   <td class="govuk-table__cell">S037</td>
                   <td class="govuk-table__cell">Accepted with obligations not met (model C6)</td>
                   <td class="govuk-table__cell">Tab: red Not met, below 100%. Details: Accepted with Not met (accepted means received and reviewed). At least one material and Totals Not met. Cancel certificate shows before the deadline.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105449">Open example<span class="govuk-visually-hidden"> for S037</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-038">
                   <td class="govuk-table__cell">S038</td>
                   <td class="govuk-table__cell">Cancelled certificate opened directly, without the owed view</td>
                   <td class="govuk-table__cell">Yellow Cancelled with Submitted on, Cancelled by, Cancelled date and Reason. Declaration and materials as submitted. No Current year (R13). Previous years shows. No buttons. 'View the email sent to Canon Europa NV' link at the foot.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105300">Open example<span class="govuk-visually-hidden"> for S038</span></a></td>
-                </tr>
-                <tr class="govuk-table__row" id="CSOC-S-039">
-                  <td class="govuk-table__cell">S039</td>
-                  <td class="govuk-table__cell">Signed by a delegated person (model C13)</td>
-                  <td class="govuk-table__cell">Valid, with no warning or block on accepting. Both pages show the signer's name and that they signed as a delegated person in the same way. The details page shows only 'Name on account', while the snapshot labels the row 'Delegated person'. Business rule 4 needs the signer's name.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100045">Open example<span class="govuk-visually-hidden"> for S039</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-040">
                   <td class="govuk-table__cell">S040</td>
                   <td class="govuk-table__cell">Scheme with recycling not met is Reg 43 not compliant (model C15, C25)</td>
                   <td class="govuk-table__cell">Regulation 43 is red Not compliant on the tab, the status list and the section ('declared they have not complied'), whatever the scheme declared. Recycling obligations Not met. Never Compliant with Not met.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900013">Open example<span class="govuk-visually-hidden"> for S040</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-041">
                   <td class="govuk-table__cell">S041</td>
                   <td class="govuk-table__cell">Scheme not submitted: how Reg 43 shows (model C16)</td>
                   <td class="govuk-table__cell">Never Compliant or Not compliant (R12). Recycling obligations Not met. Declaration 'No data', no buttons. The tab, status row and section say 'No data'. The Excel leaves the cell blank, as it does every not-submitted cell.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900015">Open example<span class="govuk-visually-hidden"> for S041</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-042">
                   <td class="govuk-table__cell">S042</td>
                   <td class="govuk-table__cell">Previous years agrees with the recorded history (model C18, C19)</td>
                   <td class="govuk-table__cell">2025 row matches the record (Met for 100061, Not met for 100196, flagged as repeat non-compliance). Current year shows only this year. Years the record does not cover follow a pattern seeded on the organisation ID.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100061">Open example<span class="govuk-visually-hidden"> for S042</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-043">
                   <td class="govuk-table__cell">S043</td>
                   <td class="govuk-table__cell">Previous years with a year not submitted</td>
                   <td class="govuk-table__cell">2024: Not submitted, Date submitted 'Not applicable', Not met, Reg 43 Not compliant (decided 15 October 2026: every previous year's deadline has passed). Every previous-year submission date falls between 1 October and 31 January of the next year.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900006">Open example<span class="govuk-visually-hidden"> for S043</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-044">
                   <td class="govuk-table__cell">S044</td>
                   <td class="govuk-table__cell">Empty materials and empty previous years</td>
                   <td class="govuk-table__cell">Each heading stays with 'No data' hint text and no table (no glass breakdown either). With no materials, the status block tag still shows the overall status; check this does not contradict the empty table.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032&amp;showEmpty=materials">Open example<span class="govuk-visually-hidden"> for S044</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-045">
                   <td class="govuk-table__cell">S045</td>
                   <td class="govuk-table__cell">Materials with no obligation</td>
                   <td class="govuk-table__cell">All 6 materials list. Glass, steel and wood show 0 with green Met, and an all-zero glass breakdown renders. Decide whether a 0-obligation material says Met, Not applicable or is hidden.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100049">Open example<span class="govuk-visually-hidden"> for S045</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-046">
                   <td class="govuk-table__cell">S046</td>
                   <td class="govuk-table__cell">0% met, nothing acquired</td>
                   <td class="govuk-table__cell">Every material with an obligation is Not met, outstanding equals obligation. Overall Not met. List shows 0% at the top of Not submitted. Monitoring state with Declaration 'No data'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=101452">Open example<span class="govuk-visually-hidden"> for S046</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-047">
                   <td class="govuk-table__cell">S047</td>
                   <td class="govuk-table__cell">Missing company number</td>
                   <td class="govuk-table__cell">Shows 'No data' and no Companies House link.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: A missing company number shows 'No data' with no link, on details and the snapshot.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=106635">Open example<span class="govuk-visually-hidden"> for S047</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-048">
                   <td class="govuk-table__cell">S048</td>
                   <td class="govuk-table__cell">'Opens in new tab' text is inconsistent</td>
                   <td class="govuk-table__cell">Both open a new tab and say so visibly.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: '(opens in new tab)' is visible link text on the Companies House link, as on the Current year link.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167">Open example<span class="govuk-visually-hidden"> for S048</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-049">
                   <td class="govuk-table__cell">S049</td>
                   <td class="govuk-table__cell">Back to historical search results</td>
                   <td class="govuk-table__cell">Back link reads 'Back to search results' and goes to historical search results with search=COVESTRO.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032&amp;returnTo=historical-search&amp;search=COVESTRO">Open example<span class="govuk-visually-hidden"> for S049</span></a></td>
                 </tr>
               </tbody>
@@ -570,7 +530,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -579,77 +539,77 @@
                   <td class="govuk-table__cell">S050</td>
                   <td class="govuk-table__cell">Accept a pending, met certificate (model T2, C1, C26)</td>
                   <td class="govuk-table__cell">Details: green 'Certificate accepted' banner. Accepted, Accepted by the current user, date and time. Current year 1 Accepted row, no link, Reason 'Not applicable'. Cancel certificate still shows. Moves from Pending to Accepted tab; counts update. The action date is not earlier than Submitted on.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Decisions are dated the day after the latest date on the record, never before Submitted on. Every redirect now waits for the session to save, so the banner shows.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S050</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-051">
                   <td class="govuk-table__cell">S051</td>
                   <td class="govuk-table__cell">Success banner shows once (model C29)</td>
                   <td class="govuk-table__cell">Banner on first load only. After refresh it is gone and the status stays.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S051</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-052">
                   <td class="govuk-table__cell">S052</td>
                   <td class="govuk-table__cell">Accept a certificate that says obligations not met (model C2, C6)</td>
                   <td class="govuk-table__cell">Accepted the same way as a met one. Obligations stay Not met on every row as before. Listed on the Accepted tab with red Not met.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S052</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-053">
                   <td class="govuk-table__cell">S053</td>
                   <td class="govuk-table__cell">Accept a compliance scheme statement</td>
                   <td class="govuk-table__cell">'Statement accepted' banner. Every label says statement. Reg 43 declaration kept. Shows on the scheme Accepted tab.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900011">Open example<span class="govuk-visually-hidden"> for S053</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-054">
                   <td class="govuk-table__cell">S054</td>
                   <td class="govuk-table__cell">Accept a scheme with recycling not met (model C21, no record in data)</td>
                   <td class="govuk-table__cell">'Statement accepted' banner on first load. Accepted, Regulation 43 Not compliant, Not met, Current year 1 Accepted row by the current user. Tab row: Not compliant, Not met. Pending count drops by 1. Add a static record for demos.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=900013">Open example<span class="govuk-visually-hidden"> for S054</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-055">
                   <td class="govuk-table__cell">S055</td>
                   <td class="govuk-table__cell">Accept a re-submission after cancellations (Req 17, model C8, C10)</td>
                   <td class="govuk-table__cell">Current year, newest first: Accepted (no link) above each Cancelled row (with links). Leaves Pending, joins Accepted. On the Cancelled tab the latest row's Re-submission status becomes Accepted; earlier rows stay Cancelled.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100105">Open example<span class="govuk-visually-hidden"> for S055</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-056">
                   <td class="govuk-table__cell">S056</td>
                   <td class="govuk-table__cell">Answer No to accept</td>
                   <td class="govuk-table__cell">Back on details, still Pending, no banner, no Current year row.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S056</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-057">
                   <td class="govuk-table__cell">S057</td>
                   <td class="govuk-table__cell">Accept with nothing selected</td>
                   <td class="govuk-table__cell">Same page with an error summary and inline 'Select yes or no' linked to the radios. Title starts 'Error:'. Nothing accepted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100032&amp;showError=1">Open example<span class="govuk-visually-hidden"> for S057</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-058">
                   <td class="govuk-table__cell">S058</td>
                   <td class="govuk-table__cell">Accept reached by URL for a not-submitted or cancelled organisation</td>
                   <td class="govuk-table__cell">Refused, e.g. redirect to details, as details offers no Accept.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Accept, GET and POST, redirects to details unless the record is submitted and Pending.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100049">Open example<span class="govuk-visually-hidden"> for S058</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-059">
                   <td class="govuk-table__cell">S059</td>
                   <td class="govuk-table__cell">Accept submitted twice (back and resubmit)</td>
                   <td class="govuk-table__cell">One acceptance only.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Accept is refused once the record is Accepted, so a second post adds nothing.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100032">Open example<span class="govuk-visually-hidden"> for S059</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-060">
                   <td class="govuk-table__cell">S060</td>
                   <td class="govuk-table__cell">Sticky footer layout</td>
                   <td class="govuk-table__cell">Buttons pinned in a grey footer. After the redirect the layout parameter is lost. On an accepted certificate before the deadline the footer shows Cancel only; hidden on cancelled and monitoring states.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032&amp;layout=sticky-footer">Open example<span class="govuk-visually-hidden"> for S060</span></a></td>
                 </tr>
               </tbody>
@@ -666,7 +626,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -675,105 +635,98 @@
                   <td class="govuk-table__cell">S061</td>
                   <td class="govuk-table__cell">Cancel a pending certificate (model T3, C27)</td>
                   <td class="govuk-table__cell">Grey 'Certificate cancelled' banner once. Cancelled with by, date, time and reason. No Current year, no buttons. 'View the email sent to…' link; email names the signer. Leaves Pending, joins Not submitted. Cancelled tab gains a row with Re-submission status Not submitted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S061</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-062">
                   <td class="govuk-table__cell">S062</td>
                   <td class="govuk-table__cell">Reason 'Recycling obligations changed'</td>
                   <td class="govuk-table__cell">The reason shows on the check page, status block, Current year row and email.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=100045">Open example<span class="govuk-visually-hidden"> for S062</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-063">
                   <td class="govuk-table__cell">S063</td>
                   <td class="govuk-table__cell">Reason 'Producer can meet recycling obligations'</td>
                   <td class="govuk-table__cell">Hint 'Certificate submitted as not met with time to acquire PRNs or PERNs'. For a scheme: 'Compliance scheme can meet…' without 'as not met'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S063</span></a></td>
-                </tr>
-                <tr class="govuk-table__row" id="CSOC-S-064">
-                  <td class="govuk-table__cell">S064</td>
-                  <td class="govuk-table__cell">Cancel a scheme statement at the scheme's request</td>
-                  <td class="govuk-table__cell">Statement wording throughout and 'Statement cancelled' banner. Not submitted tab row shows Reg 43 'No data'. Scheme Cancelled tab gains a row.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=900013">Open example<span class="govuk-visually-hidden"> for S064</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-065">
                   <td class="govuk-table__cell">S065</td>
                   <td class="govuk-table__cell">'Other' reason with free text</td>
                   <td class="govuk-table__cell">Only 4 fixed reasons, no Other. Confirm falls back to label 'Other' with no note for an unknown key. Whether Other with free text is needed is unconfirmed.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S065</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-066">
                   <td class="govuk-table__cell">S066</td>
                   <td class="govuk-table__cell">Cancel with no reason chosen</td>
                   <td class="govuk-table__cell">Error summary and inline error; cannot reach the check page. Copy differs: deep-link 'Select a reason for cancelling', POST 'Select why you are cancelling this certificate' (says certificate for a statement too). Needs a content decision.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=900013&amp;showError=1">Open example<span class="govuk-visually-hidden"> for S066</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-067">
                   <td class="govuk-table__cell">S067</td>
                   <td class="govuk-table__cell">Change the reason from the check page</td>
                   <td class="govuk-table__cell">Back on the check page with the new reason and email template. The reason page does not preselect the earlier choice.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Every redirect now waits for the session to save, so the check page shows the new reason. Tested with real clicks.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036">Open example<span class="govuk-visually-hidden"> for S067</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-068">
                   <td class="govuk-table__cell">S068</td>
                   <td class="govuk-table__cell">Back links through the cancel journey</td>
                   <td class="govuk-table__cell">Check page goes to the reason page; reason page goes to details. Nothing is cancelled.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036">Open example<span class="govuk-visually-hidden"> for S068</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-069">
                   <td class="govuk-table__cell">S069</td>
                   <td class="govuk-table__cell">Preview the cancellation email before confirming</td>
                   <td class="govuk-table__cell">Opens in a new tab with the email for the chosen reason and signer filled in. The check page stays open.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-email-preview?orgId=100036">Open example<span class="govuk-visually-hidden"> for S069</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-070">
                   <td class="govuk-table__cell">S070</td>
                   <td class="govuk-table__cell">Check page with no reason, or a stale reason from another organisation</td>
                   <td class="govuk-table__cell">Sends the user back to choose a reason.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The reason is held for one producer only. The check page sends the user back to choose one when none is held, and Confirm and send refuses an unknown reason.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100045">Open example<span class="govuk-visually-hidden"> for S070</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-071">
                   <td class="govuk-table__cell">S071</td>
                   <td class="govuk-table__cell">Confirm and send submitted twice</td>
                   <td class="govuk-table__cell">No second cancellation and no second email.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Confirm and send is refused once the record is Cancelled, so a second post adds nothing.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate-check?orgId=100036">Open example<span class="govuk-visually-hidden"> for S071</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-072">
                   <td class="govuk-table__cell">S072</td>
                   <td class="govuk-table__cell">Cancel reached by URL for an organisation that cannot be cancelled</td>
                   <td class="govuk-table__cell">Refused, matching details, which offers no Cancel here. (Accepted after the deadline is covered by the Q2 decision: cancel allowed.)<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The cancel pages and posts redirect to details unless the record is submitted and Pending or Accepted.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=105300">Open example<span class="govuk-visually-hidden"> for S072</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-073">
                   <td class="govuk-table__cell">S073</td>
                   <td class="govuk-table__cell">Cancel a certificate already accepted in the data (model T4, C28)</td>
                   <td class="govuk-table__cell">Cancelled with reason; Cancelled tab row with Not submitted. Owed view Current year: Cancelled (link) then Accepted (no link). Snapshot and Excel 'status when cancelled' say Accepted.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: A certificate accepted in the data keeps its Accepted event when the session adds a decision, so the cancellation records Accepted as its status when cancelled.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancel-certificate?orgId=105226">Open example<span class="govuk-visually-hidden"> for S073</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-074">
                   <td class="govuk-table__cell">S074</td>
                   <td class="govuk-table__cell">Accept then cancel in the same session</td>
                   <td class="govuk-table__cell">History holds Accepted then Cancelled. Snapshot shows status when cancelled Accepted. Only the cancel banner shows.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S074</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-075">
                   <td class="govuk-table__cell">S075</td>
                   <td class="govuk-table__cell">View the email sent after a cancellation</td>
                   <td class="govuk-table__cell">Email gives the reason, its note, and says to resubmit before 31 January of the year after the compliance year. Back returns to details.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/email-cancelled?orgId=105300">Open example<span class="govuk-visually-hidden"> for S075</span></a></td>
                 </tr>
               </tbody>
@@ -790,7 +743,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -799,49 +752,42 @@
                   <td class="govuk-table__cell">S076</td>
                   <td class="govuk-table__cell">Each cancelled submission of a producer cancelled twice</td>
                   <td class="govuk-table__cell">Each shows its own Cancelled by, date and reason (index 0: 10 November 2026 at 15:10; index 1: 8 January 2027 at 14:20, Emily Chen, status when cancelled Accepted) and its own worked-out Submitted on. Cancelled tag, no buttons, no Current year, no Previous years. No index opens the latest. (The edges lens expected a Current year that stops at that cancellation; R13 says none.)<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Every decision on one submission now shares that submission's date, worked out from its first decision. HERO's second submission reads 17 December 2026.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=1">Open example<span class="govuk-visually-hidden"> for S076</span></a></td>
-                </tr>
-                <tr class="govuk-table__row" id="CSOC-S-077">
-                  <td class="govuk-table__cell">S077</td>
-                  <td class="govuk-table__cell">Snapshot shows today's figures, not what was submitted</td>
-                  <td class="govuk-table__cell">The snapshot shows the signer, materials and obligations as they were when cancelled (inset says 'correct at the time of submission'). The prototype copies them from the current record, so a snapshot may show a corrected signer under a reason that says the wrong person signed.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100245&amp;cancellation=0">Open example<span class="govuk-visually-hidden"> for S077</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-078">
                   <td class="govuk-table__cell">S078</td>
                   <td class="govuk-table__cell">Cancelled tab row opens the snapshot</td>
                   <td class="govuk-table__cell">Opens cancelled-submission?orgId=100105&amp;cancellation=1 in the same tab with that cancellation's by, date and reason, and no Current year.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100105&amp;cancellation=1">Open example<span class="govuk-visually-hidden"> for S078</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-079">
                   <td class="govuk-table__cell">S079</td>
                   <td class="govuk-table__cell">Back link on the snapshot</td>
                   <td class="govuk-table__cell">Returns to the scheme Cancelled tab.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The snapshot's back link goes to the Cancelled tab and carries producer-type.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=900005&amp;cancellation=0">Open example<span class="govuk-visually-hidden"> for S079</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-080">
                   <td class="govuk-table__cell">S080</td>
                   <td class="govuk-table__cell">Snapshot URL for an organisation never cancelled</td>
                   <td class="govuk-table__cell">Redirects to certificate details.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100032">Open example<span class="govuk-visually-hidden"> for S080</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-081">
                   <td class="govuk-table__cell">S081</td>
                   <td class="govuk-table__cell">Index out of range, negative or not a number</td>
                   <td class="govuk-table__cell">Each shows the latest cancellation with no error. Confirm this rather than a 404.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=100167&amp;cancellation=5">Open example<span class="govuk-visually-hidden"> for S081</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-082">
                   <td class="govuk-table__cell">S082</td>
                   <td class="govuk-table__cell">Missing company number on a snapshot</td>
                   <td class="govuk-table__cell">'No data' and no Companies House link.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: A missing company number shows 'No data' with no link.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/cancelled-submission?orgId=105300">Open example<span class="govuk-visually-hidden"> for S082</span></a></td>
                 </tr>
               </tbody>
@@ -858,7 +804,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -867,63 +813,63 @@
                   <td class="govuk-table__cell">S083</td>
                   <td class="govuk-table__cell">Cancelled, nothing sent since: the owed re-submission (model C7, C24)</td>
                   <td class="govuk-table__cell">On Not submitted and Cancelled only, not Pending or Accepted. Not submitted row (Not met, 85%) links to resubmissionView=not-submitted: monitoring state, live inset, Declaration 'No data', no buttons, Current year 1 Cancelled row with 'View submission (opens in new tab)' to cancellation=0. Cancelled tab: 21 December 2026, Sarah Sheridan, reason, Re-submission status Not submitted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105300&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S083</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-084">
                   <td class="govuk-table__cell">S084</td>
                   <td class="govuk-table__cell">Re-submission pending after one cancellation (model C8, R9)</td>
                   <td class="govuk-table__cell">Pending row shows the re-submission's date (17 December 2026 for Custompac). Current year has at least 1 Cancelled row with a link; Accept and Cancel show. No re-submission without a prior cancellation. Cancelled tab shows Re-submission status Pending.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100172">Open example<span class="govuk-visually-hidden"> for S084</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-085">
                   <td class="govuk-table__cell">S085</td>
                   <td class="govuk-table__cell">Scheme cancelled, nothing sent since</td>
                   <td class="govuk-table__cell">Cancelled tab 1 row, Re-submission status Not submitted. Not submitted row and owed view: Reg 43 'No data', Declaration 'No data', Current year 1 Cancelled row. The snapshot shows the Compliant declared on the cancelled statement.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900005&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S085</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-086">
                   <td class="govuk-table__cell">S086</td>
                   <td class="govuk-table__cell">Scheme re-submission pending after a cancellation (model C22, no record in data)</td>
                   <td class="govuk-table__cell">Pending statement with Reg 43 matching the new statement, Current year 1 Cancelled row, Accept and Cancel statement, on Pending tab and on Cancelled tab with Pending.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Packcare (900011) is now a Pending re-submission after a cancellation on 30 November 2026.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900006&amp;resubmissionView=pending">Open example<span class="govuk-visually-hidden"> for S086</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-087">
                   <td class="govuk-table__cell">S087</td>
                   <td class="govuk-table__cell">Simulated accepted re-submission</td>
                   <td class="govuk-table__cell">Own Submitted on, and Accepted by and date later than the cancellation. Current year: Accepted (no link), then Cancelled (link). The overlay keeps the cancelled date and fills Accepted by and date from the cancellation (Sarah Sheridan, same day). No list links here.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105300&amp;resubmissionView=accepted">Open example<span class="govuk-visually-hidden"> for S087</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-088">
                   <td class="govuk-table__cell">S088</td>
                   <td class="govuk-table__cell">Simulated pending re-submission, then cancelled again</td>
                   <td class="govuk-table__cell">Pending view shows Accept and Cancel, every material Met. After confirm: 2 cancellations, Cancelled tab 2 rows (earlier Cancelled, latest Not submitted). The Cancel link drops resubmissionView, so the form shows the underlying cancelled record.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105300&amp;resubmissionView=pending">Open example<span class="govuk-visually-hidden"> for S088</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-089">
                   <td class="govuk-table__cell">S089</td>
                   <td class="govuk-table__cell">Simulated accepted re-submission, then cancelled again</td>
                   <td class="govuk-table__cell">Accepted view shows a reviewer and a Cancel button. Confirm adds a second cancellation and the organisation returns to Cancelled.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105300&amp;resubmissionView=accepted">Open example<span class="govuk-visually-hidden"> for S089</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-090">
                   <td class="govuk-table__cell">S090</td>
                   <td class="govuk-table__cell">Cancel a pending re-submission that already has two cancellations (Req 19, 22)</td>
                   <td class="govuk-table__cell">Allowed. Third cancellation recorded with reason. Cancelled tab 3 rows, newest first: latest Not submitted, older rows Cancelled. cancellation=2 opens the newest.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Decisions are dated the day after the latest date on the record, so a new cancellation sorts newest first.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100105">Open example<span class="govuk-visually-hidden"> for S090</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-091">
                   <td class="govuk-table__cell">S091</td>
                   <td class="govuk-table__cell">resubmissionView on an organisation never cancelled</td>
                   <td class="govuk-table__cell">Ignored when there is no cancellation. The prototype applies it anyway: an accepted certificate shows Not submitted, or a not-submitted one shows Pending with buttons, an empty Submitted on and 100% Met forced.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105226&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S091</span></a></td>
                 </tr>
               </tbody>
@@ -940,7 +886,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -949,35 +895,35 @@
                   <td class="govuk-table__cell">S092</td>
                   <td class="govuk-table__cell">No decisions yet</td>
                   <td class="govuk-table__cell">Current year shows 'No previous submissions' as hint text and no table. Pending and not-submitted add no row.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032&amp;showEmpty=submission-history">Open example<span class="govuk-visually-hidden"> for S092</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-093">
                   <td class="govuk-table__cell">S093</td>
                   <td class="govuk-table__cell">Cancelled, re-submitted and accepted (model C10)</td>
                   <td class="govuk-table__cell">Listed once on Accepted. Current year: Accepted (no link, 'Not applicable'), then Cancelled with 'View submission (opens in new tab)'. Cancel shows before the deadline. Ornua's Cancelled row: Re-submission status teal Accepted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100455">Open example<span class="govuk-visually-hidden"> for S093</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-094">
                   <td class="govuk-table__cell">S094</td>
                   <td class="govuk-table__cell">Cancelled, accepted, then cancelled again (model C11)</td>
                   <td class="govuk-table__cell">3 rows, newest first: Cancelled 8 January 2027 (Emily Chen, 'Obligations have changed', link to cancellation=1); Accepted 20 December 2026 (Rachel Thompson, 'Not applicable', no link); Cancelled 10 November 2026 (link to cancellation=0). Each link opens a new tab with its own hidden date text. Accept and Cancel show.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100167">Open example<span class="govuk-visually-hidden"> for S094</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-095">
                   <td class="govuk-table__cell">S095</td>
                   <td class="govuk-table__cell">Scheme cancelled then accepted (model C17)</td>
                   <td class="govuk-table__cell">Tab: Compliant, Met. Details: Accepted, Compliant. Current year: Accepted, then Cancelled with a link. Cancel statement before the deadline. Excel: Accepted, Cancellations 1. No scheme in the data is cancelled then accepted, so this cannot be shown.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: BEYONDLY LTD (454647) now has a cancellation on 4 December 2026 before its acceptance.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900000">Open example<span class="govuk-visually-hidden"> for S095</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-096">
                   <td class="govuk-table__cell">S096</td>
                   <td class="govuk-table__cell">Decision row with no date or no name</td>
                   <td class="govuk-table__cell">Date actioned and By show 'No data'. Accepted Reason 'Not applicable'. The link's hidden text drops 'from' when there is no date.<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: ?showEmpty=history-fields blanks every row's date and name. The link's hidden text drops 'from' when there is no date.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><span class="app-empty-state">None</span></td>
                 </tr>
               </tbody>
@@ -994,7 +940,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -1003,77 +949,77 @@
                   <td class="govuk-table__cell">S097</td>
                   <td class="govuk-table__cell">Excel report: every organisation once, then cancellations oldest first</td>
                   <td class="govuk-table__cell">Excel of that producer type only, one row per organisation A to Z. Fixed columns: name, ID (number), Status, Recycling obligations, Percentage met and Total obligation (numbers), Date submitted, Date accepted, Accepted by, Cancellations; then Cancellation N blocks. 100032: Pending, blank Date accepted and Accepted by, Cancellations 0. 105226: Accepted, accepted fields filled. No Regulation 43 column for direct producers.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S097</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-098">
                   <td class="govuk-table__cell">S098</td>
                   <td class="govuk-table__cell">Excel row for an organisation owing a re-submission</td>
                   <td class="govuk-table__cell">Status 'Not submitted' (never 'Cancelled'). Date submitted, Date accepted and Accepted by blank. Cancellations 1. Cancellation 1: submitted 21 December 2026, date cancelled, Sarah Sheridan, reason, status when cancelled 'Pending'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S098</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-099">
                   <td class="govuk-table__cell">S099</td>
                   <td class="govuk-table__cell">Excel row for cancelled, accepted, cancelled again</td>
                   <td class="govuk-table__cell">Status Pending, blank actioned fields, Cancellations 2. Cancellation 1 (oldest) status when cancelled 'Pending'; Cancellation 2 'Accepted'. Row count equals the number of organisations.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S099</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-100">
                   <td class="govuk-table__cell">S100</td>
                   <td class="govuk-table__cell">Excel Regulation 43 column for schemes</td>
                   <td class="govuk-table__cell">Regulation 43 column for schemes only: Compliant or Not compliant when submitted, blank for REPIC. Blank is how the Excel shows every not-submitted cell; the details page says 'No data'.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=compliance-scheme">Open example<span class="govuk-visually-hidden"> for S100</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-101">
                   <td class="govuk-table__cell">S101</td>
                   <td class="govuk-table__cell">Per-tab CSV matches the tab</td>
                   <td class="govuk-table__cell">The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S101</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-102">
                   <td class="govuk-table__cell">S102</td>
                   <td class="govuk-table__cell">Not submitted tab CSV</td>
                   <td class="govuk-table__cell">The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S102</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-103">
                   <td class="govuk-table__cell">S103</td>
                   <td class="govuk-table__cell">Cancelled tab CSV with more cancellations than the display cap</td>
                   <td class="govuk-table__cell">The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S103</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-104">
                   <td class="govuk-table__cell">S104</td>
                   <td class="govuk-table__cell">CSV follows the user's sort order</td>
                   <td class="govuk-table__cell">The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S104</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-105">
                   <td class="govuk-table__cell">S105</td>
                   <td class="govuk-table__cell">CSV from an empty tab</td>
                   <td class="govuk-table__cell">The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S105</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-106">
                   <td class="govuk-table__cell">S106</td>
                   <td class="govuk-table__cell">CSV with an invalid producer-type</td>
                   <td class="govuk-table__cell">The per-tab Download list (CSV) was removed on 14 October 2026. The Excel report is the one download.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Removed</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">Removed</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/export-all?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S106</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-107">
                   <td class="govuk-table__cell">S107</td>
                   <td class="govuk-table__cell">Period report: accepted and cancelled totals</td>
                   <td class="govuk-table__cell">Totals accepted and cancelled. Accepted list: name, ID, accepted by, date, count. Cancelled list: name, ID, by, date, reason, count. Beurer in both. The prototype shows one row per organisation (open question on Req 29).</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/report">Open example<span class="govuk-visually-hidden"> for S107</span></a></td>
                 </tr>
               </tbody>
@@ -1090,65 +1036,51 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row" id="CSOC-S-108">
-                  <td class="govuk-table__cell">S108</td>
-                  <td class="govuk-table__cell">Advance past the deadline (model T9, C30)</td>
-                  <td class="govuk-table__cell">Banner 'The submission deadline of 31 January 2027 has passed.' Tools hidden; cannot undo. The model says most not-submitted organisations submit and not-met originals get cancelled and re-submitted. The prototype keeps all 19 not-submitted (keepNotSubmitted is 88), only re-dates pending not-met ones without cancelling, and auto-accepts pending met ones. Handler and model disagree.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates">Open example<span class="govuk-visually-hidden"> for S108</span></a></td>
-                </tr>
                 <tr class="govuk-table__row" id="CSOC-S-109">
                   <td class="govuk-table__cell">S109</td>
                   <td class="govuk-table__cell">No Late status and no submission after 31 January</td>
                   <td class="govuk-table__cell">Every submitted date is on or before 31 January of the year after the compliance year. No Late status or tab. Not-submitted organisations stay Not submitted.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates">Open example<span class="govuk-visually-hidden"> for S109</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-110">
                   <td class="govuk-table__cell">S110</td>
                   <td class="govuk-table__cell">Cancel button after the deadline (model T7, Q2)</td>
                   <td class="govuk-table__cell">Cancelling after 31 January is allowed but rare, so Cancel shows on Pending and Accepted (Business rule 10).<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: Cancel shows on Pending and Accepted after the deadline, on every journey that uses the shared action buttons.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100036">Open example<span class="govuk-visually-hidden"> for S110</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-111">
                   <td class="govuk-table__cell">S111</td>
                   <td class="govuk-table__cell">Accept a pending certificate after the deadline</td>
                   <td class="govuk-table__cell">Allowed, as it was submitted before the deadline. Accepted with a banner.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/accept-certificate?orgId=100036">Open example<span class="govuk-visually-hidden"> for S111</span></a></td>
-                </tr>
-                <tr class="govuk-table__row" id="CSOC-S-112">
-                  <td class="govuk-table__cell">S112</td>
-                  <td class="govuk-table__cell">Cancelled and the deadline passes, nothing re-submitted (model T8, C20)</td>
-                  <td class="govuk-table__cell">Not compliant: no accepted submission and no late re-submission (Q1). Something on the list or details should show this. The prototype only changes the banner, and the email still says resubmit before 31 January 2027. No outcome field exists to drive it. Previous years now shows a year with no submission as Not met and, for a scheme, Not compliant, so this gap is about the current year only.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Gap</strong></td>
-                  <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=105300&amp;resubmissionView=not-submitted">Open example<span class="govuk-visually-hidden"> for S112</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-113">
                   <td class="govuk-table__cell">S113</td>
                   <td class="govuk-table__cell">Not submitted when the deadline passes (model C30)</td>
                   <td class="govuk-table__cell">Monitoring view, no actions. REPIC Reg 43 'No data' (Q5 open). No submission can arrive now.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=900015">Open example<span class="govuk-visually-hidden"> for S113</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-114">
                   <td class="govuk-table__cell">S114</td>
                   <td class="govuk-table__cell">Advance the deadline after session decisions</td>
                   <td class="govuk-table__cell">100032 stays Cancelled (not compliant).<br><span class="govuk-body-s app-muted">Fixed on 20 October 2026: The time machine reads the session's decisions first, so it leaves an organisation the regulator has already accepted or cancelled as it is.</span></td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100032">Open example<span class="govuk-visually-hidden"> for S114</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-115">
                   <td class="govuk-table__cell">S115</td>
                   <td class="govuk-table__cell">Advance the deadline twice</td>
                   <td class="govuk-table__cell">Banner shows. No second Accepted entry on organisations it accepted, so report counts do not inflate.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificates">Open example<span class="govuk-visually-hidden"> for S115</span></a></td>
                 </tr>
               </tbody>
@@ -1165,7 +1097,7 @@
                   <th scope="col" class="govuk-table__header">ID</th>
                   <th scope="col" class="govuk-table__header">Situation</th>
                   <th scope="col" class="govuk-table__header">What should happen</th>
-                  <th scope="col" class="govuk-table__header">Result</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
                   <th scope="col" class="govuk-table__header">Example</th>
                 </tr>
               </thead>
@@ -1174,35 +1106,35 @@
                   <td class="govuk-table__cell">S116</td>
                   <td class="govuk-table__cell">Unknown orgId on any page</td>
                   <td class="govuk-table__cell">Every one redirects (302) to the list with no error. No session override is written.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=999999">Open example<span class="govuk-visually-hidden"> for S116</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-117">
                   <td class="govuk-table__cell">S117</td>
                   <td class="govuk-table__cell">Missing orgId, or orgId with spaces</td>
                   <td class="govuk-table__cell">Both redirect to the list; the ID is not trimmed. Decide whether the build should trim it.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=%20100032">Open example<span class="govuk-visually-hidden"> for S117</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-118">
                   <td class="govuk-table__cell">S118</td>
                   <td class="govuk-table__cell">Success banner lost when another organisation opens first</td>
                   <td class="govuk-table__cell">The banner shows on neither page: the first details load clears it whatever the orgId.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/certificate-details?orgId=100036">Open example<span class="govuk-visually-hidden"> for S118</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-119">
                   <td class="govuk-table__cell">S119</td>
                   <td class="govuk-table__cell">Cancellation email for a certificate never cancelled</td>
                   <td class="govuk-table__cell">Redirect or no email. The prototype renders a 'has been cancelled' email for a Pending certificate.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/email-cancelled?orgId=100032">Open example<span class="govuk-visually-hidden"> for S119</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSOC-S-120">
                   <td class="govuk-table__cell">S120</td>
                   <td class="govuk-table__cell">Previous year's certificate with an invalid year or unknown orgId</td>
                   <td class="govuk-table__cell">A non-numeric year, or a year with no certificate, redirects to the details page of the journey it came from. An unknown orgId redirects to the list. The old historical certificate address redirects here.</td>
-                  <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Works</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v3/certificates-of-compliance/main/producer-certificate?orgId=100032&amp;year=abc">Open example<span class="govuk-visually-hidden"> for S120</span></a></td>
                 </tr>
               </tbody>

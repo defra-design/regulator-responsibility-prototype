@@ -160,6 +160,9 @@ Wording that moves from one label to another. Every new label already exists on 
 | scenarios pages | H2 "Decisions needed" and "These need a decision before they can be built." (its content moves to the Decide column) |
 | side by sides | Pill "Meets" and "Missing", replaced by Met and Not met; H2 "What we found" and its table, replaced by the register sections |
 | registers | Empty-group "None." lines; the count line "N findings to resolve: … N resolved." becomes a count of pills |
+| scenarios pages | Totals table (Scenarios / Working in the prototype / Gaps / High / Medium / Low), replaced by the count strip; "Of the N gaps, …" and "Highest severity first."; H2 "Gaps", replaced by To resolve and Not blocking; H2 "Scenarios", replaced by Good to know; column "Result", replaced by Status |
+| registers | Group headings and notes (Gaps, Needs changing, Open questions, Left out on purpose: confirm, Later, Changed on purpose, What CDP re-platform does, Resolved, and their notes), replaced by the three sections and a Status pill per row; column "Finding", replaced by Item |
+| side by sides | Column "Flag", replaced by Status |
 | requirements doc | H3 "Gaps in the first release", which becomes "To resolve" with the same three bullets in a table |
 | parent | Severity pills High / Medium / Low become a text column |
 

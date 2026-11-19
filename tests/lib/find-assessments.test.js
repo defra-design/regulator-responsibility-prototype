@@ -188,6 +188,26 @@ describe('the registry', () => {
     })
   })
 
+  // S8: the parent and a generated child list the same items and the same
+  // count of what is met. Side by sides without findings are left out until
+  // they become registers (brief 2026-11-19-assessment-child-pages, decision 3).
+  test('the parent and each generated child agree on every item and the met count', () => {
+    const read = f => (exists(f) ? fs.readFileSync(path.join(ROOT, f), 'utf8') : null)
+    const features = assess(registry, { read, log: () => [] })
+    registry.features.forEach((f, fi) => {
+      f.children.forEach((c, ci) => {
+        if (!c.data || !['scenarios', 'register'].includes(c.type) || (c.type === 'register' && !JSON.parse(read(c.data)).findings)) return
+        const page = read(c.doc)
+        const section = id => (page.match(new RegExp('<section id="' + id + '">[\\s\\S]*?</section>')) || [''])[0]
+        const rowIds = ['resolve', 'not-blocking'].flatMap(id => [...section(id).matchAll(/<tr class="govuk-table__row" id="([^"]+)"/g)].map(m => m[1]))
+        const child = features[fi][c.lens].children.find(x => x.href === '/' + c.doc.replace(/^app\//, '').replace(/\.html$/, ''))
+        expect([c.doc, child.items.map(i => i.anchor).sort()]).toEqual([c.doc, rowIds.sort()])
+        const met = page.match(/status--good">Met<\/strong>&nbsp;(\d+)/)
+        expect([c.doc, met ? Number(met[1]) : 0]).toEqual([c.doc, child.passes.count])
+      })
+    })
+  })
+
   test('every listed doc, data file and evidence file exists', () => {
     const files = registry.features.flatMap(f => f.children.flatMap(c => [c.doc, c.data].filter(Boolean)).concat(f.evidence || []))
     expect(files.filter(f => !exists(f))).toEqual([])

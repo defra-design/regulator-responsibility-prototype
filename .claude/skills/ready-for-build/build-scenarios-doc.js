@@ -14,6 +14,15 @@ const path = require('path')
 const RESULTS = { pass: ['Works', 'green'], gap: ['Gap', 'red'], removed: ['Removed', 'grey'] }
 const SEVERITY = { high: ['High', 'red'], medium: ['Medium', 'orange'], low: ['Low', 'grey'] }
 const SEVERITY_ORDER = ['high', 'medium', 'low']
+// doc.layout "assessment" (opt-in): one status pill per scenario, and three
+// sections: To resolve (high gaps), Not blocking (other gaps) and Good to know
+// (the rest, by journey). Pills use the page's own .status classes. Without
+// it, the page is unchanged.
+const PILLS = { pass: ['Met', 'good'], removed: ['Removed', 'neutral'] }
+const GAP_PILLS = { 'rule-unclear': ['Open question', 'warn'], 'no-example-data': ['No example data', 'neutral'] }
+const PILL_ORDER = ['Not met', 'Open question', 'No example data', 'Met', 'Removed']
+const pillOf = s => s.result === 'gap' ? (GAP_PILLS[s.gap.type] || ['Not met', 'bad']) : PILLS[s.result]
+const pill = ([text, status]) => `<strong class="status status--${status}">${text}</strong>`
 
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -36,6 +45,7 @@ function validate (cat) {
   const doc = cat.doc || {}
   if (doc.slug && !/^[a-z0-9-]+$/.test(doc.slug)) problems.push('doc.slug must be lowercase letters, numbers and hyphens')
   if (doc.flows && !safeUrl(doc.flows.url || '')) problems.push('doc.flows.url must be a path on the prototype')
+  if (doc.layout && doc.layout !== 'assessment') problems.push('doc.layout must be assessment, or left out')
   if (doc.chrome && doc.chrome.backLink && !safeUrl(doc.chrome.backLink.href || '')) problems.push('doc.chrome.backLink.href must be a path on the prototype')
   const ids = new Set()
   for (const s of cat.scenarios || []) {
@@ -150,8 +160,46 @@ ${questions.map(s => `              <li class="govuk-!-margin-bottom-4">${idLink
             </ol>`
     : '            <p class="govuk-body">No open questions.</p>'
 
+  const assessment = doc.layout === 'assessment'
+  const pillCounts = {}
+  cat.scenarios.forEach(s => { const p = pillOf(s); pillCounts[p[0]] = [p, ((pillCounts[p[0]] || [])[1] || 0) + 1] })
+  const countStrip = `            <p class="govuk-body">
+${PILL_ORDER.filter(l => pillCounts[l]).map(l => `              ${pill(pillCounts[l][0])}&nbsp;${pillCounts[l][1]}`).join('\n')}
+            </p>`
+  // A gap section of the assessment layout: ID | Item | Status | Severity | Decide.
+  const gapSection = (id, heading, rows) => !rows.length ? '' : `
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="${id}">
+            <h2 class="govuk-heading-l">${heading}</h2>
+            <div class="app-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">${heading}</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+${th(['ID', 'Item', 'Status', 'Severity', 'Decide'])}
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+${rows.map(s => `                <tr class="govuk-table__row" id="${esc(s.id)}">
+${td(idLink(s.id))}
+${td(`${esc(s.situation)}<br><span class="govuk-body-s app-muted">${esc(s.gap.gap)}</span>`)}
+${td(pill(pillOf(s)))}
+${td(SEVERITY[s.gap.severity][0])}
+${td(esc(s.gap.question || s.gap.suggestedFix))}
+                </tr>`).join('\n')}
+              </tbody>
+            </table>
+            </div>
+          </section>
+`
+  const toResolve = gaps.filter(s => s.gap.severity === 'high')
+  const notBlocking = gaps.filter(s => s.gap.severity !== 'high')
+
   const journeySections = journeys.map(j => {
     const rows = cat.scenarios.filter(s => s.journey === j)
+    // The assessment layout lists gaps in their own sections, so once only.
+    const shown = assessment ? rows.filter(s => s.result !== 'gap') : rows
     const counted = rows.filter(s => s.result !== 'removed')
     const removed = rows.length - counted.length
     let line = `${plural(counted.length, 'scenario')}, ${counted.filter(s => s.result === 'pass').length} working`
@@ -161,29 +209,31 @@ ${questions.map(s => `              <li class="govuk-!-margin-bottom-4">${idLink
     if (lane) line += ` <a class="govuk-link" href="${flowHref(lane)}">User flow</a>.`
     return `            <h3 class="govuk-heading-m" id="j-${slugify(j)}">${esc(j)}</h3>
             <p class="govuk-body">${line}</p>
-            <div class="app-scroll">
+${shown.length ? `            <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">${esc(j)} scenarios</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-${th(['ID', 'Situation', 'What should happen', 'Result', 'Example'])}
+${th(['ID', 'Situation', 'What should happen', assessment ? 'Status' : 'Result', 'Example'])}
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-${rows.map(s => `                <tr class="govuk-table__row" id="${esc(s.id)}">
+${shown.map(s => `                <tr class="govuk-table__row" id="${esc(s.id)}">
 ${td(esc(shortId(s.id)))}
 ${td(esc(s.situation))}
 ${td(esc(s.expected) + (s.fixed ? `<br><span class="govuk-body-s app-muted">Fixed on ${longDate(s.fixed.date)}: ${esc(s.fixed.how)}</span>` : ''))}
-${td(tag(RESULTS[s.result]))}
+${td(assessment ? pill(pillOf(s)) : tag(RESULTS[s.result]))}
 ${td(s.exampleUrl ? `<a class="govuk-link" href="${esc(s.exampleUrl)}">Open example<span class="govuk-visually-hidden"> for ${esc(shortId(s.id))}</span></a>` : '<span class="app-empty-state">None</span>')}
                 </tr>`).join('\n')}
               </tbody>
             </table>
             </div>
-`
+` : ''}`
   }).join('\n')
 
-  const nav = [['summary', 'Summary'], ['gaps', 'Gaps'], ['questions', 'Decisions needed'], ['scenarios', 'Scenarios']]
+  const nav = assessment
+    ? [['summary', 'Summary']].concat(toResolve.length ? [['resolve', 'To resolve']] : [], notBlocking.length ? [['not-blocking', 'Not blocking']] : [], [['good-to-know', 'Good to know']])
+    : [['summary', 'Summary'], ['gaps', 'Gaps'], ['questions', 'Decisions needed'], ['scenarios', 'Scenarios']]
   if (flows) nav.push(['user-flows', 'User flows'])
 
   const flowsSection = flows ? `
@@ -268,13 +318,21 @@ ${nav.map(([id, text]) => `              <li class="moj-side-navigation__item"><
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
 ${(doc.summary || []).map(p => `            <p class="govuk-body">${p}</p>`).join('\n')}
-${summaryTable}
+${assessment ? countStrip : summaryTable}
             <h3 class="govuk-heading-m">How the list was made</h3>
             <ol class="govuk-list govuk-list--number">
 ${(doc.method || []).map(p => `              <li>${p}</li>`).join('\n')}
             </ol>
           </section>
+${assessment ? `${gapSection('resolve', 'To resolve', toResolve)}${gapSection('not-blocking', 'Not blocking', notBlocking)}
+          <hr class="govuk-section-break govuk-section-break--xl">
 
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
+            <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
+${journeySections}
+          </section>
+` : `
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="gaps">
@@ -296,7 +354,7 @@ ${questionsSection}
             <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
 ${journeySections}
           </section>
-${flowsSection}
+`}${flowsSection}
         </div>
       </div>
     </main>

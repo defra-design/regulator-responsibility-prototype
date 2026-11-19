@@ -110,7 +110,7 @@ function passesOf (child, dataText) {
   if (child.type === 'register') {
     const model = JSON.parse(dataText)
     let n = 0
-    if (model.findings) n = model.findings.filter(function (f) { return f.group === 'meets' }).length
+    if (model.findings) n = model.findings.filter(function (f) { return f.group === 'meets' && !f.resolution }).length
     else (model.sections || []).forEach(function (s) { (s.pairs || []).forEach(function (p) { (p.flags || []).forEach(function (f) { if (f.type === 'meets') n++ }) }) })
     return { label: 'Met', status: 'good', count: n }
   }

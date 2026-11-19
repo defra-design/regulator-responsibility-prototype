@@ -11,9 +11,9 @@
 // pair has a "Copy to Mural" button for its two screens, and the whole page one
 // for every pair: one area with a row per pair (title and both screenshots;
 // the flags stay on the page). An optional `findings` list turns the page into
-// a register to work through: findings grouped into what to resolve, what
-// comes later, what changed on purpose and what CDP re-platform does, with the
-// screens after them. A finding with a `resolution` moves to Resolved.
+// a register to work through: findings in the three sections of the docs
+// style guide (To resolve, Not blocking, Good to know), each with its pill,
+// then the screens. A finding with a `resolution` is Resolved, Good to know.
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -28,16 +28,21 @@ var model = JSON.parse(fs.readFileSync(modelPath, 'utf8'))
 var outPath = path.join(path.dirname(modelPath), model.slug + '.html')
 var exportClient = fs.readFileSync(path.join(__dirname, '..', '.claude', 'skills', '_shared', 'doc-export-client.js'), 'utf8')
 
+// Labels and colours from the docs style guide (shared/guidance/docs-style-guide.md),
+// through the one map /assessments uses, so a page and its parent never differ.
+var PILLS = require('../app/utils/find-assessments').PILLS
+function pill (label) { return '<strong class="status status--' + (PILLS[label] || 'neutral') + '">' + esc(label) + '</strong>' }
+
 var FLAG = {
-  meets: { label: 'Meets', tag: 'govuk-tag--green' },
-  missing: { label: 'Missing', tag: 'govuk-tag--red' },
-  change: { label: 'Needs changing', tag: 'govuk-tag--orange' },
+  meets: { label: 'Met' },
+  missing: { label: 'Not met' },
+  change: { label: 'Needs changing' },
   // A gap the team will explore as a design option rather than build as is.
-  explore: { label: 'Design exploration', tag: 'govuk-tag--blue' },
+  explore: { label: 'Design exploration' },
   // A need the team has not yet agreed exists, so it is neither met nor missing.
-  question: { label: 'Open question', tag: 'govuk-tag--purple' },
+  question: { label: 'Open question' },
   // Comes with the team lead and caseworker roles, after the first release.
-  future: { label: 'Future release', tag: 'govuk-tag--grey' }
+  future: { label: 'Future release' }
 }
 
 function esc (s) {
@@ -68,82 +73,76 @@ function check () {
   })
   var ids = {}
   ;(model.findings || []).forEach(function (f) {
-    if (!GROUP[f.group]) problems.push(f.id + ': unknown group ' + f.group)
+    if (!FINDING_PILL[f.group]) problems.push(f.id + ': unknown group ' + f.group)
     if (ids[f.id]) problems.push(f.id + ': duplicate id')
     ids[f.id] = true
   })
   return problems
 }
 
-// Findings groups, in page order. The first four are what the team resolves.
-var GROUP = {
-  gap: { title: 'Gaps', note: 'CDP re-platform does not do it, and nobody has decided to leave it out.' },
-  change: { title: 'Needs changing', note: 'CDP re-platform does it, but loses something.' },
-  question: { title: 'Open questions', note: 'Needs a team decision before build.' },
-  dropped: { title: 'Left out on purpose: confirm', note: 'Decided, but it leaves needs or requirements unmet. Confirm the decision still stands.' },
-  later: { title: 'Later', note: 'Design exploration or a future release. Not in the first release.' },
-  decided: { title: 'Changed on purpose', note: 'Different from the current service by decision. No action needed.' },
-  meets: { title: 'What CDP re-platform does', note: 'Like the current service, or better.' }
-}
+// Findings groups. The first four are what the team resolves; what each
+// means is in the docs style guide.
 var TO_RESOLVE = ['gap', 'change', 'question', 'dropped']
+var GOOD = ['decided', 'meets']
 var findings = model.findings || []
 var openFindings = findings.filter(function (f) { return !f.resolution })
 function inGroup (g) { return openFindings.filter(function (f) { return f.group === g }) }
+var resolved = findings.filter(function (f) { return f.resolution })
 
-// One findings table: ID, the finding with its source, what it affects and,
-// for findings to resolve, the decision needed (or the decision made).
+// The pill for a finding: its group's, or Resolved once the team has decided it.
+var FINDING_PILL = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Later', decided: 'Changed on purpose', meets: 'Met' }
+function pillOf (f) { return f.resolution ? 'Resolved' : FINDING_PILL[f.group] }
+
+// The three sections of every assessment page (docs style guide): what blocks
+// build, what needs a decision but not before build, and what is good to know.
+var sections = [
+  { id: 'resolve', title: 'To resolve', rows: [].concat.apply([], TO_RESOLVE.map(inGroup)), col: 'Decide' },
+  { id: 'not-blocking', title: 'Not blocking', rows: inGroup('later'), col: 'Decide' },
+  { id: 'good-to-know', title: 'Good to know', rows: resolved.concat([].concat.apply([], GOOD.map(inGroup))), col: 'Decision' }
+].filter(function (sec) { return sec.rows.length })
+
+// One findings table: ID, the finding with its source, what it affects, its
+// pill and, where there is one, the decision needed or the decision made.
 function findingsTable (rows, caption, col) {
-  if (!rows.length) return '<p class="govuk-body">None.</p>'
+  var last = function (f) { return f.resolution ? esc(f.resolution.decision) + '<span class="src">' + esc([f.resolution.by, f.resolution.date].filter(Boolean).join(', ')) + '</span>' : esc(f.decide || '') }
+  var showCol = rows.some(function (f) { return f.resolution || f.decide })
   return '<table class="govuk-table sbs-flags sbs-reg">' +
     '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(caption) + '</caption>' +
-    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Finding</th><th scope="col" class="govuk-table__header">Affects</th>' +
-    (col ? '<th scope="col" class="govuk-table__header">' + esc(col) + '</th>' : '') + '</tr></thead>' +
+    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Item</th><th scope="col" class="govuk-table__header">Affects</th><th scope="col" class="govuk-table__header">Status</th>' +
+    (showCol ? '<th scope="col" class="govuk-table__header">' + esc(col) + '</th>' : '') + '</tr></thead>' +
     '<tbody class="govuk-table__body">' + rows.map(function (f) {
-      var last = col === 'Decision' ? esc(f.resolution.decision) + '<span class="src">' + esc([f.resolution.by, f.resolution.date].filter(Boolean).join(', ')) + '</span>' : esc(f.decide)
-      return '<tr class="govuk-table__row" id="' + esc(f.id.toLowerCase()) + '"><td class="govuk-table__cell"><strong>' + esc(f.id) + '</strong></td>' +
+      return '<tr class="govuk-table__row" id="' + esc(f.id.toLowerCase()) + '"><td class="govuk-table__cell"><a class="govuk-link" href="#' + esc(f.id.toLowerCase()) + '">' + esc(f.id) + '</a></td>' +
         '<td class="govuk-table__cell sbs-finding"><strong>' + esc(f.title) + '</strong><br>' + esc(f.detail) + '<span class="src">' + esc(f.source || '') + '</span></td>' +
         '<td class="govuk-table__cell sbs-affects">' + esc((f.raisedBy || []).join(', ')) + '</td>' +
-        (col ? '<td class="govuk-table__cell">' + last + '</td>' : '') + '</tr>'
+        '<td class="govuk-table__cell">' + pill(pillOf(f)) + '</td>' +
+        (showCol ? '<td class="govuk-table__cell">' + last(f) + '</td>' : '') + '</tr>'
     }).join('') + '</tbody></table>'
 }
 
-function groupSection (id, g, col) {
-  var rows = inGroup(g)
-  return '<section id="' + id + '"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
-    '<h2 class="govuk-heading-l">' + esc(GROUP[g].title) + ' (' + rows.length + ')</h2><p class="govuk-body">' + esc(GROUP[g].note) + '</p>' +
-    findingsTable(rows, GROUP[g].title, col) + '</section>'
-}
-
-var resolved = findings.filter(function (f) { return f.resolution })
 var findingsHtml = !findings.length ? '' :
-  '<section id="resolve"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
-  '<h2 class="govuk-heading-l">To resolve (' + TO_RESOLVE.reduce(function (n, g) { return n + inGroup(g).length }, 0) + ')</h2>' +
-  TO_RESOLVE.map(function (g) {
-    var rows = inGroup(g)
-    return '<h3 class="govuk-heading-m govuk-!-margin-top-8" id="' + g + '">' + esc(GROUP[g].title) + ' (' + rows.length + ')</h3>' +
-      '<p class="govuk-body">' + esc(GROUP[g].note) + '</p>' + findingsTable(rows, GROUP[g].title, 'To decide')
+  sections.map(function (sec) {
+    return '<section id="' + sec.id + '"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
+      '<h2 class="govuk-heading-l">' + esc(sec.title) + '</h2>' + findingsTable(sec.rows, sec.title, sec.col) + '</section>'
   }).join('') +
-  '<h3 class="govuk-heading-m govuk-!-margin-top-8" id="resolved">Resolved (' + resolved.length + ')</h3>' +
-  '<p class="govuk-body">Findings the team has decided, with the decision.</p>' + findingsTable(resolved, 'Resolved', 'Decision') +
-  '</section>' +
-  groupSection('later', 'later') + groupSection('decided', 'decided') + groupSection('meets', 'meets') +
   '<section id="screens"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
   '<h2 class="govuk-heading-l">Screens side by side</h2>' +
   '<p class="govuk-body">The current service (left) beside the CDP re-platform screen that does the same job (right), for reference.</p>' +
   '<button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the screens to Mural</button></section>'
 
-function groupCounts (groups) {
-  return groups.map(function (g) { return inGroup(g).length + ' ' + GROUP[g].title.toLowerCase().replace(/: confirm$/, ' to confirm') }).join(', ')
-}
+// Count strip: one pill per status present, with its count, in style guide
+// order with Met last, as the template has it.
+var stripCounts = {}
+findings.forEach(function (f) { stripCounts[pillOf(f)] = (stripCounts[pillOf(f)] || 0) + 1 })
+var countStrip = Object.keys(PILLS).sort(function (a, b) { return (a === 'Met') - (b === 'Met') }).filter(function (l) { return stripCounts[l] }).map(function (l) { return pill(l) + '&nbsp;' + stripCounts[l] }).join('\n            ')
 
 // One compact table of flags: tag, what we found, where it came from.
 function flagTable (flags, caption) {
   if (!flags || !flags.length) return ''
   return '<div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table sbs-flags">' +
     '<caption class="govuk-table__caption govuk-visually-hidden">' + esc(caption) + '</caption>' +
-    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Flag</th><th scope="col" class="govuk-table__header">Finding</th><th scope="col" class="govuk-table__header">Source</th></tr></thead>' +
+    '<thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Finding</th><th scope="col" class="govuk-table__header">Source</th></tr></thead>' +
     '<tbody class="govuk-table__body">' + flags.map(function (f) {
-      return '<tr class="govuk-table__row"><td class="govuk-table__cell"><strong class="govuk-tag ' + FLAG[f.type].tag + '">' + FLAG[f.type].label + '</strong></td>' +
+      return '<tr class="govuk-table__row"><td class="govuk-table__cell">' + pill(FLAG[f.type].label) + '</td>' +
         '<td class="govuk-table__cell">' + esc(f.text) + '</td>' +
         '<td class="govuk-table__cell sbs-src">' + esc(f.source || '') + (f.sourceKind === 'inferred' ? ' (inferred)' : '') + '</td></tr>'
     }).join('') + '</tbody></table></div>'
@@ -184,7 +183,7 @@ var summaryFlags = ['missing', 'change', 'question', 'explore', 'meets', 'future
 }, [])
 
 var navItems = (findings.length
-  ? [['how', 'Summary'], ['resolve', 'To resolve'], ['later', 'Later'], ['decided', 'Changed on purpose'], ['meets', 'What CDP re-platform does'], ['screens', 'Screens side by side']]
+  ? [['how', 'Summary']].concat(sections.map(function (sec) { return [sec.id, sec.title] }), [['screens', 'Screens side by side']])
   : [['how', 'Summary'], ['summary', 'What we found']])
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
@@ -240,8 +239,8 @@ var html = `<!DOCTYPE html>
     .sbs-flags .govuk-table__header { background: #f3f2f1; padding: 10px; }
     .sbs-flags .govuk-table__cell { padding: 10px; vertical-align: top; }
     .sbs-flags .govuk-table__cell:first-child { white-space: nowrap; width: 1%; }
-    .sbs-reg .sbs-finding { width: 45%; }
-    .sbs-reg .sbs-affects { width: 20%; font-size: 14px; }
+    .sbs-reg .sbs-finding { width: 35%; }
+    .sbs-reg .sbs-affects { width: 15%; font-size: 14px; }
     .sbs-flags .sbs-src { width: 30%; font-size: 14px; color: #505a5f; overflow-wrap: anywhere; }
     main section + section { margin-top: 60px; }
     main section > h2 { margin-bottom: 20px; }
@@ -277,7 +276,9 @@ ${navItems}
           <span class="govuk-caption-l">${esc(model.caption || 'CDP re-platform and the current service')}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
 ${findings.length ? `
-          <p class="govuk-body-l">${TO_RESOLVE.reduce(function (n, g) { return n + inGroup(g).length }, 0)} findings to resolve: ${esc(groupCounts(TO_RESOLVE))}. ${resolved.length} resolved.</p>
+          <p class="govuk-body">
+            ${countStrip}
+          </p>
           <section id="how">
             <h2 class="govuk-heading-l">Summary</h2>
             ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}

@@ -46,6 +46,19 @@ assert.ok(withChrome.includes('>Draft</strong>') && withChrome.includes('href="/
 const questions = html.match(/<section id="questions">[\s\S]*?<\/section>/)[0]
 assert.ok(questions.includes('X-S-002') && !questions.includes('X-S-003'))
 
+// doc.layout "assessment": the high gap blocks (To resolve), the low one
+// doesn't (Not blocking), every gap is listed once, and the rest is Good to know.
+const a = render(Object.assign({}, cat, { doc: Object.assign({}, cat.doc, { layout: 'assessment' }) }))
+const section = id => (a.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`)) || [''])[0]
+assert.ok(section('resolve').includes('id="X-S-003"') && !section('resolve').includes('id="X-S-002"'))
+assert.ok(section('not-blocking').includes('id="X-S-002"') && section('not-blocking').includes('status--warn">Open question<'))
+assert.ok(section('good-to-know').includes('id="X-S-001"') && !section('good-to-know').includes('id="X-S-002"'))
+assert.strictEqual(a.split('id="X-S-002"').length, 2, 'a gap is listed once')
+assert.ok(a.includes('status--bad">Not met</strong>&nbsp;1') && a.includes('status--good">Met</strong>&nbsp;2') && a.includes('status--neutral">Removed</strong>&nbsp;1'))
+assert.ok(!a.includes('govuk-tag') && !a.includes('id="questions"') && !a.includes('Totals'))
+assert.ok(!render(Object.assign({}, cat, { doc: Object.assign({}, cat.doc, { layout: 'assessment' }), scenarios: cat.scenarios.filter(s => s.result !== 'gap') })).includes('id="resolve"'), 'no empty sections')
+assert.ok(validate(Object.assign({}, cat, { doc: Object.assign({}, cat.doc, { layout: 'other' }) })).some(p => p.includes('doc.layout')))
+
 // Validation catches what would render wrongly.
 const bad = JSON.parse(JSON.stringify(cat))
 bad.scenarios[1].gap = null
