@@ -13,9 +13,13 @@ area: [To confirm]
 ## 1. Context and goal
 
 - **Problem and trigger:** Compliance checks - Viewing checks on the current submission based on front-end validation and any manual checks required (user, 16 Nov 2026 — saved for later, not yet scoped)
+  - Added, opportunity area 2 of 3 (user notes, 19 Nov 2026, verbatim — saved for later, not yet scoped):
+    - Take the compliance checklist 27 and some example reg data
+    - Run the raw data into in to show how it gets passed through
+    - Create a design brief for how we present this in the system
 - **Who:** [persona, team, role, nation]
 - **User needs:** [IDs from the user needs log (/docs/caseworking/research/regulator-user-needs), current IDs only, e.g. CWM-04]
-- **Evidence:** [links to the research, requirement, regulation or team decision behind this. Mark anything without a source **Assumption**.]
+- **Evidence:** [To add.] Related: `app/docs/caseworking/compliance-checks/regulator-checklist-direct-registrants.html`, `app/docs/caseworking/compliance-checks/checklist-cross-analysis.html`; example registration data in `app/assets/submission-files/organisation-details/`; earlier exploration in `app/views/v3/caseworking/compliance-checking/`.
 - **Outcomes:** [what changes for the user that someone could observe, not the pages we build]
 - **Done looks like:** [one or two sentences someone could check]
 - **In scope:**

@@ -13,9 +13,13 @@ area: [To confirm]
 ## 1. Context and goal
 
 - **Problem and trigger:** comparing previous submissions so that you can identify variances on the current submission (user, 16 Nov 2026 — saved for later, not yet scoped)
+  - Added, opportunity area 3 of 3, "DR data comparison tool" (user notes, 19 Nov 2026, verbatim — saved for later, not yet scoped):
+    - Look at this tool, paste some data in and how it works
+    - Add inton Claude for analysis for how it works
+    - Create a design brief for how this can go into the service
 - **Who:** [persona, team, role, nation]
 - **User needs:** [IDs from the user needs log (/docs/caseworking/research/regulator-user-needs), current IDs only, e.g. CWM-04]
-- **Evidence:** [links to the research, requirement, regulation or team decision behind this. Mark anything without a source **Assumption**.]
+- **Evidence:** [To add: the DR data comparison tool itself.] Related: earlier exploration in `app/views/v3/caseworking/data-comparison/`.
 - **Outcomes:** [what changes for the user that someone could observe, not the pages we build]
 - **Done looks like:** [one or two sentences someone could check]
 - **In scope:**
