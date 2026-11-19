@@ -211,6 +211,7 @@ Use `--variant-name` suffix on filenames (e.g. `organisation--tabbed.njk`). See 
 - **Create variants** for fundamentally different layouts (tabs vs sidebar vs accordion).
 - **Iterate in place** for refining content/spacing within an established layout.
 - **Keep variants** as evidence of design exploration for GDS assessments.
+- **Never copy a macro or include** for a page variant — extend it with a param, slot or `params.variant` (CLAUDE.md "Workflow and agents").
 
 ---
 
