@@ -66,7 +66,7 @@ const {
 } = require('./utils/find-changes');
 const { findBugs, findBugBySlug } = require('./utils/find-bugs');
 const { findBuildGuides } = require('./utils/find-build-guides');
-const { findAssessments } = require('./utils/find-assessments');
+const { findAssessments, assessmentChildren } = require('./utils/find-assessments');
 const config = require('./config.json');
 const journeys = require('./data/journeys.json');
 
@@ -852,8 +852,8 @@ const DOCS_SECTIONS = [
     slug: 'design-patterns',
     title: 'Design system and prototype how-to',
     description: 'Frontend references and guides to prototyping here.',
-    key: ['ai-prototyping-getting-started'],
-    docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'DWP_FRONTEND', 'MOJ_FRONTEND']
+    key: ['ai-prototyping-getting-started', 'docs-style-guide'],
+    docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'docs-style-guide', 'DWP_FRONTEND', 'MOJ_FRONTEND']
   }
 ];
 
@@ -1140,7 +1140,7 @@ router.get('/docs', function (req, res) {
       const slug = DOCS_SECTIONS.some(function (s) { return s.slug === q; }) ? q : DOCS_TOPIC_ALIASES[q];
       return res.redirect('/docs' + (slug ? '#' + slug : ''));
     }
-    res.render('docs-index', buildDocsIndex());
+    res.render('docs-index', Object.assign(buildDocsIndex(), { assessmentChildren: assessmentChildren() }));
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });

@@ -3,7 +3,7 @@
 
 {# One feature's assessment: everything in one table, sorted by what needs
    looking at (user, 19 Nov 2026): To resolve, Not blocking, Good to know.
-   Pills are the child pages' own (find-assessments.js copies them). What
+   Pills follow the docs style guide (shared/guidance/docs-style-guide.md). What
    passes is a count linking to the child, which holds the list.
    Worked out on each request by app/utils/find-assessments.js. #}
 
@@ -17,6 +17,7 @@
 
 {% block content %}
   {% set sectionName = { thing: "Doing the right thing", way: "Built the right way" } %}
+  {% set severityOrder = { "High": 1, "Medium": 2, "Low": 3 } %}
   {% set priorityName = { "resolve": "To resolve", "not-blocking": "Not blocking", "good": "Good to know" } %}
   {% set missingText = {
     register: "Doing the right thing: no findings register. Run refine-a-feature to audit old against new.",
@@ -25,7 +26,7 @@
   } %}
   {% set missingName = { register: "Findings register", scenarios: "Scenarios and gaps", accessibility: "Accessibility check" } %}
 
-  <div class="govuk-grid-row">
+  <div class="govuk-grid-row app-pills">
     <div class="govuk-grid-column-full">
       <span class="govuk-caption-l">Assessment</span>
       <h1 class="govuk-heading-l">{{ feature.title }}</h1>
@@ -68,21 +69,23 @@
           {% endif %}
         {% endset %}
         {% set statusCell %}
-          {% if r.kind == "item" %}<strong class="govuk-tag govuk-tag--{{ r.item.pill.colour }}">{{ r.item.pill.label }}</strong>
+          {% if r.kind == "item" %}<strong class="status status--{{ r.item.pill.status }}">{{ r.item.pill.label }}</strong>
           {% elif r.kind == "recheck" %}{{ assessmentTag({ status: "recheck" }) }}
           {% elif r.kind == "assess" %}{{ assessmentTag({ status: "not-assessed" }) }}
           {% elif r.kind == "missing" %}{{ assessmentTag({ status: "missing" }) }}
-          {% elif r.kind == "passes" %}<strong class="govuk-tag govuk-tag--{{ r.passes.colour }}">{{ r.passes.label }}</strong>
+          {% elif r.kind == "passes" %}<strong class="status status--{{ r.passes.status }}">{{ r.passes.label }}</strong>
           {% else %}{{ assessmentTag({ status: "clear" }) }}{% endif %}
         {% endset %}
         {% set sourceCell %}
           {% if r.source %}<a class="govuk-link" href="{{ r.source.href }}">{{ r.source.title }}</a>{% else %}{{ missingName[r.key] }}{% endif %}
         {% endset %}
+        {% set statusLabel = r.item.pill.label if r.kind == "item" else (r.passes.label if r.kind == "passes" else r.kind) %}
         {% set rows = (rows.push([
-          { html: priorityName[r.priority] | replace(" ", "&nbsp;") },
-          { html: itemCell },
-          { html: statusCell },
-          { html: sourceCell },
+          { html: priorityName[r.priority] | replace(" ", "&nbsp;"), attributes: { "data-sort-value": loop.index } },
+          { html: itemCell, attributes: { "data-sort-value": (r.item.id if r.kind == "item" else (r.source.title if r.source else missingName[r.key])) } },
+          { html: statusCell, attributes: { "data-sort-value": statusLabel } },
+          { text: r.item.severity if r.kind == "item" and r.item.severity else "", attributes: { "data-sort-value": severityOrder[r.item.severity] if r.kind == "item" and r.item.severity else 4 } },
+          { html: sourceCell, attributes: { "data-sort-value": r.source.title if r.source else missingName[r.key] } },
           { text: sectionName[r.lens] }
         ]), rows) %}
       {% endfor %}
@@ -90,8 +93,16 @@
         {{ govukTable({
           caption: "What needs looking at",
           captionClasses: "govuk-visually-hidden",
-          head: [{ text: "Priority" }, { text: "Item" }, { text: "Status" }, { text: "Assessment" }, { text: "Section" }],
-          rows: rows
+          head: [
+            { text: "Priority", attributes: { "aria-sort": "ascending" } },
+            { text: "Item", attributes: { "aria-sort": "none" } },
+            { text: "Status", attributes: { "aria-sort": "none" } },
+            { text: "Severity", attributes: { "aria-sort": "none" } },
+            { text: "Assessment", attributes: { "aria-sort": "none" } },
+            { text: "Section", attributes: { "aria-sort": "none" } }
+          ],
+          rows: rows,
+          attributes: { "data-module": "moj-sortable-table" }
         }) }}
       </div>
 

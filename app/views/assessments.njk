@@ -10,7 +10,7 @@
 {% endblock %}
 
 {% block content %}
-  <div class="govuk-grid-row">
+  <div class="govuk-grid-row app-pills">
     <div class="govuk-grid-column-full">
       <h1 class="govuk-heading-l">Assessments</h1>
       <p class="govuk-body">Where each feature is up to before it goes to build.</p>
@@ -21,10 +21,10 @@
         {% set wayTag %}{{ assessmentTag({ status: f.way.status, open: f.way.open }) }}{% endset %}
         {% set verdictTag %}{{ assessmentTag({ status: "ready" if f.ready else "not-ready" }) }}{% endset %}
         {% set rows = (rows.push([
-          { html: '<a class="govuk-link" href="/assessments/' + f.slug + '">' + (f.title | escape) + '</a>' },
-          { html: thingTag },
-          { html: wayTag },
-          { html: verdictTag }
+          { html: '<a class="govuk-link" href="/assessments/' + f.slug + '">' + (f.title | escape) + '</a>', attributes: { "data-sort-value": f.title } },
+          { html: thingTag, attributes: { "data-sort-value": f.thing.status } },
+          { html: wayTag, attributes: { "data-sort-value": f.way.status } },
+          { html: verdictTag, attributes: { "data-sort-value": 1 if f.ready else 2 } }
         ]), rows) %}
       {% endfor %}
 
@@ -32,8 +32,14 @@
         {{ govukTable({
           caption: "Features",
           captionClasses: "govuk-visually-hidden",
-          head: [{ text: "Feature" }, { text: "Doing the right thing" }, { text: "Built the right way" }, { text: "Verdict" }],
-          rows: rows
+          head: [
+            { text: "Feature", attributes: { "aria-sort": "none" } },
+            { text: "Doing the right thing", attributes: { "aria-sort": "none" } },
+            { text: "Built the right way", attributes: { "aria-sort": "none" } },
+            { text: "Verdict", attributes: { "aria-sort": "none" } }
+          ],
+          rows: rows,
+          attributes: { "data-module": "moj-sortable-table" }
         }) }}
       </div>
     </div>

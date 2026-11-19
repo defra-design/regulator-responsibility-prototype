@@ -1,5 +1,5 @@
 {
-  "_about": "Feature assessments (brief 2026-11-18-feature-assessments). One entry per feature. Each child is an existing assessment doc: lens 'thing' (doing the right thing) or 'way' (built the right way); type register | requirements | scenarios | accessibility | states. 'data' is the JSON the doc is generated from, if any. 'assessed' is set only by an assessment run (ready-for-build, refine-a-feature, accessibility-review, model-data-states), never by a rebuild or wording change. 'paths' are the prototype files whose changes make the feature need a re-check. Hand-written children (requirements, accessibility) list their open items in 'items' ({ id, title, anchor, pill: { label, colour } quoted from the doc's own tag }) and what passes in 'passes' ({ label, colour, count }), quoted from the doc by the run that assessed them; generated children are read from 'data'. Read by app/utils/find-assessments.js, served at /assessments.",
+  "_about": "Feature assessments (brief 2026-11-18-feature-assessments). One entry per feature. Each child is an existing assessment doc: lens 'thing' (doing the right thing) or 'way' (built the right way); type register | requirements | scenarios | accessibility | states. 'data' is the JSON the doc is generated from, if any. 'assessed' is set only by an assessment run (ready-for-build, refine-a-feature, accessibility-review, model-data-states), never by a rebuild or wording change. 'paths' are the prototype files whose changes make the feature need a re-check. Hand-written children (requirements, accessibility) list their open items in 'items' ({ id, title, anchor, pill: a label from the docs style guide }) and what passes in 'passes' ({ label, count }), quoted from the doc by the run that assessed them; generated children are read from 'data'. Read by app/utils/find-assessments.js, served at /assessments.",
   "features": [
     {
       "slug": "v4-allocation",
@@ -23,11 +23,11 @@
       ],
       "children": [
         { "lens": "thing", "type": "requirements", "doc": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html", "assessed": { "date": "2026-11-13", "sha": "268b5fd7b4b8b20028840d8fa26c0232723bce3e" },
-          "passes": { "label": "Met", "colour": "green", "count": 12 },
+          "passes": { "label": "Met", "count": 12 },
           "items": [
-            {"id":"CA-03","pill":{"label":"Not met","colour":"red"},"title":"Approved people have no submission history. Packaging data history shows only the current submission, not the queried one before it.","anchor":"gaps-first-release"},
-            {"id":"CA-14","pill":{"label":"Partial","colour":"yellow"},"title":"Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.","anchor":"gaps-first-release"},
-            {"id":"Open question 1","pill":{"label":"Open question","colour":"purple"},"title":"Registration and packaging data re-submissions follow the producer’s holder instead of going to Unassigned.","anchor":"gaps-first-release"}
+            {"id":"CA-03","pill":"Not met","title":"Approved people have no submission history. Packaging data history shows only the current submission, not the queried one before it.","anchor":"gaps-first-release"},
+            {"id":"CA-14","pill":"Partial","title":"Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.","anchor":"gaps-first-release"},
+            {"id":"Open question 1","pill":"Open question","title":"Registration and packaging data re-submissions follow the producer’s holder instead of going to Unassigned.","anchor":"gaps-first-release"}
           ] },
         { "lens": "way", "type": "scenarios", "doc": "app/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people.html", "data": "app/docs/cdp-across-journeys/audits/_v4-allocation-lists-scenarios.json", "assessed": { "date": "2026-11-03", "sha": "49cd92203f7040215ea839e70d8fd9dada3c4e65" } },
         { "lens": "way", "type": "scenarios", "doc": "app/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc.html", "data": "app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json", "assessed": { "date": "2026-11-13", "sha": "268b5fd7b4b8b20028840d8fa26c0232723bce3e" } },

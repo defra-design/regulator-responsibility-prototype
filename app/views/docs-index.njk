@@ -25,7 +25,9 @@
       {% macro docLinks(docs) %}
         <ul class="govuk-list govuk-body-s app-docs-card__links">
           {% for doc in docs %}
-            <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a></li>
+            <li><a href="{{ doc.href }}" class="govuk-link govuk-link--no-visited-state">{{ doc.title }}</a>
+              {#- A child of a feature's assessment says which, so it is clear the doc feeds /assessments. -#}
+              {%- for f in assessmentChildren[doc.href] %} <span class="govuk-hint govuk-!-font-size-16 govuk-!-display-inline">Assessment for <a href="/assessments/{{ f.slug }}" class="govuk-link govuk-link--no-visited-state">{{ f.title }}</a></span>{% endfor %}</li>
           {% endfor %}
         </ul>
       {% endmacro %}

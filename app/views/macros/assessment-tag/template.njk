@@ -1,8 +1,10 @@
 {# ============================================================
-   Assessment tag.
+   Assessment status pill.
 
    The status of a feature's lens or child, or its verdict, on /assessments
-   and /assessments/<feature>. Worked out in app/utils/find-assessments.js.
+   and /assessments/<feature>, as a docs .status pill. Labels and colours
+   follow the docs style guide (app/docs/shared/guidance/docs-style-guide.md).
+   The page wraps it in .app-pills so the pill styles apply.
 
    Params:
      status  (required) — "not-assessed", "open", "recheck", "clear",
@@ -10,17 +12,17 @@
      open    — the number to resolve, when status is "open"
    ============================================================ #}
 {%- if params.status == "ready" -%}
-  <strong class="govuk-tag govuk-tag--green">Ready for build</strong>
+  <strong class="status status--good">Ready for build</strong>
 {%- elif params.status == "not-ready" -%}
-  <strong class="govuk-tag govuk-tag--red">Not ready</strong>
+  <strong class="status status--bad">Not ready</strong>
 {%- elif params.status == "clear" -%}
-  <strong class="govuk-tag govuk-tag--green">Clear</strong>
+  <strong class="status status--good">Clear</strong>
 {%- elif params.status == "recheck" -%}
-  <strong class="govuk-tag govuk-tag--yellow">Re-check</strong>
+  <strong class="status status--warn">Re-check</strong>
 {%- elif params.status == "open" -%}
-  <strong class="govuk-tag govuk-tag--orange">{{ params.open }} to resolve</strong>
+  <strong class="status status--bad">{{ params.open }} to resolve</strong>
 {%- elif params.status == "missing" -%}
-  <strong class="govuk-tag govuk-tag--grey">File missing</strong>
+  <strong class="status status--bad">File missing</strong>
 {%- else -%}
-  <strong class="govuk-tag govuk-tag--grey">Not assessed</strong>
+  <strong class="status status--neutral">Not assessed</strong>
 {%- endif -%}

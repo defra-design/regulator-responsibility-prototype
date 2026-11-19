@@ -7,7 +7,7 @@
 
 const fs = require('fs')
 const path = require('path')
-const { assess, REGISTRY } = require('../../app/utils/find-assessments')
+const { assess, PILLS, REGISTRY } = require('../../app/utils/find-assessments')
 
 const ROOT = path.join(__dirname, '..', '..')
 
@@ -105,7 +105,7 @@ test('hand-written children count the items the registry lists for them', () => 
   expect(f.way).toMatchObject({ status: 'open', open: 2 })
 })
 
-test('each open item carries its source page, link and the child page\'s own pill', () => {
+test('each open item carries its source page, link, severity and its pill from the docs style guide', () => {
   const findings = [{ id: 'CS-01', group: 'gap', title: 'T', detail: 'D', decide: 'Q?' }, { id: 'CS-02', group: 'later', title: 'L' }, { id: 'CS-03', group: 'meets', title: 'M' }]
   const files = Object.assign({}, clearFiles, {
     'r.json': JSON.stringify({ findings }),
@@ -113,12 +113,12 @@ test('each open item carries its source page, link and the child page\'s own pil
   })
   const f = run([reg, scen, a11y], files)
   const [r] = f.thing.children
-  expect(r.items[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01', blocking: true, pill: { label: 'Missing', colour: 'red' } })
-  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Later', colour: 'grey' } })
-  expect(r.passes).toEqual({ label: 'Meets', colour: 'green', count: 1 })
+  expect(r.items[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01', blocking: true, pill: { label: 'Not met', status: 'bad' } })
+  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Later', status: 'neutral' } })
+  expect(r.passes).toEqual({ label: 'Met', status: 'good', count: 1 })
   const [s] = f.way.children
-  expect(s.items[0]).toMatchObject({ id: 'S-2', href: 's#S-2', blocking: true, pill: { label: 'High', colour: 'red' } })
-  expect(s.passes).toEqual({ label: 'Works', colour: 'green', count: 1 })
+  expect(s.items[0]).toMatchObject({ id: 'S-2', href: 's#S-2', blocking: true, severity: 'High', pill: { label: 'Not met', status: 'bad' } })
+  expect(s.passes).toEqual({ label: 'Met', status: 'good', count: 1 })
 })
 
 test('design exploration and future release flags are listed but never block', () => {
@@ -130,7 +130,7 @@ test('design exploration and future release flags are listed but never block', (
 
 test('medium and low gaps are listed as not blocking', () => {
   const f = run([reg, scen, a11y], Object.assign({}, clearFiles, { 's.json': scenarios('medium', 'low') }))
-  expect(f.way.children[0].items.map(i => [i.pill.label, i.blocking])).toEqual([['Medium', false], ['Low', false]])
+  expect(f.way.children[0].items.map(i => [i.severity, i.pill.label, i.blocking])).toEqual([['Medium', 'Not met', false], ['Low', 'Not met', false]])
 })
 
 test('a feature with no children is told to run all three assessments', () => {
@@ -151,6 +151,23 @@ test('rows: everything in one list, what needs looking at first, then not blocki
   ].sort((a, b) => ['resolve', 'not-blocking', 'good'].indexOf(a[0]) - ['resolve', 'not-blocking', 'good'].indexOf(b[0])))
   expect(f.rows[0].item.id).toBe('CS-01')
   expect(f.rows.filter(r => r.kind === 'assess').map(r => r.key)).toEqual(['accessibility'])
+})
+
+test('the pill set matches the docs style guide, label for label and colour for colour', () => {
+  const guide = fs.readFileSync(path.join(ROOT, 'app/docs/shared/guidance/docs-style-guide.md'), 'utf8')
+  const labels = guide.slice(guide.indexOf('## Labels'), guide.indexOf('## Sections'))
+  const inGuide = {}
+  labels.replace(/<strong class="status status--(\w+)">([^<]+)<\/strong>/g, (m, cls, label) => { inGuide[label] = cls })
+  expect(inGuide).toEqual(PILLS)
+})
+
+test('a scenario gap takes its pill from its type: rule-unclear is an open question, no-example-data has no example data', () => {
+  const sc = JSON.stringify({ scenarios: [
+    { id: 'S-1', result: 'gap', gap: { severity: 'medium', type: 'rule-unclear' } },
+    { id: 'S-2', result: 'gap', gap: { severity: 'low', type: 'no-example-data' } }
+  ] })
+  const f = run([reg, scen, a11y], Object.assign({}, clearFiles, { 's.json': sc }))
+  expect(f.way.children[0].items.map(i => i.pill)).toEqual([{ label: 'Open question', status: 'warn' }, { label: 'No example data', status: 'neutral' }])
 })
 
 describe('the registry', () => {

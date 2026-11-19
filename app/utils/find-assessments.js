@@ -23,12 +23,32 @@ const LATER = ['later']
 const OPEN_FLAGS = ['missing', 'change', 'question']
 const LATER_FLAGS = ['explore', 'future']
 const WAY_REQUIRED = ['scenarios', 'accessibility']
-// Pills, label and tag colour, copied from the child pages so both say the same:
-// scripts/build-side-by-side.js FLAG and GROUP, build-scenarios-doc.js SEVERITY and RESULTS.
-const FLAG = { meets: ['Meets', 'green'], missing: ['Missing', 'red'], change: ['Needs changing', 'orange'], explore: ['Design exploration', 'blue'], question: ['Open question', 'purple'], future: ['Future release', 'grey'] }
-const FINDING = { gap: FLAG.missing, change: FLAG.change, question: FLAG.question, dropped: ['Left out on purpose: confirm', 'grey'] }
-const SEVERITY = { high: ['High', 'red'], medium: ['Medium', 'orange'], low: ['Low', 'grey'] }
-const pill = function (p) { return { label: p[0], colour: p[1] } }
+// The one set of status pills: label -> .status modifier. Source of truth is the
+// docs style guide, app/docs/shared/guidance/docs-style-guide.md (user, 19 Nov
+// 2026); a test checks this map against it. good = met or done, bad = not met
+// or blocks, warn = needs a decision or a change, neutral = not now or not
+// checked, info = decided.
+const PILLS = {
+  'Met': 'good',
+  'Not met': 'bad',
+  'Partial': 'warn',
+  'Needs changing': 'warn',
+  'Open question': 'warn',
+  'Left out on purpose: confirm': 'warn',
+  'Design exploration': 'neutral',
+  'Future release': 'neutral',
+  'Later': 'neutral',
+  'No example data': 'neutral',
+  'Removed': 'neutral',
+  'Changed on purpose': 'info',
+  'Resolved': 'info'
+}
+const FLAG = { meets: 'Met', missing: 'Not met', change: 'Needs changing', explore: 'Design exploration', question: 'Open question', future: 'Future release' }
+const FINDING = { gap: 'Not met', change: 'Needs changing', question: 'Open question', dropped: 'Left out on purpose: confirm', later: 'Later' }
+// A scenario gap's pill comes from its type; its severity is text beside it.
+const GAP_TYPE = { 'rule-unclear': 'Open question', 'no-example-data': 'No example data' }
+const SEVERITY = { high: 'High', medium: 'Medium', low: 'Low' }
+const pill = function (label) { return { label: label, status: PILLS[label] || 'neutral' } }
 // What to run when a feature has no child of a type.
 const MISSING = [
   { lens: 'thing', type: 'register', key: 'register' },
@@ -54,7 +74,7 @@ function titleOf (text, file) {
 function itemsOf (child, dataText) {
   if (child.type === 'scenarios') {
     return JSON.parse(dataText).scenarios.filter(function (s) { return s.result === 'gap' && s.gap }).map(function (s) {
-      return { id: s.id, title: s.situation, detail: s.gap.gap, decide: s.gap.question || s.gap.suggestedFix, pill: pill(SEVERITY[s.gap.severity] || SEVERITY.low), blocking: s.gap.severity === 'high', anchor: s.id }
+      return { id: s.id, title: s.situation, detail: s.gap.gap, decide: s.gap.question || s.gap.suggestedFix, pill: pill(GAP_TYPE[s.gap.type] || 'Not met'), severity: SEVERITY[s.gap.severity] || '', blocking: s.gap.severity === 'high', anchor: s.id }
     })
   }
   if (child.type === 'register') {
@@ -62,7 +82,7 @@ function itemsOf (child, dataText) {
     if (model.findings) {
       return model.findings.filter(function (f) { return !f.resolution && TO_RESOLVE.concat(LATER).indexOf(f.group) !== -1 }).map(function (f) {
         const blocking = TO_RESOLVE.indexOf(f.group) !== -1
-        return { id: f.id, title: f.title, detail: f.detail, decide: f.decide, pill: pill(blocking ? FINDING[f.group] : ['Later', 'grey']), blocking: blocking, anchor: String(f.id).toLowerCase() }
+        return { id: f.id, title: f.title, detail: f.detail, decide: f.decide, pill: pill(FINDING[f.group]), blocking: blocking, anchor: String(f.id).toLowerCase() }
       })
     }
     const out = []
@@ -77,7 +97,7 @@ function itemsOf (child, dataText) {
   }
   if (child.type === 'states') return []
   return (child.items || []).map(function (i) {
-    return Object.assign({ blocking: true }, i, { pill: i.pill ? { label: i.pill.label, colour: i.pill.colour } : { label: 'Not met', colour: 'red' } })
+    return Object.assign({ blocking: true }, i, { pill: pill(i.pill || 'Not met') })
   })
 }
 
@@ -85,16 +105,16 @@ function itemsOf (child, dataText) {
 // repeats the child's list. Hand-written children give theirs in `passes`.
 function passesOf (child, dataText) {
   if (child.type === 'scenarios') {
-    return { label: 'Works', colour: 'green', count: JSON.parse(dataText).scenarios.filter(function (s) { return s.result === 'pass' }).length }
+    return { label: 'Met', status: 'good', count: JSON.parse(dataText).scenarios.filter(function (s) { return s.result === 'pass' }).length }
   }
   if (child.type === 'register') {
     const model = JSON.parse(dataText)
     let n = 0
     if (model.findings) n = model.findings.filter(function (f) { return f.group === 'meets' }).length
     else (model.sections || []).forEach(function (s) { (s.pairs || []).forEach(function (p) { (p.flags || []).forEach(function (f) { if (f.type === 'meets') n++ }) }) })
-    return { label: 'Meets', colour: 'green', count: n }
+    return { label: 'Met', status: 'good', count: n }
   }
-  return child.passes ? { label: child.passes.label, colour: child.passes.colour, count: child.passes.count } : null
+  return child.passes ? Object.assign(pill(child.passes.label), { count: child.passes.count }) : null
 }
 
 function childStatus (child, deps) {
@@ -215,4 +235,17 @@ function findAssessments () {
   return assess(JSON.parse(fs.readFileSync(REGISTRY, 'utf8')), { read: readFile, log: gitLog })
 }
 
-module.exports = { assess, findAssessments, REGISTRY }
+// Which docs are an assessment's children, by URL: for the /docs index, which
+// says so beside each one. Reads the registry only, no git.
+function assessmentChildren () {
+  const out = {}
+  JSON.parse(fs.readFileSync(REGISTRY, 'utf8')).features.forEach(function (f) {
+    f.children.forEach(function (c) {
+      const h = href(c.doc)
+      out[h] = (out[h] || []).concat({ slug: f.slug, title: f.title })
+    })
+  })
+  return out
+}
+
+module.exports = { assess, findAssessments, assessmentChildren, PILLS, REGISTRY }
