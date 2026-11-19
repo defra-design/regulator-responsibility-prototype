@@ -152,7 +152,7 @@ Write `app/data/changes/<slug>.json`:
   "type": "change",
   "categories": ["content", "logic"],
   "date": "2026-01-31",
-  "why": "One plain sentence saying what was wrong.\n\n**What changed**\n\n- One point per bullet",
+  "why": "One plain sentence saying why.\n\n**What changed**\n\n- One change per bullet",
   "pages": [{ "label": "Contact details", "url": "/apply/contact" }],
   "beforeAfter": [{
     "label": "Contact page",
@@ -181,22 +181,41 @@ Write `app/data/changes/<slug>.json`:
 <!-- /repo-only -->
 
 **The `why` is what matters.** A business analyst can see the screenshots;
-they can't see your reasoning.
+they can't see your reasoning. Write it like a weeknote: what changed, why,
+and where. Write in ASD-STE100 Simplified Technical English.
 
-- **Open with one plain sentence** saying what was wrong. It stands alone as
-  the summary on `/changes`, so don't start with a bullet or bold text.
-- **Then bullets** under bold labels, such as `**What changed**` and
-  `**Also**`. One point per bullet, short sentences.
+- **Why:** open with one or two plain sentences saying what was wrong or
+  what was needed. It stands alone as the summary on `/changes`, so don't
+  start with a bullet or bold text.
+- **What changed:** then `**What changed**`, with one bullet per change.
+- **Where:** the `pages` list. Don't repeat it in the why.
+- **About 100 words.** Go longer only when the change needs it. Add a
+  second bold section only for placeholder copy, or for what did not change
+  where a reader could think it did.
+- **Simplified Technical English:** no more than 20 words in a sentence. One
+  idea in each sentence. Active voice, present tense. Simple, common words.
+  One term for one thing, and the same term the page uses.
 - **Give the numbers:** "The total said 60 and the list showed 65" beats
   "the totals didn't match".
 - **No code words:** no function names or file paths. Say "the assign list",
   not the name of the code behind it.
 - **Flag placeholder copy** such as `[Heading]`, so nobody writes a
   requirement around it.
-- **Keep it to a scan:** about 250 to 300 words and no more than 4 bold
-  sections. Leave out how you checked your work, designs that were replaced
-  before anyone saw them, and long field lists (give the rule and the
-  exceptions).
+- **Leave out:** the problem said twice, how you checked your work, designs
+  replaced before anyone saw them, who sees what (unless that is the
+  change), long field lists, and tidy-ups nobody sees.
+
+Example:
+
+```
+The v4 search boxes did not look like the MoJ search component.
+
+**What changed**
+
+- Each v4 search box uses the MoJ search component, with an icon button.
+- Search results do not change.
+- The Manage organisation search page does not change. It is a question page with a Continue button.
+```
 
 ## 4. Check for an older record of the same thing
 

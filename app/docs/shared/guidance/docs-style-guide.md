@@ -52,6 +52,16 @@ Every assessment page lists its items in three sections, in this order:
 2. **Not blocking:** needs a decision, but not before build.
 3. **Good to know:** met, decided or removed. The `/assessments` pages show these as a count, and the child page holds the list.
 
+## Child pages: one table pattern
+
+Every page that feeds `/assessments` has the same shape. Start a new one from `app/docs/_assessment-template.html`. The generators for side by sides and scenarios output the same shape.
+
+1. **Count strip:** one pill per status present, with its count.
+2. **To resolve**, then **Not blocking**, then **Good to know.** Each is a table: ID | Item | Status | Decide. Leave out the Decide column when no item has one, and leave out a section with nothing in it.
+3. **Supporting detail:** everything else, as sections below.
+
+Give each row `id="<the item's ID>"`, so `/assessments` links straight to it. A list of items is a table, never bullets.
+
 ## Roll-up pills on /assessments
 
 These pills sum up a whole page or feature. They never go on an item.

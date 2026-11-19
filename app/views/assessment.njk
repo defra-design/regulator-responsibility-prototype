@@ -37,7 +37,7 @@
       {% for r in feature.rows %}
         {% set itemCell %}
           {% if r.kind == "item" %}
-            <a class="govuk-link" href="{{ r.item.href }}">{{ r.item.id }}</a> {{ r.item.title }}
+            {% if r.item.id %}<a class="govuk-link" href="{{ r.item.href }}">{{ r.item.id }}</a> {{ r.item.title }}{% else %}<a class="govuk-link" href="{{ r.item.href }}">{{ r.item.title }}</a>{% endif %}
             {% if r.item.decide %}<p class="govuk-body-s govuk-!-margin-top-1 govuk-!-margin-bottom-0"><strong>Decide:</strong> {{ r.item.decide }}</p>{% endif %}
           {% elif r.kind == "recheck" %}
             Changed since {{ r.assessed | displayDate }}
@@ -82,7 +82,7 @@
         {% set statusLabel = r.item.pill.label if r.kind == "item" else (r.passes.label if r.kind == "passes" else r.kind) %}
         {% set rows = (rows.push([
           { html: priorityName[r.priority] | replace(" ", "&nbsp;"), attributes: { "data-sort-value": loop.index } },
-          { html: itemCell, attributes: { "data-sort-value": (r.item.id if r.kind == "item" else (r.source.title if r.source else missingName[r.key])) } },
+          { html: itemCell, attributes: { "data-sort-value": ((r.item.id or r.item.title) if r.kind == "item" else (r.source.title if r.source else missingName[r.key])) } },
           { html: statusCell, attributes: { "data-sort-value": statusLabel } },
           { text: r.item.severity if r.kind == "item" and r.item.severity else "", attributes: { "data-sort-value": severityOrder[r.item.severity] if r.kind == "item" and r.item.severity else 4 } },
           { html: sourceCell, attributes: { "data-sort-value": r.source.title if r.source else missingName[r.key] } },

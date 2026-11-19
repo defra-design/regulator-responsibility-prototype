@@ -25,9 +25,20 @@
         { "lens": "thing", "type": "requirements", "doc": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html", "assessed": { "date": "2026-11-13", "sha": "268b5fd7b4b8b20028840d8fa26c0232723bce3e" },
           "passes": { "label": "Met", "count": 12 },
           "items": [
-            {"id":"CA-03","pill":"Not met","title":"Approved people have no submission history. Packaging data history shows only the current submission, not the queried one before it.","anchor":"gaps-first-release"},
-            {"id":"CA-14","pill":"Partial","title":"Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.","anchor":"gaps-first-release"},
-            {"id":"Open question 1","pill":"Open question","title":"Registration and packaging data re-submissions follow the producer’s holder instead of going to Unassigned.","anchor":"gaps-first-release"}
+            {"id":"CA-03","pill":"Not met","title":"Approved people have no submission history. Packaging data history shows only the current submission, not the queried one before it.","anchor":"ca-03"},
+            {"id":"CA-14","pill":"Partial","title":"Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.","anchor":"ca-14"},
+            {"id":"Open question 1","pill":"Open question","title":"Registration and packaging data re-submissions follow the producer’s holder instead of going to Unassigned.","anchor":"open-question-1"},
+            {"title":"The Completed tab: last 12 months on registration, packaging data and approved people, one relevant year on certificates. Open question 1 assumes it exists.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Case notes on registration, packaging data and certificates.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Allocation by producer on registration: assigning one submission moves the producer’s others and its January to June packaging data.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"A queried case stays with whoever holds it.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"No reassign: a held case must be unassigned before it is assigned again.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Workload per person on the bulk assign screen, and a warning when someone took cases meanwhile.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Search shows who holds a case (not on approved people).","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Download report on registration, packaging data and certificates.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Allocation only within the regulator’s own nation. Approved people can transfer an organisation to another regulator.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"Work tabs open oldest first; Completed newest first.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
+            {"title":"A second role: Team workload (?view=future) and the basic user, who cannot assign. The requirements now have a single role.","pill":"Open question","blocking":false,"anchor":"not-blocking"}
           ] },
         { "lens": "way", "type": "scenarios", "doc": "app/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people.html", "data": "app/docs/cdp-across-journeys/audits/_v4-allocation-lists-scenarios.json", "assessed": { "date": "2026-11-03", "sha": "49cd92203f7040215ea839e70d8fd9dada3c4e65" } },
         { "lens": "way", "type": "scenarios", "doc": "app/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc.html", "data": "app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json", "assessed": { "date": "2026-11-13", "sha": "268b5fd7b4b8b20028840d8fa26c0232723bce3e" } },

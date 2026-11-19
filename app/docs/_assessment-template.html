@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>[Artifact title]</title>
+  <meta name="description" content="[One-line summary shown in the artifacts list]">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="YYYY-MM-DD">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <!--
+    No <style> block. The reading styles (measure, tables, spacing, screenshots
+    with .app-doc-figure or figure.shot, .option-card, section breaks, .status pills, print) live in _docs.scss and apply to
+    every doc. Add page CSS only for something no other doc needs.
+  -->
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!--
+    Leave this marker in place and do not paste a header or footer into this
+    file. app/lib/docs-chrome.js swaps the marker for the Defra header and
+    service navigation when the doc is served, and adds the footer at the end
+    of the body. It renders app/views/includes/defra-chrome/*.njk — the same
+    files the prototype's own pages use, so the chrome can only change in one
+    place. A doc with no marker is treated as a fragment and left alone.
+  -->
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <!--
+        ASSESSMENT CHILD TEMPLATE. Copy this file for any doc that rates
+        something and is a child of a feature at /assessments (a requirements
+        status, an accessibility check, an audit). Generated child docs
+        (build-side-by-side.js, build-scenarios-doc.js) output the same shape.
+
+        The shape, in this order:
+          1. Count strip: one pill per status present, with its count.
+          2. To resolve: what blocks build.            id="resolve"
+          3. Not blocking: a decision, not before build. id="not-blocking"
+          4. Good to know: met, decided, removed.        id="good-to-know"
+          5. Supporting detail: anything else, as sections.
+
+        Every item is a table row: ID | Item | Status | Decide (Decide only
+        when an item has one). The status is ONE pill from the docs style guide
+        (/docs/shared/guidance/docs-style-guide): label, colour and section
+        from there, never a new one. Severity, release scope and evidence are
+        text columns. Leave out a section with nothing in it. Give each row
+        id="[the item's ID]" so /assessments can link to it.
+
+        Then list the doc as a child in app/docs/_assessments.json, with its
+        items (id, title, pill, blocking) and what passes, quoted from here.
+      -->
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#resolve">To resolve</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-blocking">Not blocking</a></li>
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
+              <li class="moj-side-navigation__item"><a href="#section-one">[Section heading]</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">[Artifact title]</h1>
+
+          <p class="govuk-body">[Summary]</p>
+
+          <!-- 1. Count strip: one pill per status present, then its count. -->
+          <p class="govuk-body">
+            <strong class="status status--bad">Not met</strong> [N]
+            <strong class="status status--warn">Open question</strong> [N]
+            <strong class="status status--good">Met</strong> [N]
+          </p>
+
+          <section id="resolve">
+            <h2 class="govuk-heading-l">To resolve</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">[Table caption]</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Decide</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="[id]">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#[id]">[ID]</a></td>
+                  <td class="govuk-table__cell">[Item]</td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">[Decide]</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="not-blocking">
+            <h2 class="govuk-heading-l">Not blocking</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">[Table caption]</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Decide</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="[id]">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#[id]">[ID]</a></td>
+                  <td class="govuk-table__cell">[Item]</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">[Decide]</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--s">[Table caption]</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="[id]">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#[id]">[ID]</a></td>
+                  <td class="govuk-table__cell">[Item]</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="section-one">
+            <h2 class="govuk-heading-l">[Section heading]</h2>
+            <p class="govuk-body">[Body]</p>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

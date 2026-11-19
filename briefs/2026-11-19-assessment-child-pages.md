@@ -64,6 +64,10 @@ area: Notes and thinking library: assessment child pages (registers, side by sid
      - The style guide is `app/docs/shared/guidance/docs-style-guide.md`, and a test keeps `find-assessments.js` equal to it.
      - The parent and index tables are sortable.
   6. **Agreed (user, 19 Nov 2026):** the pill for missing example data is "No example data". The packaged defaults stay unchanged, and the states page, accessibility template and archived readiness docs are left alone ("fine").
+  8. **Reusable child template (user, 19 Nov 2026):** "lets re-work them into a re-usable template ideally using tables to make it easier to parse information and see the status".
+     - The template is one table pattern: `app/docs/_assessment-template.html`, plus a "Child pages" section in the style guide.
+     - Hand-written docs copy it, and the generators output the same markup.
+     - On the requirements doc, "In the prototype but not in the requirements" items are Open question, Not blocking, and "Changes from earlier decisions" are Changed on purpose, Good to know.
   7. **/docs index:** each assessment child says so ("Assessment for <feature>"). The user said: "make it clear what child … pages. assuming it might not matter because the assessment page is different".
 - **Assumptions:**
   - **Assumption:** the requirements doc's 18 "First release" pills and its "Exploration" h3 tags are scope labels, not item statuses, so they stay.

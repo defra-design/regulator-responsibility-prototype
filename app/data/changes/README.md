@@ -27,7 +27,7 @@ process.
   "type": "new",
   "categories": ["logic"],
   "date": "2026-07-16",
-  "why": "One plain sentence saying what was wrong.\n\n**The problem**\n\n- A short bullet per problem.\n\n**What changed**\n\n- A short bullet per change.",
+  "why": "One plain sentence saying why.\n\n**What changed**\n\n- One change per bullet.",
   "milestones": ["coc-iteration-2"],
   "needs": ["CWM-08"],
   "pages": [
@@ -118,44 +118,45 @@ The dev server serves the old design to anyone looking for those few seconds.
 
 ## Writing the why
 
-Short, simple language and bullet points. A BA is scanning this to update
-requirements, not reading an essay.
+Write it like a weeknote: what changed, why, and where. Write in ASD-STE100
+Simplified Technical English. A BA scans it to update requirements.
 
-- **Open with one plain sentence** saying what was wrong. It has to work alone:
-  `/changes` shows the first paragraph as the summary, via the `firstParagraph`
-  filter, so a bullet or a bold heading first renders as literal markdown there.
-- **Then bullets**, grouped under bold labels — `**The problem**`,
-  `**What changed**`, and `**Also**` for supporting fixes that came along.
-- **One point per bullet.** Short sentences. Break a long one in two.
+- **Why:** open with one or two plain sentences saying what was wrong or what
+  was needed. It has to work alone: `/changes` shows the first paragraph as the
+  summary, via the `firstParagraph` filter, so a bullet or a bold heading first
+  renders as literal markdown there.
+- **What changed:** then `**What changed**`, with one bullet per change.
+- **Where:** the `pages` list. Don't repeat it in the why.
+- **About 100 words.** Go longer only when the change needs it. Add a second
+  bold section only for placeholder copy, or for what did not change where a
+  reader could think it did.
+- **Simplified Technical English:** no more than 20 words in a sentence. One
+  idea in each sentence. Active voice, present tense. Simple, common words. One
+  term for one thing, and the same term the page uses.
 - **Give the numbers.** "The Pending total said 60. The Assigned figure said
   65." beats "the totals did not reconcile".
-- **No jargon, no function names, no file paths.** The reader does not read the
-  code. Say "the assign list", not `getAssignableMembers`.
-- **Say what is a placeholder** and what is real, so nobody writes a
-  requirement around `[My name]`.
+- **No jargon, no function names, no file paths.** Say "the assign list", not
+  `getAssignableMembers`.
+- **Say what is a placeholder**, so nobody writes a requirement around
+  `[My name]`.
+- **Leave out:** the problem said twice, how you checked your work, designs
+  replaced before anyone saw them, who sees what (unless that is the change),
+  long field lists, and tidy-ups nobody sees.
 
-Prose paragraphs are the old house style — bullets replaced them because a BA
-has to scan a record, spot what moves a requirement, and get out.
+Example:
 
-**Length: roughly 250–300 words, at most four bold-labelled sections.** Records
-grow without anyone deciding to grow them — a change gets built over several
-turns and each turn adds its bit. One reached eight sections and 700 words
-before it was cut to 275 with no loss a reader would notice. Over budget
-usually means one of these has crept in:
+```
+The v4 search boxes did not look like the MoJ search component.
 
-- **Verification evidence** — that row counts were checked against the screen,
-  or a sort was re-run to prove it held. That is how the writer got confident,
-  not something the reader acts on. Say the behaviour, not the proof.
-- **Superseded designs** — an option built and replaced inside the same piece of
-  work never reached anyone. Mention it only where someone might still meet it.
-- **Exhaustive field lists** — give the rule plus the exceptions, not three
-  near-identical lists. Anyone needing the exact set can open the thing.
-- **The problem twice** — the opening sentence already carries it, so a
-  `**The problem**` section that restates it earns nothing.
+**What changed**
 
-What always earns its place: what changed, what the user now gets, anything
-departing from a written requirement and why, and open questions owned by
-someone else. Put each point in the section a reader would look for it in.
+- Each v4 search box uses the MoJ search component, with an icon button.
+- Search results do not change.
+- The Manage organisation search page does not change. It is a question page with a Continue button.
+```
+
+This style is a trial from 19 November 2026. Records written before then keep
+the older, longer style (250–300 words); they have not been rewritten.
 
 Files starting with `_` and anything that is not `.json` are ignored, so this
 README is safe here.
