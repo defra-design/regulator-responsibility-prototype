@@ -138,6 +138,21 @@ test('a feature with no children is told to run all three assessments', () => {
   expect(f.thing.missing.concat(f.way.missing)).toEqual(['register', 'scenarios', 'accessibility'])
 })
 
+test('rows: everything in one list, what needs looking at first, then not blocking, then good to know', () => {
+  const files = Object.assign({}, clearFiles, {
+    'r.json': JSON.stringify({ findings: [{ id: 'CS-01', group: 'gap', title: 'T' }, { id: 'CS-02', group: 'meets', title: 'M' }] }),
+    's.json': JSON.stringify({ scenarios: [{ id: 'S-1', result: 'gap', situation: 'L', gap: { severity: 'low' } }, { id: 'S-2', result: 'pass' }] })
+  })
+  const f = run([reg, scen], files, true)
+  expect(f.rows.map(r => [r.priority, r.kind])).toEqual([
+    ['resolve', 'item'], ['resolve', 'recheck'], ['resolve', 'assess'], ['resolve', 'recheck'],
+    ['not-blocking', 'item'],
+    ['good', 'passes'], ['good', 'passes']
+  ].sort((a, b) => ['resolve', 'not-blocking', 'good'].indexOf(a[0]) - ['resolve', 'not-blocking', 'good'].indexOf(b[0])))
+  expect(f.rows[0].item.id).toBe('CS-01')
+  expect(f.rows.filter(r => r.kind === 'assess').map(r => r.key)).toEqual(['accessibility'])
+})
+
 describe('the registry', () => {
   const registry = JSON.parse(fs.readFileSync(REGISTRY, 'utf8'))
   const exists = f => fs.existsSync(path.join(ROOT, f))

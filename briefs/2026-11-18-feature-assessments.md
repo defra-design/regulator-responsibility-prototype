@@ -187,6 +187,8 @@ The user asked Claude to provide interim wording on 18 Nov 2026 (decision 5). Al
 | feature page | Item pill, register | Left out on purpose: confirm | Existing: `scripts/build-side-by-side.js:83` |
 | feature page | Requirements pills | Met / Partial / Not met | Existing: `app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html` tags |
 | feature page | Never-run checks in What needs looking at | Findings register / Scenarios and gaps / Accessibility check | Claude, interim (user, 18 Nov 2026) |
+| feature page | Column | Priority | Claude, interim (user, 18 Nov 2026) |
+| feature page | Priority value | Good to know | User, 19 Nov 2026 (chose the three sections To resolve / Not blocking / Good to know) |
 | /assessments, feature page | Feature names | The eight names in the "Features and their children" table, without the brackets | Claude, interim (user, 18 Nov 2026) |
 
 **Wording to remove**
@@ -196,7 +198,6 @@ The user asked Claude to provide interim wording on 18 Nov 2026 (decision 5). Al
 | feature page (19 Nov 2026: the To do list became per-source tables) | To do |
 | feature page (19 Nov 2026: the To do list became per-source tables) | Each of these blocks Ready for build. |
 | feature page (19 Nov 2026: the To do list became per-source tables) | Resolve |
-| feature page (19 Nov 2026: the To do list became per-source tables) | Decide: |
 | feature page (19 Nov 2026: the To do list became per-source tables) | From |
 | feature page (19 Nov 2026: the To do list became per-source tables) | Assess |
 | feature page (19 Nov 2026: the To do list became per-source tables) | Medium and low gaps: decisions to make before build, but they don't block it. |

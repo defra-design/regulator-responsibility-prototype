@@ -132,6 +132,32 @@ function lensStatus (children, required) {
   return { status: 'clear', open: 0 }
 }
 
+// Everything on the feature in one list, sorted by what needs looking at
+// (user, 19 Nov 2026): To resolve (blocks build: blocking items, re-checks,
+// checks never run, missing files), then Not blocking, then Good to know
+// (what passes, as a count: the child holds the list).
+const PRIORITY = ['resolve', 'not-blocking', 'good']
+function rowsOf (lenses) {
+  const rows = []
+  lenses.forEach(function (l) {
+    l.missing.forEach(function (key) { rows.push({ priority: 'resolve', kind: 'assess', key: key, lens: l.id }) })
+    l.children.forEach(function (c) {
+      const source = { title: c.title, href: c.href + (c.hash ? '#' + c.hash : '') }
+      if (c.status === 'missing') { rows.push({ priority: 'resolve', kind: 'missing', source: source, lens: l.id }); return }
+      c.items.forEach(function (i) {
+        rows.push({ priority: i.blocking ? 'resolve' : 'not-blocking', kind: 'item', item: i, source: source, lens: l.id })
+      })
+      if (c.changed === true) rows.push({ priority: 'resolve', kind: 'recheck', type: c.type, assessed: c.assessed, changes: c.changes, source: source, lens: l.id })
+      if (c.passes && c.passes.count) rows.push({ priority: 'good', kind: 'passes', passes: c.passes, source: source, lens: l.id })
+      else if (!c.items.length && c.changed !== true) rows.push({ priority: 'good', kind: 'clear', source: source, lens: l.id })
+    })
+  })
+  // Stable: within a priority, rows keep their lens and page order.
+  return rows.map(function (r, n) { return [r, n] }).sort(function (a, b) {
+    return PRIORITY.indexOf(a[0].priority) - PRIORITY.indexOf(b[0].priority) || a[1] - b[1]
+  }).map(function (p) { return p[0] })
+}
+
 // Pure: deps.read(file) -> text or null; deps.log(sha, paths) -> [{ sha, date, subject }]
 // of commits to paths since sha, or null when it can't tell (no git, unknown sha).
 function assess (registry, deps) {
@@ -160,6 +186,7 @@ function assess (registry, deps) {
       thing: thingLens,
       way: wayLens,
       ready: thingLens.status === 'clear' && wayLens.status === 'clear',
+      rows: rowsOf([{ id: 'thing', missing: thingLens.missing, children: thing }, { id: 'way', missing: wayLens.missing, children: way }]),
       evidence: (f.evidence || []).map(function (file) {
         const text = deps.read(file)
         return { title: text === null ? path.basename(file) : titleOf(text, file), href: href(file), missing: text === null }

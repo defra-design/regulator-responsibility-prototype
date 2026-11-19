@@ -131,7 +131,7 @@ Once a feature is in the prototype and before engineers build it, the `refine-a-
 
 One place says where each feature is up to: `/assessments` (index) and `/assessments/<feature>`, worked out on each request by `app/utils/find-assessments.js` from the registry `app/docs/_assessments.json` and git. Brief: `briefs/2026-11-18-feature-assessments.md`.
 
-Each feature page opens with **What needs looking at**: one row per source page (and per check never run) with its status. Then each section (Doing the right thing, Built the right way) has a block per source page: its status, a pass count under the child's own pill (the list stays on the child, never copied), a Changed since note with what to re-run and the commits, and a **To resolve** table (ID · item · the child's own pill · decide), with **Not blocking** folded below. Pills and labels are copied from the child generators (`FLAG`/`GROUP` in `build-side-by-side.js`, `SEVERITY`/`RESULTS` in `build-scenarios-doc.js`) so parent and child always say the same. It answers two questions from its children. The children are existing docs; the registry only lists them.
+Each feature page is one table, **What needs looking at** (user, 19 Nov 2026): every item from every source page, sorted **To resolve** (blocking items, re-checks with what to re-run and the commits, checks never run) → **Not blocking** (medium and low gaps, Design exploration, Future release, Later) → **Good to know** (what passes, as a count under the child's own pill, linking to the child, which holds the list). Columns: Priority · Item (ID link, title, Decide) · Status (the child's own pill) · Assessment (source page) · Section. Pills and labels are copied from the child generators (`FLAG`/`GROUP` in `build-side-by-side.js`, `SEVERITY`/`RESULTS` in `build-scenarios-doc.js`). It answers two questions from its children. The children are existing docs; the registry only lists them.
 
 | Lens | Child type | What it compares | Produced by | Open count read from |
 |---|---|---|---|---|
@@ -148,7 +148,7 @@ Each feature page opens with **What needs looking at**: one row per source page 
 - Ready for build only when both lenses are Clear.
 
 **Working with it:**
-- **Working through a feature's To do** ("go through v4 allocation", "resolve what needs looking at"): take the To resolve items in the page's order, source page by source page, one at a time, with the four-option picker from memory `feedback-analysis-doc-triage` (agree, fix now · challenge or void · open question · future release). Record each decision in the item's own doc, never on the page:
+- **Working through a feature's To do** ("go through v4 allocation", "resolve what needs looking at"): take the To resolve rows in the page's order, one at a time, with the four-option picker from memory `feedback-analysis-doc-triage` (agree, fix now · challenge or void · open question · future release). Record each decision in the item's own doc, never on the page:
   - register finding → its `resolution` in the JSON, then rebuild
   - scenario gap → re-test, then `pass` with `resolvedGap`/`fixed`, or `notAGap`
   - requirements or accessibility item → the doc itself, then remove the item from the child's `items` in the registry
