@@ -13,10 +13,14 @@
 // URL: /v3/caseworking/submission-files
 //   (no params)     -> list of available example files
 //   ?file=<id>      -> the selected file rendered as a scrollable table
+//   ?org=<orgId>&kind=registration|packaging&key=<key>
+//                   -> one producer's generated file (lib/generated-submissions.js);
+//                      key is "<year>" for registration, "<data year>-H1|H2|P0" for
+//                      packaging, with "-v1" for the first file of a re-submission
 // ============================================
 
 const { getVersion } = require('../../utils/route-utils');
-const { listSubmissionFiles, getSubmissionFile } = require('../../lib/submission-files');
+const { listSubmissionFiles, getSubmissionFile, getGeneratedSubmissionFile } = require('../../lib/submission-files');
 
 const BASE = '/caseworking/submission-files';
 const VIEW = 'caseworking/submission-files/index';
@@ -27,8 +31,10 @@ function registerSubmissionFilesRoutes (router) {
     const base = '/' + version + BASE;
     const fileId = req.query.file;
 
-    if (fileId) {
-      const file = getSubmissionFile(fileId);
+    if (fileId || req.query.org) {
+      const file = fileId
+        ? getSubmissionFile(fileId)
+        : getGeneratedSubmissionFile(req.query.kind, req.query.org, req.query.key);
       if (file) {
         return res.render(version + '/' + VIEW, { mode: 'file', base: base, file: file });
       }

@@ -2,9 +2,10 @@
 // DATA COMPARISON ENGINE
 // ============================================
 // Pure analysis for the "Compare data across reporting periods" caseworking
-// proof of concept. Reads ONLY data/data-comparison-poc.json and returns
-// computed view models. No session access, no request objects, no I/O beyond
-// the one fixture. The route (routes/v3/data-comparison.js) does all session/
+// proof of concept. Reads every producer's comparison data from
+// lib/generated-submissions.js (built from the same model as its files), and
+// the thresholds and three hand-set producers from data/data-comparison-poc.json.
+// Returns computed view models. No session access, no request objects. The route (routes/v3/data-comparison.js) does all session/
 // render work; this lib is just the comparison maths.
 //
 // What it does: given a chosen submission (packaging or registration) and a
@@ -28,13 +29,24 @@
 const path = require('path');
 const fs = require('fs');
 
+const generated = require('./generated-submissions');
+
 const DATA_PATH = path.join(__dirname, '../data/data-comparison-poc.json');
 
-// The fixture is static and large (every real producer), so parse it once and
-// cache it. No session state depends on it, so a module-level cache is safe.
+// Built once and cached: no session state depends on it. The fixture keeps the
+// thresholds and the hand-set producers (generated.PINNED); every other
+// producer comes from the generator, so its comparison agrees with its files.
 let _cache = null;
 function load () {
-  if (!_cache) { _cache = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8')); }
+  if (!_cache) {
+    const fixture = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
+    const pinned = fixture.producers.filter(function (p) { return generated.PINNED.indexOf(p.orgId) !== -1; });
+    const others = generated.producerIds()
+      .filter(function (id) { return generated.PINNED.indexOf(id) === -1; })
+      .map(generated.comparison)
+      .filter(Boolean);
+    _cache = Object.assign({}, fixture, { producers: pinned.concat(others) });
+  }
   return _cache;
 }
 
@@ -528,7 +540,8 @@ function packagingIssues (rows, baseLabel, currentLabel) {
   const issues = [];
   rows.forEach(function (r) {
     if (!r.flag) return;
-    const name = r.label + ' (' + r.sublabel.toLowerCase() + ')';
+    // A small producer's rows have no household split, so no bracket.
+    const name = r.sublabel ? (r.label + ' (' + r.sublabel.toLowerCase() + ')') : r.label;
     if (r.status === 'removed') {
       issues.push({ severity: r.flag, title: name + ' no longer reported', detail: r.base + ' reported in ' + baseLabel + ', none in ' + currentLabel + '.' });
     } else if (r.status === 'added') {
@@ -635,6 +648,10 @@ function buildComparison (opts) {
     if (!producer.registration.some(function (r) { return (r.dataYear || r.year) === dataYear; })) return missing('Registration ' + dataYear);
     if (!producer.packaging.some(function (s) { return s.year === dataYear; })) return missing(dataYear);
     const r = buildReconcile(producer, dataYear, thresholds);
+    result.fileRefs = {
+      base: producer.registration.find(function (x) { return (x.dataYear || x.year) === dataYear; }).ref,
+      current: producer.packaging.find(function (s) { return s.year === dataYear; }).ref
+    };
     result.reconcile = r;
     result.issues = r.issues;
     result.baseLabel = 'Registration';
@@ -680,6 +697,11 @@ function buildComparison (opts) {
   }
 
   if (!baseSub) { result.notFound = true; return result; }
+
+  // The file behind each side. On a re-submission the base is the first file of the same submission.
+  result.fileRefs = mode === 'resubmission'
+    ? { base: sub.ref, baseVersion: 1, current: sub.ref }
+    : { base: baseSub.ref, current: currentSub.ref };
 
   // Labels for the two sides.
   if (opts.type === 'packaging') {
@@ -746,8 +768,8 @@ function buildRegistrationTrend (producer, sub, yearsBack) {
   return { unit: '£', label: 'Annual turnover', points: out };
 }
 
-// Representative full submission files for download (one sample per process —
-// the prototype links both sides of a comparison to the file for that process).
+// The sample file for each process: the fallback when a side of a comparison
+// has no file of its own (lib/generated-submissions.js builds each producer's).
 const DOWNLOAD_FILES = {
   packaging: '/public/submission-files/packaging-data/sample-2025-h2.csv',
   registration: '/public/submission-files/organisation-details/sample-registration.csv'
@@ -766,9 +788,10 @@ function decorate (result) {
   // submissions of the same process.
   const baseType = result.mode === 'reconcile' ? 'registration' : result.type;
   const currentType = result.mode === 'reconcile' ? 'packaging' : result.type;
+  const refs = result.fileRefs || {};
   result.downloads = {
-    base: { label: result.baseLabel, href: DOWNLOAD_FILES[baseType] },
-    current: { label: result.currentLabel, href: DOWNLOAD_FILES[currentType] }
+    base: { label: result.baseLabel, href: (refs.base && generated.downloadFor(result.orgId, baseType, refs.base, refs.baseVersion)) || DOWNLOAD_FILES[baseType] },
+    current: { label: result.currentLabel, href: (refs.current && generated.downloadFor(result.orgId, currentType, refs.current)) || DOWNLOAD_FILES[currentType] }
   };
 
   result.counts = {

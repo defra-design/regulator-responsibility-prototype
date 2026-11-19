@@ -16,6 +16,7 @@
 // so this page and the lists cannot disagree.
 
 var submissionHistory = require('../../../lib/v4/submission-history')
+var generatedSubmissions = require('../../../lib/generated-submissions')
 var searchTermRules = require('../../../lib/v4/search-term')
 var payments = require('../../../lib/data/payments')
 var buildPreviousCertificates = require('../../../lib/data/certificates').buildPreviousCertificates
@@ -171,7 +172,9 @@ function registerOrganisationViewRoutes (router, d) {
       statusClass: d.pdTagClasses[latest.displayStatus || latest.packagingStatus] || '',
       date: latest.date,
       sortTime: new Date(latest.date).getTime(),
-      ref: latest.refNumber
+      ref: latest.refNumber,
+      downloadHref: generatedSubmissions.fileUrl('packaging', orgId,
+        ((String(latest.SubmissionPeriod).match(/(20\d\d)/) || [])[1] || (parseInt(latest.year, 10) - 1)) + '-' + generatedSubmissions.halfOf(latest.SubmissionPeriod))
     }
     return [current].concat(submissionHistory.packagingHistory(latest, d.pdTagClasses, family))
       .sort(function (a, b) { return b.sortTime - a.sortTime })

@@ -20,6 +20,20 @@ Put any new example submission file here, in the folder for its type.
 | `brand/template-brand-details.csv` | Brand information | RPD template |
 | `partner/template-partner-details.csv` | Partner information | RPD template |
 
+## Each producer's own files
+
+Not stored here. `app/lib/generated-submissions.js` builds a registration
+(organisation details) file and packaging data files for every producer in
+`app/data/submissions.json`, for each year from registration 2024 (small
+producers from 2025), when someone asks for one. They use the column headers of
+the example files above. Brief: `briefs/2026-11-19-generated-submission-files.md`.
+
+- Download: `/generated-submission-files/<registration|packaging>/<orgId>/<key>/<file name>`.
+  The key is the registration year (`2026`; a scheme adds `-L` or `-S`), or the
+  data year and period (`2025-H1`, `2025-H2`, `2025-P0`). Add `-v1` for the first
+  file of a re-submitted submission.
+- View in the browser: `/v3/caseworking/submission-files?org=<orgId>&kind=packaging&key=2025-H1`.
+
 ## Using them
 
 **In a page.** `app/lib/submission-files.js` reads and parses these into

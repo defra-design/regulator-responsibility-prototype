@@ -8,7 +8,7 @@
   {% set rows = [] %}
   {% for e in registrationHistory %}
     {% set h1Html %}{% if e.connectedH1 %}{{ e.connectedH1.period }}<br>{{ govukTag({ text: e.connectedH1.status, classes: e.connectedH1.statusClass }) }}{% else %}<span class="app-empty-state">No data</span>{% endif %}{% endset %}
-    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ registrationDownloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ e.ref }}</span></a>{% endset %}
+    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ e.downloadHref or registrationDownloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ e.ref }}</span></a>{% endset %}
     {% set _ = rows.push([
       { text: e.year },
       { text: e.ref },

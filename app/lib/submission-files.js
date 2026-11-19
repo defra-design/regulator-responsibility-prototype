@@ -207,4 +207,23 @@ function getSubmissionFilePath (id) {
   return entry ? path.join(entry.dir || PACKAGING_DIR, entry.file) : null;
 }
 
-module.exports = { listSubmissionFiles, getSubmissionFile, getSubmissionFilePath };
+// One producer's generated file (lib/generated-submissions.js), in the shape
+// getSubmissionFile returns, so the viewer shows it like any other. Not in the
+// registry: there is one per producer and period, so they stay off the index.
+// kind: 'registration' | 'packaging'; key as the download route takes it.
+function getGeneratedSubmissionFile (kind, orgId, key) {
+  const file = require('./generated-submissions').fileByKey(kind, orgId, key);
+  if (!file) return null;
+  const sample = REGISTRY.find(function (e) { return e.file === 'sample-registration.csv'; });
+  return {
+    id: kind + '-' + orgId + '-' + key,
+    title: file.name,
+    caption: kind === 'registration' ? sample.caption : null,
+    file: file.name,
+    headers: file.headers,
+    rows: file.rows,
+    rowCount: file.rowCount
+  };
+}
+
+module.exports = { listSubmissionFiles, getSubmissionFile, getSubmissionFilePath, getGeneratedSubmissionFile };

@@ -95,6 +95,7 @@ var enrichCertificates = require('../../lib/data/certificates').enrichCertificat
 // Each regulator's pools hold only the producers in its own nation.
 var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
 var submissionHistory = require('../../lib/v4/submission-history')
+var generatedSubmissions = require('../../lib/generated-submissions')
 var searchTermRules = require('../../lib/v4/search-term')
 var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
@@ -822,9 +823,9 @@ function withFormattedFees (submission) {
   return Object.assign({}, formatted, { registrationFees: fees })
 }
 
-// No record holds an organisation details file, so the row points at the
-// sample the repo already serves for that producer size — a name on the page
-// that downloads something real, rather than a generated one that does not.
+// The file name the page shows for each producer size. Download serves the
+// producer's own generated file under that name (lib/generated-submissions.js);
+// a record that is not a producer gets this sample itself.
 var ORG_DETAILS_FILES = {
   'Large producer': 'sample-registration.csv',
   'Small producer': 'sample-registration-small-producer.csv',
@@ -937,9 +938,8 @@ function markAnsweredQueries (rows) {
   })
 }
 
-// No record holds a packaging data file, so Download serves the published
-// example file for that producer size — a real CSV behind the name the page
-// shows. Same approach as ORG_DETAILS_FILES on registration.
+// The published example file for each producer size: the fallback for a row
+// with no generated file (lib/generated-submissions.js builds each producer's own).
 var PACKAGING_EXAMPLE_FILES = {
   'Large producer': 'example-2025-large-producer.csv',
   'Small producer': 'example-2025-small-producer.csv',
@@ -2016,7 +2016,10 @@ function registerCdpMigrationRoutes (router) {
       match: match,
       submission: submission,
       historyFamily: historyFamily,
-      downloadUrl: '/public/submission-files/organisation-details/' + fileName,
+      // The producer's own file, saved under the name the page shows.
+      downloadUrl: generatedSubmissions.fileUrl('registration', submission.orgId,
+        submission.year + (req.query.size ? '-' + String(req.query.size).charAt(0).toUpperCase() : '') +
+        (historyFamily.length > 1 && !originalRef ? '-v1' : ''), fileName),
       history: submissionHistory.registrationHistory(historyFamily, submission.refNumber, REGISTRATION_TAG_CLASSES)
     }
   }
@@ -2734,8 +2737,10 @@ function registerCdpMigrationRoutes (router) {
     var family = withPackagingOverrides(pdSubmissions.family(loadPackagingData(), row), req)
     return {
       submission: submission,
-      downloadUrl: '/public/submission-files/packaging-data/' +
-        (PACKAGING_EXAMPLE_FILES[submission.typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']),
+      // The producer's own file, saved under the name the page shows.
+      downloadUrl: generatedSubmissions.fileUrl('packaging', submission.orgId,
+        ((String(submission.SubmissionPeriod).match(/(20\d\d)/) || [])[1] || (parseInt(submission.year, 10) - 1)) +
+        '-' + generatedSubmissions.halfOf(submission.SubmissionPeriod), submission.packagingDataFile),
       history: submissionHistory.packagingHistory(submission, PACKAGING_TAG_CLASSES, family)
     }
   }

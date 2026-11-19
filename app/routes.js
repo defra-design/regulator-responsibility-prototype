@@ -1528,6 +1528,22 @@ router.get('/artifacts/:filename', function (req, res) {
  * These route files are loaded here so they can use the version
  * information set by the middleware above.
  */
+// A producer's generated registration or packaging data file, built on request
+// (lib/generated-submissions.js). The last path segment is the name the file
+// saves as. A record with no generated file gets the published example file.
+router.get('/generated-submission-files/:kind/:orgId/:key/:name', function (req, res) {
+  const generated = require('./lib/generated-submissions');
+  const file = generated.fileByKey(req.params.kind, req.params.orgId, req.params.key, req.params.name);
+  if (!file) {
+    return res.redirect('/public/submission-files/' + (req.params.kind === 'registration'
+      ? 'organisation-details/sample-registration.csv'
+      : 'packaging-data/example-2025-large-producer.csv'));
+  }
+  res.set('Content-Type', 'text/csv; charset=utf-8');
+  res.set('Content-Disposition', 'attachment; filename="' + String(file.name).replace(/[^\w.\-]/g, '_') + '"');
+  res.send(generated.toCsv(file));
+});
+
 require("./routes/v0");
 require("./routes/v1");
 require("./routes/v2");

@@ -7,7 +7,7 @@
 {% if packagingHistory.length %}
   {% set rows = [] %}
   {% for e in packagingHistory %}
-    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ packagingDownloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ e.period }}</span></a>{% endset %}
+    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ e.downloadHref or packagingDownloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ e.period }}</span></a>{% endset %}
     {% set _ = rows.push([
       { text: e.period },
       { text: e.date },
