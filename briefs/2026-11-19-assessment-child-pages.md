@@ -142,6 +142,14 @@ Wording that moves from one label to another. Every new label already exists on 
 | scenarios pages, parent | Pill, no example data | No example data | User, 19 Nov 2026 |
 | parent | Column | Severity | Existing: `build-scenarios-doc.js:131` |
 | /docs index | After an assessment child's title | Assessment for [feature] | Claude, interim (user, 18 Nov 2026) |
+| /assessments | H2, table caption, link on feature page | Skills that update an assessment | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Columns | To / Ask Claude / Updates | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | See where a feature is up to, and run what is missing / Every child it runs | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | Check it against requirements, user needs, pain points and the live service / Doing the right thing: findings register | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | List and test every scenario, and log bugs / Built the right way: scenarios and gaps | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | Check accessibility (WCAG 2.2 AA) / Built the right way: accessibility check | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | Check the data against the status rules / Built the right way: states | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | Work through what needs looking at, one item at a time / Go through [feature] / Each item's own doc | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
 | docs style guide | The whole page | `app/docs/shared/guidance/docs-style-guide.md` | User asked for it, 19 Nov 2026; labels reuse the set in this table |
 
 **Wording to remove**
