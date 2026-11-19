@@ -111,7 +111,7 @@ Summary:
 - Integration issues: N found, M fixed
 - Files modified by QA: [list]
 ```
-
 <!-- repo-only -->
+
 When a finding is a real bug in a feature listed in `app/docs/_assessments.json` (served at `/assessments`), say which feature and suggest adding it as a `gap` scenario to that feature's scenarios child, so it is tracked in one place. Do not write the scenario yourself; anything else stays in your report.
 <!-- /repo-only -->

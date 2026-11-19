@@ -58,6 +58,11 @@ assert.ok(a.includes('status--bad">Not met</strong>&nbsp;1') && a.includes('stat
 assert.ok(!a.includes('govuk-tag') && !a.includes('id="questions"') && !a.includes('Totals'))
 assert.ok(!render(Object.assign({}, cat, { doc: Object.assign({}, cat.doc, { layout: 'assessment' }), scenarios: cat.scenarios.filter(s => s.result !== 'gap') })).includes('id="resolve"'), 'no empty sections')
 assert.ok(validate(Object.assign({}, cat, { doc: Object.assign({}, cat.doc, { layout: 'other' }) })).some(p => p.includes('doc.layout')))
+// A value that is a built-in object key, such as "constructor", is not a valid result, severity or gap type.
+const odd = (over, gapOver) => Object.assign({}, cat, { scenarios: cat.scenarios.map(s => s.result === 'gap' ? Object.assign({}, s, over, { gap: Object.assign({}, s.gap, gapOver) }) : s) })
+assert.ok(validate(odd({ result: 'constructor' }, {})).some(p => p.includes('result must be')))
+assert.ok(validate(odd({}, { severity: 'constructor' })).some(p => p.includes('gap.severity')))
+assert.ok(validate(odd({}, { type: 'constructor' })).some(p => p.includes('gap.type cannot be')))
 
 // Validation catches what would render wrongly.
 const bad = JSON.parse(JSON.stringify(cat))

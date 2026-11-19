@@ -77,7 +77,8 @@ in the templates.
   the page it appears on, or use `[Placeholder]`.
 - Write for design and product, not developers: say what the user sees and
   does, and which need or requirement it meets. No file paths, line
-  numbers or code fixes in the pack.
+  numbers or code fixes in the pack or the register, and never the path
+  of the live service's code on this computer.
 - Show every status as a status pill from the pack's key
   (`<strong class="status status--good|warn|bad|neutral|info">`), so a
   reader can see at a glance whether it is in a good place. Not GOV.UK
@@ -135,7 +136,7 @@ in the templates.
   automates a grant, refusal, acceptance, rejection or cancellation, raise
   it as a question.
 - Roles only. No people's names, hostnames, costs or security weaknesses
-  in the pack. Session notes often name people: record their role, never
+  in the pack or the register. Session notes often name people: record their role, never
   their name.
 <!-- repo-only -->
 - By design, not gaps: never raise as a question or Gap anything the
@@ -172,7 +173,14 @@ rows that are no longer true) in the new pack's "Since the last pack".
 
 Read the pages, routes, data, README and VERSION.md for the area. Then the
 evidence: user needs, research, legislation, earlier decisions, and any
-scenarios already tested.
+scenarios already tested. Where the project has spreadsheets, trackers or
+checklists the people who do the work keep outside the service, read every
+tab, hidden ones too: they show how the work is done today. Check what they
+track against the proposal, cite the file and tab on each finding, and keep
+their own status words. Take the structure only: columns, statuses,
+deadlines and codes. Never copy a row's values, names, emails or
+references. If the project has none for this process, ask the user once
+whether they can add a blank copy, with the rows removed, then carry on.
 <!-- repo-only -->
 
 | Evidence | Where it is here |
@@ -185,12 +193,8 @@ scenarios already tested.
 | Requirements and decisions | `app/docs/*/requirements/`, memory, `briefs/`, `app/data/changes/` |
 | The regulators' own working spreadsheets (Grey IT): how they do this work today outside RPD | `app/assets/spreadsheets/Grey IT spreadsheets/`, `app/assets/spreadsheets/Compliance checklists/` |
 
-Find the spreadsheet that covers the same process and read every tab, hidden
-ones too (`exceljs` is installed). Check what the regulators track there
-against the proposal, and cite the file and tab on each finding. Keep the
-spreadsheet's own status words. If none covers the process, ask the user once
-whether they can add one, then carry on. Pass a tab summary to any agent you
-spawn: agents cannot open an `.xlsx`.
+Find the spreadsheet that covers the same process (`exceljs` is installed).
+Pass a tab summary to any agent you spawn: agents cannot open an `.xlsx`.
 <!-- /repo-only -->
 
 **Check the requirements are current.** Find the newest agreed requirements
@@ -309,9 +313,13 @@ The first four groups are "To resolve"; a finding with a recorded decision
 moves to Resolved. Screens side by side, live service against proposal,
 can follow the findings for reference. Retake prototype screenshots that
 are out of date; never retake live service screens from here. Live service
-screenshots stay where `capture-a-site` saved them, outside the project,
-unless the user says they are safe to keep in it. Never repeat a real
+screenshots stay where `capture-a-site` saved them, outside the project.
+Never copy them into the project or commit them. Never repeat a real
 record's details from one.
+<!-- repo-only -->
+Here the side-by-side docs keep their live service screenshots in the
+project, under `/public/images/docs/<slug>/`.
+<!-- /repo-only -->
 
 **Read the live service's code, never change or run it.** Follow the "Read
 it, never change or run it" rules in `ready-for-build`, and give them to

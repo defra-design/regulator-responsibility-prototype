@@ -88,7 +88,7 @@ For every route file, check:
 **Suggestions** — Route organisation improvements, redundant code, missing error handling
 
 For each finding, include the file path, line number, the problematic code, and the correct pattern.
-
 <!-- repo-only -->
+
 When a finding is a real bug in a feature listed in `app/docs/_assessments.json` (served at `/assessments`), say which feature and suggest adding it as a `gap` scenario to that feature's scenarios child, so it is tracked in one place. Do not write the scenario yourself; anything else stays in your report.
 <!-- /repo-only -->

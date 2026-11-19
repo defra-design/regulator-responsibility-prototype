@@ -55,14 +55,16 @@ function validate (cat) {
     }
     if (ids.has(s.id)) problems.push(`${where}: duplicate id`)
     ids.add(s.id)
-    if (s.result && !RESULTS[s.result]) problems.push(`${where}: result must be pass, gap or removed`)
+    if (s.result && !Object.hasOwn(RESULTS, s.result)) problems.push(`${where}: result must be pass, gap or removed`)
     if (s.sourceKind && !['grounded', 'inferred', 'team-decision'].includes(s.sourceKind)) {
       problems.push(`${where}: sourceKind must be grounded, inferred or team-decision`)
     }
     if (s.result === 'gap') {
       const g = s.gap || {}
       if (!g.type || !g.gap || !g.suggestedFix) problems.push(`${where}: a gap needs gap.type, gap.gap and gap.suggestedFix`)
-      if (!SEVERITY[g.severity]) problems.push(`${where}: gap.severity must be high, medium or low`)
+      // The type is a key in several lookups: a built-in object key such as "constructor" would break them.
+      if (g.type in {}) problems.push(`${where}: gap.type cannot be ${g.type}`)
+      if (!Object.hasOwn(SEVERITY, g.severity)) problems.push(`${where}: gap.severity must be high, medium or low`)
     }
     if (s.exampleUrl && !safeUrl(s.exampleUrl)) problems.push(`${where}: exampleUrl must be a path on the prototype`)
     if (s.fixed && (!s.fixed.date || !s.fixed.how)) problems.push(`${where}: fixed needs date and how`)

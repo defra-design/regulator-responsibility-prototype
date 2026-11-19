@@ -208,13 +208,13 @@ and where. Write in ASD-STE100 Simplified Technical English.
 Example:
 
 ```
-The v4 search boxes did not look like the MoJ search component.
+The search boxes did not look like the MoJ search component.
 
 **What changed**
 
-- Each v4 search box uses the MoJ search component, with an icon button.
+- Each search box uses the MoJ search component, with an icon button.
 - Search results do not change.
-- The Manage organisation search page does not change. It is a question page with a Continue button.
+- The Find a licence search page does not change. It is a question page with a Continue button.
 ```
 
 ## 4. Check for an older record of the same thing

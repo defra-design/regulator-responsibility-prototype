@@ -176,19 +176,23 @@ every scenario cites one.
   refinement or three amigos session), if there are any: each one a real
   user situation reaches becomes a gap here, with the question in
   `gap.question`, so the two never disagree.
+- **How the work is done today outside the service**: any spreadsheets,
+  trackers or checklists that the people who do the work keep outside the
+  service, where the project has them. Read every tab, hidden ones too. Each column, status, deadline and
+  code they track is a scenario to check, with the file and tab as its
+  source. Keep their own status words. Take the structure only: never copy a
+  row's values, names, emails or references. If the project has none for
+  this process, ask the user once whether they can add a blank copy, with
+  the rows removed, then carry on.
 <!-- repo-only -->
 - **Briefs** for the feature in `briefs/`: their Scenarios tables, written by
   the `business-analyst` agent before the build, seed the catalogue. Carry each
   across with its source, so this step checks them rather than finds them.
-- **The regulators' own working spreadsheets (Grey IT)** in
+- Here the spreadsheets are the regulators' own (Grey IT), in
   `app/assets/spreadsheets/Grey IT spreadsheets/` and
-  `app/assets/spreadsheets/Compliance checklists/`: how regulators do this work
-  today outside RPD. Find the one that covers the same process and read every
-  tab, hidden ones too (`exceljs` is installed). Each column, status, deadline
-  and code the regulators track is a scenario to check, with the file and tab
-  as its source. Keep the spreadsheet's own status words. If none covers the
-  process, ask the user once whether they can add one, then carry on. Pass a
-  tab summary to any agent you spawn: agents cannot open an `.xlsx`.
+  `app/assets/spreadsheets/Compliance checklists/`. Find the one that covers
+  the same process (`exceljs` is installed). Pass a tab summary to any agent
+  you spawn: agents cannot open an `.xlsx`.
 <!-- /repo-only -->
 - **Guidance and regulations** linked from the project or given by the user.
   Read the copy in the project where there is one, and fetch an outside page
