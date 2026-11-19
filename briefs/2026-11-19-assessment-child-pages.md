@@ -144,17 +144,17 @@ Wording that moves from one label to another. Every new label already exists on 
 | /docs index | After an assessment child's title | Assessment for [feature] | Claude, interim (user, 18 Nov 2026) |
 | /assessments | H2, table caption, link on feature page | Skills that update an assessment | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
 | /assessments | Columns | To / Ask Claude / Updates | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
-| /assessments | Row | See where a feature is up to, and run what is missing / Every child it runs | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
 | /assessments | Row | Check it against requirements, user needs, pain points and the live service / Doing the right thing: findings register | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
-| /assessments | Row | List and test every scenario, and log bugs / Built the right way: scenarios and gaps | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
 | /assessments | Row | Check accessibility (WCAG 2.2 AA) / Built the right way: accessibility check | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
 | /assessments | Row | Check the data against the status rules / Built the right way: states | Claude, interim (user, 19 Nov 2026: "is it worth noting the skills that support the workflow as a reminder?") |
+| /assessments | Row | See where a feature is up to, run what is missing, and list and test every scenario / Built the right way: scenarios and gaps, and every other child it runs | Claude, interim (user, 19 Nov 2026: "ready for build is also listed twice") |
 | docs style guide | The whole page | `app/docs/shared/guidance/docs-style-guide.md` | User asked for it, 19 Nov 2026; labels reuse the set in this table |
 
 **Wording to remove**
 
 | Page | Wording (exact) |
 |---|---|
+| /assessments (user, 19 Nov 2026: "ready for build is also listed twice") | See where a feature is up to, and run what is missing / Every child it runs / List and test every scenario, and log bugs / Built the right way: scenarios and gaps |
 | /assessments (user, 19 Nov 2026: "this is manual work… not a skill") | Work through what needs looking at, one item at a time / Go through [feature] / Each item's own doc |
 | scenarios pages | Pills "Works" and "Gap", replaced by Met and Not met |
 | scenarios pages | H2 "Decisions needed" and "These need a decision before they can be built." (its content moves to the Decide column) |
