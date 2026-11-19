@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T21:56:22.764Z",
+  "generatedAt": "2026-11-19T21:58:13.719Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5147,6 +5147,23 @@
     ],
     "cdp-migration-option-2-1": [
       {
+        "slug": "csoc-details-assigned-to-open-cases",
+        "title": "fix(v4): CSoC details shows Assigned to for open cases only, under Submitted on",
+        "body": "On the admin user's certificate details, the Assigned to row moves below\nSubmitted on and shows only while the case is open. Once the case is\naccepted or cancelled, the Accepted by or Cancelled by row says who\nclosed it, so Assigned to is left out.",
+        "date": "2026-11-19",
+        "isoDate": "2026-11-19T21:57:32Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "9382a8e70b7b8b29e013cdaea6f01625c0204727",
+            "shortSha": "9382a8e",
+            "subject": "fix(v4): CSoC details shows Assigned to for open cases only, under Submitted on",
+            "isoDate": "2026-11-19T21:57:32Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9382a8e70b7b8b29e013cdaea6f01625c0204727"
+          }
+        ]
+      },
+      {
         "slug": null,
         "title": "feat(data): every producer has its own registration and packaging data files",
         "body": "One seeded generator (app/lib/generated-submissions.js) builds a producer's\norganisation details and packaging data files on request, for each year from\nregistration 2024 (small producers from 2025), with re-submissions and planted\ndeviations from the EA checklists. Nothing is stored.\n\n- v4 details pages and every Submission history row download the producer's\n  own file; the generator decides which previous years a producer has\n- the compare data engine reads the generator for every producer, keeping the\n  three hand-set ones (123456, 000114, 552103) and the thresholds\n- the submission files viewer opens a producer's file by org, kind and key\n- a scheme file holds 20 to 40 members from the public register\n\nBrief: briefs/2026-11-19-generated-submission-files.md",
@@ -5636,23 +5653,6 @@
             "subject": "feat(v4): Previous submissions on registration and packaging details behind a feature flag",
             "isoDate": "2026-11-13T12:14:25Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/da21cce8fb89d72467a5dfc56619855acec9f9dd"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v4): design explorations move to /v4/explorations/",
-        "body": "Regulator index options A–D and the organisation view sat beside release\nwork in v4. They now live under app/views/v4/explorations/ (URLs\n/v4/explorations/…), so the v4 root holds only release work and its\nfirst-release feature flags. Old paths redirect 301 with their query.\nOption D's route stays in cdp-migration.js, as it reads that file's\nloaders. No wording, data or shared code changes; the 28 moved pages\nrender identically apart from their URLs.\n\nBrief: briefs/2026-11-13-v4-explorations-folder.md",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T10:36:59Z",
-        "fileCount": 27,
-        "commits": [
-          {
-            "sha": "b8f67a513854b86601365f4e8fdd9ae24dbabca8",
-            "shortSha": "b8f67a5",
-            "subject": "refactor(v4): design explorations move to /v4/explorations/",
-            "isoDate": "2026-11-13T10:36:59Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b8f67a513854b86601365f4e8fdd9ae24dbabca8"
           }
         ]
       }

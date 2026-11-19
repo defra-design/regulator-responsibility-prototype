@@ -1,0 +1,26 @@
+{
+  "slug": "csoc-details-assigned-to-open-cases",
+  "title": "Show who a submission is assigned to only while it is open",
+  "type": "change",
+  "categories": ["logic", "visual"],
+  "date": "2026-11-19",
+  "why": "The admin user's details page showed Assigned to on every submission, including ones already accepted or cancelled. A closed case is not assigned to anyone, so an accepted submission said Unassigned next to the name of the person who accepted it.\n\n**What changed**\n\n- Assigned to shows only while the submission is Pending.\n- The row now sits under Submitted on.\n- An accepted or cancelled submission does not show Assigned to. Accepted by or Cancelled by gives the name of the person who closed it.\n\n**What did not change**\n\n- A submission that nobody holds still says Unassigned.\n- The basic user's details page does not show Assigned to.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["CWM-16"],
+  "pages": [
+    { "label": "Certificate details: pending submission", "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=111180" },
+    { "label": "Certificate details: accepted submission", "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=115087" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Pending submission",
+      "before": "changes/csoc-details-assigned-to-open-cases/before--open-submission.png",
+      "after": "changes/csoc-details-assigned-to-open-cases/after--open-submission.png"
+    },
+    {
+      "label": "Accepted submission",
+      "before": "changes/csoc-details-assigned-to-open-cases/before--accepted-submission.png",
+      "after": "changes/csoc-details-assigned-to-open-cases/after--accepted-submission.png"
+    }
+  ]
+}
