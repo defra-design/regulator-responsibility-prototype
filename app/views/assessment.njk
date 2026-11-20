@@ -32,37 +32,39 @@
       <h1 class="govuk-heading-l">{{ feature.title }}</h1>
       <p class="govuk-body">{{ assessmentTag({ status: "ready" if feature.ready else "not-ready" }) }}</p>
 
-      {# A clear section says why: each of its assessments, when it was
-         assessed, and its items counted by pill (user, 19 Nov 2026). #}
-      {% set clearRows = [] %}
+      {# One part per section, so the stages read in order (user, 20 Nov 2026):
+         its status, why it is clear once it is, then what needs looking at. #}
       {% for id in ["thing", "way"] %}
-        {% if feature[id].status == "clear" %}
-          {% for c in feature[id].children %}
-            {% set countsHtml %}{% for n in c.counts %}<strong class="status status--{{ n.status }}">{{ n.label }}</strong>&nbsp;{{ n.count }} {% endfor %}{% endset %}
-            {% set clearRows = (clearRows.push([
-              { text: sectionName[id] },
-              { html: '<a class="govuk-link" href="' + c.href + '">' + (c.title | escape) + '</a>' },
-              { text: c.assessed | displayDate },
-              { html: countsHtml }
-            ]), clearRows) %}
-          {% endfor %}
-        {% endif %}
-      {% endfor %}
-      {% if clearRows.length %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Why it's clear</h2>
+      <h2 class="govuk-heading-l govuk-!-margin-top-8">{{ sectionName[id] }}</h2>
+      <p class="govuk-body">{{ assessmentTag({ status: feature[id].status, open: feature[id].open }) }}</p>
+
+      {# A clear section says why: each of its assessments, when it was
+         assessed, and its items counted by pill, one pill per line. #}
+      {% if feature[id].status == "clear" %}
+        {% set clearRows = [] %}
+        {% for c in feature[id].children %}
+          {% set countsHtml %}<ul class="govuk-list govuk-!-margin-bottom-0">{% for n in c.counts %}<li><strong class="status status--{{ n.status }}">{{ n.label }}</strong>&nbsp;{{ n.count }}</li>{% endfor %}</ul>{% endset %}
+          {% set clearRows = (clearRows.push([
+            { html: '<a class="govuk-link" href="' + c.href + '">' + (c.title | escape) + '</a>' },
+            { text: c.assessed | displayDate },
+            { html: countsHtml }
+          ]), clearRows) %}
+        {% endfor %}
+        <h3 class="govuk-heading-m">Why it's clear</h3>
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
             caption: "Why it's clear",
             captionClasses: "govuk-visually-hidden",
-            head: [{ text: "Section" }, { text: "Assessment" }, { text: "Assessed" }, { text: "Result" }],
+            head: [{ text: "Assessment" }, { text: "Assessed" }, { text: "Result" }],
             rows: clearRows
           }) }}
         </div>
       {% endif %}
 
-      <h2 class="govuk-heading-m govuk-!-margin-top-8">What needs looking at</h2>
+      <h3 class="govuk-heading-m">What needs looking at</h3>
       {% set rows = [] %}
       {% for r in feature.rows %}
+        {% if r.lens == id %}
         {% set itemCell %}
           {% if r.kind == "item" %}
             {% if r.item.id %}<a class="govuk-link" href="{{ r.item.href }}">{{ r.item.id }}</a> {{ r.item.title }}{% else %}<a class="govuk-link" href="{{ r.item.href }}">{{ r.item.title }}</a>{% endif %}
@@ -113,9 +115,9 @@
           { html: itemCell, attributes: { "data-sort-value": ((r.item.id or r.item.title) if r.kind == "item" else (r.source.title if r.source else missingName[r.key])) } },
           { html: statusCell, attributes: { "data-sort-value": statusLabel } },
           { text: r.item.severity if r.kind == "item" and r.item.severity else "", attributes: { "data-sort-value": severityOrder[r.item.severity] if r.kind == "item" and r.item.severity else 4 } },
-          { html: sourceCell, attributes: { "data-sort-value": r.source.title if r.source else missingName[r.key] } },
-          { text: sectionName[r.lens] }
+          { html: sourceCell, attributes: { "data-sort-value": r.source.title if r.source else missingName[r.key] } }
         ]), rows) %}
+        {% endif %}
       {% endfor %}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
         {{ govukTable({
@@ -126,13 +128,13 @@
             { text: "Item", attributes: { "aria-sort": "none" } },
             { text: "Status", attributes: { "aria-sort": "none" } },
             { text: "Severity", attributes: { "aria-sort": "none" } },
-            { text: "Assessment", attributes: { "aria-sort": "none" } },
-            { text: "Section", attributes: { "aria-sort": "none" } }
+            { text: "Assessment", attributes: { "aria-sort": "none" } }
           ],
           rows: rows,
           attributes: { "data-module": "moj-sortable-table" }
         }) }}
       </div>
+      {% endfor %}
 
       <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/assessments#skills">Skills that update an assessment</a></p>
 

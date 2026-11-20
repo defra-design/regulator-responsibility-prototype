@@ -23,6 +23,10 @@ A small change, with a brief only for its wording.
 | /assessments/<feature> | H2 and table caption | Why it's clear | User, 19 Nov 2026 ("a summary of why its clear") |
 | /assessments/<feature> | Columns | Section / Assessment / Assessed / Result | Section and Assessment: existing, `app/views/assessment.njk`. Assessed and Result: Claude, interim (user, 18 Nov 2026: "you can provide these for now") |
 
+**Split by section (user, 20 Nov 2026):** "shoud we not split this page by the two sections … so its easy to see the stages. also … display tags and data in blocks rather than inline". Each section is an h2 with its status, then "Why it's clear" (h3) once clear, then "What needs looking at" (h3). The H2s reuse "Doing the right thing" and "Built the right way" from the index page. One pill per line in Result.
+
+**Wording to remove:** the "Section" column, in both tables, because the section heading says it.
+
 ## 5. Plan
 
 - `app/utils/find-assessments.js`: each child's items counted by pill (`counts`).
