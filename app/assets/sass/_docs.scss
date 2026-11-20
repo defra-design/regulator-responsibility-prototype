@@ -353,6 +353,32 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Thumbnail cards — the patterns index: a sketch of a page, its name
+  // ---------------------------------------------------------------------------
+  // The sketches are inline SVG wireframes drawn at 320 x 200.
+  .x-thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 320px);
+    gap: govuk-spacing(6);
+    margin: 0 0 govuk-spacing(8);
+    padding: 0;
+    list-style: none;
+
+    &__picture {
+      width: 320px;
+      height: 200px;
+      margin-bottom: govuk-spacing(3);
+      overflow: hidden;
+      border: 1px solid govuk-colour("black", $variant: "tint-80");
+      background: govuk-colour("white");
+
+      svg {
+        display: block;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Code block with a language label bar
   // ---------------------------------------------------------------------------
   .x-code {
