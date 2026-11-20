@@ -1,6 +1,6 @@
 ---
 title: Where assessment evidence was used
-status: building
+status: done
 started: 2026-11-20
 area: /assessments/<feature>
 ---
@@ -32,4 +32,8 @@ A small change, with a brief only for its wording.
 
 ## 6. Verification
 
-Filled in during the Verify step.
+20 Nov 2026.
+
+- `npm test` passed on commit, including a new test: citations are counted by name and by ID range, and a doc nobody cites shows nothing.
+- `/assessments/v4-csoc` checked in a screenshot. Requirements log: 5 needs-and-gaps findings and 1 scenario. Current service requirements: 18 findings. Error states audit: not used by any assessment.
+- All 8 feature pages load (200). No prototype page changed.
