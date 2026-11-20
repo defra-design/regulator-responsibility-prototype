@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T21:58:13.719Z",
+  "generatedAt": "2026-11-20T17:18:05.203Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5147,6 +5147,40 @@
     ],
     "cdp-migration-option-2-1": [
       {
+        "slug": null,
+        "title": "fix(v4): CSoC search leaves out Not submitted",
+        "body": "Case management only holds what a producer has submitted, so a search\nresult is always a submission. The Not submitted row a cancellation\nleaves behind no longer shows.",
+        "date": "2026-11-20",
+        "isoDate": "2026-11-20T09:55:05Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "5b1cd02e5572a450c3ab669194e8e5b79197352f",
+            "shortSha": "5b1cd02",
+            "subject": "fix(v4): CSoC search leaves out Not submitted",
+            "isoDate": "2026-11-20T09:55:05Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5b1cd02e5572a450c3ab669194e8e5b79197352f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "fix(v4): CSoC accessibility check: two failures fixed, WCAG 2.2 AA met",
+        "body": "4.1.2: the cancelled submission's materials scroll area now has a name\n(the Recycling obligations heading carries its id). 1.4.10: the\ncancellation email wraps its long addresses at 320px. Both came from\nthe word-for-word copy of main's pages; main is unchanged. The check\n(16 pages, axe at 1280 and 320, keyboard, errors, contrast) is v4\nCSoC's accessibility child, so v4 CSoC is ready for build.",
+        "date": "2026-11-20",
+        "isoDate": "2026-11-20T09:29:04Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "9b51ae0d778ea0993c89f73c5c9dfd58300784fa",
+            "shortSha": "9b51ae0",
+            "subject": "fix(v4): CSoC accessibility check: two failures fixed, WCAG 2.2 AA met",
+            "isoDate": "2026-11-20T09:29:04Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9b51ae0d778ea0993c89f73c5c9dfd58300784fa"
+          }
+        ]
+      },
+      {
         "slug": "csoc-details-assigned-to-open-cases",
         "title": "fix(v4): CSoC details shows Assigned to for open cases only, under Submitted on",
         "body": "On the admin user's certificate details, the Assigned to row moves below\nSubmitted on and shows only while the case is open. Once the case is\naccepted or cancelled, the Accepted by or Cancelled by row says who\nclosed it, so Assigned to is left out.",
@@ -5619,40 +5653,6 @@
             "subject": "feat(v4): Submission history behind a feature flag, off by default",
             "isoDate": "2026-11-13T16:03:45Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1506f7e525e1809dbce62e62f5da0b23f9f402da"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): packaging data queried events get a label; decide comment matches the code",
-        "body": "The packaging data activity had no label for a query, so a Queried event\nshowed blank. The approved people organisation page comment said only the\nholder can decide; canDecide lets anyone who can open the request decide.\n\nCopy-from-user: chose \"Follow the PD pattern\" in chat, 13 Nov 2026 ('Queried packaging data'; 'Queried re-submission' reused from registration)",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T15:59:25Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "400724e5f5ab051cb6b001d0338a375ea7c2531b",
-            "shortSha": "400724e",
-            "subject": "fix(v4): packaging data queried events get a label; decide comment matches the code",
-            "isoDate": "2026-11-13T15:59:25Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/400724e5f5ab051cb6b001d0338a375ea7c2531b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Previous submissions on registration and packaging details behind a feature flag",
-        "body": "The card stays hidden by default. A new checkbox in the home page's\nfeature flags (a21-previous-submissions) shows it on both details pages.\nThe checkbox label and hint are placeholders until the copy is agreed.",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T12:14:25Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "da21cce8fb89d72467a5dfc56619855acec9f9dd",
-            "shortSha": "da21cce",
-            "subject": "feat(v4): Previous submissions on registration and packaging details behind a feature flag",
-            "isoDate": "2026-11-13T12:14:25Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/da21cce8fb89d72467a5dfc56619855acec9f9dd"
           }
         ]
       }
