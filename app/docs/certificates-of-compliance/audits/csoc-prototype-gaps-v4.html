@@ -8,7 +8,7 @@
   <title>CSoC prototype gaps: v4</title>
   <meta name="description" content="Every scenario for reviewing and deciding a v4 certificate or statement, whether the prototype handles it, and what is missing.">
   <meta name="artifact-type" content="audit">
-  <meta name="artifact-date" content="2026-11-19">
+  <meta name="artifact-date" content="2026-11-20">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -66,12 +66,12 @@
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc">allocation prototype gaps for CSoC</a>.</p>
-            <p class="govuk-body"><strong>Scenarios.</strong> 59 scenarios: 55 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).</p>
+            <p class="govuk-body"><strong>Scenarios.</strong> 60 scenarios: 56 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).</p>
             <p class="govuk-body"><strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check.</p>
             <p class="govuk-body">
               <strong class="status status--warn">Open question</strong>&nbsp;3
               <strong class="status status--neutral">No example data</strong>&nbsp;1
-              <strong class="status status--good">Met</strong>&nbsp;55
+              <strong class="status status--good">Met</strong>&nbsp;56
             </p>
             <h3 class="govuk-heading-m">How the list was made</h3>
             <ol class="govuk-list govuk-list--number">
@@ -137,7 +137,7 @@
             <h2 class="govuk-heading-l">Good to know</h2>
             <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
             <h3 class="govuk-heading-m" id="j-search">Search</h3>
-            <p class="govuk-body">6 scenarios, 6 working.</p>
+            <p class="govuk-body">7 scenarios, 7 working.</p>
             <div class="app-scroll">
             <table class="govuk-table app-catalogue">
               <caption class="govuk-table__caption govuk-visually-hidden">Search scenarios</caption>
@@ -192,6 +192,13 @@
                   <td class="govuk-table__cell">A producer regulated by another nation is not found, and opening its details by address returns to the list.</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900000">Open example<span class="govuk-visually-hidden"> for S006</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4C-S-060">
+                  <td class="govuk-table__cell">S060</td>
+                  <td class="govuk-table__cell">Search for an organisation that has not submitted</td>
+                  <td class="govuk-table__cell">Not found: a case exists only once something is submitted. A producer cancelled before is found by its cancelled submission only, with no Not submitted row.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100049">Open example<span class="govuk-visually-hidden"> for S060</span></a></td>
                 </tr>
               </tbody>
             </table>
@@ -713,7 +720,7 @@
 
           </section>
 
-          <p class="govuk-body-s">Checked against the prototype on 19 November 2026. The full list, with steps and sources for each scenario, is in <code>app/docs/certificates-of-compliance/audits/_v4-csoc-scenarios.json</code>.</p>
+          <p class="govuk-body-s">Checked against the prototype on 20 November 2026. The full list, with steps and sources for each scenario, is in <code>app/docs/certificates-of-compliance/audits/_v4-csoc-scenarios.json</code>.</p>
 
         </div>
       </div>

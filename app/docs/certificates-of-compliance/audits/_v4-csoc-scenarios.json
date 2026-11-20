@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-19",
+  "generated": "2026-11-20",
   "doc": {
     "layout": "assessment",
     "title": "CSoC prototype gaps: v4",
@@ -10,7 +10,7 @@
     "idPrefix": "V4C-",
     "summary": [
       "Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation prototype gaps for CSoC</a>.",
-      "<strong>Scenarios.</strong> 59 scenarios: 55 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).",
+      "<strong>Scenarios.</strong> 60 scenarios: 56 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).",
       "<strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check."
     ],
     "method": [
@@ -18,7 +18,7 @@
       "Added the decisions in the <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/archive/csoc-option-2-1-needs-and-gaps\">CSoC needs and gaps register</a> (CS-07, CS-09, CS-10, CS-12, CS-13) and v4's own search.",
       "Tested each one in the running prototype with a fresh session, as the admin user unless it says basic user."
     ],
-    "footnote": "Checked against the prototype on 19 November 2026.",
+    "footnote": "Checked against the prototype on 20 November 2026.",
     "chrome": {
       "slot": "<!-- docs-chrome -->",
       "phaseTag": "Notes and thinking",
@@ -119,6 +119,21 @@
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900000",
       "observed": "Organisation 900000 (outside the nation) opens the list instead of details."
+    },
+    {
+      "id": "V4C-S-060",
+      "journey": "Search",
+      "situation": "Search for an organisation that has not submitted",
+      "expected": "Not found: a case exists only once something is submitted. A producer cancelled before is found by its cancelled submission only, with no Not submitted row.",
+      "source": "User, 20 November 2026 (brief: v4 has no \"Not submitted\"); built in 5b1cd02e; register CS-15",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100049",
+      "lenses": [
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100049",
+      "observed": "100049 gives 0 results. 105300 gives 1 result, its Cancelled submission. Limited gives 227 results, none Not submitted."
     },
     {
       "id": "V4C-S-007",

@@ -463,7 +463,7 @@
       "group": "later",
       "later": "future",
       "title": "No Not submitted tab",
-      "detail": "The current service lists every organisation yet to submit (2,095 direct producers on CDP dev). In CDP re-platform they can be found only by search or in the Excel report. After a cancellation, the producer leaves the work tabs until it submits again.",
+      "detail": "The current service lists every organisation yet to submit (2,095 direct producers on CDP dev). In CDP re-platform they are only in the Excel report: since 20 Nov 2026 search leaves them out (commit 5b1cd02e), because case management holds only what a producer has submitted. After a cancellation, the producer leaves the work tabs until it submits again.",
       "raisedBy": [
         "INV-05",
         "Pain point PP-15 (ex pain point)",
@@ -473,7 +473,7 @@
         "COC-01-11",
         "COC-01-18"
       ],
-      "decide": "Who chases organisations that have not submitted, and from where? For the regulators’ compliance and enforcement leads, team decision 18 Nov 2026. Future release (user, 19 Nov 2026).",
+      "decide": "Who chases organisations that have not submitted, and from where? For the regulators’ compliance and enforcement leads, team decision 18 Nov 2026. Future release (user, 19 Nov 2026). Showing Not submitted, in search as well, is a future release (user, 20 Nov 2026).",
       "source": "csoc-allocation-build-guide.html, section 1 (\"Do not show Not submitted as a tab\")"
     },
     {
@@ -736,16 +736,18 @@
     },
     {
       "id": "CS-36",
-      "group": "meets",
+      "group": "later",
+      "later": "future",
       "title": "Open an organisation that has not submitted",
-      "detail": "Reached through search. It says the information will update until submission and has no accept or cancel action. See CS-09 for what it shows.",
+      "detail": "Was reached through search. Since 20 Nov 2026 search leaves out Not submitted (commit 5b1cd02e), so no page links to it. The page still opens by address: it says the information will update until submission and has no accept or cancel action. See CS-09 for what it shows and CS-15 for the tab.",
       "raisedBy": [
         "COC-05-01 to 03",
         "COC-05-05",
         "COC-05-07",
         "COC-05-08"
       ],
-      "source": "Prototype: certificate-details for 100049"
+      "decide": "Showing Not submitted is a future release (user, 20 Nov 2026).",
+      "source": "Prototype: certificate-details for 100049; search for 100049 gives 0 results"
     },
     {
       "id": "CS-37",
