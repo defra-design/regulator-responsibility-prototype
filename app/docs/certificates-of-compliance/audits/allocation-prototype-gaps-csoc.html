@@ -66,7 +66,7 @@
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
             <p class="govuk-body">Whether allocation on the v4 <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned">certificates list</a> is ready for development, for the first release. In the first release everyone has the same role. The basic user list and the allocation panel are a future release: their scenarios are listed last, under Future release. Reviewing and deciding a certificate is covered by the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps">CSoC prototype gaps</a>.</p>
-            <p class="govuk-body"><strong>1. Requirements.</strong> All 14 requirements (CA-01 to CA-14) are met for certificates. See the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a>. The submission history and case notes (CA-03, CA-14) show only with the Submission history feature flag on, which has been off by default since 13 November.</p>
+            <p class="govuk-body"><strong>1. Requirements.</strong> All 14 requirements (CA-01 to CA-14) are met for certificates. See the <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements">allocation roles and requirements</a>. The submission history and case notes (CA-14) show only with the Submission history feature flag on, which has been off by default since 13 November.</p>
             <p class="govuk-body"><strong>2. Empty, error and edge cases.</strong> 155 scenarios: 126 work and 29 are gaps. None is high severity. 7 are medium: a case decided or taken while the list is open (CSA-S-019, CSA-S-084, CSA-S-168), certificates not yet submitted that someone holds (CSA-S-045, CSA-S-124), accepted cases counted in Workload (CSA-S-166), and what changes after 31 January (CSA-S-171).</p>
             <p class="govuk-body"><strong>3. Data states.</strong> Every status (Pending, Accepted, Cancelled, Not submitted) is checked for each holder (nobody, me, someone else) and each producer type, under Data states. 6 combinations have no example record yet, and the empty Completed tab cannot be shown.</p>
             <p class="govuk-body"><strong>4. For the team conversation.</strong> The <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/csoc-admin-list-refinement">refinement pack</a> holds the open questions and who can answer them. The <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-sitemap-csoc">sitemap</a> and <a class="govuk-link" href="/docs/certificates-of-compliance/flows/allocation-user-flows-csoc">user flows</a> show every page, captured on 13 November 2026. Wording on bulk assign differs from the list (under Content): that is for the content designer.</p>
@@ -508,14 +508,14 @@
                 <tr class="govuk-table__row" id="CSA-S-007">
                   <td class="govuk-table__cell">S007</td>
                   <td class="govuk-table__cell">Admin user sees which cases are assigned and to whom</td>
-                  <td class="govuk-table__cell">CA-01: view a list of all cases, assigned and unassigned, with new cases identified. CA-04: view current case allocations by user.</td>
+                  <td class="govuk-table__cell">CA-01: view a list of all cases, assigned and unassigned. CA-03: view who each case is assigned to on the case list.</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
                 </tr>
                 <tr class="govuk-table__row" id="CSA-S-008">
                   <td class="govuk-table__cell">S008</td>
                   <td class="govuk-table__cell">New work is the unassigned work</td>
-                  <td class="govuk-table__cell">CA-01: new cases are identified. Met by team decision &quot;New work is the unassigned work&quot; (6 Jul 2026).</td>
+                  <td class="govuk-table__cell">New cases are identified (in CA-01 until 20 Nov 2026). Met by team decision &quot;New work is the unassigned work&quot; (6 Jul 2026).</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S008</span></a></td>
                 </tr>
@@ -590,7 +590,7 @@
                 <tr class="govuk-table__row" id="CSA-S-074">
                   <td class="govuk-table__cell">S074</td>
                   <td class="govuk-table__cell">Admin user sees their own caseload</td>
-                  <td class="govuk-table__cell">CA-05: view cases that have been assigned to me</td>
+                  <td class="govuk-table__cell">CA-04: view cases that have been assigned to me</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=mine">Open example<span class="govuk-visually-hidden"> for S074</span></a></td>
                 </tr>
@@ -679,7 +679,7 @@
                 <tr class="govuk-table__row" id="CSA-S-021">
                   <td class="govuk-table__cell">S021</td>
                   <td class="govuk-table__cell">Admin user assigns several cases to one basic user</td>
-                  <td class="govuk-table__cell">CA-08: assign multiple cases to one user.</td>
+                  <td class="govuk-table__cell">CA-07: assign multiple cases to one user.</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;tab=unassigned#unassigned">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
                 </tr>
@@ -1268,7 +1268,7 @@
                 <tr class="govuk-table__row" id="CSA-S-047">
                   <td class="govuk-table__cell">S047</td>
                   <td class="govuk-table__cell">Basic user sees only their own caseload</td>
-                  <td class="govuk-table__cell">The basic user sees only the cases they hold (CA-05: view cases that have been assigned to me)</td>
+                  <td class="govuk-table__cell">The basic user sees only the cases they hold (CA-04: view cases that have been assigned to me)</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"><a class="govuk-link" href="http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Open example<span class="govuk-visually-hidden"> for S047</span></a></td>
                 </tr>

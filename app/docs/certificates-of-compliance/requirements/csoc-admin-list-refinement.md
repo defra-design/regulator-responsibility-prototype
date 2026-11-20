@@ -10,7 +10,7 @@
 | Updated | 13 November 2026. Prepared 11 November 2026. Not yet refined |
 | Session | [Date and time], 60 minutes: items 1 and 2. Items 3 and 4 need a second session |
 | In the room | Product manager, business analyst, developer, tester, interaction designer, content designer |
-| Requirements | [CA-01 to CA-14](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements), 13 November 2026, one role |
+| Requirements | [CA-01 to CA-14](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements), 20 November 2026, one role |
 | See it | [Certificates list, admin user](/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user) |
 | Key | <span class="app-doc-inline"><strong class="status status--good">Met</strong> in place, with proof (a test, a report or a dated team answer)</span><span class="app-doc-inline"><strong class="status status--warn">Needs a decision</strong> the team has to decide how it works</span><span class="app-doc-inline"><strong class="status status--bad">Missing</strong> not covered yet</span><span class="app-doc-inline"><strong class="status status--neutral">Not tested</strong> not checked recently</span><span class="app-doc-inline"><strong class="status status--info">Closed</strong> answered</span> |
 
@@ -18,7 +18,7 @@
 
 | Goal | Status | In short | Evidence |
 |---|---|---|---|
-| Requirements met | <strong class="status status--good">Met</strong> | All 14 met. History and case notes (CA-03, CA-14) need the Submission history flag on: Q24 | [Requirements](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements) |
+| Requirements met | <strong class="status status--good">Met</strong> | All 14 met. The activity record and case notes (CA-14) need the Submission history flag on: Q24 | [Requirements](/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements) |
 | User needs met | <strong class="status status--good">Met</strong> | 7 of 8 met, 1 partly | [User needs](#user-needs) below |
 | Edge and error cases | <strong class="status status--warn">Needs a decision</strong> | 155 scenarios: 126 work, 29 gaps. None high, 7 medium | [Prototype gaps](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#gaps) |
 | Data states | <strong class="status status--warn">Needs a decision</strong> | Every status, holder and producer type checked. 6 have no example record | [Data states](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#j-data-states) |
@@ -104,7 +104,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 |---|---|---|---|
 | Q20 | For a certificate accepted and later cancelled, should Actioned by show only the latest decision? (prototype only) | — | Business |
 | Q23 | Which words? Bulk assign and its errors say "Team member", "basic user", "case" and "distribute"; the list says "Assigned to", "submission" and "assign". "5 assigned to you" has no noun. Bulk assign titles say "pEPR case management" | [Content](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#j-content) <strong class="status status--neutral">Low</strong> | Content designer |
-| Q24 | Is Submission history (the activity record and case notes) in the first release? Since 13 November 2026 it shows only with a feature flag, off by default. CA-03 and CA-14 rest on it | — | Business analyst, with product manager |
+| Q24 | Is Submission history (the activity record and case notes) in the first release? Since 13 November 2026 it shows only with a feature flag, off by default. CA-14 rests on it | — | Business analyst, with product manager |
 
 ### Item 4: cases the admin user cannot open
 
@@ -129,7 +129,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 
 | # | Question | Answer |
 |---|---|---|
-| Q11 | What does the first release need to even out workload? | <strong class="status status--info">Closed</strong> CA-04 (13 November 2026) drops "even workload" |
+| Q11 | What does the first release need to even out workload? | <strong class="status status--info">Closed</strong> CA-09 (20 November 2026) asks for each team member’s current workload when assigning, which bulk assign shows |
 | Q21 | Must someone assign a case to themselves before deciding it? | <strong class="status status--info">Closed</strong> one role, and CA-13 lets anyone decide any case (13 November 2026) |
 
 ## What the prototype needs to change
@@ -142,7 +142,7 @@ Severity comes from the matching gap: <strong class="status status--warn">Medium
 
 ## Since the last pack
 
-- **Requirements were replaced on 13 November 2026.** CA-01 to CA-14, one role. Older TL and CW IDs mean something else.
+- **Requirements were replaced on 13 November 2026 and again on 20 November 2026.** CA-01 to CA-14, one role. CA-03 to CA-09 changed on 20 November. Older TL and CW IDs mean something else.
 - **Every scenario was re-tested on 13 November 2026,** after the list changed: oldest first, 20 rows a page, green Accepted tags, Actioned by.
 - **Build readiness is archived.** Its verdict is now at the top of the [prototype gaps](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#summary).
 - **Not in this pack:** the Cancelled tab and 1280-pixel page feature flags, until the team decides on them. Stories and example maps belong to the team.

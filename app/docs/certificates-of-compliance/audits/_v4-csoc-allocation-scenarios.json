@@ -10,7 +10,7 @@
   "idPrefix": "CSA-",
   "summary": [
    "Whether allocation on the v4 <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned\">certificates list</a> is ready for development, for the first release. In the first release everyone has the same role. The basic user list and the allocation panel are a future release: their scenarios are listed last, under Future release. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC prototype gaps</a>.",
-   "<strong>1. Requirements.</strong> All 14 requirements (CA-01 to CA-14) are met for certificates. See the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a>. The submission history and case notes (CA-03, CA-14) show only with the Submission history feature flag on, which has been off by default since 13 November.",
+   "<strong>1. Requirements.</strong> All 14 requirements (CA-01 to CA-14) are met for certificates. See the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a>. The submission history and case notes (CA-14) show only with the Submission history feature flag on, which has been off by default since 13 November.",
    "<strong>2. Empty, error and edge cases.</strong> 155 scenarios: 126 work and 29 are gaps. None is high severity. 7 are medium: a case decided or taken while the list is open (CSA-S-019, CSA-S-084, CSA-S-168), certificates not yet submitted that someone holds (CSA-S-045, CSA-S-124), accepted cases counted in Workload (CSA-S-166), and what changes after 31 January (CSA-S-171).",
    "<strong>3. Data states.</strong> Every status (Pending, Accepted, Cancelled, Not submitted) is checked for each holder (nobody, me, someone else) and each producer type, under Data states. 6 combinations have no example record yet, and the empty Completed tab cannot be shown.",
    "<strong>4. For the team conversation.</strong> The <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/csoc-admin-list-refinement\">refinement pack</a> holds the open questions and who can answer them. The <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-sitemap-csoc\">sitemap</a> and <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/flows/allocation-user-flows-csoc\">user flows</a> show every page, captured on 13 November 2026. Wording on bulk assign differs from the list (under Content): that is for the content designer.",
@@ -48,7 +48,7 @@
    "situation": "Unassigned tab holds pending work nobody holds, with Assign and Assign to me but no Unassign",
    "steps": "Open the admin list on the Unassigned tab. Read the columns, buttons, checkboxes and default sort.",
    "expected": "Columns Organisation name, Organisation ID, Date submitted, Submission status; no Assigned to column (3 Nov 2026). A checkbox on every row and a select-all. Buttons Assign and Assign to me only; no Unassign. Sorted oldest Date submitted first.",
-   "source": "Allocation roles and requirements (13 Nov 2026) CA-01, CA-06, CA-07; team decision 3 Nov 2026 (no Assigned to column on Unassigned); team decision 3 Nov 2026 (work tabs oldest first)",
+   "source": "Allocation roles and requirements (20 Nov 2026) CA-01, CA-05, CA-06; team decision 3 Nov 2026 (no Assigned to column on Unassigned); team decision 3 Nov 2026 (work tabs oldest first)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release",
    "observed": "Unassigned (244) holds 244 rows, each with a checkbox, plus Select all. Columns: Organisation name, Organisation ID, Date submitted, Submission status. No Assigned to column. Buttons: \"Assign selected unassigned submissions\" and \"Assign selected unassigned submissions to me\"; no Unassign. Oldest first (Date submitted ascending), starting Offset Print & Packaging Ltd, 15 December 2026, every row tagged Pending.",
@@ -67,11 +67,11 @@
    "situation": "Assigned to team tab holds pending work held by someone else, with Unassign only",
    "steps": "Open the Assigned to team tab.",
    "expected": "Columns Organisation name, Organisation ID, Date submitted, Submission status, Assigned to. Assigned to names a team member on every row. A checkbox on every row. Unassign only (team decision 2 Nov 2026). Oldest Date submitted first.",
-   "source": "Allocation roles and requirements (13 Nov 2026) CA-04, CA-11; team decision 2 Nov 2026 (Assigned to team offers Unassign only); team decision 3 Nov 2026 (work tabs oldest first)",
+   "source": "Allocation roles and requirements (20 Nov 2026) CA-03, CA-11; team decision 2 Nov 2026 (Assigned to team offers Unassign only); team decision 3 Nov 2026 (work tabs oldest first)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team&view=first-release",
    "observed": "Assigned to team (60): 60 rows, 60 checkboxes and Select all. Columns: Organisation name, Organisation ID, Date submitted, Submission status, Assigned to. Every row names a person (e.g. Brokk UK Limited, James Cooper). One button: \"Unassign selected submissions assigned to the team\". Oldest first, starting 14 December 2026; Assigned to can still be sorted by clicking its header.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team"
   },
   {
@@ -86,11 +86,11 @@
    "situation": "Assigned to me tab shows the admin user's own pending work with a Status column and Unassign only",
    "steps": "Open the Assigned to me tab.",
    "expected": "Columns Organisation name, Organisation ID, Date submitted, Status (no Assigned to). Checkboxes and Unassign only. Oldest first.",
-   "source": "Allocation roles and requirements (13 Nov 2026) CA-05, CA-10; team decision 3 Nov 2026 (work tabs oldest first)",
+   "source": "Allocation roles and requirements (20 Nov 2026) CA-04, CA-10; team decision 3 Nov 2026 (work tabs oldest first)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine&view=first-release",
    "observed": "Assigned to me (5): 5 rows, 5 checkboxes and Select all. Columns: Organisation name, Organisation ID, Date submitted, Submission status; no Assigned to. One button: \"Unassign selected submissions assigned to you\". Oldest first, CLEARSPRING LIMITED (16 December 2026) at the top.",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine"
   },
   {
@@ -125,7 +125,7 @@
    "situation": "An accepted certificate shows who accepted it even if the live allocation says otherwise",
    "steps": "On Completed, read Actioned by for accepted rows.",
    "expected": "The name of whoever accepted it (reviewedBy), never Unassigned.",
-   "source": "Change record \"Certificates list shows work items only\" (an accepted certificate always shows who accepted it); team decision 21 Oct 2026; Allocation roles and requirements (13 Nov 2026) CA-13 (Completed shows who decided)",
+   "source": "Change record \"Certificates list shows work items only\" (an accepted certificate always shows who accepted it); team decision 21 Oct 2026; Allocation roles and requirements (20 Nov 2026) CA-13 (Completed shows who decided)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed&view=first-release",
    "observed": "All 46 accepted rows name who accepted them in Actioned by (e.g. FOUR CROSSES NURSERY LTD, Emily Chen; Amberdale Manufacturing Limited, Mark Anderson). None reads Unassigned.",
@@ -168,7 +168,7 @@
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=mine&view=first-release",
    "observed": "Compliance schemes, Assigned to me (0): \"0 assigned to you\" and \"You have no submissions assigned to you.\" No table, checkboxes or buttons. No direct producer tab is empty in a fresh session.",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=mine",
-   "requirementId": "CA-05"
+   "requirementId": "CA-04"
   },
   {
    "id": "CSA-S-102",
@@ -337,7 +337,7 @@
    "preconditions": "Fresh session, admin user, compliance schemes",
    "steps": "Open the Completed tab",
    "expected": "Accepted and cancelled both present, tagged, with Actioned by naming who accepted or cancelled. Read-only.",
-   "source": "Change record \"Certificates list shows work items only\"; Allocation roles and requirements (13 Nov 2026) CA-14",
+   "source": "Change record \"Certificates list shows work items only\"; Allocation roles and requirements (20 Nov 2026) CA-14",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=completed",
    "observed": "Completed (7): 4 Accepted (green) and 3 Cancelled, each naming who actioned it (e.g. Ecosurety (EA), Cancelled, Mark Anderson). Newest first. No checkboxes or buttons. Beyondly (454647) appears twice, once Accepted and once Cancelled, as a cancelled certificate followed by a new one.",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=completed"
@@ -432,7 +432,7 @@
    "preconditions": "Fresh session, compliance schemes; seed assigns one not-submitted scheme to Sarah Sheridan",
    "steps": "Open the basic user scheme list, then the admin scheme list. Search the admin list for REPIC and open its details.",
    "expected": "If a basic user holds a not-submitted case, the admin user can see it and reallocate it",
-   "source": "Refinement pack Q6; team decision 2 Nov 2026 (search has no allocation actions); Allocation roles and requirements (13 Nov 2026) CA-01, CA-11",
+   "source": "Refinement pack Q6; team decision 2 Nov 2026 (search has no allocation actions); Allocation roles and requirements (20 Nov 2026) CA-01, CA-11",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&mvp-coc-search=REPIC",
    "observed": "Sarah Sheridan's scheme To action list holds REPIC (363738), Not submitted. On the admin scheme list REPIC is on no tab (only Pending and Completed cases appear). Searching \"REPIC\" finds it with Assigned to Sarah Sheridan, but search has no Assign or Unassign, and the certificate details page has no allocation actions either. So the admin user can see who holds it but cannot take it back.",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme",
@@ -440,7 +440,7 @@
     "type": "rule-unclear",
     "severity": "medium",
     "gap": "A certificate that has not been submitted can still be held by someone, but it sits on no admin tab and nothing on the admin list or the certificate details lets the admin user release or reassign it.",
-    "source": "Refinement pack Q6; team decision 2 Nov 2026 (search shows Assigned to but no allocation actions); Allocation roles and requirements (13 Nov 2026) CA-11",
+    "source": "Refinement pack Q6; team decision 2 Nov 2026 (search shows Assigned to but no allocation actions); Allocation roles and requirements (20 Nov 2026) CA-11",
     "suggestedFix": "Decide whether a not-submitted certificate can be held at all. If it can, give the admin user somewhere to see and release it; if it cannot, show it as unassigned until it is submitted.",
     "question": "Q6: Can a not-submitted certificate be held, and where does the admin user see who has not submitted?"
    }
@@ -452,7 +452,7 @@
    "preconditions": "Custompac Limited (100172) and HERO UK FOODS (100167) were cancelled and have re-submitted (Pending, unassigned)",
    "steps": "Look at their rows on the Unassigned tab (the picker is not in the first release).",
    "expected": "The admin user can tell the row is a re-submission, and can see who cancelled the original so it can go back to the same person (CWM-03).",
-   "source": "Re-submissions with allocation design options (problem statement, and the option naming who decided the original), written for registration, so applying it to certificates is inferred. Allocation roles and requirements (13 Nov 2026), CA-01: certificates have no re-submission marker.",
+   "source": "Re-submissions with allocation design options (problem statement, and the option naming who decided the original), written for registration, so applying it to certificates is inferred. Allocation roles and requirements (20 Nov 2026), CA-01: certificates have no re-submission marker.",
    "sourceKind": "inferred",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -491,7 +491,7 @@
    "preconditions": "Admin unassigns their own cases.",
    "steps": "Open the Assigned to me tab.",
    "expected": "Clear empty state: count of 0 and no empty table or buttons.",
-   "source": "Empty state pattern for the work tabs (the prototype); CA-05.",
+   "source": "Empty state pattern for the work tabs (the prototype); CA-04.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine#mine",
    "lenses": [
@@ -501,7 +501,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
    "observed": "Ticked all 5 rows on Assigned to me and pressed Unassign: banner \"5 submissions unassigned\", tab reads Assigned to me (0), the panel says \"0 assigned to you\" and \"You have no submissions assigned to you.\" with no table and no buttons.",
    "gap": null,
-   "requirementId": "CA-05"
+   "requirementId": "CA-04"
   },
   {
    "id": "CSA-S-007",
@@ -509,8 +509,8 @@
    "situation": "Admin user sees which cases are assigned and to whom",
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Open the admin user list; read the tab counts and the Assigned to column on each tab",
-   "expected": "CA-01: view a list of all cases, assigned and unassigned, with new cases identified. CA-04: view current case allocations by user.",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-01 and CA-04; CWM-16.",
+   "expected": "CA-01: view a list of all cases, assigned and unassigned. CA-03: view who each case is assigned to on the case list.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-01 and CA-03; CWM-16.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned#unassigned",
    "lenses": [
@@ -528,8 +528,8 @@
    "situation": "New work is the unassigned work",
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Open the admin list; read the Unassigned tab count and its rows",
-   "expected": "CA-01: new cases are identified. Met by team decision \"New work is the unassigned work\" (6 Jul 2026).",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-01 (Unassigned is the new work, decided 6 July 2026).",
+   "expected": "New cases are identified (in CA-01 until 20 Nov 2026). Met by team decision \"New work is the unassigned work\" (6 Jul 2026).",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-01 (Unassigned is the new work, decided 6 July 2026).",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned#unassigned",
    "lenses": [
@@ -568,7 +568,7 @@
    "preconditions": "Case assigned to someone",
    "steps": "Open the case details page as the admin user",
    "expected": "CWM-05: \"to easily view the details of a submission, that I can assess how to allocate it\"",
-   "source": "CWM-05; Allocation roles and requirements (13 Nov 2026), CA-02 and CA-14; team decision 2 Nov 2026 that the case page need not show the holder in this release.",
+   "source": "CWM-05; Allocation roles and requirements (20 Nov 2026), CA-02 and CA-14; team decision 2 Nov 2026 that the case page need not show the holder in this release.",
    "sourceKind": "inferred",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
    "lenses": [
@@ -590,7 +590,7 @@
    "preconditions": "-",
    "steps": "-",
    "expected": "CWM-01 notification of new work; CWM-03 who last worked a producer; CWM-11/CWM-14 priority; CWM-06/CWM-18 area allocation and workload",
-   "source": "Allocation roles and requirements (13 Nov 2026), Deferred needs; regulator user needs log.",
+   "source": "Allocation roles and requirements (20 Nov 2026), Deferred needs; regulator user needs log.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned#unassigned",
    "lenses": [
@@ -598,7 +598,7 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
-   "observed": "None of these appear in the first-release list, search, bulk assign or details. The requirements list them under Deferred needs: notifications (CWM-01), priority (CWM-11, CWM-14), allocate by area (CWM-06), who last worked with a producer (CWM-03). Workload by person is CA-04, met by the Assigned to column.",
+   "observed": "None of these appear in the first-release list, search, bulk assign or details. The requirements list them under Deferred needs: notifications (CWM-01), priority (CWM-11, CWM-14), allocate by area (CWM-06), who last worked with a producer (CWM-03). Who each case is assigned to is CA-03, met by the Assigned to column. Workload when assigning is CA-09, met on bulk assign.",
    "gap": null,
    "requirementId": "CWM-01",
    "notAGap": "These needs are already recorded as not covered or deferred in the allocation requirements doc, so they are known scope, not a gap in this feature."
@@ -610,7 +610,7 @@
    "preconditions": "Admin and basic user lists",
    "steps": "Basic user searches RAJAPACK (not theirs), GRAFTON and Greenyard (theirs); admin searches RAJAPACK",
    "expected": "Basic user (future release): 0 results for cases not theirs, finds their accepted and cancelled ones. Admin user: finds any case in the lane on screen, with Assigned to and no allocation actions.",
-   "source": "Allocation: roles and requirements (13 November 2026), open question on basic user search; decision of 2 November 2026 (search shows who holds a case but has no assign actions)",
+   "source": "Allocation: roles and requirements (20 November 2026), open question on basic user search; decision of 2 November 2026 (search shows who holds a case but has no assign actions)",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&mvp-coc-search=900153",
    "lenses": [
@@ -640,7 +640,7 @@
    "preconditions": "Admin user holds 101095. 116454 is assigned to James Cooper",
    "steps": "Cancel both from their details pages. Open Assigned to me.",
    "expected": "Both owed re-submissions are Unassigned (they have no tab; the admin search shows them). Both cancelled records show on Completed tagged Cancelled with Rachel Adams as Assigned to, because she cancelled them. Assigned to me -1. James's case leaves Assigned to team.",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-13 and decision of 2 November 2026 (a cancellation leads to a new certificate, allocated from Unassigned)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-13 and decision of 2 November 2026 (a cancellation leads to a new certificate, allocated from Unassigned)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed",
    "lenses": [
@@ -659,7 +659,7 @@
    "preconditions": "Admin and basic user lists.",
    "steps": "Search \"zzzqqq\" on both; basic user searches \"116454\" (Ben Taylor's).",
    "expected": "\"0 results for ...\" with a Clear search link and a hint; the basic user's search does not find other people's cases.",
-   "source": "Decision that allocation is the gate (basic user search covers only their own cases); Allocation: roles and requirements (13 November 2026), open question on basic user search",
+   "source": "Decision that allocation is the gate (basic user search covers only their own cases); Allocation: roles and requirements (20 November 2026), open question on basic user search",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=116454",
    "lenses": [
@@ -707,8 +707,8 @@
    "situation": "Admin user sees their own caseload",
    "preconditions": "Admin user holds cases",
    "steps": "Open the \"Assigned to me\" tab",
-   "expected": "CA-05: view cases that have been assigned to me",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-05; decision of 2 November 2026 (Assigned to team offers Unassign only)",
+   "expected": "CA-04: view cases that have been assigned to me",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-04; decision of 2 November 2026 (Assigned to team offers Unassign only)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
    "lenses": [
@@ -718,7 +718,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
    "observed": "'Assigned to me (5)' is the second of four tabs (Unassigned, Assigned to me, Assigned to team, Completed). Columns: Select, Organisation name, Organisation ID, Date submitted, Submission status, oldest first. Its only action is Unassign. Unassigned offers Assign and Assign to me; Assigned to team offers Unassign only; Completed has no checkboxes or buttons. No allocation panel or Team workload.",
    "gap": null,
-   "requirementId": "CA-05"
+   "requirementId": "CA-04"
   },
   {
    "id": "CSA-S-075",
@@ -727,7 +727,7 @@
    "preconditions": "Admin user persona standing in for a one-person devolved team",
    "steps": "Use Assign to me, Unassign and bulk assign, which carries the admin's own row",
    "expected": "DR-01: \"All caseworkers can be assigned the admin user role, so they can continue to work independently with their producers and cases\"",
-   "source": "Allocation: roles and requirements (13 November 2026), roles and releases (first release: one role for everyone, in every nation; small devolved teams may not allocate at all)",
+   "source": "Allocation: roles and requirements (20 November 2026), roles and releases (first release: one role for everyone, in every nation; small devolved teams may not allocate at all)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -745,7 +745,7 @@
    "preconditions": "Admin user, fresh session, Submission history feature flag on",
    "steps": "Assign COVESTRO (100032) to yourself, unassign it, bulk assign it to James Cooper, then accept it. Read the activity on its details page.",
    "expected": "CA-14: every assignment, unassignment and decision is recorded with the date and time, the user, their role and their regulator. Role and regulator are implicit in the first release (one role; each user sees only their own regulator).",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-14 (Certificates: Met)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-14 (Certificates: Met)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
    "lenses": [
@@ -758,7 +758,7 @@
     "type": "contradicts-rule",
     "severity": "low",
     "gap": "The activity record mixes two calendars: assignments are dated today (13 November 2026), before the certificate was even submitted (15 December 2026), while the decision is dated the day after submission. A reader cannot trust the order of events.",
-    "source": "Allocation: roles and requirements (13 November 2026), CA-14 (date and time of every event)",
+    "source": "Allocation: roles and requirements (20 November 2026), CA-14 (date and time of every event)",
     "suggestedFix": "Give every event in the prototype one consistent date, after the submission date, so the record reads in a believable order."
    },
    "requirementId": "CA-14"
@@ -770,7 +770,7 @@
    "preconditions": "Admin user (Environment Agency)",
    "steps": "Open bulk assign (the picker and Team workload are not in the first release) and post a Welsh caseworker id",
    "expected": "\"A regulator allocates producers only to caseworkers in its own nation, never across nations. The service only offers assignees from the user's own regulator.\"",
-   "source": "Allocation: roles and requirements (13 November 2026), decisions (a regulator allocates only within its own nation); team decision 21 October 2026",
+   "source": "Allocation: roles and requirements (20 November 2026), decisions (a regulator allocates only within its own nation); team decision 21 October 2026",
    "sourceKind": "team-decision",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "lenses": [
@@ -788,7 +788,7 @@
    "preconditions": "Admin user (Environment Agency)",
    "steps": "Read the basic user list / admin pending list",
    "expected": "EA admin user allocates only producers regulated by the EA to EA caseworkers",
-   "source": "Allocation: roles and requirements (13 November 2026), decisions (allocation only within the regulator's own nation); team decision 21 October 2026",
+   "source": "Allocation: roles and requirements (20 November 2026), decisions (allocation only within the regulator's own nation); team decision 21 October 2026",
    "sourceKind": "team-decision",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
    "lenses": [
@@ -818,7 +818,7 @@
    "preconditions": "-",
    "steps": "Read Scope and decisions",
    "expected": "Docs match the prototype",
-   "source": "Allocation: roles and requirements (13 November 2026)",
+   "source": "Allocation: roles and requirements (20 November 2026)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?mvp-coc-search=COVESTRO",
    "lenses": [
@@ -847,7 +847,7 @@
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Read URLs, list buttons, assign error text, bulk assign page",
    "expected": "\"Admin user\" and \"Basic user\" in page titles and URLs; internal keys team-lead/caseworker kept. In the first release everyone has one role, so first-release screens should not tell people to assign to a role they do not have.",
-   "source": "Role rename decision (Admin user / Basic user labels); Allocation: roles and requirements (13 November 2026), roles and releases (first release: one role for everyone, 3 November 2026)",
+   "source": "Role rename decision (Admin user / Basic user labels); Allocation: roles and requirements (20 November 2026), roles and releases (first release: one role for everyone, 3 November 2026)",
    "sourceKind": "team-decision",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -860,7 +860,7 @@
     "type": "rule-unclear",
     "severity": "low",
     "gap": "In the first release everyone has the same role, but two error messages on the first-release list and bulk assign still tell the user to assign to 'a basic user', a role that only exists in the future release.",
-    "source": "Allocation: roles and requirements (13 November 2026), roles and releases; decision 3 November 2026 (same functionality for everyone)",
+    "source": "Allocation: roles and requirements (20 November 2026), roles and releases; decision 3 November 2026 (same functionality for everyone)",
     "suggestedFix": "Content designer to decide the wording of the two errors for the first release; do not change it without agreement.",
     "question": "Should the first-release errors refer to a basic user, or to anyone on the team?"
    }
@@ -890,7 +890,7 @@
    "preconditions": "Admin list",
    "steps": "Inspect column headers",
    "expected": "CWM-12 \"to order work by different variables\"; doc: \"Sortable case lists set aria-sort on every column header\"",
-   "source": "Regulator user needs CWM-12; Allocation: roles and requirements (13 November 2026), accessibility (sortable lists set aria-sort and work without JavaScript)",
+   "source": "Regulator user needs CWM-12; Allocation: roles and requirements (20 November 2026), accessibility (sortable lists set aria-sort and work without JavaScript)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -939,7 +939,7 @@
    "preconditions": "Two unassigned pending rows (COVESTRO 100032, Goedhuis Waddesdon 111491)",
    "steps": "Tick both rows on the Unassigned tab, press Assign, enter 2 against James Cooper, press Continue, then Confirm",
    "expected": "Assign goes to bulk assign step 1 scoped to the selection (\"2 of 2 left to assign\") listing every basic user with their workload; the admin sets how many each gets, Continue shows the review, Confirm returns to the list on the Assigned to team tab with a success banner \"2 submissions assigned\", both rows show James Cooper and the Unassigned count drops by 2",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-07 and CA-08 (no person picker: give that person a count on bulk assign).",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-06 and CA-07 (no person picker: give that person a count on bulk assign).",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -951,7 +951,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Ticked COVESTRO (100032) and Goedhuis Waddesdon (111491), pressed Assign: \"Assign pending submissions\", \"2 of 2 left to assign\", every basic user with their Workload plus \"Rachel Adams (you)\". Entered 2 for James Cooper, Continue: \"Review what you are assigning\" with James Cooper 2 and a Change link. Confirm: back on Assigned to team with \"2 submissions assigned\"; both rows read James Cooper; Unassigned 244 to 242, Assigned to team 60 to 62.",
    "gap": null,
-   "requirementId": "CA-07"
+   "requirementId": "CA-06"
   },
   {
    "id": "CSA-S-015",
@@ -970,7 +970,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "Back on bulk assign returns to the Unassigned tab for direct producers. Counts unchanged (244/5/60/56), COVESTRO still Unassigned. Going back to the list now clears the selection: opening bulk assign again by its address offers the whole pool (244 of 244), not the abandoned 2.",
    "gap": null,
-   "requirementId": "CA-07"
+   "requirementId": "CA-06"
   },
   {
    "id": "CSA-S-019",
@@ -1000,7 +1000,7 @@
     "date": "2026-11-02",
     "how": "Team decision 2 Nov 2026: allocation actions are not needed in search for this scope, so search no longer offers Assign. Completed stays read-only."
    },
-   "requirementId": "CA-06",
+   "requirementId": "CA-05",
    "gap": {
     "type": "rule-unclear",
     "severity": "medium",
@@ -1016,8 +1016,8 @@
    "situation": "Admin user assigns several cases to one basic user",
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Tick two rows (100032, 111491) on Unassigned, press Assign, enter 2 against James Cooper, Continue, Confirm",
-   "expected": "CA-08: assign multiple cases to one user.",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-08; CWM-07.",
+   "expected": "CA-07: assign multiple cases to one user.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-07; CWM-07.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned#unassigned",
    "lenses": [
@@ -1027,7 +1027,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Ticked 100032 and 111491, Assign, 2 for James Cooper, Continue, Confirm: \"2 submissions assigned\"; both rows show James Cooper on Assigned to team.",
    "gap": null,
-   "requirementId": "CA-08"
+   "requirementId": "CA-07"
   },
   {
    "id": "CSA-S-125",
@@ -1046,7 +1046,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "First Assign: \"3 of 3 left to assign\". Back to Unassigned (244), nothing ticked. Second Assign with 2 different rows: \"2 of 2 left to assign\", counts 0.",
    "gap": null,
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-129",
@@ -1072,7 +1072,7 @@
     "suggestedFix": "Confirm with regulators who works compliance schemes, then make the people offered on bulk assign and the example holders match.",
     "question": "Q9: are compliance schemes worked by their own team, separate from direct producers?"
    },
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-131",
@@ -1101,7 +1101,7 @@
     "date": "2026-11-02",
     "how": "When every row goes to the admin user, Confirm opens Assigned to me."
    },
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": null
   },
   {
@@ -1121,7 +1121,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "20 rows show, with pagination. Select all ticked all 244. No selected count appears; the buttons still read \"Assign selected unassigned submissions\". Assign: \"244 of 244 left to assign\".",
    "notAGap": "Team decision 2 Nov 2026: Select all selects every pending submission on the tab, across every page. That is intended.",
-   "requirementId": "CA-08",
+   "requirementId": "CA-07",
    "gap": null
   },
   {
@@ -1151,7 +1151,7 @@
     "date": "2026-11-02",
     "how": "A new selection, and returning to the list, clears the counts and the proposed split."
    },
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": null
   },
   {
@@ -1161,7 +1161,7 @@
    "preconditions": "Admin list, Unassigned tab (first release)",
    "steps": "Tick 3 rows on the Unassigned tab and press Assign; enter 2 for James Cooper and 1 for Sarah Sheridan, Continue, Confirm on the review",
    "expected": "Settings shows how many are left to assign and each person's workload; review lists each person and how many they get; Confirm returns to the list with a success banner and the counts updated",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-09; CWM-07.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-08; CWM-07.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release",
    "lenses": [
@@ -1173,7 +1173,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Ticked 100032, 111491 and 100844, Assign: \"3 of 3 left to assign\" with every basic user's Workload and \"Rachel Adams (you)\". Entered 2 for James Cooper and 1 for Sarah Sheridan; the review lists Sarah Sheridan 1 and James Cooper 2. Confirm: Assigned to team with \"3 submissions assigned\"; tabs 244/60 became 241/63 and all three rows show their new holder.",
    "gap": null,
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-037",
@@ -1193,7 +1193,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "All 0: \"Assign at least one submission to a basic user\" in the summary (linking to the first count) and inline, title starts \"Error:\". 500 for James Cooper: \"You can only assign 3 submissions total\", the 500 kept.",
    "gap": null,
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-038",
@@ -1223,7 +1223,7 @@
     "date": "2026-11-02",
     "how": "The settings page prefills each count from the saved counts, so Change and Back from the review come back to what was entered. The pool is the selection held in session, so it no longer depends on a status parameter in the link."
    },
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-039",
@@ -1232,7 +1232,7 @@
    "preconditions": "Admin ticks 2 rows on the Unassigned tab, presses Assign and sets 2 for James Cooper",
    "steps": "Continue to review; in a second browser on the same session, tick the first selected row on the Unassigned tab and press 'Assign to me'; then press Confirm on the review",
    "expected": "Confirm should skip or block rows that now have someone, since an assigned case must be unassigned first; the admin sees the shortfall before anything is assigned",
-   "source": "Allocation roles and requirements (13 Nov 2026) (an assigned case must be unassigned before it is given to someone else); team decision 21 Oct 2026: bulk assign is about how many, not which cases; refinement pack Q3 and Q15.",
+   "source": "Allocation roles and requirements (20 Nov 2026) (an assigned case must be unassigned before it is given to someone else); team decision 21 Oct 2026: bulk assign is about how many, not which cases; refinement pack Q3 and Q15.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/distribute-review",
    "lenses": [
@@ -1261,7 +1261,7 @@
     "date": "2026-10-21",
     "how": "The review page now checks the counts against the pool as it is now. A case taken since the counts were set is swapped for the next unassigned one. If none are left, the review page says how many were already assigned to someone else and how many will be assigned, with a link to change the numbers, before Confirm. If cases are taken after the review page is shown, Confirm goes back to the review with the new numbers. Team decision: bulk assign is about how many, not which cases."
    },
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-040",
@@ -1292,7 +1292,7 @@
     "date": "2026-10-21",
     "how": "The form uses novalidate and text inputs with inputmode numeric. A total that does not add up shows inline above the table in an error group; a count that is not a whole number shows by that field. Values entered are kept, and the title starts with \"Error:\"."
    },
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-041",
@@ -1322,7 +1322,7 @@
     "date": "2026-10-21",
     "how": "The server now rejects any count that is not a whole number of 0 or more, with an error by that field."
    },
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-042",
@@ -1353,7 +1353,7 @@
     "date": "2026-10-21",
     "how": "Confirming the review a second time now returns to the list with no banner."
    },
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-107",
@@ -1367,12 +1367,12 @@
    "situation": "Assign from the Unassigned tab goes into bulk assign with the pool scoped to the selection",
    "steps": "Tick three Unassigned rows, press Assign.",
    "expected": "Lands on /distribute-settings?producer-type=direct-producer. \"3 of 3 left to assign\". One row per assignable person with their workload, the admin included. Back link returns to the list on the Unassigned tab.",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-08 and CA-09; CWM-07.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-07 and CA-08; CWM-07.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "\"Assign pending submissions\", \"3 of 3 left to assign\", Back to the Unassigned tab. 11 people: Sarah Sheridan 17, James Cooper 7, Priya Patel 7, Michael O'Brien 7, Hannah Lee 7, Daniel Wright 6, Fatima Khan 5, Ben Taylor 6, Sophie Clarke 5, Liam Murray 5, Rachel Adams (you) 7; every To assign 0.",
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-108",
@@ -1391,7 +1391,7 @@
    "exampleUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "With three selected and 4 entered: back on bulk assign with \"You can only assign 3 submissions total\" in the summary and inline; the 4 kept.",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-109",
@@ -1405,12 +1405,12 @@
    "situation": "Review then Confirm lands on Assigned to team with the \"N submissions assigned\" banner and the rows now carry the assignees",
    "steps": "Enter 2 for Sarah Sheridan and 1 for James Cooper, Continue, Confirm.",
    "expected": "Review lists the two people with counts and Change links; Back goes to the settings page. Confirm redirects to the list on tab=team with a success banner \"3 submissions assigned\"; Unassigned drops by 3, Assigned to team rises by 3; the three rows show their new holder.",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-09; CWM-07.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-08; CWM-07.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/distribute-review",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-review",
    "observed": "Review: Sarah Sheridan 2 and James Cooper 1, each with Change; Back goes to bulk assign; no warning. Confirm: Assigned to team with \"3 submissions assigned\", tabs 241/5/63/56. COVESTRO and Gould International with Sarah Sheridan, Goedhuis Waddesdon with James Cooper.",
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-126",
@@ -1429,7 +1429,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "After assigning 2, bulk assign opened by its address reads \"242 of 242 left to assign\": the whole pool.",
    "gap": null,
-   "requirementId": "CA-09"
+   "requirementId": "CA-08"
   },
   {
    "id": "CSA-S-127",
@@ -1458,7 +1458,7 @@
     "date": "2026-11-02",
     "how": "Returning to the list clears the stored selection, so bulk assign opened afterwards draws from the whole pool."
    },
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": null
   },
   {
@@ -1468,7 +1468,7 @@
    "preconditions": "Rows 100844 and 100032 unassigned",
    "steps": "Tick both on Unassigned, press 'Assign to me' (reads 'Assign selected unassigned submissions to me')",
    "expected": "Banner '2 submissions assigned to you'; rows move into the 'Assigned to me' tab",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-06; CWM-04.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-05; CWM-04.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -1480,7 +1480,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Ticked 100844 and 100032, pressed Assign to me: stays on Unassigned with \"2 submissions assigned to you\"; both rows moved to Assigned to me (5 to 7), Unassigned 244 to 242.",
    "gap": null,
-   "requirementId": "CA-06"
+   "requirementId": "CA-05"
   },
   {
    "id": "CSA-S-023",
@@ -1489,7 +1489,7 @@
    "preconditions": "Row 116454 assigned to James Cooper (seeded)",
    "steps": "Press 'Assign to me' on Unassigned with no rows, then tick 116454 on Assigned to team and press 'Assign to me'",
    "expected": "No rows: 'Select a submission to assign to you'. Assigned row: blocked with 'You must unassign a submission before you can assign it to yourself'",
-   "source": "Team rule: an assigned case must be unassigned before it can be taken (Allocation roles and requirements (13 Nov 2026)).",
+   "source": "Team rule: an assigned case must be unassigned before it can be taken (Allocation roles and requirements (20 Nov 2026)).",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -1499,7 +1499,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Nothing ticked: error summary and inline error \"Select a submission to assign to you\", page title starts \"Error:\". Brokk UK Limited (116454, James Cooper) ticked and Assign to me pressed: \"You must unassign a submission before you can assign it to yourself\"; nothing changed.",
    "gap": null,
-   "requirementId": "CA-06"
+   "requirementId": "CA-05"
   },
   {
    "id": "CSA-S-024",
@@ -1508,7 +1508,7 @@
    "preconditions": "116454 assigned to James Cooper, 100032 unassigned",
    "steps": "Tick 100032 on Unassigned and 116454 on Assigned to team, press 'Unassign' on Assigned to team; open 116454's details",
    "expected": "Only the assigned row is unassigned; banner '1 submission unassigned'; no reason asked; details Activity shows 'Unassigned by Rachel Adams' with date and time",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-11 and CA-14 (unassigning asks no reason, and is recorded with date, time and who); CWM-08; refinement pack Q5.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-11 and CA-14 (unassigning asks no reason, and is recorded with date, time and who); CWM-08; refinement pack Q5.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "lenses": [
@@ -1536,7 +1536,7 @@
    "preconditions": "Rows assigned to James Cooper (116454) and to Rachel Adams (100032).",
    "steps": "Tick each and press Assign to me (for the own row, tick it on Assigned to me and press the button on Assigned to team).",
    "expected": "Someone else's: \"You must unassign a submission before you can assign it to yourself\". Own: \"This submission is already assigned to you.\" Nothing changes.",
-   "source": "Team rule: an assigned case must be unassigned before it can be taken (Allocation roles and requirements (13 Nov 2026)).",
+   "source": "Team rule: an assigned case must be unassigned before it can be taken (Allocation roles and requirements (20 Nov 2026)).",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team#team",
    "lenses": [
@@ -1546,7 +1546,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "observed": "Brokk UK Limited (116454, James Cooper): \"You must unassign a submission before you can assign it to yourself\". COVESTRO (100032) taken with Assign to me, then Assign to me pressed on it again: \"This submission is already assigned to you.\" Assignments unchanged.",
    "gap": null,
-   "requirementId": "CA-06"
+   "requirementId": "CA-05"
   },
   {
    "id": "CSA-S-027",
@@ -1581,7 +1581,7 @@
    "preconditions": "Fresh session, admin user, direct producers",
    "steps": "Tick 2 rows on Unassigned and press Assign to me.",
    "expected": "Rows move to Assigned to me, tab counts update, a banner confirms.",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-06.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-05.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release",
    "lenses": [
@@ -1591,7 +1591,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "observed": "Stays on Unassigned with \"2 submissions assigned to you\". Counts 244/5/60/56 became 242/7/60/56; both rows on Assigned to me and gone from Unassigned.",
    "gap": null,
-   "requirementId": "CA-06"
+   "requirementId": "CA-05"
   },
   {
    "id": "CSA-S-133",
@@ -1600,7 +1600,7 @@
    "preconditions": "Fresh session, admin user, direct producers",
    "steps": "On Assigned to me tick 1 row and press Unassign. Then on Assigned to team tick 2 rows and press Unassign.",
    "expected": "Rows return to Unassigned, counts update, a banner confirms, the admin stays on the tab they acted from.",
-   "source": "Allocation roles and requirements (13 Nov 2026), CA-10 and CA-11; CWM-08.",
+   "source": "Allocation roles and requirements (20 Nov 2026), CA-10 and CA-11; CWM-08.",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine&view=first-release",
    "lenses": [
@@ -1657,7 +1657,7 @@
    "preconditions": "Case 100105 assigned to a basic user (Michael O'Brien in this seed).",
    "steps": "Admin cancels it, re-posts the confirm, then checks the list.",
    "expected": "Cancel happens once. The producer's next certificate returns to the pot as Unassigned; the cancelled record stays on Completed with whoever cancelled it under Actioned by.",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-13; team decision 2 Nov 2026: a cancellation leads to a new certificate allocated from Unassigned; csoc-admin-list-refinement Q6",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-13; team decision 2 Nov 2026: a cancellation leads to a new certificate allocated from Unassigned; csoc-admin-list-refinement Q6",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105",
    "lenses": [
@@ -1683,7 +1683,7 @@
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "From the Unassigned tab click an organisation name",
    "expected": "CA-02: the user can view the details of a case",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-02; CWM-05",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-02; CWM-05",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101030",
    "lenses": [
@@ -1702,7 +1702,7 @@
    "preconditions": "Admin user on a case details page",
    "steps": "Turn the Submission history flag on. Type a note, select Add note; then open the same case as someone else (the basic user in the prototype)",
    "expected": "A case note added by the admin user is shown, with who and when, to anyone else who opens the case (CWM-24: see an audit trail of actions and comments)",
-   "source": "Regulator user needs CWM-24, CWM-19; allocation roles and requirements (13 Nov 2026) (case notes have no CA ID)",
+   "source": "Regulator user needs CWM-24, CWM-19; allocation roles and requirements (20 Nov 2026) (case notes have no CA ID)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900128#case-notes",
    "lenses": [
@@ -1721,7 +1721,7 @@
    "preconditions": "Admin user; local time GMT (2 Nov 2026)",
    "steps": "Turn the Submission history flag on. Assign the case to me from the Unassigned tab, unassign it from Assigned to me, add a case note, then read the Activity table",
    "expected": "CA-14: every assignment, unassignment and decision is recorded with the date and time and the user (role and regulator implicit while there is one role)",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-14 (Met for certificates); regulator user needs CWM-24",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-14 (Met for certificates); regulator user needs CWM-24",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032#case-notes",
    "lenses": [
@@ -1790,7 +1790,7 @@
    "preconditions": "Case with notes",
    "steps": "Turn the Submission history flag on. Read Activity as the admin user and the basic user",
    "expected": "CWM-24 \"to see an audit trail of actions and comments\"; CWM-26 \"to see comments added to the submission\"; CWM-19 \"to comment on a submission\"",
-   "source": "Regulator user needs CWM-24, CWM-26, CWM-19 (Partly: no note at the point of assigning); allocation roles and requirements (13 Nov 2026) CA-14",
+   "source": "Regulator user needs CWM-24, CWM-26, CWM-19 (Partly: no note at the point of assigning); allocation roles and requirements (20 Nov 2026) CA-14",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
    "lenses": [
@@ -1809,7 +1809,7 @@
    "preconditions": "Admin list (first release), Unassigned tab. Assigned to team offers Unassign only (team decision 2 Nov 2026)",
    "steps": "Press Assign on Unassigned with no rows ticked; then with one row that is now held (105356, Ben Taylor, as if taken since the list loaded) and one unassigned row (100032)",
    "expected": "No rows: error 'Select a submission to assign to a basic user'. Any already-assigned row: whole action blocked with an error saying it must be unassigned first; nothing changes",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-07 and 'An assigned case must be unassigned before it can be assigned to someone else'; csoc-admin-list-refinement Q3, Q5",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-06 and 'An assigned case must be unassigned before it can be assigned to someone else'; csoc-admin-list-refinement Q3, Q5",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned",
    "lenses": [
@@ -1829,7 +1829,7 @@
     "suggestedFix": "Agree one rule for a partly stale selection across Assign, Assign to me and Unassign (refuse all, or act on the rest), and have the content designer word a message that names the rows affected.",
     "question": "Q5: Should Assign and Unassign behave the same with a mix of held and unheld rows, and should skipped rows be mentioned? Q3: what does the user see when some of their selection was taken or decided since the list loaded?"
    },
-   "requirementId": "CA-07"
+   "requirementId": "CA-06"
   },
   {
    "id": "CSA-S-086",
@@ -1838,7 +1838,7 @@
    "preconditions": "Admin list, Assigned to team tab",
    "steps": "Post Unassign with no rows, then with 100844 ticked after it was unassigned elsewhere (a list left open)",
    "expected": "Errors 'Select a submission to unassign' and 'This submission is already unassigned'",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-11",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-11",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "lenses": [
@@ -1901,7 +1901,7 @@
     "date": "2026-10-21",
     "how": "The error summary sits above the heading and links to the select-all checkbox on the open tab. The same message shows inline, in an error group around that tab's buttons and table. The page title starts with \"Error:\"."
    },
-   "requirementId": "CA-07"
+   "requirementId": "CA-06"
   },
   {
    "id": "CSA-S-089",
@@ -2072,7 +2072,7 @@
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team&view=first-release",
    "observed": "Assigned to team now offers only 'Unassign selected submissions assigned to the team' (team decision 2 Nov 2026), so Assign cannot be pressed there. The block on an already-held row still works from Unassigned (see CSA-S-084).",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
-   "requirementId": "CA-07"
+   "requirementId": "CA-06"
   },
   {
    "id": "CSA-S-111",
@@ -2091,7 +2091,7 @@
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team&view=first-release",
    "observed": "Assigned to team has no Assign button since the 2 Nov 2026 team decision, so this situation cannot happen. Unassign with nothing ticked there returns to Assigned to team with 'Select a submission to unassign' (see CSA-S-091).",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
-   "requirementId": "CA-07"
+   "requirementId": "CA-06"
   },
   {
    "id": "CSA-S-134",
@@ -2100,7 +2100,7 @@
    "preconditions": "Admin list (first release), Assigned to team tab; every row on it is held by a basic user",
    "steps": "Tick row 105356 (Ben Taylor) on the Assigned to team tab and press 'Assign'",
    "expected": "The Assigned to team tab offers only Unassign; a held row goes back to Unassigned before anyone else can take it",
-   "source": "Team decision 2 Nov 2026: Assigned to team offers Unassign only; allocation roles and requirements (13 Nov 2026) CA-11 and 'An assigned case must be unassigned before it can be assigned to someone else'",
+   "source": "Team decision 2 Nov 2026: Assigned to team offers Unassign only; allocation roles and requirements (20 Nov 2026) CA-11 and 'An assigned case must be unassigned before it can be assigned to someone else'",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "lenses": [
@@ -2180,7 +2180,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
    "observed": "CLEARSPRING LIMITED (101095), Pending, is the first of 5 rows on Assigned to me. It has a checkbox; the only button is Unassign. Search shows Assigned to \"Rachel Adams\".",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": null
   },
   {
@@ -2199,7 +2199,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=mine",
    "observed": "Assigned to me reads \"0 assigned to you\" for compliance schemes. No scheme in the example data is held by the admin user; the state only appears after the admin presses Assign to me on a scheme.",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": {
     "type": "no-example-data",
     "severity": "low",
@@ -2224,7 +2224,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "observed": "Brokk UK Limited (116454), Pending, Assigned to James Cooper, is the first of 60 rows on Assigned to team. It has a checkbox; the only button is Unassign.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": null
   },
   {
@@ -2243,7 +2243,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=team",
    "observed": "Smart Comply (EA) (636465), Pending, Assigned to Nathan Reed, is the first of 9 rows on Assigned to team. It has a checkbox; the only button is Unassign.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": null
   },
   {
@@ -2458,7 +2458,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer",
    "observed": "None in the example data. The admin user cannot create it either: Assign to me works only from Unassigned, which holds pending work, and search has no actions.",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": {
     "type": "no-example-data",
     "severity": "low",
@@ -2483,7 +2483,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme",
    "observed": "None in the example data, and the list offers no way to make one.",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": {
     "type": "no-example-data",
     "severity": "low",
@@ -2508,7 +2508,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=101458",
    "observed": "Acorn Packaging Partnership LLP (101458) is on no tab. Search shows Not submitted, \"No data\", Assigned to \"James Cooper\", no buttons. Nothing on the list can release it; that is raised in the Q6 scenario.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": null
   },
   {
@@ -2527,7 +2527,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&mvp-coc-search=363738",
    "observed": "REPIC (363738) is on no tab. Search shows Not submitted, \"No data\", Assigned to \"Sarah Sheridan\", no buttons.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": null
   },
   {
@@ -2587,7 +2587,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
    "observed": "Assigned to me (0) shows \"0 assigned to you\" and \"You have no submissions assigned to you.\", with no table and no buttons.",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": null
   },
   {
@@ -2607,7 +2607,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=mine",
    "observed": "Assigned to me (0) shows \"0 assigned to you\" and \"You have no submissions assigned to you.\", with no table and no buttons.",
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": null
   },
   {
@@ -2627,7 +2627,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=team",
    "observed": "Assigned to team (0) shows \"0 submissions assigned to the team\" and \"No submissions assigned to the team.\", with no table and no buttons. Unassigned rose to 304.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": null
   },
   {
@@ -2647,7 +2647,7 @@
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&tab=team",
    "observed": "Assigned to team (0) shows \"0 submissions assigned to the team\" and \"No submissions assigned to the team.\", with no table and no buttons. Unassigned rose to 13.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": null
   },
   {
@@ -2738,7 +2738,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "Workload reads Sarah Sheridan 17 against 10 rows on Assigned to team; Rachel Adams (you) 7 against 5 on Assigned to me; James Cooper 7 against 6. The extra cases are accepted certificates the person still holds, certificates they cancelled, and not-submitted certificates they hold.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": {
     "type": "rule-unclear",
     "severity": "medium",
@@ -2765,7 +2765,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-review",
    "observed": "(a) Step 1 says \"2 of 2 left to assign\" after 3 were ticked, with no word about the one dropped. (b) \"You can only assign 2 submissions total\". (c) Confirm returns to the review with a warning: \"2 submissions have been assigned to someone else since you set the numbers, so 1 will be assigned.\" One of the two was accepted, not assigned. (d) \"All submissions are assigned\" and \"There are no unassigned submissions to distribute.\" A row taken by someone before Assign is pressed blocks the whole selection with \"This submission is already assigned.\"",
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": {
     "type": "behaviour-missing",
     "severity": "medium",
@@ -2818,7 +2818,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=compliance-scheme",
    "observed": "Assigned to team shows Sarah Sheridan holding 5 schemes (Biffpack, Comply Direct, Comply with Clarity, ERP UK Ltd, Beyondly Global). The scheme bulk assign screen lists only Aisha Rahman, George Bennett, Chloe Morgan, Nathan Reed (Workload 1 each) and Rachel Adams (you), so Sarah's scheme workload cannot be seen there and she cannot be given more.",
-   "requirementId": "CA-04",
+   "requirementId": "CA-03",
    "gap": {
     "type": "rule-unclear",
     "severity": "low",
@@ -2896,7 +2896,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "Bulk assign column headers: \"Team member\", \"Workload\", \"To assign\". Review: \"Team member\", \"Being assigned\". The list's column is \"Assigned to\", and its error says \"Select a submission to assign to a basic user\"; bulk assign's own error says \"Assign at least one submission to a basic user\".",
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": {
     "type": "rule-unclear",
     "severity": "low",
@@ -2921,7 +2921,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-review",
    "observed": "Review page: \"Nothing to assign yet\", \"You haven't set a case count for any basic user. Go back and choose how many cases each person should review.\" and the link \"Back to set case counts\". Everywhere else the list and bulk assign say \"submission\".",
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": {
     "type": "rule-unclear",
     "severity": "low",
@@ -2946,7 +2946,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "Step 1 reads \"All submissions are assigned\" and \"There are no unassigned submissions to distribute.\" The list's buttons say \"Assign\" and \"Assign to me\".",
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": {
     "type": "rule-unclear",
     "severity": "low",
@@ -2971,7 +2971,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine",
    "observed": "Assigned to me: \"5 assigned to you\" (and \"0 assigned to you\"). The other tabs: \"244 unassigned submissions\", \"60 submissions assigned to the team\", \"56 completed submissions\".",
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": {
     "type": "rule-unclear",
     "severity": "low",
@@ -2996,7 +2996,7 @@
    "result": "gap",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-settings?producer-type=direct-producer",
    "observed": "List: \"Certificates and statements of compliance — Admin user — pEPR – GOV.UK\". Bulk assign: \"Bulk assign submissions – pEPR case management – GOV.UK\". Review: \"Review bulk assignment – pEPR case management – GOV.UK\". The header names the service \"pEPR: Regulators' Service\".",
-   "requirementId": "CA-09",
+   "requirementId": "CA-08",
    "gap": {
     "type": "rule-unclear",
     "severity": "low",
@@ -3043,7 +3043,7 @@
    "preconditions": "Admin assigns 100639 and 101986 to Sarah Sheridan (select both rows on Unassigned, Assign, give Sarah 2 on the bulk assign page, Continue, Confirm)",
    "steps": "Open the basic user list",
    "expected": "Both rows appear in 'To action' with Status; no assign, unassign or pool tabs; only 'To action' and 'Completed'",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-08 and roles and releases (the basic user is a future release); decision that a basic user does not allocate",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-07 and roles and releases (the basic user is a future release); decision that a basic user does not allocate",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "lenses": [
@@ -3053,7 +3053,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "observed": "Admin user ticked GRAFTON INTERNATIONAL LIMITED (100639) and Greenyard Frozen UK Ltd (101986) on Unassigned, pressed Assign, gave Sarah Sheridan 2 on bulk assign, then Confirm: 'Success 2 submissions assigned', both on Assigned to team against Sarah Sheridan. Sarah's list: To action (12), both rows Pending and oldest first, linking to her details pages. Only two tabs, To action and Completed; no checkboxes or allocation buttons.",
    "gap": null,
-   "requirementId": "CA-08"
+   "requirementId": "CA-07"
   },
   {
    "id": "CSA-S-044",
@@ -3062,7 +3062,7 @@
    "preconditions": "Fresh session. Team workload is future-view only, so the comparison is with the admin's Assigned to team and Completed tabs.",
    "steps": "Compare Sarah's To action / Completed with her rows on the admin's Assigned to team and Completed tabs, for direct producers and compliance schemes.",
    "expected": "To action = the pending cases held by Sarah on Assigned to team (plus any Not submitted case assigned to her, which has no admin tab). Completed = the Completed rows that name Sarah: accepted by her and cancellations she made.",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-05 and roles and releases; team decision 21 October 2026 (a decided certificate sits with whoever decided it)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-04 and roles and releases; team decision 21 October 2026 (a decided certificate sits with whoever decided it)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "lenses": [
@@ -3083,7 +3083,7 @@
     "date": "2026-11-02",
     "how": "The basic user's Completed tab lists only the certificates they accepted or cancelled, keyed on who decided, not on the allocation."
    },
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "gap": null
   },
   {
@@ -3118,7 +3118,7 @@
    "preconditions": "Admin unassigns all of Sarah Sheridan's direct-producer cases from the Assigned to team tab.",
    "steps": "Sarah opens her list.",
    "expected": "To action tab says \"0 submissions to action\" and \"You have no submissions to action.\"; no table of empty rows; Completed still reachable.",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-11; roles and releases (basic user is a future release)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-11; roles and releases (basic user is a future release)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "lenses": [
@@ -3136,8 +3136,8 @@
    "situation": "Basic user sees only their own caseload",
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Open the basic user list",
-   "expected": "The basic user sees only the cases they hold (CA-05: view cases that have been assigned to me)",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-05; roles and releases (basic user is a future release)",
+   "expected": "The basic user sees only the cases they hold (CA-04: view cases that have been assigned to me)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-04; roles and releases (basic user is a future release)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "lenses": [
@@ -3147,7 +3147,7 @@
    "checkedUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "observed": "'To action (10)' lists exactly the 10 cases the admin's Assigned to team shows against Sarah Sheridan, oldest first (17 December 2026 to 21 January 2027). No unassigned work, no Assigned to column, no checkboxes.",
    "gap": null,
-   "requirementId": "CA-05"
+   "requirementId": "CA-04"
   },
   {
    "id": "CSA-S-048",
@@ -3175,7 +3175,7 @@
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Search the basic user list for COVESTRO and 100032 (not theirs) and Adare / 900128 (theirs)",
    "expected": "\"their lists, search and case pages cover only their own cases\"",
-   "source": "Allocation: roles and requirements (13 November 2026), open question \"Can basic users only search their assigned cases?\" (answer: only assigned cases); decision that allocation is the gate",
+   "source": "Allocation: roles and requirements (20 November 2026), open question \"Can basic users only search their assigned cases?\" (answer: only assigned cases); decision that allocation is the gate",
    "sourceKind": "team-decision",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer&mvp-coc-search=COVESTRO",
    "lenses": [
@@ -3213,7 +3213,7 @@
    "preconditions": "Basic user (future release). The admin user has assigned GRAFTON INTERNATIONAL LIMITED (100639) to Sarah Sheridan; it is Pending",
    "steps": "Open from To action, press Accept, Continue with nothing, then No, then Yes",
    "expected": "Nothing chosen: 'Select yes or no'. No: back to details unchanged. Yes: details shows 'Certificate accepted', Accepted by Sarah Sheridan; the row moves to Completed; the admin list shows it on the Completed tab tagged Accepted with Sarah Sheridan under Actioned by",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-12; CWM-23 (see submissions I've completed); team decision: Completed shows who actioned the case",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-12; CWM-23 (see submissions I've completed); team decision: Completed shows who actioned the case",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100639",
    "lenses": [
@@ -3232,7 +3232,7 @@
    "preconditions": "Basic user (future release). The admin user has assigned Greenyard Frozen UK Ltd (101986) to Sarah Sheridan; it is Pending",
    "steps": "Cancel → Continue with no reason → pick 'Not signed by correct person' → check page → Confirm and send; then post Confirm again",
    "expected": "No reason: error. Confirm: 'Certificate cancelled'; the producer's next certificate returns to the pot as Unassigned (no tab shows it, so it is found through admin search); the cancelled one stays in Sarah's Completed and on the admin's Completed tab tagged Cancelled with Sarah Sheridan under Actioned by. A second Confirm does nothing",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-12; team decision 2 Nov 2026: a cancellation leads to a new certificate allocated from Unassigned; CSoC rule: reject and cancel are the same action",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-12; team decision 2 Nov 2026: a cancellation leads to a new certificate allocated from Unassigned; CSoC rule: reject and cancel are the same action",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/cancel-certificate?orgId=101986",
    "lenses": [
@@ -3251,7 +3251,7 @@
    "preconditions": "Basic user, 900128 assigned to Sarah, Pending",
    "steps": "Open the case from To action and accept it.",
    "expected": "Banner 'Certificate accepted'. The case moves from To action to Completed. Admin: Sarah's rows on Assigned to team -1, Completed +1 tagged Accepted with Sarah Sheridan under Actioned by.",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-12; CWM-21 (see what's assigned to me), CWM-23 (see submissions I've completed)",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-12; CWM-21 (see what's assigned to me), CWM-23 (see submissions I've completed)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer",
    "lenses": [
@@ -3270,7 +3270,7 @@
    "preconditions": "Basic user, Abbott Laboratories Ltd (107060) assigned to Sarah, Pending",
    "steps": "Cancel 107060 with a reason and confirm. Open the basic list and the admin list.",
    "expected": "Basic: To action -1; Completed gets the Cancelled record. Admin: Completed +1 tagged Cancelled with Sarah Sheridan under Actioned by; Sarah's rows on Assigned to team -1; the producer's next certificate is Unassigned (no tab for it, found through admin search).",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-12; team decision 2 Nov 2026: a cancellation leads to a new certificate allocated from Unassigned",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-12; team decision 2 Nov 2026: a cancellation leads to a new certificate allocated from Unassigned",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed",
    "lenses": [
@@ -3290,7 +3290,7 @@
    "preconditions": "Basic user on an assigned case",
    "steps": "Turn the Submission history flag on. As the basic user, type a note, select Add note",
    "expected": "The basic user can add a case note to the case they are working on, so there is an audit trail (CWM-24)",
-   "source": "Regulator user needs CWM-24; allocation roles and requirements (13 Nov 2026) (case notes have no CA ID)",
+   "source": "Regulator user needs CWM-24; allocation roles and requirements (20 Nov 2026) (case notes have no CA ID)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128#case-notes",
    "lenses": [
@@ -3309,7 +3309,7 @@
    "preconditions": "Basic user; 111519 unassigned",
    "steps": "Open /basic-user/certificate-details?orgId=111519 directly, select Accept certificate, choose Yes",
    "expected": "CA-13: a user can make a decision on any case, whether unassigned or assigned to someone else; the decision is logged against who made it",
-   "source": "allocation roles and requirements (13 Nov 2026) CA-13 and 'Changes from earlier decisions' (the note that a caseworker must assign a case to themselves before deciding is gone); team decision 21 Oct 2026",
+   "source": "allocation roles and requirements (20 Nov 2026) CA-13 and 'Changes from earlier decisions' (the note that a caseworker must assign a case to themselves before deciding is gone); team decision 21 Oct 2026",
    "sourceKind": "team-decision",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=111519",
    "lenses": [
@@ -3332,7 +3332,7 @@
    "preconditions": "101045 assigned to Sarah, Pending",
    "steps": "Admin unassigns it; open basic user list",
    "expected": "The case leaves Sarah's To action list and shows Unassigned to the admin",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-11 (unassign a case from another user)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-11 (unassign a case from another user)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
    "lenses": [
@@ -3351,7 +3351,7 @@
    "preconditions": "900128 and 900132 assigned to Sarah, Pending",
    "steps": "Admin accepts 900128 and cancels 900132; open the basic user list and the admin Completed tab",
    "expected": "Both leave Sarah's To action. Neither shows in Sarah's Completed: each sits in the admin's Completed with Actioned by Rachel Adams, because a decided certificate sits with whoever decided it. The new certificate the cancellation leaves is Unassigned.",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-13 and decision of 2 November 2026 (a cancellation leads to a new certificate, allocated from Unassigned); team decision 21 October 2026 (a decided certificate sits with whoever decided it)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-13 and decision of 2 November 2026 (a cancellation leads to a new certificate, allocated from Unassigned); team decision 21 October 2026 (a decided certificate sits with whoever decided it)",
    "sourceKind": "inferred",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
    "lenses": [
@@ -3382,7 +3382,7 @@
    "preconditions": "444546 assigned to Sarah, Pending",
    "steps": "As the admin user, accept 444546. Open Sarah's list.",
    "expected": "The admin user can decide any case. The case leaves Sarah's To action and shows in the admin's Completed, Actioned by the admin user, not in Sarah's Completed. The case says the admin user accepted it.",
-   "source": "Allocation: roles and requirements (13 November 2026), CA-13 (make a decision on any case); team decision 21 October 2026 (a decided certificate sits with whoever decided it)",
+   "source": "Allocation: roles and requirements (20 November 2026), CA-13 (make a decision on any case); team decision 21 October 2026 (a decided certificate sits with whoever decided it)",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificates",
    "lenses": [
@@ -3401,7 +3401,7 @@
    "preconditions": "Admin list open.",
    "steps": "Open admin-user/certificates?persona=basic-user; open basic-user list, then post Assign to me from the admin list.",
    "expected": "The path decides the persona: the admin page stays an admin page, and Assign to me assigns to the admin user, not the basic user.",
-   "source": "v4 notes: these pages carry the persona in their path; Allocation: roles and requirements (13 November 2026) decision that personas are prototype scaffolding",
+   "source": "v4 notes: these pages carry the persona in their path; Allocation: roles and requirements (20 November 2026) decision that personas are prototype scaffolding",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&view=first-release&persona=basic-user",
    "lenses": [
@@ -3419,7 +3419,7 @@
    "preconditions": "Fresh isolated session (own cookie jar), seeded allocations",
    "steps": "Look for assign, assign to me, unassign or bulk assign controls on the basic user list and details",
    "expected": "\"A basic user does not allocate. They cannot assign, self-assign or unassign cases.\"",
-   "source": "Allocation: roles and requirements (13 November 2026), roles and releases (future release: the basic user cannot assign)",
+   "source": "Allocation: roles and requirements (20 November 2026), roles and releases (future release: the basic user cannot assign)",
    "sourceKind": "grounded",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificates",
    "lenses": [
@@ -3439,7 +3439,7 @@
    ],
    "result": "pass",
    "gap": null,
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "situation": "Basic user list keeps the obligation figures for direct producers",
    "preconditions": "Fresh session, basic user, direct producers",
    "steps": "Open the basic user list",
@@ -3458,7 +3458,7 @@
    ],
    "result": "pass",
    "gap": null,
-   "requirementId": "CA-05",
+   "requirementId": "CA-04",
    "situation": "Basic user list keeps Regulation 43 for compliance schemes",
    "preconditions": "Fresh session, basic user, compliance schemes",
    "steps": "Open the basic user scheme list",
