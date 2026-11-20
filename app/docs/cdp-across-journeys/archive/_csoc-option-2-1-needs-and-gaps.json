@@ -1,5 +1,7 @@
 {
   "slug": "csoc-option-2-1-needs-and-gaps",
+  "scenarios": "app/docs/certificates-of-compliance/audits/_v4-csoc-scenarios.json",
+  "out": "app/docs/certificates-of-compliance/audits/csoc-prototype-gaps-v4.html",
   "title": "CSoC in CDP re-platform: needs and gaps",
   "description": "Every CSoC finding in one place: what the CDP re-platform proposal does, what it does not, and what the team needs to decide. Consolidates the current service requirements, the live service gap analysis, v3 main, the user needs and the pain points.",
   "heading": "CSoC in CDP re-platform: needs and gaps",
@@ -587,27 +589,6 @@
       "source": "Team decision, 3 November 2026"
     },
     {
-      "id": "CS-24",
-      "group": "meets",
-      "title": "Own nation only",
-      "detail": "A regulator sees only their own nation’s organisations, in every list, count, search, assignment and details page. v3 main showed every nation.",
-      "raisedBy": [
-        "COC-01-27",
-        "Pain point PP-10"
-      ],
-      "source": "Team decision; app/lib/v4/allocation-layer.js"
-    },
-    {
-      "id": "CS-25",
-      "group": "meets",
-      "title": "One Excel report",
-      "detail": "One Download report (Excel) button sits above the tabs. The current service has a Download list (CSV) link on each tab.",
-      "raisedBy": [
-        "COC-01-06"
-      ],
-      "source": "Team decision: Excel export-all is the one download"
-    },
-    {
       "id": "CS-26",
       "group": "meets",
       "title": "Cancelled certificates are listed",
@@ -616,16 +597,6 @@
         "COC-01-04"
       ],
       "source": "csoc-allocation-build-guide.html, section 1"
-    },
-    {
-      "id": "CS-27",
-      "group": "meets",
-      "title": "Search checks what is entered",
-      "detail": "Search shows an error when it is empty or has fewer than 3 characters, and a message when nothing matches. Results show who each certificate is assigned to.",
-      "raisedBy": [
-        "COC-02"
-      ],
-      "source": "Prototype: admin list with a search"
     },
     {
       "id": "CS-28",
@@ -695,46 +666,6 @@
       "source": "Prototype: Completed tab"
     },
     {
-      "id": "CS-33",
-      "group": "meets",
-      "title": "Review a certificate or statement",
-      "detail": "The same details page as the current service: the year and document type, status, submitted on, accepted by and date, organisation and contact details with a Companies House link, the declaration, Regulation 43 for schemes, and obligations by material with the glass breakdown.",
-      "raisedBy": [
-        "CWM-05",
-        "CWM-25",
-        "INV-08",
-        "Pain point PP-38",
-        "COC-03-01 to 09",
-        "COC-03-13",
-        "COC-04-01 to 08"
-      ],
-      "source": "Prototype: certificate-details for 100032, 100455 and 242526"
-    },
-    {
-      "id": "CS-34",
-      "group": "meets",
-      "title": "See this year’s history",
-      "detail": "Current year lists each acceptance and cancellation with the date, who and why, and links to each cancelled submission (17 November 2026).",
-      "raisedBy": [
-        "CWM-03",
-        "INV-06",
-        "COC-03-10",
-        "COC-04-09 to 11"
-      ],
-      "source": "Prototype: certificate-details for 100455"
-    },
-    {
-      "id": "CS-35",
-      "group": "meets",
-      "title": "See previous years",
-      "detail": "Previous years shows the last 3 compliance years, each linking to that year’s certificate. The current service shows only the current year.",
-      "raisedBy": [
-        "INV-04",
-        "Pain point PP-34"
-      ],
-      "source": "Prototype: certificate-details"
-    },
-    {
       "id": "CS-36",
       "group": "later",
       "later": "future",
@@ -748,42 +679,6 @@
       ],
       "decide": "Showing Not submitted is a future release (user, 20 Nov 2026).",
       "source": "Prototype: certificate-details for 100049; search for 100049 gives 0 results"
-    },
-    {
-      "id": "CS-37",
-      "group": "meets",
-      "title": "Accept",
-      "detail": "A yes or no question naming the organisation and the document type, with an error if neither is chosen. A pending certificate or statement offers Accept and Cancel; an accepted one offers Cancel only.",
-      "raisedBy": [
-        "COC-03-11",
-        "COC-03-12",
-        "COC-04-12",
-        "COC-04-13",
-        "COC-06-01 to 04"
-      ],
-      "source": "Prototype: accept-certificate for 100032 and 242526"
-    },
-    {
-      "id": "CS-38",
-      "group": "meets",
-      "title": "Cancel",
-      "detail": "The current service’s four reasons, worded for a producer or a compliance scheme, with an error if none is chosen, then check answers, an email preview and confirm. The reason shows in Current year.",
-      "raisedBy": [
-        "ENG-04",
-        "COC-07-01 to 06"
-      ],
-      "source": "Prototype: cancel-certificate for 100032, 100455 and 242526"
-    },
-    {
-      "id": "CS-39",
-      "group": "meets",
-      "title": "Download the outcomes",
-      "detail": "One Download report (Excel) of every producer’s outcome. See CS-12 on its scope.",
-      "raisedBy": [
-        "MON-02",
-        "Pain point PP-43"
-      ],
-      "source": "Prototype: Download report (Excel)"
     }
   ]
 }

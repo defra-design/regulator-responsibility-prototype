@@ -339,7 +339,7 @@ Good to know, one pill per finding. IDs here: CS- (CSoC), RG- (registration),
 PK- (packaging data), AP- (approved people); REG- and PKG- already name
 live service requirements.
 Build it with `node scripts/build-side-by-side.js <model.json>`; never edit
-the HTML. Example: `/docs/cdp-across-journeys/audits/csoc-option-2-1-needs-and-gaps`.
+the HTML. Example: `/docs/cdp-across-journeys/audits/cdp-option-2-1-registration-side-by-side`.
 Baselines here: live service screens in `~/capture-a-site/`, written up as
 `app/docs/<topic>/requirements/current-service-<feature>-requirements.html`;
 the live regulator service's code at `/docs/cdp-across-journeys/requirements/live-regulator-service-requirements`;

@@ -15,7 +15,7 @@
     ],
     "method": [
       "Started from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">v3 main scenarios</a>, because v4 CSoC follows main's decisions, and kept the ones about reviewing and deciding.",
-      "Added the decisions in the <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/archive/csoc-option-2-1-needs-and-gaps\">CSoC needs and gaps register</a> (CS-07, CS-09, CS-10, CS-12, CS-13) and v4's own search.",
+      "Added the decisions in the <a class=\"govuk-link\" href=\"#good-to-know\">CSoC needs and gaps register</a> (CS-07, CS-09, CS-10, CS-12, CS-13) and v4's own search.",
       "Tested each one in the running prototype with a fresh session, as the admin user unless it says basic user."
     ],
     "footnote": "Checked against the prototype on 20 November 2026.",
@@ -88,7 +88,13 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=",
-      "observed": "Shows \"Enter an organisation name or ID\"."
+      "observed": "Shows \"Enter an organisation name or ID\".",
+      "proves": [
+        "CS-27"
+      ],
+      "raisedBy": [
+        "COC-02"
+      ]
     },
     {
       "id": "V4C-S-005",
@@ -118,7 +124,14 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900000",
-      "observed": "Organisation 900000 (outside the nation) opens the list instead of details."
+      "observed": "Organisation 900000 (outside the nation) opens the list instead of details.",
+      "proves": [
+        "CS-24"
+      ],
+      "raisedBy": [
+        "COC-01-27",
+        "Pain point PP-10"
+      ]
     },
     {
       "id": "V4C-S-060",
@@ -148,7 +161,19 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
-      "observed": "Every part listed is on the page, including Assigned to: Unassigned."
+      "observed": "Every part listed is on the page, including Assigned to: Unassigned.",
+      "proves": [
+        "CS-33"
+      ],
+      "raisedBy": [
+        "CWM-05",
+        "CWM-25",
+        "INV-08",
+        "Pain point PP-38",
+        "COC-03-01 to 09",
+        "COC-03-13",
+        "COC-04-01 to 08"
+      ]
     },
     {
       "id": "V4C-S-008",
@@ -307,7 +332,14 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
-      "observed": "2025 Not submitted (Not applicable), 2024 and 2023 Submitted with links that say they open in a new tab."
+      "observed": "2025 Not submitted (Not applicable), 2024 and 2023 Submitted with links that say they open in a new tab.",
+      "proves": [
+        "CS-35"
+      ],
+      "raisedBy": [
+        "INV-04",
+        "Pain point PP-34"
+      ]
     },
     {
       "id": "V4C-S-018",
@@ -389,7 +421,17 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
-      "observed": "Redirects to details with \"Certificate accepted\", status Accepted and Accepted by."
+      "observed": "Redirects to details with \"Certificate accepted\", status Accepted and Accepted by.",
+      "proves": [
+        "CS-37"
+      ],
+      "raisedBy": [
+        "COC-03-11",
+        "COC-03-12",
+        "COC-04-12",
+        "COC-04-13",
+        "COC-06-01 to 04"
+      ]
     },
     {
       "id": "V4C-S-023",
@@ -524,7 +566,14 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036",
-      "observed": "Banner, Cancelled with by, date and reason, no buttons."
+      "observed": "Banner, Cancelled with by, date and reason, no buttons.",
+      "proves": [
+        "CS-38"
+      ],
+      "raisedBy": [
+        "ENG-04",
+        "COC-07-01 to 06"
+      ]
     },
     {
       "id": "V4C-S-032",
@@ -848,7 +897,16 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100167",
-      "observed": "2 snapshot links, all in the admin user's v4 journey."
+      "observed": "2 snapshot links, all in the admin user's v4 journey.",
+      "proves": [
+        "CS-34"
+      ],
+      "raisedBy": [
+        "CWM-03",
+        "INV-06",
+        "COC-03-10",
+        "COC-04-09 to 11"
+      ]
     },
     {
       "id": "V4C-S-053",
@@ -863,7 +921,16 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/export-all?producer-type=direct-producer",
-      "observed": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; columns: Organisation name | Organisation ID | Status | Recycling obligations | Percentage met | Total obligation (tonnes) | Date submitted | Date accepted | Assigned to | Accepted by | Cancellations | Date submitted | Date cance"
+      "observed": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; columns: Organisation name | Organisation ID | Status | Recycling obligations | Percentage met | Total obligation (tonnes) | Date submitted | Date accepted | Assigned to | Accepted by | Cancellations | Date submitted | Date cance",
+      "proves": [
+        "CS-25",
+        "CS-39"
+      ],
+      "raisedBy": [
+        "COC-01-06",
+        "MON-02",
+        "Pain point PP-43"
+      ]
     },
     {
       "id": "V4C-S-054",

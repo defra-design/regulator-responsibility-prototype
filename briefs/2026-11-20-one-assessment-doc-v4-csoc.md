@@ -1,6 +1,6 @@
 ---
 title: One assessment doc for v4 CSoC
-status: draft
+status: done
 started: 2026-11-20
 area: Notes and thinking library: the v4 CSoC assessment children (findings register, scenarios and gaps), and /assessments/v4-csoc
 ---
@@ -120,7 +120,7 @@ How A works:
 - Scenario gaps join To resolve (high) and Not blocking (medium, low) under the findings, in the catalogue's own columns. Passing scenarios go in their own section by journey.
 - A scenario may carry `raisedBy` (the same field a finding has) and `proves` (the `CS-` IDs it took over). The page shows `raisedBy` in an Affects column and puts an anchor for each ID in `proves`, so `#cs-37` still lands on a row.
 - The build fails if a scenario's `source` or `proves` names a `CS-` ID that is neither a finding nor in a `proves` list.
-- The catalogue's own `doc.slug` changes so that running the plugin's builder by habit writes a different file, not this page. **Assumption:** that stray file is not committed; a test fails if it appears in the registry.
+- Changed during the build: the catalogue's `doc.slug` stays as it is. A different slug would leave the real page silently out of date after a scenarios run. Instead the parity test fails if the plugin's builder overwrites the page, and its comment and CLAUDE-AGENTS.md name the command that rebuilds it.
 
 **Met rows: which go and which stay**
 
@@ -202,8 +202,21 @@ Every heading on the one page is reused. No new wording.
 
 ## 6. Verification
 
-- `npm test`:
-- Copy check:
-- Snapshot compare (pages changed vs expected):
+- `npm test`: 247 passed, and all journey checks pass (20 Nov 2026).
+- Copy check: ran with the commit hook.
+- Snapshot compare (pages changed vs expected): 1,155 pages compared, 0 changed, as expected (docs are not in the snapshot).
+- Other side by side docs: the registration, packaging data and approved people models build to the same bytes with the old and the new builder, apart from one CSS line added afterwards so IDs do not wrap. They were not rebuilt in this commit.
 - Scenarios walked:
-- Commit:
+  - S1, S4: 9 Met findings removed; the register shows 8 Met, 14 Future release, 8 Resolved. Each scenario that took one over shows its ID and references under Affects.
+  - S2: CS-22, CS-23, CS-26, CS-28 to CS-32 are in Good to know.
+  - S3, S6: no dead in-page links on the page; `#cs-37`, `#cs-24`, `#cs-11`, `#V4C-S-054`, `#good-to-know`, `#not-blocking`, `#scenarios` and `#screens` all resolve. The build fails on a cited ID that is neither a finding nor proved.
+  - S5, S14: `/assessments/v4-csoc` is Ready for build; register 8 Met, scenarios 56 Met, 3 Open question, 1 No example data, the same as the page's two tile rows.
+  - S7, S8: 13 links in the requirements log repointed; the old URL returns 404; a grep for the old slug finds only the model's own slug and image paths.
+  - S9: one command builds the page from both files.
+  - S10: each child keeps its own `assessed`.
+  - S11, S15: parity test adapted for a shared page; passes.
+  - S12: see above.
+  - S13: To resolve is empty and is left out.
+  - S16: the Evidence table's counts are unchanged.
+- Not done: the scenario table has no "Fixed on" long date format (it shows the ISO date); no scenario in this catalogue has a fix recorded.
+- Commit: this one.

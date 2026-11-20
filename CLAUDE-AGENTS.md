@@ -144,6 +144,8 @@ Each feature page is one table, **What needs looking at** (user, 19 Nov 2026): e
 | Built the right way | `accessibility` | WCAG 2.2 AA | `accessibility-review` | The child's `items` in the registry (each Fail — A or AA) |
 | Built the right way | `states` (optional) | Data against the state rules | `model-data-states` | Not counted yet; used for staleness |
 
+**One page per feature for findings and scenarios (user, 20 Nov 2026: "lets make sure for future we arent making duplicates of docs doing the same thing").** Before adding to any doc, find the one that already covers that feature and question, and put it there. A feature's findings register and its scenarios and gaps are one generated page: the register model names the catalogue (`scenarios`) and the page (`out`), and `node scripts/build-side-by-side.js <register model>` writes it. A Met finding that a scenario proves is removed, and the scenario carries it (`proves`, `raisedBy`). After a scenarios run on such a feature, rebuild with that command, not the plugin's builder: `npm test` fails if the page lost its findings. v4 CSoC is the first (`briefs/2026-11-20-one-assessment-doc-v4-csoc.md`); the other features move one at a time.
+
 **Rules (user, 18 Nov 2026):**
 - A lens with no child is Not assessed. Built the right way needs scenarios **and** accessibility.
 - Only high-severity scenario gaps block.

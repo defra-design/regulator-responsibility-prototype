@@ -16,6 +16,12 @@
 // names its finding (`finding`), so the screens link to the register. A finding
 // with a `resolution` is Resolved, Good to know; a later one may say `later`:
 // explore or future.
+// A model may name a scenarios catalogue (`scenarios`, a path from the repo
+// root) and where the page goes (`out`). The page is then the feature's one
+// assessment doc: the findings, the catalogue's gaps and its passing scenarios,
+// then the screens (brief 2026-11-20-one-assessment-doc-v4-csoc). The page takes
+// its title, caption, summary and method from the catalogue's `doc`. Without
+// `scenarios` the output is unchanged.
 // Never edit the HTML by hand: change the model and rebuild.
 
 var fs = require('fs')
@@ -27,7 +33,11 @@ if (!modelPath) {
   process.exit(1)
 }
 var model = JSON.parse(fs.readFileSync(modelPath, 'utf8'))
-var outPath = path.join(path.dirname(modelPath), model.slug + '.html')
+var ROOT = path.join(__dirname, '..')
+var outPath = model.out ? path.join(ROOT, model.out) : path.join(path.dirname(modelPath), model.slug + '.html')
+// The feature's scenarios catalogue, when this page is the one assessment doc.
+var cat = model.scenarios ? JSON.parse(fs.readFileSync(path.join(ROOT, model.scenarios), 'utf8')) : null
+var scenarios = cat ? cat.scenarios.filter(function (s) { return s.result !== 'removed' }) : []
 var exportClient = fs.readFileSync(path.join(__dirname, '..', '.claude', 'skills', '_shared', 'doc-export-client.js'), 'utf8')
 
 // Labels and colours from the docs style guide (shared/guidance/docs-style-guide.md),
@@ -74,9 +84,22 @@ function check () {
     })
   })
   if (!(model.findings || []).length) problems.push('findings are required: every side by side is a findings register')
+  // A scenario that took over a finding's place names it in `proves`. Any
+  // finding ID a scenario cites must still be a finding, or be proved by one.
+  if (cat) {
+    var known = {}
+    ;(model.findings || []).forEach(function (f) { known[f.id] = true })
+    cat.scenarios.forEach(function (s) { (s.proves || []).forEach(function (id) { if (known[id]) problems.push(s.id + ': proves ' + id + ', which is still a finding'); known[id] = true }) })
+    var prefix = ((model.findings || [])[0] || { id: '' }).id.replace(/\d+$/, '')
+    cat.scenarios.forEach(function (s) {
+      ;(String(s.source).match(new RegExp(prefix + '\\d+', 'g')) || []).forEach(function (id) { if (!known[id]) problems.push(s.id + ': cites ' + id + ', which is not a finding and no scenario proves it') })
+    })
+  }
   var ids = {}
   ;(model.findings || []).forEach(function (f) { ids[f.id] = false })
-  ;(model.sections || []).forEach(function (s) { (s.pairs || []).forEach(function (p) { (p.flags || []).forEach(function (f) { if (f.finding && !(f.finding in ids)) problems.push(s.id + '/' + p.id + ': flag names unknown finding ' + f.finding) }) }) })
+  var proved = {}
+  ;(cat ? cat.scenarios : []).forEach(function (s) { (s.proves || []).forEach(function (id) { proved[id] = true }) })
+  ;(model.sections || []).forEach(function (s) { (s.pairs || []).forEach(function (p) { (p.flags || []).forEach(function (f) { if (f.finding && !(f.finding in ids) && !proved[f.finding]) problems.push(s.id + '/' + p.id + ': flag names unknown finding ' + f.finding) }) }) })
   ;(model.findings || []).forEach(function (f) {
     if (!FINDING_PILL[f.group]) problems.push(f.id + ': unknown group ' + f.group)
     if (ids[f.id]) problems.push(f.id + ': duplicate id')
@@ -106,11 +129,61 @@ var sections = [
   { id: 'resolve', title: 'To resolve', rows: [].concat.apply([], TO_RESOLVE.map(inGroup)), col: 'Decide' },
   { id: 'not-blocking', title: 'Not blocking', rows: inGroup('later'), col: 'Decide' },
   { id: 'good-to-know', title: 'Good to know', rows: resolved.concat([].concat.apply([], GOOD.map(inGroup))), col: 'Decision' }
-].filter(function (sec) { return sec.rows.length })
+]
+// A scenario gap: high blocks (To resolve), the rest do not (Not blocking).
+var GAP_PILL = { 'rule-unclear': 'Open question', 'no-example-data': 'No example data' }
+var SEVERITY = { high: 'High', medium: 'Medium', low: 'Low' }
+var gaps = scenarios.filter(function (s) { return s.result === 'gap' })
+sections[0].gaps = gaps.filter(function (s) { return s.gap.severity === 'high' })
+sections[1].gaps = gaps.filter(function (s) { return s.gap.severity !== 'high' })
+sections[2].gaps = []
+sections = sections.filter(function (sec) { return sec.rows.length || sec.gaps.length })
+function scenarioPill (s) { return s.result === 'gap' ? (GAP_PILL[s.gap.type] || 'Not met') : 'Met' }
+function pane (table) { return '<div class="moj-scrollable-pane" role="region" tabindex="0">' + table + '</div>' }
+function th (cols) { return '<thead class="govuk-table__head"><tr class="govuk-table__row">' + cols.map(function (c) { return '<th scope="col" class="govuk-table__header">' + c + '</th>' }).join('') + '</tr></thead>' }
+function idLink (id) { return '<a class="govuk-link" href="#' + esc(id) + '">' + esc(id) + '</a>' }
+// Scenario gaps, in the catalogue's own columns: ID, Item, Status, Severity, Decide.
+function gapTable (rows, caption) {
+  if (!rows.length) return ''
+  return pane('<table class="govuk-table sbs-flags sbs-reg"><caption class="govuk-table__caption govuk-visually-hidden">' + esc(caption) + ': scenarios</caption>' +
+    th(['ID', 'Item', 'Status', 'Severity', 'Decide']) + '<tbody class="govuk-table__body">' + rows.map(function (s) {
+    return '<tr class="govuk-table__row" id="' + esc(s.id) + '"><td class="govuk-table__cell">' + idLink(s.id) + '</td>' +
+        '<td class="govuk-table__cell sbs-finding"><strong>' + esc(s.situation) + '</strong><br>' + esc(s.gap.gap) + '</td>' +
+        '<td class="govuk-table__cell">' + pill(scenarioPill(s)) + '</td>' +
+        '<td class="govuk-table__cell">' + esc(SEVERITY[s.gap.severity]) + '</td>' +
+        '<td class="govuk-table__cell">' + esc(s.gap.question || s.gap.suggestedFix) + '</td></tr>'
+  }).join('') + '</tbody></table>')
+}
+// Passing scenarios by journey. Affects holds what a scenario took over from a
+// finding it proves, with an anchor for that finding's ID so old links land.
+function scenariosSection () {
+  var passing = scenarios.filter(function (s) { return s.result === 'pass' })
+  if (!passing.length) return ''
+  var journeys = []
+  passing.forEach(function (s) { if (journeys.indexOf(s.journey) === -1) journeys.push(s.journey) })
+  return '<section id="scenarios"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
+    '<h2 class="govuk-heading-l">Scenarios</h2><p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>' +
+    journeys.map(function (j) {
+      var all = scenarios.filter(function (s) { return s.journey === j })
+      var rows = passing.filter(function (s) { return s.journey === j })
+      return '<h3 class="govuk-heading-m">' + esc(j) + '</h3><p class="govuk-body">' + all.length + ' scenario' + (all.length === 1 ? '' : 's') + ', ' + rows.length + ' working.</p>' +
+        pane('<table class="govuk-table sbs-flags sbs-reg"><caption class="govuk-table__caption govuk-visually-hidden">' + esc(j) + ' scenarios</caption>' +
+        th(['ID', 'Situation', 'What should happen', 'Affects', 'Status', 'Example']) + '<tbody class="govuk-table__body">' + rows.map(function (s) {
+          var affects = (s.proves || []).map(function (id) { return '<span id="' + esc(id.toLowerCase()) + '">' + esc(id) + '</span>' }).concat((s.raisedBy || []).map(esc)).join(', ')
+          return '<tr class="govuk-table__row" id="' + esc(s.id) + '"><td class="govuk-table__cell">' + idLink(s.id) + '</td>' +
+            '<td class="govuk-table__cell">' + esc(s.situation) + '</td>' +
+            '<td class="govuk-table__cell">' + esc(s.expected) + (s.fixed ? '<span class="src">Fixed on ' + esc(s.fixed.date) + ': ' + esc(s.fixed.how) + '</span>' : '') + '</td>' +
+            '<td class="govuk-table__cell sbs-affects">' + affects + '</td>' +
+            '<td class="govuk-table__cell">' + pill('Met') + '</td>' +
+            '<td class="govuk-table__cell">' + (s.exampleUrl ? '<a class="govuk-link" href="' + esc(safeUrl(s.exampleUrl)) + '">Open example<span class="govuk-visually-hidden"> for ' + esc(s.id) + '</span></a>' : '') + '</td></tr>'
+        }).join('') + '</tbody></table>')
+    }).join('') + '</section>'
+}
 
 // One findings table: ID, the finding with its source, what it affects, its
 // pill and, where there is one, the decision needed or the decision made.
 function findingsTable (rows, caption, col) {
+  if (!rows.length) return ''
   var last = function (f) { return f.resolution ? esc(f.resolution.decision) + '<span class="src">' + esc([f.resolution.by, f.resolution.date].filter(Boolean).join(', ')) + '</span>' : esc(f.decide || '') }
   var showCol = rows.some(function (f) { return f.resolution || f.decide })
   return '<table class="govuk-table sbs-flags sbs-reg">' +
@@ -129,8 +202,8 @@ function findingsTable (rows, caption, col) {
 var findingsHtml =
   sections.map(function (sec) {
     return '<section id="' + sec.id + '"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
-      '<h2 class="govuk-heading-l">' + esc(sec.title) + '</h2>' + findingsTable(sec.rows, sec.title, sec.col) + '</section>'
-  }).join('') +
+      '<h2 class="govuk-heading-l">' + esc(sec.title) + '</h2>' + findingsTable(sec.rows, sec.title, sec.col) + gapTable(sec.gaps, sec.title) + '</section>'
+  }).join('') + scenariosSection() +
   '<section id="screens"><hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">' +
   '<h2 class="govuk-heading-l">Screens side by side</h2>' +
   '<p class="govuk-body">The current service (left) beside the CDP re-platform screen that does the same job (right), for reference.</p>' +
@@ -143,6 +216,16 @@ var findingsHtml =
 var stripCounts = {}
 findings.forEach(function (f) { stripCounts[pillOf(f)] = (stripCounts[pillOf(f)] || 0) + 1 })
 var countStrip = Object.keys(PILLS).sort(function (a, b) { return (a === 'Met') - (b === 'Met') }).filter(function (l) { return stripCounts[l] }).map(function (l) { return '<li class="app-result__tile"><span class="app-result__count">' + stripCounts[l] + '</span>' + pill(l) + '</li>' }).join('\n            ')
+
+function tiles (counts) { return Object.keys(PILLS).sort(function (a, b) { return (a === 'Met') - (b === 'Met') }).filter(function (l) { return counts[l] }).map(function (l) { return '<li class="app-result__tile"><span class="app-result__count">' + counts[l] + '</span>' + pill(l) + '</li>' }).join('\n            ') }
+function tileRow (part, label, counts) { return '<p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">' + label + '</p>\n          <div class="govuk-!-margin-bottom-6">\n          <ul class="app-result__tiles" data-part="' + part + '">\n            ' + tiles(counts) + '\n          </ul>\n          </div>' }
+var scenarioCounts = {}
+scenarios.forEach(function (s) { scenarioCounts[scenarioPill(s)] = (scenarioCounts[scenarioPill(s)] || 0) + 1 })
+// One row of tiles, or one per part when the page also holds the scenarios.
+var tilesHtml = cat
+  ? tileRow('register', 'Findings register', stripCounts) + '\n          ' + tileRow('scenarios', 'Scenarios and gaps', scenarioCounts)
+  : '<div class="govuk-!-margin-bottom-6">\n          <ul class="app-result__tiles">\n            ' + countStrip + '\n          </ul>\n          </div>'
+var doc = cat ? cat.doc : null
 
 // One compact table of flags: tag, what we found, where it came from.
 function flagTable (flags, caption) {
@@ -187,7 +270,7 @@ var sectionsHtml = (model.sections || []).map(function (s) {
     pairs + '</section>'
 }).join('\n')
 
-var navItems = [['how', 'Summary']].concat(sections.map(function (sec) { return [sec.id, sec.title] }), [['screens', 'Screens side by side']])
+var navItems = [['how', 'Summary']].concat(sections.map(function (sec) { return [sec.id, sec.title] }), scenarios.some(function (s) { return s.result === 'pass' }) ? [['scenarios', 'Scenarios']] : [], [['screens', 'Screens side by side']])
   .concat((model.sections || []).map(function (s) { return [s.id, s.title] }))
   .map(function (n) { return '<li class="moj-side-navigation__item"><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>' }).join('\n')
 
@@ -220,9 +303,9 @@ var html = `<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
-  <!-- Generated by scripts/build-side-by-side.js from ${esc(path.basename(modelPath))}. Do not edit by hand. -->
-  <title>${esc(model.title)}</title>
-  <meta name="description" content="${esc(model.description || '')}">
+  <!-- Generated by scripts/build-side-by-side.js from ${esc(path.basename(modelPath))}${cat ? ' and ' + esc(path.basename(model.scenarios)) : ''}. Do not edit by hand. -->
+  <title>${esc(doc ? doc.title : model.title)}</title>
+  <meta name="description" content="${esc((doc ? doc.description : model.description) || '')}">
   <meta name="artifact-type" content="comparison">
   <meta name="artifact-date" content="${esc(model.date || new Date().toISOString().slice(0, 10))}">
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
@@ -242,6 +325,7 @@ var html = `<!DOCTYPE html>
     .sbs-flags .govuk-table__header { background: #f3f2f1; padding: 10px; }
     .sbs-flags .govuk-table__cell { padding: 10px; vertical-align: top; }
     .sbs-flags .govuk-table__cell:first-child { white-space: nowrap; width: 1%; }
+    .sbs-reg .govuk-table__cell:first-child a { white-space: nowrap; }
     .sbs-reg .sbs-finding { width: 35%; }
     .sbs-reg .sbs-affects { width: 15%; font-size: 14px; }
     .sbs-flags .sbs-src { width: 30%; font-size: 14px; color: #505a5f; overflow-wrap: anywhere; }
@@ -276,18 +360,14 @@ ${navItems}
           </nav>
         </div>
         <div class="govuk-grid-column-three-quarters">
-          <span class="govuk-caption-l">${esc(model.caption || 'CDP re-platform and the current service')}</span>
-          <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
-          <div class="govuk-!-margin-bottom-6">
-          <ul class="app-result__tiles">
-            ${countStrip}
-          </ul>
-          </div>
+          <span class="govuk-caption-l">${esc((doc ? doc.caption : model.caption) || 'CDP re-platform and the current service')}</span>
+          <h1 class="govuk-heading-xl">${esc(doc ? doc.heading : model.heading)}</h1>
+          ${tilesHtml}
           <section id="how">
-            <h2 class="govuk-heading-l">Summary</h2>
+            <h2 class="govuk-heading-l">Summary</h2>${doc ? (doc.summary || []).map(function (p) { return '<p class="govuk-body">' + p + '</p>' }).join('') : ''}
             ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}
             <p class="govuk-body">${inGroup('meets').length} things CDP re-platform does like the current service or better${inGroup('decided').length ? ', ' + inGroup('decided').length + ' changed on purpose' : ''}, and ${inGroup('later').length} for later.</p>
-${(model.sources || []).length ? `            <h3 class="govuk-heading-s">Sources</h3>
+${doc && (doc.method || []).length ? '            <h3 class="govuk-heading-m">How the list was made</h3><ol class="govuk-list govuk-list--number">' + doc.method.map(function (p) { return '<li>' + p + '</li>' }).join('') + '</ol>' : ''}${(model.sources || []).length ? `            <h3 class="govuk-heading-s">Sources</h3>
             <ul class="govuk-list govuk-list--bullet">${model.sources.map(function (x) { return '<li><a class="govuk-link" href="' + esc(safeUrl(x.url)) + '">' + esc(x.label) + '</a>' + (x.ids ? ': ' + esc(x.ids) : '') + '</li>' }).join('')}</ul>` : ''}
           </section>
 ${findingsHtml}
