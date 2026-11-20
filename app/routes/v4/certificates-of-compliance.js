@@ -1584,6 +1584,9 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
         // not surface in their results — only the cancelled record it came
         // from, which stays theirs, should.
         if (hideUnassigned && !assignedToName) return
+        // Case management only holds what was submitted: there is no case
+        // until the producer submits, so "Not submitted" never shows in search.
+        if (submission.status === 'Not submitted') return
         rows.push(Object.assign({}, cert, {
           displayStatus: submission.status,
           displayStatusClass: submission.statusClass,
