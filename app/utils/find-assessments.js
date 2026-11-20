@@ -205,6 +205,28 @@ function rowsOf (lenses) {
   }).map(function (p) { return p[0] })
 }
 
+// Where an evidence doc was used (user, 20 Nov 2026): for each child, how many
+// of its findings or scenarios cite the doc, by its file name, its title, or
+// an ID from the range the child's own `sources` list gives for it (a
+// register's COC-01 to COC-07). A hand-written child counts once if its page
+// mentions it.
+const UNIT = { register: 'finding', scenarios: 'scenario' }
+function usedBy (file, title, children, read) {
+  const needles = [path.basename(file).replace(/\.[^.]+$/, '').replace(/^_/, ''), title].filter(Boolean).map(function (n) { return n.toLowerCase() })
+  const cites = function (v) { const t = JSON.stringify(v).toLowerCase(); return needles.some(function (n) { return t.indexOf(n) !== -1 }) }
+  return children.map(function (c) {
+    const data = c.data ? read(c.data) : null
+    const model = data ? JSON.parse(data) : null
+    const units = model ? (model.findings || model.scenarios || [model]) : [read(c.doc) || '']
+    const src = model && (model.sources || []).find(function (x) { return x.url && x.url.split('#')[0] === href(file) })
+    const prefixes = src && src.ids ? (src.ids.match(/[A-Z]{2,}(?:-Q)?/g) || []) : []
+    const idPattern = prefixes.length ? new RegExp('\\b(' + prefixes.join('|') + ')-?\\d') : null
+    const count = units.filter(function (u) { return cites(u) || (idPattern && idPattern.test(JSON.stringify(u.raisedBy || []))) }).length
+    const doc = read(c.doc)
+    return { title: doc === null ? path.basename(c.doc) : titleOf(doc, c.doc), href: href(c.doc), count: count, unit: model && (model.findings || model.scenarios) ? UNIT[c.type] : null }
+  }).filter(function (u) { return u.count })
+}
+
 // Pure: deps.read(file) -> text or null; deps.log(sha, paths) -> [{ sha, date, subject }]
 // of commits to paths since sha, or null when it can't tell (no git, unknown sha).
 function assess (registry, deps) {
@@ -236,7 +258,8 @@ function assess (registry, deps) {
       rows: rowsOf([{ id: 'thing', missing: thingLens.missing, children: thing }, { id: 'way', missing: wayLens.missing, children: way }]),
       evidence: (f.evidence || []).map(function (file) {
         const text = deps.read(file)
-        return { title: text === null ? path.basename(file) : titleOf(text, file), href: href(file), missing: text === null }
+        const title = text === null ? path.basename(file) : titleOf(text, file)
+        return { title: title, href: href(file), missing: text === null, usedBy: usedBy(file, title, f.children, deps.read) }
       })
     }
   })

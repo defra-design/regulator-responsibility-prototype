@@ -136,11 +136,34 @@
 
       <h2 class="govuk-heading-m govuk-!-margin-top-8">Evidence</h2>
       {% if feature.evidence.length %}
-        <ul class="govuk-list govuk-list--bullet">
-          {% for e in feature.evidence %}
-            <li>{% if e.missing %}{{ e.title }} – File missing{% else %}<a class="govuk-link" href="{{ e.href }}">{{ e.title }}</a>{% endif %}</li>
-          {% endfor %}
-        </ul>
+        {# Where each source was used: the assessments that cite it, and how
+           many of their findings or scenarios do (user, 20 Nov 2026). #}
+        {% set evidenceRows = [] %}
+        {% for e in feature.evidence %}
+          {% set usedHtml %}
+            {% if e.usedBy.length %}
+              <ul class="govuk-list govuk-!-margin-bottom-0">
+                {% for u in e.usedBy %}
+                  <li><a class="govuk-link" href="{{ u.href }}">{{ u.title }}</a>{% if u.unit %}: {{ u.count }} {{ u.unit }}{{ "" if u.count == 1 else "s" }}{% endif %}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              Not used by any assessment
+            {% endif %}
+          {% endset %}
+          {% set evidenceRows = (evidenceRows.push([
+            { html: (e.title + " – File missing") if e.missing else ('<a class="govuk-link" href="' + e.href + '">' + (e.title | escape) + '</a>') },
+            { html: usedHtml }
+          ]), evidenceRows) %}
+        {% endfor %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0">
+          {{ govukTable({
+            caption: "Evidence",
+            captionClasses: "govuk-visually-hidden",
+            head: [{ text: "Evidence" }, { text: "Used in" }],
+            rows: evidenceRows
+          }) }}
+        </div>
       {% else %}
         <p class="govuk-body">None yet</p>
       {% endif %}

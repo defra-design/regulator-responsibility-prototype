@@ -80,6 +80,16 @@ test('each child counts its items by pill, for the summary of why a section is c
   expect(f.thing.children[0].counts.map(c => [c.label, c.count])).toEqual([['Met', 2], ['Design exploration', 1], ['Changed on purpose', 1], ['Resolved', 1]])
 })
 
+test('evidence says which assessments cite it: by name, or by an ID from the range the register\'s sources give it', () => {
+  const registry = { features: [{ slug: 'f', title: 'F', paths: ['p'], evidence: ['app/docs/x/requirements/req-log.html', 'app/docs/x/audits/unused.html'], children: [
+    { lens: 'thing', type: 'register', doc: 'r.html', data: 'r.json', assessed: at }
+  ] }] }
+  const r = { sources: [{ url: '/docs/x/requirements/req-log', ids: 'CA-01 to CA-14' }], findings: [{ id: 'X-1', group: 'meets', raisedBy: ['CA-03'] }, { id: 'X-2', group: 'meets', source: 'req-log section 2' }, { id: 'X-3', group: 'meets', raisedBy: ['CWM-01'] }] }
+  const files = { 'r.html': html(), 'r.json': JSON.stringify(r), 'app/docs/x/requirements/req-log.html': '<title>Requirements log</title>', 'app/docs/x/audits/unused.html': '<title>Unused</title>' }
+  const f = assess(registry, { read: x => (x in files ? files[x] : null), log: () => [] })[0]
+  expect(f.evidence.map(e => e.usedBy.map(u => [u.count, u.unit]))).toEqual([[[2, 'finding']], []])
+})
+
 test('S5: a side by side with no findings counts missing, change and question flags', () => {
   const sbs = { sections: [{ pairs: [{ flags: [{ type: 'meets' }, { type: 'missing' }, { type: 'change' }, { type: 'explore' }, { type: 'future' }] }, { flags: [{ type: 'question' }] }] }] }
   const f = run([reg], Object.assign({}, clearFiles, { 'r.json': JSON.stringify(sbs) }))
