@@ -238,19 +238,19 @@
 
         {% for pair in change.beforeAfter %}
           <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ pair.label }}</h3>
-          <div class="govuk-grid-row govuk-!-margin-bottom-6">
-            <div class="govuk-grid-column-one-half">
-              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
-              <a href="/public/images/{{ pair.before }}" target="_blank" rel="noreferrer noopener">
-                <img src="/public/images/{{ pair.before }}" alt="{{ pair.label }} before the change" class="change__screenshot">
-              </a>
-            </div>
-            <div class="govuk-grid-column-one-half">
-              <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
-              <a href="/public/images/{{ pair.after }}" target="_blank" rel="noreferrer noopener">
-                <img src="/public/images/{{ pair.after }}" alt="{{ pair.label }} after the change" class="change__screenshot">
-              </a>
-            </div>
+          {# Stacked, each in its own card, not side by side: halved, a
+             screenshot's text is too small to read. #}
+          <div class="change__compare-card govuk-!-margin-bottom-3">
+            <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
+            <a href="/public/images/{{ pair.before }}" target="_blank" rel="noreferrer noopener">
+              <img src="/public/images/{{ pair.before }}" alt="{{ pair.label }} before the change" class="change__screenshot">
+            </a>
+          </div>
+          <div class="change__compare-card">
+            <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
+            <a href="/public/images/{{ pair.after }}" target="_blank" rel="noreferrer noopener">
+              <img src="/public/images/{{ pair.after }}" alt="{{ pair.label }} after the change" class="change__screenshot">
+            </a>
           </div>
         {% endfor %}
       {% endif %}

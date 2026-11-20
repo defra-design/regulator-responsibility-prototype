@@ -352,7 +352,11 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
     margin-bottom: 0;
   }
 
+  // Crops are cut tight to the content, so pad the white frame: text that
+  // touches the border is hard to read.
   .change__screenshot {
+    box-sizing: border-box;
+    padding: govuk-spacing(4);
     background-color: #fff;
   }
 }
