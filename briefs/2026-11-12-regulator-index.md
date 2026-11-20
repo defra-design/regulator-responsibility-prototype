@@ -23,10 +23,10 @@ area: v4 regulator index
   - CWM-15 — I need to see the workload across the team, so that work is distributed evenly and nothing is missed
   - CWM-16 — I need to see which submissions are assigned or unassigned, so that I can track ongoing work and allocate new work
   - CWM-20 — I need to see and sort my work in one place, so that I can work efficiently
-  (wording from `/docs/cdp-across-journeys/research/rpd-regulators-pain-points`, Team Leader pain point)
+  (from the user need ref of the Team Leader pain point, PP-23, in `/docs/cdp-across-journeys/research/rpd-regulators-pain-points`)
 - **Evidence:**
-  - Pain point, Team Leader: "I find it difficult to see what new work has come in and allocate it because RPD has no case management or workflow… resulting in time-consuming manual sifting and allocation, risk of missed tasks, and caseworkers without a single view of their work." Source: Research Round 1 Nov 2025, slide 30 (`rpd-regulators-pain-points`).
-  - Pain point, Regulatory Manager: difficult "to direct my team's capacity to regulatory work" (`rpd-regulators-pain-points`, baseline survey Oct 2026).
+  - Pain point PP-23, Team Leader: "I find it difficult to see and allocate new work because RPD doesn't alert us to new submissions or queue them, resulting in daily manual checks and work tracked in spreadsheets." Its notes add "caseworkers without a single view of their work". Source: Research Round 1 Nov 2025, slides 8, 25 and 30 (`rpd-regulators-pain-points`).
+  - Pain point PP-52, Regulatory Manager: difficult "to direct my team's time to regulatory work" (`rpd-regulators-pain-points`, baseline survey Oct 2026).
   - Design option D, task dashboard (`/docs/cdp-across-journeys/design-options/regulator-index-layout-design-options`, added 20 Oct 2026, not decided): admin user sees a pending count per service; basic user sees their own work as a tab per submission type with To action and Completed tables. Live at `/v4/explorations/regulator-index/dashboard`.
 - **Outcomes:**
   - Caseworker: sees their own Pending and Queried cases across workflows, oldest first (User, 12 Nov 2026)

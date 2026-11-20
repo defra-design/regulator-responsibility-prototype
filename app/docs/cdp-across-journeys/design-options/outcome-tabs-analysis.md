@@ -92,6 +92,6 @@ Registration already answers it inside Completed, with a Re-submission status co
 - [Status changes by case type](/docs/cdp-across-journeys/flows/case-status-changes)
 - [How we display re-submissions](/docs/cdp-across-journeys/design-options/resubmissions-display)
 - [Compact list filters](/docs/cdp-across-journeys/design-options/list-filters)
-- [RPD regulator pain points](/docs/cdp-across-journeys/research/rpd-regulators-pain-points): #9 asks for a Queried filter, not a tab.
+- [RPD regulator pain points](/docs/cdp-across-journeys/research/rpd-regulators-pain-points): PP-25 asks for a Queried filter, not a tab.
 - Team view, 13 Nov 2026: chasing a cancellation is the same principle as chasing a rejected submission.
 - Prototype data, 13 Nov 2026: Environment Agency packaging data, Completed tab.
