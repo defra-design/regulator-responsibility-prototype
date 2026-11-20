@@ -862,6 +862,54 @@
   &--info { background: #d2e2f1; color: #0c2d4a; }
 }
 
+// A clear assessment's results on /assessments/<feature>: a bar of the share
+// of each status, then a block per status, its number above its pill. The bar
+// uses the stronger GOV.UK colour of each pill's hue; it is aria-hidden, as the
+// blocks carry the numbers.
+.app-pills {
+  .app-result {
+    margin-bottom: govuk-spacing(6);
+  }
+
+  .app-result__date {
+    color: $govuk-secondary-text-colour;
+  }
+
+  .app-result__bar {
+    display: flex;
+    gap: 2px;
+    height: 16px;
+    margin-bottom: govuk-spacing(3);
+  }
+
+  .app-result__part--good { background: govuk-colour("green"); }
+  .app-result__part--warn { background: govuk-colour("orange"); }
+  .app-result__part--bad { background: govuk-colour("red"); }
+  .app-result__part--neutral { background: govuk-colour("mid-grey"); }
+  .app-result__part--info { background: govuk-colour("blue"); }
+
+  .app-result__tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: govuk-spacing(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .app-result__tile {
+    min-width: 140px;
+    padding: govuk-spacing(3);
+    border: 1px solid $govuk-border-colour;
+  }
+
+  .app-result__count {
+    @include govuk-font($size: 36, $weight: bold);
+    display: block;
+    margin-bottom: govuk-spacing(1);
+  }
+}
+
 // Positive and negative marks: a tick or cross in place of a list bullet.
 // Hidden text beside each says which; the colour only supports it. Top level,
 // so Markdown docs (.docs-content) get it as well as .app-doc artefacts.

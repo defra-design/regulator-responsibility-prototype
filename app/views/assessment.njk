@@ -38,28 +38,27 @@
       <h2 class="govuk-heading-l govuk-!-margin-top-8">{{ sectionName[id] }}</h2>
       <p class="govuk-body">{{ assessmentTag({ status: feature[id].status, open: feature[id].open }) }}</p>
 
-      {# A clear section says why: each of its assessments, when it was
-         assessed, and its items counted by pill, one pill per line. #}
+      {# Clear and actioned: a picture of each assessment's results instead of a
+         list, so nothing on its child page is repeated here (user, 20 Nov 2026).
+         Not clear: the to-do list below, pulled from every child. The bar is
+         decoration; the numbers beside each pill carry the result. #}
       {% if feature[id].status == "clear" %}
-        {% set clearRows = [] %}
-        {% for c in feature[id].children %}
-          {% set countsHtml %}<ul class="govuk-list govuk-!-margin-bottom-0">{% for n in c.counts %}<li><strong class="status status--{{ n.status }}">{{ n.label }}</strong>&nbsp;{{ n.count }}</li>{% endfor %}</ul>{% endset %}
-          {% set clearRows = (clearRows.push([
-            { html: '<a class="govuk-link" href="' + c.href + '">' + (c.title | escape) + '</a>' },
-            { text: c.assessed | displayDate },
-            { html: countsHtml }
-          ]), clearRows) %}
-        {% endfor %}
         <h3 class="govuk-heading-m">Why it's clear</h3>
-        <div class="moj-scrollable-pane" role="region" tabindex="0">
-          {{ govukTable({
-            caption: "Why it's clear",
-            captionClasses: "govuk-visually-hidden",
-            head: [{ text: "Assessment" }, { text: "Assessed" }, { text: "Result" }],
-            rows: clearRows
-          }) }}
-        </div>
-      {% endif %}
+        {% for c in feature[id].children %}
+          <div class="app-result">
+            <p class="govuk-body govuk-!-margin-bottom-1"><a class="govuk-link" href="{{ c.href }}">{{ c.title }}</a></p>
+            <p class="govuk-body-s app-result__date">Assessed {{ c.assessed | displayDate }}</p>
+            <div class="app-result__bar" aria-hidden="true">
+              {% for n in c.counts %}<span class="app-result__part app-result__part--{{ n.status }}" style="flex-grow: {{ n.count }}"></span>{% endfor %}
+            </div>
+            <ul class="app-result__tiles">
+              {% for n in c.counts %}
+                <li class="app-result__tile"><span class="app-result__count">{{ n.count }}</span><strong class="status status--{{ n.status }}">{{ n.label }}</strong></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      {% else %}
 
       <h3 class="govuk-heading-m">What needs looking at</h3>
       {% set rows = [] %}
@@ -134,6 +133,7 @@
           attributes: { "data-module": "moj-sortable-table" }
         }) }}
       </div>
+      {% endif %}
       {% endfor %}
 
       <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/assessments#skills">Skills that update an assessment</a></p>
