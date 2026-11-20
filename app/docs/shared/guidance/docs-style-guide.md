@@ -67,9 +67,8 @@ These pills sum up a whole page or feature. They never go on an item.
 
 | Pill | Means |
 |---|---|
-| <strong class="status status--good">Ready for build</strong> | Both sections are clear |
+| <strong class="status status--good">Ready for build</strong> | The feature, one of its sections or one assessment: nothing to resolve, and no change since it was assessed. The feature is ready when both sections are (user, 20 Nov 2026: "Change Clear to Ready for build") |
 | <strong class="status status--bad">Not ready</strong> | Anything is left to resolve, re-check or assess |
-| <strong class="status status--good">Clear</strong> | Nothing to resolve, and no change since it was assessed |
 | <strong class="status status--bad">3 to resolve</strong> | The number of blocking items |
 | <strong class="status status--warn">Re-check</strong> | The prototype changed after it was assessed |
 | <strong class="status status--neutral">Not assessed</strong> | The check has never been run |
