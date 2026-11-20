@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>v4 CSoC accessibility check</title>
+  <meta name="description" content="WCAG 2.2 AA check of reviewing and deciding a v4 certificate or statement: what was tested, what failed, what was fixed.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-11-20">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <!--
+    No <style> block. The reading styles (measure, tables, spacing, screenshots
+    with .app-doc-figure or figure.shot, .option-card, section breaks, .status pills, print) live in _docs.scss and apply to
+    every doc. Add page CSS only for something no other doc needs.
+  -->
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!--
+    Leave this marker in place and do not paste a header or footer into this
+    file. app/lib/docs-chrome.js swaps the marker for the Defra header and
+    service navigation when the doc is served, and adds the footer at the end
+    of the body. It renders app/views/includes/defra-chrome/*.njk — the same
+    files the prototype's own pages use, so the chrome can only change in one
+    place. A doc with no marker is treated as a fragment and left alone.
+  -->
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
+              <li class="moj-side-navigation__item"><a href="#worth-doing">Worth doing</a></li>
+              <li class="moj-side-navigation__item"><a href="#tested">What was tested</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">CSoC</span>
+          <h1 class="govuk-heading-xl">v4 CSoC accessibility check</h1>
+
+          <p class="govuk-body">Reviewing and deciding a v4 certificate or statement meets WCAG 2.2 AA, after two fixes made in this check. Checked on 20 November 2026. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-csoc">v4 CSoC</a>.</p>
+
+          <p class="govuk-body">
+            <strong class="status status--good">Met</strong>&nbsp;7
+            <strong class="status status--info">Resolved</strong>&nbsp;2
+          </p>
+
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Good to know</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Decision</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-01">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-01">A11Y-01</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> On the cancelled submission, the materials table&rsquo;s scroll area pointed to a heading that had no id, so a screen reader announced it with no name.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed: the &ldquo;Recycling obligations&rdquo; heading in v4&rsquo;s <code>includes/cancelled-submission-body.njk</code> has the id. Re-tested: no missing reference.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-02">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-02">A11Y-02</a></td>
+                  <td class="govuk-table__cell"><strong>1.4.10 Reflow (AA).</strong> The cancellation email scrolled sideways at 320px: its &ldquo;From&rdquo; address did not wrap.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed: v4&rsquo;s email preview lets long words wrap (<code>_v4.scss</code>). Re-tested at 320px: no sideways scroll.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-03">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-03">A11Y-03</a></td>
+                  <td class="govuk-table__cell"><strong>Automated check (axe, WCAG 2.2 A and AA rules).</strong> 16 pages at 1280px and at 320px, and the three error states.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-04">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-04">A11Y-04</a></td>
+                  <td class="govuk-table__cell"><strong>2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.4.7 Focus Visible.</strong> Tabbed through every page to the footer: every control reached, focus always visible, nothing traps focus.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-05">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-05">A11Y-05</a></td>
+                  <td class="govuk-table__cell"><strong>3.3.1 Error Identification, 3.3.3 Error Suggestion.</strong> Accept with nothing chosen, cancel with no reason and an empty search: each shows an error summary that takes focus, an inline error, links that reach the field, and a title starting &ldquo;Error:&rdquo;.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-06">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-06">A11Y-06</a></td>
+                  <td class="govuk-table__cell"><strong>1.3.1 Info and Relationships, 2.4.6 Headings and Labels.</strong> One h1 on each service page, no skipped heading levels, header cells with scope.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-07">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-07">A11Y-07</a></td>
+                  <td class="govuk-table__cell"><strong>1.4.3 Contrast (Minimum).</strong> Measured every text colour against its background, including status tags: none below 4.5:1 (3:1 for large text). axe could not decide on table cells because of the scroll area&rsquo;s shadow; the text there sits on white.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-08">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-08">A11Y-08</a></td>
+                  <td class="govuk-table__cell"><strong>1.4.10 Reflow (AA).</strong> Every page at 320px wide, after the fix: no sideways page scroll; wide tables scroll in their own area.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-09">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-09">A11Y-09</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.2 Page Titled.</strong> Each page&rsquo;s title names the page and the organisation.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="worth-doing">
+            <h2 class="govuk-heading-l">Worth doing</h2>
+            <p class="govuk-body">Not WCAG failures.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Worth doing</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Where</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Two of the three tables on certificate details, and both on the cancelled submission, have no caption. Each is named by the heading above it, so this is the project&rsquo;s rule (a caption on every table), not a WCAG failure.</td><td class="govuk-table__cell"><code>includes/detail-materials.njk</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The cancellation email and its preview have no h1: they show an email, not a service page.</td><td class="govuk-table__cell"><code>email-cancelled.njk</code>, <code>cancel-certificate-email-preview.njk</code></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="tested">
+            <h2 class="govuk-heading-l">What was tested</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>As the admin user: the certificates list (with a search that finds one organisation, one that finds none, and an empty search), certificate details for a pending certificate, a pending statement, a cancelled certificate and one not submitted, accept, cancel, the email preview, the cancelled submission, the cancellation email and a previous year&rsquo;s certificate.</li>
+              <li>As the basic user: the certificates list and certificate details.</li>
+              <li>At 1280px and 320px wide, with the keyboard, and with each error state.</li>
+            </ul>
+            <h3 class="govuk-heading-m">Not tested</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>No screen reader or other assistive technology was used, and no disabled users tested it. Automated and manual checks find only part of what those find.</li>
+              <li>400% zoom was checked as 320px reflow only.</li>
+              <li>The shared Defra header (its account link points to &ldquo;#&rdquo;, which axe could not decide on) belongs to every page, not this feature.</li>
+              <li>Allocation on the same lists: see v4 allocation&rsquo;s own checks.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

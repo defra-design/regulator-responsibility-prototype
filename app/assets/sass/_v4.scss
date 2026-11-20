@@ -2448,3 +2448,11 @@ body:has(.v4-sticky-actions) {
     }
   }
 }
+
+.v4 {
+  // The cancellation email's long addresses wrap at 320px, so the page never
+  // scrolls sideways (WCAG 1.4.10 Reflow; v4 CSoC accessibility check, 20 Nov 2026).
+  .v3-email-preview {
+    overflow-wrap: anywhere;
+  }
+}
