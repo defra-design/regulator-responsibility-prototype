@@ -22,6 +22,10 @@ var payments = require('../../../lib/data/payments')
 var buildPreviousCertificates = require('../../../lib/data/certificates').buildPreviousCertificates
 var engine = require('../../../lib/data-comparison-engine')
 
+// v4 has no "Not submitted" case (user, 20 Nov 2026). Kept so it can come back:
+// true shows it again. See briefs/2026-11-20-v4-no-not-submitted.md.
+var SHOW_NOT_SUBMITTED = false
+
 var SESSION = {
   SEARCH: 'a21ov-search',
   // The case the assign picker is for: { orgId, section, caseId, layout }.
@@ -118,7 +122,7 @@ function registerOrganisationViewRoutes (router, d) {
     // A certificate not submitted needs attention too, though no one holds it:
     // dated by its deadline, 31 January after the compliance year (Domain rules).
     var cert = d.certificateRows(req).filter(function (r) { return String(r.orgId) === String(orgId) })[0]
-    if (cert && cert.submissionStatus === 'Not submitted') {
+    if (SHOW_NOT_SUBMITTED && cert && cert.submissionStatus === 'Not submitted') {
       var due = new Date(Date.UTC((parseInt(cert.complianceYear, 10) || 0) + 1, 0, 31))
       cases.push({ section: 'certificates', id: cert.orgId, name: caseName('certificates', cert), status: 'Not submitted', statusClass: 'govuk-tag--grey', sortTime: due.getTime(), notSubmitted: true, href: sources.certificates.href(cert) })
     }
@@ -204,7 +208,9 @@ function registerOrganisationViewRoutes (router, d) {
       obligationStatus: cert.obligationStatus === 'met' ? 'Met' : 'Not met',
       obligationStatusClass: cert.obligationStatus === 'met' ? 'govuk-tag--green' : 'govuk-tag--red'
     }
-    return { cert: cert, rows: [current].concat(buildPreviousCertificates(cert)) }
+    // No current-year row until something is submitted; past years stay.
+    var currentRows = SHOW_NOT_SUBMITTED || cert.submissionStatus !== 'Not submitted' ? [current] : []
+    return { cert: cert, rows: currentRows.concat(buildPreviousCertificates(cert)) }
   }
 
   // High level: one line per submission, with its status, newest first,

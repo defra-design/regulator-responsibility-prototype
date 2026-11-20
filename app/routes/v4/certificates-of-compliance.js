@@ -125,7 +125,9 @@ var alloc = allocationLayer.createAllocation({
   },
   // Only certificates of the lane posted: a stale form cannot reach the other.
   knownRows: function (req, lane) {
-    return enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).filter(function (c) { return c.type === lane })
+    return enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).filter(function (c) {
+      return c.type === lane && (SHOW_NOT_SUBMITTED || isSubmitted(c))
+    })
   },
   teamFor: function (req, lane) { return getTeamMembers(lane) },
   oldestFirst: byKeyThenName('submittedAt'),
@@ -186,6 +188,11 @@ var CANCEL_REASON_TEMPLATES = require('../../lib/data/certificates').CANCEL_REAS
 // second time with the browser's Back button, cannot act on a record that has
 // moved on. Accept needs a submitted Pending record; cancel a submitted one
 // still Pending or already Accepted (cancelling after the deadline is allowed).
+// v4 case management has no "Not submitted": a case exists only once something
+// is submitted (user, 20 Nov 2026, briefs/2026-11-20-v4-no-not-submitted.md).
+// The code stays so it can come back on client feedback: true shows it again.
+var SHOW_NOT_SUBMITTED = false
+
 function isSubmitted (cert) {
   return cert.submissionStatus !== 'Not submitted' && cert.submissionStatus !== 'Late'
 }
@@ -764,7 +771,7 @@ function addSubmissionLinks (items, events, cert, urls) {
     if (e === 'cancelled') lastCancel = i
   })
   // A cancelled cert's live submission is the one the producer now owes.
-  var liveUrl = cert && cert.reviewStatus === 'Cancelled'
+  var liveUrl = SHOW_NOT_SUBMITTED && cert && cert.reviewStatus === 'Cancelled'
     ? urls.detailsUrl + '&resubmissionView=not-submitted'
     : urls.detailsUrl
   items.forEach(function (item, i) {
@@ -988,7 +995,7 @@ function seedAllocationsIfEmpty (req) {
     return c.type === 'direct-producer' &&
       (c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late')
   }).sort(byName)
-  for (var dn = 0; dn < 4 && dn < dpNotSubmitted.length && dpOthers.length > 0; dn++) {
+  for (var dn = 0; SHOW_NOT_SUBMITTED && dn < 4 && dn < dpNotSubmitted.length && dpOthers.length > 0; dn++) {
     allocations[dpNotSubmitted[dn].orgId] = dpOthers[dn % dpOthers.length].id
   }
 
@@ -1014,7 +1021,7 @@ function seedAllocationsIfEmpty (req) {
     return c.type === 'compliance-scheme' &&
       (c.submissionStatus === 'Not submitted' || c.submissionStatus === 'Late')
   }).sort(byName)
-  for (var cn = 0; cn < 1 && cn < csNotSubmitted.length; cn++) {
+  for (var cn = 0; SHOW_NOT_SUBMITTED && cn < 1 && cn < csNotSubmitted.length; cn++) {
     allocations[csNotSubmitted[cn].orgId] = basicUserId
   }
 
@@ -1586,7 +1593,7 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
         if (hideUnassigned && !assignedToName) return
         // Case management only holds what was submitted: there is no case
         // until the producer submits, so "Not submitted" never shows in search.
-        if (submission.status === 'Not submitted') return
+        if (!SHOW_NOT_SUBMITTED && submission.status === 'Not submitted') return
         rows.push(Object.assign({}, cert, {
           displayStatus: submission.status,
           displayStatusClass: submission.statusClass,
@@ -1914,11 +1921,15 @@ function registerM3AllocationRoutes (router) {
     if (!cert) {
       return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
     }
+    // Nothing submitted means no case to open.
+    if (!SHOW_NOT_SUBMITTED && !isSubmitted(cert)) {
+      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
+    }
 
     // The submission a cancellation leaves owing has no record of its own, so
     // overlay it — otherwise the row that linked here says Not submitted and
     // the page it opens says Cancelled. Same view main/ shows.
-    if (req.query.resubmissionView === 'not-submitted') {
+    if (SHOW_NOT_SUBMITTED && req.query.resubmissionView === 'not-submitted') {
       cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
@@ -2040,6 +2051,8 @@ function registerM3AllocationRoutes (router) {
     var mineCompleted = []
     mineCerts.forEach(function (cert) {
       if (cert.displayStatus === 'Cancelled') {
+        // Nothing is active until the producer re-submits; Completed has the record.
+        if (!SHOW_NOT_SUBMITTED) return
         var submissions = cocUtils.buildCurrentYearSubmissions(cert, submissionUrlsFor(cert, journeyBaseFor('basic-user')))
         var resubmission = submissions[submissions.length - 1]
         // Overlay the re-submission so the row carries ITS state, not the
@@ -2149,11 +2162,15 @@ function registerM3AllocationRoutes (router) {
     if (!cert) {
       return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
     }
+    // Nothing submitted means no case to open.
+    if (!SHOW_NOT_SUBMITTED && !isSubmitted(cert)) {
+      return res.redirect('/' + version + ROUTE_ROOT + '/basic-user/certificates')
+    }
 
     // The submission a cancellation leaves owing has no record of its own, so
     // overlay it — otherwise the row that linked here says Not submitted and
     // the page it opens says Cancelled. Same view main/ shows.
-    if (req.query.resubmissionView === 'not-submitted') {
+    if (SHOW_NOT_SUBMITTED && req.query.resubmissionView === 'not-submitted') {
       cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
@@ -2429,11 +2446,15 @@ function registerM3AllocationRoutes (router) {
     if (!cert) {
       return res.redirect(SO_BASE + '/certificates')
     }
+    // Nothing submitted means no case to open.
+    if (!SHOW_NOT_SUBMITTED && !isSubmitted(cert)) {
+      return res.redirect(SO_BASE + '/certificates')
+    }
 
     // The submission a cancellation leaves owing has no record of its own, so
     // overlay it — otherwise the row that linked here says Not submitted and
     // the page it opens says Cancelled. Same view main/ shows.
-    if (req.query.resubmissionView === 'not-submitted') {
+    if (SHOW_NOT_SUBMITTED && req.query.resubmissionView === 'not-submitted') {
       cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
@@ -2873,11 +2894,15 @@ function registerM3AllocationRoutes (router) {
     if (!cert) {
       return res.redirect(PA_BASE + '/certificates')
     }
+    // Nothing submitted means no case to open.
+    if (!SHOW_NOT_SUBMITTED && !isSubmitted(cert)) {
+      return res.redirect(PA_BASE + '/certificates')
+    }
 
     // The submission a cancellation leaves owing has no record of its own, so
     // overlay it — otherwise the row that linked here says Not submitted and
     // the page it opens says Cancelled. Same view main/ shows.
-    if (req.query.resubmissionView === 'not-submitted') {
+    if (SHOW_NOT_SUBMITTED && req.query.resubmissionView === 'not-submitted') {
       cert = cocUtils.applyOwedSubmissionView(cert)
     }
 
