@@ -864,7 +864,9 @@
 
 // /assessments/<feature>: each of the two sections in its own grey panel, so
 // the stages stand apart; a clear section shows a white card per status, its
-// number large above its pill (user, 20 Nov 2026).
+// number large above its pill. Each assessment is its own white box, its link
+// as the heading, so each set of numbers reads with its source; the cards
+// inside have a grey border (user, 20 Nov 2026).
 .app-pills {
   .app-assessment-section {
     margin-top: govuk-spacing(8);
@@ -877,7 +879,10 @@
   }
 
   .app-result {
-    margin-bottom: govuk-spacing(6);
+    margin-bottom: govuk-spacing(4);
+    padding: govuk-spacing(4);
+    border: 1px solid $govuk-border-colour;
+    background: govuk-colour("white");
 
     &:last-child {
       margin-bottom: 0;
@@ -900,6 +905,7 @@
   .app-result__tile {
     min-width: 160px;
     padding: govuk-spacing(4);
+    border: 1px solid $govuk-border-colour;
     background: govuk-colour("white");
   }
 

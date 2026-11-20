@@ -46,7 +46,7 @@
         <h3 class="govuk-heading-m">Why it's clear</h3>
         {% for c in feature[id].children %}
           <div class="app-result">
-            <p class="govuk-body govuk-!-margin-bottom-1"><a class="govuk-link" href="{{ c.href }}">{{ c.title }}</a></p>
+            <h4 class="govuk-heading-s govuk-!-margin-bottom-1"><a class="govuk-link" href="{{ c.href }}">{{ c.title }}</a></h4>
             <p class="govuk-body-s app-result__date">Assessed {{ c.assessed | displayDate }}</p>
             <ul class="app-result__tiles">
               {% for n in c.counts %}
