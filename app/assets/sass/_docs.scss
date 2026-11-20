@@ -862,31 +862,31 @@
   &--info { background: #d2e2f1; color: #0c2d4a; }
 }
 
-// A clear assessment's results on /assessments/<feature>: a bar of the share
-// of each status, then a block per status, its number above its pill. The bar
-// uses the stronger GOV.UK colour of each pill's hue; it is aria-hidden, as the
-// blocks carry the numbers.
+// /assessments/<feature>: each of the two sections in its own grey panel, so
+// the stages stand apart; a clear section shows a white card per status, its
+// number large above its pill (user, 20 Nov 2026).
 .app-pills {
+  .app-assessment-section {
+    margin-top: govuk-spacing(8);
+    padding: govuk-spacing(6);
+    background: govuk-colour("light-grey");
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
   .app-result {
     margin-bottom: govuk-spacing(6);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .app-result__date {
     color: $govuk-secondary-text-colour;
   }
-
-  .app-result__bar {
-    display: flex;
-    gap: 2px;
-    height: 16px;
-    margin-bottom: govuk-spacing(3);
-  }
-
-  .app-result__part--good { background: govuk-colour("green"); }
-  .app-result__part--warn { background: govuk-colour("orange"); }
-  .app-result__part--bad { background: govuk-colour("red"); }
-  .app-result__part--neutral { background: govuk-colour("mid-grey"); }
-  .app-result__part--info { background: govuk-colour("blue"); }
 
   .app-result__tiles {
     display: flex;
@@ -898,15 +898,15 @@
   }
 
   .app-result__tile {
-    min-width: 140px;
-    padding: govuk-spacing(3);
-    border: 1px solid $govuk-border-colour;
+    min-width: 160px;
+    padding: govuk-spacing(4);
+    background: govuk-colour("white");
   }
 
   .app-result__count {
-    @include govuk-font($size: 36, $weight: bold);
+    @include govuk-font($size: 48, $weight: bold);
     display: block;
-    margin-bottom: govuk-spacing(1);
+    margin-bottom: govuk-spacing(2);
   }
 }
 
