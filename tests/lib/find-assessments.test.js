@@ -224,7 +224,8 @@ describe('the registry', () => {
         const rowIds = ['resolve', 'not-blocking'].flatMap(id => [...section(id).matchAll(/<tr class="govuk-table__row" id="([^"]+)"/g)].map(m => m[1]))
         const child = features[fi][c.lens].children.find(x => x.href === '/' + c.doc.replace(/^app\//, '').replace(/\.html$/, ''))
         expect([c.doc, child.items.map(i => i.anchor).sort()]).toEqual([c.doc, rowIds.sort()])
-        const met = page.match(/status--good">Met<\/strong>&nbsp;(\d+)/)
+        // The count sits after the pill (scenarios doc) or in a tile before it (register doc).
+        const met = page.match(/status--good">Met<\/strong>&nbsp;(\d+)/) || page.match(/app-result__count">(\d+)<\/span><strong class="status status--good">Met</)
         expect([c.doc, met ? Number(met[1]) : 0]).toEqual([c.doc, child.passes.count])
       })
     })

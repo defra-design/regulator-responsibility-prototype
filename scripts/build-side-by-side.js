@@ -136,11 +136,13 @@ var findingsHtml =
   '<p class="govuk-body">The current service (left) beside the CDP re-platform screen that does the same job (right), for reference.</p>' +
   '<button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy the screens to Mural</button></section>'
 
-// Count strip: one pill per status present, with its count, in style guide
-// order with Met last, as the template has it.
+// Count tiles: one per status present, the count over its pill, in style guide
+// order with Met last. Same tiles as the assessment pages (_docs.scss).
+// The list sits in a div so the docs reading width (60ch on a list that is a
+// direct child of the column) does not wrap the tiles onto two rows.
 var stripCounts = {}
 findings.forEach(function (f) { stripCounts[pillOf(f)] = (stripCounts[pillOf(f)] || 0) + 1 })
-var countStrip = Object.keys(PILLS).sort(function (a, b) { return (a === 'Met') - (b === 'Met') }).filter(function (l) { return stripCounts[l] }).map(function (l) { return pill(l) + '&nbsp;' + stripCounts[l] }).join('\n            ')
+var countStrip = Object.keys(PILLS).sort(function (a, b) { return (a === 'Met') - (b === 'Met') }).filter(function (l) { return stripCounts[l] }).map(function (l) { return '<li class="app-result__tile"><span class="app-result__count">' + stripCounts[l] + '</span>' + pill(l) + '</li>' }).join('\n            ')
 
 // One compact table of flags: tag, what we found, where it came from.
 function flagTable (flags, caption) {
@@ -276,9 +278,11 @@ ${navItems}
         <div class="govuk-grid-column-three-quarters">
           <span class="govuk-caption-l">${esc(model.caption || 'CDP re-platform and the current service')}</span>
           <h1 class="govuk-heading-xl">${esc(model.heading)}</h1>
-          <p class="govuk-body">
+          <div class="govuk-!-margin-bottom-6">
+          <ul class="app-result__tiles">
             ${countStrip}
-          </p>
+          </ul>
+          </div>
           <section id="how">
             <h2 class="govuk-heading-l">Summary</h2>
             ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}
