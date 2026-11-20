@@ -286,7 +286,7 @@ ${navItems}
           <section id="how">
             <h2 class="govuk-heading-l">Summary</h2>
             ${(model.intro || []).map(function (p) { return '<p class="govuk-body">' + esc(p) + '</p>' }).join('')}
-            <p class="govuk-body">${inGroup('meets').length} things CDP re-platform does like the current service or better, ${inGroup('decided').length} changed on purpose, and ${inGroup('later').length} for later.</p>
+            <p class="govuk-body">${inGroup('meets').length} things CDP re-platform does like the current service or better${inGroup('decided').length ? ', ' + inGroup('decided').length + ' changed on purpose' : ''}, and ${inGroup('later').length} for later.</p>
 ${(model.sources || []).length ? `            <h3 class="govuk-heading-s">Sources</h3>
             <ul class="govuk-list govuk-list--bullet">${model.sources.map(function (x) { return '<li><a class="govuk-link" href="' + esc(safeUrl(x.url)) + '">' + esc(x.label) + '</a>' + (x.ids ? ': ' + esc(x.ids) : '') + '</li>' }).join('')}</ul>` : ''}
           </section>
