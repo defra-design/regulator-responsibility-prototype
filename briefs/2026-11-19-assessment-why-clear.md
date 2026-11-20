@@ -1,6 +1,6 @@
 ---
 title: Why an assessment is clear
-status: building
+status: done
 started: 2026-11-19
 area: /assessments/<feature>
 ---
@@ -35,4 +35,9 @@ A small change, with a brief only for its wording.
 
 ## 6. Verification
 
-Filled in during the Verify step.
+20 Nov 2026.
+
+- `npm test` passed on each commit, including a new test that counts each child's items by pill.
+- `/assessments/v4-csoc` checked in a screenshot: Ready for build. Doing the right thing is clear, with 11 Met, 13 Future release, 7 Changed on purpose and 8 Resolved. Built the right way is clear, with its scenarios (55 Met, 3 Open question, 1 No example data) and its accessibility check (7 Met). Each section is followed by its own list of what needs looking at.
+- `/assessments/v4-allocation` still loads (200), and none of its sections is clear, so it shows no "Why it's clear" table.
+- No prototype page changed: only `/assessments` files.
