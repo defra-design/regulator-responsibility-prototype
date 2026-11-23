@@ -309,4 +309,12 @@ Filled in during the Verify step.
 - Copy check: passes.
 - Snapshot compare: `after-dif-step2b` against `after-dif-step2c`: 28 of 1155 pages changed, all in v4, all in the search form: the package's wrapper `div`, the attribute order on the form, the text button, and no `spellcheck` or `autocomplete`. Hidden fields, input names, ids, labels and error messages are the same.
 - Scenarios walked: S14 passes for the four converted searches (search term kept, hidden fields sent, the too-short error shown). 
-- Commit:
+- Commit: `7469ac83`.
+
+### Differences document (23 Nov 2026)
+
+- Written at `/docs/design-patterns/requirements/defra-internal-frontend-differences`: every difference between the package and the prototype, by component, in tables, with what the prototype did about each and a list to raise with the front-end developer. It covers steps 0 to 2 as built, and the step 3 components (tabs, sorting, pagination) as surveyed. Update it when step 3 is built.
+
+### Step 3, tabs, sorting and pagination: not started
+
+- Surveyed only. In v4 it reaches four list families (the shared CSoC list, registration, packaging data, approved people), six templates of about 1,050 lines, and two route files of about 6,400 lines, plus `application.js` and the CSV download.
