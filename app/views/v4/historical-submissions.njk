@@ -26,8 +26,7 @@
 {% endblock %}
 
 {% block content %}
-  <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ submission.orgName }}</span>
-  <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Submission history</h1>
+  {{ wrcHeading({ text: "Submission history", caption: submission.orgName }) }}
 
   {% set hidePowerBi = true %}
   {% include "v4/" + section + "/includes/organisation-summary.njk" %}

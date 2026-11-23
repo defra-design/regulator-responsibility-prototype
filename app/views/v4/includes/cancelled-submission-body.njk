@@ -17,8 +17,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }} {{ docTypeLower }} of compliance</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+    {{ wrcHeading({ text: cert.orgName, caption: (cert.complianceYear or "") ~ " " ~ (docTypeLower or "") ~ " of compliance" }) }}
 
     {# Caption and inset carried verbatim from detail-body.njk's submitted
        state, so a cancelled submission reads like the certificate it was. #}

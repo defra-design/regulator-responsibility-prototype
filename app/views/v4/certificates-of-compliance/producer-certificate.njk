@@ -83,8 +83,10 @@
 
 {% block content %}
 
-  <span class="govuk-caption-xl">Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</span>
-  <h1 class="govuk-heading-xl">{{ year }} {{ docType }} of compliance</h1>
+  {{ wrcHeading({
+    text: (year or "") ~ " " ~ (docType or "") ~ " of compliance",
+    caption: "Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024"
+  }) }}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">

@@ -315,6 +315,17 @@ Filled in during the Verify step.
 
 - Written at `/docs/design-patterns/requirements/defra-internal-frontend-differences`: every difference between the package and the prototype, by component, in tables, with what the prototype did about each and a list to raise with the front-end developer. It covers steps 0 to 2 as built, and the step 3 components (tabs, sorting, pagination) as surveyed. Update it when step 3 is built.
 
+### Step 2d, heading in v4 (23 Nov 2026)
+
+- **Decision (user, 23 Nov 2026):** convert heading, and list it in the differences document. Also: document the lost search attributes.
+- **What changed:** 9 v4 templates call the package's `wrcHeading`, imported once in `layouts/main.njk`. The package's heading Sass is imported. The caption rule in `CLAUDE.md` is updated. The differences document has the heading as built and a new "What was lost" section.
+- **What a regulator sees:** the caption is below the H1 and smaller; a long heading wraps at two-thirds width; the two organisation view comparison H1s are bigger.
+- **Not changed:** `v4/registration/cancel-registration.njk` (its H1 is the question's label), and the 62 v3 templates. **Assumption**, to confirm: v3 stays, as for the other components.
+- `npm test`: passes.
+- Copy check: passes.
+- Snapshot compare: `after-dif-step2c` against `after-dif-step2d`: 91 of 1155 pages changed, all in v4. On 90 the only difference is the heading markup, with the same words (and, on the CSoC lists, the empty hidden field removed in step 2c's fix). The other is `/v4/historical-submissions`, the page that already errored.
+- Commit:
+
 ### Step 3, tabs, sorting and pagination: not started
 
 - Surveyed only. In v4 it reaches four list families (the shared CSoC list, registration, packaging data, approved people), six templates of about 1,050 lines, and two route files of about 6,400 lines, plus `application.js` and the CSV download.

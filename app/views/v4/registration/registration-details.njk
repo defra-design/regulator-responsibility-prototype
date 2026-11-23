@@ -133,8 +133,7 @@
       </div>
     {% endif %}
 
-    <span class="govuk-caption-l govuk-!-margin-bottom-2">Manage registration submissions</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ submission.orgName }}</h1>
+    {{ wrcHeading({ text: submission.orgName, caption: "Manage registration submissions" }) }}
 
     {% include "v4/registration/includes/organisation-summary.njk" %}
 

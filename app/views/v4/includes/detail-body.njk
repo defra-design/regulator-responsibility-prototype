@@ -101,9 +101,7 @@
     {% endif %}
 
     {# Page heading with caption #}
-    <span class="govuk-caption-l govuk-!-margin-bottom-2">{{ cert.complianceYear }}
-      {{ docTypeLower }} of compliance</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ cert.orgName }}</h1>
+    {{ wrcHeading({ text: cert.orgName, caption: (cert.complianceYear or "") ~ " " ~ (docTypeLower or "") ~ " of compliance" }) }}
 
     {# Page-level data freshness disclaimer.
        Submitted state: snapshot — frozen at submission time.

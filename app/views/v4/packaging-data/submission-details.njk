@@ -123,8 +123,7 @@
       </div>
     {% endif %}
 
-    <span class="govuk-caption-l govuk-!-margin-bottom-2">Manage packaging data submissions</span>
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ submission.orgName }}</h1>
+    {{ wrcHeading({ text: submission.orgName, caption: "Manage packaging data submissions" }) }}
 
     {% include "v4/packaging-data/includes/organisation-summary.njk" %}
 

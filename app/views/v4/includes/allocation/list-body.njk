@@ -41,8 +41,7 @@
       {% set listAssignErrorText = assignErrorText(assignError, wf.copy) %}
     {% endif %}
 
-    {% if listCaption %}<span class="govuk-caption-l">{{ listCaption }}</span>{% endif %}
-    <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ listHeading }}</h1>
+    {{ wrcHeading({ text: listHeading, caption: listCaption }) }}
 
     {# ── Notice — a standing message about the list as a whole, such as a
          deadline having passed. The calling page sets the wording. ── #}

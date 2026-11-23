@@ -30,8 +30,7 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <span class="govuk-caption-l">{{ c.orgName }} · {{ c.submissionLabel }}</span>
-    <h1 class="govuk-heading-l">Comparison results</h1>
+    {{ wrcHeading({ text: "Comparison results", caption: (c.orgName or "") ~ " · " ~ (c.submissionLabel or "") }) }}
 
     {% if c.missingPeriod %}
       <p class="govuk-body">[Body] {{ c.missingPeriod.label }}</p>

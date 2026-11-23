@@ -19,7 +19,7 @@ Nothing here is signed off. Each difference was found by reading the package's t
 | Submission status tag (`wrcSubmissionStatusTag`) | In use on certificate detail pages. v3 lists left | Four statuses only, one size |
 | Status tag (`wrcStatusTag`) | In use on certificate detail pages | Smaller by default, and "No data" is plain text |
 | Search (`wrcSearch`) | In use on 4 v4 searches. 2 v4 and 28 v3 left | Text button, GET only, no input attributes |
-| Heading (`wrcHeading`) | Not in use | Fixed size and width, caption below the H1 |
+| Heading (`wrcHeading`) | In use on 9 v4 templates. 1 v4 and 62 v3 left | Fixed size and width, caption below the H1 |
 | Tabs list (`wrcTabsList`) | Not in use yet | Tabs are links to separate pages |
 | Sorting column header (`wrcSortingColumnHeader`) | Not in use yet | Sorting reloads the page |
 | Pagination | Not in use yet | An include, not a macro, and the server does the paging |
@@ -121,16 +121,23 @@ One page lost something: `/v3/branding/regulator-index-gds` uses GOV.UK chrome w
 
 ## Heading
 
-`wrcHeading`. Not in use. 72 templates have an H1 with a caption.
+`wrcHeading`. In use on the 9 v4 templates that had an H1 with a caption: the CSoC list, certificate details, cancelled submission and producer certificate pages, registration details, packaging data submission details, submission history, and the two organisation view comparison pages.
 
-| Difference | Package | Prototype |
-|---|---|---|
-| Caption position | Below the H1 | Above the H1 |
-| H1 size | Always extra large | Extra large on most pages, large on 31 |
-| Caption size | Always medium | Large or extra large |
-| Width | Held to two-thirds of the row | Set by each page. On a page where the heading already sits in a column, the package heading would be narrower |
+| Difference | Package | Prototype before | What a regulator sees now |
+|---|---|---|---|
+| Caption position | Below the H1 | Above the H1 | The caption is below the H1 |
+| H1 size | Always extra large | Extra large on 7 of the 9, large on the two comparison pages | Those two H1s are bigger |
+| Caption size | Always medium | Large or extra large | The caption is smaller |
+| Width | Held to two-thirds of the row | Set by each page | A long heading wraps sooner. On the comparison page, where the heading already sits in a two-thirds column, it is narrower again |
+| Spacing | Fixed | Set by each page | Small shifts under the heading |
+| Missing data | Text is passed in as one value, so a missing part must be guarded | Missing parts rendered as nothing | The prototype guards each part |
 
-**Left as it is**, by the user's decision on 23 November 2026.
+The words in every heading and caption are unchanged.
+
+**Left as they are:**
+- `v4/registration/cancel-registration.njk`: its H1 is the label of the question, and `wrcHeading` only renders its own H1.
+- The 62 v3 templates with a caption.
+- H1s with no caption.
 
 ## Tabs list
 
@@ -184,6 +191,18 @@ Not in use. The prototype has no cookies page, analytics or CSRF tokens. The coo
 | `cookie-banner` | A background colour | Not loaded |
 | `sorting-column-header` | Lays out the sort link and icon | Not loaded |
 | `heading` | Layout for `wrcHeading` | Not loaded |
+
+## What was lost
+
+Things the prototype did before that it does not do now, because the package has no way to do them.
+
+| Lost | Where | Why |
+|---|---|---|
+| `spellcheck="false"` and `autocomplete="off"` on the search input | The four converted v4 searches: registration, packaging data, approved people and the CSoC lists | `wrcSearch` has no param for input attributes. The search rule in `CLAUDE.md` and `CLAUDE-REFERENCE.md` now describes this |
+| The icon search button | The same four searches | `wrcSearch` has a text button only |
+| The language selector | `/v3/branding/regulator-index-gds` | The selector moved into the package's service header, and this page uses GOV.UK chrome |
+| Large H1s and large captions | The 9 converted v4 headings | `wrcHeading` has one size for each |
+| The regulator's organisation in the top bar | Every v3 and v4 page | `wrcHeader` has no place for it. It moved to the navigation band |
 
 ## What to raise with the front-end developer
 

@@ -21,8 +21,8 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">{{ organisation.orgName }}{% if submission %} · {{ submission.periodLabel if type == "packaging" else ("Registration " + submission.year) }}{% endif %}</span>
-    <h1 class="govuk-heading-l">Select what to compare</h1>
+    {% set _captionSuffix = (" · " ~ (submission.periodLabel if type == "packaging" else ("Registration " + submission.year))) if submission else "" %}
+    {{ wrcHeading({ text: "Select what to compare", caption: (organisation.orgName or "") ~ _captionSuffix }) }}
 
     {% if options.length %}
       <form method="get" action="/{{ version }}/explorations/organisation-view/results" novalidate>
