@@ -19,16 +19,6 @@
 {% endblock %}
 
 {% block main %}
-  <div class="govuk-width-container">
-    {{ govukPhaseBanner({
-      tag: {
-        html: "Prototype: &nbsp" ~ version,
-        classes: 'govuk-tag--green'
-      },
-      html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>' ~ _pageContextTrigger
-    }) }}
-  </div>
-
   <main class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
     {% include "v3/compliance-checks/includes/tabs-body.njk" %}
   </main>

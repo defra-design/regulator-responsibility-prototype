@@ -1,6 +1,6 @@
 {# Per-page scenario-context modal — rendered from layouts/v3.njk's bodyEnd block. #}
 {# Auto-initialised by application.js (any *-overlay element gets open/close handlers). #}
-{# The trigger button with id="page-context-modal-trigger" lives in the phase banner HTML. #}
+{# The trigger button with id="page-context-modal-trigger" sits above the footer in layouts/v3.njk and v4.njk. #}
 {% if currentPageScenario %}
   {% set _hasContent = currentPageScenario.title or currentPageScenario.purpose or (currentPageScenario.requirements and currentPageScenario.requirements.length) %}
   {% if _hasContent %}

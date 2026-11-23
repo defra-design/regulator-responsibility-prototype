@@ -62,7 +62,8 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
   {# The regulator the signed-in person works for sits at the end of the
      navigation band, in the markup the package's styles expect. #}
-  {% set regulatorContext %}<div class="defra-internal-service-navigation__context">{{ currentUser.organisation | default("Environment Agency") }}</div>{% endset %}
+  {# `prototypeTag` is set by the v3 and v4 layouts; it replaced their phase banner. #}
+  {% set regulatorContext %}<div class="defra-internal-service-navigation__context">{% if prototypeTag %}<strong class="govuk-tag govuk-tag--green govuk-!-margin-right-2">{{ prototypeTag | safe }}</strong>{% endif %}{{ currentUser.organisation | default("Environment Agency") }}</div>{% endset %}
 
   {{ wrcServiceHeader({
     serviceName: serviceName | default("pEPR: Regulators' Service"),

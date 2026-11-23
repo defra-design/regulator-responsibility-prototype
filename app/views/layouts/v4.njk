@@ -15,6 +15,8 @@
     {% set _hasPageScenario = true %}
   {% endif %}
 {% endif %}
+{# Shown in the header by layouts/main.njk, in place of the old phase banner. #}
+{% set prototypeTag = "Prototype: &nbsp" ~ version %}
 {% set _pageContextTrigger = '' %}
 {% if _hasPageScenario %}
   {% set _pageContextTrigger = ' <button type="button" class="govuk-phase-banner__text-link" id="page-context-modal-trigger" aria-controls="page-context-modal">View requirements</button>' %}
@@ -27,13 +29,6 @@
 {% block container %}
 {% block main %}
   <div class="govuk-width-container{%- if containerClasses %} {{ containerClasses }}{% endif %}">
-    {{ govukPhaseBanner({
-      tag: {
-        html: "Prototype: &nbsp" ~ version,
-        classes: 'govuk-tag--green'
-      },
-      html: 'This is used to test new ideas and get feedback from users. <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>' ~ _pageContextTrigger
-    }) }}
     {% block beforeContent %}
       {% set showBackLink = true %}
       {% include version ~ "/includes/before-content.njk" %}
@@ -46,6 +41,10 @@
 {% endblock %}
 
 {% block footer%}
+  {# The prototype's own buttons, moved here from the old phase banner. #}
+  <div class="govuk-width-container govuk-!-margin-bottom-6">
+    <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>{{ _pageContextTrigger | safe }}
+  </div>
   {% if brand %}{{ super() }}{% else %}{% include version ~ "/includes/footer.njk" %}{% endif %}
 {% endblock %}
 
