@@ -157,21 +157,20 @@
          division here, which is where this list and registration's
          deliberately differ. #}
       {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
-      {# MoJ's own sub-navigation macro — globally available, no import needed.
-         Renders exactly the markup this block used to spell out. #}
-      {{ mojSubNavigation({
-        label: "Filter by organisation type",
-        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+      {# The defra-internal-frontend package's sub navigation, imported in
+         layouts/main.njk. #}
+      {{ wrcSubnavigation({
+        ariaLabel: "Filter by organisation type",
         items: [
           {
             text: "Direct producers",
             href: "?producer-type=direct-producer&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'direct-producer'
+            current: producerType == 'direct-producer'
           },
           {
             text: "Compliance schemes",
             href: "?producer-type=compliance-scheme&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'compliance-scheme'
+            current: producerType == 'compliance-scheme'
           }
         ]
       }) }}

@@ -176,33 +176,30 @@
       {# Producer-type sub-navigation                                  #}
       {# ============================================================ #}
       {% set _searchSuffix = ("&reg-search=" + searchTerm) if searchTerm else "" %}
-      {# MoJ's own sub-navigation macro. It is globally available — the kit
-         injects every plugin-registered macro into the branded layout this page
-         extends, the same way govukTable and the rest arrive — so no import is
-         needed. Renders exactly the markup this block used to spell out. #}
-      {{ mojSubNavigation({
-        label: "Filter by producer type",
-        classes: "govuk-!-margin-bottom-5 govuk-!-margin-top-6",
+      {# The defra-internal-frontend package's sub navigation, imported in
+         layouts/main.njk. #}
+      {{ wrcSubnavigation({
+        ariaLabel: "Filter by producer type",
         items: [
           {
             text: "Direct producers: Large",
             href: "?producer-type=large-producer&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'large-producer'
+            current: producerType == 'large-producer'
           },
           {
             text: "Direct producers: Small",
             href: "?producer-type=small-producer&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'small-producer'
+            current: producerType == 'small-producer'
           },
           {
             text: "Compliance schemes: Large",
             href: "?producer-type=compliance-scheme-large&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'compliance-scheme-large'
+            current: producerType == 'compliance-scheme-large'
           },
           {
             text: "Compliance schemes: Small",
             href: "?producer-type=compliance-scheme-small&tab=" + activeTab + _searchSuffix,
-            active: producerType == 'compliance-scheme-small'
+            current: producerType == 'compliance-scheme-small'
           }
         ]
       }) }}

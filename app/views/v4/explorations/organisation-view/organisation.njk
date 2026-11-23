@@ -28,7 +28,7 @@
 {% set sectionLabel = sectionLabels[section] %}
 {% set navItems = [] %}
 {% for key in ["open", "users", "registration", "packaging", "certificates", "payments", "notes"] %}
-  {% set _ = navItems.push({ text: sectionLabels[key], href: pageBase + "&section=" + key, active: key == section }) %}
+  {% set _ = navItems.push({ text: sectionLabels[key], href: pageBase + "&section=" + key, active: key == section, current: key == section }) %}
 {% endfor %}
 
 {% block pageTitle %}
@@ -63,7 +63,7 @@
       </div>
     </div>
   {% else %}
-    {{ mojSubNavigation({ classes: "govuk-!-margin-top-6 govuk-!-margin-bottom-6", items: navItems }) }}
+    {{ wrcSubnavigation({ ariaLabel: "Secondary navigation region", items: navItems }) }}
     {% include version + "/explorations/organisation-view/includes/section.njk" %}
   {% endif %}
 {% endblock %}

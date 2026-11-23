@@ -173,6 +173,7 @@ No wording is meant to change. The rows below are the values the local `t()` ret
 | `v3/branding/examples/header.njk`, `header-with-navigation.njk` | Account menu item, name | Syed Raza | Existing: `app/views/v3/branding/examples/header-with-navigation.njk` before step 1 (commit `a49dfa09`, line 41). Moved from the navigation's end slot to the package header's `navigation` |
 | `v3/branding/examples/header.njk`, `header-with-navigation.njk` | Account menu item, visually hidden prefix | Signed in as | Existing: same line. Moved with the name |
 | `layouts/main.njk`, `v3/branding/examples/header-with-navigation.njk`, `service-navigation.njk` | Regulator at the end of the navigation band | Environment Agency | Existing: `app/views/layouts/main.njk` before step 1 (commit `a49dfa09`, line 54). Moved from the header's `organisation` param |
+| `v4/explorations/organisation-view/organisation.njk` | Sub navigation `aria-label` | Secondary navigation region | Existing: the default of MoJ's macro the page used before, `node_modules/@ministryofjustice/frontend/moj/components/sub-navigation/template.njk:1`. Passed in so the label does not change |
 
 **Wording to remove**
 
@@ -269,5 +270,16 @@ Filled in during the Verify step.
   - S18: passes for v3 and v4, which show the language bar with "English" and "Cymraeg". Docs show no language bar.
   - S25: passes. Docs keep the docs variant, v0 to v2 stay on GOV.UK chrome, and a static doc renders with the chrome. `regulator-index-gds` stays unbranded but loses its language selector (see above).
 - A macro imported once in `layouts/main.njk` reaches the layout's own blocks. Whether it reaches a child page's blocks is still not proven; step 2 tests it.
+- Commit: `e85d6032`.
 - Stale after this step: `/docs/design-patterns/requirements/defra-internal-components-build-guide` still describes the local macros.
+
+### Step 2a, sub navigation (23 Nov 2026)
+
+- **What changed:** the 11 templates that called MoJ's `mojSubNavigation` macro now call the package's `wrcSubnavigation` (4 in v4, 7 in v3). `wrcSubnavigation` is imported once in `layouts/main.njk`, which reaches every page and include. The package's sub navigation Sass is imported in `application.scss`.
+- **Not changed, for the user to decide:** 19 v3 templates build the sub navigation by hand. 8 of them show a count badge inside a link, and `wrcSubnavigation` takes plain text only, so the badge would be lost. The other 11 have their own spacing or link classes, which the package fixes at one value, so their spacing would shift.
+- `npm test`: passes.
+- Copy check: passes.
+- Snapshot compare: `after-defra-internal-frontend-step1` against `after-dif-step2a`: 89 of 1155 pages changed, all of them whitespace only. With whitespace ignored, 0 pages differ.
+- Screenshots: the 18 pages match the step 1 screenshots pixel for pixel, apart from one line of text on the homepage that is outside the chrome. S24 passes: the sub navigation looks the same with the package's Sass loaded.
+- Proven: a macro imported once in `layouts/main.njk` reaches child pages and includes.
 - Commit:
