@@ -1,0 +1,79 @@
+{# Step 0 proof page for the defra-internal-frontend package: every component
+   the prototype will use, rendered from the package, with the package's own
+   stylesheet. No other page links that stylesheet yet.
+   Brief: briefs/2026-11-23-use-defra-internal-frontend-components.md #}
+{% extends "layouts/main.html" %}
+
+{% set P = "node_modules/defra-internal-frontend/dist/wrc/components/" %}
+{% from P ~ "header/macro.njk" import wrcHeader %}
+{% from P ~ "service-header/macro.njk" import wrcServiceHeader %}
+{% from P ~ "footer/macro.njk" import wrcFooter %}
+{% from P ~ "heading/macro.njk" import wrcHeading %}
+{% from P ~ "search/macro.njk" import wrcSearch %}
+{% from P ~ "subnavigation/macro.njk" import wrcSubnavigation %}
+{% from P ~ "tabs-list/macro.njk" import wrcTabsList %}
+{% from P ~ "sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
+{% from P ~ "submission-status-tag/macro.njk" import wrcSubmissionStatusTag %}
+{% from P ~ "status-tag/macro.njk" import wrcStatusTag %}
+{% from P ~ "organisation-link/macro.njk" import wrcOrganisationLink %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="/public/stylesheets/defra-internal-frontend.css">
+{% endblock %}
+
+{% block header %}
+  {{ wrcHeader({ navigation: [{ text: "[Name]" }, { text: "[Link]", href: "#" }] }) }}
+  {{ wrcServiceHeader({
+    serviceName: "[Service name]",
+    serviceUrl: "#",
+    navigation: [{ text: "[Link 1]", href: "#", active: true }, { text: "[Link 2]", href: "#" }],
+    regulatorContext: "[Organisation]",
+    languageSwitcher: { en: "#", cy: "#" }
+  }) }}
+{% endblock %}
+
+{% block content %}
+  {{ wrcHeading({ text: "[Heading]", caption: "[Caption]" }) }}
+
+  {{ wrcSubnavigation({ ariaLabel: "[Label]", items: [{ text: "[Link 1]", href: "#", current: true }, { text: "[Link 2]", href: "#" }] }) }}
+
+  {{ wrcSearch({ label: "[Label]", action: "/test/defra-internal-frontend", searchTerm: data["search"], hiddenFields: { tab: "one" } }) }}
+
+  <div class="govuk-tabs">
+    {{ wrcTabsList({ items: [{ text: "[Tab 1]", href: "?tab=one", current: true }, { text: "[Tab 2]", href: "?tab=two" }] }) }}
+    <div class="govuk-tabs__panel">
+      {% set sort = { column: "name", direction: "asc", baseUrl: "?tab=one" } %}
+      <div class="moj-scrollable-pane" role="region" tabindex="0">
+        <table class="govuk-table">
+          <caption class="govuk-table__caption govuk-table__caption--m">[Table caption]</caption>
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              {{ wrcSortingColumnHeader({ columnName: "name", columnLabel: "[Column 1]", sort: sort, firstColumn: true }) }}
+              {{ wrcSortingColumnHeader({ columnName: "status", columnLabel: "[Column 2]", sort: sort }) }}
+              {{ wrcSortingColumnHeader({ columnName: "check", columnLabel: "[Column 3]", sort: sort, sortable: false }) }}
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            {% for status in ["Pending", "Accepted", "Cancelled", "Not submitted"] %}
+              <tr class="govuk-table__row">
+                <th class="govuk-table__header" scope="row">
+                  {{ wrcOrganisationLink({ routePrefix: "/test", organisationType: "producers", activeTab: "one", complianceYear: 2026, item: { organisationId: 123456, organisationName: "[Organisation]" } }) }}
+                </th>
+                <td class="govuk-table__cell">{{ wrcSubmissionStatusTag({ status: status, locale: "en" }) }}</td>
+                <td class="govuk-table__cell">{{ wrcStatusTag({ value: (true if loop.index == 1 else (false if loop.index == 2 else null)), trueText: "[True]", falseText: "[False]" }) }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% set pagination = { currentPage: 4, totalPages: 9, baseUrl: "?tab=one" } %}
+      {% include P ~ "pagination/template.njk" %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block footer %}
+  {{ wrcFooter({ getHelp: { email: "name@example.com", telephone: "01234 567890", hours: "[Hours]" }, meta: "[Meta]", links: [{ href: "#", text: "[Link]" }] }) }}
+{% endblock %}

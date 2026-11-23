@@ -1,0 +1,7 @@
+// Lets the defra-internal-frontend package's `@use "govuk-frontend"` resolve in
+// the Prototype Kit's Sass compile, whose only load path is the project root.
+// Forwards settings, tools and helpers only, so no GOV.UK CSS is output twice.
+@forward "node_modules/govuk-frontend/dist/govuk/base" with (
+  $govuk-font-family: var(--app-font-family, "GDS Transport", arial, sans-serif),
+  $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/"
+);
