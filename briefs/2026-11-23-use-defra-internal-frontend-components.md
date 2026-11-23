@@ -231,7 +231,7 @@ Filled in during the Verify step.
 - Scenarios walked:
   - S19: passes. Every package component on the test page renders, with the prototype's wording, and an unknown key gives an empty string.
   - S22: passes. The stylesheet compiles in the running prototype and the page has no console or network errors.
-  - S23: seen, not settled. On the test page, table row headers are normal weight because of the package's global `tbody th` rule. No other page loads the rule yet. To decide before the package Sass joins `application.scss`.
+  - S23: settled. The package's global `tbody th` rule makes table row headers normal weight. **Decided (user, 23 Nov 2026):** override it with the weight the prototype uses today. The override is in `app/assets/sass/defra-internal-frontend.scss`, and row headers on the test page are bold again.
 - Not covered in step 0: `wrcCookieBanner`, `wrcGoogleAnalytics` and `wrcCsrfField`, which the prototype does not use. The cookie banner imports a template by a search path the Kit does not have.
 - Whether a macro imported once in `layouts/main.njk` reaches every page is not proven yet. Step 1 tests it.
 - Commit:
