@@ -365,4 +365,4 @@ Filled in during the Verify step.
 - `npm test`: passes (270 tests, data and journey checks).
 - Copy check: passes. No wording added, changed or removed.
 - Snapshot compare: `before-v4-lists` against `after-v4-lists`: 27 pages changed, all four v4 lists or the action and detail pages that open a list when they get no reference. 11 pages (CSoC cancelled submissions, linked from hidden tabs before) are no longer reached from the first page of the default tab.
-- Commit:
+- Commit: `20ae1e16`.
