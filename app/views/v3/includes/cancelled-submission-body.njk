@@ -32,26 +32,20 @@
 
     {# Obligation status tag — shown for all producer types, as on certificate details #}
     {% set obligationTagHtml %}
-      {% if obligationStatus == 'met' %}
-        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-      {% elif obligationStatus == 'not-met' %}
-        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+      {% if obligationStatus == 'met' or obligationStatus == 'not-met' %}
+        {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: "Met", falseText: "Not met", fontSize: "" }) }}
       {% endif %}
     {% endset %}
 
     {# Regulation 43 requirements tag (compliance schemes only) #}
     {% if cert.type == 'compliance-scheme' %}
       {% set reg43TagHtml %}
-        {% if cert.reg43Status == 'compliant' %}
-          {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
-        {% else %}
-          {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red" }) }}
-        {% endif %}
+        {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: "Compliant", falseText: "Not compliant", fontSize: "" }) }}
       {% endset %}
     {% endif %}
 
     {# Cancelled tag #}
-    {% set cancelledTagHtml %}{{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}{% endset %}
+    {% set cancelledTagHtml %}{{ wrcSubmissionStatusTag({ status: "Cancelled" }) }}{% endset %}
 
     {# Companies House link #}
     {# No company number means no Companies House record to link to. #}

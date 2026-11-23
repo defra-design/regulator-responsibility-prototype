@@ -282,4 +282,14 @@ Filled in during the Verify step.
 - Snapshot compare: `after-defra-internal-frontend-step1` against `after-dif-step2a`: 89 of 1155 pages changed, all of them whitespace only. With whitespace ignored, 0 pages differ.
 - Screenshots: the 18 pages match the step 1 screenshots pixel for pixel, apart from one line of text on the homepage that is outside the chrome. S24 passes: the sub navigation looks the same with the package's Sass loaded.
 - Proven: a macro imported once in `layouts/main.njk` reaches child pages and includes.
+- Commit: `3f95a52b`.
+
+### Step 2b, status tags on the certificate detail pages (23 Nov 2026)
+
+- **What changed:** `detail-status-block.njk` and `cancelled-submission-body.njk`, in v3 and v4, call `wrcSubmissionStatusTag` for the submission status and `wrcStatusTag` for Met / Not met and Compliant / Not compliant. Both are imported once in `layouts/main.njk`.
+- **Kept as it is today:** the tags stay at their current size, by passing the package's `fontSize` param (its default is a smaller tag). "No data" stays in hint text, as the local markup: the package would show it as plain text.
+- **Not changed, for the user to decide:** status tags in the v3 list pages. They carry a size class, extra wording ("Not met · 80%") or statuses the package does not know ("Submitted late", "Awaiting review"), and `wrcSubmissionStatusTag` has no param for any of these.
+- `npm test`: passes.
+- Copy check: passes.
+- Snapshot compare: `after-dif-step2a` against `after-dif-step2b`: 133 of 1155 pages changed. The only difference outside whitespace is on 73 of them: the Pending tag gains the class `govuk-tag--blue`. GOV.UK Frontend 6 has no rule for that class and the default tag is already blue, so it looks the same. S21 passes: registration statuses are untouched, and v4 passes "Not submitted" only on the monitoring branch that existed before.
 - Commit:

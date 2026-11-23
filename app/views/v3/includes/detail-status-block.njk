@@ -17,10 +17,8 @@
 
 {# Build obligation status tag — shown for all producer types #}
 {% set obligationTagHtml %}
-{% if obligationStatus == 'met' %}
-  {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
-{% elif obligationStatus == 'not-met' %}
-  {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+{% if obligationStatus == 'met' or obligationStatus == 'not-met' %}
+  {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: "Met", falseText: "Not met", fontSize: "" }) }}
 {% endif %}
 {% endset %}
 
@@ -29,10 +27,8 @@
   {% set reg43TagHtml %}
   {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
     <span class="govuk-hint">No data</span>
-  {% elif cert.reg43Status == 'compliant' %}
-    {{ govukTag({ text: "Compliant", classes: "govuk-tag--green" }) }}
   {% else %}
-    {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red" }) }}
+    {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: "Compliant", falseText: "Not compliant", fontSize: "" }) }}
   {% endif %}
   {% endset %}
 {% endif %}
@@ -40,13 +36,13 @@
 {# Submission status tag — one label across every state #}
 {% set submissionStatusTagHtml %}
 {% if isMonitoring %}
-  {{ govukTag({ text: "Not submitted", classes: "govuk-tag--grey" }) }}
+  {{ wrcSubmissionStatusTag({ status: "Not submitted" }) }}
 {% elif cert.reviewStatus == 'Accepted' %}
-  {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
+  {{ wrcSubmissionStatusTag({ status: "Accepted" }) }}
 {% elif cert.reviewStatus == 'Cancelled' %}
-  {{ govukTag({ text: "Cancelled", classes: "govuk-tag--yellow" }) }}
+  {{ wrcSubmissionStatusTag({ status: "Cancelled" }) }}
 {% else %}
-  {{ govukTag({ text: "Pending", classes: "" }) }}
+  {{ wrcSubmissionStatusTag({ status: "Pending" }) }}
 {% endif %}
 {% endset %}
 
