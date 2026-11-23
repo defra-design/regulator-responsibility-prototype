@@ -27,6 +27,7 @@ var allSubmissions = require('../../data/submissions.json')
 var accountUsers = require('../../data/account-users.json')
 var allOrganisations = require('../../data/organisations.json')
 var allocationLayer = require('../../lib/v4/allocation-layer')
+var serverList = require('../../lib/v4/server-list').serverList
 var allocationWorkflows = require('../../lib/v4/allocation-workflows')
 var csocAllocation = require('./certificates-of-compliance')
 
@@ -2353,6 +2354,18 @@ function registerCdpMigrationRoutes (router) {
   // ------------------------------------------
   // Approved and delegated people — Pending / Accepted / Rejected
   // ------------------------------------------
+  // What each sortable column of the list sorts by: the values the table's
+  // data-sort-value attributes held when the browser did the sorting.
+  var AP_SORT_COLUMNS = {
+    organisation: function (r) { return String(r.organisation || '').toLowerCase() },
+    organisationId: function (r) { return String(r.submissionId || '') },
+    dateSubmitted: function (r) { return r.applicationAt || '' },
+    applications: function (r) { return r.typeSortValue },
+    applicationType: function (r) { return r.requestType || '' },
+    status: function (r) { return r.displayStatus || '' },
+    assignedTo: function (r) { return r.allocatedToName ? '1-' + r.allocatedToName : '0' }
+  }
+
   // One row per request, not per person. Newest first: regulators find a
   // request by when it arrived, not by type, so the list has no type filter.
   // The Type cell says instead whether a request holds one person or several.
@@ -2366,7 +2379,26 @@ function registerCdpMigrationRoutes (router) {
     var transferred = req.session.data[AP_SESSION.TRANSFER_SUCCESS] || null
     delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
 
-    res.render(VIEW + '/approved-persons/index', Object.assign(allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true)), {
+    var locals = allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true))
+
+    // Pilot of the defra-internal-frontend package's tabs, sorting and
+    // pagination: each tab is its own page, and the server sorts and pages the
+    // one tab on screen (app/lib/v4/server-list.js).
+    var activeSpec = locals.allocTabs.filter(function (t) { return t.id === locals.activeTab })[0]
+    var list = serverList(activeSpec.tab.data, req.query, {
+      columns: AP_SORT_COLUMNS,
+      nameOf: function (r) { return r.organisation },
+      // The order allocationListLocals gave the tab: work tabs oldest first,
+      // Completed newest first.
+      defaultSort: { column: 'dateSubmitted', direction: activeSpec.id === 'completed' ? 'desc' : 'asc' },
+      baseUrl: '?tab=' + encodeURIComponent(locals.activeTab)
+    })
+
+    res.render(VIEW + '/approved-persons/index', Object.assign(locals, {
+      activeSpec: activeSpec,
+      listRows: list.rows,
+      listSort: list.sort,
+      listPagination: list.pagination,
       transferred: transferred,
       searchTerm: searchTerm,
       searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,

@@ -174,6 +174,7 @@ No wording is meant to change. The rows below are the values the local `t()` ret
 | `v3/branding/examples/header.njk`, `header-with-navigation.njk` | Account menu item, visually hidden prefix | Signed in as | Existing: same line. Moved with the name |
 | `layouts/main.njk`, `v3/branding/examples/header-with-navigation.njk`, `service-navigation.njk` | Regulator at the end of the navigation band | Environment Agency | Existing: `app/views/layouts/main.njk` before step 1 (commit `a49dfa09`, line 54). Moved from the header's `organisation` param |
 | `v4/explorations/organisation-view/organisation.njk` | Sub navigation `aria-label` | Secondary navigation region | Existing: the default of MoJ's macro the page used before, `node_modules/@ministryofjustice/frontend/moj/components/sub-navigation/template.njk:1`. Passed in so the label does not change |
+| `v4/includes/allocation-cells.njk` | Column headings "Assigned to" and "Actioned by", and "status" after the noun | Actioned by | Existing: the same file before the pilot (commit `3eae1d21`, line 93). Moved into a variable so the heading can also be a sort link |
 
 **Wording to remove**
 
@@ -324,8 +325,25 @@ Filled in during the Verify step.
 - `npm test`: passes.
 - Copy check: passes.
 - Snapshot compare: `after-dif-step2c` against `after-dif-step2d`: 91 of 1155 pages changed, all in v4. On 90 the only difference is the heading markup, with the same words (and, on the CSoC lists, the empty hidden field removed in step 2c's fix). The other is `/v4/historical-submissions`, the page that already errored.
+- Commit: `3eae1d21`.
+
+### Step 3 pilot, the v4 approved people list (23 Nov 2026)
+
+- **Decision (user, 23 Nov 2026):** pilot tabs, sorting and pagination on the v4 approved people list only, so the behaviour can be seen before the other lists change.
+- **What changed:**
+  - `app/lib/v4/server-list.js` (new): reads `sort=column[direction]` and `page=N`, sorts the active tab, returns one page of 20 rows. 7 unit tests in `tests/lib/v4-server-list.test.js`.
+  - The approved people route in `app/routes/v4/cdp-migration.js` calls it for the active tab.
+  - `v4/approved-persons/includes/applications-tabs.njk` renders one panel, with the package's `wrcTabsList`, `wrcSortingColumnHeader` and pagination include. MoJ's sortable table, the browser paging and the tab hash script are gone from this list.
+  - `v4/includes/allocation-cells.njk`: `headTrail` takes an optional `sort`. Without it, the registration and packaging data lists get the same headings as before.
+  - The package's sorting column header Sass is imported. The tabs rule in `CLAUDE.md` names the exception.
+- **Walked in a browser** (S1, S3, S4, S5, S6, S7, S9, S10, S11): tabs are links and Back returns to the tab, sort and page; a bad tab opens the default tab; a column click sorts A to Z, a second click reverses it; the default order and its arrow are unchanged; ties go A to Z by name (unit test); page 2 shows the remaining rows; a page past the end opens a real page; select all ticks the rows on screen; Assign to me returns to the same tab. No console errors.
+- **Limits of the pilot:**
+  - After an assign or unassign, the list opens on the same tab at its default sort and page 1. S5 expected the sort and page to be kept.
+  - A tab change or a search drops the sort.
+  - S12 (CSV) is not covered: this list has no download.
+  - S2: the tab counts come from the route for every tab, as before.
+- `npm test`: passes.
+- Copy check: passes.
+- Snapshot compare: `after-dif-step2d` against `after-dif-step3-pilot`: 5 pages changed, all the approved people list or pages that redirect to it. 27 new pages are the tab and sort links the crawler now follows; 29 pages are no longer reached from the first page of the default tab, because their rows are on another tab or page.
+- The other three v4 lists and all v3 lists are not converted.
 - Commit:
-
-### Step 3, tabs, sorting and pagination: not started
-
-- Surveyed only. In v4 it reaches four list families (the shared CSoC list, registration, packaging data, approved people), six templates of about 1,050 lines, and two route files of about 6,400 lines, plus `application.js` and the CSV download.

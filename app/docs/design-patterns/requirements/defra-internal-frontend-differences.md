@@ -20,9 +20,9 @@ Nothing here is signed off. Each difference was found by reading the package's t
 | Status tag (`wrcStatusTag`) | In use on certificate detail pages | Smaller by default, and "No data" is plain text |
 | Search (`wrcSearch`) | In use on 4 v4 searches. 2 v4 and 28 v3 left | Text button, GET only, no input attributes |
 | Heading (`wrcHeading`) | In use on 9 v4 templates. 1 v4 and 62 v3 left | Fixed size and width, caption below the H1 |
-| Tabs list (`wrcTabsList`) | Not in use yet | Tabs are links to separate pages |
-| Sorting column header (`wrcSortingColumnHeader`) | Not in use yet | Sorting reloads the page |
-| Pagination | Not in use yet | An include, not a macro, and the server does the paging |
+| Tabs list (`wrcTabsList`) | Pilot: the v4 approved people list | Tabs are links to separate pages |
+| Sorting column header (`wrcSortingColumnHeader`) | Pilot: the v4 approved people list | Sorting reloads the page |
+| Pagination | Pilot: the v4 approved people list | An include, not a macro, and the server does the paging |
 | Organisation link (`wrcOrganisationLink`) | Not in use | Builds production URLs |
 | Cookie banner, Google Analytics, CSRF field | Not in use | The prototype has no use for them |
 | Sass-only styles | Header, service header, footer and sub navigation loaded | One rule changes every table |
@@ -139,38 +139,48 @@ The words in every heading and caption are unchanged.
 - The 62 v3 templates with a caption.
 - H1s with no caption.
 
-## Tabs list
+## Tabs, sorting and pagination: the pilot
 
-`wrcTabsList`. Not in use yet.
+These three components change how a list works, not only how it looks. The server now does what the browser did. They are in use on one list as a pilot: the v4 approved people list, at `/v4/approved-persons`. The other v4 lists (CSoC, registration and packaging data) and every v3 list work as before.
 
-| Difference | Package | Prototype |
-|---|---|---|
-| What a tab does | Links to a separate page. The server renders one panel | Every panel is on the page, and the tab switches between them in the browser |
-| Ticked rows | Lost when the regulator changes tab | Kept, because one form wraps every panel |
-| Tab label | Plain text | Built by hand, so it can hold HTML |
+What the prototype added to make them work: `app/lib/v4/server-list.js`, which reads the sort and page from the URL, sorts the tab on screen and returns one page of 20 rows. The approved people route calls it.
 
-## Sorting column header
+### Tabs list
 
-`wrcSortingColumnHeader`. Not in use yet.
+`wrcTabsList`.
 
-| Difference | Package | Prototype |
-|---|---|---|
-| How sorting works | A link reloads the page with `&sort=column[direction]`. The server sorts | MoJ's sortable table sorts in the browser |
-| The link | Added to a `baseUrl` with `&`, so `baseUrl` must already contain a `?` | Not needed |
-| Remembered sort | Held in the URL only | Remembered per list and tab in the browser |
-| Ties | The server must apply the tie rule | A `data-sort-tiebreak` attribute |
-| Ticked rows and select all | Lost on a sort. Select all can only cover the rows on the page | Kept. Select all covers every page |
+| Difference | Package | Prototype before | What a regulator sees on the pilot list |
+|---|---|---|---|
+| What a tab does | Links to a separate page. The server renders one panel | Every panel was on the page, and the tab switched between them in the browser | The page reloads on a tab click. Back and Forward move between tabs |
+| Ticked rows | Lost when the regulator changes tab | Kept, because one form wrapped every panel | Ticks clear on a tab change. Accepted by the user on 23 November 2026 |
+| Tab label | Plain text | Built by hand, so it could hold HTML | No change: the labels are text and a count |
+| GOV.UK tabs script | Not used | Used | No change in how the tabs look |
 
-## Pagination
+### Sorting column header
 
-`pagination/template.njk`. Not in use yet.
+`wrcSortingColumnHeader`.
 
-| Difference | Package | Prototype |
-|---|---|---|
-| How it is called | An include that reads a `pagination` variable. There is no macro | v4 pages the rows in the browser. Some v3 pages call `govukPagination` |
-| Who does the paging | The server slices the rows | The browser hides rows |
-| Wording | From `t()` | "Previous", "Next", "Results pages" in v4. `govukPagination` pages say "Previous page", "Next page" and "Pagination" |
-| Download list (CSV) | Not covered | The download takes its row order from the page, so it would need the server's sort |
+| Difference | Package | Prototype before | What a regulator sees on the pilot list |
+|---|---|---|---|
+| How sorting works | A link reloads the page with `&sort=column[direction]`. The server sorts | MoJ's sortable table sorted in the browser | The page reloads on a column click |
+| The header | A blue link with an arrow icon | MoJ's button with its arrows | The column headings are links |
+| The link | Added to a `baseUrl` with `&`, so `baseUrl` must already contain a `?` | Not needed | None. The route always passes the tab in `baseUrl` |
+| Remembered sort | Held in the URL only | Remembered per list and tab in the browser | The sort is lost on a tab change and after an assign or unassign |
+| Ties | The server must apply the tie rule | A `data-sort-tiebreak` attribute | No change: ties go A to Z by organisation name |
+| Screen reader text | The icon has none | MoJ's button announces the sort | Only `aria-sort` on the column says how it is sorted |
+| Select all | Can only cover the rows on the page | Covered every page | Select all ticks the 20 rows on screen |
+
+### Pagination
+
+`pagination/template.njk`.
+
+| Difference | Package | Prototype before | What a regulator sees on the pilot list |
+|---|---|---|---|
+| How it is called | An include that reads a `pagination` variable. There is no macro | The browser paged the rows | No difference |
+| Who does the paging | The server slices the rows | The browser hid rows | The page reloads on a page link |
+| Wording | From `t()` | "Previous", "Next", "Results pages" | No change |
+| After an action | Not covered | The browser kept the page | After an assign or unassign, the list opens on page 1 |
+| Download list (CSV) | Not covered | The download took its row order from the page | Not tested: the approved people list has no download. The other lists would need the server's sort passed to the download |
 
 ## Organisation link
 
