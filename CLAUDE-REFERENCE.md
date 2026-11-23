@@ -742,7 +742,7 @@ For single inputs, the label IS the heading (`isPageHeading: true` + `classes: "
 - **Limit displayed data to 15–25 items** using `.slice()` in route handlers.
 - **Apply generous spacing** — `govuk-spacing(4)` to `govuk-spacing(6)` for custom containers.
 - **Always apply `govuk-link` class** to links in custom components.
-- **Search boxes**: MoJ search component (https://design-patterns.service.justice.gov.uk/components/search/), inline layout with the icon button (`iconButton: true`). Keep MoJ's own spacing and width — no custom SCSS. v4's shared button: `v4/includes/search-button.njk`.
+- **Search boxes**: a search that submits the page by GET uses the `defra-internal-frontend` package's `wrcSearch` macro, imported in `layouts/main.njk` (example: `v4/includes/allocation/search-panel.njk`). It has a text button and takes `action`, `hiddenFields`, `id`, `name`, `label`, `searchTerm` and `errorMessage`; it cannot set input attributes. A search it cannot do (a POST form, or a filter that does not submit) uses the MoJ search component (https://design-patterns.service.justice.gov.uk/components/search/), inline layout with the icon button (`iconButton: true`); v4's shared button: `v4/includes/search-button.njk`. Keep the component's own spacing and width — no custom SCSS. v3 searches are hand-built and unchanged.
 
 ### Data conventions
 

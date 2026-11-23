@@ -57,34 +57,18 @@
         }) }}
       {% endif %}
       <div class="v4-search-panel govuk-!-margin-bottom-4">
-        <search class="moj-search">
-          {# Explicit action drops any hash from the current URL (tabs set
-             location.hash on click) so submitting Search lands at the top
-             instead of jumping to the tab panel anchor. #}
-          <form method="get" action="{{ pagePath }}">
-            <input type="hidden" name="tab" value="{{ activeTab }}">
-            <input type="hidden" name="producer-type" value="{{ producerType }}">
-            {% set mojSearchButton %}{% include "v4/includes/search-button.njk" %}{% endset %}
-            {{ govukInput({
-              inputWrapper: { classes: "moj-search__input-wrapper" },
-              formGroup: { afterInput: { html: mojSearchButton } },
-              id: "option-2-pd-search",
-              name: "reg-search",
-              type: "search",
-              value: searchTerm,
-              classes: "moj-search__input",
-              label: {
-                text: "Search by organisation name or ID",
-                classes: "moj-search__label govuk-!-font-weight-bold"
-              },
-              errorMessage: { text: searchError } if searchError else undefined,
-              attributes: {
-                spellcheck: "false",
-                autocomplete: "off"
-              }
-            }) }}
-          </form>
-        </search>
+        {# The defra-internal-frontend package's search. Its explicit action drops
+           any hash from the current URL (tabs set location.hash on click), so
+           submitting Search lands at the top and not at the tab panel anchor. #}
+        {{ wrcSearch({
+          action: pagePath,
+          hiddenFields: { tab: activeTab, "producer-type": producerType },
+          id: "option-2-pd-search",
+          name: "reg-search",
+          label: "Search by organisation name or ID",
+          searchTerm: searchTerm,
+          errorMessage: { text: searchError } if searchError else undefined
+        }) }}
 
         <div data-results>
           {% if searchTerm and not searchError %}

@@ -292,4 +292,21 @@ Filled in during the Verify step.
 - `npm test`: passes.
 - Copy check: passes.
 - Snapshot compare: `after-dif-step2a` against `after-dif-step2b`: 133 of 1155 pages changed. The only difference outside whitespace is on 73 of them: the Pending tag gains the class `govuk-tag--blue`. GOV.UK Frontend 6 has no rule for that class and the default tag is already blue, so it looks the same. S21 passes: registration statuses are untouched, and v4 passes "Not submitted" only on the monitoring branch that existed before.
+- Commit: `8d3ed19b`.
+
+### Step 2c, search in v4 (23 Nov 2026)
+
+- **Decisions (user, 23 Nov 2026):** search goes ahead, with its differences documented. Heading stays local for now, documented. Hand-built v3 sub navigation stays. v3 list status tags stay. A differences document, by component, with tables, is written at the end of the work.
+- **What changed:** four v4 searches call the package's `wrcSearch`: `registration/index.njk`, `packaging-data/index.njk`, `approved-persons/index.njk` and the shared `includes/allocation/search-panel.njk` (the CSoC lists). `wrcSearch` is imported once in `layouts/main.njk`. The search rule in `CLAUDE.md` and `CLAUDE-REFERENCE.md` is updated.
+- **What a regulator sees:** a green "Search" text button in place of the icon button. Nothing else.
+- **Lost with the package search:** `spellcheck="false"` and `autocomplete="off"` on the input, which the package has no param for.
+- **Not changed:**
+  - `v4/explorations/regulator-index/dashboard.njk`: its search posts, and `wrcSearch` always uses GET.
+  - `v4/includes/allocation/people-search.njk`: it filters a list on the page and has no form. `v4/includes/search-button.njk` stays for these two.
+  - The 28 v3 searches, in line with the user's "leave v3" for the other components. **Assumption**, to confirm.
+  - Heading (`wrcHeading`): left local, so the caption rule in `CLAUDE.md` is unchanged.
+- `npm test`: passes.
+- Copy check: passes.
+- Snapshot compare: `after-dif-step2b` against `after-dif-step2c`: 28 of 1155 pages changed, all in v4, all in the search form: the package's wrapper `div`, the attribute order on the form, the text button, and no `spellcheck` or `autocomplete`. Hidden fields, input names, ids, labels and error messages are the same.
+- Scenarios walked: S14 passes for the four converted searches (search term kept, hidden fields sent, the too-short error shown). 
 - Commit:
