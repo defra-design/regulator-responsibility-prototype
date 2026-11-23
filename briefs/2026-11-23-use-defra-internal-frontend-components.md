@@ -1,6 +1,6 @@
 ---
 title: Use the defra-internal-frontend package components
-status: building
+status: done
 started: 2026-11-23
 area: all versions (shared chrome, v3, v4)
 ---
@@ -366,3 +366,13 @@ Filled in during the Verify step.
 - Copy check: passes. No wording added, changed or removed.
 - Snapshot compare: `before-v4-lists` against `after-v4-lists`: 27 pages changed, all four v4 lists or the action and detail pages that open a list when they get no reference. 11 pages (CSoC cancelled submissions, linked from hidden tabs before) are no longer reached from the first page of the default tab.
 - Commit: `20ae1e16`.
+
+### Close (23 Nov 2026)
+
+- **Decision (user, 23 Nov 2026):** close the brief at v4.
+- **Done:** chrome (all versions), sub navigation, status tags, search and heading in v4, and tabs, sorting and pagination on the four v4 lists.
+- **Not done, left as they are:**
+  - v3 lists keep MoJ's sortable table, browser paging and tabs. `application.js` keeps that code for them.
+  - The 28 v3 searches and the 62 v3 headings with a caption.
+  - The v4 searches that post (regulator index dashboard) or have no form (people search).
+- **Open:** the language bar's `[Label]` placeholder needs wording. The build guide at `/docs/design-patterns/requirements/defra-internal-components-build-guide` is out of date.
