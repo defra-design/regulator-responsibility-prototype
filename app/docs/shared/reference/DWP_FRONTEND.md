@@ -10,7 +10,7 @@ This prototype uses `@dwp/dwp-frontend` v3.4.0 alongside GOV.UK Frontend v5.13.0
 
 ## Version note
 
-The project is pinned to **DWP Frontend 3.4.0**, not the latest 4.x release. DWP 4.x assumes the GOV.UK Frontend "rebrand" colour API (`govuk-colour($variant: "tint-95")`) which is not yet available in the GOV.UK Frontend v5.13.0 this prototype uses. Upgrade DWP to 4.x only after upgrading `govuk-frontend` and enabling `plugins.govuk-frontend.rebrand = true` in `app/config.json`.
+The project uses **DWP Frontend 5.1.1** with GOV.UK Frontend 6.6.0 and Prototype Kit 14 (upgraded 23 November 2026). DWP Frontend 5.0.0 renamed `.dwp-header-navigation__menu-button` to `.dwp-header__menu-button`, the navigation option `actionItem` (or `action`) to `endAction`, and the modifier `.dwp-header-navigation__item--action` to `--end-action`. None of these was in use here when we upgraded.
 
 ## How DWP fits alongside GOV.UK and MoJ
 

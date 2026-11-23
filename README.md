@@ -23,7 +23,7 @@ This repository builds on [defra-design/cpr-prototype](https://github.com/defra-
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v20+
+- [Node.js](https://nodejs.org/) v22 or later (`.nvmrc` says 22)
 - npm (comes with Node.js)
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI (optional, for AI-assisted development)
 

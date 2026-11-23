@@ -283,6 +283,14 @@ function getPageList(versionPath) {
 // ============================================
 // REDIRECTS — save the session before sending one
 // ============================================
+// Express 5 (Prototype Kit 14) leaves req.body undefined when a request has
+// no body; Express 4 gave {}. Many handlers read req.body on a GET, for
+// example `req.query.orgId || req.body.orgId`, so give every request one.
+router.use(function (req, res, next) {
+  if (req.body === undefined) req.body = {}
+  next()
+});
+
 // express-session writes the 302 headers before the file store finishes
 // saving, so the browser can follow the redirect and read the old session.
 // A decision posted a moment ago then shows stale on the next page, and that

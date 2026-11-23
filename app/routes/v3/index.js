@@ -134,7 +134,7 @@ registerRegistrationDetailsTasklistRoutes(router);
 // That journey's per-page URLs have no equivalent in the agreed CDP design,
 // so they all land on its registration list.
 const CDP_REGISTRATION = '/v3/cdp-migration/registration/index';
-router.get(['/direct-registrants/registration', '/direct-registrants/registration/*'], function (req, res) {
+router.get(['/direct-registrants/registration', '/direct-registrants/registration/*splat'], function (req, res) {
   res.redirect(301, CDP_REGISTRATION);
 });
 
@@ -145,7 +145,7 @@ router.get('/manage-registration/file-download', function (req, res) {
 // The registration journey moved again, into cdp-migration/ — it was the
 // first workflow migrated, so it belongs with the rest of the end-to-end
 // journey rather than beside the exploratory folders.
-router.get(['/registration', '/registration/*'], function (req, res) {
+router.get(['/registration', '/registration/*splat'], function (req, res) {
   res.redirect(301, CDP_REGISTRATION);
 });
 

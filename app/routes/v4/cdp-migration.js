@@ -1754,13 +1754,14 @@ function registerCdpMigrationRoutes (router) {
   // shared decisions the lists use. Kept here because it reads this file's
   // loaders (briefs/2026-11-13-v4-explorations-folder.md, option A).
   // Option F (summary) shows the same counts as tiles.
-  router.get(BASE + '/explorations/regulator-index/:layout(dashboard|summary)', function (req, res) {
+  router.get([BASE + '/explorations/regulator-index/dashboard', BASE + '/explorations/regulator-index/summary'], function (req, res) {
+    var layout = req.path.split('/').pop()
     function pending (rows, field) {
       return rows.filter(function (r) { return r[field] === 'Pending' }).length
     }
     var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
       .filter(function (c) { return inRegulatorPool(c.orgId) })
-    res.render(VIEW + '/explorations/regulator-index/' + req.params.layout, {
+    res.render(VIEW + '/explorations/regulator-index/' + layout, {
       queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csoc),
       taskCounts: {
         registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),

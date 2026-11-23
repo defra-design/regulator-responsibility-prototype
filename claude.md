@@ -66,7 +66,7 @@ A **GOV.UK Prototype Kit** app exploring how UK regulators receive, review and a
 
 ## Stack and architecture
 
-GOV.UK Prototype Kit v13.20.5 · Nunjucks · Express · GOV.UK Frontend v6.5.1, MoJ Frontend v11, DWP Frontend v4 · Sass · JSON + session · Marked. Only macros bundled with Kit v13 (no `govukSectionBreak`); macros are global, no `{% from %}`. Pages in `app/views/` are served as GET; routes only for POST and branching. Run `npm run dev`.
+GOV.UK Prototype Kit v14.0.3 (Node 22 or later, Express 5) · Nunjucks · Express · GOV.UK Frontend v6.6.0, MoJ Frontend v11.1.0 (pinned: v12 does not compile under the kit), DWP Frontend v5 · Sass · JSON + session · Marked. Only macros bundled with Kit v14 (no `govukSectionBreak`); macros are global, no `{% from %}`. Pages in `app/views/` are served as GET; routes only for POST and branching. Run `npm run dev`.
 
 - **Where to look for a component, in order:** the `defra-internal-frontend` package's docs at https://defra.github.io/waste-regulator-components-fe/ (`wrc*` macros; source `DEFRA/waste-regulator-components-fe`), then the GOV.UK Design System, MoJ Frontend, DWP Frontend. `package.json` pins the package to a commit, so library changes never arrive by themselves: after moving the pin, run `npm test` and `npm run snapshot` and check the pages that use the changed macro.
 - **v3 and v4 are independent — never port changes between them.** v3 is the source of truth for certificates of compliance (`v3/certificates-of-compliance/main/`); its CSoC allocation is frozen, and its Option 2 follows fixes to main's shared helpers. v4 is the CDP migration and all new allocation work; it shares only data, decisions and chrome with v3.
