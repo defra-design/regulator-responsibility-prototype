@@ -6,7 +6,8 @@
  * it reads `sort=column[direction]` and `page=N` from the query, sorts the
  * active tab's rows and hands the template one page of them.
  *
- * Pilot: the approved people list (brief
+ * Used by the v4 approved people, registration, packaging data and
+ * certificates lists (brief
  * briefs/2026-11-23-use-defra-internal-frontend-components.md, step 3).
  */
 const PAGE_SIZE = 20
@@ -14,13 +15,17 @@ const PAGE_SIZE = 20
 // "organisation[desc]" -> { column: 'organisation', direction: 'desc' }, or
 // null when the column is not one of this list's.
 function parseSort (value, columns) {
-  const match = /^([a-zA-Z]+)\[(asc|desc)\]$/.exec(String(value || ''))
+  const match = /^([a-zA-Z0-9-]+)\[(asc|desc)\]$/.exec(String(value || ''))
   // Own keys only: "constructor" is on every object and is not a column.
   return match && Object.prototype.hasOwnProperty.call(columns, match[1]) ? { column: match[1], direction: match[2] } : null
 }
 
+const NUMBER = /^-?\d+(\.\d+)?$/
+
 function compare (a, b) {
   if (typeof a === 'number' && typeof b === 'number') return a - b
+  // "85" before "100", as the browser's sortable table compared numbers.
+  if (NUMBER.test(a) && NUMBER.test(b)) return Number(a) - Number(b)
   return String(a === undefined || a === null ? '' : a).localeCompare(String(b === undefined || b === null ? '' : b))
 }
 
@@ -59,4 +64,11 @@ function serverList (rows, query, opts) {
   }
 }
 
-module.exports = { serverList, parseSort, PAGE_SIZE }
+// The rows sorted by `sort=column[direction]`, or as they came when it names
+// no column: a list's report follows the sort on screen.
+function sortBy (rows, value, columns, nameOf) {
+  const asked = parseSort(value, columns)
+  return asked ? sortRows(rows, asked, columns, nameOf) : rows
+}
+
+module.exports = { serverList, sortBy, parseSort, PAGE_SIZE }

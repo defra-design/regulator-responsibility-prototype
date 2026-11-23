@@ -85,7 +85,7 @@ Full wording and code for each: CLAUDE-REFERENCE.md "Front-end rules".
 - Nunjucks has no `merge`, `concat`, `slice`, `filter` or `map` array filters — use `.push()`.
 - Thousands: `{{ value | numComma }}`. Input names: `lowercase-with-hyphens`.
 - A page caption describes the page's subject, never the regulator persona (except a persona picker). In v4, an H1 with a caption uses the `defra-internal-frontend` package's `wrcHeading`, which puts the caption below the H1; v3 keeps the caption above.
-- Tabbed pages render every panel (`govuk-tabs__panel--hidden`). `govukTabs` labels can't hold HTML — build tabs manually. The one exception is the v4 approved people list, which pilots the `defra-internal-frontend` package's tabs, sorting and pagination: each tab is its own page and the route sorts and pages it (`app/lib/v4/server-list.js`).
+- Tabbed pages render every panel (`govuk-tabs__panel--hidden`). `govukTabs` labels can't hold HTML — build tabs manually. The exception is the v4 allocation lists (CSoC, registration, packaging data, approved people), which use the `defra-internal-frontend` package's tabs, sorting and pagination: each tab is its own page and the route sorts and pages it (`app/lib/v4/server-list.js`).
 - Every table sits in `<div class="moj-scrollable-pane" role="region" tabindex="0">`, with no `aria-label`.
 - One MoJ module per `data-module` — wrap the second in its own div.
 - SCSS: GOV.UK utility class, then mixin, then combined classes, only then custom SCSS, inside the version's `.vN { }` wrapper.

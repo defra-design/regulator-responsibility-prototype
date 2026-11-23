@@ -78,6 +78,8 @@
   {%- endif %}
 {% endmacro %}
 
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
+
 {# ----- Macro: one rows table (thead + tbody) -----
    Extracted so a panel can render more than one table — the admin user's
    "Assigned to me" tab carries a second, read-only table of cancelled records
@@ -102,15 +104,10 @@
   {% endif %}
   {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
   <div class="moj-scrollable-pane" role="region" tabindex="0">
-  {# Sorted and paged as the live service: 20 a page with its page links, ties
-     A–Z by organisation name on a click, the sort remembered per list and tab.
-     The read-only table under "Assigned to me" (sortColumn 'none') shares the
-     tab's id, so it does not remember a sort of its own. #}
-  <table class="govuk-table v4-compact-table"
-    data-module="moj-sortable-table"
-    data-paginate-rows="20" data-paginate-ellipsis
-    data-sort-tiebreak="{{ 1 if _showSelectCol else 0 }}"
-    {%- if tab.sortColumn != 'none' %} data-sort-remember="{{ wf.key }}-{{ subNavValue }}-{{ tab.id }}"{% endif %}>
+  {# Sorted and paged by the route, 20 a page, ties A to Z by organisation
+     name: tab.sort says which column. The read-only table under "Assigned to
+     me" carries no tab.sort, so its headings are not links. #}
+  <table class="govuk-table v4-compact-table">
     <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
     <thead class="govuk-table__head">
       <tr class="govuk-table__row">
@@ -130,7 +127,11 @@
           </th>
         {% endif %}
         {% for col in tab.columns %}
+          {% if tab.sort and col.ariaSort and not (col.noSortTabs and tab.id in col.noSortTabs) %}
+          {{ wrcSortingColumnHeader({ columnName: col.key, columnLabel: col.label, sort: tab.sort, firstColumn: col.headerClasses == "govuk-!-width-one-quarter", defaultDirection: "desc" if (col.key == tab.sortColumn and tab.sortDir == "descending") else "asc" }) }}
+          {% else %}
           <th class="govuk-table__header{% if col.headerClasses %} {{ col.headerClasses }}{% endif %}" scope="col"{% if col.ariaSort and not (col.noSortTabs and tab.id in col.noSortTabs) %} aria-sort="{% if col.key == tab.sortColumn %}{{ _sortDir }}{% else %}none{% endif %}"{% endif %}{% if col.dataType %} data-type="{{ col.dataType }}"{% endif %}>{{ col.label }}</th>
+          {% endif %}
         {% endfor %}
       </tr>
     </thead>

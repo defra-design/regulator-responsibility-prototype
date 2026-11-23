@@ -706,6 +706,8 @@ The `govuk-caption-l` above an H1 describes the **subject** of the page (e.g. "C
 #### Tabbed list pages — render every panel
 Any tabbed page should render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels), so a static capture (e.g. a before/after screenshot) shows the full page and JS-off users can still reach every panel. Reference: `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk`.
 
+**Exception: the v4 allocation lists** (CSoC, registration, packaging data, approved people) use the `defra-internal-frontend` package's `wrcTabsList`, `wrcSortingColumnHeader` and pagination include. Each tab is a link to its own page, and only the active panel is rendered. The route reads `sort=column[direction]` and `page=N`, sorts the tab and passes one page of 20 rows: `serverTab` in `app/routes/v4/cdp-migration.js`, `sortAndPageTab` in `app/lib/v4/allocation-list-view.js` (certificates), both over `app/lib/v4/server-list.js`. The package's pagination template reads a page-level `pagination`; a `{% set %}` inside a macro does not reach it, so the route passes it.
+
 #### Tables — always wrap in the MoJ scrollable pane
 Every table sits in `<div class="moj-scrollable-pane" role="region" tabindex="0">` so it scrolls horizontally within its own container on narrow viewports instead of pushing the page sideways (MoJ Frontend component, CSS only). Applies to raw `<table>` markup and `govukTable` alike, inside tab panels or not. `application.js` names each pane from its caption with `aria-labelledby`, so do not add an `aria-label`. In allocation tables the pane goes *inside* the multi-select root, so neither MoJ module is affected. Do not use it on a table with multi-line cells that must grow vertically.
 

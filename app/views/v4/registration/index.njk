@@ -201,9 +201,10 @@
          item in it. Secondary rather than default, because Search is the page's
          primary action and this should not compete with it. Named for the
          format it actually serves. Mirrors the certificates list. #}
+      {# The file follows the sort on screen, if the reader sorted the list. #}
       {{ govukButton({
         text: "Download report (CSV)",
-        href: "/" + version + "/registration/export-all?producer-type=" + producerType,
+        href: "/" + version + "/registration/export-all?producer-type=" + producerType + (("&sort=" + (exportSort | urlencode)) if exportSort else ""),
         classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
       }) }}
       {% endif %}

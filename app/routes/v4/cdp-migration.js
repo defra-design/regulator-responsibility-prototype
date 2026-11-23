@@ -27,7 +27,8 @@ var allSubmissions = require('../../data/submissions.json')
 var accountUsers = require('../../data/account-users.json')
 var allOrganisations = require('../../data/organisations.json')
 var allocationLayer = require('../../lib/v4/allocation-layer')
-var serverList = require('../../lib/v4/server-list').serverList
+var serverListLib = require('../../lib/v4/server-list')
+var serverList = serverListLib.serverList
 var allocationWorkflows = require('../../lib/v4/allocation-workflows')
 var csocAllocation = require('./certificates-of-compliance')
 
@@ -220,6 +221,32 @@ function allocationListLocals (allocation, req, rows, laneValue, sort, oldestSor
     tabSpecs.map(function (spec) { return spec.id }),
     tabSpecs[0].id)
   return locals
+}
+
+// The defra-internal-frontend package's tabs, sorting and pagination: each tab
+// is its own page, and the server sorts and pages the one tab on screen
+// (app/lib/v4/server-list.js). `query` is what the list's own links carry
+// before the tab, e.g. 'producer-type=large-producer&'.
+function serverTab (locals, req, columns, nameOf, query) {
+  var activeSpec = locals.allocTabs.filter(function (t) { return t.id === locals.activeTab })[0]
+  // The search stays on screen when the reader changes tab, sorts or pages.
+  var tabQuery = (query || '') + (req.query['reg-search'] ? 'reg-search=' + encodeURIComponent(String(req.query['reg-search'])) + '&' : '')
+  var list = serverList(activeSpec.tab.data, req.query, {
+    columns: columns,
+    nameOf: nameOf,
+    // The order allocationListLocals gave the tab: work tabs oldest first,
+    // Completed newest first.
+    defaultSort: { column: 'dateSubmitted', direction: activeSpec.id === 'completed' ? 'desc' : 'asc' },
+    baseUrl: '?' + tabQuery + 'tab=' + encodeURIComponent(locals.activeTab)
+  })
+  return { activeSpec: activeSpec, tabQuery: tabQuery, listRows: list.rows, listSort: list.sort, listPagination: list.pagination }
+}
+
+// The columns every allocation list shares after its own: the type column,
+// status and who holds or decided it.
+var ALLOCATION_SORT_COLUMNS = {
+  status: function (r) { return r.displayStatus || r.registrationStatus || r.packagingStatus || '' },
+  assignedTo: function (r) { return r.allocatedToName ? '1-' + r.allocatedToName : '0' }
 }
 
 // A basic user's search finds only their own cases, those they hold or
@@ -1862,6 +1889,18 @@ function registerCdpMigrationRoutes (router) {
   // and no table. Registering both paths means either URL hits this handler.
   // The same applies to the two sections below.
   //
+  // What each sortable column of the registration list sorts by: the values
+  // the table's data-sort-value attributes held when the browser sorted it.
+  var REG_SORT_COLUMNS = Object.assign({
+    organisation: function (r) { return String(r.orgName || '').toLowerCase() },
+    organisationId: function (r) { return String(r.orgId || '') },
+    reference: function (r) { return String(r.refNumber || '') },
+    dateSubmitted: function (r) { return r.submittedAt || '' },
+    year: function (r) { return String(r.year || '') },
+    resubmissionStatus: function (r) { return r.resubmissionStatus || 'zzz' },
+    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' }
+  }, ALLOCATION_SORT_COLUMNS)
+
   router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
     var producerType = LEGACY_SUB_NAV[req.query['producer-type']] ||
       (REGISTRATION_SUB_NAV[req.query['producer-type']] ? req.query['producer-type'] : 'large-producer')
@@ -1882,7 +1921,10 @@ function registerCdpMigrationRoutes (router) {
       return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
     }), producerType, sort, newestFirst('submittedAt', 'orgName', true))
 
-    res.render(VIEW + '/registration/index', Object.assign(alloc, {
+    res.render(VIEW + '/registration/index', Object.assign(alloc,
+      serverTab(alloc, req, REG_SORT_COLUMNS, function (r) { return r.orgName }, 'producer-type=' + encodeURIComponent(producerType) + '&'), {
+      // The report follows the sort on screen (registration/export-all).
+      exportSort: serverListLib.parseSort(req.query.sort, REG_SORT_COLUMNS) ? req.query.sort : null,
       producerType: producerType,
       searchTerm: searchTerm,
       searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
@@ -1931,6 +1973,8 @@ function registerCdpMigrationRoutes (router) {
     var rows = withStatusOverrides(scopedRegistrations(producerType), req)
       .filter(function (r) { return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1 })
       .sort(newestFirst('submittedAt', 'orgName'))
+    // A column the reader sorted the list by sorts the file the same way.
+    rows = serverListLib.sortBy(regAllocation.stamp(req, rows), req.query.sort, REG_SORT_COLUMNS, function (r) { return r.orgName })
 
     // The list's own columns, then the contact details a regulator chases a
     // submission on. The file holds every tab at once, so each row carries its
@@ -2356,15 +2400,13 @@ function registerCdpMigrationRoutes (router) {
   // ------------------------------------------
   // What each sortable column of the list sorts by: the values the table's
   // data-sort-value attributes held when the browser did the sorting.
-  var AP_SORT_COLUMNS = {
+  var AP_SORT_COLUMNS = Object.assign({
     organisation: function (r) { return String(r.organisation || '').toLowerCase() },
     organisationId: function (r) { return String(r.submissionId || '') },
     dateSubmitted: function (r) { return r.applicationAt || '' },
     applications: function (r) { return r.typeSortValue },
-    applicationType: function (r) { return r.requestType || '' },
-    status: function (r) { return r.displayStatus || '' },
-    assignedTo: function (r) { return r.allocatedToName ? '1-' + r.allocatedToName : '0' }
-  }
+    type: function (r) { return r.requestType || '' }
+  }, ALLOCATION_SORT_COLUMNS)
 
   // One row per request, not per person. Newest first: regulators find a
   // request by when it arrived, not by type, so the list has no type filter.
@@ -2381,24 +2423,8 @@ function registerCdpMigrationRoutes (router) {
 
     var locals = allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true))
 
-    // Pilot of the defra-internal-frontend package's tabs, sorting and
-    // pagination: each tab is its own page, and the server sorts and pages the
-    // one tab on screen (app/lib/v4/server-list.js).
-    var activeSpec = locals.allocTabs.filter(function (t) { return t.id === locals.activeTab })[0]
-    var list = serverList(activeSpec.tab.data, req.query, {
-      columns: AP_SORT_COLUMNS,
-      nameOf: function (r) { return r.organisation },
-      // The order allocationListLocals gave the tab: work tabs oldest first,
-      // Completed newest first.
-      defaultSort: { column: 'dateSubmitted', direction: activeSpec.id === 'completed' ? 'desc' : 'asc' },
-      baseUrl: '?tab=' + encodeURIComponent(locals.activeTab)
-    })
-
-    res.render(VIEW + '/approved-persons/index', Object.assign(locals, {
-      activeSpec: activeSpec,
-      listRows: list.rows,
-      listSort: list.sort,
-      listPagination: list.pagination,
+    res.render(VIEW + '/approved-persons/index', Object.assign(locals,
+      serverTab(locals, req, AP_SORT_COLUMNS, function (r) { return r.organisation }), {
       transferred: transferred,
       searchTerm: searchTerm,
       searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
@@ -2602,6 +2628,15 @@ function registerCdpMigrationRoutes (router) {
   // ------------------------------------------
   // Packaging data — Pending / Accepted / Rejected
   // ------------------------------------------
+  // What each sortable column of the packaging data list sorts by.
+  var PD_SORT_COLUMNS = Object.assign({
+    organisation: function (r) { return String(r.orgName || '').toLowerCase() },
+    organisationId: function (r) { return String(r.orgId || '') },
+    dateSubmitted: function (r) { return r.submittedAt || '' },
+    period: function (r) { return r.periodSortKey || '' },
+    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' }
+  }, ALLOCATION_SORT_COLUMNS)
+
   router.get([BASE + '/packaging-data', BASE + '/packaging-data/index'], function (req, res) {
     var producerType = pdLane(req.query['producer-type'])
     // Overrides first, so a submission accepted on the details page has already
@@ -2630,7 +2665,11 @@ function registerCdpMigrationRoutes (router) {
       ? { orgName: decidedRow.orgName, action: acceptedRef ? 'accepted' : 'rejected' }
       : null
 
-    res.render(VIEW + '/packaging-data/index', Object.assign(allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submittedAt', 'orgName', true)), {
+    var pdLocals = allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submittedAt', 'orgName', true))
+    res.render(VIEW + '/packaging-data/index', Object.assign(pdLocals,
+      serverTab(pdLocals, req, PD_SORT_COLUMNS, function (r) { return r.orgName }, 'producer-type=' + encodeURIComponent(producerType) + '&'), {
+      // The report follows the sort on screen (packaging-data/export-all).
+      exportSort: serverListLib.parseSort(req.query.sort, PD_SORT_COLUMNS) ? req.query.sort : null,
       decision: decision,
       producerType: producerType,
       pdSubNav: Object.keys(PD_LANES).map(function (lane) { return { value: lane, label: PD_LANES[lane] } }),
@@ -2668,6 +2707,8 @@ function registerCdpMigrationRoutes (router) {
     )
       .filter(function (s) { return PACKAGING_TAB_STATUSES.indexOf(s.packagingStatus) !== -1 })
       .sort(newestFirst('submittedAt', 'orgName'))
+    // A column the reader sorted the list by sorts the file the same way.
+    rows = serverListLib.sortBy(pdAllocation.stamp(req, rows), req.query.sort, PD_SORT_COLUMNS, function (r) { return r.orgName })
 
     // The list's own columns, then the contact details a regulator chases a
     // submission on. Status is a column here and not on screen, because each

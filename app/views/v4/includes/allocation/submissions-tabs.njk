@@ -7,9 +7,12 @@
    through app/lib/allocation-list-view.js. The markup therefore cannot drift
    between workflows, and a new workflow is a config entry, not a new template.
 
-   SNAPSHOT-SAFE: every panel is rendered into the DOM, inactive ones carry
-   govuk-tabs__panel--hidden, so a static capture shows the whole page and
-   JS-off users can still reach every panel.
+   The defra-internal-frontend package's tabs, sorting and pagination
+   (brief 2026-11-23, step 3). Each tab is a link to its own page, so only
+   the active tab's panel is rendered. A column header is a link that
+   reloads the page sorted, and the page links reload it paged: the route
+   does both (sortAndPageTab in app/lib/v4/allocation-list-view.js), and
+   sets tab.sort and tab.pagination.
 
    Expects (set by the calling page, or passed by the route):
      wf                workflow config — idField, idParam, rowLabelField,
@@ -186,6 +189,11 @@
       {% if _b.rows and _b.rows.length > 0 %}
         {{ cells.renderRowsTable(_b, _b.captionText, _multiSelect, o.showSelectAll,
              _selectable, o.detailBasePath, o.currentUserId, o.wf) }}
+        {# The package's pagination reads the page's `pagination`, set by the
+           route for this tab, and shows nothing for one page. #}
+        {% if _b.pagination %}
+          {% include "node_modules/defra-internal-frontend/dist/wrc/components/pagination/template.njk" %}
+        {% endif %}
       {% else %}
         <p class="govuk-body">{{ _b.emptyText }}</p>
       {% endif %}
@@ -211,7 +219,7 @@
    opens and that it carries no selection, so those are folded in here rather
    than duplicated into a second bag that could fall out of step. #}
 {% set _panelOpts = {
-  activeTab: (listTabs[0].id if mineOnly else activeTab),
+  activeTab: ((ownTab or listTabs[0].id) if mineOnly else activeTab),
   detailBasePath: detailBasePath,
   currentUserId: currentUserId,
   wf: wf,
@@ -234,63 +242,38 @@
   assignErrorText: listAssignErrorText
 } %}
 
-{# govuk-frontend's tabs JS reads window.location.hash on init and falls back to
-   the FIRST tab when it is empty — so a page rendered with activeTab="pending"
-   would visually flip back to "Assigned to me". Setting the hash up front makes
-   Chromium scroll to the panel after layout. Instead, wait for the tabs JS to
-   initialise, then synthesise a click on the desired tab: that goes through
-   govuk-tabs' own id-removal trick, so the hash updates without scrolling.
-   The own-work view opens its first tab, so it needs none of this. #}
-{% if not mineOnly %}
-<script>
-  (function () {
-    if (window.location.hash) return
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(function () {
-        var desired = document.querySelector('a.govuk-tabs__tab[href="#{{ activeTab }}"]')
-        if (!desired) return
-        var li = desired.closest('.govuk-tabs__list-item')
-        if (li && li.classList.contains('govuk-tabs__list-item--selected')) return
-        desired.click()
-      }, 0)
-    })
-  })()
-</script>
-{% endif %}
-
 {# Whatever the process puts above its tabs. #}
 {% if aboveTabsInclude %}
   {% include aboveTabsInclude %}
 {% endif %}
 
-<div class="govuk-tabs" data-module="govuk-tabs">
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/tabs-list/macro.njk" import wrcTabsList %}
+
+<div class="govuk-tabs">
 
   <h2 class="govuk-tabs__title">Contents</h2>
 
-  <ul class="govuk-tabs__list">
-    {% for tab in listTabs %}
-      <li class="govuk-tabs__list-item{% if tab.id == _panelOpts.activeTab %} govuk-tabs__list-item--selected{% endif %}">
-        <a class="govuk-tabs__tab" href="#{{ tab.id }}" id="tab-{{ tab.id }}">
-          {{ tab.label }} ({{ tab.count | numComma }})
-        </a>
-      </li>
+  {# Each tab links to its own page, keeping the sub-navigation's value and
+     any search (tabSearchQuery, from the route). The
+     process's own tabs come after the status tabs. Their count is whatever
+     their list is of — a tab of cancellations counts cancellations, not
+     records — so the label has to say the figure its own panel shows. #}
+  {% set _tabQuery = (("?" ~ _panelOpts.subNavParam ~ "=" ~ (subNavValue | urlencode)) if _panelOpts.subNavParam else "?") ~ (tabSearchQuery or "") ~ "&" %}
+  {% set _tabItems = [] %}
+  {% for tab in listTabs %}
+    {% set _ = _tabItems.push({ text: tab.label ~ " (" ~ (tab.count | numComma) ~ ")", href: _tabQuery ~ "tab=" ~ tab.id, current: tab.id == _panelOpts.activeTab }) %}
+  {% endfor %}
+  {% if extraTabs and not mineOnly %}
+    {% for tab in extraTabs %}
+      {% set _ = _tabItems.push({ text: tab.label ~ " (" ~ (tab.count | numComma) ~ ")", href: _tabQuery ~ "tab=" ~ tab.id, current: tab.id == _panelOpts.activeTab }) %}
     {% endfor %}
-    {# The process's own tabs, after the status tabs. Their count is whatever
-       their list is of — a tab of cancellations counts cancellations, not
-       records — so the label has to say the figure its own panel shows. #}
-    {% if extraTabs and not mineOnly %}
-      {% for tab in extraTabs %}
-        <li class="govuk-tabs__list-item{% if _panelOpts.activeTab == tab.id %} govuk-tabs__list-item--selected{% endif %}">
-          <a class="govuk-tabs__tab" href="#{{ tab.id }}" id="tab-{{ tab.id }}">
-            {{ tab.label }} ({{ tab.count | numComma }})
-          </a>
-        </li>
-      {% endfor %}
-    {% endif %}
-  </ul>
+  {% endif %}
+  {{ wrcTabsList({ items: _tabItems }) }}
 
   {% for tab in listTabs %}
-    {{ renderTabPanel(tab, _panelOpts) }}
+    {% if tab.id == _panelOpts.activeTab %}
+      {{ renderTabPanel(tab, _panelOpts) }}
+    {% endif %}
   {% endfor %}
 
   {% if extraTabs and not mineOnly %}

@@ -20,9 +20,9 @@ Nothing here is signed off. Each difference was found by reading the package's t
 | Status tag (`wrcStatusTag`) | In use on certificate detail pages | Smaller by default, and "No data" is plain text |
 | Search (`wrcSearch`) | In use on 4 v4 searches. 2 v4 and 28 v3 left | Text button, GET only, no input attributes |
 | Heading (`wrcHeading`) | In use on 9 v4 templates. 1 v4 and 62 v3 left | Fixed size and width, caption below the H1 |
-| Tabs list (`wrcTabsList`) | Pilot: the v4 approved people list | Tabs are links to separate pages |
-| Sorting column header (`wrcSortingColumnHeader`) | Pilot: the v4 approved people list | Sorting reloads the page |
-| Pagination | Pilot: the v4 approved people list | An include, not a macro, and the server does the paging |
+| Tabs list (`wrcTabsList`) | The four v4 lists: CSoC, registration, packaging data, approved people | Tabs are links to separate pages |
+| Sorting column header (`wrcSortingColumnHeader`) | The four v4 lists | Sorting reloads the page |
+| Pagination | The four v4 lists | An include, not a macro, and the server does the paging |
 | Organisation link (`wrcOrganisationLink`) | Not in use | Builds production URLs |
 | Cookie banner, Google Analytics, CSRF field | Not in use | The prototype has no use for them |
 | Sass-only styles | Header, service header, footer and sub navigation loaded | One rule changes every table |
@@ -139,17 +139,17 @@ The words in every heading and caption are unchanged.
 - The 62 v3 templates with a caption.
 - H1s with no caption.
 
-## Tabs, sorting and pagination: the pilot
+## Tabs, sorting and pagination
 
-These three components change how a list works, not only how it looks. The server now does what the browser did. They are in use on one list as a pilot: the v4 approved people list, at `/v4/approved-persons`. The other v4 lists (CSoC, registration and packaging data) and every v3 list work as before.
+These three components change how a list works, not only how it looks. The server now does what the browser did. They are in use on the four v4 lists: CSoC, registration, packaging data and approved people. They were piloted on the approved people list first. Every v3 list works as before.
 
-What the prototype added to make them work: `app/lib/v4/server-list.js`, which reads the sort and page from the URL, sorts the tab on screen and returns one page of 20 rows. The approved people route calls it.
+What the prototype added to make them work: `app/lib/v4/server-list.js`, which reads the sort and page from the URL, sorts the tab on screen and returns one page of 20 rows. The registration, packaging data and approved people routes call it. The CSoC routes call it through `sortAndPageTab` in `app/lib/v4/allocation-list-view.js`, which sorts on the same values the browser's sortable table used.
 
 ### Tabs list
 
 `wrcTabsList`.
 
-| Difference | Package | Prototype before | What a regulator sees on the pilot list |
+| Difference | Package | Prototype before | What a regulator sees |
 |---|---|---|---|
 | What a tab does | Links to a separate page. The server renders one panel | Every panel was on the page, and the tab switched between them in the browser | The page reloads on a tab click. Back and Forward move between tabs |
 | Ticked rows | Lost when the regulator changes tab | Kept, because one form wrapped every panel | Ticks clear on a tab change. Accepted by the user on 23 November 2026 |
@@ -160,7 +160,7 @@ What the prototype added to make them work: `app/lib/v4/server-list.js`, which r
 
 `wrcSortingColumnHeader`.
 
-| Difference | Package | Prototype before | What a regulator sees on the pilot list |
+| Difference | Package | Prototype before | What a regulator sees |
 |---|---|---|---|
 | How sorting works | A link reloads the page with `&sort=column[direction]`. The server sorts | MoJ's sortable table sorted in the browser | The page reloads on a column click |
 | The header | A blue link with an arrow icon | MoJ's button with its arrows | The column headings are links |
@@ -170,17 +170,25 @@ What the prototype added to make them work: `app/lib/v4/server-list.js`, which r
 | Screen reader text | The icon has none | MoJ's button announces the sort | Only `aria-sort` on the column says how it is sorted |
 | Select all | Can only cover the rows on the page | Covered every page | Select all ticks the 20 rows on screen |
 
+### Where the four lists differ
+
+| List | Difference | What a regulator sees |
+|---|---|---|
+| CSoC, Cancelled tab feature flag on | The Assigned tab holds two tables, Assigned to me and Assigned to others | Each table follows the sort. Neither is paged: every row shows |
+| CSoC, Cancelled tab feature flag on | The Cancelled tab's own table | Still sorted and paged in the browser, 50 a page |
+| CSoC, basic user | "To action" and "Completed" are links to their own pages | Before, both were on one page |
+
 ### Pagination
 
 `pagination/template.njk`.
 
-| Difference | Package | Prototype before | What a regulator sees on the pilot list |
+| Difference | Package | Prototype before | What a regulator sees |
 |---|---|---|---|
 | How it is called | An include that reads a `pagination` variable. There is no macro | The browser paged the rows | No difference |
 | Who does the paging | The server slices the rows | The browser hid rows | The page reloads on a page link |
 | Wording | From `t()` | "Previous", "Next", "Results pages" | No change |
 | After an action | Not covered | The browser kept the page | After an assign or unassign, the list opens on page 1 |
-| Download list (CSV) | Not covered | The download took its row order from the page | Not tested: the approved people list has no download. The other lists would need the server's sort passed to the download |
+| Download list (CSV) | Not covered | The download took its row order from the page | The registration and packaging data reports follow the sort on screen: the report link carries the sort. A report with no sort keeps its own order, newest first. The CSoC report (Excel) keeps its own order. The approved people list has no download |
 
 ## Organisation link
 

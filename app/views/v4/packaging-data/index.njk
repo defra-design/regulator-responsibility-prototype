@@ -185,9 +185,10 @@
          Same placement, styling and wording as the registration list — the
          current service carries an Export on this page and none on
          registration, so option 2 had the two the wrong way round. #}
+      {# The file follows the sort on screen, if the reader sorted the list. #}
       {{ govukButton({
         text: "Download report (CSV)",
-        href: "/" + version + "/packaging-data/export-all?producer-type=" + producerType,
+        href: "/" + version + "/packaging-data/export-all?producer-type=" + producerType + (("&sort=" + (exportSort | urlencode)) if exportSort else ""),
         classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
       }) }}
       {% endif %}

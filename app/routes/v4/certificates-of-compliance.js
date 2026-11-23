@@ -221,6 +221,12 @@ function heldCancelReason (req, cert) {
 // The list's tabs, so ?tab= can only name one that exists. Cancelled only
 // while its feature flag is on.
 var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id })
+// The search, for a list's sort and page links, so it stays on screen.
+function searchQuery (req) {
+  var term = req.query['mvp-coc-search']
+  return term ? '&mvp-coc-search=' + encodeURIComponent(String(term)) : ''
+}
+
 function validTab (tab, cancelledTabOn) {
   if (!cancelledTabOn) return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
   // Assigned to me is merged into the team tab, so its links open that, as
@@ -1826,6 +1832,9 @@ function registerM3AllocationRoutes (router) {
     // Only a tab the list has; remembered so details' back link returns to it.
     var activeTab = validTab(req.query.tab, cancelledTabOn) || 'unassigned'
     req.session.data[SESSION_KEYS.TAB] = activeTab
+    // Each tab is its own page, sorted and paged here.
+    var pagination = listView.sortAndPageTab(listLocals.listTabs, activeTab, req.query,
+      '?producer-type=' + encodeURIComponent(producerType) + searchQuery(req) + '&tab=' + encodeURIComponent(activeTab), WF.rowLabelField)
 
     // First release has no allocation panel. ?view=future shows it, as the
     // future option, until ?view=first-release: the one view every v4
@@ -1834,6 +1843,8 @@ function registerM3AllocationRoutes (router) {
 
     res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: activeTab,
+      pagination: pagination,
+      tabSearchQuery: searchQuery(req),
       // Assigned tab: an error links to the select-all of the table it came from.
       assignErrorAnchor: /^team-(mine|others)$/.test(req.query.tab || '') ? req.query.tab : null,
       futureView: futureView,
@@ -2127,11 +2138,19 @@ function registerM3AllocationRoutes (router) {
       base: BASE
     })
 
+    // "To action" or "Completed", each its own page, sorted and paged here.
+    var ownTab = req.query.tab === 'completed' ? 'completed' : 'to-action'
+    var ownPagination = listView.sortAndPageTab(listLocals.listTabs, ownTab, req.query,
+      '?producer-type=' + encodeURIComponent(producerType) + searchQuery(req) + '&tab=' + ownTab, WF.rowLabelField)
+
     res.render(version + ROUTE_ROOT + '/basic-user/certificates', Object.assign(data, search, listLocals, {
       // Caseworkers no longer allocate their own work — the team lead manages
       // allocation — so the page shows a single "Your tasks" list, not the
       // pending/accepted pool tabs.
       activeTab: 'mine',
+      ownTab: ownTab,
+      pagination: ownPagination,
+      tabSearchQuery: searchQuery(req),
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,

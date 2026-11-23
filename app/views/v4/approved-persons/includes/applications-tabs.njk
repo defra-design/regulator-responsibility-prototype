@@ -14,12 +14,11 @@
    checkbox column and no assign buttons. Each tab is a single
    status, so no status column either.
 
-   PILOT of the defra-internal-frontend package's tabs, sorting and
-   pagination (brief 2026-11-23, step 3). Each tab is a link to its own
-   page, so only the active tab's panel is rendered. A column header is a
-   link that reloads the page sorted, and the page links reload it paged:
-   the route does both (app/lib/v4/server-list.js). The other v4 lists still
-   render every panel and sort in the browser.
+   The defra-internal-frontend package's tabs, sorting and pagination
+   (brief 2026-11-23, step 3). Each tab is a link to its own page, so only
+   the active tab's panel is rendered. A column header is a link that
+   reloads the page sorted, and the page links reload it paged: the route
+   does both (app/lib/v4/server-list.js).
 
    Expects:
      activeTab        'pending' | 'accepted' | 'rejected'
@@ -45,25 +44,11 @@
 
 {% import "v4/includes/allocation-cells.njk" as alloc with context %}
 
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/tabs-list/macro.njk" import wrcTabsList %}
 {% from "node_modules/defra-internal-frontend/dist/wrc/components/sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
 
 <div class="govuk-tabs">
 
-  <h2 class="govuk-tabs__title">Contents</h2>
-
-  {# The tabs come from the one shared definition (allocationWorkflows
-     adminTabs / ownWorkTabs, via allocationListLocals), so their order and
-     copy are the same on every v4 list. #}
-  {% set _tabItems = [] %}
-  {% for t in allocTabs %}
-    {% set _ = _tabItems.push({
-      text: t.label ~ " (" ~ (t.tab.count | numComma) ~ ")",
-      href: "?tab=" ~ t.id,
-      current: activeTab == t.id
-    }) %}
-  {% endfor %}
-  {{ wrcTabsList({ items: _tabItems }) }}
+  {% include "v4/includes/allocation/tabs-list.njk" %}
 
   {% set id = activeSpec.id %}
   {% set kind = activeSpec.kind %}

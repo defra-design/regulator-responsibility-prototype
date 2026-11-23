@@ -1,0 +1,25 @@
+{# ============================================================
+   The allocation tabs as links, one page per tab: the defra-internal-frontend
+   package's tabs list (brief 2026-11-23, step 3).
+
+   The tabs come from the one shared definition (allocationWorkflows
+   adminTabs / ownWorkTabs, via allocationListLocals), so their order and
+   copy are the same on every v4 list.
+
+   Expects: allocTabs, activeTab, and tabQuery from the route (serverTab),
+   what each link carries before the tab: the sub-navigation's value and any
+   search (e.g. "producer-type=large-producer&reg-search=foods&").
+   ============================================================ #}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/tabs-list/macro.njk" import wrcTabsList %}
+
+<h2 class="govuk-tabs__title">Contents</h2>
+
+{% set _tabItems = [] %}
+{% for t in allocTabs %}
+  {% set _ = _tabItems.push({
+    text: t.label ~ " (" ~ (t.tab.count | numComma) ~ ")",
+    href: "?" ~ (tabQuery or "") ~ "tab=" ~ t.id,
+    current: activeTab == t.id
+  }) %}
+{% endfor %}
+{{ wrcTabsList({ items: _tabItems }) }}

@@ -346,4 +346,23 @@ Filled in during the Verify step.
 - Copy check: passes.
 - Snapshot compare: `after-dif-step2d` against `after-dif-step3-pilot`: 5 pages changed, all the approved people list or pages that redirect to it. 27 new pages are the tab and sort links the crawler now follows; 29 pages are no longer reached from the first page of the default tab, because their rows are on another tab or page.
 - The other three v4 lists and all v3 lists are not converted.
+- Commit: `a0aec65a`.
+
+### Step 3, the other v4 lists: registration, packaging data, CSoC (23 Nov 2026)
+
+- **Decision (user, 23 Nov 2026):** convert the other three v4 lists the same way.
+- **What changed:**
+  - `app/routes/v4/cdp-migration.js`: one helper, `serverTab`, sorts and pages the active tab for registration, packaging data and approved people. Each list has its own column map (`REG_SORT_COLUMNS`, `PD_SORT_COLUMNS`, `AP_SORT_COLUMNS`), from the values the table's `data-sort-value` attributes held. The approved people "Application type" sort key is now `type`, shared with the other lists' "Submission type".
+  - The registration and packaging data reports (`export-all`) follow the sort on screen: the "Download report (CSV)" link carries `sort=`, and the route sorts the file with it. With no sort, the file keeps its order, newest first.
+  - `app/lib/v4/server-list.js`: `sortBy` for the reports; numbers compare as numbers ("85" before "100"), as the browser did; column keys can hold a hyphen (`assigned-to`). 1 new unit test.
+  - `app/lib/v4/allocation-list-view.js`: `sortAndPageTab` for the CSoC lists. It sorts on the sort values the column config already declares, so every column the browser could sort is sortable on the server.
+  - `app/routes/v4/certificates-of-compliance.js`: both CSoC routes call it. The basic user's "To action" and "Completed" are now `?tab=to-action` and `?tab=completed`.
+  - Templates: `v4/registration/includes/submissions-tabs.njk`, `v4/packaging-data/includes/submissions-tabs.njk`, `v4/includes/allocation/submissions-tabs.njk` and `_table-cells.njk` (CSoC) render one panel with the package's tabs, sort headers and pagination. New `v4/includes/allocation/tabs-list.njk` holds the tab links for the three cdp-migration lists. MoJ's sortable table, the browser paging, the remembered sort and the tab hash script are gone from all four v4 lists. `application.js` keeps them for v3.
+  - `CLAUDE.md`, `CLAUDE-REFERENCE.md` and the differences document describe the four lists.
+- **Walked in a browser** (registration, packaging data, CSoC admin user, CSoC basic user): the active tab and the default arrow are right (work tabs oldest first, Completed newest first); a column click sorts A to Z; Next opens page 2 with the sort kept; select all ticks the rows on screen; a tab click opens that tab; Assign to me returns to the same tab with the success banner. The CSoC Cancelled tab flag works: the Assigned tab's two tables follow the sort and are not paged; the Cancelled tab still sorts in the browser. A sorted report matches the sort. No console errors.
+- **Search kept (route checker finding):** the tab, sort and page links carry the search term (`reg-search`, or `mvp-coc-search` on CSoC), so a search stays on screen when the reader changes tab, sorts or pages. This applies to the approved people list too.
+- **Limits:** as the pilot, plus: with the Cancelled tab flag on, the Assigned tab's two tables show every row; the CSoC Excel report keeps its own order.
+- `npm test`: passes (270 tests, data and journey checks).
+- Copy check: passes. No wording added, changed or removed.
+- Snapshot compare: `before-v4-lists` against `after-v4-lists`: 27 pages changed, all four v4 lists or the action and detail pages that open a list when they get no reference. 11 pages (CSoC cancelled submissions, linked from hidden tabs before) are no longer reached from the first page of the default tab.
 - Commit:

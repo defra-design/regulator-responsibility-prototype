@@ -81,7 +81,7 @@
 {% from "node_modules/defra-internal-frontend/dist/wrc/components/sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
 
 {# Trailing header cells. `sort`, when given, makes each heading the
-   defra-internal-frontend package's sort link (the approved people pilot);
+   defra-internal-frontend package's sort link, sorted by the route;
    without it the headings are as before. typeLabel, when given, heads a column saying
    whether each row is new or a re-submission (or a change), just before
    Status or Assigned to. noStatus leaves out the status column, for a list
@@ -90,7 +90,7 @@
   {% set _statusLabel = (((allocWf.copy.noun if allocWf and allocWf.copy else "") or "submission") | capitalize) ~ " status" %}
   {% set _assignedLabel = "Actioned by" if kind == 'completed' else "Assigned to" %}
   {% if sort %}
-    {% if typeLabel %}{{ wrcSortingColumnHeader({ columnName: "applicationType", columnLabel: typeLabel, sort: sort }) }}{% endif %}
+    {% if typeLabel %}{{ wrcSortingColumnHeader({ columnName: "type", columnLabel: typeLabel, sort: sort }) }}{% endif %}
     {% if not noStatus %}{{ wrcSortingColumnHeader({ columnName: "status", columnLabel: _statusLabel, sort: sort }) }}{% endif %}
     {% if kind not in ['unassigned', 'mine', 'own'] %}{{ wrcSortingColumnHeader({ columnName: "assignedTo", columnLabel: _assignedLabel, sort: sort }) }}{% endif %}
   {% else %}

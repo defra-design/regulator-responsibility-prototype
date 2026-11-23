@@ -40,6 +40,8 @@
 // Exports: columnsForTab, buildTabs
 // ============================================
 
+var serverListLib = require('./server-list')
+
 // Filters a sort value can carry. Kept to the two the tables actually use —
 // anything else belongs in the route that built the row.
 var SORT_FILTERS = {
@@ -231,4 +233,54 @@ function buildListLocals (wf, data, opts) {
   return locals
 }
 
-module.exports = { columnsForTab, buildTabs, stampRows, resolveSortValue, buildListLocals }
+// The defra-internal-frontend package's sorting and pagination (brief
+// 2026-11-23, step 3): the active tab sorted by the column the reader chose,
+// from the same sort values the browser's sortable table used, and cut to one
+// page. A tab of several tables (tab.sections) sorts each one and pages none.
+// Sets tab.sort and tab.pagination for the template, and returns the
+// pagination: the package's pagination template reads it as a page-level
+// `pagination`, which a {% set %} inside a macro cannot provide.
+//
+//   tabs       listTabs, from buildListLocals
+//   activeTab  the tab on screen
+//   query      req.query
+//   baseUrl    the list's URL with its tab, containing a "?"
+//   nameField  the row field ties are broken by, A to Z
+function sortAndPageTab (tabs, activeTab, query, baseUrl, nameField) {
+  var tab = (tabs || []).filter(function (t) { return t.id === activeTab })[0]
+  if (!tab) return
+  var nameOf = function (row) { return row[nameField || 'orgName'] }
+  var defaultSort = { column: tab.sortColumn, direction: tab.sortDir === 'descending' ? 'desc' : 'asc' }
+
+  if (tab.sections) {
+    tab.sections.forEach(function (sec) {
+      var columns = sortableColumns(sec.columns, tab.id)
+      sec.rows = serverListLib.sortBy(sec.rows, query.sort, columns, nameOf)
+      sec.sort = Object.assign({}, serverListLib.parseSort(query.sort, columns) || defaultSort, { baseUrl: baseUrl })
+    })
+    return
+  }
+
+  var list = serverListLib.serverList(tab.rows, query, {
+    columns: sortableColumns(tab.columns, tab.id),
+    nameOf: nameOf,
+    defaultSort: defaultSort,
+    baseUrl: baseUrl
+  })
+  tab.rows = list.rows
+  tab.sort = list.sort
+  tab.pagination = list.pagination
+  return list.pagination
+}
+
+// { key: row => sort value } for each column a reader can sort on this tab.
+function sortableColumns (columns, tabId) {
+  var out = {}
+  ;(columns || []).forEach(function (col) {
+    if (!col.ariaSort || (col.noSortTabs && col.noSortTabs.indexOf(tabId) !== -1)) return
+    out[col.key] = function (row) { return resolveSortValue(row, col, true) }
+  })
+  return out
+}
+
+module.exports = { columnsForTab, buildTabs, stampRows, resolveSortValue, buildListLocals, sortAndPageTab }

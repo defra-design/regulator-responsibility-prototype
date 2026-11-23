@@ -1,5 +1,5 @@
-// Server-side sorting and paging for a v4 list tab (the approved people pilot).
-const { serverList, parseSort } = require('../../app/lib/v4/server-list')
+// Server-side sorting and paging for a v4 list tab.
+const { serverList, sortBy, parseSort } = require('../../app/lib/v4/server-list')
 
 const columns = { organisation: r => r.organisation.toLowerCase(), dateSubmitted: r => r.at }
 const opts = { columns, nameOf: r => r.organisation, defaultSort: { column: 'dateSubmitted', direction: 'asc' }, baseUrl: '/list?tab=team' }
@@ -46,4 +46,10 @@ test('an empty tab has one page and no rows', () => {
   const list = serverList([], {}, opts)
   expect(list.rows).toEqual([])
   expect(list.pagination.totalPages).toBe(1)
+})
+
+test('a report follows the sort on screen, and keeps its own order without one', () => {
+  const all = rows(3)
+  expect(sortBy(all, 'organisation[desc]', columns, r => r.organisation).map(r => r.organisation)).toEqual(['Org 02', 'Org 01', 'Org 00'])
+  expect(sortBy(all, 'nonsense[asc]', columns, r => r.organisation)).toBe(all)
 })
