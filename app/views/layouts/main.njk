@@ -5,8 +5,10 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
-{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
-{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
+{# The Defra chrome comes from the defra-internal-frontend package. #}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/header/macro.njk" import wrcHeader %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/service-header/macro.njk" import wrcServiceHeader %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/footer/macro.njk" import wrcFooter %}
 
 {# Defra favicon, from https://digital.defra.gov.uk/design/branding. #}
 {% block headIcons %}
@@ -34,9 +36,8 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      through lib/docs-chrome.js. Defined once, so the two cannot drift. #}
   {% include "includes/defra-chrome/docs-header.njk" %}
 {% elif brand == "defra-internal" %}
-  {# The Defra bar, then govuk-frontend's service navigation as its sibling —
-     the same way the GOV.UK header and service navigation combine on a page.
-     See defra-internal/README.md.
+  {# The Defra bar, then the service header as its sibling, both from the
+     defra-internal-frontend package.
 
      `currentUser` comes from rbac.js attachCurrentUser and is only set once a
      team and role are chosen, so the defaults cover every other page. Its
@@ -45,44 +46,23 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
      This ignores `showChangeRole` / `showManageAccount`: the Defra navigation
      is fixed, and Manage account lives in the chrome rather than on the page.
      Thread those flags through if a branded page ever needs them. #}
-  {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-  {# The bar names two organisations: the department that owns the service, and
-     the regulator the signed-in person works for. Which regulator you are in
-     changes what every page below means, so it is read before anything else. #}
-  {{ defraHeader({
-    organisation: currentUser.organisation | default("Environment Agency")
-  }) }}
+  {# The signed-in person and the way out sit in the bar. `accountNavigation`
+     is built upstream in lib/navigation.js and put on res.locals. An item with
+     no `href` renders as plain text, which is how the person's name is shown. #}
+  {{ wrcHeader({ navigation: accountNavigation }) }}
 
-  {# The account menu goes in the `end` slot rather than the navigation list:
-     the signed-in person is not a place to go, and the list sits inside the nav
-     landmark. The slot renders beside `__container` in the component's width
-     container, which the Defra styles make a flex row so the two sit at
-     opposite ends.
+  {# The regulator the signed-in person works for sits at the end of the
+     navigation band, in the markup the package's styles expect. #}
+  {% set regulatorContext %}<div class="defra-internal-service-navigation__context">{{ currentUser.organisation | default("Environment Agency") }}</div>{% endset %}
 
-     `accountNavigation` is built upstream in lib/navigation.js and put on
-     res.locals — the way the real service builds it in its Nunjucks context
-     rather than in a template. It shares the { text, href, current } item shape
-     with `navigation` below, so a service builds a second list rather than
-     learning a second shape. An item with no `href` renders as plain text,
-     which is how the person's name is shown. #}
-  {% set accountMenu %}
-    {% if accountNavigation.length %}
-      <ul class="defra-internal-service-navigation__account">
-        {% for item in accountNavigation %}
-          {%- set itemContent %}{% if item.visuallyHiddenText %}<span class="govuk-visually-hidden">{{ item.visuallyHiddenText }}</span>{% endif %}{{ item.text }}{% endset -%}
-          <li>{% if item.href %}<a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ itemContent | safe }}</a>{% else %}{{ itemContent | safe }}{% endif %}</li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-  {% endset %}
-
-  {{ govukServiceNavigation({
+  {{ wrcServiceHeader({
     serviceName: serviceName | default("pEPR: Regulators' Service"),
     serviceUrl: "/",
     navigationId: "service-navigation",
     navigation: navigation,
-    slots: { end: accountMenu }
+    regulatorContext: regulatorContext,
+    languageSwitcher: { en: "#", cy: "#" }
   }) }}
 {% else %}
   {% from "govuk/components/header/macro.njk" import govukHeader %}
@@ -129,7 +109,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
   {% if brand == "defra-internal-docs" %}
     {% include "includes/defra-chrome/docs-footer.njk" %}
   {% elif brand == "defra-internal" %}
-    {{ defraFooter({
+    {{ wrcFooter({
       getHelp: {
         email: "eprcustomerservice@defra.gov.uk",
         telephone: "0300 060 0002",

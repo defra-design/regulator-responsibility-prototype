@@ -1,5 +1,17 @@
 # defra-internal
 
+> **Changed 23 November 2026.** The header, service header and footer now come
+> from the `defra-internal-frontend` package
+> (`node_modules/defra-internal-frontend/dist/wrc/components/`), the design
+> system the front-end developer built for production from these components.
+> The local `header/` and `footer/` macros in this folder are deleted. "What's
+> here" and "Calling the components" below are up to date. The other sections
+> describe the design thinking behind the earlier local version and have not
+> been rewritten: where they name `defraHeader`, `defraFooter`, the
+> `organisation` param or an account menu in the navigation's `end` slot, the
+> package now does that job. Brief:
+> `briefs/2026-11-23-use-defra-internal-frontend-components.md`.
+
 A small Defra-branded design system for **internal regulator services**. Two
 Nunjucks macros and one SCSS partial, on top of GOV.UK Frontend.
 
@@ -25,105 +37,40 @@ component rendered live, with its Nunjucks, params and SCSS. Previews come from
 
 ## What's here
 
-Two components, laid out like GOV.UK Frontend's own — a `macro.njk` that takes
-params and a `template.njk` that renders them:
+Nothing local is left but the typeface and this note. The components are the
+package's:
 
 | File | Purpose |
 | --- | --- |
-| `header/macro.njk` + `header/template.njk` | `defraHeader(params)` |
-| `footer/macro.njk` + `footer/template.njk` | `defraFooter(params)` |
-| `app/assets/sass/_defra-internal.scss` | All styles (imported in `application.scss`). |
-
-The service navigation under the header is **not** here. It is govuk-frontend's,
-restyled by `.defra-internal`. See below.
-
-### The header is a pair
-
-The header is the Defra top bar only: the lock-up and, opposite it, the
-organisation the signed-in person works for. Two organisations, and the pair is
-the point — the department that owns the service, and the regulator using it.
-The service name, its links, the signed-in person and Sign out are
-**govuk-frontend's own `govukServiceNavigation`**, used as it ships and rendered
-as a sibling. That is how the GOV.UK header and service navigation pair up.
-
-The green band carries **two lists, one at each end, and they are not
-interchangeable**:
-
-| Variable | What it is | Where it goes |
-| --- | --- | --- |
-| `navigation` | Places to go | `govukServiceNavigation`'s own list, at the left of the band |
-| `accountNavigation` | Who you are | `govukServiceNavigation`'s `end` slot, at the right of the band |
-
-Both use govuk-frontend's `{ text, href, current }` item shape, so a service
-builds a second list rather than learning a second param. The distinction lives
-in the variable names at the call site, where both are visible at once.
-
-Neither goes to `defraHeader`. That component takes the regulator as a plain
-string, not a list: it says where you are, and that is not somewhere to go.
-
-Neither list is written in a template. They are built upstream in
-`app/lib/navigation.js` and put on `res.locals`, mirroring how the real service
-builds them in its Nunjucks context (`build-navigation.js` → `context.js` →
-`page.njk`). That file is the worked example.
-
-`navigation` is currently **empty** for the service, so the band shows the
-service name and the account menu and nothing between them. It carried Search
-and Manage account: Search was a `"#"` placeholder for a search nobody has
-designed, and Manage account is a task the regulator does, so it sits on the
-index pages with the other tasks rather than in the chrome. `buildNavigation`
-is kept rather than replaced by an empty array — whichever link is designed
-first is one entry back in, and every branded page picks it up.
-
-`.defra-internal` on `<body>` only restyles the navigation. The GDS grey band
-becomes a light tint of the brand green, the links become green, and hover
-darkens the green. Everything else is govuk-frontend's, untouched: no underline
-until hover, the thick hover underline, the yellow focus state, the current-page
-marker and the mobile Menu button. A codebase that already has the service
-navigation already has this.
-
-The green keyline always closes the bar, so the header and the navigation each
-work alone or together with no rule that has to know about the other.
-
-The header's own links are GDS links: `govuk-link-common`,
-`govuk-link-style-no-visited-state` and `govuk-link-style-no-underline`. The
-lock-up takes `govuk-link-style-text`, the Design System mixin for links that
-must not look like links. `$govuk-font-family` already
-points at the Defra typeface in `application.scss`, so those mixins carry Defra
-typography.
+| `node_modules/defra-internal-frontend/dist/wrc/components/header/` | `wrcHeader(params)`: the Defra bar and the account menu |
+| `node_modules/defra-internal-frontend/dist/wrc/components/service-header/` | `wrcServiceHeader(params)`: govuk-frontend's service navigation, the regulator at its end, and the language bar |
+| `node_modules/defra-internal-frontend/dist/wrc/components/footer/` | `wrcFooter(params)` |
+| `app/assets/sass/application.scss` | Imports the three components' styles from the package |
+| `_govuk-frontend.scss`, `_variables.scss` (project root) | Let the package's Sass compile in the Prototype Kit, and give it the brand colours |
+| `app/assets/sass/_defra-internal.scss` | The typeface, and the green links for a service navigation called outside the package's service header |
+| `app/lib/defra-internal-frontend.js` | `t()` and `localeUrl()`, which the package's templates call for their wording |
 
 ### Calling the components
 
 ```nunjucks
-{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
-{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/header/macro.njk" import wrcHeader %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/service-header/macro.njk" import wrcServiceHeader %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/footer/macro.njk" import wrcFooter %}
 
-{{ defraHeader({
-  organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
-  homepageUrl: "/",
-  organisation: "Environment Agency"
-}) }}
+{{ wrcHeader({ navigation: accountNavigation }) }}
 
-{# The signed-in person and Sign out go in the `end` slot rather than the
-   navigation list: neither is a place to go, and the list sits inside the nav
-   landmark. #}
-{% set accountMenu %}
-  <ul class="defra-internal-service-navigation__account">
-    {% for item in accountNavigation %}
-      <li>{% if item.href %}<a href="{{ item.href }}">{{ item.text }}</a>{% else %}{{ item.text }}{% endif %}</li>
-    {% endfor %}
-  </ul>
-{% endset %}
+{% set regulatorContext %}<div class="defra-internal-service-navigation__context">Environment Agency</div>{% endset %}
 
-{{ govukServiceNavigation({
+{{ wrcServiceHeader({
   serviceName: "pEPR: Regulators' Service",
   serviceUrl: "/v3/regulator-index",
   navigationId: "service-navigation",
   navigation: navigation,
-  slots: { end: accountMenu }
+  regulatorContext: regulatorContext,
+  languageSwitcher: { en: "#", cy: "#" }
 }) }}
 
-{{ defraFooter({
+{{ wrcFooter({
   getHelp: { email: "eprcustomerservice@defra.gov.uk", telephone: "0300 060 0002", hours: "Monday to Friday, 8am to 6pm" },
   links: [{ href: "#", text: "Cookies" }],
   licence: true,
@@ -131,9 +78,11 @@ typography.
 }) }}
 ```
 
+The live call is in `app/views/layouts/main.njk`.
+
 Every param is optional:
 
-- omit `organisation` to hide the regulator in the bar
+- omit `navigation` to hide the account menu in the bar
 - omit `getHelp` to hide the contact block
 - set `licence: false` to drop the Open Government Licence line
 - set `copyright: false` to drop the Crown copyright line

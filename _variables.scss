@@ -1,7 +1,8 @@
 // The colour variables the defra-internal-frontend package's header, footer and
 // service header expect from `@use "variables"`. The package does not ship
 // them. At the project root because that is the Kit's only Sass load path.
-// shortcut: same values and formulas as app/assets/sass/_defra-internal.scss:26-58, remove that copy when step 1 moves the chrome to the package
+// govuk-tint() and govuk-shade() were removed in GOV.UK Frontend 6, so the mix
+// and the rounding are done here.
 @use "sass:color";
 @use "sass:math";
 @use "govuk-frontend" as *;

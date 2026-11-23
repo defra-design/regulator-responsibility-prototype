@@ -13,24 +13,28 @@
   moment one was missed. They now carry none, and get this.
 
   `navigation` is built by docsNavigationMiddleware in lib/navigation.js. There
-  is no regulator in the bar — passing no `organisation` to defraHeader renders
-  none — because these pages describe the work rather than doing it, and no
-  account menu in the navigation's end slot, because nobody is signed in to
-  documentation.
+  is no regulator in the band, because these pages describe the work rather
+  than doing it, and no account menu in the bar — passing no `navigation` to
+  wrcHeader renders none — because nobody is signed in to documentation.
 #}
-{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/header/macro.njk" import wrcHeader %}
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-{{ defraHeader({ homepageUrl: "/" }) }}
+{{ wrcHeader({}) }}
 
 {# The homepage names itself the prototype; the notes library and the change log
    are not prototypes, so they keep the plain capability name. The index route
    sets chromeServiceName.
 
    brandingMiddleware sets it on every request, so it is always defined here. #}
+{# The package's wrapper class carries its navigation styles. The service
+   navigation is called directly, not through wrcServiceHeader, because that
+   always adds a language bar, and the documentation has one language. #}
+<div class="defra-internal-service-header">
 {{ govukServiceNavigation({
   serviceName: chromeServiceName,
   serviceUrl: "/",
   navigationId: "service-navigation",
   navigation: navigation
 }) }}
+</div>

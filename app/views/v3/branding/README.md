@@ -28,8 +28,8 @@ Both are linked from the "Branding and design system exploration" card on the ho
 ## Supporting code
 
 - `.v3-header-signout` style lives in the shared `app/assets/sass/_v3.scss`.
-- The Defra header/footer markup lives in `app/views/macros/defra-internal/` and
-  its styles in `app/assets/sass/_defra-internal.scss`. See
+- The Defra header, service header and footer come from the
+  `defra-internal-frontend` package. See
   `app/views/macros/defra-internal/README.md`.
 - Component previews live in `examples/`: `header`, `service-navigation`,
   `header-with-navigation`, `footer` and `typeface`. The implementation doc at

@@ -7,7 +7,7 @@
    Embedded by: /docs/design-patterns/requirements/defra-internal-components-build-guide
    ============================================================ #}
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
-{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/footer/macro.njk" import wrcFooter %}
 
 {% block pageTitle %}Defra footer – component example – GOV.UK{% endblock %}
 
@@ -19,7 +19,7 @@
 {% block beforeContent %}{% endblock %}
 
 {% block footer %}
-  {{ defraFooter({
+  {{ wrcFooter({
     getHelp: {
       email: "eprcustomerservice@defra.gov.uk",
       telephone: "0300 060 0002",

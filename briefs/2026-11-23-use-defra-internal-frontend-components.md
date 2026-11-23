@@ -170,12 +170,24 @@ No wording is meant to change. The rows below are the values the local `t()` ret
 | Every page with the service header | Language bar, `languageSwitcher.english` | English | Existing: `app/views/v4/includes/language-selector.njk:2` and `app/views/v3/includes/language-selector.njk:2` |
 | Every page with the service header | Language bar, `languageSwitcher.welsh` | Cymraeg | Existing: `app/views/v4/includes/language-selector.njk:2` and `app/views/v3/includes/language-selector.njk:2` |
 | Every page with the service header | Language bar `aria-label`, `languageSwitcher.label` | [Label] | Placeholder: no wording exists in the prototype. Stays a placeholder for now (user, 23 Nov 2026) |
+| `v3/branding/examples/header.njk`, `header-with-navigation.njk` | Account menu item, name | Syed Raza | Existing: `app/views/v3/branding/examples/header-with-navigation.njk` before step 1 (commit `a49dfa09`, line 41). Moved from the navigation's end slot to the package header's `navigation` |
+| `v3/branding/examples/header.njk`, `header-with-navigation.njk` | Account menu item, visually hidden prefix | Signed in as | Existing: same line. Moved with the name |
+| `layouts/main.njk`, `v3/branding/examples/header-with-navigation.njk`, `service-navigation.njk` | Regulator at the end of the navigation band | Environment Agency | Existing: `app/views/layouts/main.njk` before step 1 (commit `a49dfa09`, line 54). Moved from the header's `organisation` param |
 
 **Wording to remove**
 
+Step 1 removes no wording from any page. The rows below are wording that leaves a local file because the package's own template now shows the same words.
+
 | Page | Wording (exact) |
 |---|---|
-| v3 and v4 pages that include `language-selector.njk` | The `\|` separator between English and Cymraeg (`app/views/v4/includes/language-selector.njk:2`), if the package language bar replaces this include. To confirm in step 1. |
+| `app/views/macros/defra-internal/footer/template.njk` (deleted) | Get help |
+| `app/views/macros/defra-internal/footer/template.njk` (deleted) | Email: |
+| `app/views/macros/defra-internal/footer/template.njk` (deleted) | Telephone: |
+| `app/views/macros/defra-internal/footer/template.njk` (deleted) | Support links |
+| `app/views/macros/defra-internal/footer/template.njk` (deleted) | All content is available under the |
+| `app/views/macros/defra-internal/footer/template.njk` (deleted) | Open Government Licence v3.0 , except where otherwise stated |
+| `app/views/v3/branding/examples/header-with-navigation.njk`, `service-navigation.njk` | Signed in as Syed Raza |
+| v3 and v4 pages that include `language-selector.njk` | The `\|` separator between English and Cymraeg (`app/views/v4/includes/language-selector.njk:2`), removed in step 1: the package's language bar draws its own separator. |
 
 **Content designer check:** Every row matches its cited file and line, character for character. The content designer's consistency findings (23 Nov 2026), for the user to decide:
 1. Pagination Previous and Next: v3 lists that use `govukPagination` read "Previous page" and "Next page", with " page" visually hidden (`app/views/v3/caseworking/dashboard/includes/sub-nav-table.njk:133-134`). The table above has "Previous" and "Next". **Decided (user, 23 Nov 2026):** use "Previous" and "Next".
@@ -233,5 +245,29 @@ Filled in during the Verify step.
   - S22: passes. The stylesheet compiles in the running prototype and the page has no console or network errors.
   - S23: settled. The package's global `tbody th` rule makes table row headers normal weight. **Decided (user, 23 Nov 2026):** override it with the weight the prototype uses today. The override is in `app/assets/sass/defra-internal-frontend.scss`, and row headers on the test page are bold again.
 - Not covered in step 0: `wrcCookieBanner`, `wrcGoogleAnalytics` and `wrcCsrfField`, which the prototype does not use. The cookie banner imports a template by a search path the Kit does not have.
-- Whether a macro imported once in `layouts/main.njk` reaches every page is not proven yet. Step 1 tests it.
+- Commits: `fd53ca93`, `a49dfa09` (row header override).
+
+### Step 1, chrome (23 Nov 2026)
+
+- **What changed:**
+  - `layouts/main.njk` calls `wrcHeader`, `wrcServiceHeader` and `wrcFooter`. The account menu (name and Sign out) is now in the top bar. The regulator's organisation is at the end of the navigation band. The package's language bar replaces the `language-selector.njk` include in v3 and v4.
+  - The four v3 error pages, the docs header and footer, and the four branding examples call the package macros.
+  - The local `header/` and `footer/` macros and the v3 and v4 `language-selector.njk` are deleted.
+  - The package's header, service header and footer Sass is imported in `application.scss`, so the static docs get it too. The separate stylesheet from step 0 is gone. The row header override returns in step 2, with the package's table styles.
+- **Differences from the plan, for the user to check:**
+  - Docs pages (homepage, Notes and thinking, change log, static docs) call `govukServiceNavigation` inside the package's wrapper class, not `wrcServiceHeader`. `wrcServiceHeader` always shows the language bar, and the docs have no language bar today.
+  - One local Sass rule stays in `_defra-internal.scss`: the green links for a service navigation called outside the package's service header. Producer view version 2 uses it. Without it, its links turned blue.
+  - `/v3/branding/regulator-index-gds` uses the v3 `before-content.njk` with GOV.UK chrome, so it lost its language selector and has no language bar.
+  - Sign out in the top bar is blue. It was green in the navigation band. This is the package's style.
+  - The crest in the lock-up differs by a few pixels. This is the package's rendering.
+- `npm test`: passes.
+- Copy check: passes. No wording on any page changed; the Content section lists the wording that moved between files.
+- Snapshot compare: `before-defra-internal-frontend` against `after-defra-internal-frontend-step1`: 1155 pages, 1 changed. That page is `/v4/historical-submissions`, which showed an error before and after; only its stack trace text differs. The snapshot covers `<main>` only, so the chrome was checked with screenshots.
+- Screenshots, before and after, top and bottom of 18 pages: no page errors. Footers are pixel-identical on every page. Docs, homepage and error page headers differ only in the crest. v1 is unchanged. Producer view version 2 is unchanged.
+- Scenarios walked:
+  - S17: passes. The organisation shows at the end of the navigation band on v3 and v4.
+  - S18: passes for v3 and v4, which show the language bar with "English" and "Cymraeg". Docs show no language bar.
+  - S25: passes. Docs keep the docs variant, v0 to v2 stay on GOV.UK chrome, and a static doc renders with the chrome. `regulator-index-gds` stays unbranded but loses its language selector (see above).
+- A macro imported once in `layouts/main.njk` reaches the layout's own blocks. Whether it reaches a child page's blocks is still not proven; step 2 tests it.
+- Stale after this step: `/docs/design-patterns/requirements/defra-internal-components-build-guide` still describes the local macros.
 - Commit:

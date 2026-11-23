@@ -13,7 +13,7 @@
    Embedded by: /docs/design-patterns/requirements/defra-internal-components-build-guide
    ============================================================ #}
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
-{% from "macros/defra-internal/header/macro.njk" import defraHeader %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/header/macro.njk" import wrcHeader %}
 
 {% block pageTitle %}Defra header – component example – GOV.UK{% endblock %}
 
@@ -25,10 +25,12 @@
 {% block beforeContent %}{% endblock %}
 
 {% block header %}
-  {{ defraHeader({
+  {{ wrcHeader({
     organisationName: "Department for Environment,<br>Food &amp; Rural Affairs",
-    homepageUrl: "/",
-    organisation: "Environment Agency"
+    navigation: [
+      { text: "Syed Raza", visuallyHiddenText: "Signed in as " },
+      { text: "Sign out", href: "#" }
+    ]
   }) }}
 {% endblock %}
 

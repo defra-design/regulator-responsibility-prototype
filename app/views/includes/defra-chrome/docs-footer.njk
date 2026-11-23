@@ -8,9 +8,9 @@
   service, not to a prototype's own scaffolding. What is left is the one thing
   that is useful from any page of the shell.
 #}
-{% from "macros/defra-internal/footer/macro.njk" import defraFooter %}
+{% from "node_modules/defra-internal-frontend/dist/wrc/components/footer/macro.njk" import wrcFooter %}
 
-{{ defraFooter({
+{{ wrcFooter({
   links: [
     { href: "/manage-prototype/clear-data", text: "Clear session data" }
   ]
