@@ -1,0 +1,20 @@
+{
+  "slug": "v4-not-submitted-not-shown",
+  "title": "Stop showing Not submitted in v4",
+  "type": "change",
+  "categories": ["logic"],
+  "date": "2026-11-23",
+  "why": "With case management, a case exists only when something is submitted. So v4 does not show Not submitted.\n\n**What changed**\n\n- Not submitted is not visible in the v4 pages: lists, search and details.\n- After a cancellation, only the Cancelled submission shows. A new case appears when the producer submits again.\n- For certificates and statements of compliance, Not submitted is available in Download report (Excel).\n\n**What did not change**\n\n- The Previous years table keeps Not submitted for a past year. It shows the producer was not compliant.\n- v3 does not change.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "pages": [
+    { "label": "Basic user — certificates and statements of compliance, compliance schemes", "url": "/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme" },
+    { "label": "Admin user — search for a cancelled producer", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&mvp-coc-search=canon" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Basic user list, compliance schemes",
+      "before": "changes/v4-not-submitted-not-shown/before--basic-user-list-compliance-schemes.png",
+      "after": "changes/v4-not-submitted-not-shown/after--basic-user-list-compliance-schemes.png"
+    }
+  ]
+}

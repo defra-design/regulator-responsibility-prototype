@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T17:18:05.203Z",
+  "generatedAt": "2026-11-23T09:23:59.869Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5148,6 +5148,23 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "feat(v4): v4 hides Not submitted",
+        "body": "In v4 a case exists only once something is submitted. Not-submitted\ncertificates are no longer seeded, allocated, opened or shown after a\ncancellation. The code stays behind SHOW_NOT_SUBMITTED so it can come\nback on client feedback. The previous years table and the Excel export\nkeep their Not submitted rows. v3 is unchanged.\n\nBrief: briefs/2026-11-20-v4-no-not-submitted.md",
+        "date": "2026-11-20",
+        "isoDate": "2026-11-20T17:21:11Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "fddbadf8529d0de296a7b648c878101250114c2f",
+            "shortSha": "fddbadf",
+            "subject": "feat(v4): v4 hides Not submitted",
+            "isoDate": "2026-11-20T17:21:11Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fddbadf8529d0de296a7b648c878101250114c2f"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "fix(v4): CSoC search leaves out Not submitted",
         "body": "Case management only holds what a producer has submitted, so a search\nresult is always a submission. The Not submitted row a cancellation\nleaves behind no longer shows.",
         "date": "2026-11-20",
@@ -5636,23 +5653,6 @@
             "subject": "feat(v4): previous submissions sit in a details, closed by default",
             "isoDate": "2026-11-13T16:13:34Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b358351522789f76c850a0da147e4bb6bb7c0e6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): Submission history behind a feature flag, off by default",
-        "body": "The Submission history timeline (events and case notes) on registration,\npackaging data and certificate details now shows only with the flag on:\n\"Submission history\" in the home page's feature flags, or\n?a21-submission-history=on. Certificates keep showActivity, so switching the\nflag off does not bring back the Current year section.\n\nCopy-from-user: asked in chat, 13 Nov 2026, to \"add submission history as a feature flag\" (checkbox label \"Submission history\", the section's existing heading)",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T16:03:45Z",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "1506f7e525e1809dbce62e62f5da0b23f9f402da",
-            "shortSha": "1506f7e",
-            "subject": "feat(v4): Submission history behind a feature flag, off by default",
-            "isoDate": "2026-11-13T16:03:45Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1506f7e525e1809dbce62e62f5da0b23f9f402da"
           }
         ]
       }
