@@ -14,7 +14,7 @@ area: docs — design patterns (app/docs/design-patterns/patterns/)
 
 - **Problem and trigger:** The design patterns library has no page for how a regulator makes a decision on a submission. Trigger: the user asked for one on 20 November 2026, with a screenshot of the Batteries EPR beta prototype decision page as the reference. **To confirm:** what prompted it now, and what the page is for (record what we do, propose the Batteries layout, or compare the two).
 - **Who:** Readers of the pattern library — designers and developers on the regulator work. **Assumption.** The pattern itself is for the regulator who decides on a submission (admin user and basic user).
-- **User needs:** **To confirm.** Candidates that mention decisions in the user needs log: CWM-05, CWM-24, CWM-25, CWM-26, INV-06.
+- **User needs:** **To confirm.** Candidates that mention decisions in the user needs log: CWM-05, CWM-24, CWM-25, CWM-26, INV-05.
 - **Evidence:**
   - Reference screenshot, Batteries EPR beta prototypes version 4, "July to September 2026 decision", captured 20 November 2026 (`~/Downloads/July-to-September-2026-decision-ERP-UK-Ltd-version-4-Batteries-EPR-beta-prototypes-11-20-2026_04_57_PM.png`).
   - This prototype's decision pages today, one page per action: `app/views/v4/packaging-data/{accept,query,reject}-submission.njk`, `app/views/v4/registration/{grant,query,refuse,cancel}-registration.njk`, `app/views/v3/certificates-of-compliance/main/{accept,cancel}-certificate.njk`.

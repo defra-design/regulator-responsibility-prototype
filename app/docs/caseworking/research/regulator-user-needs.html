@@ -8,7 +8,7 @@
   <title>Regulator user needs: central log</title>
   <meta name="description" content="The central log of every regulator user need, grouped by activity with a stable ID and whether the prototype meets it.">
   <meta name="artifact-type" content="research">
-  <meta name="artifact-date" content="2026-10-12">
+  <meta name="artifact-date" content="2026-11-24">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -93,12 +93,12 @@
 
               <p class="govuk-body">
                 Needs are grouped by <strong>activity</strong> &mdash; what a regulator is doing at the time, rather than which
-                part of the service they are in. 6 activities, 49 needs. Casework management is
+                part of the service they are in. 9 activities, 68 needs. Casework management is
                 further split into 7 sub-activities.
               </p>
 
               <p class="govuk-body">
-                Source: <strong>User needs log_RPD Regulators, sheet "(NEW) User needs by activity", gathered by Fia</strong>, imported 2026-10-12.
+                Source: <strong>User needs log_RPD Regulators, sheet "(NEW) User needs by activity", gathered by Fia</strong>, imported 2026-11-24.
                 Needs are shown exactly as written in the log, including its own spelling and punctuation.
                 Downloads: <a class="govuk-link" href="/public/user-needs/regulator-user-needs.csv">regulator-user-needs.csv</a> (this table),
                 the <a class="govuk-link" href="/public/user-needs/user-needs-log-rpd-regulators-new-user-needs-by-activity.csv">source sheet as exported</a>
@@ -120,7 +120,7 @@
                 The IDs from August 2026 (<strong>MA-1</strong>, <strong>CM-2.4</strong>) and from the retired register before that
                 (<strong>CC2</strong>, <strong>ALLOC-09</strong>) are no longer in use. Pages, change records and docs written before
                 then still cite them. Use the <strong>In prototype</strong> column to find the row for an old ID.
-                38 of the 49 needs carry an August 2026 ID.
+                38 of the 68 needs carry an August 2026 ID.
               </p>
 
               <h2 class="govuk-heading-m" id="coverage">Prototype coverage</h2>
@@ -131,17 +131,17 @@
                 <li><strong class="govuk-tag govuk-tag--green">In prototype</strong> &nbsp;built and shown in the prototype</li>
                 <li><strong class="govuk-tag govuk-tag--yellow">Partly</strong> &nbsp;part of the need is shown, or only in a limited or early form</li>
                 <li><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong> &nbsp;not built yet</li>
-                
+                <li><strong class="govuk-tag govuk-tag--blue">Not assessed</strong> &nbsp;new in this version of the log and not yet checked against the prototype</li>
               </ul>
               <p class="govuk-body">
-                Of 49 needs: <strong>24 in the prototype</strong>,
-                <strong>13 partly</strong>, <strong>12 not in the prototype</strong>.
+                Of 68 needs: <strong>24 in the prototype</strong>,
+                <strong>13 partly</strong>, <strong>12 not in the prototype</strong> and <strong>19 not assessed</strong>.
               </p>
               <p class="govuk-body">
                 Statuses were carried across from the August 2026 log by matching each need&rsquo;s wording and pain point.
                 37 keep the status from the retired register&rsquo;s assessment on 30 June 2026. 12 were assessed
                 against the prototype on 6 August 2026 and have a note saying what the prototype does.
-                
+                <strong>ACC-02</strong>, <strong>ACC-03</strong>, <strong>ACC-04</strong>, <strong>ACC-05</strong>, <strong>ACC-06</strong>, <strong>ACC-07</strong>, <strong>ACC-08</strong>, <strong>ACC-09</strong>, <strong>ENG-05</strong>, <strong>ENG-06</strong>, <strong>ENG-07</strong>, <strong>FEE-04</strong>, <strong>FEE-05</strong>, <strong>CWM-27</strong>, <strong>MON-04</strong>, <strong>INV-07</strong>, <strong>AUD-04</strong>, <strong>DAT-02</strong>, <strong>NFR-03</strong> are new in this version and not yet assessed.
               </p>
               <p class="govuk-body">
                 Status reflects what the prototype shows, not how finished it is. Three needs are about the underlying
@@ -171,12 +171,15 @@
             <ol class="govuk-list govuk-list--number">
               <li><a class="govuk-link" href="#needs">All needs by activity</a>
                 <ul class="govuk-list">
-                  <li>Monitoring + Auto-flagging (MON) &middot; 5</li>
-                  <li>Casework Management (CWM) &middot; 26</li>
-                  <li>Active Investigation + Comparison (INV) &middot; 8</li>
-                  <li>Engagement / Contact (ENG) &middot; 4</li>
-                  <li>Audit inspection (AUD) &middot; 3</li>
-                  <li>Cross-cutting need / Non-functional requirement (NFR) &middot; 3</li>
+                  <li>Accounts + Approved Persons (ACC) &middot; 9</li>
+                  <li>Engagement + Producer support (ENG) &middot; 7</li>
+                  <li>Fees + Payments (FEE) &middot; 5</li>
+                  <li>Casework Management (CWM) &middot; 27</li>
+                  <li>Monitoring + Auto-flagging (MON) &middot; 4</li>
+                  <li>Active Investigation + Comparison (INV) &middot; 7</li>
+                  <li>Audit inspection (AUD) &middot; 4</li>
+                  <li>Data access + Reporting (DAT) &middot; 2</li>
+                  <li>Cross-cutting / Non-functional (NFR) &middot; 3</li>
                 </ul>
               </li>
             </ol>
@@ -202,7 +205,7 @@
                   <th scope="col" class="govuk-table__header col-sub-activty-if-relevant">Sub-activty (if relevant)</th>
                   <th scope="col" class="govuk-table__header col-i-need">I need...</th>
                   <th scope="col" class="govuk-table__header col-so-that">So that...</th>
-                  <th scope="col" class="govuk-table__header col-pain-point">Pain point</th>
+                  <th scope="col" class="govuk-table__header col-painpoint-ref">Painpoint ref</th>
                   <th scope="col" class="govuk-table__header col-notes">Notes</th>
                   <th scope="col" class="govuk-table__header col-business-requirement">Business requirement</th>
                   <th scope="col" class="govuk-table__header col-so-that">So that</th>
@@ -218,16 +221,207 @@
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">MON-01</span></td>
-                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-01</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to be shown when there are irregularities in the data a producer has submitted</td>
-                  <td class="govuk-table__cell col-so-that">I can find out if there is something wrong</td>
-                  <td class="govuk-table__cell col-pain-point">All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.
-</td>
-                  <td class="govuk-table__cell col-notes">Certain rules and thresholds are defined in the checklists, e.g. &gt;20% difference, or identical, etc </td>
-                  <td class="govuk-table__cell col-business-requirement">The service must flag irregularities in a single producer's submitted data (e.g. variances against defined thresholds, or identical/duplicate values) </td>
-                  <td class="govuk-table__cell col-so-that">A regulator can spot issues without manual comparison.</td>
+                  <td class="govuk-table__cell col-i-need">to check company profile information has been provided and is accurate</td>
+                  <td class="govuk-table__cell col-so-that">I know the organisation is who they say they are</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-01</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)</td>
+                  <td class="govuk-table__cell col-business-requirement">The service must ensure that company profile information provided is accurate</td>
+                  <td class="govuk-table__cell col-so-that">Regulators trust the data they are working on.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was INV-03, MA-3, CC4</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-02</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to see everyone linked to an organisation and their role</td>
+                  <td class="govuk-table__cell col-so-that">I know who can act for it</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-04; also PP-03</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-03</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">a person who acts for several organisations to be able to use one identity</td>
+                  <td class="govuk-table__cell col-so-that">it's clear who is accountable, without workaround email addresses</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-02, PP-03</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-04</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to receive and decide requests to change an organisation's details or Approved Person in my workflow</td>
+                  <td class="govuk-table__cell col-so-that">changes are handled promptly and on record</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-06, PP-09</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-05</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to know whether an Approved Person application is a change or a new nomination</td>
+                  <td class="govuk-table__cell col-so-that">my decision has the intended effect</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-07</td>
+                  <td class="govuk-table__cell col-notes">Rejecting a replacement Approved Person currently deletes the whole account – a defect noted on the related pain point.
+Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-06</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">the service to use the same terms as the regulations</td>
+                  <td class="govuk-table__cell col-so-that">producers and regulators understand roles in the same way</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-08</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-07</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to see and act only on organisations my regulator is responsible for</td>
+                  <td class="govuk-table__cell col-so-that">decisions are made by the right regulator</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-10</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-08</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to be confident compliance schemes have checked their members' details</td>
+                  <td class="govuk-table__cell col-so-that">I can hold them to their duty</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-11</td>
+                  <td class="govuk-table__cell col-notes">Linked to external need CSO-01 (External user needs TBC tab).
+Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ACC-09</span></td>
+                  <td class="govuk-table__cell col-activity">Accounts + Approved Persons</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to mark an organisation as no longer active without losing its records</td>
+                  <td class="govuk-table__cell col-so-that">it drops out of compliance work but can be reactivated</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-13</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-01</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to be notified when a producer or scheme gets in touch </td>
+                  <td class="govuk-table__cell col-so-that">we can reply promptly</td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-business-requirement">The service must notify regulators when a producer or scheme gets in touch</td>
+                  <td class="govuk-table__cell col-so-that">A regulator knows that they are required to take an action.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was EC-2, SPV4</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-02</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to send reminders and missed deadline alerts to producers and schemes</td>
+                  <td class="govuk-table__cell col-so-that">they know what to do and when</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-14</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</td>
+                  <td class="govuk-table__cell col-business-requirement">The service must send reminders and missed-deadline alerts to producers and scheme</td>
+                  <td class="govuk-table__cell col-so-that">Producers/CS are informed what to do and by when.</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-team-leader-ea"></td>
                   <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
@@ -235,54 +429,111 @@
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was MA-1, CC2</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was EC-3, SAN1</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">MON-02</span></td>
-                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-03</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to be shown when there are irregularities in submitted data across the programme</td>
-                  <td class="govuk-table__cell col-so-that">I can identify trends and risk</td>
-                  <td class="govuk-table__cell col-pain-point">There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">The service must flag irregularities in submitted data across the whole programme</td>
-                  <td class="govuk-table__cell col-so-that">The service supports trend and risk identification.</td>
+                  <td class="govuk-table__cell col-i-need">any reminders to be logged in the service</td>
+                  <td class="govuk-table__cell col-so-that">so I can see who has received what</td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-14</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): emergent need / logical flipside of service comms automation</td>
+                  <td class="govuk-table__cell col-business-requirement">Any reminders sent must be logged in the service</td>
+                  <td class="govuk-table__cell col-so-that">Regulators can see which producer/CS received what.</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-team-leader-ea"></td>
                   <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
                   <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was MA-2, CC3</span></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.</span><span class="was">Was EC-4</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">MON-03</span></td>
-                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-04</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">data checks to be configurable </td>
-                  <td class="govuk-table__cell col-so-that">I can adjust them to support changes in our priorities or the legislation</td>
-                  <td class="govuk-table__cell col-pain-point">How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">Data checks and thresholds must be configurable</td>
-                  <td class="govuk-table__cell col-so-that">Rules can be adjusted as priorities or legislation change without a full development change.</td>
+                  <td class="govuk-table__cell col-i-need">to notify producers and schemes of actions taken by the regulator</td>
+                  <td class="govuk-table__cell col-so-that">they know how to proceed</td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-14</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</td>
+                  <td class="govuk-table__cell col-business-requirement">The service must notify producers and schemes of actions taken by the regulator</td>
+                  <td class="govuk-table__cell col-so-that">Producers/CS are updated on the latest status </td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-team-leader-ea"></td>
                   <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
                   <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was MA-4, CC5</span></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was EC-5, SAN1</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">MON-04</span></td>
-                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-05</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to know what validation errors a producer has hit and why</td>
+                  <td class="govuk-table__cell col-so-that">I can help them fix them quickly</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-16</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-06</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to see what a producer sees in the service</td>
+                  <td class="govuk-table__cell col-so-that">I can understand and resolve their issues quickly</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-17</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">ENG-07</span></td>
+                  <td class="govuk-table__cell col-activity">Engagement + Producer support</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">producers to be able to complete their tasks without my help</td>
+                  <td class="govuk-table__cell col-so-that">I only support them by exception</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-18</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">FEE-01</span></td>
+                  <td class="govuk-table__cell col-activity">Fees + Payments</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to see an overview of all payments</td>
                   <td class="govuk-table__cell col-so-that">I can track fees across the programme</td>
-                  <td class="govuk-table__cell col-pain-point">There is no cross-service overview or tracking of producer payments. This causes delalys in chasing outstanding payments.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-21</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): There is no cross-service overview or tracking of producer payments. This causes delalys in chasing outstanding payments.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must provide an overview of all payments across the programme</td>
                   <td class="govuk-table__cell col-so-that">Fees can be tracked and outstanding payments identified.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -292,16 +543,16 @@
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was MA-5, PAY2</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was MON-04, MA-5, PAY2</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">MON-05</span></td>
-                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-id"><span class="uid">FEE-02</span></td>
+                  <td class="govuk-table__cell col-activity">Fees + Payments</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to know when a payment is overdue</td>
                   <td class="govuk-table__cell col-so-that">I know when to chase for payment</td>
-                  <td class="govuk-table__cell col-pain-point">There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-21</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must flag when a payment is overdue</td>
                   <td class="govuk-table__cell col-so-that">A regulator knows when to chase outstanding payements.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -311,7 +562,64 @@
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was MA-6, PAY3</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was MON-05, MA-6, PAY3</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">FEE-03</span></td>
+                  <td class="govuk-table__cell col-activity">Fees + Payments</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to see the details of a producer's payment</td>
+                  <td class="govuk-table__cell col-so-that">I know they've paid the correct amount and whether I need to follow up</td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-21</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and match with a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.</td>
+                  <td class="govuk-table__cell col-business-requirement">The service must show the details of a producer's payment </td>
+                  <td class="govuk-table__cell col-so-that">A regulator know what has been paid/is outstanding.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was INV-07, AI-5, PAY1</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">FEE-04</span></td>
+                  <td class="govuk-table__cell col-activity">Fees + Payments</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">fees to be calculated correctly for every producer and scheme</td>
+                  <td class="govuk-table__cell col-so-that">I don't have to check, correct or refund them by hand</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-19, PP-20</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">FEE-05</span></td>
+                  <td class="govuk-table__cell col-activity">Fees + Payments</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to adjust, waive or refund a fee, with the reason recorded</td>
+                  <td class="govuk-table__cell col-so-that">I can handle cases the fee rules don't cover</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-22</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell col-id"><span class="uid">CWM-01</span></td>
@@ -319,8 +627,8 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Intake + Notification</td>
                   <td class="govuk-table__cell col-i-need">to be notified about new work coming in</td>
                   <td class="govuk-table__cell col-so-that">I can do the work or delegate it to others</td>
-                  <td class="govuk-table__cell col-pain-point">The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-23, PP-27</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must notify regulators of new work as it arrives (e.g. new submissions, re-submissions)</td>
                   <td class="govuk-table__cell col-so-that">A regulator doesn't need to manually check, e.g. for new submissions.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -338,7 +646,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Search + Lookup</td>
                   <td class="govuk-table__cell col-i-need">to search for a producer or compliance scheme</td>
                   <td class="govuk-table__cell col-so-that">that I can quickly find and assign their submission</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-25</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow searching for a producer or compliance scheme</td>
                   <td class="govuk-table__cell col-so-that">A regulator can find submissions quickly.</td>
@@ -357,7 +665,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Search + Lookup</td>
                   <td class="govuk-table__cell col-i-need">to see who worked on a producer last</td>
                   <td class="govuk-table__cell col-so-that">I can assign work to the caseworker with relevant experience</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-27</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must show who last worked on a producer</td>
                   <td class="govuk-table__cell col-so-that">Work can be assigned to a caseworker with relevant prior experience.</td>
@@ -376,8 +684,8 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">to asign submissions to myself or others</td>
                   <td class="govuk-table__cell col-so-that">work is prioritised and tracked and done by the right caseworkers with the relevant experience</td>
-                  <td class="govuk-table__cell col-pain-point">No support in RPD - managed in Grey IT.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-23</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): No support in RPD - managed in Grey IT.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow submissions to be assigned to a Team Leader themselves or to others</td>
                   <td class="govuk-table__cell col-so-that">Work can be allocated and prioritised correctly.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -395,7 +703,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">to easily view the details of a submission</td>
                   <td class="govuk-table__cell col-so-that">that I can assess how to allocate it</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must display the details of a submission</td>
                   <td class="govuk-table__cell col-so-that"> A decision can be made regarding how to allocate it.</td>
@@ -414,7 +722,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">to assign submissions to an area team</td>
                   <td class="govuk-table__cell col-so-that">that team leaders can allocate tasks for those submissions to their area team</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow submissions to be assigned to an area team</td>
                   <td class="govuk-table__cell col-so-that">Regulator team leaders can allocate individual tasks to the team that specialises in that area .</td>
@@ -433,7 +741,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">to assign a number of submissions at once across my team</td>
                   <td class="govuk-table__cell col-so-that">I can assign large numbers of submissions easily</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must support assigning a number of submissions at once across a team</td>
                   <td class="govuk-table__cell col-so-that">Submissions can be assigned quickly in bulk.</td>
@@ -452,7 +760,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">to unassign submissions from caseworkers and myself</td>
                   <td class="govuk-table__cell col-so-that">that I can re-assign them if needed</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow submissions to be unassigned from caseworkers (including from themselves)</td>
                   <td class="govuk-table__cell col-so-that">They can be re-assigned to another person.</td>
@@ -471,7 +779,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">producers to be allocated based on their location</td>
                   <td class="govuk-table__cell col-so-that">I don't have to manually allocate submissions</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes">Devolved regulator</td>
                   <td class="govuk-table__cell col-business-requirement">The service should support producers being allocated automatically based on their location</td>
                   <td class="govuk-table__cell col-so-that"> A regulator team leader does not need to take time allocating producers manually.</td>
@@ -490,7 +798,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Assignment + Allocation</td>
                   <td class="govuk-table__cell col-i-need">to be able to assign and unassign work </td>
                   <td class="govuk-table__cell col-so-that">that I can do the work</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes">Devolved regulator</td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow the user to assign and unassign their own work.</td>
                   <td class="govuk-table__cell col-so-that">The regulator can work on tasks without waiting for it to be allocated by someone else.</td>
@@ -509,7 +817,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Prioritisation + Ordering</td>
                   <td class="govuk-table__cell col-i-need">to prioritise submissions</td>
                   <td class="govuk-table__cell col-so-that">that caseworkers work on them first</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow submissions to be prioritised</td>
                   <td class="govuk-table__cell col-so-that">Regulator caseworkers can work on the prioritised ones first.</td>
@@ -528,7 +836,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Prioritisation + Ordering</td>
                   <td class="govuk-table__cell col-i-need">to order work by different variables</td>
                   <td class="govuk-table__cell col-so-that">that I can effectively oversee the work</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-25</td>
                   <td class="govuk-table__cell col-notes">(Org name / Org ID / Date submitted / Assigned status)</td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow work to be ordered by different variables (organisation name, organisation ID, date submitted, assigned status)</td>
                   <td class="govuk-table__cell col-so-that">Work can be prioritised and tracked according to certain criteria.</td>
@@ -547,7 +855,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Prioritisation + Ordering</td>
                   <td class="govuk-table__cell col-i-need">to see the oldest submissions first</td>
                   <td class="govuk-table__cell col-so-that">that I work on them in the right order</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must let a user see the oldest submissions first</td>
                   <td class="govuk-table__cell col-so-that">Work is completed in the right order.</td>
@@ -566,7 +874,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Prioritisation + Ordering</td>
                   <td class="govuk-table__cell col-i-need">to see what submissions are a priority</td>
                   <td class="govuk-table__cell col-so-that">that I can work on them first</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must show which submissions are a priority</td>
                   <td class="govuk-table__cell col-so-that">Submissions can be worked on in priority order.</td>
@@ -585,8 +893,8 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Team oversight + Workload visibility</td>
                   <td class="govuk-table__cell col-i-need">to see the workload across the team</td>
                   <td class="govuk-table__cell col-so-that">work is distributed evenly and nothing is missed</td>
-                  <td class="govuk-table__cell col-pain-point">No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-23</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show workload across the team</td>
                   <td class="govuk-table__cell col-so-that">Work is distributed evenly across the team.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -604,7 +912,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Team oversight + Workload visibility</td>
                   <td class="govuk-table__cell col-i-need">to see which submissions are assigned or unassigned</td>
                   <td class="govuk-table__cell col-so-that">that I can track ongoing work and allocate new work</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-23</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must show which submissions are assigned or unassigned</td>
                   <td class="govuk-table__cell col-so-that">Ongoing work can be tracked and new work allocated.</td>
@@ -623,7 +931,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Team oversight + Workload visibility</td>
                   <td class="govuk-table__cell col-i-need">to see the workload by individual team member</td>
                   <td class="govuk-table__cell col-so-that">that I can manage their workload</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes">Was in Fia's original but not Jason's rewrite and have added back in for now</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show workload broken down by individual team member.</td>
                   <td class="govuk-table__cell col-so-that">It is easy to see to whom work has been assigned.</td>
@@ -642,7 +950,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Team oversight + Workload visibility</td>
                   <td class="govuk-table__cell col-i-need">to see the workload by geographical area</td>
                   <td class="govuk-table__cell col-so-that">that I can manage their workload</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must show workload broken down by geographical area.</td>
                   <td class="govuk-table__cell col-so-that">Submissions for each area can be tracked.</td>
@@ -661,7 +969,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Case detail + Audit</td>
                   <td class="govuk-table__cell col-i-need">to comment on a submission </td>
                   <td class="govuk-table__cell col-so-that">that extra information is captured for the caseworker and any future audit</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-28</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must let aRegulator team leader comment on a submissions</td>
                   <td class="govuk-table__cell col-so-that">Relevant information can be captured for the caseworker.</td>
@@ -680,8 +988,8 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Personal workspace</td>
                   <td class="govuk-table__cell col-i-need">to see and sort my work in one place</td>
                   <td class="govuk-table__cell col-so-that">I can work efficiently</td>
-                  <td class="govuk-table__cell col-pain-point">No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload. </td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-23</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show a caseworker's work in one place</td>
                   <td class="govuk-table__cell col-so-that">They can see what they need to work on.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -699,7 +1007,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Personal workspace</td>
                   <td class="govuk-table__cell col-i-need">to see what's assigned to me</td>
                   <td class="govuk-table__cell col-so-that">that I can work on it</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must show the caseworker what has been assigned to them</td>
                   <td class="govuk-table__cell col-so-that">They can see what they need to work on.</td>
@@ -718,7 +1026,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Personal workspace</td>
                   <td class="govuk-table__cell col-i-need">to be able to change the status of cases allocated to me</td>
                   <td class="govuk-table__cell col-so-that">that it's clear which cases are in my backlog, which I've picked up and which I've done</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must let a user change the status of cases allocated to them</td>
                   <td class="govuk-table__cell col-so-that">They can resolve cases themselves.</td>
@@ -737,7 +1045,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Personal workspace</td>
                   <td class="govuk-table__cell col-i-need">to see submissions I've completed</td>
                   <td class="govuk-table__cell col-so-that">I can return to them if needed</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must let a user see submissions they've completed</td>
                   <td class="govuk-table__cell col-so-that">They can return to them if required.</td>
@@ -756,7 +1064,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Case detail + Audit</td>
                   <td class="govuk-table__cell col-i-need">to see an audit trail of actions and comments</td>
                   <td class="govuk-table__cell col-so-that">I take the case history in to consideration in future decisions</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-27, PP-28</td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow comments and actions to be recorded against the submission</td>
                   <td class="govuk-table__cell col-so-that">Extra context is captured for the caseworker and for future audits.</td>
@@ -775,7 +1083,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Case detail + Audit</td>
                   <td class="govuk-table__cell col-i-need">to easily view the details of a submission</td>
                   <td class="govuk-table__cell col-so-that">that I have the information I need to accept or cancel it</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">The service must show the details of a submission</td>
                   <td class="govuk-table__cell col-so-that">All of the information required to make a decision is available.</td>
@@ -794,7 +1102,7 @@
                   <td class="govuk-table__cell col-sub-activty-if-relevant">Case detail + Audit</td>
                   <td class="govuk-table__cell col-i-need">to see comments added to the submission</td>
                   <td class="govuk-table__cell col-so-that">that I can consider them in my decision making</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-28</td>
                   <td class="govuk-table__cell col-notes">i.e. comment made by 'team manager'
 NB Needs validation with users. </td>
                   <td class="govuk-table__cell col-business-requirement">The service must show comments added to a submission (e.g. by a team manager)</td>
@@ -809,14 +1117,110 @@ NB Needs validation with users. </td>
                   <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">The retired register held case notes (ALLOC-21); the August log mapped it to CM-4.</span><span class="was">Was ALLOC-21</span></td>
                 </tr>
                 <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">CWM-27</span></td>
+                  <td class="govuk-table__cell col-activity">Casework Management</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to query any submission or resubmission</td>
+                  <td class="govuk-table__cell col-so-that">producers can clarify or correct it without a rejection</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-26</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">MON-01</span></td>
+                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to be shown when there are irregularities in the data a producer has submitted</td>
+                  <td class="govuk-table__cell col-so-that">I can find out if there is something wrong</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-29, PP-30</td>
+                  <td class="govuk-table__cell col-notes">Certain rules and thresholds are defined in the checklists, e.g. &gt;20% difference, or identical, etc
+Pain point (earlier research): All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</td>
+                  <td class="govuk-table__cell col-business-requirement">The service must flag irregularities in a single producer's submitted data (e.g. variances against defined thresholds, or identical/duplicate values) </td>
+                  <td class="govuk-table__cell col-so-that">A regulator can spot issues without manual comparison.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was MA-1, CC2</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">MON-02</span></td>
+                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to be shown when there are irregularities in submitted data across the programme</td>
+                  <td class="govuk-table__cell col-so-that">I can identify trends and risk</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-32</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.</td>
+                  <td class="govuk-table__cell col-business-requirement">The service must flag irregularities in submitted data across the whole programme</td>
+                  <td class="govuk-table__cell col-so-that">The service supports trend and risk identification.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was MA-2, CC3</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">MON-03</span></td>
+                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">data checks to be configurable </td>
+                  <td class="govuk-table__cell col-so-that">I can adjust them to support changes in our priorities or the legislation</td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-40</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.</td>
+                  <td class="govuk-table__cell col-business-requirement">Data checks and thresholds must be configurable</td>
+                  <td class="govuk-table__cell col-so-that">Rules can be adjusted as priorities or legislation change without a full development change.</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="was">Was MA-4, CC5</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">MON-04</span></td>
+                  <td class="govuk-table__cell col-activity">Monitoring + Auto-flagging</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to use the same agreed checks and thresholds as other regulators</td>
+                  <td class="govuk-table__cell col-so-that">data is assessed consistently across the UK</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-31</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
                   <td class="govuk-table__cell col-id"><span class="uid">INV-01</span></td>
                   <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to select and compare specific data sets</td>
                   <td class="govuk-table__cell col-so-that">I know if there are anomalies that need investigation</td>
-                  <td class="govuk-table__cell col-pain-point">There is no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.
-</td>
-                  <td class="govuk-table__cell col-notes">Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-35; also PP-30</td>
+                  <td class="govuk-table__cell col-notes">Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)
+Pain point (earlier research): There is no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must allow the selection and comparison of specific data sets</td>
                   <td class="govuk-table__cell col-so-that">Anomalies can be identified within the service (with Power Bi)</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -834,8 +1238,8 @@ NB Needs validation with users. </td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to see all information on a producer in one place</td>
                   <td class="govuk-table__cell col-so-that">I can reduce the time needed to find it</td>
-                  <td class="govuk-table__cell col-pain-point">Producer data needed for compliance checks are scattered across the RPD servcie,  Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible </td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-33, PP-41, PP-42</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Producer data needed for compliance checks are scattered across the RPD servcie,  Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show all information on a producer in one place</td>
                   <td class="govuk-table__cell col-so-that">Regulators can find information quickly and easily.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -851,29 +1255,10 @@ NB Needs validation with users. </td>
                   <td class="govuk-table__cell col-id"><span class="uid">INV-03</span></td>
                   <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to check company profile information has been provided and is accurate</td>
-                  <td class="govuk-table__cell col-so-that">I know the organisation is who they say they are</td>
-                  <td class="govuk-table__cell col-pain-point">Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">The service must ensure that company profile information provided is accurate</td>
-                  <td class="govuk-table__cell col-so-that">Regulators trust the data they are working on.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was MA-3, CC4</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">INV-04</span></td>
-                  <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
-                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to see what data a producer has submitted for previous years </td>
                   <td class="govuk-table__cell col-so-that">so that I can compare their data over time</td>
-                  <td class="govuk-table__cell col-pain-point">he RPD service only shows data that's more recent than 6 months. Furthermore, re-submissions over-writes the previous submission so the audit trail is lost. Grey IT is the only way for Regulators to be able to conduct their compliancework.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-34; also PP-35</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): he RPD service only shows data that's more recent than 6 months. Furthermore, re-submissions over-writes the previous submission so the audit trail is lost. Grey IT is the only way for Regulators to be able to conduct their compliancework.</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show what data a producer submitted in previous years</td>
                   <td class="govuk-table__cell col-so-that">Data can be compared for different time periods.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -883,17 +1268,17 @@ NB Needs validation with users. </td>
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">Design concepts only: the data comparison milestone compares a producer’s submissions across years and periods on mock data. Nothing concrete yet.</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="statusnote">Design concepts only: the data comparison milestone compares a producer’s submissions across years and periods on mock data. Nothing concrete yet.</span><span class="was">Was INV-04</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">INV-05</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">INV-04</span></td>
                   <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to see how a producer is progressing with submissions within a relevant year</td>
                   <td class="govuk-table__cell col-so-that">I can nudge them towards compliance if needed</td>
-                  <td class="govuk-table__cell col-pain-point">Unable to easily see if a producer have complied and where they are in the process.
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Unable to easily see if a producer have complied and where they are in the process.
 RPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant</td>
-                  <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">NOT SURE ABOUT THIS ONE</td>
                   <td class="govuk-table__cell col-so-that"></td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -903,16 +1288,16 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was AI-3, SPV2</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was INV-05, AI-3, SPV2</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">INV-06</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">INV-05</span></td>
                   <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to be able to see the history of a producer's system activity and notes</td>
                   <td class="govuk-table__cell col-so-that">I can make informed decisions </td>
-                  <td class="govuk-table__cell col-pain-point">All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-28</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show a producer's history of system activity and notes</td>
                   <td class="govuk-table__cell col-so-that">I can see the full picture before making an informed decision.</td>
                   <td class="govuk-table__cell col-notes">There is a lot is this user need/requirement.</td>
@@ -922,35 +1307,16 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was AI-4, SPV5</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was INV-06, AI-4, SPV5</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">INV-07</span></td>
-                  <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
-                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to see the details of a producer's payment</td>
-                  <td class="govuk-table__cell col-so-that">I know they've paid the correct amount and whether I need to follow up</td>
-                  <td class="govuk-table__cell col-pain-point">Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and match with a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">The service must show the details of a producer's payment </td>
-                  <td class="govuk-table__cell col-so-that">A regulator know what has been paid/is outstanding.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was AI-5, PAY1</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">INV-08</span></td>
+                  <td class="govuk-table__cell col-id"><span class="uid">INV-06</span></td>
                   <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to see current contact details for a producer</td>
                   <td class="govuk-table__cell col-so-that">so that I can support them when needed</td>
-                  <td class="govuk-table__cell col-pain-point">Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-38</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show current contact details for a producer</td>
                   <td class="govuk-table__cell col-so-that">A regulator can contact and support the producer/CS when needed.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -960,83 +1326,26 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
                   <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
                   <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was EC-1, SPV6</span></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was INV-08, EC-1, SPV6</span></td>
                 </tr>
                 <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">ENG-01</span></td>
-                  <td class="govuk-table__cell col-activity">Engagement / Contact</td>
+                  <td class="govuk-table__cell col-id"><span class="uid">INV-07</span></td>
+                  <td class="govuk-table__cell col-activity">Active Investigation + Comparison</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to be notified when a producer or scheme gets in touch </td>
-                  <td class="govuk-table__cell col-so-that">we can reply promptly</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-i-need">to see a producer's registration and all their packaging data for a period together</td>
+                  <td class="govuk-table__cell col-so-that">I can check they're complete and consistent</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-36, PP-37</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
                   <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">The service must notify regulators when a producer or scheme gets in touch</td>
-                  <td class="govuk-table__cell col-so-that">A regulator knows that they are required to take an action.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="was">Was EC-2, SPV4</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">ENG-02</span></td>
-                  <td class="govuk-table__cell col-activity">Engagement / Contact</td>
-                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to send reminders and missed deadline alerts to producers and schemes</td>
-                  <td class="govuk-table__cell col-so-that">they know what to do and when</td>
-                  <td class="govuk-table__cell col-pain-point">Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">The service must send reminders and missed-deadline alerts to producers and scheme</td>
-                  <td class="govuk-table__cell col-so-that">Producers/CS are informed what to do and by when.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">No</td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was EC-3, SAN1</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">ENG-03</span></td>
-                  <td class="govuk-table__cell col-activity">Engagement / Contact</td>
-                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">any reminders to be logged in the service</td>
-                  <td class="govuk-table__cell col-so-that">so I can see who has received what</td>
-                  <td class="govuk-table__cell col-pain-point">emergent need / logical flipside of service comms automation </td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">Any reminders sent must be logged in the service</td>
-                  <td class="govuk-table__cell col-so-that">Regulators can see which producer/CS received what.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--green">In prototype</strong><span class="statusnote">Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.</span><span class="was">Was EC-4</span></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell col-id"><span class="uid">ENG-04</span></td>
-                  <td class="govuk-table__cell col-activity">Engagement / Contact</td>
-                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to notify producers and schemes of actions taken by the regulator</td>
-                  <td class="govuk-table__cell col-so-that">they know how to proceed</td>
-                  <td class="govuk-table__cell col-pain-point">Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.</td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">The service must notify producers and schemes of actions taken by the regulator</td>
-                  <td class="govuk-table__cell col-so-that">Producers/CS are updated on the latest status </td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was EC-5, SAN1</span></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell col-id"><span class="uid">AUD-01</span></td>
@@ -1044,7 +1353,7 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">I need an offline friendly and easy-to-fill-in form to fill in during the audit</td>
                   <td class="govuk-table__cell col-so-that">I can make the most of my time on site</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">NEED MORE INFO</td>
                   <td class="govuk-table__cell col-so-that"></td>
@@ -1063,7 +1372,7 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">the producer to explain their data submission in detail ahead of a visit</td>
                   <td class="govuk-table__cell col-so-that">I can dig deeper make the most of my time on site</td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">NEED MORE INFO</td>
                   <td class="govuk-table__cell col-so-that"></td>
@@ -1082,7 +1391,7 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">the producer to express clearly what they did wrong and how they'll fix it following an inspection</td>
                   <td class="govuk-table__cell col-so-that">I am sure they understand what they need to do and there is a record for tracking and future reference </td>
-                  <td class="govuk-table__cell col-pain-point"></td>
+                  <td class="govuk-table__cell col-painpoint-ref"></td>
                   <td class="govuk-table__cell col-notes"></td>
                   <td class="govuk-table__cell col-business-requirement">NEED MORE INFO</td>
                   <td class="govuk-table__cell col-so-that"></td>
@@ -1096,13 +1405,70 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                   <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--grey">Not in prototype</strong><span class="statusnote">There is no audit visit or inspection journey in the prototype.</span><span class="was">Was AP-3</span></td>
                 </tr>
                 <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">AUD-04</span></td>
+                  <td class="govuk-table__cell col-activity">Audit inspection</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to keep documents, including audit reports, with a producer's record</td>
+                  <td class="govuk-table__cell col-so-that">their history is in one place</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-39</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">DAT-01</span></td>
+                  <td class="govuk-table__cell col-activity">Data access + Reporting</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to see the details of the query I've made </td>
+                  <td class="govuk-table__cell col-so-that">I know the data I get is what I need</td>
+                  <td class="govuk-table__cell col-painpoint-ref">also PP-40, PP-41</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.</td>
+                  <td class="govuk-table__cell col-business-requirement">OUT OF SCOPE FOR THIS TEAM? AI REPORTING</td>
+                  <td class="govuk-table__cell col-so-that"></td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was NFR-03, XC-3, TD3</span></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell col-id"><span class="uid">DAT-02</span></td>
+                  <td class="govuk-table__cell col-activity">Data access + Reporting</td>
+                  <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
+                  <td class="govuk-table__cell col-i-need">to get data out of the service in a form I can work with</td>
+                  <td class="govuk-table__cell col-so-that">I and colleagues can analyse and share it</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-43, PP-44</td>
+                  <td class="govuk-table__cell col-notes">Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
+                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
+                </tr>
+                <tr class="govuk-table__row">
                   <td class="govuk-table__cell col-id"><span class="uid">NFR-01</span></td>
-                  <td class="govuk-table__cell col-activity">Cross-cutting need / Non-functional requirement</td>
+                  <td class="govuk-table__cell col-activity">Cross-cutting / Non-functional</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to see 'live' data</td>
                   <td class="govuk-table__cell col-so-that">I am confident my decisions are accurate</td>
-                  <td class="govuk-table__cell col-pain-point">Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-45</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees</td>
                   <td class="govuk-table__cell col-business-requirement">The service must show live data</td>
                   <td class="govuk-table__cell col-so-that">A regulator is confident that their decisions are based on accurate information.</td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -1116,12 +1482,12 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell col-id"><span class="uid">NFR-02</span></td>
-                  <td class="govuk-table__cell col-activity">Cross-cutting need / Non-functional requirement</td>
+                  <td class="govuk-table__cell col-activity">Cross-cutting / Non-functional</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
                   <td class="govuk-table__cell col-i-need">to trust the data</td>
                   <td class="govuk-table__cell col-so-that">I am confident my decisions are accurate</td>
-                  <td class="govuk-table__cell col-pain-point">Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.</td>
-                  <td class="govuk-table__cell col-notes"></td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-40; also PP-29, PP-33, PP-45</td>
+                  <td class="govuk-table__cell col-notes">Pain point (earlier research): Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.</td>
                   <td class="govuk-table__cell col-business-requirement">NEED MORE INFO</td>
                   <td class="govuk-table__cell col-so-that"></td>
                   <td class="govuk-table__cell col-notes"></td>
@@ -1135,22 +1501,23 @@ RPD and Power BI reports provide a scattered landscape of data, making it imposs
                 </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell col-id"><span class="uid">NFR-03</span></td>
-                  <td class="govuk-table__cell col-activity">Cross-cutting need / Non-functional requirement</td>
+                  <td class="govuk-table__cell col-activity">Cross-cutting / Non-functional</td>
                   <td class="govuk-table__cell col-sub-activty-if-relevant"></td>
-                  <td class="govuk-table__cell col-i-need">to see the details of the query I've made </td>
-                  <td class="govuk-table__cell col-so-that">I know the data I get is what I need</td>
-                  <td class="govuk-table__cell col-pain-point">When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions. </td>
+                  <td class="govuk-table__cell col-i-need">the service to accommodate every legitimate company structure and data scenario</td>
+                  <td class="govuk-table__cell col-so-that">I don't have to rely on workarounds</td>
+                  <td class="govuk-table__cell col-painpoint-ref">PP-51</td>
+                  <td class="govuk-table__cell col-notes">Evidence is thin (one survey comment, no examples) – needs follow-up.
+Added after painpoint exercise October 2026</td>
+                  <td class="govuk-table__cell col-business-requirement">TBC</td>
+                  <td class="govuk-table__cell col-so-that">TBC</td>
                   <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-business-requirement">OUT OF SCOPE FOR THIS TEAM? AI REPORTING</td>
-                  <td class="govuk-table__cell col-so-that"></td>
-                  <td class="govuk-table__cell col-notes"></td>
-                  <td class="govuk-table__cell col-team-leader-ea"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-direct-producers"></td>
-                  <td class="govuk-table__cell col-case-worker-ea-schemes"></td>
-                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything"></td>
-                  <td class="govuk-table__cell col-sto-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-ro-ea-audit-freeriders"></td>
-                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--yellow">Partly</strong><span class="was">Was XC-3, TD3</span></td>
+                  <td class="govuk-table__cell col-team-leader-ea">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-direct-producers">TBC</td>
+                  <td class="govuk-table__cell col-case-worker-ea-schemes">TBC</td>
+                  <td class="govuk-table__cell col-ro-devolved-nations-do-everything">TBC</td>
+                  <td class="govuk-table__cell col-sto-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-ro-ea-audit-freeriders">TBC</td>
+                  <td class="govuk-table__cell col-in-prototype"><strong class="govuk-tag govuk-tag--blue">Not assessed</strong></td>
                 </tr>
               </tbody>
             </table>

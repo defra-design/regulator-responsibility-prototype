@@ -136,10 +136,10 @@
               <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-12</a>: to order work by different variables, so that I can effectively oversee the work</li>
               <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-13</a>: to see the oldest submissions first, so that I work on them in the right order</li>
               <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-20</a>: to see and sort my work in one place, so I can work efficiently</li>
-              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-05</a>: to see how a producer is progressing with submissions within a relevant year, so I can nudge them towards compliance if needed</li>
-              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">NFR-03</a>: to see the details of the query I've made, so I know the data I get is what I need. Its pain point: "complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions."</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">INV-04</a>: to see how a producer is progressing with submissions within a relevant year, so I can nudge them towards compliance if needed</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">DAT-01</a>: to see the details of the query I've made, so I know the data I get is what I need. Its pain point: "complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions."</li>
             </ul>
-            <p class="govuk-body">No user need asks for a filter as such. NFR-03 is why every option shows what is filtered and how to clear it, and why none keeps a filter set between visits.</p>
+            <p class="govuk-body">No user need asks for a filter as such. DAT-01 is why every option shows what is filtered and how to clear it, and why none keeps a filter set between visits.</p>
           </section>
 
           <section id="option-1">
@@ -286,7 +286,7 @@
               <li>Does a regulator want one filter for the whole list (option 1) or a filter per tab (options 2 and 3)? This decides whether the tab counts follow the filter.</li>
               <li>Should Download report (CSV) follow the filter? Only option 1 makes that simple.</li>
               <li>Should Submission type be a filter, so pending re-submissions can be listed and counted?</li>
-              <li>Filters do not stay set between visits in any option (NFR-03). Is that right for a regulator working one period over several days?</li>
+              <li>Filters do not stay set between visits in any option (DAT-01). Is that right for a regulator working one period over several days?</li>
               <li>Do caseworkers need two filters at once, for example Queried and 2026? Option 4 assumes not. <a class="govuk-link" href="https://9to5google.com/2023/03/30/google-drive-search-filters/">Drive</a> and <a class="govuk-link" href="https://workspaceupdates.googleblog.com/2020/02/gmail-search-chips-ga.html">Gmail</a> let their chips combine.</li>
               <li>Could options 4 and 5 share one row, as Facebook's does: one-at-a-time pills for status, and a dropdown pill for year or period?</li>
               <li>Options 4 and 5 both need a pill style that is not in GOV.UK or MoJ Frontend. Does it need design system and accessibility assurance before build?</li>
@@ -360,9 +360,9 @@
             <h3 class="govuk-heading-m" id="option-2-0-evidence">What the evidence says</h3>
             <ul class="govuk-list govuk-list--bullet">
               <li>No user need asks for a filter. The needs this list serves name notify (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-01</a>), "see and sort my work in one place" (CWM-20), order by variables (CWM-12) and search (CWM-02).</li>
-              <li>The only mention of filtering in the research is a pain point. NFR-03: "complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off". Live filters are also sticky between visits, which is one way rows drop off <span class="inferred">(inferred)</span>.</li>
+              <li>The only mention of filtering in the research is a pain point. DAT-01: "complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off". Live filters are also sticky between visits, which is one way rows drop off <span class="inferred">(inferred)</span>.</li>
               <li>Re-submissions are the one confirmed gap. CWM-01's pain point names them: regulators "have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made". A sortable column is not a notification; a tab with a count is.</li>
-              <li>The year gap is real but small in the prototype: 4 of 80 pending rows in the large direct lane are the older year. At live volume the older year may be a queue of its own <span class="inferred">(inferred, no production count yet)</span>. The need behind year (INV-05) is per producer, and the running record already puts year on the history page.</li>
+              <li>The year gap is real but small in the prototype: 4 of 80 pending rows in the large direct lane are the older year. At live volume the older year may be a queue of its own <span class="inferred">(inferred, no production count yet)</span>. The need behind year (INV-04) is per producer, and the running record already puts year on the history page.</li>
               <li>Tabs with counts beat the live page on the default job. Today's new pending large direct producers is zero clicks on the tabbed list and four on dev9, then paging at 20 rows.</li>
               <li>Caveats. The prototype holds about 2 per cent of live volume. The dev9 re-submission figures look like fixtures: the first page of Granted and the first page of "Resubmission status: Pending" are the same 20 rows <span class="inferred">(inferred)</span>. No capture of the live year filter exists.</li>
             </ul>
@@ -423,7 +423,7 @@
               <li>Live service captures, 23 September 2026: <code>~/Desktop/rwd-dev9-screens/04-registration-submissions/01-browse/</code>, screens 01 to 13 (unfiltered, each status, each type and size, resubmission pending, search). Counts are pages of 20.</li>
               <li>Live service screenshot, 6 October 2026: the seven filter groups and the first page of the list.</li>
               <li>Prototype: <a class="govuk-link" href="/v3/cdp-migration/registration/index">tabbed list</a>, <a class="govuk-link" href="/v3/cdp-migration/registration/index--moj-filter">compact filter</a>, <a class="govuk-link" href="/v3/cdp-migration/registration/index--moj-filter-side">side-by-side filter</a>, <a class="govuk-link" href="/v3/cdp-migration/certificates-of-compliance/certificates">CSoC list</a>.</li>
-              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a>: CWM-01, CWM-02, CWM-15, CWM-12, CWM-20, INV-05, NFR-01, NFR-03. <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a>.</li>
+              <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">Regulator user needs</a>: CWM-01, CWM-02, CWM-15, CWM-12, CWM-20, INV-04, NFR-01, DAT-01. <a class="govuk-link" href="/docs/caseworking/research/CW_GREY_IT_FEATURE_GAPS">Grey IT feature gaps</a>.</li>
               <li><a class="govuk-link" href="/docs/registration/design-options/registration-list-structure">Registration list: work now, look back</a>, option 3 and sub-options 3a to 3d.</li>
               <li>Registration deadlines: gov.uk, large producers by 1 October, small by 1 April. Re-submission follows a granted registration: team decision, 5 October 2026.</li>
             </ul>

@@ -4,10 +4,10 @@
     "source": "User needs log_RPD Regulators, sheet \"(NEW) User needs by activity\", gathered by Fia",
     "sourceSheet": "(NEW) User needs by activity",
     "sourceFile": "user-needs-log-rpd-regulators-new-user-needs-by-activity.csv",
-    "imported": "2026-10-12",
-    "updated": "2026-10-12",
+    "imported": "2026-11-24",
+    "updated": "2026-11-24",
     "previousVersion": "The August 2026 version of this log (MA, CM, AI, EC, AP and XC IDs), imported 6 August 2026 and itself superseding the retired epic and case work allocation register",
-    "idScheme": "Activity prefix plus a two-digit number, as written in the log: MON, CWM, INV, ENG, AUD, NFR."
+    "idScheme": "Activity prefix plus a two-digit number, as written in the log: MON, CWM, INV, ENG, AUD, NFR, ACC, FEE, DAT."
   },
   "columns": [
     "ID",
@@ -15,7 +15,7 @@
     "Sub-activty (if relevant)",
     "I need...",
     "So that...",
-    "Pain point",
+    "Painpoint ref",
     "Notes",
     "Business requirement",
     "So that",
@@ -47,105 +47,334 @@
   ],
   "activities": [
     {
-      "key": "MON",
-      "title": "Monitoring + Auto-flagging"
+      "key": "ACC",
+      "title": "Accounts + Approved Persons"
+    },
+    {
+      "key": "ENG",
+      "title": "Engagement + Producer support"
+    },
+    {
+      "key": "FEE",
+      "title": "Fees + Payments"
     },
     {
       "key": "CWM",
       "title": "Casework Management"
     },
     {
-      "key": "INV",
-      "title": "Active Investigation + Comparison"
+      "key": "MON",
+      "title": "Monitoring + Auto-flagging"
     },
     {
-      "key": "ENG",
-      "title": "Engagement / Contact"
+      "key": "INV",
+      "title": "Active Investigation + Comparison"
     },
     {
       "key": "AUD",
       "title": "Audit inspection"
     },
     {
+      "key": "DAT",
+      "title": "Data access + Reporting"
+    },
+    {
       "key": "NFR",
-      "title": "Cross-cutting need / Non-functional requirement"
+      "title": "Cross-cutting / Non-functional"
     }
   ],
   "needs": [
     {
-      "id": "MON-01",
-      "activityKey": "MON",
+      "id": "ACC-01",
+      "activityKey": "ACC",
       "sourceRow": 3,
       "cells": [
-        "MON-01",
-        "Monitoring + Auto-flagging",
+        "ACC-01",
+        "Accounts + Approved Persons",
         "",
-        "to be shown when there are irregularities in the data a producer has submitted",
-        "I can find out if there is something wrong",
-        "All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.\n",
-        "Certain rules and thresholds are defined in the checklists, e.g. >20% difference, or identical, etc ",
-        "The service must flag irregularities in a single producer's submitted data (e.g. variances against defined thresholds, or identical/duplicate values) ",
-        "A regulator can spot issues without manual comparison.",
-        "",
-        "",
+        "to check company profile information has been provided and is accurate",
+        "I know the organisation is who they say they are",
+        "PP-01",
+        "Pain point (earlier research): Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
+        "The service must ensure that company profile information provided is accurate",
+        "Regulators trust the data they are working on.",
         "",
         "",
         "",
-        "No",
-        "No"
+        "",
+        "",
+        "",
+        ""
       ],
       "supersedes": [
-        "MA-1",
-        "CC2"
+        "INV-03",
+        "MA-3",
+        "CC4"
       ],
       "status": "In prototype",
       "statusNote": "",
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MON-02",
-      "activityKey": "MON",
+      "id": "ACC-02",
+      "activityKey": "ACC",
       "sourceRow": 4,
       "cells": [
-        "MON-02",
-        "Monitoring + Auto-flagging",
+        "ACC-02",
+        "Accounts + Approved Persons",
         "",
-        "to be shown when there are irregularities in submitted data across the programme",
-        "I can identify trends and risk",
-        "There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
+        "to see everyone linked to an organisation and their role",
+        "I know who can act for it",
+        "PP-04; also PP-03",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
         "",
-        "The service must flag irregularities in submitted data across the whole programme",
-        "The service supports trend and risk identification.",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-03",
+      "activityKey": "ACC",
+      "sourceRow": 5,
+      "cells": [
+        "ACC-03",
+        "Accounts + Approved Persons",
+        "",
+        "a person who acts for several organisations to be able to use one identity",
+        "it's clear who is accountable, without workaround email addresses",
+        "PP-02, PP-03",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-04",
+      "activityKey": "ACC",
+      "sourceRow": 6,
+      "cells": [
+        "ACC-04",
+        "Accounts + Approved Persons",
+        "",
+        "to receive and decide requests to change an organisation's details or Approved Person in my workflow",
+        "changes are handled promptly and on record",
+        "PP-06, PP-09",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-05",
+      "activityKey": "ACC",
+      "sourceRow": 7,
+      "cells": [
+        "ACC-05",
+        "Accounts + Approved Persons",
+        "",
+        "to know whether an Approved Person application is a change or a new nomination",
+        "my decision has the intended effect",
+        "PP-07",
+        "Rejecting a replacement Approved Person currently deletes the whole account – a defect noted on the related pain point.\nAdded after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-06",
+      "activityKey": "ACC",
+      "sourceRow": 8,
+      "cells": [
+        "ACC-06",
+        "Accounts + Approved Persons",
+        "",
+        "the service to use the same terms as the regulations",
+        "producers and regulators understand roles in the same way",
+        "PP-08",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-07",
+      "activityKey": "ACC",
+      "sourceRow": 9,
+      "cells": [
+        "ACC-07",
+        "Accounts + Approved Persons",
+        "",
+        "to see and act only on organisations my regulator is responsible for",
+        "decisions are made by the right regulator",
+        "PP-10",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-08",
+      "activityKey": "ACC",
+      "sourceRow": 10,
+      "cells": [
+        "ACC-08",
+        "Accounts + Approved Persons",
+        "",
+        "to be confident compliance schemes have checked their members' details",
+        "I can hold them to their duty",
+        "PP-11",
+        "Linked to external need CSO-01 (External user needs TBC tab).\nAdded after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ACC-09",
+      "activityKey": "ACC",
+      "sourceRow": 11,
+      "cells": [
+        "ACC-09",
+        "Accounts + Approved Persons",
+        "",
+        "to mark an organisation as no longer active without losing its records",
+        "it drops out of compliance work but can be reactivated",
+        "PP-13",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ENG-01",
+      "activityKey": "ENG",
+      "sourceRow": 12,
+      "cells": [
+        "ENG-01",
+        "Engagement + Producer support",
+        "",
+        "to be notified when a producer or scheme gets in touch ",
+        "we can reply promptly",
+        "",
+        "",
+        "The service must notify regulators when a producer or scheme gets in touch",
+        "A regulator knows that they are required to take an action.",
         "",
         "",
         "",
         "",
         "",
-        "No",
-        "No"
+        "",
+        ""
       ],
       "supersedes": [
-        "MA-2",
-        "CC3"
+        "EC-2",
+        "SPV4"
       ],
       "status": "In prototype",
       "statusNote": "",
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MON-03",
-      "activityKey": "MON",
-      "sourceRow": 5,
+      "id": "ENG-02",
+      "activityKey": "ENG",
+      "sourceRow": 13,
       "cells": [
-        "MON-03",
-        "Monitoring + Auto-flagging",
+        "ENG-02",
+        "Engagement + Producer support",
         "",
-        "data checks to be configurable ",
-        "I can adjust them to support changes in our priorities or the legislation",
-        "How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
-        "",
-        "Data checks and thresholds must be configurable",
-        "Rules can be adjusted as priorities or legislation change without a full development change.",
+        "to send reminders and missed deadline alerts to producers and schemes",
+        "they know what to do and when",
+        "PP-14",
+        "Pain point (earlier research): Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+        "The service must send reminders and missed-deadline alerts to producers and scheme",
+        "Producers/CS are informed what to do and by when.",
         "",
         "",
         "",
@@ -155,25 +384,165 @@
         "No"
       ],
       "supersedes": [
-        "MA-4",
-        "CC5"
+        "EC-3",
+        "SAN1"
       ],
-      "status": "Not in prototype",
+      "status": "Partly",
       "statusNote": "",
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MON-04",
-      "activityKey": "MON",
-      "sourceRow": 6,
+      "id": "ENG-03",
+      "activityKey": "ENG",
+      "sourceRow": 14,
       "cells": [
-        "MON-04",
-        "Monitoring + Auto-flagging",
+        "ENG-03",
+        "Engagement + Producer support",
+        "",
+        "any reminders to be logged in the service",
+        "so I can see who has received what",
+        "also PP-14",
+        "Pain point (earlier research): emergent need / logical flipside of service comms automation",
+        "Any reminders sent must be logged in the service",
+        "Regulators can see which producer/CS received what.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "EC-4"
+      ],
+      "status": "In prototype",
+      "statusNote": "Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.",
+      "statusBasis": "Assessed against the prototype, 6 August 2026"
+    },
+    {
+      "id": "ENG-04",
+      "activityKey": "ENG",
+      "sourceRow": 15,
+      "cells": [
+        "ENG-04",
+        "Engagement + Producer support",
+        "",
+        "to notify producers and schemes of actions taken by the regulator",
+        "they know how to proceed",
+        "also PP-14",
+        "Pain point (earlier research): Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
+        "The service must notify producers and schemes of actions taken by the regulator",
+        "Producers/CS are updated on the latest status ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "EC-5",
+        "SAN1"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "ENG-05",
+      "activityKey": "ENG",
+      "sourceRow": 16,
+      "cells": [
+        "ENG-05",
+        "Engagement + Producer support",
+        "",
+        "to know what validation errors a producer has hit and why",
+        "I can help them fix them quickly",
+        "PP-16",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ENG-06",
+      "activityKey": "ENG",
+      "sourceRow": 17,
+      "cells": [
+        "ENG-06",
+        "Engagement + Producer support",
+        "",
+        "to see what a producer sees in the service",
+        "I can understand and resolve their issues quickly",
+        "PP-17",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "ENG-07",
+      "activityKey": "ENG",
+      "sourceRow": 18,
+      "cells": [
+        "ENG-07",
+        "Engagement + Producer support",
+        "",
+        "producers to be able to complete their tasks without my help",
+        "I only support them by exception",
+        "PP-18",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "FEE-01",
+      "activityKey": "FEE",
+      "sourceRow": 19,
+      "cells": [
+        "FEE-01",
+        "Fees + Payments",
         "",
         "to see an overview of all payments",
         "I can track fees across the programme",
-        "There is no cross-service overview or tracking of producer payments. This causes delalys in chasing outstanding payments.",
-        "",
+        "PP-21",
+        "Pain point (earlier research): There is no cross-service overview or tracking of producer payments. This causes delalys in chasing outstanding payments.",
         "The service must provide an overview of all payments across the programme",
         "Fees can be tracked and outstanding payments identified.",
         "",
@@ -185,6 +554,7 @@
         "No"
       ],
       "supersedes": [
+        "MON-04",
         "MA-5",
         "PAY2"
       ],
@@ -193,17 +563,17 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "MON-05",
-      "activityKey": "MON",
-      "sourceRow": 7,
+      "id": "FEE-02",
+      "activityKey": "FEE",
+      "sourceRow": 20,
       "cells": [
-        "MON-05",
-        "Monitoring + Auto-flagging",
+        "FEE-02",
+        "Fees + Payments",
         "",
         "to know when a payment is overdue",
         "I know when to chase for payment",
-        "There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
-        "",
+        "also PP-21",
+        "Pain point (earlier research): There is no list or flags telling me what payments are overdue. This casuses delalys in chasing outstanding payments.",
         "The service must flag when a payment is overdue",
         "A regulator knows when to chase outstanding payements.",
         "",
@@ -215,6 +585,7 @@
         "No"
       ],
       "supersedes": [
+        "MON-05",
         "MA-6",
         "PAY3"
       ],
@@ -223,17 +594,102 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
+      "id": "FEE-03",
+      "activityKey": "FEE",
+      "sourceRow": 21,
+      "cells": [
+        "FEE-03",
+        "Fees + Payments",
+        "",
+        "to see the details of a producer's payment",
+        "I know they've paid the correct amount and whether I need to follow up",
+        "also PP-21",
+        "Pain point (earlier research): Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and match with a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
+        "The service must show the details of a producer's payment ",
+        "A regulator know what has been paid/is outstanding.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "INV-07",
+        "AI-5",
+        "PAY1"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "FEE-04",
+      "activityKey": "FEE",
+      "sourceRow": 22,
+      "cells": [
+        "FEE-04",
+        "Fees + Payments",
+        "",
+        "fees to be calculated correctly for every producer and scheme",
+        "I don't have to check, correct or refund them by hand",
+        "PP-19, PP-20",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "FEE-05",
+      "activityKey": "FEE",
+      "sourceRow": 23,
+      "cells": [
+        "FEE-05",
+        "Fees + Payments",
+        "",
+        "to adjust, waive or refund a fee, with the reason recorded",
+        "I can handle cases the fee rules don't cover",
+        "PP-22",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
       "id": "CWM-01",
       "activityKey": "CWM",
-      "sourceRow": 8,
+      "sourceRow": 24,
       "cells": [
         "CWM-01",
         "Casework Management",
         "Intake + Notification",
         "to be notified about new work coming in",
         "I can do the work or delegate it to others",
-        "The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
-        "",
+        "also PP-23, PP-27",
+        "Pain point (earlier research): The RPD service doesn't notify regulators on new events and updates. They have to manually go in to look at diferent reports on both RPD and PowerBI to identify new events, e.g. if a re-submission have been made. This adds to their workload and there's a risk important tasks may be missed out.",
         "The service must notify regulators of new work as it arrives (e.g. new submissions, re-submissions)",
         "A regulator doesn't need to manually check, e.g. for new submissions.",
         "",
@@ -258,14 +714,14 @@
     {
       "id": "CWM-02",
       "activityKey": "CWM",
-      "sourceRow": 9,
+      "sourceRow": 25,
       "cells": [
         "CWM-02",
         "Casework Management",
         "Search + Lookup",
         "to search for a producer or compliance scheme",
         "that I can quickly find and assign their submission",
-        "",
+        "also PP-25",
         "",
         "The service must allow searching for a producer or compliance scheme",
         "A regulator can find submissions quickly.",
@@ -288,14 +744,14 @@
     {
       "id": "CWM-03",
       "activityKey": "CWM",
-      "sourceRow": 10,
+      "sourceRow": 26,
       "cells": [
         "CWM-03",
         "Casework Management",
         "Search + Lookup",
         "to see who worked on a producer last",
         "I can assign work to the caseworker with relevant experience",
-        "",
+        "PP-27",
         "",
         "The service must show who last worked on a producer",
         "Work can be assigned to a caseworker with relevant prior experience.",
@@ -318,15 +774,15 @@
     {
       "id": "CWM-04",
       "activityKey": "CWM",
-      "sourceRow": 11,
+      "sourceRow": 27,
       "cells": [
         "CWM-04",
         "Casework Management",
         "Assignment + Allocation",
         "to asign submissions to myself or others",
         "work is prioritised and tracked and done by the right caseworkers with the relevant experience",
-        "No support in RPD - managed in Grey IT.",
-        "",
+        "PP-23",
+        "Pain point (earlier research): No support in RPD - managed in Grey IT.",
         "The service must allow submissions to be assigned to a Team Leader themselves or to others",
         "Work can be allocated and prioritised correctly.",
         "",
@@ -352,7 +808,7 @@
     {
       "id": "CWM-05",
       "activityKey": "CWM",
-      "sourceRow": 12,
+      "sourceRow": 28,
       "cells": [
         "CWM-05",
         "Casework Management",
@@ -382,7 +838,7 @@
     {
       "id": "CWM-06",
       "activityKey": "CWM",
-      "sourceRow": 13,
+      "sourceRow": 29,
       "cells": [
         "CWM-06",
         "Casework Management",
@@ -412,7 +868,7 @@
     {
       "id": "CWM-07",
       "activityKey": "CWM",
-      "sourceRow": 14,
+      "sourceRow": 30,
       "cells": [
         "CWM-07",
         "Casework Management",
@@ -442,7 +898,7 @@
     {
       "id": "CWM-08",
       "activityKey": "CWM",
-      "sourceRow": 15,
+      "sourceRow": 31,
       "cells": [
         "CWM-08",
         "Casework Management",
@@ -472,7 +928,7 @@
     {
       "id": "CWM-09",
       "activityKey": "CWM",
-      "sourceRow": 16,
+      "sourceRow": 32,
       "cells": [
         "CWM-09",
         "Casework Management",
@@ -501,7 +957,7 @@
     {
       "id": "CWM-10",
       "activityKey": "CWM",
-      "sourceRow": 17,
+      "sourceRow": 33,
       "cells": [
         "CWM-10",
         "Casework Management",
@@ -528,7 +984,7 @@
     {
       "id": "CWM-11",
       "activityKey": "CWM",
-      "sourceRow": 18,
+      "sourceRow": 34,
       "cells": [
         "CWM-11",
         "Casework Management",
@@ -558,14 +1014,14 @@
     {
       "id": "CWM-12",
       "activityKey": "CWM",
-      "sourceRow": 19,
+      "sourceRow": 35,
       "cells": [
         "CWM-12",
         "Casework Management",
         "Prioritisation + Ordering",
         "to order work by different variables",
         "that I can effectively oversee the work",
-        "",
+        "PP-25",
         "(Org name / Org ID / Date submitted / Assigned status)",
         "The service must allow work to be ordered by different variables (organisation name, organisation ID, date submitted, assigned status)",
         "Work can be prioritised and tracked according to certain criteria.",
@@ -588,7 +1044,7 @@
     {
       "id": "CWM-13",
       "activityKey": "CWM",
-      "sourceRow": 20,
+      "sourceRow": 36,
       "cells": [
         "CWM-13",
         "Casework Management",
@@ -617,7 +1073,7 @@
     {
       "id": "CWM-14",
       "activityKey": "CWM",
-      "sourceRow": 21,
+      "sourceRow": 37,
       "cells": [
         "CWM-14",
         "Casework Management",
@@ -646,15 +1102,15 @@
     {
       "id": "CWM-15",
       "activityKey": "CWM",
-      "sourceRow": 22,
+      "sourceRow": 38,
       "cells": [
         "CWM-15",
         "Casework Management",
         "Team oversight + Workload visibility",
         "to see the workload across the team",
         "work is distributed evenly and nothing is missed",
-        "No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
-        "",
+        "also PP-23",
+        "Pain point (earlier research): No support on RPD - managed in Grey IT. Caseworkers must manually change statuses, which they don't always remember to do. Team leaders must chase caseworkers to manually change statuses so they have a correct view of the workload.",
         "The service must show workload across the team",
         "Work is distributed evenly across the team.",
         "",
@@ -676,14 +1132,14 @@
     {
       "id": "CWM-16",
       "activityKey": "CWM",
-      "sourceRow": 23,
+      "sourceRow": 39,
       "cells": [
         "CWM-16",
         "Casework Management",
         "Team oversight + Workload visibility",
         "to see which submissions are assigned or unassigned",
         "that I can track ongoing work and allocate new work",
-        "",
+        "also PP-23",
         "",
         "The service must show which submissions are assigned or unassigned",
         "Ongoing work can be tracked and new work allocated.",
@@ -706,7 +1162,7 @@
     {
       "id": "CWM-17",
       "activityKey": "CWM",
-      "sourceRow": 24,
+      "sourceRow": 40,
       "cells": [
         "CWM-17",
         "Casework Management",
@@ -736,7 +1192,7 @@
     {
       "id": "CWM-18",
       "activityKey": "CWM",
-      "sourceRow": 25,
+      "sourceRow": 41,
       "cells": [
         "CWM-18",
         "Casework Management",
@@ -763,14 +1219,14 @@
     {
       "id": "CWM-19",
       "activityKey": "CWM",
-      "sourceRow": 26,
+      "sourceRow": 42,
       "cells": [
         "CWM-19",
         "Casework Management",
         "Case detail + Audit",
         "to comment on a submission ",
         "that extra information is captured for the caseworker and any future audit",
-        "",
+        "PP-28",
         "",
         "The service must let aRegulator team leader comment on a submissions",
         "Relevant information can be captured for the caseworker.",
@@ -792,15 +1248,15 @@
     {
       "id": "CWM-20",
       "activityKey": "CWM",
-      "sourceRow": 27,
+      "sourceRow": 43,
       "cells": [
         "CWM-20",
         "Casework Management",
         "Personal workspace",
         "to see and sort my work in one place",
         "I can work efficiently",
-        "No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload. ",
-        "",
+        "also PP-23",
+        "Pain point (earlier research): No support on RPD - managed in Grey IT. Caseworkers must refer to multiple spreadsheets to manage their workload.",
         "The service must show a caseworker's work in one place",
         "They can see what they need to work on.",
         "",
@@ -830,7 +1286,7 @@
     {
       "id": "CWM-21",
       "activityKey": "CWM",
-      "sourceRow": 28,
+      "sourceRow": 44,
       "cells": [
         "CWM-21",
         "Casework Management",
@@ -859,7 +1315,7 @@
     {
       "id": "CWM-22",
       "activityKey": "CWM",
-      "sourceRow": 29,
+      "sourceRow": 45,
       "cells": [
         "CWM-22",
         "Casework Management",
@@ -886,7 +1342,7 @@
     {
       "id": "CWM-23",
       "activityKey": "CWM",
-      "sourceRow": 30,
+      "sourceRow": 46,
       "cells": [
         "CWM-23",
         "Casework Management",
@@ -915,14 +1371,14 @@
     {
       "id": "CWM-24",
       "activityKey": "CWM",
-      "sourceRow": 31,
+      "sourceRow": 47,
       "cells": [
         "CWM-24",
         "Casework Management",
         "Case detail + Audit",
         "to see an audit trail of actions and comments",
         "I take the case history in to consideration in future decisions",
-        "",
+        "also PP-27, PP-28",
         "",
         "The service must allow comments and actions to be recorded against the submission",
         "Extra context is captured for the caseworker and for future audits.",
@@ -945,7 +1401,7 @@
     {
       "id": "CWM-25",
       "activityKey": "CWM",
-      "sourceRow": 32,
+      "sourceRow": 48,
       "cells": [
         "CWM-25",
         "Casework Management",
@@ -972,14 +1428,14 @@
     {
       "id": "CWM-26",
       "activityKey": "CWM",
-      "sourceRow": 33,
+      "sourceRow": 49,
       "cells": [
         "CWM-26",
         "Casework Management",
         "Case detail + Audit",
         "to see comments added to the submission",
         "that I can consider them in my decision making",
-        "",
+        "also PP-28",
         "i.e. comment made by 'team manager'\nNB Needs validation with users. ",
         "The service must show comments added to a submission (e.g. by a team manager)",
         "The the history of a case is recorded correctly.",
@@ -999,17 +1455,161 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
+      "id": "CWM-27",
+      "activityKey": "CWM",
+      "sourceRow": 50,
+      "cells": [
+        "CWM-27",
+        "Casework Management",
+        "",
+        "to query any submission or resubmission",
+        "producers can clarify or correct it without a rejection",
+        "PP-26",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "MON-01",
+      "activityKey": "MON",
+      "sourceRow": 51,
+      "cells": [
+        "MON-01",
+        "Monitoring + Auto-flagging",
+        "",
+        "to be shown when there are irregularities in the data a producer has submitted",
+        "I can find out if there is something wrong",
+        "PP-29, PP-30",
+        "Certain rules and thresholds are defined in the checklists, e.g. >20% difference, or identical, etc\nPain point (earlier research): All compliance checks are manual, with no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
+        "The service must flag irregularities in a single producer's submitted data (e.g. variances against defined thresholds, or identical/duplicate values) ",
+        "A regulator can spot issues without manual comparison.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "MA-1",
+        "CC2"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MON-02",
+      "activityKey": "MON",
+      "sourceRow": 52,
+      "cells": [
+        "MON-02",
+        "Monitoring + Auto-flagging",
+        "",
+        "to be shown when there are irregularities in submitted data across the programme",
+        "I can identify trends and risk",
+        "PP-32",
+        "Pain point (earlier research): There is no efficient tool supporting the Compliance team with managing risks, identifying risk patterns and fraud across the service.",
+        "The service must flag irregularities in submitted data across the whole programme",
+        "The service supports trend and risk identification.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "MA-2",
+        "CC3"
+      ],
+      "status": "In prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MON-03",
+      "activityKey": "MON",
+      "sourceRow": 53,
+      "cells": [
+        "MON-03",
+        "Monitoring + Auto-flagging",
+        "",
+        "data checks to be configurable ",
+        "I can adjust them to support changes in our priorities or the legislation",
+        "also PP-40",
+        "Pain point (earlier research): How we run checks change and evolve over time. RPD and the PowerBI reports we use are mostly 'frozen in time' and its hard to get any changes done. This is one reason why we use Grey IT, so we can control how checks are run and make changes ourselves.",
+        "Data checks and thresholds must be configurable",
+        "Rules can be adjusted as priorities or legislation change without a full development change.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "No",
+        "No"
+      ],
+      "supersedes": [
+        "MA-4",
+        "CC5"
+      ],
+      "status": "Not in prototype",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "MON-04",
+      "activityKey": "MON",
+      "sourceRow": 54,
+      "cells": [
+        "MON-04",
+        "Monitoring + Auto-flagging",
+        "",
+        "to use the same agreed checks and thresholds as other regulators",
+        "data is assessed consistently across the UK",
+        "PP-31",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
       "id": "INV-01",
       "activityKey": "INV",
-      "sourceRow": 34,
+      "sourceRow": 55,
       "cells": [
         "INV-01",
         "Active Investigation + Comparison",
         "",
         "to select and compare specific data sets",
         "I know if there are anomalies that need investigation",
-        "There is no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.\n",
-        "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)",
+        "PP-35; also PP-30",
+        "Must include previous years and abiity to split out data by subsidiaries (to see those with the highest tonnage and turnover)\nPain point (earlier research): There is no functionality for comparing or flagging anomalies in the data within the RPD service. This is very time consuming, and reduces time to focus on the actual checks.",
         "The service must allow the selection and comparison of specific data sets",
         "Anomalies can be identified within the service (with Power Bi)",
         "",
@@ -1032,15 +1632,15 @@
     {
       "id": "INV-02",
       "activityKey": "INV",
-      "sourceRow": 35,
+      "sourceRow": 56,
       "cells": [
         "INV-02",
         "Active Investigation + Comparison",
         "",
         "to see all information on a producer in one place",
         "I can reduce the time needed to find it",
-        "Producer data needed for compliance checks are scattered across the RPD servcie,  Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible ",
-        "",
+        "PP-33, PP-41, PP-42",
+        "Pain point (earlier research): Producer data needed for compliance checks are scattered across the RPD servcie,  Power BI reports and the submitted data files. Grey IT had to be evolved to bring it together in a way that makes producer data accessible",
         "The service must show all information on a producer in one place",
         "Regulators can find information quickly and easily.",
         "",
@@ -1062,45 +1662,15 @@
     {
       "id": "INV-03",
       "activityKey": "INV",
-      "sourceRow": 36,
+      "sourceRow": 57,
       "cells": [
         "INV-03",
         "Active Investigation + Comparison",
         "",
-        "to check company profile information has been provided and is accurate",
-        "I know the organisation is who they say they are",
-        "Checks agains Companies house are frequent and ongoing to ensure compliance. These checks are currently done manually - either directly on the Companies house website, or via 3rd party sofware (FAME)",
-        "",
-        "The service must ensure that company profile information provided is accurate",
-        "Regulators trust the data they are working on.",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      "supersedes": [
-        "MA-3",
-        "CC4"
-      ],
-      "status": "In prototype",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "INV-04",
-      "activityKey": "INV",
-      "sourceRow": 37,
-      "cells": [
-        "INV-04",
-        "Active Investigation + Comparison",
-        "",
         "to see what data a producer has submitted for previous years ",
         "so that I can compare their data over time",
-        "he RPD service only shows data that's more recent than 6 months. Furthermore, re-submissions over-writes the previous submission so the audit trail is lost. Grey IT is the only way for Regulators to be able to conduct their compliancework.",
-        "",
+        "PP-34; also PP-35",
+        "Pain point (earlier research): he RPD service only shows data that's more recent than 6 months. Furthermore, re-submissions over-writes the previous submission so the audit trail is lost. Grey IT is the only way for Regulators to be able to conduct their compliancework.",
         "The service must show what data a producer submitted in previous years",
         "Data can be compared for different time periods.",
         "",
@@ -1111,23 +1681,25 @@
         "",
         ""
       ],
-      "supersedes": [],
+      "supersedes": [
+        "INV-04"
+      ],
       "status": "Partly",
       "statusNote": "Design concepts only: the data comparison milestone compares a producer’s submissions across years and periods on mock data. Nothing concrete yet.",
       "statusBasis": "Assessed against the prototype, 12 October 2026"
     },
     {
-      "id": "INV-05",
+      "id": "INV-04",
       "activityKey": "INV",
-      "sourceRow": 38,
+      "sourceRow": 58,
       "cells": [
-        "INV-05",
+        "INV-04",
         "Active Investigation + Comparison",
         "",
         "to see how a producer is progressing with submissions within a relevant year",
         "I can nudge them towards compliance if needed",
-        "Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
         "",
+        "Pain point (earlier research): Unable to easily see if a producer have complied and where they are in the process.\nRPD and Power BI reports provide a scattered landscape of data, making it impossible to track where producers are in the process and where they are/aren't compliant",
         "NOT SURE ABOUT THIS ONE",
         "",
         "",
@@ -1139,6 +1711,7 @@
         ""
       ],
       "supersedes": [
+        "INV-05",
         "AI-3",
         "SPV2"
       ],
@@ -1147,17 +1720,17 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "INV-06",
+      "id": "INV-05",
       "activityKey": "INV",
-      "sourceRow": 39,
+      "sourceRow": 59,
       "cells": [
-        "INV-06",
+        "INV-05",
         "Active Investigation + Comparison",
         "",
         "to be able to see the history of a producer's system activity and notes",
         "I can make informed decisions ",
-        "All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
-        "",
+        "also PP-28",
+        "Pain point (earlier research): All case notes and email communication with producers must be stored for audit purposes. Currently, producer case information is stored in multiple repositories - folders on Sharepoint and in various Grey IT spreadsheets. This makes it hard to build a picture of a single producer and to conduct investigations and audits",
         "The service must show a producer's history of system activity and notes",
         "I can see the full picture before making an informed decision.",
         "There is a lot is this user need/requirement.",
@@ -1169,6 +1742,7 @@
         ""
       ],
       "supersedes": [
+        "INV-06",
         "AI-4",
         "SPV5"
       ],
@@ -1177,47 +1751,17 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "INV-07",
+      "id": "INV-06",
       "activityKey": "INV",
-      "sourceRow": 40,
+      "sourceRow": 60,
       "cells": [
-        "INV-07",
-        "Active Investigation + Comparison",
-        "",
-        "to see the details of a producer's payment",
-        "I know they've paid the correct amount and whether I need to follow up",
-        "Due to manual work and no integration with the FSS service, BACS payment are difficult to trace and match with a producer. Regulators must trawl through spreadsheets to try to match payment details to producers. This causes delays in chasing outstanding payments.",
-        "",
-        "The service must show the details of a producer's payment ",
-        "A regulator know what has been paid/is outstanding.",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      "supersedes": [
-        "AI-5",
-        "PAY1"
-      ],
-      "status": "Partly",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "INV-08",
-      "activityKey": "INV",
-      "sourceRow": 41,
-      "cells": [
-        "INV-08",
+        "INV-06",
         "Active Investigation + Comparison",
         "",
         "to see current contact details for a producer",
         "so that I can support them when needed",
-        "Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
-        "",
+        "PP-38",
+        "Pain point (earlier research): Regulators can't rely on the RPD service to show up-to-date contact details, which means they must go in to the most recent CSV submission to confirm no changes have been made to email addresses. RPD doesn't pick email changes, but retain the original one regardless",
         "The service must show current contact details for a producer",
         "A regulator can contact and support the producer/CS when needed.",
         "",
@@ -1229,6 +1773,7 @@
         ""
       ],
       "supersedes": [
+        "INV-08",
         "EC-1",
         "SPV6"
       ],
@@ -1237,128 +1782,36 @@
       "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
     },
     {
-      "id": "ENG-01",
-      "activityKey": "ENG",
-      "sourceRow": 42,
+      "id": "INV-07",
+      "activityKey": "INV",
+      "sourceRow": 61,
       "cells": [
-        "ENG-01",
-        "Engagement / Contact",
+        "INV-07",
+        "Active Investigation + Comparison",
         "",
-        "to be notified when a producer or scheme gets in touch ",
-        "we can reply promptly",
+        "to see a producer's registration and all their packaging data for a period together",
+        "I can check they're complete and consistent",
+        "PP-36, PP-37",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
         "",
-        "",
-        "The service must notify regulators when a producer or scheme gets in touch",
-        "A regulator knows that they are required to take an action.",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
       ],
-      "supersedes": [
-        "EC-2",
-        "SPV4"
-      ],
-      "status": "In prototype",
+      "supersedes": [],
+      "status": "Not assessed",
       "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "ENG-02",
-      "activityKey": "ENG",
-      "sourceRow": 43,
-      "cells": [
-        "ENG-02",
-        "Engagement / Contact",
-        "",
-        "to send reminders and missed deadline alerts to producers and schemes",
-        "they know what to do and when",
-        "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
-        "",
-        "The service must send reminders and missed-deadline alerts to producers and scheme",
-        "Producers/CS are informed what to do and by when.",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "No",
-        "No"
-      ],
-      "supersedes": [
-        "EC-3",
-        "SAN1"
-      ],
-      "status": "Partly",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
-    },
-    {
-      "id": "ENG-03",
-      "activityKey": "ENG",
-      "sourceRow": 44,
-      "cells": [
-        "ENG-03",
-        "Engagement / Contact",
-        "",
-        "any reminders to be logged in the service",
-        "so I can see who has received what",
-        "emergent need / logical flipside of service comms automation ",
-        "",
-        "Any reminders sent must be logged in the service",
-        "Regulators can see which producer/CS received what.",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      "supersedes": [
-        "EC-4"
-      ],
-      "status": "In prototype",
-      "statusNote": "Sent notifications appear in the notification sent history and reminders are tagged in the producer activity log.",
-      "statusBasis": "Assessed against the prototype, 6 August 2026"
-    },
-    {
-      "id": "ENG-04",
-      "activityKey": "ENG",
-      "sourceRow": 45,
-      "cells": [
-        "ENG-04",
-        "Engagement / Contact",
-        "",
-        "to notify producers and schemes of actions taken by the regulator",
-        "they know how to proceed",
-        "Regulators have a large overhead of work with manuallty chasing, notifying and 'nudging' producers to complete tasks. For each stage of the service, several rounds of bulk emails are sent to producer who have not yet completed tasks. The RPD service only has a few automatic emails issued.",
-        "",
-        "The service must notify producers and schemes of actions taken by the regulator",
-        "Producers/CS are updated on the latest status ",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ],
-      "supersedes": [
-        "EC-5",
-        "SAN1"
-      ],
-      "status": "Partly",
-      "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
     },
     {
       "id": "AUD-01",
       "activityKey": "AUD",
-      "sourceRow": 46,
+      "sourceRow": 62,
       "cells": [
         "AUD-01",
         "Audit inspection",
@@ -1387,7 +1840,7 @@
     {
       "id": "AUD-02",
       "activityKey": "AUD",
-      "sourceRow": 47,
+      "sourceRow": 63,
       "cells": [
         "AUD-02",
         "Audit inspection",
@@ -1416,7 +1869,7 @@
     {
       "id": "AUD-03",
       "activityKey": "AUD",
-      "sourceRow": 48,
+      "sourceRow": 64,
       "cells": [
         "AUD-03",
         "Audit inspection",
@@ -1443,17 +1896,102 @@
       "statusBasis": "Assessed against the prototype, 6 August 2026"
     },
     {
+      "id": "AUD-04",
+      "activityKey": "AUD",
+      "sourceRow": 65,
+      "cells": [
+        "AUD-04",
+        "Audit inspection",
+        "",
+        "to keep documents, including audit reports, with a producer's record",
+        "their history is in one place",
+        "PP-39",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
+      "id": "DAT-01",
+      "activityKey": "DAT",
+      "sourceRow": 66,
+      "cells": [
+        "DAT-01",
+        "Data access + Reporting",
+        "",
+        "to see the details of the query I've made ",
+        "I know the data I get is what I need",
+        "also PP-40, PP-41",
+        "Pain point (earlier research): When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions.",
+        "OUT OF SCOPE FOR THIS TEAM? AI REPORTING",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "supersedes": [
+        "NFR-03",
+        "XC-3",
+        "TD3"
+      ],
+      "status": "Partly",
+      "statusNote": "",
+      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+    },
+    {
+      "id": "DAT-02",
+      "activityKey": "DAT",
+      "sourceRow": 67,
+      "cells": [
+        "DAT-02",
+        "Data access + Reporting",
+        "",
+        "to get data out of the service in a form I can work with",
+        "I and colleagues can analyse and share it",
+        "PP-43, PP-44",
+        "Added after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
+        "",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
+      ],
+      "supersedes": [],
+      "status": "Not assessed",
+      "statusNote": "",
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
+    },
+    {
       "id": "NFR-01",
       "activityKey": "NFR",
-      "sourceRow": 49,
+      "sourceRow": 68,
       "cells": [
         "NFR-01",
-        "Cross-cutting need / Non-functional requirement",
+        "Cross-cutting / Non-functional",
         "",
         "to see 'live' data",
         "I am confident my decisions are accurate",
-        "Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
-        "",
+        "PP-45",
+        "Pain point (earlier research): Regulators work on copies of data in Grey iT which is usually 2-3 days old. PowerBI reports have 24h delay in showing data. This means the regulators don't have a real view of what is happening on the service - for instance, what producers to chase for fees",
         "The service must show live data",
         "A regulator is confident that their decisions are based on accurate information.",
         "",
@@ -1475,15 +2013,15 @@
     {
       "id": "NFR-02",
       "activityKey": "NFR",
-      "sourceRow": 50,
+      "sourceRow": 69,
       "cells": [
         "NFR-02",
-        "Cross-cutting need / Non-functional requirement",
+        "Cross-cutting / Non-functional",
         "",
         "to trust the data",
         "I am confident my decisions are accurate",
-        "Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
-        "",
+        "PP-40; also PP-29, PP-33, PP-45",
+        "Pain point (earlier research): Regulators work on different snapshots of data - within the EA and across the nations. There's no shared view of the service and you will give different answers depending on who you ask. Regulators don't trust the data they see.",
         "NEED MORE INFO",
         "",
         "",
@@ -1505,32 +2043,29 @@
     {
       "id": "NFR-03",
       "activityKey": "NFR",
-      "sourceRow": 51,
+      "sourceRow": 70,
       "cells": [
         "NFR-03",
-        "Cross-cutting need / Non-functional requirement",
+        "Cross-cutting / Non-functional",
         "",
-        "to see the details of the query I've made ",
-        "I know the data I get is what I need",
-        "When using PowerBI reports, complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions. ",
+        "the service to accommodate every legitimate company structure and data scenario",
+        "I don't have to rely on workarounds",
+        "PP-51",
+        "Evidence is thin (one survey comment, no examples) – needs follow-up.\nAdded after painpoint exercise October 2026",
+        "TBC",
+        "TBC",
         "",
-        "OUT OF SCOPE FOR THIS TEAM? AI REPORTING",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC",
+        "TBC"
       ],
-      "supersedes": [
-        "XC-3",
-        "TD3"
-      ],
-      "status": "Partly",
+      "supersedes": [],
+      "status": "Not assessed",
       "statusNote": "",
-      "statusBasis": "Carried forward from the retired register, assessed 30 June 2026"
+      "statusBasis": "New in the November 2026 log; not yet assessed against the prototype"
     }
   ],
   "crosswalk": {
@@ -2222,6 +2757,80 @@
         ],
         "oldStatus": "Partly",
         "note": "Re-cut as a cross-cutting need — the log records \"Remove as need - include as ‘Cross-cutting’ user needs / Principles / Hygiene / NFRs\"."
+      }
+    ],
+    "october2026": [
+      {
+        "old": "MON-04",
+        "new": [
+          "FEE-01"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "MON-05",
+        "new": [
+          "FEE-02"
+        ],
+        "oldStatus": "Not in prototype",
+        "note": ""
+      },
+      {
+        "old": "INV-03",
+        "new": [
+          "ACC-01"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "INV-04",
+        "new": [
+          "INV-03"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "INV-05",
+        "new": [
+          "INV-04"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "INV-06",
+        "new": [
+          "INV-05"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "INV-07",
+        "new": [
+          "FEE-03"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
+      },
+      {
+        "old": "INV-08",
+        "new": [
+          "INV-06"
+        ],
+        "oldStatus": "In prototype",
+        "note": ""
+      },
+      {
+        "old": "NFR-03",
+        "new": [
+          "DAT-01"
+        ],
+        "oldStatus": "Partly",
+        "note": ""
       }
     ]
   }
