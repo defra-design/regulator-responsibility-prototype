@@ -34,8 +34,6 @@ Nothing here is signed off. Each difference was found by reading the package's t
 |---|---|---|---|
 | Prototype Kit plugin | No `govuk-prototype-kit.config.json`, so the Kit does not load its templates, macros or Sass | The Kit only loads plugins that have that file | Imports each macro by its file path, once, in `app/views/layouts/main.njk` |
 | Wording | Templates call `t(locale, key)` and `localeUrl(path)`. The package ships no wording | No translation function | Added both in `app/lib/defra-internal-frontend.js`. `t()` returns the wording the prototype already showed |
-| Sass: GOV.UK Frontend | Each file starts with `@use "govuk-frontend"` | The Kit's Sass compile only looks in the project root, so this does not resolve | Added `_govuk-frontend.scss` at the project root, which forwards GOV.UK Frontend's settings and helpers |
-| Sass: colour variables | Header, service header and footer need `@use "variables"`. The package does not ship the file | Had the same variables in `app/assets/sass/_defra-internal.scss` | Added `_variables.scss` at the project root with the same values |
 | Node version | Asks for Node 22 or later | Runs Node 20.19.5 | Installed anyway. npm only warns |
 | Releases | No release tags, and not on the npm registry. The README's `npm install defra-internal-frontend` returns a 404 | Needs a fixed version | Installed from GitHub, pinned to a commit |
 

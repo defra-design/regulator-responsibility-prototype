@@ -46,7 +46,6 @@ package's:
 | `node_modules/defra-internal-frontend/dist/wrc/components/service-header/` | `wrcServiceHeader(params)`: govuk-frontend's service navigation, the regulator at its end, and the language bar |
 | `node_modules/defra-internal-frontend/dist/wrc/components/footer/` | `wrcFooter(params)` |
 | `app/assets/sass/application.scss` | Imports the three components' styles from the package |
-| `_govuk-frontend.scss`, `_variables.scss` (project root) | Let the package's Sass compile in the Prototype Kit, and give it the brand colours |
 | `app/assets/sass/_defra-internal.scss` | The typeface, and the green links for a service navigation called outside the package's service header |
 | `app/lib/defra-internal-frontend.js` | `t()` and `localeUrl()`, which the package's templates call for their wording |
 
