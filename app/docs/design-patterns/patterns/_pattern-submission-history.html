@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
-  <title>Submission history</title>
-  <meta name="description" content="Show a complete, time-ordered record of everything that has happened to a submission.">
+  <title>Submission activity</title>
+  <meta name="description" content="Show each event and case note on one submission in the current period, in date order.">
   <meta name="artifact-type" content="reference">
   <meta name="artifact-date" content="2026-06-04">
 
@@ -53,8 +53,8 @@
             </ul>
             <p class="moj-side-navigation__title">Components</p>
             <ul class="moj-side-navigation__list">
-              <li class="moj-side-navigation__item moj-side-navigation__item--active"><a href="_pattern-submission-history" aria-current="page">Submission history</a></li>
-              <li class="moj-side-navigation__item"><a href="_pattern-previous-submissions">Previous data submissions</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--active"><a href="_pattern-submission-history" aria-current="page">Submission activity</a></li>
+              <li class="moj-side-navigation__item"><a href="_pattern-previous-submissions">Previous submissions</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-allocation">Allocation</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-workload-overview">Workload overview</a></li>
               <li class="moj-side-navigation__item"><a href="_pattern-submissions-list">Submissions list</a></li>
@@ -63,21 +63,21 @@
         </div>
 
         <div class="govuk-grid-column-three-quarters">
-          <h1 class="govuk-heading-xl">Submission history</h1>
-          <p class="govuk-body-l">Show a complete, time-ordered record of what has happened to a submission, so users can see what was done, when, and by whom &mdash; and add notes to capture context for the next person.</p>
+          <h1 class="govuk-heading-xl">Submission activity</h1>
+          <p class="govuk-body-l">Show each event and case note on this submission in the current period, with the date, time and who did it. Anyone reviewing the case can add a note for the next person.</p>
 
           <h2 class="govuk-heading-l" id="example">Example</h2>
-          <p class="govuk-body">This example shows the submission history on a certificate of compliance. It combines automatic system events &mdash; such as submitted, assigned, accepted or cancelled &mdash; with case notes that the team adds by hand. Entries are listed newest first, and anyone reviewing the case can add a note.</p>
+          <p class="govuk-body">This example shows the submission activity on a certificate of compliance. It combines automatic system events &mdash; such as submitted, assigned, accepted or cancelled &mdash; with case notes that the team adds by hand. Entries are listed newest first, and anyone reviewing the case can add a note.</p>
           <div class="x-example">
             <div class="x-example__bar">
-              <span class="x-example__label">Submission history component</span>
+              <span class="x-example__label">Submission activity component</span>
               <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105&amp;a21-previous-submissions=on#case-notes" target="_blank" rel="noopener">Open in new tab</a>
             </div>
-            <iframe class="x-example__frame" src="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105&amp;a21-previous-submissions=on#case-notes" title="Submission history component example" height="760" loading="lazy"></iframe>
+            <iframe class="x-example__frame" src="/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105&amp;a21-previous-submissions=on#case-notes" title="Submission activity component example" height="760" loading="lazy"></iframe>
           </div>
 
           <h2 class="govuk-heading-l" id="when-to-use">When to use this pattern</h2>
-          <p class="govuk-body">Use this pattern when users need to understand a submission or case history, including actions taken by others. For example:</p>
+          <p class="govuk-body">Use this pattern when people need to see what has happened to a submission in the current period, including actions taken by others. For example:</p>
           <ul class="govuk-list govuk-list--bullet">
             <li>when more than one person works on the same case and needs to see what others have done</li>
             <li>when a decision needs a clear audit trail</li>
@@ -85,10 +85,11 @@
           </ul>
 
           <h2 class="govuk-heading-l" id="when-not-to-use">When not to use this pattern</h2>
-          <p class="govuk-body">Submission history is a record of what happened. It is not a to-do list or a live status.</p>
+          <p class="govuk-body">Submission activity is a record of what happened. It is not a to-do list or a live status.</p>
           <ul class="govuk-list govuk-list--bullet">
             <li>do not use it to tell users what to do next &mdash; show the current status and actions separately</li>
             <li>do not use it as the only way to find a case &mdash; users also need search, filters and a clear case status</li>
+            <li>do not use it to see earlier submissions from previous years; use <a class="govuk-link" href="_pattern-previous-submissions">previous submissions</a> instead</li>
           </ul>
 
           <h2 class="govuk-heading-l" id="how-it-works">How it works</h2>
