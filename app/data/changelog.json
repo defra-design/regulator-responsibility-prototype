@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T09:23:59.869Z",
+  "generatedAt": "2026-11-24T08:18:02.175Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -3853,6 +3853,23 @@
     "direct-registrants-registration": [
       {
         "slug": null,
+        "title": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+        "body": "Step 2a of the brief. The 11 templates that called mojSubNavigation now\ncall the package component, imported once in layouts/main.njk. The rendered\nmarkup differs only in whitespace. Hand-built v3 sub navigations are left\nfor a decision: the package component cannot show their count badges.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T12:59:58Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "3f95a52b116ac010334c1a9f926dd1accc3855f3",
+            "shortSha": "3f95a52",
+            "subject": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+            "isoDate": "2026-11-23T12:59:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3f95a52b116ac010334c1a9f926dd1accc3855f3"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(registration): re-submissions are their own submissions, Accepted or Rejected",
         "body": "Why one registration record stood for both an original and its\nre-submission, cancelled registrations still carried re-submissions, and\na re-submission's decision was Granted. Decided 16 Oct 2026: every\nsubmission is its own row in the UI; a re-submission follows a Granted\nor Refused original and is itself Pending, Queried, Accepted or\nRejected; nothing follows a cancelled registration.\n\n- Data (scripts/resubmissions-own-rows.js): the five re-submissions are\n  nested under their Granted original (reference <original>-R1, dated a\n  month later); three records with nothing re-submitted are their\n  Granted original; the cancelled -C records lose their re-submission.\n  Also removes the originalStatus the organisation join had copied onto\n  332 new registrations, which made option 2's filter variants count\n  them all as re-submissions (now 5).\n- lib/data/registrations.js lists each re-submission as its own row\n  after its original, and gives the original its latest re-submission's\n  status. Every registration journey reads it.\n- An Accepted re-submission sits in the Granted tab and a Rejected one\n  in Refused, tagged Accepted / Rejected. Granting or refusing a\n  re-submission records Accepted or Rejected, in every journey.\n- Detail pages offer decisions on a re-submission's own page, not on\n  its original's: no Grant or Refuse on anything Granted or Accepted.\n\nHow a re-submission row is marked in a list is left to the open\nre-submissions-with-allocation design options.\n\nChecked: packaging data pages unchanged; registration Granted tabs gain\nthe 5 new rows; check:data re-submission checks pass; check:journeys\ngains three re-submission checks.",
         "date": "2026-10-16",
@@ -4629,6 +4646,23 @@
     "cdp-migration-option-2": [
       {
         "slug": null,
+        "title": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+        "body": "Step 2a of the brief. The 11 templates that called mojSubNavigation now\ncall the package component, imported once in layouts/main.njk. The rendered\nmarkup differs only in whitespace. Hand-built v3 sub navigations are left\nfor a decision: the package component cannot show their count badges.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T12:59:58Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "3f95a52b116ac010334c1a9f926dd1accc3855f3",
+            "shortSha": "3f95a52",
+            "subject": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+            "isoDate": "2026-11-23T12:59:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3f95a52b116ac010334c1a9f926dd1accc3855f3"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "refactor(packaging): one source for packaging data rows",
         "body": "Why caseworking packaging allocation and CDP migration options 2 and\n2.1 each kept a copy of which records are packaging submissions and how\ntheir status is read. app/lib/data/packaging.js now holds both; each\njourney adds its own display on top.\n\nChecked: packaging pages identical in the snapshot comparison;\ncheck:journeys passes.",
         "date": "2026-10-16",
@@ -5126,26 +5160,162 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/52c3cbbd9dc24b928dd104dd0af37787c089fa74"
           }
         ]
-      },
-      {
-        "slug": "option-2-removal-banners-and-hidden-caption",
-        "title": "fix(cdp-migration): fill the option 2 removal banners and hide the unwritten caption",
-        "body": "Why removing a person from either the regulator's own account or an\norganisation ended on a banner reading [Banner heading]. Both now carry\nwording ported verbatim from the caseworking flash banner, which already words\nthis same event. Removing an organisation's approved person also says the\norganisation has been notified by email; removing one of the regulator's own\nteam does not, because no external organisation is told.\n\nBoth headings were paragraphs styled to look like headings and are now real\nh3 elements, so screen reader users can find them the way sighted users see\nthem. The invitations table's caption was printed on the page as the literal\ntext [Invitations table caption]; it is now hidden from sight but still read\nout, matching how the search results table holds its own unwritten caption.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-22",
-        "isoDate": "2026-09-22T11:15:22+01:00",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "e5d4e9dfc158428f847f3c6edb8bbf000139422c",
-            "shortSha": "e5d4e9d",
-            "subject": "fix(cdp-migration): fill the option 2 removal banners and hide the unwritten caption",
-            "isoDate": "2026-09-22T11:15:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e5d4e9dfc158428f847f3c6edb8bbf000139422c"
-          }
-        ]
       }
     ],
     "cdp-migration-option-2-1": [
+      {
+        "slug": null,
+        "title": "chore(deps): Prototype Kit 14, GOV.UK Frontend 6.6.0 and DWP Frontend 5 on Node 22",
+        "body": "Kit 14 runs Express 5 and needs Node 22 or later. Shared middleware\ngives a request with no body an empty one, as Express 4 did, and three\nroute patterns Express 5 rejects are rewritten. MoJ Frontend is pinned\nto 11.1.0: version 12 does not compile under the kit.\n\nBrief: briefs/2026-11-23-upgrade-prototype-kit-14.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T17:39:43Z",
+        "fileCount": 10,
+        "commits": [
+          {
+            "sha": "fcc6668022d24e6ed97c4ce174a83aa80491575d",
+            "shortSha": "fcc6668",
+            "subject": "chore(deps): Prototype Kit 14, GOV.UK Frontend 6.6.0 and DWP Frontend 5 on Node 22",
+            "isoDate": "2026-11-23T17:39:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fcc6668022d24e6ed97c4ce174a83aa80491575d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(chrome): prototype tag in the header replaces the phase banner",
+        "body": "The phase banner on v3 and v4 pages was clunky. The \"Prototype: vN\" tag\nnow sits in the service navigation, before the regulator name. The\n\"View page changes\" and \"View requirements\" buttons move above the\nfooter, because the branded footer has no prototype tools slot.\n\nCopy-from-user: chat, 23 Nov 2026 — \"change the prototype banner ... add a prototype tag in the header instead\"; tag wording chosen as \"Prototype: v4\"",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T15:58:56Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "c77df4ca854705273456debe913ef5226e4348ae",
+            "shortSha": "c77df4c",
+            "subject": "feat(chrome): prototype tag in the header replaces the phase banner",
+            "isoDate": "2026-11-23T15:58:56Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c77df4ca854705273456debe913ef5226e4348ae"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(v4-lists): CSoC, registration and packaging data use the package's tabs, sorting and pagination",
+        "body": "Each tab is its own page, sorted and paged by the route, as on the\napproved people pilot. The registration and packaging data reports follow\nthe sort on screen. Tab, sort and page links keep the search term.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T15:16:48Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "20ae1e16e2a017db5962457d374e55204fb8af4a",
+            "shortSha": "20ae1e1",
+            "subject": "feat(v4-lists): CSoC, registration and packaging data use the package's tabs, sorting and pagination",
+            "isoDate": "2026-11-23T15:16:48Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/20ae1e16e2a017db5962457d374e55204fb8af4a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(approved-people): pilot the package's tabs, sorting and pagination",
+        "body": "Step 3 pilot of the brief, on the v4 approved people list only.\n\n- Each tab is a link to its own page; only the active panel is rendered.\n- Column headings are the package's sort links, and the package's\n  pagination include pages the list. The route sorts and pages the active\n  tab through app/lib/v4/server-list.js, 20 rows a page, ties A to Z by name.\n- MoJ's sortable table, the browser paging and the tab hash script are gone\n  from this list. The other v4 lists and all v3 lists are unchanged.\n- The differences document covers the three components as built.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T14:41:13Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "a0aec65a9724b6b5b94801e29ce2a44cccc87efb",
+            "shortSha": "a0aec65",
+            "subject": "feat(approved-people): pilot the package's tabs, sorting and pagination",
+            "isoDate": "2026-11-23T14:41:13Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a0aec65a9724b6b5b94801e29ce2a44cccc87efb"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(heading): v4 headings with a caption use the package's wrcHeading",
+        "body": "Step 2d of the brief. Nine v4 templates call the package component: the\ncaption moves below the H1 and the heading is held to two-thirds width.\nThe words are unchanged. The differences document lists the heading as\nbuilt and gains a What was lost section, including the search input\nattributes. v3 headings are unchanged.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T14:33:58Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "3eae1d2132590e57a1ea82ba90a05c6365bebfb2",
+            "shortSha": "3eae1d2",
+            "subject": "feat(heading): v4 headings with a caption use the package's wrcHeading",
+            "isoDate": "2026-11-23T14:33:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3eae1d2132590e57a1ea82ba90a05c6365bebfb2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(search): v4 list searches use the package's wrcSearch",
+        "body": "Step 2c of the brief. The registration, packaging data, approved people and\nCSoC list searches call the package component. They show a text Search\nbutton in place of the icon button. The input loses spellcheck and\nautocomplete, which the package cannot set. The dashboard search (POST) and\nthe people filter (no form) keep the MoJ markup. v3 searches are unchanged.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T13:58:20Z",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "7469ac8310da5de7bbcbf2afc45e7a7effd0a6f0",
+            "shortSha": "7469ac8",
+            "subject": "feat(search): v4 list searches use the package's wrcSearch",
+            "isoDate": "2026-11-23T13:58:20Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7469ac8310da5de7bbcbf2afc45e7a7effd0a6f0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(status-tags): certificate detail pages use the package's status tags",
+        "body": "Step 2b of the brief. detail-status-block and cancelled-submission-body,\nin v3 and v4, call wrcSubmissionStatusTag and wrcStatusTag. Wording, colours\nand tag size are unchanged; the Pending tag gains a class with no styles.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T13:03:25Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "8d3ed19bc07640c5a1df8ce3653dc16f60127787",
+            "shortSha": "8d3ed19",
+            "subject": "feat(status-tags): certificate detail pages use the package's status tags",
+            "isoDate": "2026-11-23T13:03:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8d3ed19bc07640c5a1df8ce3653dc16f60127787"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+        "body": "Step 2a of the brief. The 11 templates that called mojSubNavigation now\ncall the package component, imported once in layouts/main.njk. The rendered\nmarkup differs only in whitespace. Hand-built v3 sub navigations are left\nfor a decision: the package component cannot show their count badges.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T12:59:58Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "3f95a52b116ac010334c1a9f926dd1accc3855f3",
+            "shortSha": "3f95a52",
+            "subject": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+            "isoDate": "2026-11-23T12:59:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3f95a52b116ac010334c1a9f926dd1accc3855f3"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "feat(chrome): header, service header and footer come from defra-internal-frontend",
+        "body": "Step 1 of the brief.\n\n- layouts/main.njk, the docs chrome, the v3 error pages and the branding\n  examples call the package's wrcHeader, wrcServiceHeader and wrcFooter.\n- The account menu moves to the top bar and the regulator's organisation to\n  the end of the navigation band, as in production.\n- The package's language bar replaces the v3 and v4 language selector include.\n- The package's chrome Sass is imported in application.scss; the local\n  header and footer macros and their styles are deleted.\n- One local rule stays for service navigations called outside the package's\n  service header (producer view version 2).\n\nNo wording on any page changes. Footers are pixel-identical before and after.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T12:37:25Z",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "e85d6032051103f93fae33b19af6d525250f1c44",
+            "shortSha": "e85d603",
+            "subject": "feat(chrome): header, service header and footer come from defra-internal-frontend",
+            "isoDate": "2026-11-23T12:37:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e85d6032051103f93fae33b19af6d525250f1c44"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(v4): v4 hides Not submitted",
@@ -5502,162 +5672,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/15a47cc5a00e23836174b370bbfae54969689595"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): approved people say applications on every allocation screen",
-        "body": "The basic user's tabs, the allocation errors and banners, bulk assign,\nassign by number and the list's status column said \"submission\" on\napproved and delegated people, where these are applications for people.\nThe admin tabs already took the section's noun; now the shared allocation\nscreens do too, through wf.copy.noun ('submission' by default).\nRegistration, packaging data and certificates are unchanged.\n\nThe approved people list's status column reads \"Application status\".\n\nCopy-from-user: chat, 16 Nov 2026 (\"update this as noted\": submissions to applications on approved people; Application status column agreed in chat)",
-        "date": "2026-11-16",
-        "isoDate": "2026-11-16T14:36:26Z",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "24257acdf5273b27c57381ba6444cfb9aeb6309b",
-            "shortSha": "24257ac",
-            "subject": "fix(v4): approved people say applications on every allocation screen",
-            "isoDate": "2026-11-16T14:36:26Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/24257acdf5273b27c57381ba6444cfb9aeb6309b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): nominee list leaves out a rejected applicant",
-        "body": "After rejecting an organisation's approved person application, the\n\"select new approved person\" list still offered that applicant, because\nit is built from everyone on the organisation's record. Anyone whose\napplication is Rejected, in the data or this session, is now left out.\n\nChecked on 000103: rejecting John Irvine, then nominating, lists Adam\nCoates, Mark Drinkhill, Harry Taylor, Katie Mitchell and Someone new.",
-        "date": "2026-11-16",
-        "isoDate": "2026-11-16T14:23:22Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "fe7da67caa13cae5e9881aa0110b801e6b7e947a",
-            "shortSha": "fe7da67",
-            "subject": "fix(v4): nominee list leaves out a rejected applicant",
-            "isoDate": "2026-11-16T14:23:22Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fe7da67caa13cae5e9881aa0110b801e6b7e947a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): hide the re-submission suffix on registration references",
-        "body": "A re-submission's reference carries -R1, -R2 as a key for the prototype's\ndata only. A displayRef filter strips it wherever v4 shows a registration\nreference: the list, search results, the details summary and the regulator\nindex dashboard exploration. Links and form values keep the full key.",
-        "date": "2026-11-16",
-        "isoDate": "2026-11-16T11:57:09Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "730bb113b4371800840b39edeb7540106b0f4f70",
-            "shortSha": "730bb11",
-            "subject": "fix(v4): hide the re-submission suffix on registration references",
-            "isoDate": "2026-11-16T11:57:09Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/730bb113b4371800840b39edeb7540106b0f4f70"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): one feature flag for submission history",
-        "body": "\"Showing previous submissions on the current submission\"\n(a21-previous-submissions) now turns on all of submission history: the\ntimeline on registration, packaging data and certificate details, and the\nSubmission history and Power BI rows and page on registration and\npackaging data. The separate \"Submission history\" checkbox and\na21-submission-history go.\n\nCopy-from-user: chat, 16 Nov 2026 (merge the two flags; keep \"Showing previous submissions on the current submission\")",
-        "date": "2026-11-16",
-        "isoDate": "2026-11-16T08:19:42Z",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "04c7fcaa7ea1aa135626ecdbd420656c168cd3a0",
-            "shortSha": "04c7fca",
-            "subject": "feat(v4): one feature flag for submission history",
-            "isoDate": "2026-11-16T08:19:42Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/04c7fcaa7ea1aa135626ecdbd420656c168cd3a0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): Power BI link says \"(opens in new tab)\" in sentence case",
-        "body": "Matches every other new-tab link in the prototype.\n\nCopy-from-user: chat, 14 Nov 2026 (\"ensure we use (opens in new tab) everywhere\"; sentence case)",
-        "date": "2026-11-14",
-        "isoDate": "2026-11-14T17:10:49Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "236274e363682d663949754db0017f0321a96644",
-            "shortSha": "236274e",
-            "subject": "fix(v4): Power BI link says \"(opens in new tab)\" in sentence case",
-            "isoDate": "2026-11-14T17:10:49Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/236274e363682d663949754db0017f0321a96644"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): packaging data Power BI row follows the previous submissions flag",
-        "body": "Flag off, the summary keeps its original Packaging data row; flag on, it\nshows the Submission history and Power BI rows instead.\n\nCopy-from-user: chat, 14 Nov 2026 (\"ensure the power bi change also only shows on the feature flag\"); the Packaging data row is restored verbatim",
-        "date": "2026-11-14",
-        "isoDate": "2026-11-14T17:09:35Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "359439a260304dc7e472c2c717bddbeba1727c74",
-            "shortSha": "359439a",
-            "subject": "fix(v4): packaging data Power BI row follows the previous submissions flag",
-            "isoDate": "2026-11-14T17:09:35Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/359439a260304dc7e472c2c717bddbeba1727c74"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): packaging data summary links to Submission history and Power BI",
-        "body": "The organisation summary on packaging data details replaces its \"Packaging\ndata\" Power BI sentence with two rows: Submission history (the link to the\nSubmission history page, flag a21-previous-submissions on) and Power BI\n(View, opens in a new tab). The Submission history row leaves the\nSubmission details list. The Submission history page shows neither row.\n\nCopy-from-user: chat, 14 Nov 2026 (\"Changes to Submission history\", \"another one called Power BI - then the row is View (Opens in new tab)\")",
-        "date": "2026-11-14",
-        "isoDate": "2026-11-14T17:08:27Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "327e3f7eae1f25aa08255c6b23100ac0207b8d8e",
-            "shortSha": "327e3f7",
-            "subject": "feat(v4): packaging data summary links to Submission history and Power BI",
-            "isoDate": "2026-11-14T17:08:27Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/327e3f7eae1f25aa08255c6b23100ac0207b8d8e"
-          }
-        ]
-      },
-      {
-        "slug": "v4-submission-history-page",
-        "title": "feat(v4): submission history opens on its own page, in a new tab",
-        "body": "Registration and packaging data details lose the Previous submissions\nsection. With the previous submissions flag on, Submission details gains a\n\"Submission history\" row whose link opens a new page in a new tab: the\norganisation name as caption, the organisation summary (no Power BI row),\nthen \"Historical data submissions\" and the same table, its registration\ncolumn now \"Reference number\".\n\nThe organisation summaries move into an include per section, shared by\nboth pages, and each section's case lookup into one function the details\nand Submission history routes share.\n\nBrief: briefs/2026-11-13-v4-historical-submissions-page.md",
-        "date": "2026-11-14",
-        "isoDate": "2026-11-14T17:05:15Z",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "1107acdf366cf8b29c95322e544fdaf82d2f12f2",
-            "shortSha": "1107acd",
-            "subject": "feat(v4): submission history opens on its own page, in a new tab",
-            "isoDate": "2026-11-14T17:05:15Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1107acdf366cf8b29c95322e544fdaf82d2f12f2"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): previous submissions sit in a details, closed by default",
-        "body": "Registration and packaging data details: the Previous submissions section is\nnow one govukDetails, its summary the section's existing heading, so the page\nstays compact until someone opens it. Still behind a21-previous-submissions.\n\nCopy-from-user: chose \"Details\" in chat, 13 Nov 2026; summary reuses the existing heading \"Previous submissions\"",
-        "date": "2026-11-13",
-        "isoDate": "2026-11-13T16:13:34Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "2b358351522789f76c850a0da147e4bb6bb7c0e6",
-            "shortSha": "2b35835",
-            "subject": "feat(v4): previous submissions sit in a details, closed by default",
-            "isoDate": "2026-11-13T16:13:34Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2b358351522789f76c850a0da147e4bb6bb7c0e6"
-          }
-        ]
       }
     ],
     "cdp-migration-option-3": [
+      {
+        "slug": null,
+        "title": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+        "body": "Step 2a of the brief. The 11 templates that called mojSubNavigation now\ncall the package component, imported once in layouts/main.njk. The rendered\nmarkup differs only in whitespace. Hand-built v3 sub navigations are left\nfor a decision: the package component cannot show their count badges.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T12:59:58Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "3f95a52b116ac010334c1a9f926dd1accc3855f3",
+            "shortSha": "3f95a52",
+            "subject": "feat(sub-navigation): v3 and v4 macro calls use the package's wrcSubnavigation",
+            "isoDate": "2026-11-23T12:59:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3f95a52b116ac010334c1a9f926dd1accc3855f3"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(registration): re-submissions are their own submissions, Accepted or Rejected",
@@ -6199,23 +6233,6 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f18963f03f770e352b18ca1a4f161c1f24dcc04"
           }
         ]
-      },
-      {
-        "slug": "rename-direct-registrants-to-registration",
-        "title": "change(registration): rename direct-registrants to registration",
-        "body": "Why the journey was filed under \"direct registrants\" but has always covered\ncompliance schemes too — the list carries a producer-type sub-navigation\nsplitting 103 direct producers from 22 compliance schemes. The name said\notherwise.\n\n- Pages move from /v3/direct-registrants/registration/ to /v3/registration/,\n  flattening the container and feature folders into one so the path no longer\n  repeats the word.\n- Route modules renamed to registration.js, registration-details-tabs.js and\n  registration-details-tasklist.js, with their register functions to match.\n- file-download.njk folds in from manage-registration, which held nothing\n  else. The caseworking allocation and registration journeys that link to it\n  now point at /v3/registration/file-download.\n- The home page sub-navigation and section heading read Registration, and the\n  docs topic moves to /docs/registration.\n\nOld URLs 301 to the new ones, keeping any query string, so the orgId, tab and\nproducer-type these pages need survive the hop. The old folder paths are added\nto milestones.json historicalPaths so the cards keep their pre-rename history.\n\nMilestone ids and the dr3-* session keys are unchanged — change records\nreference the ids, and the keys are internal.\n\n\nClaude-Session: https://claude.ai/code/session_01GcDzzd7VeAeULhR48JWaDr",
-        "date": "2026-08-27",
-        "isoDate": "2026-08-27T16:05:46+01:00",
-        "fileCount": 48,
-        "commits": [
-          {
-            "sha": "c9306da75e68adacdb4fdcf783bc5c8b321ed96d",
-            "shortSha": "c9306da",
-            "subject": "change(registration): rename direct-registrants to registration",
-            "isoDate": "2026-08-27T16:05:46+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c9306da75e68adacdb4fdcf783bc5c8b321ed96d"
-          }
-        ]
       }
     ],
     "cdp-migration-option-4": [
@@ -6313,6 +6330,23 @@
       }
     ],
     "direct-registrants-compliance-checks": [
+      {
+        "slug": null,
+        "title": "feat(chrome): prototype tag in the header replaces the phase banner",
+        "body": "The phase banner on v3 and v4 pages was clunky. The \"Prototype: vN\" tag\nnow sits in the service navigation, before the regulator name. The\n\"View page changes\" and \"View requirements\" buttons move above the\nfooter, because the branded footer has no prototype tools slot.\n\nCopy-from-user: chat, 23 Nov 2026 — \"change the prototype banner ... add a prototype tag in the header instead\"; tag wording chosen as \"Prototype: v4\"",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T15:58:56Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "c77df4ca854705273456debe913ef5226e4348ae",
+            "shortSha": "c77df4c",
+            "subject": "feat(chrome): prototype tag in the header replaces the phase banner",
+            "isoDate": "2026-11-23T15:58:56Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c77df4ca854705273456debe913ef5226e4348ae"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(registration): re-submissions are their own submissions, Accepted or Rejected",
@@ -6992,6 +7026,23 @@
     "design-system-branding": [
       {
         "slug": null,
+        "title": "feat(chrome): header, service header and footer come from defra-internal-frontend",
+        "body": "Step 1 of the brief.\n\n- layouts/main.njk, the docs chrome, the v3 error pages and the branding\n  examples call the package's wrcHeader, wrcServiceHeader and wrcFooter.\n- The account menu moves to the top bar and the regulator's organisation to\n  the end of the navigation band, as in production.\n- The package's language bar replaces the v3 and v4 language selector include.\n- The package's chrome Sass is imported in application.scss; the local\n  header and footer macros and their styles are deleted.\n- One local rule stays for service navigations called outside the package's\n  service header (producer view version 2).\n\nNo wording on any page changes. Footers are pixel-identical before and after.\n\nBrief: briefs/2026-11-23-use-defra-internal-frontend-components.md",
+        "date": "2026-11-23",
+        "isoDate": "2026-11-23T12:37:25Z",
+        "fileCount": 27,
+        "commits": [
+          {
+            "sha": "e85d6032051103f93fae33b19af6d525250f1c44",
+            "shortSha": "e85d603",
+            "subject": "feat(chrome): header, service header and footer come from defra-internal-frontend",
+            "isoDate": "2026-11-23T12:37:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e85d6032051103f93fae33b19af6d525250f1c44"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "feat(docs): one assessment page per feature, at /assessments",
         "body": "Audits, readiness checks, gap analyses and build verdicts were spread over\nabout 30 docs, most out of date. Each feature now has one entry in\napp/docs/_assessments.json, listing the docs that already assess it as\nchildren. /assessments works out, on each request, whether the feature is\ndoing the right thing (findings register or requirements) and built the\nright way (scenarios and accessibility), and whether it is ready for build.\n\n- Rules (user, 18 Nov 2026): only high-severity gaps block, accessibility is\n  required, and any change to the feature's pages since a child was\n  assessed means a re-check. No verdict is written into any doc.\n- The allocation lists' readiness doc moves to the archive and stays as the\n  accessibility child. The CSoC allocation gaps doc loses its verdict line.\n- brief-status prints one Assessments line on every message.\n- CLAUDE.md, CLAUDE-AGENTS.md, five skills and three agents route every\n  audit to the feature's child, never a new doc.\n\nBrief: briefs/2026-11-18-feature-assessments.md",
         "date": "2026-11-18",
@@ -7543,58 +7594,6 @@
             "subject": "feat(v3): drop the repeated heading block from the index pages",
             "isoDate": "2026-08-19T12:46:19+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1c235ac6aea3739aca629663e3d25b3f36e715be"
-          }
-        ]
-      },
-      {
-        "slug": "defra-chrome-across-v3-and-docs",
-        "title": "fix(branding): give MoJ components the Defra typeface",
-        "body": "Why MoJ Frontend is a Prototype Kit plugin, and plugin stylesheets compile\nbefore this project's own — before application.scss re-asserts the typeface\ntoken. MoJ compiled against govuk-frontend's default and baked the literal\n\"GDS Transport\", arial, sans-serif into 53 of its rules, so there was no\ncustom property for the token to reach.\n\nIts components kept GDS Transport on pages where everything else had\nswitched: the documentation topic navigation, the contents list down the\nside of a doc, the sortable tables.\n\nMatched on the class prefix rather than listed component by component, so\nit does not go stale the first time someone reaches for another one. Scoped\nto .defra-internal, so unbranded pages are untouched — checked: v1, v2 and\nthe GOV.UK comparison page still render in GDS Transport, and no element on\nany branded page does.",
-        "date": "2026-08-19",
-        "isoDate": "2026-08-19T11:25:54+01:00",
-        "fileCount": 15,
-        "commits": [
-          {
-            "sha": "2cc0735727643bad53383b2983043bab953ba43d",
-            "shortSha": "2cc0735",
-            "subject": "fix(branding): give MoJ components the Defra typeface",
-            "isoDate": "2026-08-19T11:25:54+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2cc0735727643bad53383b2983043bab953ba43d"
-          },
-          {
-            "sha": "657de5c69b3956ee12fc0000263d13c69a6f8fbc",
-            "shortSha": "657de5c",
-            "subject": "docs(defra-internal): bring the README in step with where the brand is applied",
-            "isoDate": "2026-08-19T11:00:37+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/657de5c69b3956ee12fc0000263d13c69a6f8fbc"
-          },
-          {
-            "sha": "1f676fb8aa719a78257f5e18f9e2e949292e7332",
-            "shortSha": "1f676fb",
-            "subject": "fix(docs): class the real body tag, not a stylesheet comment about it",
-            "isoDate": "2026-08-19T10:56:50+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1f676fb8aa719a78257f5e18f9e2e949292e7332"
-          },
-          {
-            "sha": "6ee0233559a5170a0a020db08180889d46321586",
-            "shortSha": "6ee0233",
-            "subject": "feat(docs): render the documentation chrome from one shared component",
-            "isoDate": "2026-08-19T10:55:14+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6ee0233559a5170a0a020db08180889d46321586"
-          },
-          {
-            "sha": "721f410ae762b5295a562eb6585319b55ee84c36",
-            "shortSha": "721f410",
-            "subject": "feat(branding): put the prototype shell in the Defra documentation chrome",
-            "isoDate": "2026-08-19T10:48:57+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/721f410ae762b5295a562eb6585319b55ee84c36"
-          },
-          {
-            "sha": "ec1f222998cb1b602dddd39daef47e08cda4ee74",
-            "shortSha": "ec1f222",
-            "subject": "feat(v3): brand the whole version with the Defra internal chrome",
-            "isoDate": "2026-08-19T10:46:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ec1f222998cb1b602dddd39daef47e08cda4ee74"
           }
         ]
       }

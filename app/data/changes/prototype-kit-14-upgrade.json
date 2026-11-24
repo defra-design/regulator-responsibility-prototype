@@ -1,0 +1,13 @@
+{
+  "slug": "prototype-kit-14-upgrade",
+  "title": "Upgrade the prototype to Prototype Kit 14",
+  "type": "change",
+  "categories": ["logic"],
+  "date": "2026-11-24",
+  "why": "The prototype was one major version behind on the GOV.UK Prototype Kit. Version 13 gets no more fixes.\n\n**What changed**\n\n- The prototype uses Prototype Kit 14.0.3, GOV.UK Frontend 6.6.0 and DWP Frontend 5.1.1.\n- The prototype needs Node 22 or later to run.\n- Three addresses use a pattern the new kit does not accept. They are rewritten and go to the same pages.\n\n**What did not change**\n\n- No page, wording or journey changed. A comparison of 1,142 pages found no difference, except on 14 pages that already showed the kit's error page.\n- MoJ Frontend stays at 11.1.0. Version 12 does not work with the kit yet.\n- The hosted prototype is not tested until the next deploy.",
+  "hideSections": ["before-and-after", "userflow"],
+  "pages": [
+    { "label": "Regulator index, dashboard layout", "url": "/v4/explorations/regulator-index/dashboard" },
+    { "label": "Old registration address, which redirects", "url": "/v3/registration/index" }
+  ]
+}
