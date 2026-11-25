@@ -30,7 +30,7 @@ This file contains detailed patterns, examples, and reference material extracted
 
 *Component reference:*
 - `app/docs/shared/reference/MOJ_FRONTEND.md` — MoJ Frontend v11 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
-- `app/docs/shared/reference/DWP_FRONTEND.md` — DWP Frontend v5 component and pattern reference (<https://design-system.dwp.gov.uk/>). Covers the installed macros (internal-service header/footer, side/horizontal navigation, timeline, quick reference, key details bar, language toggle, UC section/action cards) plus DWP's published patterns, templates, guidance, and research write-ups. Use as a third source of approved patterns after GOV.UK and MoJ — particularly for internal services without GOV.UK branding. Pinned to v4.1.0 (v4.x requires GOV.UK Frontend 6).
+- `app/docs/shared/reference/DWP_FRONTEND.md` — DWP Frontend v5 component and pattern reference (package not installed since 25 Nov 2026) (<https://design-system.dwp.gov.uk/>). Covers the installed macros (internal-service header/footer, side/horizontal navigation, timeline, quick reference, key details bar, language toggle, UC section/action cards) plus DWP's published patterns, templates, guidance, and research write-ups. Use as a third source of approved patterns after GOV.UK and MoJ — particularly for internal services without GOV.UK branding. Pinned to v4.1.0 (v4.x requires GOV.UK Frontend 6).
 
 ---
 
@@ -590,7 +590,7 @@ Read before touching statuses, dates, obligations, allocation or mock data.
 - Guidance and regulations: `app/docs/shared/guidance/`
 - Certificates of compliance: `app/docs/certificates-of-compliance/`
 - MoJ Frontend v11 components: `app/docs/shared/reference/MOJ_FRONTEND.md`
-- DWP Frontend v5 components and patterns: `app/docs/shared/reference/DWP_FRONTEND.md`
+- DWP Frontend v5 components and patterns: `app/docs/shared/reference/DWP_FRONTEND.md` (not installed since 25 Nov 2026)
 - GDS AI Playbook (Feb 2025) summary: `app/docs/shared/guidance/ai-playbook.md`. Apply it whenever a design proposes AI, auto-flagging or auto-accept: start from the need; a decision with legal effect (grant, refuse, accept, reject, cancel) stays with a human, and automation only supports it (playbook p.73; whether UK GDPR Art 22 applies is for legal to confirm); show automated output as a finding to check, with its reason.
 
 **Key domain timing (pEPR annual cycle):** Spans three years. Recycling obligations for a compliance year are based on packaging data from the **preceding** year, and certified in the **following** year:
@@ -654,7 +654,7 @@ Pages in `app/views/` are auto-served as GET — `routes.js` is only needed for 
 - **Framework:** GOV.UK Prototype Kit v14.0.3 (needs Node 22 or later)
 - **Templating:** Nunjucks (`.njk`)
 - **Backend:** Node.js / Express.js 5. Route paths: a wildcard needs a name (`/*splat`), and there are no inline patterns such as `:name(a|b)`. A request with no body gets `{}` from shared middleware in `app/routes.js`
-- **Frontend:** GOV.UK Frontend v6.6.0, MoJ Frontend v11.1.0 (pinned: v12 needs `node_modules` on the Sass load path, which the kit does not set), DWP Frontend v5
+- **Frontend:** GOV.UK Frontend v6.6.0, MoJ Frontend v11.1.0 (pinned: v12 needs `node_modules` on the Sass load path, which the kit does not set). DWP Frontend is not installed (removed 25 Nov 2026)
 - **Styling:** Sass/SCSS
 - **Data:** JSON with session management
 - **Markdown:** Marked
