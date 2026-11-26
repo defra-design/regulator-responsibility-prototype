@@ -17,7 +17,7 @@ Tags: `grounded` = a source shows it · `team-stated` = someone said it, with da
 
 Decided by the designer on 26 November 2026, for future design work. The built v4 pages do not all do this yet. `team-stated`
 
-- One case holds every submitted version. A re-submission is a new version of the same case (`briefs/2026-11-26-one-case-with-versions.md`).
+- One case holds the original submission and every re-submission (`briefs/2026-11-26-one-case-with-re-submissions.md`).
 - Assignment is for each case and each task (`briefs/2026-11-19-allocation-by-region.md`).
 - Roles and teams are set in Entra ID. An agency can have several teams.
 - One dashboard across case types is the entry point. The lists for each case type stay as filtered views of it (`briefs/2026-11-12-regulator-index.md`).
@@ -28,7 +28,7 @@ Decided by the designer on 26 November 2026, for future design work. The built v
 ### Q1. Can a case be cancelled after it is accepted or granted?
 
 - **The overview says:** the first CSoC delivery has the states SUBMITTED → ACCEPTED | CANCELLED. Its registration example has `approved` and `rejected` as terminal states. ("How we're delivering it"; "How cases and tasks are configured".) `grounded`
-- **What we need:** a regulator can cancel an Accepted CSoC and a Granted registration. The designer says the regulations require this. `team-stated` (26 November 2026; regulation reference to add)
+- **What we need:** a regulator can cancel an Accepted CSoC and a Granted registration. The regulations require this. `team-stated` (designer, 26 November 2026)
 - **In the prototype:** the Cancel action shows on an Accepted CSoC (`app/views/v4/includes/detail-action-buttons.njk`). Cancelled is a status for registration originals (`CLAUDE.md`, "Domain"). `grounded`
 - **Question:** can a case type allow a move out of an accepted or granted state? If a producer submits again after a cancellation, is that the same case or a new one?
 
@@ -61,7 +61,7 @@ Decided by the designer on 26 November 2026, for future design work. The built v
 
 - **The overview says:** the source system supplies `displayData` when the case is created, and the dashboard list sorts, filters and pages on those fields. ("Source system contract".) `grounded`
 - **What we need:** most v4 list columns are known at creation: organisation name, organisation ID, reference number, date submitted, relevant year. Some can change later, such as a re-submission's status and the CSoC percentage met. `inferred` (from `app/views/v4/VERSION.md` and the list includes; not checked column by column)
-- **Question:** is `displayData` updated when a new version of a submission arrives? Can a list search on fields in it?
+- **Question:** is `displayData` updated when a re-submission arrives? Can a list search on fields in it?
 
 ### Q7. Is self-assignment set for each role or agency?
 

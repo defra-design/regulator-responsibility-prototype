@@ -57,7 +57,7 @@ A **GOV.UK Prototype Kit** app exploring how UK regulators receive, review and a
 **Domain — read CLAUDE-REFERENCE.md "Domain rules" before touching statuses, dates, obligations, allocation or mock data.** The rules that must always hold:
 - Obligations for year Y come from Y−1 packaging data and are certified by 31 January Y+1.
 - Overall obligation "Met" ⇒ every material Met; "Not met" ⇒ at least one material Not met.
-- Registration originals: Pending, Queried, Granted, Refused, Cancelled (Cancelled is originals only). Re-submissions: Pending, Queried, Accepted, Rejected, following a Granted or Refused original. A re-submission is a new version of the same case, and every submitted version stays on record (user, 26 Nov 2026). Pages built before then show each submission as its own row: `briefs/2026-11-26-case-management-model.md`.
+- Registration originals: Pending, Queried, Granted, Refused, Cancelled (Cancelled is originals only). Re-submissions: Pending, Queried, Accepted, Rejected, following a Granted or Refused original. A re-submission belongs to the same case as the original submission, and every submission stays on record (user, 26 Nov 2026). Pages built before then show each submission as its own row: `briefs/2026-11-26-case-management-model.md`.
 - CSoC: Pending, Accepted, Cancelled, Not submitted — reject and cancel are the same action. Never blur the two vocabularies.
 - Only the admin user allocates. Basic users never assign themselves work — by design, never flag it as a gap.
 - AI, auto-flagging or auto-accept: a decision with legal effect stays with a human; show automated output as a finding to check, with its reason (`app/docs/shared/guidance/ai-playbook.md`).
