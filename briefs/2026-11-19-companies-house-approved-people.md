@@ -29,7 +29,7 @@ area: v4 approved people
 - **Out of scope:** [each with its reason]
 - **Constraints:** From CLAUDE.md, "Auto approve" needs a decision here: a decision with legal effect stays with a human; automated output is shown as a finding to check, with its reason. [Others to add.]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
-- **Decisions already made:** Companies House checks run in the system, inline (user, earlier decision in memory `feedback-integrated-api-checks`).
+- **Decisions already made:** Companies House checks run in the system, inline (user, earlier decision in memory `feedback-integrated-api-checks`). "Auto approve" is the future concept in `2026-11-26-auto-approve.md` and "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo) (user, 26 Nov 2026).
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]

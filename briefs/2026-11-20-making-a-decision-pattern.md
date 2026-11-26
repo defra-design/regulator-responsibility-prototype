@@ -33,7 +33,7 @@ area: docs — design patterns (app/docs/design-patterns/patterns/)
   - Nothing in the library is signed off; docs styling lives in `_docs.scss`, no per-doc styling.
   - The nine pattern files and `patterns.html` have uncommitted changes in the working tree today. Check `git status` before editing them.
 - **Data:** Not needed — a static docs page. The example needs one sample organisation and period. **To confirm** which.
-- **Decisions already made:** None recorded.
+- **Decisions already made:** For future design (user, 26 Nov 2026): grant and accept get an optional note, not a required reason. Cancel after a decision stays, verbatim: "regulations say granted and accepted can be cancelled so this is a regaultion requirement, proposal isnt true". Attachments are in future scope (`2026-11-26-attachments.md`). Source: "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo), which records each decision with its reason and the submission version it was made against, and treats accepted and approved as final.
 - **Assumptions:** marked above.
 
 **Clarity:** after round 0 (files read, no questions answered yet)

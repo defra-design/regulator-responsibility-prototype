@@ -64,6 +64,7 @@ area: v4 regulator index
   - The prototype's "today" is the real clock and the mock data's dates are fixed, so week-on-week counts would fall to zero as time passes. This page counts age and arrivals against a fixed prototype date instead: the latest submission date in each workflow, worked out separately for each (User, 12 Nov 2026, after S12 showed one global date puts all registration and packaging work over 28 days).
   - Mock data is used as it is, with no seeding (User, 12 Nov 2026).
 - **Decisions already made:**
+  - Future design (user selected "Both", 26 Nov 2026): one dashboard across case types as the entry point, with the current lists kept as filtered views of it. Source: "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo), whose CM Dashboard has a work queue of unallocated cases ordered by time in queue, team workload with a state breakdown, and assign, reassign and bulk assign, across all case types.
   - New design variant, fresh page; future release; four workflows; team lead sees status, allocation, age and arrivals, then their own cases; caseworker sees own Pending and Queried oldest first plus recently completed; age bands; 7 days vs previous 7; fixed prototype date; no seeding (User, 12 Nov 2026).
   - Index went back to option 2's layout on 19 Oct 2026; options A–C kept as variants; option D not decided (design options doc).
 - **Assumptions:**

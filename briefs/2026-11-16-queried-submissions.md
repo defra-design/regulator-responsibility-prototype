@@ -22,7 +22,7 @@ area: v4 registration and packaging data
 - **Out of scope:** [each with its reason]
 - **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
-- **Decisions already made:** [what, who, when]
+- **Decisions already made:** Future design (user, 26 Nov 2026, verbatim): "agree with doc. Same case but updated version. the goal is still to have a record of all submited versions for a case". So a query is answered on the same case, as a new version. This changes the 22 Oct 2026 model (every submission is its own row) for future design; the built v4 pages still follow the old model. Source: "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo), which has queried → respond → in-review on one case. Related: `2026-11-26-one-case-with-versions.md`.
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]

@@ -26,7 +26,7 @@ area: [To confirm]
 - **Out of scope:** [each with its reason]
 - **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
-- **Decisions already made:** [what, who, when]
+- **Decisions already made:** Compare versions is in future design scope (user selected, 26 Nov 2026). Versions sit on one case (`2026-11-26-one-case-with-versions.md`). "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo) says every version stays fetchable and a diff can be shown to the caseworker. It covers versions of one case only; comparing year on year is not in that doc.
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]

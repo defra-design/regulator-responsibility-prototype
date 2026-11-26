@@ -24,7 +24,7 @@ area: [To confirm]
 - **Out of scope:** [each with its reason]
 - **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
-- **Decisions already made:** [what, who, when]
+- **Decisions already made:** Non-submissions are a separate future case type that does not start from a submission; the v4 "no Not submitted" decision holds for submission cases (user selected, 26 Nov 2026). The "notified by email" confirmation wording stays as it is (user selected, 26 Nov 2026). Source: "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo), which puts late, missing and never-made submissions in a separate future "compliance intelligence" domain that raises them as cases, and puts outbound comms in a future notifications domain.
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]

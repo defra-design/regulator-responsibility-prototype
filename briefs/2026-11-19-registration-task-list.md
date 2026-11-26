@@ -28,6 +28,8 @@ area: v4 registration and packaging data
 - **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
 - **Decisions already made:** Original and re-submission stay separate; every submission is its own row (user, 22 Oct 2026, memory `project-resubmission-follows-decision`). v4 packaging is its own process (memory `project-v4-packaging-separate-process`). This brief may reopen both: confirm.
+  - Reopened for future design (user, 26 Nov 2026, verbatim): "agree with doc. Same case but updated version. the goal is still to have a record of all submited versions for a case"; "correct assignment is per case and task. registration is a task, packaging is a task. csoc is a task. we should do regi and packaging as linked cases yes"; "all seprate but h1 packagaing data should be linked to registration and assigned autimaclly to whoever was assigned to the reg case". Source: "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo), where a case has required tasks, each with its own state and assignee, and the case cannot be decided until they are done.
+  - To confirm: the 19 Nov note puts Packaging file H1 in registration's task list; the 26 Nov answer keeps it a separate case, linked to registration.
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]

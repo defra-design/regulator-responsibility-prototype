@@ -39,7 +39,7 @@ area: v4 registration, v4 packaging data
 - **Out of scope:** the H2 packaging checklist, small direct registrants, compliance schemes and other nations: later, not at this point (user, 24 Nov 2026). v3: v4 only (user, 24 Nov 2026).
 - **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
-- **Decisions already made:** [what, who, when]
+- **Decisions already made:** Future design (user, 26 Nov 2026): assignment is per case and task. "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo) breaks a case into required tasks, each with its own state, notes and assignee; the decision is blocked until required tasks are done. Checks here map onto those tasks. Attachments on a case or task are a separate brief: `2026-11-26-attachments.md`.
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]
