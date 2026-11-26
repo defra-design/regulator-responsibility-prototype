@@ -26,7 +26,7 @@ area: [To confirm]
 - **Out of scope:** [each with its reason]
 - **Constraints:** [regulations and deadlines, v3 or v4, frozen areas, the live service, what must keep working]
 - **Data:** [records, fields and statuses; where they come from; which states the mock data must show; how many rows]
-- **Decisions already made:** [what, who, when]
+- **Decisions already made:** Continue as planned (user selected, 26 Nov 2026). The case management overview has no view of one organisation across cases and years, so where this sits in the architecture is an open question for the architect. Open questions for the architect: `app/docs/cdp-across-journeys/requirements/case-management-alignment.md` (Q4).
 - **Assumptions:**
 
 **Clarity:** [final scorecard from the brief skill's clarity gate: Goal and outcomes, Users and evidence, Scope, Data and rules, Done]
