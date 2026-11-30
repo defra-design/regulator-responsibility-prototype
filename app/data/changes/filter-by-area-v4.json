@@ -1,0 +1,38 @@
+{
+  "slug": "filter-by-area-v4",
+  "title": "Filter registration and packaging data by area",
+  "type": "new",
+  "categories": ["logic", "visual", "data"],
+  "date": "2026-11-30",
+  "why": "Admin users had one national list of submissions. They could not see or assign the work for one Environment Agency area, such as North West. This is a first step towards CWM-06 and CWM-18. It does not assign work to area teams.\n\n**What changed**\n\n- A new feature flag on the home page: Filtering submissions by area. It is off by default.\n- With the flag on, admin users get a Filter by area dropdown and an Area column on the registration and packaging data lists.\n- The area stays chosen across tabs, producer types and both lists, until All areas is chosen.\n- Tab counts show the chosen area only. With North West chosen, Unassigned goes from 30 to 6.\n- Assigning several at once uses the chosen area only.\n- Search and the CSV download still cover every area. The download gets an Area column.\n- Registration and packaging data details show an Area row.\n- Basic users see no change.\n\n**About the area**\n\n- The area is worked out from the producer's registered postcode. The mapping is ours, not the Environment Agency's.\n- 3 producers had overseas addresses and no area. They now have England addresses.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["CWM-06", "CWM-18"],
+  "pages": [
+    { "label": "Home page feature flags", "url": "/" },
+    { "label": "Registration, large producers, North West", "url": "/v4/registration?producer-type=large-producer&a21-area-filter=on&a21-area=North+West" },
+    { "label": "Packaging data, North West", "url": "/v4/packaging-data?a21-area-filter=on&a21-area=North+West" },
+    { "label": "Registration details", "url": "/v4/registration/registration-details?ref=R26EP2324252627&a21-area-filter=on" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Feature flags",
+      "before": "changes/filter-by-area-v4/before--feature-flags.png",
+      "after": "changes/filter-by-area-v4/after--feature-flags.png"
+    },
+    {
+      "label": "Registration search and filter",
+      "before": "changes/filter-by-area-v4/before--registration-search-and-filter.png",
+      "after": "changes/filter-by-area-v4/after--registration-search-and-filter.png"
+    },
+    {
+      "label": "Registration unassigned tab",
+      "before": "changes/filter-by-area-v4/before--registration-unassigned-tab.png",
+      "after": "changes/filter-by-area-v4/after--registration-unassigned-tab.png"
+    },
+    {
+      "label": "Registration details",
+      "before": "changes/filter-by-area-v4/before--registration-details.png",
+      "after": "changes/filter-by-area-v4/after--registration-details.png"
+    }
+  ]
+}
