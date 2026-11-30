@@ -52,7 +52,7 @@ If you believe content needs to change to complete a task, STOP and ask first. W
 
 A **GOV.UK Prototype Kit** app exploring how UK regulators receive, review and assess producer and compliance scheme registration and packaging data. Users: information management staff, data analysts, compliance officers. The developer is an interaction designer with coding experience.
 
-**User needs:** `/docs/caseworking/research/regulator-user-needs`. Cite IDs `MON`, `CWM`, `INV`, `ENG`, `AUD`, `NFR`, `ACC`, `FEE`, `DAT` with two digits (`CWM-04`). The `MA`/`CM`/`AI`/`EC`/`AP`/`XC` and `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`/`ALLOC` IDs are dead.
+**User needs:** `/docs/caseworking/research/regulator-user-needs`. Never make up a user need: use only the needs the user uploads, verbatim. Cite IDs `MON`, `CWM`, `INV`, `ENG`, `AUD`, `NFR`, `ACC`, `FEE`, `DAT` with two digits (`CWM-04`). The `MA`/`CM`/`AI`/`EC`/`AP`/`XC` and `CC`/`SPV`/`TD`/`CWA`/`PAY`/`SAN`/`ALLOC` IDs are dead.
 
 **Domain — read CLAUDE-REFERENCE.md "Domain rules" before touching statuses, dates, obligations, allocation or mock data.** The rules that must always hold:
 - Obligations for year Y come from Y−1 packaging data and are certified by 31 January Y+1.
