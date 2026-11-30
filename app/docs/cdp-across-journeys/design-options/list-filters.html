@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>Compact list filters</title>
-  <meta name="description" content="Five ways to add compact filters to the CDP re-platform registration, packaging data and approved people lists, tested against the gaps found comparing them with the current service">
+  <title>List filters</title>
+  <meta name="description" content="Every list filter option for the CDP re-platform registration, packaging data and approved people lists, round by round: the region filter, compact filters and the earlier Option 2.0 round">
   <meta name="artifact-type" content="design-options">
-  <meta name="artifact-date" content="2026-11-05">
+  <meta name="artifact-date" content="2026-11-30">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -79,6 +79,15 @@
               <li class="moj-side-navigation__item"><a href="#context">Context</a></li>
               <li class="moj-side-navigation__item"><a href="#gaps">The gaps to close</a></li>
               <li class="moj-side-navigation__item"><a href="#needs">User needs in play</a></li>
+            </ol>
+            <p class="moj-side-navigation__title">Region filter (30 November 2026)</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#region-a">Region A: region dropdown</a></li>
+              <li class="moj-side-navigation__item"><a href="#region-b">Region B: quick links</a></li>
+              <li class="moj-side-navigation__item"><a href="#region-either">Behaviour for both options</a></li>
+            </ol>
+            <p class="moj-side-navigation__title">Compact filters (5 November 2026)</p>
+            <ol class="moj-side-navigation__list">
               <li class="moj-side-navigation__item"><a href="#option-1">Option 1: one filter above the tabs</a></li>
               <li class="moj-side-navigation__item"><a href="#option-2">Option 2: quick filter links in each tab</a></li>
               <li class="moj-side-navigation__item"><a href="#option-3">Option 3: a filter bar in each tab</a></li>
@@ -86,7 +95,13 @@
               <li class="moj-side-navigation__item"><a href="#option-5">Option 5: a dropdown pill for each filter</a></li>
               <li class="moj-side-navigation__item"><a href="#compare">How the options compare</a></li>
               <li class="moj-side-navigation__item"><a href="#open">Open questions</a></li>
-              <li class="moj-side-navigation__item"><a href="#option-2-0">Earlier round: Option 2.0 registration list filters</a></li>
+            </ol>
+            <p class="moj-side-navigation__title">Earlier round: Option 2.0 (October 2026)</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#option-2-0-a">A. Straight copy of CSoC</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2-0-b">B. Tabs only, plus a Re-submissions tab</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2-0-c">C. Filter-free queue, small filter on history only</a></li>
+              <li class="moj-side-navigation__item"><a href="#option-2-0-d">D. As C, plus a year toggle on the queue</a></li>
             </ol>
           </nav>
         </div>
@@ -94,7 +109,7 @@
         <div class="govuk-grid-column-three-quarters">
 
           <span class="govuk-caption-l">Across the journeys</span>
-          <h1 class="govuk-heading-xl">Compact list filters</h1>
+          <h1 class="govuk-heading-xl">List filters</h1>
 
           <section id="context">
             <h2 class="govuk-heading-l">Context</h2>
@@ -140,6 +155,76 @@
               <li><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">DAT-01</a>: to see the details of the query I've made, so I know the data I get is what I need. Its pain point: "complex filtering and various options for slicing the data, makes it hard to confidently trust the data. Incidents have happened when important data dropped off, which delayed important actions."</li>
             </ul>
             <p class="govuk-body">No user need asks for a filter as such. DAT-01 is why every option shows what is filtered and how to clear it, and why none keeps a filter set between visits.</p>
+          </section>
+
+          <section id="region">
+            <h2 class="govuk-heading-l">Region filter</h2>
+            <p class="govuk-body">For the admin user, one region at a time, on registration and packaging data, behind the &ldquo;filtering submissions by region&rdquo; prototype setting. Brief: <code>briefs/2026-11-19-allocation-by-region.md</code>.</p>
+            <p class="govuk-body">Each producer&rsquo;s region is our estimate from its registered postcode, not an Environment Agency record. <span class="inferred">(inferred)</span></p>
+
+            <h3 class="govuk-heading-m" id="region-a">Region A: region dropdown</h3>
+            <div class="mock">
+              <div class="govuk-form-group">
+                <label class="govuk-label govuk-label--s" for="mock-region">Region</label>
+                <select class="govuk-select" id="mock-region"><option>All regions</option><option>East Anglia</option><option>East Midlands</option><option>North</option><option selected>North West</option><option>SE - Central East</option><option>SE - Central West</option><option>SE - South</option><option>South West</option><option>West Midlands</option><option>Yorks &amp; Humber</option></select>
+                <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-left-2">Apply filters</button>
+              </div>
+              <div class="govuk-tabs"><ul class="govuk-tabs__list">
+                <li class="govuk-tabs__list-item govuk-tabs__list-item--selected"><a class="govuk-tabs__tab" href="#">Unassigned (6)</a></li>
+                <li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#">Assigned to me</a></li>
+                <li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#">Assigned to team</a></li>
+                <li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#">Completed</a></li>
+              </ul></div>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-table__caption--s">6 unassigned submissions</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Region</th><th scope="col" class="govuk-table__header">Submission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Belmont Packaging Ltd</a></td><td class="govuk-table__cell">232425</td><td class="govuk-table__cell">R26EP2324252627</td><td class="govuk-table__cell">27 August 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Moderneyes Limited</a></td><td class="govuk-table__cell">900110</td><td class="govuk-table__cell">R26EP1333449006</td><td class="govuk-table__cell">27 August 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">HAPPY PLANTS LIMITED</a></td><td class="govuk-table__cell">900143</td><td class="govuk-table__cell">R26EP2370012283</td><td class="govuk-table__cell">28 August 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">ELNUR UK LIMITED</a></td><td class="govuk-table__cell">900137</td><td class="govuk-table__cell">R26EP2364155411</td><td class="govuk-table__cell">9 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">JOHN HOGG TECHNICAL SOLUTIONS LIMITED</a></td><td class="govuk-table__cell">900125</td><td class="govuk-table__cell">R26EP9285482048</td><td class="govuk-table__cell">15 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Bowland Foods Limited</a></td><td class="govuk-table__cell">272829</td><td class="govuk-table__cell">R26EP2728293031</td><td class="govuk-table__cell">2 October 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The admin user chooses one region from a list, then selects Apply filters.</li>
+              <li>No counts. The admin user cannot see how much work each region has before choosing.</li>
+              <li>Watch out: a dropdown hides the regions until it is opened.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m" id="region-b">Region B: quick links</h3>
+            <div class="mock">
+              <p class="govuk-body govuk-!-margin-bottom-4"><strong>Region:</strong> <span role="navigation" aria-label="Filter by region"><a class="govuk-link" href="#">All regions (30)</a> &middot; <a class="govuk-link" href="#">East Anglia (2)</a> &middot; <a class="govuk-link" href="#">East Midlands (4)</a> &middot; <a class="govuk-link" href="#">North (1)</a> &middot; <strong>North West (6)</strong> &middot; <a class="govuk-link" href="#">SE - Central East (3)</a> &middot; <a class="govuk-link" href="#">SE - Central West (6)</a> &middot; <a class="govuk-link" href="#">SE - South (5)</a> &middot; <a class="govuk-link" href="#">South West (1)</a> &middot; <a class="govuk-link" href="#">West Midlands (1)</a> &middot; <a class="govuk-link" href="#">Yorks &amp; Humber (1)</a></span></p>
+              <div class="govuk-tabs"><ul class="govuk-tabs__list">
+                <li class="govuk-tabs__list-item govuk-tabs__list-item--selected"><a class="govuk-tabs__tab" href="#">Unassigned (6)</a></li>
+                <li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#">Assigned to me</a></li>
+                <li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#">Assigned to team</a></li>
+                <li class="govuk-tabs__list-item"><a class="govuk-tabs__tab" href="#">Completed</a></li>
+              </ul></div>
+              <div class="moj-scrollable-pane" role="region" tabindex="0">
+                <table class="govuk-table">
+                  <caption class="govuk-table__caption govuk-table__caption--s">6 unassigned submissions</caption>
+                  <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Organisation name</th><th scope="col" class="govuk-table__header">Organisation ID</th><th scope="col" class="govuk-table__header">Reference number</th><th scope="col" class="govuk-table__header">Date submitted</th><th scope="col" class="govuk-table__header">Relevant year</th><th scope="col" class="govuk-table__header">Submission type</th><th scope="col" class="govuk-table__header">Region</th><th scope="col" class="govuk-table__header">Submission status</th></tr></thead>
+                  <tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Belmont Packaging Ltd</a></td><td class="govuk-table__cell">232425</td><td class="govuk-table__cell">R26EP2324252627</td><td class="govuk-table__cell">27 August 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Moderneyes Limited</a></td><td class="govuk-table__cell">900110</td><td class="govuk-table__cell">R26EP1333449006</td><td class="govuk-table__cell">27 August 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">HAPPY PLANTS LIMITED</a></td><td class="govuk-table__cell">900143</td><td class="govuk-table__cell">R26EP2370012283</td><td class="govuk-table__cell">28 August 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">ELNUR UK LIMITED</a></td><td class="govuk-table__cell">900137</td><td class="govuk-table__cell">R26EP2364155411</td><td class="govuk-table__cell">9 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">JOHN HOGG TECHNICAL SOLUTIONS LIMITED</a></td><td class="govuk-table__cell">900125</td><td class="govuk-table__cell">R26EP9285482048</td><td class="govuk-table__cell">15 September 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">First submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="#">Bowland Foods Limited</a></td><td class="govuk-table__cell">272829</td><td class="govuk-table__cell">R26EP2728293031</td><td class="govuk-table__cell">2 October 2026</td><td class="govuk-table__cell">2027</td><td class="govuk-table__cell">Re-submission</td><td class="govuk-table__cell">North West</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Pending</strong></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The admin user chooses a region with one click. There is no Apply button.</li>
+              <li>A count beside each region shows where the work is before choosing. CWM-18 asks to see workload by geographical area.</li>
+              <li>The region being viewed is shown in bold. Choosing All regions shows the whole list again.</li>
+            </ul>
+
+            <h3 class="govuk-heading-m" id="region-either">Behaviour for both options</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>The filter stays on across tabs, producer-type lanes, and registration and packaging data until All regions is chosen. Tab counts show only the chosen region.</li>
+              <li>Search finds submissions in any region in England. Assigning several at once only draws from the chosen region.</li>
+              <li>Downloads include every region, with a Region column. Details pages show the region.</li>
+              <li>Unlike the compact filters below, it stays on for the session (user, 27 November 2026).</li>
+            </ul>
+            <div class="mock">
+              <dl class="govuk-summary-list govuk-!-margin-bottom-0">
+                <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Organisation ID</dt><dd class="govuk-summary-list__value">232425</dd></div>
+                <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Region</dt><dd class="govuk-summary-list__value">North West</dd></div>
+              </dl>
+            </div>
           </section>
 
           <section id="option-1">
@@ -371,7 +456,7 @@
 
             <div class="option-card">
               <div class="option-card__head">
-                <h4 class="govuk-heading-m">A. Straight copy of CSoC</h4>
+                <h4 class="govuk-heading-m" id="option-2-0-a">A. Straight copy of CSoC</h4>
                 <span class="status status--bad">Leaves both gaps</span>
               </div>
               <p class="govuk-body">The tabbed list as it stands: four lanes, five status tabs with counts, sortable table, one search box. <a class="govuk-link" href="/v3/cdp-migration/registration/index">See it</a>.</p>
@@ -380,7 +465,7 @@
 
             <div class="option-card">
               <div class="option-card__head">
-                <h4 class="govuk-heading-m">B. Tabs only, plus a Re-submissions tab</h4>
+                <h4 class="govuk-heading-m" id="option-2-0-b">B. Tabs only, plus a Re-submissions tab</h4>
                 <span class="status status--warn">Year by page switch</span>
               </div>
               <p class="govuk-body">As A, with a sixth tab, Re-submissions (n), for granted originals with a pending re-submission, and the Re-submission status column shown on Granted and Pending. The history page shows one year at a time with status tabs and a link to switch year. No filter anywhere.</p>
@@ -389,7 +474,7 @@
 
             <div class="option-card option-card--recommended">
               <div class="option-card__head">
-                <h4 class="govuk-heading-m">C. Filter-free queue, small filter on history only</h4>
+                <h4 class="govuk-heading-m" id="option-2-0-c">C. Filter-free queue, small filter on history only</h4>
                 <span class="status status--good">Recommended</span>
               </div>
               <p class="govuk-body">Same work queue as B. The history page is the only place with a filter: relevant year and status, always visible, never sticky, so an older year or one organisation's record reads as one list. This is <a class="govuk-link" href="/docs/registration/design-options/registration-list-structure#history-4">sub-option 3d</a> in the running record.</p>
@@ -398,7 +483,7 @@
 
             <div class="option-card">
               <div class="option-card__head">
-                <h4 class="govuk-heading-m">D. As C, plus a year toggle on the queue</h4>
+                <h4 class="govuk-heading-m" id="option-2-0-d">D. As C, plus a year toggle on the queue</h4>
                 <span class="status status--warn">Fallback</span>
               </div>
               <p class="govuk-body">A three-way control above the tabs, Both | 2026 | 2027, that recomputes every tab count for the chosen year. Lives in the address, not the session. The <a class="govuk-link" href="/v3/cdp-migration/registration/index--moj-filter">compact filter variant</a> shows the panel shape, with status checkboxes D would drop.</p>

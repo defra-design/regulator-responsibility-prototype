@@ -831,7 +831,11 @@ const DOCS_SECTIONS = [
     // CSoC's allocation docs moved to its milestones (12 Nov 2026).
     // The readiness doc moved to the archive (18 Nov 2026): verdicts live at /assessments.
     key: ['allocation-prototype-gaps-registration-packaging-approved-people'],
-    docs: ['allocation-prototype-gaps-registration-packaging-approved-people']
+    docs: ['allocation-prototype-gaps-registration-packaging-approved-people'],
+    // The region filter options live in the one list filters doc (user, 30 Nov 2026); listed here as a part.
+    groups: [
+      { title: 'Region filter', docs: [{ doc: 'list-filters', hash: 'region' }] }
+    ]
   },
   {
     slug: 'certificates-of-compliance',
