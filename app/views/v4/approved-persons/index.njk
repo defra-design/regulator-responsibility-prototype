@@ -70,15 +70,20 @@
         {# The defra-internal-frontend package's search. Its explicit action drops
            any hash from the current URL (tabs set location.hash on click), so
            submitting Search lands at the top and not at the tab panel anchor. #}
-        {{ wrcSearch({
-          action: pagePath,
-          hiddenFields: { tab: activeTab },
-          id: "option-2-ap-search",
-          name: "reg-search",
-          label: "Search by organisation name or ID",
-          searchTerm: searchTerm,
-          errorMessage: { text: searchError } if searchError else undefined
-        }) }}
+        {# GOV.UK layout: the search sits in two-thirds, not the full width (user, 30 Nov 2026). #}
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-two-thirds">
+            {{ wrcSearch({
+              action: pagePath,
+              hiddenFields: { tab: activeTab },
+              id: "option-2-ap-search",
+              name: "reg-search",
+              label: "Search by organisation name or ID",
+              searchTerm: searchTerm,
+              errorMessage: { text: searchError } if searchError else undefined
+            }) }}
+          </div>
+        </div>
 
         <div data-results>
           {% if searchTerm and not searchError %}

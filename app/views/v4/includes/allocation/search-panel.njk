@@ -51,19 +51,24 @@
      cannot take a key from a variable; add a line when a workflow in
      app/lib/v4/allocation-workflows.js uses a third. #}
   {% set _subNavParam = wf.subNav.param if (subNavValue and wf.subNav) %}
-  {{ wrcSearch({
-    action: pagePath,
-    hiddenFields: {
-      tab: activeTab,
-      "producer-type": (subNavValue if _subNavParam == "producer-type" else none),
-      "application-type": (subNavValue if _subNavParam == "application-type" else none)
-    },
-    id: dataSourceId + "-input",
-    name: wf.searchParam,
-    label: wf.searchLabel,
-    searchTerm: searchTerm,
-    errorMessage: { text: _searchErrorText } if searchError else undefined
-  }) }}
+  {# GOV.UK layout: the search sits in two-thirds, not the full width (user, 30 Nov 2026). #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {{ wrcSearch({
+        action: pagePath,
+        hiddenFields: {
+          tab: activeTab,
+          "producer-type": (subNavValue if _subNavParam == "producer-type" else none),
+          "application-type": (subNavValue if _subNavParam == "application-type" else none)
+        },
+        id: dataSourceId + "-input",
+        name: wf.searchParam,
+        label: wf.searchLabel,
+        searchTerm: searchTerm,
+        errorMessage: { text: _searchErrorText } if searchError else undefined
+      }) }}
+    </div>
+  </div>
 
   {# Live results container — the search module overwrites this as soon as the
      user types. Server-rendered fallback below for no-JS. #}
