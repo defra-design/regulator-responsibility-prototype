@@ -13,6 +13,8 @@ const DOC = path.join(__dirname, '../app/docs/cdp-across-journeys/research/rpd-r
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+// Only the Pain points tab has this column; the Ex pain points tab does not
+const DATE = 'Date added (if new)'
 const paras = (s) => String(s).split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean)
   .map((p) => `<p class="govuk-body">${esc(p)}</p>`).join('\n')
 
@@ -20,6 +22,7 @@ function cellText (cell) {
   const v = cell.value
   if (v === null || v === undefined) return ''
   if (typeof v !== 'object') return String(v).trim()
+  if (v instanceof Date) return v.toLocaleDateString('en-GB', { timeZone: 'UTC' })
   if (v.richText) return v.richText.map((r) => r.text).join('').trim()
   if (v.result !== undefined) return String(v.result).trim()
   if (v.formula) return { formula: v.formula }
@@ -50,7 +53,7 @@ function labelled (pairs) {
     .map(([k, v]) => `<p class="govuk-body"><strong>${esc(k)}</strong><br>${esc(v)}</p>`).join('\n')
 }
 
-function painPointRow (p, extra) {
+function painPointRow (p, extra, dated) {
   const notes = [
     p.Notes ? paras(p.Notes) : '',
     labelled([
@@ -59,7 +62,8 @@ function painPointRow (p, extra) {
     ])
   ].filter(Boolean).join('\n')
   return `                  <tr class="govuk-table__row" id="${slug(p.ID)}">
-                    <td class="govuk-table__cell">${esc(p.ID)}</td>
+                    <td class="govuk-table__cell">${esc(p.ID)}</td>${dated ? `
+                    <td class="govuk-table__cell">${esc(p[DATE])}</td>` : ''}
                     <td class="govuk-table__cell">${esc(p['Full user pain point'])}
                       <details class="govuk-details govuk-!-margin-top-3 govuk-!-margin-bottom-0">
                         <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Original wording</span></summary>
@@ -82,7 +86,8 @@ ${paras(p['Original wording (source and location)'])}
 }
 
 function painPointTable (caption, points, extra) {
-  const heads = ['ID', 'Full user pain point', 'User need ref', 'Evidence strength', 'Survey statements and other measure', 'Notes']
+  const dated = points.length > 0 && DATE in points[0]
+  const heads = ['ID', ...(dated ? [DATE] : []), 'Full user pain point', 'User need ref', 'Evidence strength', 'Survey statements and other measure', 'Notes']
   if (extra) heads.push(extra)
   return `            <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
@@ -93,7 +98,7 @@ ${heads.map((h) => `                    <th scope="col" class="govuk-table__head
                   </tr>
                 </thead>
                 <tbody class="govuk-table__body">
-${points.map((p) => painPointRow(p, extra)).join('\n')}
+${points.map((p) => painPointRow(p, extra, dated)).join('\n')}
                 </tbody>
               </table>
             </div>`
