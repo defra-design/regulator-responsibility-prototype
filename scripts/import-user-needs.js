@@ -54,6 +54,8 @@ const columns = headRow.slice(0, width)
 columns[0] = 'ID' // the sheet leaves the ID heading cell blank
 
 // A group label spans up to the next label or the role columns
+const activityCol = columns.indexOf('Activity')
+if (activityCol === -1) { console.error('The sheet has no "Activity" column'); process.exit(1) }
 const firstRole = columns.findIndex(function (h) { return /^(Team Leader|Case Worker|RO|STO)\b/.test(h) })
 const groups = []
 let i = 0
@@ -77,7 +79,7 @@ const needs = data.map(function (r, idx) {
   if (seen[id]) { console.error('Row ' + (idx + 3) + ' repeats ID ' + id); process.exit(1) }
   seen[id] = true
   const key = id.split('-')[0]
-  if (!activities.some(function (a) { return a.key === key })) activities.push({ key: key, title: r[1] })
+  if (!activities.some(function (a) { return a.key === key })) activities.push({ key: key, title: r[activityCol] })
   const was = existing[id]
   return {
     id: id,
@@ -101,6 +103,7 @@ const sourceFile = 'user-needs-log-rpd-regulators-new-user-needs-by-activity.csv
 fs.copyFileSync(src, path.join(assetsDir, sourceFile))
 
 model.meta.sourceFile = sourceFile
+model.meta.imported = today
 model.meta.updated = today
 model.columns = columns
 model.columnGroups = groups

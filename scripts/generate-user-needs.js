@@ -145,6 +145,7 @@ const html = `<!DOCTYPE html>
     table.needs th.group { font-size: 12px; letter-spacing: 0.04em; color: #505a5f; border-bottom: 0; padding-bottom: 2px; }
     table.needs th.group--blank { border-bottom: 0; }
     table.needs .col-id { width: 70px; }
+    table.needs .col-date-added-if-new { width: 90px; }
     table.needs .col-activity { width: 120px; }
     table.needs .col-sub-activty-if-relevant { width: 120px; }
     table.needs .col-i-need { width: 200px; }
