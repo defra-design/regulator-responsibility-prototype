@@ -70,6 +70,8 @@
           errorMessage: { text: searchError } if searchError else undefined
         }) }}
 
+        {% include "v4/includes/area-filter.njk" %}
+
         <div data-results>
           {% if searchTerm and not searchError %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
@@ -90,9 +92,12 @@
                 { text: "Organisation ID" },
                 { text: "Producer type" },
                 { text: "Date submitted" },
-                { text: "Submission period" },
-                { text: "Submission status" }
+                { text: "Submission period" }
               ] %}
+              {% if areaFilter %}
+                {% set _ = searchHead.push({ text: "Area" }) %}
+              {% endif %}
+              {% set _ = searchHead.push({ text: "Submission status" }) %}
               {% if a21.isAdmin %}
                 {% set _ = searchHead.push({ text: "Assigned to" }) %}
               {% endif %}
@@ -105,9 +110,12 @@
                   { text: sub.orgId },
                   { text: sub.laneLabel },
                   { text: sub.date or '—' },
-                  { text: sub.SubmissionPeriod or '—' },
-                  { html: subStatusHtml }
+                  { text: sub.SubmissionPeriod or '—' }
                 ] %}
+                {% if areaFilter %}
+                  {% set _ = searchRow.push({ text: sub.area or '—' }) %}
+                {% endif %}
+                {% set _ = searchRow.push({ html: subStatusHtml }) %}
                 {% if a21.isAdmin %}
                   {% set _ = searchRow.push({ html: searchAlloc.searchAssigned(sub) }) %}
                 {% endif %}
@@ -131,7 +139,7 @@
                         <tr class="govuk-table__row"{% if sub.previousSubmissions %} id="{{ treeId }}"{% endif %}>
                           {% for cell in searchRows[loop.index0] %}<td class="govuk-table__cell">{{ cell.html | safe if cell.html else cell.text }}</td>{% endfor %}
                         </tr>
-                        {{ prevSubs.rows({ row: sub, parentId: treeId, lead: false, span: 3, cells: ['date', 'SubmissionPeriod'], statusSpan: 2 if a21.isAdmin else 1 }) }}
+                        {{ prevSubs.rows({ row: sub, parentId: treeId, lead: false, span: 3, cells: ['date', 'SubmissionPeriod', 'area'] if areaFilter else ['date', 'SubmissionPeriod'], statusSpan: 2 if a21.isAdmin else 1 }) }}
                       {% endfor %}
                     </tbody>
                   </table>

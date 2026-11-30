@@ -67,6 +67,8 @@
           errorMessage: { text: searchError } if searchError else undefined
         }) }}
 
+        {% include "v4/includes/area-filter.njk" %}
+
         <div data-results>
           {% if searchTerm and not searchError %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
@@ -84,6 +86,9 @@
                 { text: "Reference number" },
                 { text: "Producer type" }
               ] %}
+              {% if areaFilter %}
+                {% set _ = searchHead.push({ text: "Area" }) %}
+              {% endif %}
               {% if not resubmissionTree %}
                 {% set _ = searchHead.push({ text: "Submission type" }) %}
               {% endif %}
@@ -103,6 +108,9 @@
                   { text: reg.refNumber | displayRef },
                   { text: reg.laneLabel }
                 ] %}
+                {% if areaFilter %}
+                  {% set _ = searchRow.push({ text: reg.area or '—' }) %}
+                {% endif %}
                 {% if not resubmissionTree %}
                   {% set _ = searchRow.push({ text: "Re-submission" if reg.isResubmission else "First submission" }) %}
                 {% endif %}
@@ -133,7 +141,7 @@
                         <tr class="govuk-table__row"{% if reg.previousSubmissions %} id="{{ treeId }}"{% endif %}>
                           {% for cell in searchRows[loop.index0] %}<td class="govuk-table__cell">{{ cell.html | safe if cell.html else cell.text }}</td>{% endfor %}
                         </tr>
-                        {{ prevSubs.rows({ row: reg, parentId: treeId, lead: false, span: 4, cells: [], statusSpan: 2 if a21.isAdmin else 1 }) }}
+                        {{ prevSubs.rows({ row: reg, parentId: treeId, lead: false, span: 4, cells: ['area'] if areaFilter else [], statusSpan: 2 if a21.isAdmin else 1 }) }}
                       {% endfor %}
                     </tbody>
                   </table>

@@ -88,6 +88,10 @@
                separating them, which is why the column is here and not implied.
                Not format: "numeric" — a year is a label, not a quantity. #}
             {{ wrcSortingColumnHeader({ columnName: "year", columnLabel: "Relevant year", sort: listSort }) }}
+            {# Filtering submissions by area flag (brief 2026-11-19-allocation-by-region). #}
+            {% if areaFilter %}
+              {{ wrcSortingColumnHeader({ columnName: "area", columnLabel: "Area", sort: listSort }) }}
+            {% endif %}
             {# A refusal or cancellation leaves the producer owing a new
                registration, so Completed tracks whether that has arrived yet. #}
             {% if id == 'completed' and not resubmissionTree %}
@@ -107,6 +111,9 @@
               <td class="govuk-table__cell">{{ reg.refNumber | displayRef }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ reg.submittedAt }}">{{ reg.date or '—' }}</td>
               <td class="govuk-table__cell">{{ reg.year or '—' }}</td>
+              {% if areaFilter %}
+                <td class="govuk-table__cell">{{ reg.area or '—' }}</td>
+              {% endif %}
               {% if id == 'completed' and not resubmissionTree %}
                 {# Tags are indicators, never controls — no link wrapped around them. #}
                 <td class="govuk-table__cell" data-sort-value="{{ reg.resubmissionStatus or 'zzz' }}">
@@ -118,7 +125,7 @@
               {{ alloc.rowTrail(kind, reg, reg.displayStatus, reg.displayStatusClass, none if resubmissionTree else ("Re-submission" if reg.isResubmission else "First submission")) }}
             </tr>
             {% if resubmissionTree %}
-              {{ prevSubs.rows({ row: reg, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 3, cells: ['date', 'year'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
+              {{ prevSubs.rows({ row: reg, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 3, cells: ['date', 'year', 'area'] if areaFilter else ['date', 'year'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
             {% endif %}
           {% endfor %}
         </tbody>

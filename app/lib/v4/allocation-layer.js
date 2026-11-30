@@ -420,7 +420,8 @@ function createAllocation (config) {
   // selection is in flight, otherwise the lane's whole unassigned pool.
   function bulkPool (req, rows) {
     var pending = req.session.data[keys.PENDING_ASSIGN]
-    var pool = unallocatedPool(rows)
+    // poolFilter: an optional narrowing, e.g. the chosen area on registration.
+    var pool = unallocatedPool(config.poolFilter ? config.poolFilter(req, rows) : rows)
     if (config.oldestFirst) pool = pool.slice().sort(config.oldestFirst)
     if (!pending || !pending.ids || !pending.ids.length) return pool
     return pool.filter(function (r) { return pending.ids.indexOf(r[config.idField]) !== -1 })

@@ -85,6 +85,10 @@
             {# Work tabs open oldest first, Completed newest first (the route). #}
             {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {{ wrcSortingColumnHeader({ columnName: "period", columnLabel: "Submission period", sort: listSort }) }}
+            {# Filtering submissions by area flag (brief 2026-11-19-allocation-by-region). #}
+            {% if areaFilter %}
+              {{ wrcSortingColumnHeader({ columnName: "area", columnLabel: "Area", sort: listSort }) }}
+            {% endif %}
             {{ alloc.headTrail(kind, none if resubmissionTree else "Submission type", false, listSort) }}
           </tr>
         </thead>
@@ -97,10 +101,13 @@
               <td class="govuk-table__cell">{{ sub.orgId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.submittedAt }}">{{ sub.date or '—' }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ sub.periodSortKey }}">{{ sub.SubmissionPeriod or '—' }}</td>
+              {% if areaFilter %}
+                <td class="govuk-table__cell">{{ sub.area or '—' }}</td>
+              {% endif %}
               {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, none if resubmissionTree else ("Re-submission" if sub.isResubmission else "First submission")) }}
             </tr>
             {% if resubmissionTree %}
-              {{ prevSubs.rows({ row: sub, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 2, cells: ['date', 'SubmissionPeriod'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
+              {{ prevSubs.rows({ row: sub, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 2, cells: ['date', 'SubmissionPeriod', 'area'] if areaFilter else ['date', 'SubmissionPeriod'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
             {% endif %}
           {% endfor %}
         </tbody>

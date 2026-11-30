@@ -96,6 +96,7 @@ var decisions = require('../../lib/state/decisions')
 var enrichCertificates = require('../../lib/data/certificates').enrichCertificates
 // Each regulator's pools hold only the producers in its own nation.
 var inRegulatorPool = require('../../lib/v4/regulator-nation').inRegulatorPool
+var regulatorNation = require('../../lib/v4/regulator-nation')
 var submissionHistory = require('../../lib/v4/submission-history')
 var generatedSubmissions = require('../../lib/generated-submissions')
 var searchTermRules = require('../../lib/v4/search-term')
@@ -269,6 +270,33 @@ function resubmissionTree (req) {
   return req.session.data[RESUBMISSION_VIEW_KEY] === 'tree'
 }
 
+// Filtering submissions by area (brief 2026-11-19-allocation-by-region): a
+// home page feature flag, off by default, for the admin user on registration
+// and packaging data only. The chosen area is held in the session (the kit
+// stores the form's a21-area), so it stays across tabs, sort, pages, lanes
+// and both lists until All areas is chosen. Rows always carry their `area`;
+// the templates show it only when the flag is on.
+var AREA_FLAG_KEY = 'a21-area-filter'
+var AREA_KEY = 'a21-area'
+function areaFilterOn (req) {
+  return req.session.data[AREA_FLAG_KEY] === 'on' && allocationLayer.isAdmin(req)
+}
+function chosenArea (req) {
+  var value = req.session.data[AREA_KEY]
+  return areaFilterOn(req) && regulatorNation.AREA_NAMES.indexOf(value) !== -1 ? value : ''
+}
+function withArea (rows) {
+  return rows.map(function (r) { return Object.assign({}, r, { area: regulatorNation.areaOf(r.orgId) }) })
+}
+// Only the chosen area's rows, or every row when none is chosen.
+function inChosenArea (req, rows) {
+  var area = chosenArea(req)
+  return area ? rows.filter(function (r) { return regulatorNation.areaOf(r.orgId) === area }) : rows
+}
+function areaLocals (req) {
+  return { areaFilter: areaFilterOn(req), areaChosen: chosenArea(req), areaNames: regulatorNation.AREA_NAMES }
+}
+
 // Each re-submission's previous submissions: the earlier submissions in its
 // family (the original and any re-submissions before it), newest first, each
 // with its own status now. familyRows are all the process's rows with this
@@ -295,6 +323,7 @@ function withPreviousSubmissions (rows, familyRows, hrefFor) {
           refNumber: r.refNumber,
           date: r.date,
           year: r.year,
+          area: regulatorNation.areaOf(r.orgId),
           SubmissionPeriod: r.SubmissionPeriod,
           displayStatus: r.displayStatus,
           displayStatusClass: r.displayStatusClass,
@@ -645,6 +674,8 @@ var regAllocation = allocationLayer.createAllocation({
   },
   allRows: function (req) { return withStatusOverrides(allRegistrations(), req) },
   rowsFor: function (req, lane) { return withStatusOverrides(scopedRegistrations(lane), req) },
+  // Bulk assign draws only from the chosen area (brief S7).
+  poolFilter: inChosenArea,
   // Allocated by producer: a query or re-submission stays with whoever holds
   // the producer. Cancellations are records, not work, so they stay out.
   familyKeyOf: function (row) { return row.registrationStatus === 'Cancelled' ? null : row.orgId },
@@ -691,6 +722,8 @@ var pdAllocation = allocationLayer.createAllocation({
   rowsFor: function (req, lane) {
     return withPackagingOverrides(loadPackagingData().filter(function (s) { return s.lane === lane }), req)
   },
+  // Bulk assign draws only from the chosen area (brief S7).
+  poolFilter: inChosenArea,
   // Allocated by producer. January to June (H1) goes to whoever holds the
   // registration, so the basic user has both in their queue. July to
   // December (H2) is assigned on its own, so its producer key is separate
@@ -1742,6 +1775,9 @@ function registerCdpMigrationRoutes (router) {
     req.session.data[RESUBMISSION_VIEW_KEY] = flags.indexOf('previous-submissions') > -1 ? 'tree' : 'column'
     req.session.data['a21-cancelled-tab'] = flags.indexOf('cancelled-tab') > -1 ? 'on' : 'off'
     req.session.data['a21-previous-submissions'] = flags.indexOf('previous-submissions-details') > -1 ? 'on' : 'off'
+    req.session.data[AREA_FLAG_KEY] = flags.indexOf('area-filter') > -1 ? 'on' : 'off'
+    // Off clears the chosen area, so turning it on again starts with All areas.
+    if (req.session.data[AREA_FLAG_KEY] === 'off') delete req.session.data[AREA_KEY]
     res.redirect('/?tab=caseworking&section=cdp-migration')
   })
 
@@ -1899,7 +1935,8 @@ function registerCdpMigrationRoutes (router) {
     dateSubmitted: function (r) { return r.submittedAt || '' },
     year: function (r) { return String(r.year || '') },
     resubmissionStatus: function (r) { return r.resubmissionStatus || 'zzz' },
-    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' }
+    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' },
+    area: function (r) { return r.area || '' }
   }, ALLOCATION_SORT_COLUMNS)
 
   router.get([BASE + '/registration', BASE + '/registration/index'], function (req, res) {
@@ -1907,7 +1944,8 @@ function registerCdpMigrationRoutes (router) {
       (REGISTRATION_SUB_NAV[req.query['producer-type']] ? req.query['producer-type'] : 'large-producer')
     // Decisions taken on the details page move the row between tabs; the
     // allocation stamp says who holds each one.
-    var scoped = regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req))
+    // Filtered to the chosen area before the tabs are counted (brief S3, S4).
+    var scoped = withArea(inChosenArea(req, regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req))))
     var sort = newestFirst('submittedAt', 'orgName')
     var searchTerm = String(req.query['reg-search'] || '').trim()
     var tree = resubmissionTree(req)
@@ -1936,15 +1974,15 @@ function registerCdpMigrationRoutes (router) {
       // Stamped, so the admin user sees who holds each result, as on CSoC.
       searchResults: (function (results) {
         return tree ? withPreviousSubmissions(results, everyRegistration, registrationHref) : results
-      })(ownSearch(req, regAllocation.stamp(req, searchRegistrations(
+      })(ownSearch(req, withArea(regAllocation.stamp(req, searchRegistrations(
         everyRegistration.filter(function (r) {
           return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
         }),
         searchTerm
-      )))),
+      ))))),
       resubmissionTree: tree,
       version: version
-    }))
+    }, areaLocals(req)))
   })
 
   // ------------------------------------------
@@ -1975,7 +2013,7 @@ function registerCdpMigrationRoutes (router) {
       .filter(function (r) { return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1 })
       .sort(newestFirst('submittedAt', 'orgName'))
     // A column the reader sorted the list by sorts the file the same way.
-    rows = serverListLib.sortBy(regAllocation.stamp(req, rows), req.query.sort, REG_SORT_COLUMNS, function (r) { return r.orgName })
+    rows = serverListLib.sortBy(withArea(regAllocation.stamp(req, rows)), req.query.sort, REG_SORT_COLUMNS, function (r) { return r.orgName })
 
     // The list's own columns, then the contact details a regulator chases a
     // submission on. The file holds every tab at once, so each row carries its
@@ -1990,6 +2028,8 @@ function registerCdpMigrationRoutes (router) {
       { label: 'Telephone', value: function (r) { return r.telephone } },
       { label: 'Email', value: function (r) { return r.email } }
     ]
+    // Every area is in the file, each row with its own (brief S17).
+    if (areaFilterOn(req)) columns.splice(5, 0, { label: 'Area', value: function (r) { return r.area } })
 
     var downloadedOn = new Date()
     var titleDate = downloadedOn.toLocaleDateString('en-GB', {
@@ -2109,6 +2149,8 @@ function registerCdpMigrationRoutes (router) {
       addCommentUrl: REG_DETAILS_BASE + '/add-note',
       commentError: takeCaseNoteError(req, registrationNotesKey(submission.refNumber)),
       activityLabels: REGISTRATION_ACTIVITY_LABELS,
+      // The Area row, from the organisation's address as the lists use (brief S11).
+      area: areaFilterOn(req) ? regulatorNation.areaOf(submission.orgId) : null,
       version: version
     })
   })
@@ -2635,17 +2677,19 @@ function registerCdpMigrationRoutes (router) {
     organisationId: function (r) { return String(r.orgId || '') },
     dateSubmitted: function (r) { return r.submittedAt || '' },
     period: function (r) { return r.periodSortKey || '' },
-    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' }
+    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' },
+    area: function (r) { return r.area || '' }
   }, ALLOCATION_SORT_COLUMNS)
 
   router.get([BASE + '/packaging-data', BASE + '/packaging-data/index'], function (req, res) {
     var producerType = pdLane(req.query['producer-type'])
     // Overrides first, so a submission accepted on the details page has already
     // moved tab by the time the tabs are counted.
-    var scoped = pdAllocation.stamp(req, withPackagingOverrides(
+    // Filtered to the chosen area before the tabs are counted (brief S3, S4).
+    var scoped = withArea(inChosenArea(req, pdAllocation.stamp(req, withPackagingOverrides(
       loadPackagingData().filter(function (s) { return s.lane === producerType }),
       req
-    ))
+    ))))
     var sort = newestFirst('submittedAt', 'orgName')
     var tree = resubmissionTree(req)
     var everyPackaging = withPackagingOverrides(loadPackagingData(), req)
@@ -2680,11 +2724,11 @@ function registerCdpMigrationRoutes (router) {
       // lanes, stamped so the admin user sees who holds each result.
       searchResults: (function (results) {
         return tree ? withPreviousSubmissions(results, everyPackaging, packagingHref) : results
-      })(ownSearch(req, pdAllocation.stamp(req, searchPackaging(everyPackaging, searchTerm)))
+      })(withArea(ownSearch(req, pdAllocation.stamp(req, searchPackaging(everyPackaging, searchTerm))))
         .map(function (s) { return Object.assign({}, s, { laneLabel: PD_LANES[s.lane] }) })),
       resubmissionTree: tree,
       version: version
-    }))
+    }, areaLocals(req)))
   })
 
   // ------------------------------------------
@@ -2709,7 +2753,7 @@ function registerCdpMigrationRoutes (router) {
       .filter(function (s) { return PACKAGING_TAB_STATUSES.indexOf(s.packagingStatus) !== -1 })
       .sort(newestFirst('submittedAt', 'orgName'))
     // A column the reader sorted the list by sorts the file the same way.
-    rows = serverListLib.sortBy(pdAllocation.stamp(req, rows), req.query.sort, PD_SORT_COLUMNS, function (r) { return r.orgName })
+    rows = serverListLib.sortBy(withArea(pdAllocation.stamp(req, rows)), req.query.sort, PD_SORT_COLUMNS, function (r) { return r.orgName })
 
     // The list's own columns, then the contact details a regulator chases a
     // submission on. Status is a column here and not on screen, because each
@@ -2726,6 +2770,8 @@ function registerCdpMigrationRoutes (router) {
       { label: 'Telephone', value: function (r) { return r.telephone } },
       { label: 'Email', value: function (r) { return r.email } }
     ]
+    // Every area is in the file, each row with its own (brief S17).
+    if (areaFilterOn(req)) columns.splice(5, 0, { label: 'Area', value: function (r) { return r.area } })
 
     var downloadedOn = new Date()
     var titleDate = downloadedOn.toLocaleDateString('en-GB', {
@@ -2852,6 +2898,8 @@ function registerCdpMigrationRoutes (router) {
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
       querySuccess: querySuccess,
+      // The Area row, from the organisation's address as the lists use (brief S11).
+      area: areaFilterOn(req) ? regulatorNation.areaOf(submission.orgId) : null,
       version: version
     })
   })

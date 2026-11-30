@@ -1,6 +1,6 @@
 ---
 title: Allocation by region
-status: draft
+status: done
 started: 2026-11-19
 area: v4 allocation
 ---
@@ -99,8 +99,8 @@ All answered by the user, 27 Nov 2026:
 
 | Option | What it means | Recommended | Chosen |
 |---|---|---|---|
-| A | One Region dropdown with all regions and the 10 areas, and an Apply button, beside the search | | Shortlisted — design options doc |
-| B | A row of quick links, all regions then each area with its count, the current one marked (list filters Option 2) | | Shortlisted — design options doc |
+| A | One Region dropdown with all regions and the 10 areas, and an Apply button, beside the search | | **Yes** (user, 30 Nov 2026) |
+| B | A row of quick links, all regions then each area with its count, the current one marked (list filters Option 2) | | No |
 | Not taken | Filter panel above the tabs (list filters Option 1) with one Region radio group, Apply and Clear, and a removable tag | Was recommended | No |
 
 ## 4. Content
@@ -109,15 +109,13 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
-| Home page (`app/views/index.njk`) feature flags | Checkbox label | filtering submissions by region | User, 27 Nov 2026 |
-| Home page feature flags | Checkbox hint | [Hint] | Placeholder (other flags have one, e.g. `index.njk:479`) |
-| Registration and packaging data lists (A) | Dropdown label | Region | Proposed by content designer, 27 Nov 2026 — for user review |
-| Registration and packaging data lists (A and B) | First choice | All regions | Proposed by content designer — for user review |
-| Registration and packaging data lists (A) | Button | Apply filters | Proposed by content designer, from `app/docs/cdp-across-journeys/design-options/list-filters.html:147` (MoJ filter pattern) — for user review |
-| Registration and packaging data lists (B) | Visible label before the links | Region | Proposed by content designer — for user review |
-| Registration and packaging data lists (B) | Hidden label for the links | Filter by region | Proposed by content designer, pattern from `app/views/v4/registration/index.njk:166` — for user review |
-| Registration and packaging data lists, every tab | Column header | Region | Proposed by content designer — for user review |
-| Registration and packaging data details | Summary row label | Region | Proposed by content designer — for user review |
+| Home page (`app/views/index.njk`) feature flags | Checkbox label | Filtering submissions by area | User, 27 Nov 2026; capital first word and "area" (user, 30 Nov 2026) |
+| Home page feature flags | Checkbox hint | Admin user only. Adds an Area filter and column to registration and packaging data lists. | Content designer option 1, chosen by the user (30 Nov 2026) |
+| Registration and packaging data lists (A) | Dropdown label | Filter by area | User, 30 Nov 2026 |
+| Registration and packaging data lists (A) | First choice | All areas | Content designer, "area" (user, 30 Nov 2026) |
+| Registration and packaging data lists (A) | Button | Apply filters | Proposed by content designer, from `app/docs/cdp-across-journeys/design-options/list-filters.html:147` (MoJ filter pattern); no change asked (user, 30 Nov 2026) |
+| Registration and packaging data lists, every tab | Column header | Area | User, 30 Nov 2026 |
+| Registration and packaging data details | Summary row label | Area | User, 30 Nov 2026 |
 | Lists (choices and cells), details (row value) | Area name | East Anglia | EA DR tracker, Background tab K1:K10 (verbatim) |
 | Lists (choices and cells), details (row value) | Area name | East Midlands | EA DR tracker, Background tab K1:K10 (verbatim) |
 | Lists (choices and cells), details (row value) | Area name | SE - Central East | EA DR tracker, Background tab K1:K10 (verbatim) |
@@ -127,9 +125,9 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | Lists (choices and cells), details (row value) | Area name | North | EA DR tracker, Background tab K1:K10 (verbatim) |
 | Lists (choices and cells), details (row value) | Area name | North West | EA DR tracker, Background tab K1:K10 (verbatim) |
 | Lists (choices and cells), details (row value) | Area name | West Midlands | EA DR tracker, Background tab K1:K10 (verbatim) |
-| Lists (choices and cells), details (row value) | Area name | Yorks & Humber | EA DR tracker, Background tab K1:K10 (verbatim) |
+| Lists (choices and cells), details (row value) | Area name | Yorks and Humber | EA DR tracker, Background tab K1:K10, with "and" (user, 30 Nov 2026) |
 
-No clear filter link: "All regions" clears it (content designer, from `list-filters.html:206`).
+No clear filter link: "All areas" clears it (content designer, from `list-filters.html:206`).
 
 **Wording to remove**
 
@@ -137,28 +135,66 @@ No clear filter link: "All regions" clears it (content designer, from `list-filt
 |---|---|
 | | |
 
-**Content designer check (27 Nov 2026), for the user to decide:**
-- Slot 1 is lower case; the other flag labels start with a capital (`app/views/index.njk:478, 484, 490, 496`).
-- "Region" or "Area": the content designer recommends "Region" (the feature and the flag use it); the EA tracker says "Area".
-- "Yorks & Humber" keeps the tracker's ampersand; the GOV.UK style guide uses "and" except in a registered name.
-- Option A is a dropdown; the project rules prefer radios over selects.
+**Content designer check (27 Nov 2026), decided by the user (30 Nov 2026):**
+- Flag label lower case → capital first word.
+- "Region" or "Area" → "Area" everywhere (the EA tracker's word).
+- "Yorks & Humber" → "Yorks and Humber".
+- Option A is a dropdown, where the project rules prefer radios → a dropdown is fine: the users are regulators who use the service every day, not citizens.
 
 ## 5. Plan
 
+Option A (user, 30 Nov 2026). Two session keys, both off or empty by default: `a21-area-filter` (`on` / `off`, the flag) and `a21-area` (the chosen area, empty for All areas).
+
 - **Pages and files that change:**
+  - `app/lib/v4/regulator-nation.js` — add `areaOf(orgId)`: the registered postcode's area (the same match `nationOf` uses) to one of the 10 EA areas; `null` outside England. One mapping table, no new file.
+  - `app/data/organisations.json` — only if a test finds an England producer whose postcode maps to no area (S14, Q4: fix in mock data). orgIds never change.
+  - `app/routes/v4/cdp-migration.js`:
+    - `POST /v4/feature-flags` — writes `a21-area-filter`; turning it off clears `a21-area` (S1, S2).
+    - One helper that stamps `area` on rows and, when the flag is on and an area is chosen, keeps only that area. Used in the registration and packaging data list routes **before** `allocationListLocals`, so tab counts, the Completed cutoff and paging use filtered rows (S3, S4, gotcha 1).
+    - The registration and packaging data allocation configs' `rowsFor` (lines 647 and 691) use the same helper, so bulk assign by count draws only from the chosen area (S7). CSoC and approved people configs are not touched.
+    - Search results get the `area` stamp but are not filtered (S5).
+    - `area` added to `REG_SORT_COLUMNS` and `PD_SORT_COLUMNS` (gotcha 5).
+    - Both `export-all` routes add a Area column when the flag is on; rows stay the whole lane (S17).
+    - Both details routes pass the producer's area (S11, S12, S13).
+  - `app/views/v4/includes/area-filter.njk` (new) — the Filter by area select and Apply filters button, a GET form named `a21-area` so the kit stores the choice in the session. The session, not the URL, keeps the filter across tabs, sort, paging, lanes and both lists (S3, S4, S18).
+  - `app/views/v4/registration/index.njk` and `app/views/v4/packaging-data/index.njk` — the include beside the search (admin user and flag on only); Area column in the search results table.
+  - `app/views/v4/registration/includes/submissions-tabs.njk` and `app/views/v4/packaging-data/includes/submissions-tabs.njk` — Area column on every tab (admin user and flag on only).
+  - `app/views/v4/registration/includes/organisation-summary.njk` and `app/views/v4/packaging-data/includes/organisation-summary.njk` — Area row after Registered address (flag on only).
+  - `app/views/index.njk` — the new feature flag checkbox.
+  - `tests/lib/` — a Jest test: every England organisation maps to one of the 10 areas; Welsh, Scottish and NI organisations map to none.
+  - `app/docs/cdp-across-journeys/design-options/list-filters.html` — mark Region A as chosen in the Region filter round, and show the agreed wording in its example (Filter by area, All areas, Area column, Yorks and Humber).
 - **Must not change:**
+  - Anything with the flag off: every v4 page renders as today.
+  - v3; CSoC and approved people lists; basic user pages; Team workload and the allocation panel; the nation pool (`inRegulatorPool`); search scope.
+  - Existing tab, sort and pagination behaviour in `app/lib/v4/server-list.js`.
 - **How we check it:**
-  - `npm test` passes
-  - Pages expected to change in the snapshot compare:
-  - Pages to open:
-  - Scenarios to walk:
+  - `npm test` passes, including the new area test.
+  - Pages expected to change in the snapshot compare: `/` only (the new checkbox). Snapshots run with the flag off.
+  - Pages to open, as the admin user with the flag on: `/v4/registration` (Large producer, Small producer, Compliance scheme), `/v4/packaging-data` (both lanes), one registration details page, one packaging data details page, and the home page flags. Then the same lists as the basic user, and with the flag off.
+  - Scenarios to walk: S1 to S18.
+
+Wording says "area" everywhere (user, 30 Nov 2026); the code uses the same word. The brief keeps its title and file name. The design options doc keeps its round and option names; its example shows the agreed wording.
 
 ## 6. Verification
 
 Filled in during the Verify step.
 
-- `npm test`:
-- Copy check:
-- Snapshot compare (pages changed vs expected):
-- Scenarios walked:
+- `npm test`: 19 suites, 274 tests pass, including the new `tests/lib/v4-regulator-area.test.js`; all journey checks pass (30 Nov 2026).
+- Copy check: runs on the commit.
+- Snapshot compare (pages changed vs expected): 1 of 1142 changed, `/` only, as expected. `/v4/historical-submissions` returns 500 before and after (not this change).
+- Mock data: three England producers had overseas addresses and no area (105300 Canon Europa NV, 106635 Under Armour Europe B.V., 116470 Conglom International Ltd). Given England addresses in `organisations.json` and `submissions.json` (Q4).
+- Scenarios walked, admin user, flag on, large producers unless said:
+  - S1: flag off hides the filter and column and the lists are national (Unassigned 30); on again starts at All areas.
+  - S2: the form writes the flag from the ticked boxes.
+  - S3, S4: North West held across tabs and sort by Area; counts North West only (Unassigned 6, Completed 49).
+  - S5: search for "Ltd" returns 133 results from all 10 areas.
+  - S7: bulk assign offers 6 (North West) of 30.
+  - S15: an empty lane shows its empty state with the filter still there.
+  - S16: basic user sees no filter, column or Area row, and the chosen area does not narrow their list.
+  - S17: export has every row and an Area column after Relevant year.
+  - S18: North West stays on the small producer lane and on packaging data (Unassigned 4).
+  - S11, S12: registration and packaging details show Area: North West.
+  - Tree view (`?resubmissions=tree`): every row of every table has the same width with the Area column.
+  - S6, S8, S9, S10, S13, S14: follow from the same filter and `areaOf`; not clicked through.
+- Built differently from the plan: the Area column sits after Relevant year (registration) and Submission period (packaging data), not after Submission type, so the shared allocation cells stay as they are. The Area row is the last organisation row: after Companies House number on registration, after Organisation ID on packaging data (it has no Registered address row).
 - Commit:

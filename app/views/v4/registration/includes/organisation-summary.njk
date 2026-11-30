@@ -43,6 +43,10 @@
                     }
                 }
 ] %}
+{# Filtering submissions by area flag: set by the details route (brief 2026-11-19-allocation-by-region). #}
+{% if area %}
+  {% set _ = orgSummaryRows.push({ key: { text: "Area" }, value: { text: area } }) %}
+{% endif %}
 {% if not hidePowerBi %}
   {% set _ = orgSummaryRows.push({
                     key: {

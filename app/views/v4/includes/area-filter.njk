@@ -1,0 +1,36 @@
+{# ============================================================
+   Filter by area — Option A (brief 2026-11-19-allocation-by-region)
+
+   One area at a time, for the admin user, behind the "Filtering submissions
+   by area" feature flag. A GET form: the kit stores a21-area in the session,
+   so the choice stays across tabs, sort, pages, lanes and both lists until
+   All areas is chosen. A select is fine here: the users are regulators who
+   use the service every day (user, 30 Nov 2026).
+
+   Expects: areaFilter, areaChosen, areaNames, pagePath, activeTab,
+   producerType
+   ============================================================ #}
+{% if areaFilter %}
+  {% set areaItems = [{ value: "", text: "All areas", selected: not areaChosen }] %}
+  {% for name in areaNames %}
+    {% set _ = areaItems.push({ value: name, text: name, selected: areaChosen == name }) %}
+  {% endfor %}
+  <form method="get" action="{{ pagePath }}" novalidate>
+    <input type="hidden" name="tab" value="{{ activeTab }}">
+    <input type="hidden" name="producer-type" value="{{ producerType }}">
+    {{ govukSelect({
+      id: "a21-area",
+      name: "a21-area",
+      label: {
+        text: "Filter by area",
+        classes: "govuk-label--s"
+      },
+      items: areaItems,
+      formGroup: {
+        afterInput: {
+          html: govukButton({ text: "Apply filters", classes: "govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-left-2" })
+        }
+      }
+    }) }}
+  </form>
+{% endif %}
