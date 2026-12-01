@@ -510,6 +510,7 @@
                     <td class="govuk-table__cell">
                       <strong>Show the admin user everything that moves when they assign or unassign a producer's work</strong>
                       <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Registration is allocated by producer, so assigning or unassigning one submission moves all of that producer's registration submissions, in every list (large and small), and its H1 packaging data (<a class="govuk-link" href="#registration">REG-01</a>). Nothing on the page says so, and the counts on other tabs change too. Found in the business analyst review of v4 registration allocation, 11 November 2026.</p>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Update, 1 December 2026: a scheme&rsquo;s large and small registrations are to be assigned separately (<a class="govuk-link" href="#registration-allocation">REG-08</a>), and the check page shows what packaging data moves with each registration (<a class="govuk-link" href="#registration-allocation">REG-10</a>).</p>
                     </td>
                     <td class="govuk-table__cell">The admin user unassigns work to reassign it (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-08</a>) and needs to see what is assigned and unassigned (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-16</a>). Moving more than they chose, without being told, breaks both.</td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
@@ -652,9 +653,90 @@
 
           <section id="registration">
             <h2 class="govuk-heading-l">Registration</h2>
+            <h3 class="govuk-heading-m" id="registration-lists">Lists and producer size</h3>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
-                <caption class="govuk-table__caption govuk-table__caption--m">Registration requirements</caption>
+                <caption class="govuk-table__caption govuk-table__caption--s">Lists and producer size: requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-06</td>
+                    <td class="govuk-table__cell">
+                      <strong>List registrations by producer type, with a Producer size column</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Two lists: Direct producers and Compliance schemes. Each holds large and small producers together. A Producer size column shows Large producer or Small producer on every tab, in search results and in the downloaded report.</p>
+                    </td>
+                    <td class="govuk-table__cell">In observational research, users find submissions by looking for compliance scheme or direct producer. With large and small split out as well, things could get missed when switching between them (user, 30 November 2026). Brief: <code>briefs/2026-11-30-two-lanes-producer-size.md</code>.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="govuk-heading-m" id="registration-compliance-schemes">Compliance scheme registrations</h3>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Compliance scheme registrations: requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-07</td>
+                    <td class="govuk-table__cell">
+                      <strong>Treat a compliance scheme&rsquo;s large and small registrations as separate submissions</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A scheme registers twice: one file for its large producers, due by 1 October, and one for its small producers, due by 1 April. Each has its own reference, status and decision.</p><p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Each can be cancelled on its own. Cancelling the large registration does not cancel the small one, and the other way round. A cancellation cancels the scheme&rsquo;s registration for that size, not the registrations of the producers in the scheme.</p>
+                    </td>
+                    <td class="govuk-table__cell">They are independent submissions with their own deadlines (user, 1 December 2026). The prototype shows them as separate rows since 13 November 2026, but treats a cancellation as covering the whole scheme (<code>app/routes/v4/cdp-migration.js</code>, scheme submissions).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Compliance scheme registrations: open questions</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Question</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q05</td>
+                    <td class="govuk-table__cell">
+                      <strong>When a producer joins or leaves a compliance scheme, does its case and caseworker go with it?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Direct and scheme registrations are in separate lists. It is not decided whether the case follows the producer or stays with the submission.</p>
+                    </td>
+                    <td class="govuk-table__cell">The same producer could end up with two caseworkers, or lose the one who knows it (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-03</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="govuk-heading-m" id="registration-allocation">Allocation and linked packaging data</h3>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Allocation and linked packaging data: requirements</caption>
                 <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">ID</th>
@@ -675,6 +757,79 @@
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
                   </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-08</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assign a scheme&rsquo;s large and small registrations separately</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Assigning or unassigning one of a scheme&rsquo;s registrations moves only that registration, and the packaging data linked to it (<a class="govuk-link" href="#registration-allocation">REG-09</a>). The scheme&rsquo;s other registration stays where it is.</p>
+                    </td>
+                    <td class="govuk-table__cell">Only what the admin user selected should move (user, 1 December 2026: &ldquo;only assign if been selected. we dont need to auto allocate a small and large reg&rdquo;). Today both move together, because allocation is by producer (<a class="govuk-link" href="#allocation">ALC-D02</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-09</td>
+                    <td class="govuk-table__cell">
+                      <strong>Link each registration to the packaging data filed with it</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The packaging data that goes to whoever is assigned the registration:</p><ul class="govuk-list govuk-list--bullet govuk-!-margin-top-2 govuk-!-margin-bottom-0"><li>Large direct producer: its January to June (H1) packaging data.</li><li>Small direct producer: its yearly packaging data.</li><li>Compliance scheme, large producers registration: the scheme&rsquo;s January to June (H1) packaging data.</li><li>Compliance scheme, small producers registration: none. A scheme&rsquo;s small producer data is in its July to December (H2) submission, with its large producers&rsquo; data.</li></ul><p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">July to December packaging data is assigned on its own (<a class="govuk-link" href="#packaging-data-allocation">PKG-03</a>).</p>
+                    </td>
+                    <td class="govuk-table__cell">Extends <a class="govuk-link" href="#registration-allocation">REG-01</a> to compliance schemes (user, 1 December 2026). Small producer data is yearly; nothing more needs to be known about its period. Direct producers are done under REG-01; schemes are not.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-10</td>
+                    <td class="govuk-table__cell">
+                      <strong>Show which packaging data is assigned with each registration</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">When registrations are assigned, show whether each one has packaging data submitted, and if so that it goes to the same person.</p><ul class="govuk-list govuk-list--bullet govuk-!-margin-top-2 govuk-!-margin-bottom-0"><li>Bulk assign: the check page (Review what you are assigning) lists, for each person, the packaging data they get with their registrations.</li><li>Assign to one person, or Assign to me: the success message says which packaging data was assigned too.</li></ul><p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Applies to the admin user and the basic user. The admin user comes first, because that is the role everyone uses now.</p>
+                    </td>
+                    <td class="govuk-table__cell">Packaging data moves with a registration without the admin user choosing it. With several people, only the check page knows who gets which producer (user, 1 December 2026). Related: <a class="govuk-link" href="#allocation">ALC-D02</a>.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Allocation and linked packaging data: open questions</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Question</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">REG-Q02</td>
+                    <td class="govuk-table__cell">
+                      <strong>When a producer moves to another nation while its registration is being worked on, who gets the case?</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A new registered address or company number can move a producer to another regulator. Options: hand it to the other regulator, leave it with the caseworker until decided, or return it to Unassigned. In the prototype the nation never changes during a session, so this cannot be shown yet.</p>
+                    </td>
+                    <td class="govuk-table__cell">Each regulator only sees its own nation, so the case would leave the caseworker's list without warning. Producers are allocated by location (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-09</a>).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="govuk-heading-m" id="registration-queries">Queries, re-submissions and decisions</h3>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Queries, re-submissions and decisions: requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
                   <tr class="govuk-table__row">
                     <td class="govuk-table__cell">REG-02</td>
                     <td class="govuk-table__cell">
@@ -720,7 +875,7 @@
             </div>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
-                <caption class="govuk-table__caption govuk-table__caption--m">Registration open questions</caption>
+                <caption class="govuk-table__caption govuk-table__caption--s">Queries, re-submissions and decisions: open questions</caption>
                 <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">ID</th>
@@ -738,16 +893,6 @@
                       <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0"><a class="govuk-link" href="#registration">REG-02</a> says &ldquo;the caseworker who worked on the original submission&rdquo;. These differ when the admin user decides a case a basic user holds. The prototype gives it to whoever holds the producer.</p>
                     </td>
                     <td class="govuk-table__cell">The aim of REG-02 is that someone who knows the submission picks it up. Caseworkers need to see who worked on a producer last (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-03</a>).</td>
-                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
-                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
-                  </tr>
-                  <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">REG-Q02</td>
-                    <td class="govuk-table__cell">
-                      <strong>When a producer moves to another nation while its registration is being worked on, who gets the case?</strong>
-                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A new registered address or company number can move a producer to another regulator. Options: hand it to the other regulator, leave it with the caseworker until decided, or return it to Unassigned. In the prototype the nation never changes during a session, so this cannot be shown yet.</p>
-                    </td>
-                    <td class="govuk-table__cell">Each regulator only sees its own nation, so the case would leave the caseworker's list without warning. Producers are allocated by location (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-09</a>).</td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
                   </tr>
@@ -771,16 +916,6 @@
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
                   </tr>
-                  <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">REG-Q05</td>
-                    <td class="govuk-table__cell">
-                      <strong>When a producer joins or leaves a compliance scheme, does its case and caseworker go with it?</strong>
-                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Direct and scheme registrations are in separate lists. It is not decided whether the case follows the producer or stays with the submission.</p>
-                    </td>
-                    <td class="govuk-table__cell">The same producer could end up with two caseworkers, or lose the one who knows it (<a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-03</a>).</td>
-                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
-                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--yellow">Open</strong></td>
-                  </tr>
                 </tbody>
               </table>
             </div>
@@ -789,9 +924,64 @@
 
           <section id="packaging-data">
             <h2 class="govuk-heading-l">Packaging data</h2>
+            <h3 class="govuk-heading-m" id="packaging-data-lists">Lists and producer size</h3>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
-                <caption class="govuk-table__caption govuk-table__caption--m">Packaging data requirements</caption>
+                <caption class="govuk-table__caption govuk-table__caption--s">Lists and producer size: requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">PKG-02</td>
+                    <td class="govuk-table__cell">
+                      <strong>List packaging data by producer type, with a Producer size column</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Two lists: Direct producers and Compliance schemes, as for registration (<a class="govuk-link" href="#registration-lists">REG-06</a>). Producer size shows:</p><ul class="govuk-list govuk-list--bullet govuk-!-margin-top-2 govuk-!-margin-bottom-0"><li>Direct producers: Large producer or Small producer.</li><li>Compliance schemes, January to June: Large producer.</li><li>Compliance schemes, July to December: Large producer and Small producer, because a scheme&rsquo;s second-half submission holds both.</li></ul>
+                    </td>
+                    <td class="govuk-table__cell">Users look for a submission by producer type (user, 30 November 2026). A scheme&rsquo;s size comes from the half of the year, so no size data is needed (user, 30 November 2026). Brief: <code>briefs/2026-11-30-two-lanes-producer-size.md</code>.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="govuk-heading-m" id="packaging-data-allocation">Allocation</h3>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Allocation: requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">PKG-03</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assign July to December packaging data on its own</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Large producers&rsquo; and compliance schemes&rsquo; July to December (H2) packaging data is not linked to a registration. It is assigned by itself, and assigning a registration never moves it.</p>
+                    </td>
+                    <td class="govuk-table__cell">It is a separate report, due 1 April, not filed with the registration (team decision, 3 November 2026).</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--turquoise">Addition</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="govuk-heading-m" id="packaging-data-queries">Queries and re-submissions</h3>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Queries and re-submissions: requirements</caption>
                 <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">ID</th>
