@@ -866,6 +866,14 @@ const DOCS_SECTIONS = [
     description: 'Frontend references and guides to prototyping here.',
     key: ['ai-prototyping-getting-started', 'docs-style-guide'],
     docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'docs-style-guide', 'DWP_FRONTEND', 'MOJ_FRONTEND']
+  },
+  {
+    // Added at the user's request (2 Dec 2026). A decision record claims its place here by name.
+    slug: 'decision-records',
+    title: 'Decision records',
+    description: 'Decisions the team has made about the prototype and how we work, and why.',
+    key: ['markdown-driven-prototype-decision'],
+    docs: ['markdown-driven-prototype-decision']
   }
 ];
 

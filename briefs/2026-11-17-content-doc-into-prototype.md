@@ -79,6 +79,8 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
 | None | Export link removed (2 Dec 2026) | | |
+| `app/routes.js` (`DOCS_SECTIONS`) | Docs index section title for the decision record | Decision records | User asked for the section in chat, 2 Dec 2026 |
+| `app/routes.js` (`DOCS_SECTIONS`) | Docs index section description | Decisions the team has made about the prototype and how we work, and why. | Claude, written for the new section (user asked for it, 2 Dec 2026) |
 
 **Wording to remove**
 
