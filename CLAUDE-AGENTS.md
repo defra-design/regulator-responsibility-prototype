@@ -14,8 +14,8 @@ All of it — markdown reference docs **and** rich HTML artefacts (plans, flow m
 app/docs/<topic>/<type>/
 ```
 
-- **Topic folders** (top-level): `shared`, `cdp-across-journeys`, `certificates-of-compliance`, `caseworking`, `design-patterns`, plus the frozen Option 2.0 journey folders that now hold only `archive/`. **Don't add a topic or type folder without asking the user** — a new folder is how the library sprawled.
-- **Type folders** (second level): use one that already exists in the topic (`overview`, `requirements`, `design-options`, `audits`, `flows`, `research`, `reference`, `guidance`, `plans`, `archive`). The type no longer drives the index; it just keeps files tidy.
+- **Topic folders** (top-level): `shared`, `cdp-across-journeys`, `certificates-of-compliance`, `caseworking`, `design-patterns`. **Don't add a topic or type folder without asking the user** — a new folder is how the library sprawled.
+- **Type folders** (second level): use one that already exists in the topic (`overview`, `requirements`, `design-options`, `audits`, `flows`, `research`, `reference`, `guidance`, `plans`). The type no longer drives the index; it just keeps files tidy.
 
 Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw). The `/docs` index scans the tree on every request, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
 
@@ -24,12 +24,12 @@ Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`
 **Rules — keep the library small:**
 1. **Update before you create.** Before writing a doc, open the section's key docs and the area's running doc (the CDP requirements log, the area's design-options doc, the checklist, the requirements) and add to it. Start a new doc only for a genuinely new question.
 2. **Point-in-time work doesn't go in the library.** Before/after audits, consistency and drift checks, QA and review outputs go in a change record (`record-a-change`) or stay in chat. Assessments are the exception: each one is a **child of a feature** in `app/docs/_assessments.json` (see "Feature assessments" below), lives in the topic's `audits/` (or `requirements/` for a requirements status), and is updated in place on each re-check. No separate build-readiness doc and no verdict in any doc: the verdict is worked out at `/assessments`. `service-assessment-check` output (Service Standard readiness) lives in `audits/`, is updated on each re-check, and reads its evidence from `/assessments`.
-3. **Superseded means archived, in the same commit.** When an option, version or feature is replaced or archived in the prototype, or a doc is merged into another, move the old doc to `<topic>/archive/` (or delete it if nothing links to it and it can be regenerated) and link to it from whatever replaced it. A merged doc's old name goes in `DOCS_RENAMED` (value may carry `#section`) so its URL keeps working.
+3. **Superseded means deleted, in the same commit.** When an option, version or feature is replaced or archived in the prototype, or a doc is merged into another, delete the old doc (git history keeps it). There is no docs archive (deleted 2 Dec 2026). A merged doc's old name goes in `DOCS_RENAMED` (value may carry `#section`) so its URL keeps working.
 4. **Place it.** A doc in a new place, or one that should be a key doc, goes in `DOCS_SECTIONS` in the same commit — don't leave it to land by folder default by accident.
 5. **Pills follow the docs style guide.** Any doc that rates something (met, needs a decision, done) uses a `.status` pill with a label, colour and section from `app/docs/shared/guidance/docs-style-guide.md`, and never invents one: a new status goes in the guide first. Copies of the service's own statuses keep their GOV.UK tag.
 6. **Date and describe it.** Every HTML doc carries `<meta name="artifact-date">` (bump it on a real change) and a `<meta name="description">` saying the question it answers. The order within a section reads the date, not file time.
 
-**Archiving a doc.** Move it into `app/docs/<topic>/archive/`, then update the links that point at it (`grep -rn` the slug). Archived docs all list in one Archive details at the foot of the index. A stale link to the doc's old type folder 301-redirects to the archive copy, and a doc moved to another topic is found by filename, so nothing hard-breaks if a reference is missed.
+**Deleting a doc.** Delete it, then `grep -rn` its slug and fix every link: point it at what replaced it, or remove the link and keep the text. A generated doc changes through its model and generator, never by hand.
 
 ### When to write a rich HTML artefact
 
@@ -69,7 +69,7 @@ The library at `/docs` is called **"Notes and thinking"** — a place to write i
 
 - All docs + artefacts live under `app/docs/<topic>/<type>/` in the folders that already exist — no new topic or type folder without asking. Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Notes and thinking library".
 - Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
-- **Keep it small.** One map, `DOCS_SECTIONS` in `app/routes.js`, places every doc in one of six sections. Update a running doc before creating one; archive what a new doc supersedes in the same commit (merged names go in `DOCS_RENAMED`); give every doc an `artifact-date` and a description. Full rules in `CLAUDE-AGENTS.md` "Notes and thinking library".
+- **Keep it small.** One map, `DOCS_SECTIONS` in `app/routes.js`, places every doc in one of six sections. Update a running doc before creating one; delete what a new doc supersedes in the same commit (merged names go in `DOCS_RENAMED`); give every doc an `artifact-date` and a description. Full rules in `CLAUDE-AGENTS.md` "Notes and thinking library".
 - **Always include inline source links** — link each insight or claim to where it specifically came from (exact file-spec section, research deck + observation number, or guidance page), not just a general "Sources" list. In provenance columns, distinguish grounded (file spec / GOV.UK guidance / research) from inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
 
 ---

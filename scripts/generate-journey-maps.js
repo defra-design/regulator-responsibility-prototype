@@ -12,6 +12,11 @@ function esc (s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
+// A source whose doc was deleted keeps its label, unlinked
+function link (href, text) {
+  return href ? '<a class="govuk-link" href="' + esc(href) + '">' + esc(text) + '</a>' : esc(text)
+}
+
 const STAGE_ICON_RULES = [
   [/enrol|regist|applic|nominat/i, 'jm-i-clipboard'],
   [/receiv|alloc|submit|feed|request|refer|trigger|land/i, 'jm-i-inbox'],
@@ -35,13 +40,13 @@ const EVIDENCE_TAG = {
 
 function itemLi (item) {
   let out = '              <li>' + esc(item.text)
-  if (item.source) {
+  if (item.source || item.sourceLabel) {
     // Section names are quoted. One item on the direct registration map cites
     // "— introduction" unquoted; sourceSectionQuoted: false preserves that
     // rather than silently repunctuating someone's copy.
     const q = item.sourceSectionQuoted === false ? '' : '\''
     const section = item.sourceSection ? ' &mdash; ' + q + esc(item.sourceSection) + q : ''
-    out += '\n                <span class="jm-src"><a class="govuk-link" href="' + esc(item.source) + '">' + esc(item.sourceLabel || item.source) + '</a>' + section + '</span>'
+    out += '\n                <span class="jm-src">' + link(item.source, item.sourceLabel || item.source) + section + '</span>'
   }
   const tags = []
   if (item.provenance === 'inferred') tags.push('<strong class="govuk-tag govuk-tag--yellow">Inferred</strong>')
@@ -411,8 +416,8 @@ ${!(m.gaps || []).length ? '' : `
           <ul class="govuk-list govuk-list--bullet">
 ${m.gaps.map(g => {
     let li = '            <li>' + esc(g.text)
-    if (g.origin === 'documented' && g.source) {
-      li += '\n              <span class="jm-src"><a class="govuk-link" href="' + esc(g.source) + '">' + esc(g.sourceLabel || g.source) + '</a>' + (g.sourceSection ? ' &mdash; \'' + esc(g.sourceSection) + '\'' : '') + '</span>'
+    if (g.origin === 'documented' && (g.source || g.sourceLabel)) {
+      li += '\n              <span class="jm-src">' + link(g.source, g.sourceLabel || g.source) + (g.sourceSection ? ' &mdash; \'' + esc(g.sourceSection) + '\'' : '') + '</span>'
     } else {
       li += '\n              <span class="jm-tags"><strong class="govuk-tag govuk-tag--purple">Identified by Claude</strong></span>'
     }
@@ -425,7 +430,7 @@ ${m.gaps.map(g => {
 `}
       <h2 class="govuk-heading-l govuk-!-margin-top-8">Sources</h2>
       <ul class="govuk-list govuk-list--bullet">
-${m.sources.map(s => '        <li><a class="govuk-link" href="' + esc(s.path) + '">' + esc(s.label) + '</a></li>').join('\n')}
+${m.sources.map(s => '        <li>' + link(s.path, s.label) + '</li>').join('\n')}
       </ul>
 
     </main>

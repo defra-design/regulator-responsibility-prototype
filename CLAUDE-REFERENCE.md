@@ -24,7 +24,6 @@ This file contains detailed patterns, examples, and reference material extracted
 - `app/docs/certificates-of-compliance/research/atos_ur_doc.md` — User research document for CoC feature.
 
 *Archived CoC context (not up to date — only use when explicitly requested):*
-- `app/docs/certificates-of-compliance/archive/COC_PROCESS_MAP.html` — Certificate of compliance user journeys and regulator workload stages (archived).
 - `app/docs/certificates-of-compliance/research/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points, scope decisions.
 - `app/docs/certificates-of-compliance/reference/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — Minimum regulatory requirements analysis for CoC.
 
