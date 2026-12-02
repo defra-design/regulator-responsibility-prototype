@@ -118,18 +118,23 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
   {% if brand == "defra-internal-docs" %}
     {% include "includes/defra-chrome/docs-footer.njk" %}
   {% elif brand == "defra-internal" %}
+    {% set _footerLinks = [
+      { href: "#", text: "Accessibility statement" },
+      { href: "#", text: "Cookies" },
+      { href: "#", text: "Privacy" },
+      { href: "/manage-prototype/clear-data", text: "Clear session data" }
+    ] %}
+    {# v4 feature flag: content-export.js downloads the page's wording when this link is selected. #}
+    {% if version == "v4" and data['a21-content-export'] == 'on' %}
+      {% set _pushed = _footerLinks.push({ href: "#export-page-content", text: "[Link text]" }) %}
+    {% endif %}
     {{ wrcFooter({
       getHelp: {
         email: "eprcustomerservice@defra.gov.uk",
         telephone: "0300 060 0002",
         hours: "Monday to Friday, 8am to 6pm"
       },
-      links: [
-        { href: "#", text: "Accessibility statement" },
-        { href: "#", text: "Cookies" },
-        { href: "#", text: "Privacy" },
-        { href: "/manage-prototype/clear-data", text: "Clear session data" }
-      ]
+      links: _footerLinks
     }) }}
   {% else %}
     {{ super() }}
@@ -138,4 +143,5 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 
 {% block bodyEnd %}
   {{ super() }}
+  {% if version == "v4" and data['a21-content-export'] == 'on' %}<script src="/public/javascripts/content-export.js"></script>{% endif %}
 {% endblock %}

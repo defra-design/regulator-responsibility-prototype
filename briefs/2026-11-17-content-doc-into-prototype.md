@@ -1,6 +1,6 @@
 ---
 title: Content doc into prototype
-status: draft
+status: building
 started: 2026-11-17
 area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 ---
@@ -10,7 +10,7 @@ area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 
 # Content doc into prototype
 
-Not started (user, 17 Nov 2026). Saved for later from a workflow exploration in chat on 17 Nov 2026; sections below hold its recommendation, not yet discussed or agreed.
+Saved for later on 17 Nov 2026; picked up 2 Dec 2026. The user chose option E in chat and asked for the export link to be built (2 Dec 2026). Findings: `findings.md` beside this brief.
 
 ## 1. Context and goal
 
@@ -24,7 +24,7 @@ Not started (user, 17 Nov 2026). Saved for later from a workflow exploration in 
 - **Out of scope:** New scripts (`content-sheet.js`, `read-sheet.js`) — not needed until a trial shows it; writing results back into a Google Sheet — not verified; a template-path marker on pages — the URL already identifies the page; one row changing v3 and v4 together — they are independent.
 - **Constraints:** Claude never writes or rewords copy; wording goes in verbatim; `scripts/check-copy.js` must pass without a `Copy-from-user` trailer; v3 and v4 are independent; v3 Option 2 and CSoC allocation are frozen.
 - **Data:** Not applicable — no mock data changes.
-- **Decisions already made:** None yet.
+- **Decisions already made:** The prototype stays in Nunjucks; it is not markdown-driven, because a markdown engine cannot handle its data-driven lists, persona views and case states. The content designer's markdown file is a request and a record that Claude applies, not the source a page renders from (user, 2 Dec 2026; evidence: `findings.md` beside this brief).
 - **Assumptions:** Designers work from the hosted prototype URL. **Assumption**
 
 **Clarity:** Not scored — brief not started.
@@ -56,8 +56,8 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 
 ## 3. Approach
 
-- **Existing component or pattern to reuse:** `brief` skill and Content table; `change-copy-everywhere` and its `find-copy.js`; `scripts/check-copy.js`; `record-a-change`.
-- **Reuse across journeys or keep isolated:** Works across all versions; tooling only.
+- **Existing component or pattern to reuse:** `brief` skill and Content table; `change-copy-everywhere` and its `find-copy.js`; `scripts/check-copy.js`; `record-a-change`; the Defra footer's links (`app/views/layouts/main.njk`) and the v4 feature flags on the home page.
+- **Reuse across journeys or keep isolated:** v4 only (user, 2 Dec 2026). v3 can follow later.
 
 | Option | What it means | Recommended | Chosen |
 |---|---|---|---|
@@ -65,23 +65,21 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | B | Reliability-first: anchored apply with two checks; about 240 lines of new scripts | | |
 | C | Designer round trip: sheet in, results written back into the same sheet | | |
 | D | A plus: "Apply to" column with no v3+v4 option, one batched confirmation table, shared `app/lib` matches always a Decision, "Already applied" detection | Yes (workflow, 17 Nov 2026) | |
+| E | Export link: a link in the v4 footer, behind a feature flag, downloads the page's wording as a `.md` file; the designer edits lines in place; Claude compares it with a fresh export to get old → new pairs, then applies them as in D | Yes (2 Dec 2026) | Yes — export link, v4 only, behind a flag, in the footer (user, 2 Dec 2026) |
 
-**Flow (option D):**
-1. Content designer fills one row per change from the hosted prototype and marks it Agreed.
-2. Owner says "apply this content doc <link or path>".
-3. Claude reads the Agreed rows exactly and locates each with `find-copy.js`: Ready, Decision, Already applied, Not found, or Quote/dash differs.
-4. Owner confirms one table; only flagged rows need an answer. `content-designer` checks the new wording; findings go to the owner and designer.
-5. Claude writes `briefs/<date>-content-<slug>.md` with the rows verbatim in section 4.
-6. Snapshot before, one edit per row, per-row grep, `npm test`, snapshot compare, `check-copy.js`, open each URL.
-7. One commit with `Brief:` and `Change:` trailers, applied and not-applied IDs in the body. Offer `record-a-change`. Print ID | Result | Commit for the sheet.
+**Flow (option E):**
+1. Content designer turns on the flag, opens the page in the state they want and selects the footer link. A `.md` file downloads: front matter (`url`, `version`, `exported`, `apply-to`) and one line per piece of wording.
+2. They change wording in place, leave other lines as they are, and set `apply-to`.
+3. Owner gives Claude the file. Claude exports the same URL fresh and compares line by line to get each old → new pair.
+4. Claude locates each pair with `find-copy.js` (Ready, Decision, Already applied, Not found, Quote/dash differs) and the owner confirms one table.
+5. Claude writes `briefs/<date>-content-<slug>.md` with the pairs verbatim in section 4, keeps the designer's file beside it, then steps 6–7 of option D.
 
 ## 4. Content
 
-Not needed: no prototype page wording changes. Column names for the content doc are to be agreed by the user before building:
-
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
-| `briefs/_content-doc.csv` | Header row | [Column 1] … [Column 8] | Placeholder — workflow suggested ID, Page URL, How to see it, Current wording, New wording, Apply to, Status, Notes |
+| `app/views/layouts/main.njk` | v4 footer link that downloads the page's wording | [Link text] | Placeholder |
+| `app/views/index.njk` | v4 feature flag checkbox for the export link | [Label] | Placeholder |
 
 **Wording to remove**
 
@@ -94,23 +92,24 @@ Not needed: no prototype page wording changes. Column names for the content doc 
 ## 5. Plan
 
 - **Pages and files that change:**
-  1. `briefs/_content-doc.csv` — header row only.
-  2. `.claude/skills/change-copy-everywhere/SKILL.md` — "Batch from a content doc" note, about 15 lines.
-  3. `.claude/skills/brief/SKILL.md` — "Content doc" section, about 30 lines, and "apply this content doc" in its trigger description.
-  4. Optional: `scripts/check-copy.js` `agreedCopy()` also reads briefs with `{{…}}` stripped (1 line), plus one case in `tests/scripts/check-copy.test.js`.
-- **Must not change:** Any prototype page; check-copy's existing behaviour for other briefs.
+  1. `app/assets/javascripts/content-export.js` — new: builds the markdown from `main` and downloads it.
+  2. `app/views/layouts/main.njk` — on v4 pages with the flag on, adds the link to the Defra footer's links and loads the script. (v4 pages use the branded footer, not `v4/includes/footer.njk`.)
+  3. `app/views/index.njk` — one item in the v4 feature flags.
+  4. `app/routes/v4/cdp-migration.js` — the feature flags POST saves the new flag (one line).
+  5. Later, after a trial export: `.claude/skills/brief/SKILL.md` — "Content doc" section for the apply side.
+- **Must not change:** Any v4 page with the flag off; v3; check-copy's behaviour.
 - **How we check it:**
   - `npm test` passes
-  - Pages expected to change in the snapshot compare: none
-  - Pages to open: none for the tooling; the trial's pages for the trial run
-  - Scenarios to walk: S1–S11 with a 5-row trial doc
+  - Pages expected to change in the snapshot compare: the home page only (new flag item)
+  - Pages to open: home page; a v4 list and a v4 details page with the flag on, then export each
+  - Scenarios to walk: flag off (no link); flag on (link shows, file downloads, hidden tab panels included, table body rows left out)
 
 ## 6. Verification
 
-Filled in during the Verify step.
+Export link (plan items 1–4), 2 Dec 2026. Plan item 5 (apply side in the brief skill) is still to do.
 
-- `npm test`:
-- Copy check:
-- Snapshot compare (pages changed vs expected):
-- Scenarios walked:
+- `npm test`: 20 suites, 275 tests pass; data and journey checks pass.
+- Copy check: run by the commit hook.
+- Snapshot compare (pages changed vs expected): 1142 pages, 2 changed. `/` adds the flag checkbox (expected). `/v4/certificates-of-compliance/admin-user/certificate-details` changed only in tab counts (Assigned to me 0 → 5, Assigned to team 65 → 60), from shared session state between captures, not this change: the link is off by default.
+- Scenarios walked (Playwright): flag off → no link on v4; flag on → checkbox checked on the home page, no link on v3, link on `/v4/registration` and a registration details page; each downloads `<path>-<query>.md` with front matter and one line per piece of wording, table body rows left out.
 - Commit:
