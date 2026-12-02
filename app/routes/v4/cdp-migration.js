@@ -1776,7 +1776,6 @@ function registerCdpMigrationRoutes (router) {
     req.session.data['a21-cancelled-tab'] = flags.indexOf('cancelled-tab') > -1 ? 'on' : 'off'
     req.session.data['a21-previous-submissions'] = flags.indexOf('previous-submissions-details') > -1 ? 'on' : 'off'
     req.session.data[AREA_FLAG_KEY] = flags.indexOf('area-filter') > -1 ? 'on' : 'off'
-    req.session.data['a21-content-export'] = flags.indexOf('content-export') > -1 ? 'on' : 'off'
     // Off clears the chosen area, so turning it on again starts with All areas.
     if (req.session.data[AREA_FLAG_KEY] === 'off') delete req.session.data[AREA_KEY]
     res.redirect('/?tab=caseworking&section=cdp-migration')

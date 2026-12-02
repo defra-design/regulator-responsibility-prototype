@@ -1,6 +1,6 @@
 ---
 title: Content doc into prototype
-status: building
+status: draft
 started: 2026-11-17
 area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 ---
@@ -10,7 +10,7 @@ area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 
 # Content doc into prototype
 
-Saved for later on 17 Nov 2026; picked up 2 Dec 2026. The user chose option E in chat and asked for the export link to be built (2 Dec 2026). Findings: `findings.md` beside this brief.
+Saved for later on 17 Nov 2026; picked up 2 Dec 2026. The user chose option E and the export link was built (commit 0c1e69d5), then removed the same day: the user judged it would not be useful (2 Dec 2026). Findings: `findings.md` beside this brief.
 
 ## 1. Context and goal
 
@@ -65,7 +65,7 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | B | Reliability-first: anchored apply with two checks; about 240 lines of new scripts | | |
 | C | Designer round trip: sheet in, results written back into the same sheet | | |
 | D | A plus: "Apply to" column with no v3+v4 option, one batched confirmation table, shared `app/lib` matches always a Decision, "Already applied" detection | Yes (workflow, 17 Nov 2026) | |
-| E | Export link: a link in the v4 footer, behind a feature flag, downloads the page's wording as a `.md` file; the designer edits lines in place; Claude compares it with a fresh export to get old → new pairs, then applies them as in D | Yes (2 Dec 2026) | Yes — export link, v4 only, behind a flag, in the footer (user, 2 Dec 2026) |
+| E | Export link: a link in the v4 footer, behind a feature flag, downloads the page's wording as a `.md` file; the designer edits lines in place; Claude compares it with a fresh export to get old → new pairs, then applies them as in D | Yes (2 Dec 2026) | Built, then dropped: not useful (user, 2 Dec 2026) |
 
 **Flow (option E):**
 1. Content designer turns on the flag, opens the page in the state they want and selects the footer link. A `.md` file downloads: front matter (`url`, `version`, `exported`, `apply-to`) and one line per piece of wording.
@@ -78,8 +78,7 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
-| `app/views/layouts/main.njk` | v4 footer link that downloads the page's wording | [Link text] | Placeholder |
-| `app/views/index.njk` | v4 feature flag checkbox for the export link | [Label] | Placeholder |
+| None | Export link removed (2 Dec 2026) | | |
 
 **Wording to remove**
 
@@ -106,10 +105,10 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 
 ## 6. Verification
 
-Export link (plan items 1–4), 2 Dec 2026. Plan item 5 (apply side in the brief skill) is still to do.
+Export link (plan items 1–4), 2 Dec 2026: built and checked as below, then removed at the user's request. Plan item 5 was not started. The record below is kept for reference.
 
 - `npm test`: 20 suites, 275 tests pass; data and journey checks pass.
 - Copy check: run by the commit hook.
 - Snapshot compare (pages changed vs expected): 1142 pages, 2 changed. `/` adds the flag checkbox (expected). `/v4/certificates-of-compliance/admin-user/certificate-details` changed only in tab counts (Assigned to me 0 → 5, Assigned to team 65 → 60), from shared session state between captures, not this change: the link is off by default.
 - Scenarios walked (Playwright): flag off → no link on v4; flag on → checkbox checked on the home page, no link on v3, link on `/v4/registration` and a registration details page; each downloads `<path>-<query>.md` with front matter and one line per piece of wording, table body rows left out.
-- Commit:
+- Commit: 0c1e69d5 (built); removed in the commit that follows it.
