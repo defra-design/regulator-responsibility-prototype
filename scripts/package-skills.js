@@ -71,12 +71,6 @@ const PACKAGES = [
     ]
   },
   {
-    plugin: 'include-or-macro',
-    skills: [
-      { name: 'include-or-macro', files: [], dirs: ['test'] }
-    ]
-  },
-  {
     plugin: 'confluence-snapshot',
     // examples/ stays here: it drives this prototype's own journeys
     skills: [
@@ -84,26 +78,10 @@ const PACKAGES = [
     ]
   },
   {
-    plugin: 'start-a-prototype',
-    skills: [
-      // The review agents are copied into the new prototype from templates/agents/,
-      // packaged from .claude/agents/ so there's one copy to keep up to date
-      {
-        name: 'start-a-prototype',
-        files: [],
-        dirs: ['templates', 'test'],
-        extra: ['design-reviewer', 'content-designer', 'front-end-engineer', 'route-checker'].map(function (a) {
-          return ['.claude/agents/' + a + '.md', 'templates/agents/' + a + '.md']
-        })
-      }
-    ]
-  },
-  {
     plugin: 'prototype-checks',
     skills: [
       { name: 'accessibility-review', files: ['a11y-check.js'], dirs: ['references', 'test'] },
       { name: 'ready-for-build', files: ['build-scenarios-doc.js'], dirs: ['test'] },
-      { name: 'service-assessment-check', files: [], dirs: ['references', 'test'] },
       { name: 'refine-a-feature', files: ['template.md', 'audit-template.md'], dirs: ['references', 'test'] }
     ],
     // From .claude/agents/, to plugins/<plugin>/agents/

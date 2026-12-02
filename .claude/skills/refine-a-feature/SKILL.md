@@ -213,8 +213,6 @@ they exist for the area:
 - a `model-data-states` model of the record's states: rules, open
   questions, example records
 - the `accessibility-review` report: what is still open
-- the `service-assessment-check` doc: the team's dated answers for points
-  9, 10 and 14
 
 It is out of date if the pages it tested, or the requirements, have
 changed since its date (check the git history and any change notes).

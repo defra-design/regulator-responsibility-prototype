@@ -9,10 +9,7 @@ The skill never writes stories, acceptance criteria, Given/When/Then or estimate
 ## 1. Service Standard
 
 The skill links each coverage area to its Service Standard point (SKILL.md, step 2).
-<!-- repo-only -->
-The full points, with what each means at alpha, beta and live, are in `.claude/skills/service-assessment-check/references/service-standard.md`.
-<!-- /repo-only -->
-Otherwise link to the [Service Standard](https://www.gov.uk/service-manual/service-standard) in the pack; there is no need to open it.
+Link to the [Service Standard](https://www.gov.uk/service-manual/service-standard) in the pack; there is no need to open it.
 
 ## 2. GOV.UK Service Manual
 
