@@ -3423,6 +3423,9 @@ function registerCdpMigrationRoutes (router) {
       moView('organisation-details', AP_LIST_URL, {
         organisation: withLiveType(organisation),
         registeredNation: (record && record.registeredNation) || null,
+        // The record's organisationType (Companies House Company, Sole
+        // Trader), as the live enrolment request page shows it (user, 3 Dec 2026).
+        organisationType: (record && record.organisationType) || null,
         // Transfer is gated like a decision (user, 2 Dec 2026).
         decisionRefused: decisionRefused,
         transferId: requests.length && apAllocation.holds(req, requests[0].id) ? requests[0].id : null,

@@ -232,7 +232,8 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | Organisation | History event: removed, with reason | [Body] | Placeholder |
 | Organisation | History event: applicant notified | [Body] | Placeholder |
 | Organisation | Case notes (field, button; they share the history's one heading, `activity.njk:37`) | Carried verbatim from `app/views/v4/includes/allocation/activity.njk` | Existing |
-| Organisation | Person card: CH check row key, then the record's `organisationType` (Companies House Company, Sole Trader), then the check tag and date (no tag or date for an organisation not on Companies House) | Organisation type | User, 3 Dec 2026: "Organisation type    Companies House Company", from the live service (`epr-regulator-service` `Views/Applications/EnrolmentRequests.cshtml:66-67`, resx "Organisation type") |
+| Organisation | Person card: CH check result and date (the kind of organisation, from the record's `organisationType`, under Other company type) | [Label] / [Body] | Placeholder |
+| Organisation | Summary list "Organisation type" value: the record's `organisationType` (Companies House Company, Sole Trader) in place of Direct producer / Compliance scheme | Companies House Company | User, 3 Dec 2026: "still days direct producer when should be companies house company", from the live service (`epr-regulator-service` `Views/Applications/EnrolmentRequests.cshtml:66-67`) |
 
 **Reject an application** (`/v4/approved-persons/reject-application`)
 
@@ -331,5 +332,5 @@ Agreed by the user, 3 Dec 2026 ("yes agree").
 - Columns (user, 3 Dec 2026): Application type (New or Change, plain text) moved beside Applications so the person and new-or-change read apart; the check column is headed Verification status.
 - No Companies House column on the list (user, 3 Dec 2026): an auto-approved row's status says Auto approved (green); a person's acceptance stays Accepted. The tags Verified, Other company type and Unverified now show only on the organisation page card and in the history. Supersedes "status stays Accepted" above.
 - Actioned by on an auto-approved row says Not applicable in the grey hint style (user, 3 Dec 2026), checked on the admin user's Completed tab.
-- Organisation page card (user, 3 Dec 2026): the check row is "Organisation type" with the record's value, then the check tag and date. app-8247 (000133) is now a change, so new applications are 6. Walked on 000114 (Companies House Company, Unverified), 000099 (Sole Trader), 900143 (Companies House Company, Verified, 7 Aug 2026).
-- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), d394f4d0 (list tags), 072f1983 (columns), 986b341b (Auto approved), 690fb006 (Not applicable), then Organisation type.
+- Organisation page (user, 3 Dec 2026): "Organisation type" in the summary at the top shows the record's organisationType (Companies House Company, Sole Trader); the person card's check row is back to [Label] (96cc122f's card row reverted). app-8247 (000133) is now a change, so new applications are 6. Walked on 000114, 000099 (Sole Trader) and 900143.
+- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), d394f4d0 (list tags), 072f1983 (columns), 986b341b (Auto approved), 690fb006 (Not applicable), 96cc122f (Organisation type on the card), then Organisation type in the summary.
