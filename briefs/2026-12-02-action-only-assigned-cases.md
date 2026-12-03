@@ -212,8 +212,31 @@ Principle (user, 2 Dec 2026): "give clear messaging during these scenarios if un
 
 ## 6. Verification
 
-- `npm test`:
-- Copy check:
-- Snapshot compare (pages changed vs expected):
-- Scenarios walked:
-- Commit:
+Built and checked 2–3 Dec 2026.
+
+- `npm test`: 21 suites, 281 tests pass (6 new in `tests/lib/v4-action-only-assigned.test.js`). Data checks 17 of 17 and journey checks pass.
+  - One journey check changed (`scripts/check-v3-journeys.js`): the admin user now assigns the packaging case to themselves before accepting it. Under the new rule an accept on a case someone else holds is refused. **This test change needs the user's agreement.**
+- Copy check: `node scripts/check-copy.js` passes. The Completed tab's Assign buttons reuse the existing wording, built from the tab caption.
+- Snapshot compare (`before-action-only-assigned`, from commit c585cd3c in a worktree, against `after-action-only-assigned`): 1142 pages, 47 changed, all in v4, none in v3.
+  - As expected: detail pages for registration (11), packaging data (11), approved people organisations (11), and CSoC admin (11) and basic (1), with buttons replaced by the message where the user does not hold the case. The action pages behind those buttons are "not reached" (132) because their links are gone.
+  - Not expected: `/v4/explorations/regulator-index/dashboard?persona=basic-user`. Its Completed lists are now empty because it finds completed work by who holds it. Raised with the user.
+  - Already broken before this change: `/v4/historical-submissions` gives a template error both before and after.
+- Scenarios walked (Playwright, running prototype):
+  - S1 a stale refuse POST saved nothing.
+  - S2 a typed grant URL was refused, with a banner shown once.
+  - S3 a typed CSoC cancel URL was refused, and a non-holder's cancel confirm POST saved nothing.
+  - S4 Assign to me, then Grant shows.
+  - S5 admin user on an unassigned case and on a team case: no buttons, message shown.
+  - S6 basic user on their own case and on someone else's.
+  - S12 and S30: assign a granted case from Completed, then Cancel shows (registration and CSoC).
+  - S16 and S17: approved people team request has no Accept and no Transfer. A non-holder's accept and transfer POSTs were refused.
+  - S18 admin user's own case.
+  - S27 the packaging warning shows to everyone. A non-holder's packaging accept POST saved nothing.
+  - S29 after a grant: held by no one, and the decision is in the decider's Completed. CSoC: a basic user's accept shows in their Completed, with no Cancel afterwards.
+  - S31 and S32 are covered by the layer tests.
+- Not built:
+  - Nominate and Remove are not gated (S17). They are offered on an organisation with no open application, so there is no holder to check. Raised with the user.
+  - Gap: a decided case assigned for cancelling but not then cancelled cannot be unassigned, because Completed has no Unassign. Logged as ALC-Q13.
+- Requirements: ALC-R01 to ALC-R15 and ALC-Q09 to ALC-Q22 are added to the CDP requirements log (`#allocation-action-only-own`). They are user stories with Given/When/Then acceptance criteria (GOV.UK Service Manual), drafted by a workflow and checked by an adversarial reviewer. CA-13 is marked replaced there and in `allocation-roles-and-requirements.html`, with its BA wording left verbatim. ALC-Q04 is answered.
+- `/assessments` children now stale: v4 allocation, v4 CSoC, v4 registration, v4 packaging data, v4 approved people.
+- Commit: 879dca40.
