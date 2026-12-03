@@ -1205,7 +1205,10 @@ function loadRequests (req, uncapped) {
   // Another nation's producers are never this regulator's, as a transfer.
   applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }).forEach(function (a) {
     var record = a.record
-    if (a.person.type === 'Delegated person' && demoted.indexOf(record.orgId) !== -1) return
+    // A delegated person changed to a basic user leaves the queue; one
+    // already decided stays on record in Completed.
+    if (a.person.type === 'Delegated person' && demoted.indexOf(record.orgId) !== -1 &&
+      (a.person.applicationStatus || 'Pending') === 'Pending') return
     var person = withApplicationOverride(a.person, bag)
     var check = chCheckFor(a.person, record)
     var autoApproved = check.key === 'verified' && person.status === 'Accepted'
@@ -1647,6 +1650,14 @@ function recordApEvent (req, orgId, event) {
     sortKey: now.toISOString()
   }, event))
   req.session.data[AP_SESSION.HISTORY] = bag
+}
+
+function hasAcceptedApprovedPerson (req, orgId) {
+  var removed = removedPersonIds(req)
+  return loadRequests(req, true).some(function (r) {
+    return r.submissionId === orgId && r.person.type === 'Approved person' &&
+      r.person.status === 'Accepted' && removed.indexOf(r.id) === -1
+  })
 }
 
 function demoteDelegates (req, orgId) {
@@ -2786,9 +2797,10 @@ function registerCdpMigrationRoutes (router) {
 
     applyApplicationOverride(req, personId, 'Rejected', fixed ? fixed.text : otherText)
     recordApEvent(req, record.orgId, { event: 'notified', detail: person.name })
-    // A rejected approved person takes the delegated people with them: they
-    // become basic users (Q5).
-    if (person.type === 'Approved person') demoteDelegates(req, record.orgId)
+    // Rejecting the approved person leaves the organisation with none unless
+    // an accepted one stays (a rejected change): only then do the delegated
+    // people become basic users (Q5).
+    if (person.type === 'Approved person' && !hasAcceptedApprovedPerson(req, record.orgId)) demoteDelegates(req, record.orgId)
     releaseIfDecided(personId, req)
     req.session.data[AP_SESSION.REJECT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))

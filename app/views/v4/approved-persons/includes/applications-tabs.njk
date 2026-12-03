@@ -2,12 +2,11 @@
    Approved and delegated person application tabs — 2.1, option 2
    with allocation
 
-   One row per request, not per person. Type says whether the request is
-   New (an organisation enrolling) or a Change (one already registered).
-   The Applications cell says whether the
-   request is a single or multiple application, then lists its types,
-   stacked as on the live service, as a list so a screen reader hears
-   "list, 2 items".
+   One row per application (brief 2026-12-03-approved-people-companies-
+   house-verification): Applications says approved or delegated person, the
+   Companies House check column gives a new approved person's result (or
+   needs review), and Application type says New, Change or the delegated
+   label.
 
    The enrolment allocation mirror's tabs with the allocation
    removed: no "Assigned to me" tab, no "Assigned to" column, no
@@ -35,9 +34,10 @@
 {# 2.1: option 2's tabs, word for word, with allocation added through the 2.1
    allocation cells. The admin user's tabs follow who holds the work, as on
    certificates: Unassigned (Assign, Assign to me), Assigned to team and
-   Assigned to me (Unassign). No Completed tab and no status column for the
-   admin user: every open application is Pending (16 Nov 2026). The basic user sees their own caseload only: "To action"
-   (Pending) and "Completed" (what they decided). The option 2 notes above
+   Assigned to me (Unassign), and Completed with a status column (back on
+   3 Dec 2026 for auto-approved applications). The basic user sees "To
+   action" (Pending) and "Completed" (what they decided, and every
+   auto-approved application). The option 2 notes above
    describe the tabs before allocation.
    Extra inputs: unassignedTab, teamTab, mineTab, toActionTab, completedTab,
    a21, allocActionBase. #}
@@ -85,7 +85,7 @@
             {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {{ wrcSortingColumnHeader({ columnName: "applications", columnLabel: "Applications", sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "check", columnLabel: "[Column 1]", sort: listSort }) }}
-            {{ alloc.headTrail(kind, "Application type", kind != 'own', listSort) }}
+            {{ alloc.headTrail(kind, "Application type", kind != 'own' and kind != 'completed', listSort) }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -104,7 +104,7 @@
                 {{ govukTag({ text: app.check.tagText, classes: app.check.tagClasses + ' govuk-!-font-size-16' }) }}
                 {% if app.check.kindText %}<br><span class="govuk-!-font-size-16">{{ app.check.kindText }}</span>{% endif %}
               </td>
-              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType, kind != 'own') }}
+              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType, kind != 'own' and kind != 'completed') }}
             </tr>
           {% endfor %}
         </tbody>
