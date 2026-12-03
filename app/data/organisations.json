@@ -1,5 +1,5 @@
 {
-  "_comment": "Every organisation the prototype uses, keyed by organisation ID. Names, Companies House numbers and registered addresses are real and come from the pEPR public register or Companies House. Organisation IDs are the prototype's own internal keys. Exceptions: Packcare (900011) and Scotpak (900014) are not on the register, so their company numbers and addresses are placeholders. producerSize: a direct producer's size, Large producer or Small producer; taken from its typeLabel, and seeded on orgId for the organisations whose typeLabel is a company type (no registration says their size). Compliance schemes have none.",
+  "_comment": "Every organisation the prototype uses, keyed by organisation ID. Names, Companies House numbers and registered addresses are real and come from the pEPR public register or Companies House. Organisation IDs are the prototype's own internal keys. Exceptions: Packcare (900011) and Scotpak (900014) are not on the register, so their company numbers and addresses are placeholders. producerSize: a direct producer's size, Large producer or Small producer; taken from its typeLabel, and seeded on orgId for the organisations whose typeLabel is a company type (no registration says their size). Compliance schemes have none. Enrolment-only organisations 900181 to 900186 are made up (user, 3 Dec 2026): each has a pending first approved person and no submissions yet, so their names, numbers and addresses are placeholders; their people are in enrolments.json.",
   "_source": "app/assets/Public_Register_Producers_23_March_2026.csv and the Companies House API",
   "organisations": {
     "100032": {
@@ -4231,6 +4231,54 @@
       "orgName": "A.b. Group Packaging UK Limited",
       "companyNumber": "07310060",
       "registeredAddress": "12 Castle Street, Reading, RG1 7SB",
+      "typeLabel": "Companies House Company",
+      "producerSize": "Large producer"
+    },
+    "900181": {
+      "orgId": "900181",
+      "orgName": "Ashworth Crafts",
+      "companyNumber": "",
+      "registeredAddress": "12 Mill Lane, Hebden Bridge, HX7 8AD",
+      "typeLabel": "Sole Trader",
+      "producerSize": "Small producer"
+    },
+    "900182": {
+      "orgId": "900182",
+      "orgName": "Fenwick & Dale",
+      "companyNumber": "",
+      "registeredAddress": "3 Market Street, Hexham, NE46 3NS",
+      "typeLabel": "Partnership",
+      "producerSize": "Small producer"
+    },
+    "900183": {
+      "orgId": "900183",
+      "orgName": "Nordhavn Emballage ApS",
+      "companyNumber": "",
+      "registeredAddress": "Unit 7, Felixstowe Logistics Park, Felixstowe, IP11 3TQ",
+      "typeLabel": "Overseas Company",
+      "producerSize": "Large producer"
+    },
+    "900184": {
+      "orgId": "900184",
+      "orgName": "Wessex Growers Co-operative Society Limited",
+      "companyNumber": "",
+      "registeredAddress": "Station Road, Shepton Mallet, BA4 5AB",
+      "typeLabel": "Mutual Society",
+      "producerSize": "Large producer"
+    },
+    "900185": {
+      "orgId": "900185",
+      "orgName": "Harbourside Packaging Joint Venture",
+      "companyNumber": "",
+      "registeredAddress": "Dock Road, Tilbury, RM18 7BU",
+      "typeLabel": "Joint Venture",
+      "producerSize": "Large producer"
+    },
+    "900186": {
+      "orgId": "900186",
+      "orgName": "Brightwater Bottling Ltd",
+      "companyNumber": "16408813",
+      "registeredAddress": "Unit 2, Canal Side, Stoke-on-Trent, ST4 2RU",
       "typeLabel": "Companies House Company",
       "producerSize": "Large producer"
     }

@@ -70,3 +70,38 @@ test('an organisation has one approved person: a pending one replaces the accept
   expect(all.find(r => r.id === 'app-001')).toBeUndefined()
   expect(all.find(r => r.id === 'app-8153').applicationStatus).toBe('Pending')
 })
+
+// The rows agree with the central data (user, 3 Dec 2026: "we aren't fudging anything").
+describe('approved people agree with the central data', () => {
+  const subs = require('../../app/data/submissions.json')
+  const orgs = require('../../app/data/organisations.json').organisations
+  const { enrolments } = require('../../app/lib/data/applications')
+  const all = loadRequests(null, true)
+  const isoOf = d => { const x = new Date(d); return isNaN(x) ? null : x.toISOString().slice(0, 10) }
+
+  test('a new application is the organisation\'s first approved person, made before any submission', () => {
+    all.filter(r => r.check.isNew).forEach(r => {
+      const records = subs.filter(s => s.orgId === r.submissionId).concat(enrolments.filter(e => e.orgId === r.submissionId))
+      const others = new Set(records.flatMap(s => s.persons || []).filter(p => p.type === 'Approved person' && p.id !== r.id).map(p => p.id))
+      expect([r.submissionId, others.size]).toEqual([r.submissionId, 0])
+      const earlier = subs.filter(s => s.orgId === r.submissionId && isoOf(s.date) && isoOf(s.date) < r.applicationDateIso)
+      expect([r.submissionId, earlier.length]).toEqual([r.submissionId, 0])
+    })
+  })
+
+  test('a pending new application belongs to an organisation with no submissions', () => {
+    all.filter(r => r.check.isNew && r.applicationStatus === 'Pending')
+      .forEach(r => expect([r.submissionId, subs.some(s => s.orgId === r.submissionId)]).toEqual([r.submissionId, false]))
+  })
+
+  test('the Companies House check agrees with the organisation\'s type and number', () => {
+    all.filter(r => r.check.isNew).forEach(r => {
+      const org = orgs[r.submissionId]
+      if (r.check.key === 'not-on-companies-house') {
+        expect([r.submissionId, r.record.organisationType === 'Companies House Company', !!org.companyNumber]).toEqual([r.submissionId, false, false])
+      } else {
+        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'Companies House Company', true])
+      }
+    })
+  })
+})

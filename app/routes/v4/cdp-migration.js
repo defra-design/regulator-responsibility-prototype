@@ -1152,13 +1152,9 @@ var AP_PENDING_LIMIT = 55
 // New approved person applications and their Companies House check, made once
 // at submission. Any other approved person application is a change.
 var chChecks = require('../../data/v4-companies-house-checks.json').new
-// v4's company type for organisations whose type isn't in submissions.json.
-var chOrganisations = require('../../data/v4-companies-house-checks.json').organisations || {}
-
-// The organisation's company type: v4's own, else the record's.
+// The organisation's company type, from its record.
 function organisationTypeFor (record) {
-  if (!record) return null
-  return (chOrganisations[record.orgId] || {}).organisationType || record.organisationType || null
+  return (record && record.organisationType) || null
 }
 
 // One approved person per organisation (user, 3 Dec 2026). Under the V1
@@ -1168,7 +1164,7 @@ function organisationTypeFor (record) {
 // page and out of the lists. v3 reads the same data and is untouched.
 var REPLACED_AP_IDS = (function () {
   var byOrg = {}
-  applications.getApplicants().forEach(function (a) {
+  applications.getApplicants(null, { withEnrolments: true }).forEach(function (a) {
     if (a.person.type !== 'Approved person') return
     ;(byOrg[a.record.orgId] = byOrg[a.record.orgId] || []).push(a.person)
   })
@@ -1236,7 +1232,7 @@ function loadRequests (req, uncapped) {
   var removedIds = req ? removedPersonIds(req) : []
   var rows = []
   // Another nation's producers are never this regulator's, as a transfer.
-  applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }).forEach(function (a) {
+  applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }, { withEnrolments: true }).forEach(function (a) {
     var record = a.record
     if (REPLACED_AP_IDS[a.person.id]) return
     // A delegated person changed to a basic user leaves the queue; one
@@ -1544,7 +1540,8 @@ function recordForOrganisation (orgId) {
       match = record
     }
   })
-  return match
+  // An organisation that has enrolled but not submitted: its enrolment.
+  return match || applications.enrolments.filter(function (e) { return e.orgId === orgId })[0] || null
 }
 
 // The organisation as it now stands, for the organisation view's summary:
@@ -1581,10 +1578,6 @@ function peopleFor (orgId, req) {
     grouped[key] = ((record && record.persons) || []).filter(function (person) {
       return typeOf(person) === ORG_PERSON_TYPES[key] && removed.indexOf(person.id) === -1 &&
         !REPLACED_AP_IDS[person.id]
-    }).map(function (person) {
-      // A role that fits v4's company type (a partner in a partnership).
-      var role = (chChecks[person.id] || {}).role
-      return role ? Object.assign({}, person, { role: role }) : person
     })
   })
   return grouped
@@ -1725,7 +1718,7 @@ function apHistoryFor (req, orgId) {
   var bag = getApplicationOverrides(req)
   var items = []
   function sortKey (date, time) { return toIsoDateTime(date, time) || '' }
-  applications.getApplicants(function (o) { return String(o) !== String(orgId) }).forEach(function (a) {
+  applications.getApplicants(function (o) { return String(o) !== String(orgId) }, { withEnrolments: true }).forEach(function (a) {
     var p = a.person
     var date = p.applicationDate || a.record.date
     var check = chCheckFor(p, a.record)
