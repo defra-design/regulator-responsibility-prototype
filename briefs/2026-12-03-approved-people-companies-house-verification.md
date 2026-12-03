@@ -201,7 +201,7 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | List | Empty state | No completed applications. | Existing: AF:132 / AF:110, as above |
 | List | Completed paragraph | Showing applications from the last 12 months. Find historical applications on the organisation details page. | Existing: AT:66 |
 | List | Completed column header | Actioned by | Existing: `app/views/v4/includes/allocation-cells.njk:94` |
-| List | "Actioned by" value on an auto-approved row (never a person, S19) | [Body] | Placeholder |
+| List | "Actioned by" value on an auto-approved row (never a person, S19) | Not applicable (grey hint style) | Existing: `app/views/v4/includes/allocation-cells.njk:149`. User, 3 Dec 2026: "lets use Not applicable style which is slightly grey" |
 | List | Column header (kept) | Applications | Existing: AT:86 |
 | List | Applications cell, one row per application | Approved person / Delegated person | Existing: `app/lib/data/applications.js:17` |
 | List | Column header (kept) | Application type | Existing: AT:87 |
@@ -330,4 +330,5 @@ Agreed by the user, 3 Dec 2026 ("yes agree").
 - List tags (user, 3 Dec 2026): the Companies House column stays, with Verified, Other company type and Unverified (entered by hand, changes and delegated people); the status stays Accepted; a delegated person's type is Change; "no match" can't happen, so app-8187 is now a change (new applications 8 → 7). Walked on the admin list: Completed, Assigned to team and Unassigned show only those tags and only New or Change.
 - Columns (user, 3 Dec 2026): Application type (New or Change, plain text) moved beside Applications so the person and new-or-change read apart; the check column is headed Verification status.
 - No Companies House column on the list (user, 3 Dec 2026): an auto-approved row's status says Auto approved (green); a person's acceptance stays Accepted. The tags Verified, Other company type and Unverified now show only on the organisation page card and in the history. Supersedes "status stays Accepted" above.
-- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), d394f4d0 (list tags), 072f1983 (columns), then Auto approved.
+- Actioned by on an auto-approved row says Not applicable in the grey hint style (user, 3 Dec 2026), checked on the admin user's Completed tab.
+- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), d394f4d0 (list tags), 072f1983 (columns), 986b341b (Auto approved), then Not applicable.

@@ -136,7 +136,9 @@
   {% endif %}
   {% if kind not in ['unassigned', 'mine', 'own'] %}
     <td class="govuk-table__cell" data-sort-value="{{ ('1-' + row.allocatedToName) if row.allocatedToName else '0' }}">
-      {%- if row.allocatedToName %}{{ row.allocatedToName }}
+      {#- A decision no person made (an auto-approval) has no holder. #}
+      {%- if row.actionedByNotApplicable %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+      {%- elif row.allocatedToName %}{{ row.allocatedToName }}
       {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>{% endif %}
     </td>
   {% endif %}

@@ -1190,7 +1190,6 @@ var AP_ACTIVITY_LABELS = Object.assign({}, allocationWorkflows.approvedPersons.a
   removed: '[Body]',
   notified: '[Body]'
 })
-var AP_AUTO_ACTIONED_BY = '[Body]'
 
 // The check result for one application: a new approved person's from the
 // data, otherwise "needs review" (changes and delegated people, always).
@@ -1266,7 +1265,10 @@ function loadRequests (req, uncapped) {
       displayStatusClass: removedAfter ? 'govuk-tag--grey' : (REVIEW_TAG_CLASSES[status] || ''),
       // Who decided it, for Completed. Never a person for an auto-approval
       // (a decision the system made, S19).
-      actionedBy: autoApproved ? AP_AUTO_ACTIONED_BY : (person.actionedBy ||
+      // No person decided an auto-approval: Actioned by says Not applicable
+      // (user, 3 Dec 2026).
+      actionedByNotApplicable: autoApproved,
+      actionedBy: autoApproved ? null : (person.actionedBy ||
         ((seededDecision({ refNumber: person.id, date: person.applicationDate || record.date }, status) || {}).by || null))
     })
   })

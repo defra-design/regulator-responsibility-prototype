@@ -24,7 +24,8 @@ test('only verified new approved people are auto-approved, and no person is name
   auto.forEach(r => {
     expect(r.applicationStatus).toBe('Accepted')
     expect(r.requestType).toBe('New')
-    expect(r.actionedBy).toBe('[Body]')
+    expect(r.actionedBy).toBeNull()
+    expect(r.actionedByNotApplicable).toBe(true)
     expect(r.displayStatus).toBe('Auto approved')
   })
 })
