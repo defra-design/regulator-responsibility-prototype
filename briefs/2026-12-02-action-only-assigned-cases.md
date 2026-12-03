@@ -131,8 +131,10 @@ Principle (user, 2 Dec 2026): "give clear messaging during these scenarios if un
 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
-| v4 registration, packaging data, approved people and CSoC detail pages | Inset text: case assigned to someone else (names them) | [Inset text] | Placeholder |
-| Same four pages | Inset text: case unassigned | [Inset text] | Placeholder |
+| v4 registration, packaging data, approved people and CSoC detail pages | Inset text: case assigned to someone else (names them). `<noun>` is the page's own word: application (approved people), submission (registration, packaging data), certificate or statement (CSoC, `docTypeLower`) | This <noun> is assigned to <name>. Only they can action it. | User's wording ("this application is assigned to XX."), polished by `content-designer`, confirmed by the user 3 Dec 2026 |
+| Same four pages | Inset text: case unassigned, admin user | This <noun> is unassigned. Assign it to yourself from the Unassigned tab to action it. | User's wording ("this case is unassigned, Assign to yourself to action."), polished by `content-designer`, confirmed by the user 3 Dec 2026 |
+| Same four pages | Inset text: case unassigned, basic user (cannot assign): first sentence, then what to do | This <noun> is unassigned. / [Inset text] | First sentence as above; the rest Placeholder (user, 3 Dec 2026) |
+| Same four pages (template fragments of the rows above) | Pieces the template joins with the noun and name | This / is assigned to / . Only they can action it. / is unassigned. Assign it to yourself from the Unassigned tab to action it. / is unassigned. | As above |
 | Same four pages | Notification banner after a refused decision (the case changed holder, or a typed URL) | [Notification banner text] | Placeholder |
 | Approved people organisation page | Message when the request is held by someone else and the delegated person is held back | [Inset text] | Placeholder; which message shows is deferred (question 6) |
 | Registration and packaging data detail pages | Holder row key, if the inset reuses existing words | Assigned to | Existing: `app/views/v4/includes/detail-status-block.njk:114` |

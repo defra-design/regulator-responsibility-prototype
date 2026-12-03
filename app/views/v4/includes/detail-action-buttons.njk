@@ -27,7 +27,7 @@
    without allocation pass no holder and keep their buttons. #}
 {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
 {% if holder and not holder.canDecide %}
-  {{ holderMessage.inset(holder) }}
+  {{ holderMessage.inset(holder, docTypeLower) }}
 {% elif not isMonitoring and cert.reviewStatus != 'Cancelled' %}
   {% if cert.reviewStatus == 'Pending' %}
     <div class="govuk-button-group">

@@ -5,8 +5,8 @@
    it (brief 2026-12-02-action-only-assigned-cases, user 2 Dec 2026). Anyone
    else sees a message in place of the decision buttons, and a decision the
    routes refused (a stale page, a typed address) is explained once at the
-   top of the page. The wording is a placeholder until the content designer
-   gives it (brief section 4).
+   top of the page. The refused banner is still a placeholder (brief
+   section 4).
 
    Import with context:
      {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
@@ -21,14 +21,21 @@
   {% endif %}
 {% endmacro %}
 
-{% macro inset(holder) %}
+{# noun: the page's own word for the case (application, submission,
+   certificate or statement). Wording from the user, polished by the content
+   designer and confirmed by the user, 3 Dec 2026. Only the admin user can
+   assign (CLAUDE.md), so a basic user gets a placeholder for what to do. #}
+{% macro inset(holder, noun) %}
   {% if holder and not holder.canDecide %}
     {% if holder.allocatedToName %}
       {# Assigned to someone else. #}
-      {{ govukInsetText({ text: "[Inset text]" }) }}
+      {{ govukInsetText({ text: "This " + noun + " is assigned to " + holder.allocatedToName + ". Only they can action it." }) }}
+    {% elif a21 and a21.isAdmin %}
+      {# Unassigned, admin user. #}
+      {{ govukInsetText({ text: "This " + noun + " is unassigned. Assign it to yourself from the Unassigned tab to action it." }) }}
     {% else %}
-      {# Unassigned. #}
-      {{ govukInsetText({ text: "[Inset text]" }) }}
+      {# Unassigned, basic user. #}
+      {{ govukInsetText({ html: "<p class=\"govuk-body\">This " + noun + " is unassigned.</p><p class=\"govuk-body\">[Inset text]</p>" }) }}
     {% endif %}
   {% endif %}
 {% endmacro %}
