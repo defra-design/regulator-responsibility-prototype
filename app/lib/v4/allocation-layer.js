@@ -180,6 +180,8 @@ function futureView (req) {
 //                    producer, and assigning or unassigning one moves all.
 //   familyOwners(req) optional: { producer: assignee } from another process,
 //                    taken by a producer here that nobody holds yet
+//   seedUnassignedRow optional: row => true for a row the seed leaves
+//                    unassigned, outside the seedUnassigned count
 //   seedUnassignedFamilies optional: producers (familyKeyOf values) the seed
 //                    leaves held by nobody, so a re-submission can be Unassigned
 //   seedFamilyHolders optional: { producer: user id } the seed gives to that
@@ -279,6 +281,7 @@ function createAllocation (config) {
     // can arrive Unassigned (config.seedUnassignedFamilies, user 12 Nov 2026).
     // Left out of the pool, so no other case's seeded holder moves.
     var leftUnassigned = function (row) {
+      if (config.seedUnassignedRow && config.seedUnassignedRow(row)) return true
       return !!(config.familyKeyOf && config.seedUnassignedFamilies &&
         config.seedUnassignedFamilies.indexOf(String(config.familyKeyOf(row))) !== -1)
     }
@@ -290,8 +293,11 @@ function createAllocation (config) {
     pool.forEach(function (row, i) {
       if (config.seedBatch) {
         // The first few stay unassigned, so there is work to assign.
-        if (i < (config.seedUnassigned || 0)) return
-        allocations[row[config.idField]] = people[Math.floor(i / config.seedBatch) % people.length].id
+        var unassigned = config.seedUnassigned || 0
+        if (i < unassigned) return
+        // Batches count from the first assigned row, so the first person
+        // (the basic user) always gets a batch, however many stay unassigned.
+        allocations[row[config.idField]] = people[Math.floor((i - unassigned) / config.seedBatch) % people.length].id
         return
       }
       if (i % 2 === 1) return

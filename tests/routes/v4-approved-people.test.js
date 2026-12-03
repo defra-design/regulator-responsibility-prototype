@@ -36,8 +36,8 @@ test('changes and delegated people always need review; exactly one entered by ha
   expect(Object.values(checks).filter(c => c.check === 'entered-by-hand')).toHaveLength(1)
 })
 
-test('the pending list keeps the newest 30 rows', () => {
-  expect(rows.filter(r => r.applicationStatus === 'Pending')).toHaveLength(30)
+test('the pending list keeps the newest 55 rows', () => {
+  expect(rows.filter(r => r.applicationStatus === 'Pending')).toHaveLength(55)
 })
 
 test('reject offers the EA tracker\'s 8 fixed reasons', () => {

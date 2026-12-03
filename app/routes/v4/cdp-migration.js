@@ -761,7 +761,10 @@ var apAllocation = allocationLayer.createAllocation({
   // One roster for every section (brief 2026-11-17-v4-people-picker).
   seedBatch: 10,
   oldestFirst: newestFirst('applicationAt', 'organisation', true),
-  seedUnassigned: 5,
+  // 30 waiting in Unassigned (user, 3 Dec 2026): every new application that
+  // needs review (none is assigned yet), then 24 more. The team keeps its 25.
+  seedUnassignedRow: function (r) { return !!(r.check && r.check.isNew) },
+  seedUnassigned: 24,
   subNavParam: null,
   allRows: function (req) { return loadRequests(req) },
   rowsFor: function (req) { return loadRequests(req) }
@@ -1144,7 +1147,7 @@ function withApplicationOverride (person, bag) {
 // skipped (lib/data/applications.js). An organisation transferred to another
 // regulator this session leaves the list altogether, and so do delegated
 // people changed to basic users when the approved person went (Q5).
-var AP_PENDING_LIMIT = 30
+var AP_PENDING_LIMIT = 55
 
 // New approved person applications and their Companies House check, made once
 // at submission. Any other approved person application is a change.
@@ -1280,13 +1283,17 @@ function loadRequests (req, uncapped) {
         ((seededDecision({ refNumber: person.id, date: person.applicationDate || record.date }, status) || {}).by || null))
     })
   })
-  // The enrolment team is small: only the newest 30 open rows are kept, so the
-  // pending list is a size four people can carry. Decided on the data's own
+  // The enrolment team is small: only the newest 55 open rows are kept (30
+  // unassigned and 25 with the team, user 3 Dec 2026), not the whole backlog. Decided on the data's own
   // status, so accepting one does not pull another in. Counts rows (Q4).
-  var keep = rows.filter(function (r) { return (r.person.applicationStatus || 'Pending') === 'Pending' })
+  // New applications are few (about 120 a year), so every pending one is kept;
+  // changes fill the rest, newest first.
+  var pending = rows.filter(function (r) { return (r.person.applicationStatus || 'Pending') === 'Pending' })
+  var keep = pending.filter(function (r) { return r.check.isNew }).map(function (r) { return r.id })
+  pending.filter(function (r) { return !r.check.isNew })
     .sort(function (a, b) { return a.applicationDateIso < b.applicationDateIso ? 1 : -1 })
-    .slice(0, AP_PENDING_LIMIT)
-    .map(function (r) { return r.id })
+    .slice(0, AP_PENDING_LIMIT - keep.length)
+    .forEach(function (r) { keep.push(r.id) })
   if (uncapped) return rows
   return rows.filter(function (r) {
     return (r.person.applicationStatus || 'Pending') !== 'Pending' || keep.indexOf(r.id) !== -1
