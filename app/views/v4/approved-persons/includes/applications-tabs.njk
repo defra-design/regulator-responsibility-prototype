@@ -91,7 +91,8 @@
           {% for app in listRows %}
             <tr class="govuk-table__row">
               {{ alloc.rowLead(kind, id, app.id, app.organisation) }}
-              <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}">{{ app.organisation }}</a></td>
+              {# Lands on the tab that holds this application (user, 3 Dec 2026). #}
+              <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}#{{ 'delegated-persons' if app.person.type == 'Delegated person' else 'approved-person' }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell">{{ app.submissionId }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationAt }}">{{ app.applicationDate or '—' }}</td>
               {# One row per application (brief 2026-12-03): approved person
