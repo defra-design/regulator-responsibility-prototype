@@ -1201,6 +1201,7 @@ function loadRequests (req, uncapped) {
   var bag = req ? getApplicationOverrides(req) : {}
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
   var demoted = demotedOrgIds(req)
+  var removedIds = req ? removedPersonIds(req) : []
   var rows = []
   // Another nation's producers are never this regulator's, as a transfer.
   applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }).forEach(function (a) {
@@ -1213,6 +1214,9 @@ function loadRequests (req, uncapped) {
     var check = chCheckFor(a.person, record)
     var autoApproved = check.key === 'verified' && person.status === 'Accepted'
     var status = person.status
+    // Removed after the decision: flagged in the status column (user, 3 Dec 2026).
+    // Wording and grey tag from v3 producer-view/version-2 section-approved-persons.njk:30.
+    var removedAfter = status === 'Accepted' && removedIds.indexOf(person.id) !== -1
     rows.push({
       id: person.id,
       organisation: record.orgName,
@@ -1232,8 +1236,8 @@ function loadRequests (req, uncapped) {
       applicationDateIso: toIsoDate(person.applicationDate || record.date),
       applicationAt: toIsoDateTime(person.applicationDate || record.date, person.applicationTime || record.time),
       applicationStatus: status,
-      displayStatus: status,
-      displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
+      displayStatus: removedAfter ? 'Removed' : status,
+      displayStatusClass: removedAfter ? 'govuk-tag--grey' : (REVIEW_TAG_CLASSES[status] || ''),
       // Who decided it, for Completed. Never a person for an auto-approval
       // (a decision the system made, S19).
       actionedBy: autoApproved ? AP_AUTO_ACTIONED_BY : (person.actionedBy ||

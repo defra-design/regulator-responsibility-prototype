@@ -48,3 +48,13 @@ test('the organisation page reads every application, so the cap never splits an 
   expect(rows.find(r => r.id === 'del-8052')).toBeUndefined()
   expect(apHeldBack(dp, all)).toBe(true)
 })
+
+test('a person removed after being accepted shows Removed in the status column', () => {
+  const req = { session: { data: { 'a21org-removed-person-ids': ['app-9218'] } } }
+  const after = loadRequests(req, true)
+  const removed = after.find(r => r.id === 'app-9218')
+  expect(removed.displayStatus).toBe('Removed')
+  expect(removed.displayStatusClass).toBe('govuk-tag--grey')
+  expect(removed.applicationStatus).toBe('Accepted')
+  expect(after.find(r => r.id === 'app-9273').displayStatus).toBe('Accepted')
+})
