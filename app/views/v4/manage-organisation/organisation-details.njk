@@ -284,6 +284,12 @@
               {% set _ = personRows.push({ key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + app.displayStatusClass + '">' + statusText + '</strong>' } }) %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
+            {# A delegated person can be a consultant: the live service's enrolment
+               request card says whether they are an employee
+               (epr-regulator-service _EnrolmentRequestDelegatedUser.cshtml). #}
+            {% if person.type == "Delegated person" %}
+              {% set _ = personRows.push({ key: { text: "Employee of organisation" }, value: { text: person.employeeOfOrganisation or "Not provided" } }) %}
+            {% endif %}
             {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } }) %}
             {% set _ = personRows.push({ key: { text: "Email" }, value: { text: person.email or "Not provided" } }) %}
             {# Who accepted or rejected it, and when — held in session. #}

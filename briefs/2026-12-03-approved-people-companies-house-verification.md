@@ -1,6 +1,6 @@
 ---
 title: Managing and approving approved and delegated people
-status: done
+status: building
 started: 2026-12-03
 area: v4 approved people (/v4/approved-persons/index)
 ---
@@ -234,6 +234,7 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | Organisation | Case notes (field, button; they share the history's one heading, `activity.njk:37`) | Carried verbatim from `app/views/v4/includes/allocation/activity.njk` | Existing |
 | Organisation | Person card: CH check result and date | Removed (user, 3 Dec 2026): the organisation type is in the summary | Removed |
 | Organisation | Person card status for an auto-approved person | Auto approved | From the list's status column |
+| Organisation | Delegated person card row: whether they are an employee (a consultant is not) | Employee of organisation | Existing: `epr-regulator-service` `Resources/Views/Shared/Partials/_EnrolmentRequestDelegatedUser.en.resx` (Summary.EmployeeOfOrganisation) and `app/views/v3/cdp-migration/approved-persons/application-details.njk:145` |
 | Organisation | Summary list "Organisation type" value: the record's `organisationType` (Companies House Company, Sole Trader) in place of Direct producer / Compliance scheme | Companies House Company | User, 3 Dec 2026: "still days direct producer when should be companies house company", from the live service (`epr-regulator-service` `Views/Applications/EnrolmentRequests.cshtml:66-67`) |
 
 **Reject an application** (`/v4/approved-persons/reject-application`)
@@ -333,6 +334,7 @@ Agreed by the user, 3 Dec 2026 ("yes agree").
 - Columns (user, 3 Dec 2026): Application type (New or Change, plain text) moved beside Applications so the person and new-or-change read apart; the check column is headed Verification status.
 - No Companies House column on the list (user, 3 Dec 2026): an auto-approved row's status says Auto approved (green); a person's acceptance stays Accepted. The tags Verified, Other company type and Unverified now show only on the organisation page card and in the history. Supersedes "status stays Accepted" above.
 - Actioned by on an auto-approved row says Not applicable in the grey hint style (user, 3 Dec 2026), checked on the admin user's Completed tab.
+- Delegated people (user, 3 Dec 2026): every delegated person in submissions.json has a senior job title that is not Director or Company Secretary, and half (179 of 358, by person id) are consultants: Employee of organisation No, with a consultant title. Shared data, so v3 shows the new roles too. The v4 card adds the live service's Employee of organisation row for delegated people. The live card calls the role Job title; v4 keeps Company role.
 - Central data (user, 3 Dec 2026, "we aren't fudging anything"): the Partnership, Overseas Company, Mutual Society and Joint Venture types on 323334, 141516, 000100 and 575859 are reverted: those are real Companies House companies (organisations.json comes from the public register). Pending new applications now belong to 6 made-up enrolment-only organisations (900181 to 900186, declared in organisations.json's _comment), with their people in app/data/enrolments.json: a sole trader, a partnership, an overseas company with no UK number, a mutual society, a joint venture (not on Companies House) and one entered by hand. v4 reads them through applications.getApplicants(..., { withEnrolments: true }); v3 does not. 000099 and 000114 are changes again. FC and BR companies count as Companies House companies (user). The two central Sole Traders stay as they are (user), a known inconsistency: both are Ltd companies with numbers. Tests now check every new row against the central data.
 - Person card (user, 3 Dec 2026): the [Label] check row is removed, because it is about the organisation and the type is at the top. An auto-approved person's Status tag says Auto approved, as in the list. Walked on 000100, 900143 and 000114.
 - List volumes (user, 3 Dec 2026): Unassigned has 30 (every pending new application, then 24 changes), the team 25, so the pending cap is 55 and new applications are always kept. Kite Environmental Solutions (575859) is a Joint Venture, so 5 not on Companies House wait in Unassigned. 100 more auto-approved examples: the 100 newest accepted approved persons at an English Companies House company are marked verified. The seed's batches now count from the first assigned row, so the basic user still gets 10. Supersedes the 30-row cap (Q4).
