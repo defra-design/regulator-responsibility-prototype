@@ -522,11 +522,12 @@ function createAllocation (config) {
     // The tabs follow who holds the work, as on certificates (2 Nov 2026):
     // active work by holder, then what is done. A query stays active, with
     // whoever holds it. A done row sits with whoever decided it.
-    var active = rows.filter(isActive)
     var done = rows.filter(function (r) { return !isActive(r) }).map(function (r) {
       return Object.assign({}, r, { allocatedToName: r.actionedBy || r.allocatedToName })
     })
-    var held = byHolder(active, user.id)
+    // A decided case someone has been assigned, to cancel it, sits in the
+    // work tabs like any held case, so it can be unassigned (user, 3 Dec 2026).
+    var held = byHolder(rows.filter(function (r) { return isActive(r) || !!r.allocatedTo }), user.id)
     var mine = held.mine
 
     var locals = {

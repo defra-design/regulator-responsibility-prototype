@@ -149,7 +149,9 @@ Assigned to me offer Unassign only, and Completed lists every decided case,
 with whoever decided each row in Actioned by (Assigned to on the other tabs).
 A decided case is held by no one, so Completed offers Assign and Assign to me:
 whoever cancels a case takes it there first (user, 2 Dec 2026, brief
-`briefs/2026-12-02-action-only-assigned-cases.md`). A basic user's Completed holds only what
+`briefs/2026-12-02-action-only-assigned-cases.md`). While someone holds a
+decided case it is also listed in Assigned to me or Assigned to team (a basic
+user's To action), where it can be unassigned like any other (user, 3 Dec 2026). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and

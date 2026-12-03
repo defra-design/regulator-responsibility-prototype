@@ -1664,10 +1664,19 @@ function basicUserQueues (req, csoc) {
       completed: items.filter(function (i) { return !i.active })
     }
   }
+  // To do: everything the user holds, a decided case taken to cancel it
+  // included. Completed: what they actioned, as the lists' Completed tab, since
+  // a decision leaves a case held by no one (user, 2 Dec 2026).
+  var userName = (req.session.data.currentUser || {}).name
   function mine (allocation, rows, statusField, activeStatuses) {
-    return allocation.stamp(req, rows)
-      .filter(function (r) { return r.allocatedTo === userId })
-      .map(function (r) { return Object.assign({}, r, { active: activeStatuses.indexOf(r[statusField]) !== -1, dateIso: r.submissionDateIso || r.applicationDateIso }) })
+    var out = []
+    allocation.stamp(req, rows).forEach(function (r) {
+      var dateIso = r.submissionDateIso || r.applicationDateIso
+      var decided = activeStatuses.indexOf(r[statusField]) === -1
+      if (r.allocatedTo === userId) out.push(Object.assign({}, r, { active: true, dateIso: dateIso }))
+      if (decided && r.actionedBy === userName) out.push(Object.assign({}, r, { active: false, dateIso: dateIso }))
+    })
+    return out
   }
   function queue (key, label, groups) {
     return {

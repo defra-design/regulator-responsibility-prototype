@@ -1116,7 +1116,14 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   }).sort(byKeyThenName('pendingSortKey'))
 
   // The list tabs: pending work split by who holds it, then what is done.
-  var held = alloc.byHolder(pending, currentUserId)
+  // An accepted certificate someone has been assigned, to cancel it, sits in
+  // the work tabs like any held case, so it can be unassigned (user, 3 Dec 2026).
+  var heldAccepted = allCerts.filter(function (c) {
+    return c.reviewStatus === 'Accepted' && !!c.allocatedTo
+  }).map(function (cert) {
+    return Object.assign({}, cert, deriveDisplayStatus(cert), { dateSortKey: cert.submittedAt || 'zzzz' })
+  })
+  var held = alloc.byHolder(pending.concat(heldAccepted), currentUserId)
   var unassigned = held.unassigned
   // Every work tab oldest first (team decision 3 Nov 2026).
   var byDate = byKeyThenName('dateSortKey')
@@ -2982,12 +2989,20 @@ function getCaseworkerItems (req, currentUserId, ver) {
   }
   var certs = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
   certs = addAllocationData(certs, req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
-  return certs
-    .filter(function (c) { return c.allocatedTo === currentUserId })
-    .map(function (c) { return Object.assign({}, c, deriveDisplayStatus(c)) })
+  // To do: every certificate the user holds, an accepted one taken to cancel
+  // it included. Completed: what they accepted or cancelled, since a decision
+  // leaves a certificate held by no one (user, 2 Dec 2026).
+  var userName = (req.session.data.currentUser || {}).name
+  var items = []
+  certs.map(function (c) { return Object.assign({}, c, deriveDisplayStatus(c)) }).forEach(function (c) {
+    var decided = c.displayStatus === 'Accepted' || c.displayStatus === 'Cancelled'
+    if (c.allocatedTo === currentUserId) items.push(Object.assign({ active: true }, c))
+    if (decided && c.reviewedBy === userName) items.push(Object.assign({ active: false }, c))
+  })
+  return items
     .map(function (c) {
       return {
-        active: c.displayStatus !== 'Accepted' && c.displayStatus !== 'Cancelled',
+        active: c.active,
         type: c.type,
         submissionStatus: c.submissionStatus,
         processKey: 'coc',

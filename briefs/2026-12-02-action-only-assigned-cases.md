@@ -215,11 +215,11 @@ Principle (user, 2 Dec 2026): "give clear messaging during these scenarios if un
 Built and checked 2–3 Dec 2026.
 
 - `npm test`: 21 suites, 281 tests pass (6 new in `tests/lib/v4-action-only-assigned.test.js`). Data checks 17 of 17 and journey checks pass.
-  - One journey check changed (`scripts/check-v3-journeys.js`): the admin user now assigns the packaging case to themselves before accepting it. Under the new rule an accept on a case someone else holds is refused. **This test change needs the user's agreement.**
+  - One journey check changed (`scripts/check-v3-journeys.js`): the admin user now assigns the packaging case to themselves before accepting it. Under the new rule an accept on a case someone else holds is refused. Agreed by the user, 3 Dec 2026.
 - Copy check: `node scripts/check-copy.js` passes. The Completed tab's Assign buttons reuse the existing wording, built from the tab caption.
 - Snapshot compare (`before-action-only-assigned`, from commit c585cd3c in a worktree, against `after-action-only-assigned`): 1142 pages, 47 changed, all in v4, none in v3.
   - As expected: detail pages for registration (11), packaging data (11), approved people organisations (11), and CSoC admin (11) and basic (1), with buttons replaced by the message where the user does not hold the case. The action pages behind those buttons are "not reached" (132) because their links are gone.
-  - Not expected: `/v4/explorations/regulator-index/dashboard?persona=basic-user`. Its Completed lists are now empty because it finds completed work by who holds it. Raised with the user.
+  - Not expected: `/v4/explorations/regulator-index/dashboard?persona=basic-user`. Its Completed lists were empty because it found completed work by who holds it. Fixed 3 Dec 2026 (user agreed).
   - Already broken before this change: `/v4/historical-submissions` gives a template error both before and after.
 - Scenarios walked (Playwright, running prototype):
   - S1 a stale refuse POST saved nothing.
@@ -238,5 +238,12 @@ Built and checked 2–3 Dec 2026.
   - Nominate and Remove are not gated (S17). They are offered on an organisation with no open application, so there is no holder to check. Raised with the user.
   - Gap: a decided case assigned for cancelling but not then cancelled cannot be unassigned, because Completed has no Unassign. Logged as ALC-Q13.
 - Requirements: ALC-R01 to ALC-R15 and ALC-Q09 to ALC-Q22 are added to the CDP requirements log (`#allocation-action-only-own`). They are user stories with Given/When/Then acceptance criteria (GOV.UK Service Manual), drafted by a workflow and checked by an adversarial reviewer. CA-13 is marked replaced there and in `allocation-roles-and-requirements.html`, with its BA wording left verbatim. ALC-Q04 is answered.
+- Follow-up, 3 Dec 2026 (user's answers):
+  - Nominate and Remove stay open to every caseworker: an organisation asks caseworkers to do them, and in future they will be self-service. Not gated.
+  - A decided case someone holds (taken to cancel it) is also listed in Assigned to me or Assigned to team, and a basic user's To action, and can be unassigned there. It counts in their workload. Built in `allocation-layer.js` `listLocals` and CSoC's `buildListPageData`.
+  - The basic user's exploration dashboard lists completed work by who actioned it, and to-do work by who holds it, decided cases taken to cancel included.
+  - The journey check change in `scripts/check-v3-journeys.js` is agreed.
+  - Walked (Playwright): registration and CSoC, assign a granted or accepted case from Completed to me, then it is in Assigned to me and still in Completed. Unassign removes it from Assigned to me; it is not in Unassigned, and Cancel no longer shows. The basic user's dashboard Completed lists are filled again.
+  - Requirements log: split into existing (ALC-R01, R02) and additional (ALC-R03 to R15) requirements, renumbered to read in order. ALC-Q13, ALC-Q14 and ALC-Q16 are answered.
 - `/assessments` children now stale: v4 allocation, v4 CSoC, v4 registration, v4 packaging data, v4 approved people.
 - Commit: 879dca40.
