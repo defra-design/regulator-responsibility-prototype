@@ -287,7 +287,7 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
   removing the approved person makes the organisation's delegated people basic
   users. Removing an auto-approved person asks why.
 - Labels the content designer has not written yet show as placeholders
-  (`[Column 1]`, `[Body]`, `[Label]`).
+  (`[Body]`, `[Label]`).
 
 ## Manage your account and Manage organisation
 

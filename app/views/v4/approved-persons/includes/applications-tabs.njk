@@ -3,10 +3,9 @@
    with allocation
 
    One row per application (brief 2026-12-03-approved-people-companies-
-   house-verification): Applications says approved or delegated person, the
-   Companies House check column gives a new approved person's result (or
-   needs review), and Application type says New, Change or the delegated
-   label.
+   house-verification): Applications says approved or delegated person,
+   Application type beside it says New or Change, and Verification status
+   gives the Companies House check (Verified, Other company type, Unverified).
 
    The enrolment allocation mirror's tabs with the allocation
    removed: no "Assigned to me" tab, no "Assigned to" column, no
@@ -84,8 +83,9 @@
             {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: "Organisation ID", sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {{ wrcSortingColumnHeader({ columnName: "applications", columnLabel: "Applications", sort: listSort }) }}
-            {{ wrcSortingColumnHeader({ columnName: "check", columnLabel: "[Column 1]", sort: listSort }) }}
-            {{ alloc.headTrail(kind, "Application type", kind != 'own' and kind != 'completed', listSort) }}
+            {{ wrcSortingColumnHeader({ columnName: "type", columnLabel: "Application type", sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "check", columnLabel: "Verification status", sort: listSort }) }}
+            {{ alloc.headTrail(kind, null, kind != 'own' and kind != 'completed', listSort) }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -98,13 +98,15 @@
               {# One row per application (brief 2026-12-03): approved person
                  or delegated person. #}
               <td class="govuk-table__cell" data-sort-value="{{ app.typeSortValue }}">{{ app.person.type }}</td>
+              {# New or Change, beside the person, as plain text (user, 3 Dec 2026). #}
+              <td class="govuk-table__cell">{{ app.requestType }}</td>
               {# The Companies House check: a new approved person's result,
                  otherwise needs review (changes and delegated people). #}
               <td class="govuk-table__cell" data-sort-value="{{ app.check.sortValue }}">
                 {{ govukTag({ text: app.check.tagText, classes: app.check.tagClasses + ' govuk-!-font-size-16' }) }}
                 {% if app.check.kindText %}<br><span class="govuk-!-font-size-16">{{ app.check.kindText }}</span>{% endif %}
               </td>
-              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, app.requestType, kind != 'own' and kind != 'completed') }}
+              {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, null, kind != 'own' and kind != 'completed') }}
             </tr>
           {% endfor %}
         </tbody>
