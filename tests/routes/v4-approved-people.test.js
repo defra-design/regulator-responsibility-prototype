@@ -26,8 +26,10 @@ test('only verified new approved people are auto-approved, and no person is name
     expect(r.requestType).toBe('New')
     expect(r.actionedBy).toBeNull()
     expect(r.actionedByNotApplicable).toBe(true)
-    expect(r.displayStatus).toBe('Auto approved')
+    // Removed later, from the data, it says Removed (user, 3 Dec 2026).
+    expect(r.displayStatus).toBe(r.person.removal ? 'Removed' : 'Auto approved')
   })
+  expect(auto.filter(r => r.person.removal).length).toBeGreaterThan(0)
 })
 
 test('changes and delegated people always need review; exactly one entered by hand', () => {
@@ -103,5 +105,21 @@ describe('approved people agree with the central data', () => {
         expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'Companies House Company', true])
       }
     })
+  })
+})
+
+test('rejections and removals in the data carry who, when and a fixed reason', () => {
+  const all = loadRequests(null, true)
+  const texts = REJECTION_REASONS.map(r => r.text)
+  const rejected = all.filter(r => r.applicationStatus === 'Rejected')
+  expect(rejected.some(r => r.requestType === 'New')).toBe(true)
+  expect(rejected.some(r => r.requestType === 'Change' && r.person.type === 'Approved person')).toBe(true)
+  rejected.forEach(r => {
+    expect(r.actionedBy).toBeTruthy()
+    expect(texts).toContain(r.person.actionReason)
+  })
+  all.filter(r => r.person.removal).forEach(r => {
+    expect(r.displayStatus).toBe('Removed')
+    expect(texts).toContain(r.person.removal.reason)
   })
 })

@@ -1128,12 +1128,14 @@ function applyApplicationOverride (req, personId, status, reason) {
 function withApplicationOverride (person, bag) {
   var override = bag[person.id]
   var status = (override && override.status) || person.applicationStatus || 'Pending'
+  // A decision in the data carries who, when and why, as a session one does.
+  var seeded = person.decision || {}
   return Object.assign({}, person, {
     status: status,
     displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
-    actionedBy: override ? override.actionedBy : null,
-    actionStamp: override ? override.stamp : null,
-    actionReason: override ? override.reason : null
+    actionedBy: override ? override.actionedBy : (seeded.by || null),
+    actionStamp: override ? override.stamp : (seeded.date ? seeded.date + ' at ' + seeded.time : null),
+    actionReason: override ? override.reason : (seeded.reason || null)
   })
 }
 
@@ -1171,11 +1173,23 @@ var REPLACED_AP_IDS = (function () {
   var ids = {}
   Object.keys(byOrg).forEach(function (orgId) {
     var aps = byOrg[orgId]
-    if (!aps.some(function (p) { return (p.applicationStatus || 'Pending') === 'Pending' })) return
+    // A later application, pending or already rejected, means the old one was removed first.
+    if (!aps.some(function (p) { return ['Pending', 'Rejected'].indexOf(p.applicationStatus || 'Pending') !== -1 })) return
     aps.forEach(function (p) { if (p.applicationStatus === 'Accepted') ids[p.id] = true })
   })
   return ids
 })()
+
+// Decided before this session, from the data: approved people removed after
+// acceptance (person.removal), and organisations left with no approved person,
+// whose delegated people are basic users now (Q5).
+var SEEDED_REMOVED_IDS = []
+var SEEDED_DEMOTED_ORGS = []
+applications.getApplicants(null, { withEnrolments: true }).forEach(function (a) {
+  if (a.person.type !== 'Approved person' || REPLACED_AP_IDS[a.person.id]) return
+  if (a.person.removal) SEEDED_REMOVED_IDS.push(a.person.id)
+  if ((a.person.removal || a.person.applicationStatus === 'Rejected') && SEEDED_DEMOTED_ORGS.indexOf(a.record.orgId) === -1) SEEDED_DEMOTED_ORGS.push(a.record.orgId)
+})
 
 // Wording for the check column: placeholders until content design gives it
 // (brief section 4). Tag colours: green verified, orange needs a closer look.
@@ -1220,7 +1234,7 @@ function chCheckFor (person, record) {
 // Organisations whose approved person was rejected or removed this session:
 // their delegated people are now basic users (user, 3 Dec 2026, Q5).
 function demotedOrgIds (req) {
-  return req ? (req.session.data[AP_SESSION.DEMOTED_ORGS] || []) : []
+  return (req ? (req.session.data[AP_SESSION.DEMOTED_ORGS] || []) : []).concat(SEEDED_DEMOTED_ORGS)
 }
 
 // uncapped: every application, for the organisation page and the hold-back
@@ -1229,7 +1243,7 @@ function loadRequests (req, uncapped) {
   var bag = req ? getApplicationOverrides(req) : {}
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
   var demoted = demotedOrgIds(req)
-  var removedIds = req ? removedPersonIds(req) : []
+  var removedIds = removedPersonIds(req)
   var rows = []
   // Another nation's producers are never this regulator's, as a transfer.
   applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }, { withEnrolments: true }).forEach(function (a) {
@@ -1558,7 +1572,8 @@ function currentRecordFor (orgId) {
 }
 
 function removedPersonIds (req) {
-  return req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] || []
+  var session = (req && req.session.data[ORG_SESSION.REMOVED_PERSON_IDS]) || []
+  return session.concat(SEEDED_REMOVED_IDS.filter(function (id) { return session.indexOf(id) === -1 }))
 }
 
 // An organisation's people, grouped into the 4 tabs. Anyone removed in this
@@ -1727,8 +1742,14 @@ function apHistoryFor (req, orgId) {
     if (check.key === 'verified' && p.applicationStatus === 'Accepted') {
       items.push({ kind: 'system', event: 'autoApproved', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
     } else if (p.applicationStatus === 'Accepted' || p.applicationStatus === 'Rejected') {
-      var seeded = seededDecision({ refNumber: p.id, date: date }, p.applicationStatus)
-      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
+      var seeded = p.decision || seededDecision({ refNumber: p.id, date: date }, p.applicationStatus)
+      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, reason: seeded.reason, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
+      if (p.decision) items.push({ kind: 'system', event: 'notified', detail: p.name, dateText: p.decision.date, timeText: p.decision.time, sortKey: sortKey(p.decision.date, p.decision.time) + 'b' })
+    }
+    // Removed after acceptance, from the data: on record as a session removal is.
+    if (p.removal) {
+      items.push({ kind: 'system', event: 'removed', detail: p.name, by: p.removal.by, reason: p.removal.reason, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) })
+      items.push({ kind: 'system', event: 'notified', detail: p.name, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) + 'b' })
     }
     ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry) {
       items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time) })

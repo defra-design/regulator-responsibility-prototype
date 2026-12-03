@@ -1,5 +1,5 @@
 {
-  "_comment": "Organisations that have enrolled but not submitted anything yet, in the shape of a submissions.json record (orgId, orgName, organisationType, companiesHouseNumber, registeredNation, persons) so the people loaders read them the same way. Each holds only a pending first approved person. Made up (user, 3 Dec 2026); the organisations are in organisations.json. v4 reads them; v3 does not (app/lib/data/applications.js, withEnrolments).",
+  "_comment": "Organisations that have enrolled but not submitted anything yet, in the shape of a submissions.json record (orgId, orgName, organisationType, companiesHouseNumber, registeredNation, persons) so the people loaders read them the same way. Each holds only its first approved person, pending or rejected. Made up (user, 3 Dec 2026); the organisations are in organisations.json. v4 reads them; v3 does not (app/lib/data/applications.js, withEnrolments).",
   "enrolments": [
     {
       "orgId": "900181",
@@ -130,6 +130,62 @@
           "applicationDate": "27 Nov 2026",
           "applicationTime": "08:56",
           "applicationStatus": "Pending"
+        }
+      ]
+    },
+    {
+      "orgId": "900187",
+      "orgName": "Lindqvist Förpackning AB",
+      "organisationType": "Overseas Company",
+      "companiesHouseNumber": null,
+      "registeredAddress": "Unit 4, Port of Tyne, South Shields, NE33 5SN",
+      "registeredNation": "England",
+      "persons": [
+        {
+          "id": "app-9507",
+          "name": "Erik Lindqvist",
+          "type": "Approved person",
+          "role": "Director",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900187",
+          "email": "erik.lindqvist@lindqvist-forpackning.se",
+          "applicationDate": "6 Oct 2026",
+          "applicationTime": "13:16",
+          "applicationStatus": "Rejected",
+          "decision": {
+            "by": "Sarah Sheridan",
+            "date": "20 October 2026",
+            "time": "10:05",
+            "reason": "We are unable to approve the nominated Approved Person because we have not been provided with evidence required to establish that they satisfy this role."
+          }
+        }
+      ]
+    },
+    {
+      "orgId": "900188",
+      "orgName": "Morgan & Rees",
+      "organisationType": "Partnership",
+      "companiesHouseNumber": null,
+      "registeredAddress": "14 High Street, Ludlow, SY8 1BS",
+      "registeredNation": "England",
+      "persons": [
+        {
+          "id": "app-9508",
+          "name": "Owen Rees",
+          "type": "Approved person",
+          "role": "Partner",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900188",
+          "email": "owen@morganandrees.co.uk",
+          "applicationDate": "14 Oct 2026",
+          "applicationTime": "16:44",
+          "applicationStatus": "Rejected",
+          "decision": {
+            "by": "James Cooper",
+            "date": "29 October 2026",
+            "time": "11:52",
+            "reason": "We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role."
+          }
         }
       ]
     }
