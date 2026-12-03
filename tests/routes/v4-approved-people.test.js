@@ -1,6 +1,6 @@
 // v4 approved people, one row per application with a Companies House check
 // (brief 2026-12-03-approved-people-companies-house-verification).
-const { loadRequests, apHeldBack, REJECTION_REASONS } = require('../../app/routes/v4/cdp-migration')
+const { loadRequests, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS } = require('../../app/routes/v4/cdp-migration')
 const checks = require('../../app/data/v4-companies-house-checks.json').new
 
 const rows = loadRequests(null)
@@ -57,4 +57,14 @@ test('a person removed after being accepted shows Removed in the status column',
   expect(removed.displayStatusClass).toBe('govuk-tag--grey')
   expect(removed.applicationStatus).toBe('Accepted')
   expect(after.find(r => r.id === 'app-9273').displayStatus).toBe('Accepted')
+})
+
+test('an organisation has one approved person: a pending one replaces the accepted one', () => {
+  const all = loadRequests(null, true)
+  const perOrg = {}
+  all.filter(r => r.person.type === 'Approved person').forEach(r => { perOrg[r.submissionId] = (perOrg[r.submissionId] || 0) + 1 })
+  Object.values(perOrg).forEach(n => expect(n).toBe(1))
+  expect(REPLACED_AP_IDS['app-001']).toBe(true)
+  expect(all.find(r => r.id === 'app-001')).toBeUndefined()
+  expect(all.find(r => r.id === 'app-8153').applicationStatus).toBe('Pending')
 })

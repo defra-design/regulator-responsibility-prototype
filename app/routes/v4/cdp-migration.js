@@ -1150,6 +1150,26 @@ var AP_PENDING_LIMIT = 30
 // at submission. Any other approved person application is a change.
 var chChecks = require('../../data/v4-companies-house-checks.json').new
 
+// One approved person per organisation (user, 3 Dec 2026). Under the V1
+// change process the old approved person is removed before the new one comes
+// in for approval, so where the data holds an accepted approved person and a
+// pending one, the accepted one is already gone in v4: off the organisation
+// page and out of the lists. v3 reads the same data and is untouched.
+var REPLACED_AP_IDS = (function () {
+  var byOrg = {}
+  applications.getApplicants().forEach(function (a) {
+    if (a.person.type !== 'Approved person') return
+    ;(byOrg[a.record.orgId] = byOrg[a.record.orgId] || []).push(a.person)
+  })
+  var ids = {}
+  Object.keys(byOrg).forEach(function (orgId) {
+    var aps = byOrg[orgId]
+    if (!aps.some(function (p) { return (p.applicationStatus || 'Pending') === 'Pending' })) return
+    aps.forEach(function (p) { if (p.applicationStatus === 'Accepted') ids[p.id] = true })
+  })
+  return ids
+})()
+
 // Wording for the check column: placeholders until content design gives it
 // (brief section 4). Tag colours: green verified, orange needs a closer look.
 var CH_CHECK_TAGS = {
@@ -1206,6 +1226,7 @@ function loadRequests (req, uncapped) {
   // Another nation's producers are never this regulator's, as a transfer.
   applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }).forEach(function (a) {
     var record = a.record
+    if (REPLACED_AP_IDS[a.person.id]) return
     // A delegated person changed to a basic user leaves the queue; one
     // already decided stays on record in Completed.
     if (a.person.type === 'Delegated person' && demoted.indexOf(record.orgId) !== -1 &&
@@ -1536,7 +1557,8 @@ function peopleFor (orgId, req) {
   }
   Object.keys(ORG_PERSON_TYPES).forEach(function (key) {
     grouped[key] = ((record && record.persons) || []).filter(function (person) {
-      return typeOf(person) === ORG_PERSON_TYPES[key] && removed.indexOf(person.id) === -1
+      return typeOf(person) === ORG_PERSON_TYPES[key] && removed.indexOf(person.id) === -1 &&
+        !REPLACED_AP_IDS[person.id]
     })
   })
   return grouped
@@ -3687,4 +3709,4 @@ function registerCdpMigrationRoutes (router) {
   })
 }
 
-module.exports = { registerCdpMigrationRoutes, newestFirst, toIsoDateTime, loadRequests, apHeldBack, REJECTION_REASONS }
+module.exports = { registerCdpMigrationRoutes, newestFirst, toIsoDateTime, loadRequests, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS }
