@@ -207,15 +207,15 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | List | Column header (kept) | Application type | Existing: AT:87 |
 | List | Application type value, new | New | Existing: `app/routes/v4/cdp-migration.js:1197` |
 | List | Application type value, change | Change | Existing: `app/routes/v4/cdp-migration.js:1197` |
-| List | Application type value, delegated person (own label, Q5) | [Tag 1] | Placeholder |
+| List | Application type value, delegated person | Change | Existing type value. User, 3 Dec 2026: delegated people are a Change (replaces their own label, Q5) |
 | List | New column header: Companies House check | [Column 1] | Placeholder |
-| List | Check tag: verified at Companies House, auto-approved (in Completed) | [Tag 2] | Placeholder |
-| List | Check tag: not verified, no match | [Tag 3] | Placeholder |
-| List | Check tag: not verified, not on Companies House | [Tag 4] | Placeholder |
+| List | Check tag: verified at Companies House, auto-approved (in Completed) | Verified | User, 3 Dec 2026: "Verified is on companihes house" |
+| List | Check tag: not verified, no match | Removed: can't happen | User, 3 Dec 2026: "the user cant add this in because the name wont appear in the frontstage". app-8187 is now a change |
+| List | Check tag: not verified, not on Companies House | Other company type | User, 3 Dec 2026 |
 | List | Kind of organisation beside Tag 4: sole trader | Sole Trader | Existing: `app/data/submissions.json:15900` (`organisationType`) |
 | List | Kind of organisation beside Tag 4: other kinds (partnership, overseas company) | [Body] | Placeholder (new mock data) |
-| List | Check tag: Companies House unavailable, entered by hand | [Tag 5] | Placeholder |
-| List | Check value on change and delegated rows: needs review | [Tag 6] | Placeholder. The user wrote "Needs review" in answer to Q (3 Dec 2026), echoing an option label: to confirm as wording |
+| List | Check tag: Companies House unavailable, entered by hand | Unverified | User, 3 Dec 2026: "Unverfied is entered manually" |
+| List | Check value on change and delegated rows: needs review | Unverified | User, 3 Dec 2026 (replaces [Tag 6]) |
 | List | Status tag on an accepted row whose person was later removed (grey) | Removed | Existing: `app/views/v3/caseworking/producer-view/version-2/includes/section-approved-persons.njk:30`. Decided by the user, 3 Dec 2026: "flag it as removed in the same column where we put it in as accepted or verified" |
 
 **Organisation page** (`/v4/manage-organisation/organisation-details`)
@@ -326,4 +326,5 @@ Agreed by the user, 3 Dec 2026 ("yes agree").
 - Follow-up fixes after review (same day): the admin user's Completed shows the Application status column (Accepted, Rejected and auto-approved rows were indistinguishable); rejecting a change of approved person no longer makes the delegated people basic users while an accepted approved person stays (walked on 678901: app-8051 rejected, delegated people kept); decided delegated rows stay in Completed after demotion; header comments updated.
 - S7 decided (user, 3 Dec 2026): an accepted row whose person was later removed shows Removed (grey) in the status column, for any accepted person, not only auto-approved ones. Walked on 900143: removed app-9218, admin and basic user Completed both show Removed; the other verified rows still show Accepted (test added). The dashboard exploration change and the content rows added after agreement were both accepted by the user ("fine").
 - One approved person per organisation (user, 3 Dec 2026, from 000086 showing two): 98 organisations held an accepted approved person and a pending one. In v4 the pending one is the organisation's only approved person (the V1 change process removes the old one first); the accepted one is off the organisation page and out of the lists (dropped, not shown as Removed). v4 only, v3 untouched. Knock-on: rejecting a change now leaves no accepted approved person, so the delegated people become basic users (the Q5 rule). Snapshot compare (`after-approved-people-ch` → `after-one-ap`): 18 changed, all v4: the approved people list and its id-less addresses, organisation details 000114, 000119, 678901, the regulator index dashboard exploration, and the organisation view exploration for 000108 (its approved person is now the pending one). 3 confirm-remove links for the old people are gone. Admin Completed 108 → 106. Test added.
-- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), then the one-approved-person rule.
+- List tags (user, 3 Dec 2026): the Companies House column stays, with Verified, Other company type and Unverified (entered by hand, changes and delegated people); the status stays Accepted; a delegated person's type is Change; "no match" can't happen, so app-8187 is now a change (new applications 8 → 7). Walked on the admin list: Completed, Assigned to team and Unassigned show only those tags and only New or Change.
+- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), then the list tags.

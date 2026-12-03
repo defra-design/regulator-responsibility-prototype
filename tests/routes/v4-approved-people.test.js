@@ -30,7 +30,7 @@ test('only verified new approved people are auto-approved, and no person is name
 
 test('changes and delegated people always need review; exactly one entered by hand', () => {
   rows.filter(r => !checks[r.id]).forEach(r => expect(r.check.key).toBe('review'))
-  rows.filter(r => r.person.type === 'Delegated person').forEach(r => expect(r.requestType).toBe('[Tag 1]'))
+  rows.filter(r => r.person.type === 'Delegated person').forEach(r => expect(r.requestType).toBe('Change'))
   expect(Object.values(checks).filter(c => c.check === 'entered-by-hand')).toHaveLength(1)
 })
 

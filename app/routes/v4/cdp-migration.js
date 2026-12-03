@@ -1172,14 +1172,16 @@ var REPLACED_AP_IDS = (function () {
 
 // Wording for the check column: placeholders until content design gives it
 // (brief section 4). Tag colours: green verified, orange needs a closer look.
+// Tag wording from the user, 3 Dec 2026: "Verified is on companies house,
+// Unverfied is entered manually"; changes and delegated people (no check)
+// are Unverified too. A "no match" can't happen: the front end only offers
+// names that are on Companies House (user, 3 Dec 2026).
 var CH_CHECK_TAGS = {
-  verified: { text: '[Tag 2]', classes: 'govuk-tag--green', sortValue: '5' },
-  'no-match': { text: '[Tag 3]', classes: 'govuk-tag--orange', sortValue: '1' },
-  'not-on-companies-house': { text: '[Tag 4]', classes: 'govuk-tag--orange', sortValue: '2' },
-  'entered-by-hand': { text: '[Tag 5]', classes: 'govuk-tag--orange', sortValue: '3' },
-  review: { text: '[Tag 6]', classes: 'govuk-tag--grey', sortValue: '4' }
+  verified: { text: 'Verified', classes: 'govuk-tag--green', sortValue: '3' },
+  'not-on-companies-house': { text: 'Other company type', classes: 'govuk-tag--orange', sortValue: '1' },
+  'entered-by-hand': { text: 'Unverified', classes: 'govuk-tag--orange', sortValue: '2' },
+  review: { text: 'Unverified', classes: 'govuk-tag--orange', sortValue: '2' }
 }
-var AP_DELEGATED_TYPE = '[Tag 1]'
 // History: the approved people workflow's labels, then the events this brief
 // adds, as placeholders.
 var AP_ACTIVITY_LABELS = Object.assign({}, allocationWorkflows.approvedPersons.activityLabels, {
@@ -1247,9 +1249,10 @@ function loadRequests (req, uncapped) {
       people: [person],
       types: [person.type],
       personNames: person.name,
-      // New for a new approved person; Change for a change of approved person;
-      // delegated people have their own label (Q5).
-      requestType: person.type === 'Delegated person' ? AP_DELEGATED_TYPE : (check.isNew ? 'New' : 'Change'),
+      // New for a new approved person. Everything else is a Change: a change
+      // of approved person, or a delegated person (a permissions change in
+      // the front end; user, 3 Dec 2026).
+      requestType: check.isNew ? 'New' : 'Change',
       typeSortValue: person.type.toLowerCase(),
       check: check,
       autoApproved: autoApproved,

@@ -276,16 +276,18 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
 - **Companies House check.** `app/data/v4-companies-house-checks.json` lists
   the new approved person applications and their check, made once at
   submission: verified (auto-approved: Accepted, no person as the decider,
-  shown in Completed), no match, not on Companies House (with the kind of
+  shown in Completed), not on Companies House (with the kind of
   organisation), or entered by hand. Any other approved person application is
   a change; changes and delegated people always need review. Kept apart from
-  `submissions.json`, so v3 is untouched.
+  `submissions.json`, so v3 is untouched. The list's tags: Verified, Other
+  company type, and Unverified (entered by hand, changes and delegated
+  people). Type is New or Change; a delegated person is a Change.
 - **Rejecting** needs one of the EA tracker's 8 fixed reasons or Other.
   Accepting or rejecting records that the applicant was notified. Rejecting or
   removing the approved person makes the organisation's delegated people basic
   users. Removing an auto-approved person asks why.
 - Labels the content designer has not written yet show as placeholders
-  (`[Tag 1]`, `[Column 1]`, `[Body]`, `[Label]`).
+  (`[Column 1]`, `[Body]`, `[Label]`).
 
 ## Manage your account and Manage organisation
 
