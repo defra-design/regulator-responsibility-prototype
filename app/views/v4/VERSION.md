@@ -278,11 +278,21 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
   submission: verified (auto-approved: Accepted, no person as the decider,
   shown in Completed), not on Companies House (with the kind of
   organisation), or entered by hand. Any other approved person application is
-  a change; changes and delegated people always need review. Kept apart from
-  `submissions.json`, so v3 is untouched. The list has no Companies House
-  column: an auto-approved row's status says Auto approved. The organisation
-  page card shows Verified, Other company type or Unverified. Type is New or
-  Change; a delegated person is a Change.
+  a change; changes and delegated people always need review. Only the check
+  result is kept apart; everything else is in the central data, and tests
+  check the two agree. The list has no Companies House column: an
+  auto-approved row's status says Auto approved, and so does its card. Type
+  is New or Change; a delegated person is a Change.
+- **Enrolment-only organisations.** A pending new application comes from an
+  organisation that has enrolled but not submitted: made up, in
+  `organisations.json` (900181 to 900188) with their people in
+  `app/data/enrolments.json`. v4 reads them through
+  `applications.getApplicants(..., { withEnrolments: true })`; v3 does not.
+- **Decided in the data.** `person.decision` (by, date, time, reason) and
+  `person.removal` in `submissions.json` or `enrolments.json` are read as a
+  session decision is: card, list, history, and the delegated people become
+  basic users. Half the delegated people are consultants (Employee of
+  organisation No).
 - **Rejecting** needs one of the EA tracker's 8 fixed reasons or Other.
   Accepting or rejecting records that the applicant was notified. Rejecting or
   removing the approved person makes the organisation's delegated people basic

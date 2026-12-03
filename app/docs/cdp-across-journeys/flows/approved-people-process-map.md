@@ -24,12 +24,12 @@ flowchart TD
   subgraph NEW["New application"]
     direction TB
     P1(["Organisation enrols and names an approved person"]) --> S1{"Company type?"}
-    S1 -->|Companies House company| S2{"Companies House API available?"}
+    S1 -->|"Companies House company, including LLPs and FC or BR overseas companies"| S2{"Companies House API available?"}
     S2 -->|Yes| S3["System looks up the company. The applicant picks their name from its officers"]
     S3 --> S4{"Company active, and the person is a Director, Company secretary, Partner or Member?"}
     S4 -->|No: company not active| X1["Applicant cannot continue"]
-    S2 -->|No, API down| S6["Details entered by hand. Tagged Unverified"]
-    S1 -->|Sole trader, partnership, overseas| S7["Tagged Other company type"]
+    S2 -->|No, API down| S6["Details entered by hand. Needs review"]
+    S1 -->|Sole trader, partnership, overseas with no UK number, mutual society, joint venture| S7["Not on Companies House. Needs review"]
   end
 
   subgraph CHG["Change of approved person"]
@@ -37,12 +37,12 @@ flowchart TD
     P2(["Organisation emails the regulator"]) --> R5["Regulator removes the current approved person. Delegated people become basic users"]
     R5 --> R6["Regulator nominates the new approved person"]
     R6 --> P4(["Nominee completes the application"])
-    P4 --> S8["Arrives as a Change. Tagged Unverified"]
+    P4 --> S8["Arrives as a Change"]
   end
 
   subgraph DEL["Delegated person"]
     direction TB
-    P3(["Approved person adds a delegated person"]) --> S10["Arrives as a Change. Tagged Unverified"]
+    P3(["Approved person adds a delegated person: an employee or a consultant"]) --> S10["Arrives as a Change"]
     S10 --> S11{"Approved person still pending?"}
     S11 -->|Yes| S12["Held back until the approved person is decided"]
   end
@@ -95,16 +95,19 @@ flowchart TD
 | Application | Company type and check | What the system does | What the regulator does |
 |---|---|---|---|
 | New | Companies House company, API up, company active, person is an officer | Auto approves it. Status Auto approved, no email | Nothing. Can remove it later with a reason |
-| New | Companies House company, API down | Tags it Unverified | Assign, check by hand, accept or reject |
-| New | Other company type (sole trader, partnership, overseas) | Tags it Other company type | Assign, ask for evidence, accept or reject |
-| Change of approved person | Not checked by the system | Tags it Unverified, type Change | Remove the old person and nominate the new one first, then assign, check, accept or reject |
-| Delegated person | Not checked by the system | Tags it Unverified, type Change. Holds it back while the approved person is pending | Assign, check, accept or reject |
+| New | Companies House company, API down | Sends it for review | Assign, check by hand, accept or reject |
+| New | Not on Companies House (sole trader, partnership, overseas company with no UK number, mutual society, joint venture) | Sends it for review | Assign, ask for evidence, accept or reject |
+| Change of approved person | Not checked by the system | Lists it as a Change | Remove the old person and nominate the new one first, then assign, check, accept or reject |
+| Delegated person | Not checked by the system | Lists it as a Change. Holds it back while the approved person is pending | Assign, check, accept or reject |
 
 ## Rules the map relies on
 
 - **Verified at Companies House** means the company is active and the person is a Director, Company secretary, Partner or Member there. It is checked once, at submission, and the date is shown (user, 3 Dec 2026).
 - **A "no match" cannot happen.** The producer can only pick a name that is on Companies House (user, 3 Dec 2026).
 - **Only verified new applications are auto approved.** Changes, delegated people, other company types and entries made by hand are always reviewed by a person (user, 3 Dec 2026).
+- **A new application comes from an organisation that has enrolled but not submitted anything yet.** An organisation with submissions already has an approved person, so its next one is a change (user, 3 Dec 2026).
+- **LLPs and overseas companies with an FC or BR number are Companies House companies** (user, 3 Dec 2026).
+- **A delegated person can be a consultant.** The live service records whether they are an employee of the organisation (`epr-regulator-service` `_EnrolmentRequestDelegatedUser.cshtml`).
 - **One approved person per organisation.** The change process removes the old one before the new one comes in (user, 3 Dec 2026).
 - **Only the admin user assigns, and only the person a case is assigned to can accept or reject it** (brief `2026-12-02-action-only-assigned-cases`).
 - **Rejecting needs a reason:** one of the EA tracker's 8 fixed reasons, or Other with text (user, 3 Dec 2026; `app/assets/spreadsheets/Grey IT spreadsheets/EA/(Template) Enrolment Tracker.xlsx`, Reference tab).
@@ -121,5 +124,5 @@ flowchart TD
 
 - **Assumption:** an applicant whose company is not active cannot continue. The user said a company "has to be active to be valid"; what the producer's screen does is not designed yet.
 - **Assumption:** when the Companies House API is down, the applicant types the details and the application continues. Only one such case is expected (user, 3 Dec 2026).
-- **Open:** the EA tracker sends holding responses and queries by email (for example for LLPs, joint ventures and unclear legal entities). v4 has no query step for people applications, so these stay outside the service.
+- **Open:** the EA tracker sends holding responses and queries by email (for example for joint ventures and unclear legal entities). v4 has no query step for people applications, so these stay outside the service.
 - **Open:** in V1 a change of approved person starts by email, outside the service. Whether the producer can start it in the service later is not decided.
