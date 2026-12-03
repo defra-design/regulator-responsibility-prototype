@@ -1149,6 +1149,14 @@ var AP_PENDING_LIMIT = 30
 // New approved person applications and their Companies House check, made once
 // at submission. Any other approved person application is a change.
 var chChecks = require('../../data/v4-companies-house-checks.json').new
+// v4's company type for organisations whose type isn't in submissions.json.
+var chOrganisations = require('../../data/v4-companies-house-checks.json').organisations || {}
+
+// The organisation's company type: v4's own, else the record's.
+function organisationTypeFor (record) {
+  if (!record) return null
+  return (chOrganisations[record.orgId] || {}).organisationType || record.organisationType || null
+}
 
 // One approved person per organisation (user, 3 Dec 2026). Under the V1
 // change process the old approved person is removed before the new one comes
@@ -1204,7 +1212,7 @@ function chCheckFor (person, record) {
     sortValue: tag.sortValue,
     // The record's organisationType, as the live enrolment request shows it
     // (epr-regulator-service Views/Applications/EnrolmentRequests.cshtml:66-67).
-    organisationType: record.organisationType || null,
+    organisationType: organisationTypeFor(record),
     // Checked once, at submission (Q3).
     checkedOn: entry && key !== 'entered-by-hand' ? (person.applicationDate || record.date || '') : null
   }
@@ -1566,6 +1574,10 @@ function peopleFor (orgId, req) {
     grouped[key] = ((record && record.persons) || []).filter(function (person) {
       return typeOf(person) === ORG_PERSON_TYPES[key] && removed.indexOf(person.id) === -1 &&
         !REPLACED_AP_IDS[person.id]
+    }).map(function (person) {
+      // A role that fits v4's company type (a partner in a partnership).
+      var role = (chChecks[person.id] || {}).role
+      return role ? Object.assign({}, person, { role: role }) : person
     })
   })
   return grouped
@@ -3422,7 +3434,9 @@ function registerCdpMigrationRoutes (router) {
         registeredNation: (record && record.registeredNation) || null,
         // The record's organisationType (Companies House Company, Sole
         // Trader), as the live enrolment request page shows it (user, 3 Dec 2026).
-        organisationType: (record && record.organisationType) || null,
+        organisationType: organisationTypeFor(record),
+        // Only a Companies House company has a Companies House number (user, 3 Dec 2026).
+        showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House Company',
         // Transfer is gated like a decision (user, 2 Dec 2026).
         decisionRefused: decisionRefused,
         transferId: requests.length && apAllocation.holds(req, requests[0].id) ? requests[0].id : null,
