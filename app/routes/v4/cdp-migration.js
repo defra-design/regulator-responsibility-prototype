@@ -1260,7 +1260,9 @@ function loadRequests (req, uncapped) {
       applicationDateIso: toIsoDate(person.applicationDate || record.date),
       applicationAt: toIsoDateTime(person.applicationDate || record.date, person.applicationTime || record.time),
       applicationStatus: status,
-      displayStatus: removedAfter ? 'Removed' : status,
+      // Auto approved in place of Accepted when the system decided it; a
+      // person's acceptance stays Accepted (user, 3 Dec 2026).
+      displayStatus: removedAfter ? 'Removed' : (autoApproved ? 'Auto approved' : status),
       displayStatusClass: removedAfter ? 'govuk-tag--grey' : (REVIEW_TAG_CLASSES[status] || ''),
       // Who decided it, for Completed. Never a person for an auto-approval
       // (a decision the system made, S19).
@@ -2624,7 +2626,6 @@ function registerCdpMigrationRoutes (router) {
     organisationId: function (r) { return String(r.submissionId || '') },
     dateSubmitted: function (r) { return r.applicationAt || '' },
     applications: function (r) { return r.typeSortValue },
-    check: function (r) { return r.check ? r.check.sortValue : '' },
     type: function (r) { return r.requestType || '' }
   }, ALLOCATION_SORT_COLUMNS)
 

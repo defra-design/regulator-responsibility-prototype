@@ -25,6 +25,7 @@ test('only verified new approved people are auto-approved, and no person is name
     expect(r.applicationStatus).toBe('Accepted')
     expect(r.requestType).toBe('New')
     expect(r.actionedBy).toBe('[Body]')
+    expect(r.displayStatus).toBe('Auto approved')
   })
 })
 
@@ -56,7 +57,7 @@ test('a person removed after being accepted shows Removed in the status column',
   expect(removed.displayStatus).toBe('Removed')
   expect(removed.displayStatusClass).toBe('govuk-tag--grey')
   expect(removed.applicationStatus).toBe('Accepted')
-  expect(after.find(r => r.id === 'app-9273').displayStatus).toBe('Accepted')
+  expect(after.find(r => r.id === 'app-9273').displayStatus).toBe('Auto approved')
 })
 
 test('an organisation has one approved person: a pending one replaces the accepted one', () => {
