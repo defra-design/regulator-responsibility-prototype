@@ -123,6 +123,13 @@
       </div>
     {% endif %}
 
+    {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ holderMessage.refusedBanner(allocation) }}
+      </div>
+    </div>
+
     {{ wrcHeading({ text: submission.orgName, caption: "Manage packaging data submissions" }) }}
 
     {% include "v4/packaging-data/includes/organisation-summary.njk" %}
@@ -256,9 +263,10 @@
     </div>
     {% endif %}
 
-    {# 2.1: anyone who can open the case can decide it, a basic user included
-       (allocation.canDecide). #}
-    {% if (submission.displayStatus == "Pending" or submission.displayStatus == "Queried") and not submission.answeredByResubmission and allocation.canDecide %}
+    {# The warning shows to everyone while the submission is open; the
+       buttons only to the person it is assigned to (allocation.canDecide,
+       user 2 Dec 2026). Anyone else sees a message instead. #}
+    {% if (submission.displayStatus == "Pending" or submission.displayStatus == "Queried") and not submission.answeredByResubmission %}
       {# Warning text, a deliberate departure from the live page, which renders
          this as a grey-bar inset (screenshot, cdp-option-2-packaging-data-details-gaps/
          before--current-service-pending.png). Option 2 gives the line the
@@ -275,6 +283,7 @@
         </div>
       </div>
 
+      {% if allocation.canDecide %}
       <div class="govuk-button-group">
         {{ govukButton({
           text: "Accept",
@@ -294,6 +303,14 @@
           classes: "govuk-button--warning",
           href: detailsBase + "/reject-submission?ref=" + submission.refNumber
         }) }}
+      </div>
+      {% endif %}
+    {% endif %}
+    {% if not allocation.canDecide %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ holderMessage.inset(allocation) }}
+        </div>
       </div>
     {% endif %}
 

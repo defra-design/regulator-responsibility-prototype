@@ -69,6 +69,14 @@
        so no nominated name reaches this page. The same flash banner has
        "<name> has been nominated as the approved person." ready to carry if
        that is ever wanted. #}
+    {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+    {% if decisionRefused %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ holderMessage.refusedBanner({ decisionRefused: true }) }}
+        </div>
+      </div>
+    {% endif %}
     {% if removed %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -311,7 +319,15 @@
                       </div>
                     {% endif %}
 
-                    {# Anyone who can open the request can decide it (canDecide, allocation-layer.js). #}
+                    {# Only the person the request is assigned to can decide it
+                       (canDecide, allocation-layer.js; user, 2 Dec 2026). #}
+                    {% if not app.canDecide %}
+                      <div class="govuk-grid-row govuk-!-margin-top-6">
+                        <div class="govuk-grid-column-two-thirds">
+                          {{ holderMessage.inset(app.holder) }}
+                        </div>
+                      </div>
+                    {% endif %}
                     {% if app.canDecide %}
                         <div class="govuk-button-group govuk-!-margin-top-6 govuk-!-margin-bottom-0">
                           {{ govukButton({

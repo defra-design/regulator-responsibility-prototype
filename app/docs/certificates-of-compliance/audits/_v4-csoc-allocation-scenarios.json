@@ -636,19 +636,19 @@
   {
    "id": "CSA-S-069",
    "journey": "Who sees what",
-   "situation": "Admin user cancels a case they hold, and one that someone else holds",
+   "situation": "Admin user cancels a case they hold, and opens one that someone else holds",
    "preconditions": "Admin user holds 101095. 116454 is assigned to James Cooper",
-   "steps": "Cancel both from their details pages. Open Assigned to me.",
-   "expected": "Both owed re-submissions are Unassigned (they have no tab; the admin search shows them). Both cancelled records show on Completed tagged Cancelled with Rachel Adams as Assigned to, because she cancelled them. Assigned to me -1. James's case leaves Assigned to team.",
-   "source": "Allocation: roles and requirements (20 November 2026), CA-13 and decision of 2 November 2026 (a cancellation leads to a new certificate, allocated from Unassigned)",
-   "sourceKind": "grounded",
+   "steps": "Cancel the one they hold. Open the one James Cooper holds.",
+   "expected": "The cancelled record shows on Completed tagged Cancelled with Rachel Adams; its new submission is Unassigned. James's case shows no Cancel and a message says he holds it.",
+   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
+   "sourceKind": "team-decision",
    "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=mine then &tab=completed and &mvp-coc-search=116454",
-   "observed": "Cancelled CLEARSPRING LIMITED (101095, held by Rachel) and Brokk UK Limited (116454, held by James Cooper). Assigned to me 5 to 4, Assigned to team 60 to 59, Completed 56 to 58; both on Completed tagged Cancelled, Actioned by Rachel Adams. James's rows 6 to 5. Admin search for each: the new certificate Not submitted, 'No data', Unassigned, plus the cancelled one Actioned by Rachel Adams.",
+   "observed": "Only the holder sees Accept or Cancel; a cancel confirm sent by a non-holder saved nothing (115087). Walked 2 Dec 2026.",
    "gap": null,
    "requirementId": "CA-13"
   },
@@ -3308,8 +3308,8 @@
    "situation": "Allocation is the gate - basic user cannot reach or decide a case that is not theirs",
    "preconditions": "Basic user; 111519 unassigned",
    "steps": "Open /basic-user/certificate-details?orgId=111519 directly, select Accept certificate, choose Yes",
-   "expected": "CA-13: a user can make a decision on any case, whether unassigned or assigned to someone else; the decision is logged against who made it",
-   "source": "allocation roles and requirements (20 Nov 2026) CA-13 and 'Changes from earlier decisions' (the note that a caseworker must assign a case to themselves before deciding is gone); team decision 21 Oct 2026",
+   "expected": "Read only: no Accept or Cancel, and a message says it is unassigned. A typed accept or cancel link saves nothing and returns to the certificate with a message.",
+   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
    "sourceKind": "team-decision",
    "exampleUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=111519",
    "lenses": [
@@ -3320,9 +3320,8 @@
    ],
    "result": "pass",
    "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=111519",
-   "observed": "The basic user opened unassigned HECK! FOOD LIMITED (111519) by its address: Accept and Cancel buttons shown. Accepting it gave 'Certificate accepted' and the admin's Completed tab shows '111519 15 December 2026 Accepted Sarah Sheridan'.",
+   "observed": "Admin user opened unassigned 101030: no Accept, message shown. Typing its cancel link returned to the details page with the message. Walked 2 Dec 2026.",
    "gap": null,
-   "notAGap": "Team decision, 21 October 2026: a basic user does not need to be blocked from opening or deciding a case that is not assigned to them, because every decision is logged against who made it. Now also the 13 Nov requirement CA-13 (anyone can decide any case).",
    "requirementId": "CA-13"
   },
   {

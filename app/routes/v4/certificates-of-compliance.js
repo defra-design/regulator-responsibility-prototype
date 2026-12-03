@@ -267,6 +267,9 @@ var CANCELLED_TAB_SPECS = WF.tabs.filter(function (t) { return t.id !== 'mine' }
 function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
   var base = '/' + version + ROUTE_ROOT + '/' + persona
   var path = ROUTE_ROOT + '/' + persona
+  // The two v4 personas share the layer's allocations; the unmounted ones
+  // keep their own rules.
+  var holderOnly = persona === 'admin-user' || persona === 'basic-user'
   var view = version + ROUTE_ROOT
 
   function detailsUrl (orgId) {
@@ -280,6 +283,13 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
       .find(function (c) { return c.orgId === orgId })
     if (!cert) { res.redirect(base + '/certificates'); return null }
     if (allowed && !allowed(cert)) { res.redirect(detailsUrl(orgId)); return null }
+    // Only the person a certificate is assigned to can accept or cancel it,
+    // at every step (user, 2 Dec 2026). The details page says why.
+    if (allowed && holderOnly && !alloc.holds(req, orgId)) {
+      alloc.refuse(req, orgId)
+      res.redirect(detailsUrl(orgId))
+      return null
+    }
     return cert
   }
 
@@ -321,6 +331,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (choice !== 'yes') return res.redirect(detailsUrl(orgId))
     if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
     certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
+    // A final decision: the certificate is held by no one from now on.
+    if (holderOnly) alloc.release(req, orgId)
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
     res.redirect(detailsUrl(orgId))
   })
@@ -1031,42 +1043,9 @@ function seedAllocationsIfEmpty (req) {
     allocations[csNotSubmitted[cn].orgId] = basicUserId
   }
 
-  // Completed work for the basic-user persona (cs-cw-01): a handful of
-  // already-actioned direct-producer certificates stay assigned to them, so the
-  // "Completed submissions" audit trail holds the reviews they have finished —
-  // both accepted and cancelled. The loops above only seed in-flight cases, so
-  // seed the completed ones here. A cancelled certificate is history (the
-  // producer's resubmission appears separately in Pending), so it sits in the
-  // completed table, not the active queue.
-  var acceptedCerts = enrichCertificates({}).filter(function (c) {
-    return c.type === 'direct-producer' && c.reviewStatus === 'Accepted'
-  }).sort(byName)
-  for (var k = 0; k < 6 && k < acceptedCerts.length; k++) {
-    allocations[acceptedCerts[k].orgId] = dpTeam[0].id
-  }
-  // Work the admin user has already finished, so their Accepted column carries
-  // a figure too.
-  if (teamLead) {
-    for (var ka = 6; ka < 8 && ka < acceptedCerts.length; ka++) {
-      allocations[acceptedCerts[ka].orgId] = teamLead.id
-    }
-  }
-  // A cancellation leaves the producer needing a re-submission. That
-  // re-submission is unassigned and belongs in the pot for the team lead to
-  // re-allocate, so cancelled certs are deliberately left out of the seed —
-  // they start in the unassigned pool, not with whoever cancelled them. The
-  // cancelled submission still persists with its canceller in the caseworker's
-  // Cancelled/Completed table, keyed on the cert's reviewedBy record.
-
-  // Completed compliance-scheme work for the basic user: an accepted scheme
-  // stays assigned to them, populating the "Completed submissions" audit trail
-  // on their compliance-scheme view.
-  var csAccepted = enrichCertificates({}).filter(function (c) {
-    return c.type === 'compliance-scheme' && c.reviewStatus === 'Accepted'
-  }).sort(byName)
-  for (var ca = 0; ca < 1 && ca < csAccepted.length; ca++) {
-    allocations[csAccepted[ca].orgId] = basicUserId
-  }
+  // Once actioned, a certificate is held by no one (user, 2 Dec 2026), so
+  // accepted and cancelled certificates are not seeded to anyone. Who
+  // decided each is kept on its own record (reviewedBy), which Completed reads.
 
   req.session.data[SESSION_KEYS.ALLOCATIONS] = allocations
 }
@@ -1963,6 +1942,8 @@ function registerM3AllocationRoutes (router) {
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
       saveFailed: saveFailed,
+      // Only the person it is assigned to can action it (user, 2 Dec 2026).
+      holder: alloc.detailLocals(req, orgId),
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
@@ -2217,6 +2198,8 @@ function registerM3AllocationRoutes (router) {
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
       saveFailed: saveFailed,
+      // Only the person it is assigned to can action it (user, 2 Dec 2026).
+      holder: alloc.detailLocals(req, orgId),
       journeyBase: '/' + version + ROUTE_ROOT + '/basic-user',
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],

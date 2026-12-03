@@ -216,7 +216,14 @@ function createAllocation (config) {
     SUCCESS: prefix + 'allocation-success',
     ERROR: prefix + 'assign-error',
     PENDING_ASSIGN: prefix + 'pending-assignment',
-    BULK: prefix + 'bulk'
+    BULK: prefix + 'bulk',
+    // producer -> whoever last held it, so a re-submission goes back to them
+    // after every one of its submissions has been decided (brief
+    // 2026-12-02-action-only-assigned-cases, S31).
+    LAST_HOLDERS: prefix + 'last-holders',
+    // A decision refused because the case is not the user's: the details page
+    // says so once (S1, S2).
+    REFUSED: prefix + 'decision-refused'
   }
 
   var subNavParam = config.subNavParam || null
@@ -314,7 +321,33 @@ function createAllocation (config) {
         if (owner) ids.forEach(function (id) { allocations[id] = owner })
       })
     }
+    // Once actioned, a case is held by no one (user, 2 Dec 2026). Its
+    // producer's holder is kept, so the producer's work stays with them.
+    var last = {}
+    config.allRows(req).forEach(function (row) {
+      var id = row[config.idField]
+      if (isActive(row) || !allocations[id]) return
+      var key = config.familyKeyOf ? config.familyKeyOf(row) : null
+      if (key !== null && key !== undefined && !last[String(key)]) last[String(key)] = allocations[id]
+      allocations[id] = ''
+    })
+    req.session.data[keys.LAST_HOLDERS] = last
     req.session.data[keys.ALLOCATIONS] = allocations
+  }
+
+  // id -> row, for telling active work from decided work.
+  function rowsById (req) {
+    var map = {}
+    config.allRows(req).forEach(function (row) { map[String(row[config.idField])] = row })
+    return map
+  }
+
+  // Who holds a producer: whoever holds its active work, else whoever last
+  // did. A decided case someone took to cancel does not count.
+  function familyOwner (req, bag, ids, key, byId) {
+    var active = ids.filter(function (id) { var row = byId[String(id)]; return row && isActive(row) })
+    return active.map(function (id) { return bag[id] }).filter(Boolean)[0] ||
+      (req.session.data[keys.LAST_HOLDERS] || {})[key] || null
   }
 
   // producer -> the ids of its rows, for a config with familyKeyOf.
@@ -337,8 +370,9 @@ function createAllocation (config) {
     var bag = req.session.data[keys.ALLOCATIONS] || {}
     if (config.familyKeyOf) {
       var outside = config.familyOwners ? config.familyOwners(req) : {}
+      var byId = rowsById(req)
       families(req).forEach(function (ids, key) {
-        var owner = ids.map(function (id) { return bag[id] }).filter(Boolean)[0] || outside[key]
+        var owner = familyOwner(req, bag, ids, key, byId) || outside[key]
         if (!owner) return
         ids.forEach(function (id) { if (!(id in bag)) bag[id] = owner })
       })
@@ -346,23 +380,67 @@ function createAllocation (config) {
     return bag
   }
 
-  // Save after a change to `changed`: each one's producer follows it.
+  // Save after a change to `changed`: each one's producer follows it. A
+  // decided case moves on its own (taken to cancel, say), and moves nothing
+  // else; the producer's decided cases stay held by no one.
   function save (req, bag, changed) {
     if (config.familyKeyOf) {
       var fam = families(req)
+      var byId = rowsById(req)
       var keyOf = {}
       fam.forEach(function (ids, key) { ids.forEach(function (id) { keyOf[id] = key }) })
       var owners = {}
+      var last = req.session.data[keys.LAST_HOLDERS] || {}
       changed.forEach(function (id) {
+        var row = byId[String(id)]
+        if (row && !isActive(row)) return
         var ids = keyOf[id] !== undefined ? fam.get(keyOf[id]) : [id]
-        ids.forEach(function (other) { bag[other] = bag[id] || '' })
-        if (keyOf[id] !== undefined) owners[keyOf[id]] = bag[id] || ''
+        ids.forEach(function (other) {
+          var o = byId[String(other)]
+          if (other === id || !o || isActive(o)) bag[other] = bag[id] || ''
+        })
+        if (keyOf[id] !== undefined) {
+          owners[keyOf[id]] = bag[id] || ''
+          last[keyOf[id]] = bag[id] || ''
+        }
       })
+      req.session.data[keys.LAST_HOLDERS] = last
       req.session.data[keys.ALLOCATIONS] = bag
       if (config.afterSave) config.afterSave(req, owners)
       return
     }
     req.session.data[keys.ALLOCATIONS] = bag
+  }
+
+  // A final decision (grant, refuse, accept, reject, cancel) leaves that case
+  // held by no one, and nothing else (user, 2 Dec 2026). Its producer's other
+  // work stays with the holder, who is remembered for a later re-submission.
+  function release (req, id) {
+    var bag = allocations(req)
+    var holder = bag[id]
+    bag[id] = ''
+    if (holder && config.familyKeyOf) {
+      var row = rowsById(req)[String(id)]
+      var key = row ? config.familyKeyOf(row) : null
+      if (key !== null && key !== undefined) {
+        var last = req.session.data[keys.LAST_HOLDERS] || {}
+        last[String(key)] = holder
+        req.session.data[keys.LAST_HOLDERS] = last
+      }
+    }
+    req.session.data[keys.ALLOCATIONS] = bag
+  }
+
+  // Only the person a case is assigned to can action it (user, 2 Dec 2026).
+  function holds (req, id) {
+    var user = req.session.data.currentUser || {}
+    var holder = allocations(req)[id]
+    return !!holder && holder === user.id
+  }
+
+  // A decision route that is refused: the details page says why, once.
+  function refuse (req, id) {
+    req.session.data[keys.REFUSED] = String(id)
   }
 
   // Give each producer in `owners` to its holder ('' releases it).
@@ -380,8 +458,9 @@ function createAllocation (config) {
     var bag = allocations(req)
     var owners = {}
     if (!config.familyKeyOf) return owners
+    var byId = rowsById(req)
     families(req).forEach(function (ids, key) {
-      var owner = ids.map(function (id) { return bag[id] }).filter(Boolean)[0]
+      var owner = familyOwner(req, bag, ids, key, byId)
       if (owner) owners[key] = owner
     })
     return owners
@@ -421,6 +500,11 @@ function createAllocation (config) {
   function bulkPool (req, rows) {
     var pending = req.session.data[keys.PENDING_ASSIGN]
     // poolFilter: an optional narrowing, e.g. the chosen area on registration.
+    // A selection from Completed is decided cases nobody holds, taken to be
+    // cancelled (user, 2 Dec 2026).
+    if (pending && pending.tab === 'completed' && pending.ids && pending.ids.length) {
+      return rows.filter(function (r) { return !isActive(r) && !r.allocatedTo && pending.ids.indexOf(r[config.idField]) !== -1 })
+    }
     var pool = unallocatedPool(config.poolFilter ? config.poolFilter(req, rows) : rows)
     if (config.oldestFirst) pool = pool.slice().sort(config.oldestFirst)
     if (!pending || !pending.ids || !pending.ids.length) return pool
@@ -500,14 +584,17 @@ function createAllocation (config) {
   function detailLocals (req, id) {
     var user = req.session.data.currentUser || {}
     var assignee = allocations(req)[id] || null
+    var refused = req.session.data[keys.REFUSED] === String(id)
+    if (refused) delete req.session.data[keys.REFUSED]
+    var isMine = !!assignee && assignee === user.id
     return {
       allocatedToName: assignee ? nameOf(assignee) : null,
-      isMine: !!assignee && assignee === user.id,
-      // Anyone who can open a case can decide it, a basic user included on a
-      // case someone else holds (decided 22 October 2026): people work from
-      // their own queue, so this is a rare edge case, and every action is
-      // recorded with who took it.
-      canDecide: true
+      isMine: isMine,
+      // Anyone can open a case, but only the person it is assigned to can
+      // action it (BA requirement, user 2 Dec 2026; replaces the 22 Oct 2026
+      // decision that anyone could). Every decision route checks it too.
+      canDecide: isMine,
+      decisionRefused: refused
     }
   }
 
@@ -835,7 +922,7 @@ function createAllocation (config) {
       enter(req)
       var value = lane(req.session.data[bulkKeys.LANE])
       var proposed = req.session.data[bulkKeys.PROPOSED] || {}
-      var target = 'team'
+      var target = (req.session.data[keys.PENDING_ASSIGN] || {}).tab === 'completed' ? 'completed' : 'team'
       // Confirmed already (Back, then Confirm again): nothing left to assign.
       if (!Object.keys(proposed).length) return backToList(req, res, value, target)
       // Someone may have taken cases since the review page was shown. If that
@@ -850,7 +937,7 @@ function createAllocation (config) {
       save(req, bag, reconciled.plan.map(function (p) { return p.id }))
       // Everything went to the admin user themselves: show them Assigned to me.
       var selfId = (req.session.data.currentUser || {}).id
-      if (reconciled.plan.length && reconciled.plan.every(function (p) { return p.memberId === selfId })) target = 'mine'
+      if (target !== 'completed' && reconciled.plan.length && reconciled.plan.every(function (p) { return p.memberId === selfId })) target = 'mine'
       clearBulk(req)
       req.session.data[keys.SUCCESS] = { type: 'distribute', count: reconciled.plan.length }
       backToList(req, res, value, target)
@@ -919,6 +1006,9 @@ function createAllocation (config) {
     clearBulk: clearBulk,
     listLocals: listLocals,
     detailLocals: detailLocals,
+    holds: holds,
+    release: release,
+    refuse: refuse,
     ownersByFamily: ownersByFamily,
     assignFamilies: assignFamilies,
     assignOne: assignOne,

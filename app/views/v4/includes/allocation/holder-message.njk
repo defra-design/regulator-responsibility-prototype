@@ -1,0 +1,34 @@
+{# ============================================================
+   Who can action this case
+
+   Anyone can open a case, but only the person it is assigned to can action
+   it (brief 2026-12-02-action-only-assigned-cases, user 2 Dec 2026). Anyone
+   else sees a message in place of the decision buttons, and a decision the
+   routes refused (a stale page, a typed address) is explained once at the
+   top of the page. The wording is a placeholder until the content designer
+   gives it (brief section 4).
+
+   Import with context:
+     {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+
+   holder: { canDecide, allocatedToName, decisionRefused }, from the
+   allocation layer's detailLocals.
+   ============================================================ #}
+
+{% macro refusedBanner(holder) %}
+  {% if holder and holder.decisionRefused %}
+    {{ govukNotificationBanner({ text: "[Notification banner text]" }) }}
+  {% endif %}
+{% endmacro %}
+
+{% macro inset(holder) %}
+  {% if holder and not holder.canDecide %}
+    {% if holder.allocatedToName %}
+      {# Assigned to someone else. #}
+      {{ govukInsetText({ text: "[Inset text]" }) }}
+    {% else %}
+      {# Unassigned. #}
+      {{ govukInsetText({ text: "[Inset text]" }) }}
+    {% endif %}
+  {% endif %}
+{% endmacro %}

@@ -19,7 +19,10 @@
      team        active work a basic user holds: select, Status, Assigned
                  to, Unassign
      mine        the admin user's "Assigned to me": select, Status, Unassign
-     completed   decided work, with whoever decided it: Status, Actioned by
+     completed   decided work, with whoever decided it: select, Status,
+                 Actioned by, Assign and Assign to me. A decided case is
+                 held by no one, so whoever cancels it takes it from here
+                 (user, 2 Dec 2026)
      own         the basic user's "To action" or "Completed": Status only
    ============================================================ #}
 
@@ -34,7 +37,7 @@
    "applications"). #}
 {% macro buttons(kind, tabId, actionBase, captionText, noun) %}
   {% set _hidden = '<span class="govuk-visually-hidden"> selected ' + ((noun or 'submissions') + ' assigned to you' if kind == 'mine' else (captionText | lower)) + '</span>' %}
-  {% if kind == 'unassigned' %}
+  {% if kind == 'unassigned' or kind == 'completed' %}
     <div class="govuk-button-group govuk-!-margin-bottom-4">
       {{ govukButton({ html: "Assign" + _hidden, name: "tab", value: tabId }) }}
       {{ govukButton({ html: "Assign" + _hidden + " to me", name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/assign-to-me" } }) }}
@@ -51,22 +54,22 @@
    above the heading links to the select-all. Reads allocError, allocWf and
    activeTab from the page. #}
 {% macro errorOpen(kind, tabId) %}
-  {% if allocError and tabId == activeTab and kind in ['unassigned', 'team', 'mine'] %}
+  {% if allocError and tabId == activeTab and kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <div class="govuk-form-group govuk-form-group--error">
       <p class="govuk-error-message" id="{{ tabId }}-selection-error">
         <span class="govuk-visually-hidden">Error:</span> {{ assignErrorText(allocError, allocWf.copy) }}
       </p>
   {% endif %}
 {% endmacro %}
-{% macro errorClose(kind, tabId) %}{% if allocError and tabId == activeTab and kind in ['unassigned', 'team', 'mine'] %}</div>{% endif %}{% endmacro %}
+{% macro errorClose(kind, tabId) %}{% if allocError and tabId == activeTab and kind in ['unassigned', 'team', 'mine', 'completed'] %}</div>{% endif %}{% endmacro %}
 
 {# Opens and closes the wrapper the select-all script looks inside. #}
-{% macro open(kind) %}{% if kind in ['unassigned', 'team', 'mine'] %}<div class="v4-multi-select">{% endif %}{% endmacro %}
-{% macro close(kind) %}{% if kind in ['unassigned', 'team', 'mine'] %}</div>{% endif %}{% endmacro %}
+{% macro open(kind) %}{% if kind in ['unassigned', 'team', 'mine', 'completed'] %}<div class="v4-multi-select">{% endif %}{% endmacro %}
+{% macro close(kind) %}{% if kind in ['unassigned', 'team', 'mine', 'completed'] %}</div>{% endif %}{% endmacro %}
 
 {# Leading header cells. #}
 {% macro headLead(kind, tabId) %}
-  {% if kind in ['unassigned', 'team', 'mine'] %}
+  {% if kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <th class="govuk-table__header" scope="col" id="select-{{ tabId }}-select-all" style="width: 40px;">
       <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
         <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tabId }}">
@@ -108,7 +111,7 @@
 
 {# Leading row cells. #}
 {% macro rowLead(kind, tabId, id, label) %}
-  {% if kind in ['unassigned', 'team', 'mine'] %}
+  {% if kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <td class="govuk-table__cell">
       <div class="govuk-checkboxes__item govuk-checkboxes--small">
         <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ id }}-{{ tabId }}" value="{{ id }}">

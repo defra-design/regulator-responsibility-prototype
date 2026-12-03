@@ -2308,6 +2308,16 @@ function registerCdpMigrationRoutes (router) {
     return regAllocation.isActive(withStatusOverrides([match.record], req)[0])
   }
 
+  // Only the person a submission is assigned to can action it (user, 2 Dec
+  // 2026). Checked on every decision page and post, so a stale page or a
+  // typed address cannot decide it; the details page says why.
+  function regMayDecide (req, res, match) {
+    if (regAllocation.holds(req, match.record.refNumber)) return true
+    regAllocation.refuse(req, match.record.refNumber)
+    res.redirect(detailsUrlFor(match.record.refNumber))
+    return false
+  }
+
   function renderDecision (res, page, match, errors, extra) {
     res.render(VIEW + '/registration/' + page, Object.assign({
       submission: match.record,
@@ -2323,6 +2333,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     renderDecision(res, 'grant-registration', match)
   })
 
@@ -2330,6 +2341,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     var choice = req.body['confirm-grant']
 
     if (choice !== 'yes' && choice !== 'no') {
@@ -2342,6 +2354,8 @@ function registerCdpMigrationRoutes (router) {
     if (choice === 'no') return res.redirect(detailsUrlFor(match.record.refNumber))
 
     applyStatusOverride(req, match.record.refNumber, 'Granted', null)
+    // A final decision: the submission is held by no one from now on.
+    regAllocation.release(req, match.record.refNumber)
     req.session.data[REG_SESSION.GRANT_SUCCESS] = match.record.refNumber
     res.redirect(detailsUrlFor(match.record.refNumber))
   })
@@ -2351,6 +2365,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     renderDecision(res, 'query-registration', match)
   })
 
@@ -2358,6 +2373,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     var reason = (req.body['query-reason'] || '').trim()
 
     if (!reason) {
@@ -2377,6 +2393,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     renderDecision(res, 'refuse-registration', match)
   })
 
@@ -2384,6 +2401,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!decidable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     var reason = (req.body['refuse-reason'] || '').trim()
 
     if (!reason) {
@@ -2397,6 +2415,8 @@ function registerCdpMigrationRoutes (router) {
     // Writing the reason is the confirmation, so no yes/no page follows
     // (4 Nov 2026: the same for every refuse and reject in v4).
     applyStatusOverride(req, match.record.refNumber, 'Refused', reason)
+    // A final decision: the submission is held by no one from now on.
+    regAllocation.release(req, match.record.refNumber)
     req.session.data[REG_SESSION.REFUSE_SUCCESS] = match.record.refNumber
     res.redirect(detailsUrlFor(match.record.refNumber))
   })
@@ -2416,6 +2436,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!cancellable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     renderDecision(res, 'cancel-registration', match, null, { listUrl: REG_LIST_URL })
   })
 
@@ -2423,6 +2444,7 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.body.ref)
     if (!match) return res.redirect(REG_LIST_URL)
     if (!cancellable(req, match)) return res.redirect(detailsUrlFor(match.record.refNumber))
+    if (!regMayDecide(req, res, match)) return
     var reason = (req.body['cancel-reason'] || '').trim()
 
     if (!reason) {
@@ -2434,6 +2456,8 @@ function registerCdpMigrationRoutes (router) {
     }
 
     applyStatusOverride(req, match.record.refNumber, 'Cancelled', reason)
+    // A final decision: the submission is held by no one from now on.
+    regAllocation.release(req, match.record.refNumber)
     req.session.data[REG_SESSION.CANCEL_SUCCESS] = match.record.refNumber
     res.redirect(detailsUrlFor(match.record.refNumber))
   })
@@ -2502,11 +2526,21 @@ function registerCdpMigrationRoutes (router) {
   // the repo has to the live page. Accept posts straight from the details page
   // with no confirmation, as in v1 and on the live service's two buttons.
   // A delegated person waits for the approved person on the same request.
-  // The page and the routes share one rule for who may decide
-  // (allocation canDecide): anyone who can open the request.
+  // The page and the routes share one rule for who may decide: only the
+  // person the request is assigned to (user, 2 Dec 2026). A refusal is
+  // explained on the details page.
   function cannotDecide (personId, req) {
     var request = findRequest(personId, req)
-    return !request || !apAllocation.detailLocals(req, request.id).canDecide
+    if (!request) return true
+    if (apAllocation.holds(req, request.id)) return false
+    apAllocation.refuse(req, request.id)
+    return true
+  }
+
+  // Once no one on the request is pending, it is decided: held by no one.
+  function releaseIfDecided (personId, req) {
+    var request = findRequest(personId, req)
+    if (request && !apAllocation.isActive(request)) apAllocation.release(req, request.id)
   }
 
   function heldBack (personId, req) {
@@ -2574,6 +2608,7 @@ function registerCdpMigrationRoutes (router) {
     if (choice === 'no') return res.redirect(apDetailsUrlFor(personId))
 
     applyApplicationOverride(req, personId, 'Accepted')
+    releaseIfDecided(personId, req)
     req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))
   })
@@ -2604,6 +2639,7 @@ function registerCdpMigrationRoutes (router) {
 
     var reason = String(req.body['rejection-reason'] || '').trim()
     applyApplicationOverride(req, personId, 'Rejected', reason)
+    releaseIfDecided(personId, req)
     req.session.data[AP_SESSION.REJECT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))
   })
@@ -2625,6 +2661,8 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/approved-persons/transfer-organisation', function (req, res) {
     var request = findRequest(req.query.id, req)
     if (!request) return res.redirect(AP_LIST_URL)
+    // Gated like a decision (user, 2 Dec 2026).
+    if (cannotDecide(req.query.id, req)) return res.redirect(apDetailsUrlFor(req.query.id))
     renderTransfer(res, req.query.id, request)
   })
 
@@ -2634,6 +2672,7 @@ function registerCdpMigrationRoutes (router) {
     var personId = req.body.id
     var request = findRequest(personId, req)
     if (!request) return res.redirect(AP_LIST_URL)
+    if (cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
     var regulator = TRANSFER_REGULATORS.filter(function (r) {
       return r.value === req.body['transfer-regulator']
@@ -2831,6 +2870,15 @@ function registerCdpMigrationRoutes (router) {
     return pdAllocation.isActive(pdRowFor(req, row))
   }
 
+  // Only the person a submission is assigned to can action it (user, 2 Dec
+  // 2026), as on registration: a refusal goes back to the details page.
+  function pdMayDecide (req, res, row) {
+    if (pdAllocation.holds(req, row.refNumber)) return true
+    pdAllocation.refuse(req, row.refNumber)
+    res.redirect(pdDetailsUrlFor(row.refNumber))
+    return false
+  }
+
   var PACKAGING_ACTIVITY_LABELS = {
     submitted: 'Packaging data submitted',
     accepted: 'Accepted packaging data',
@@ -2924,6 +2972,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
     if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
+    if (!pdMayDecide(req, res, row)) return
     res.render(VIEW + '/packaging-data/query-submission', {
       submission: row, ref: row.refNumber, detailsBase: PD_DETAILS_BASE, version: version
     })
@@ -2933,6 +2982,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
     if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
+    if (!pdMayDecide(req, res, row)) return
     var reason = String(req.body['query-reason'] || '').trim()
     if (!reason) {
       var errText = 'Enter the reason for querying this submission'
@@ -2953,6 +3003,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
     if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
+    if (!pdMayDecide(req, res, row)) return
 
     res.render(VIEW + '/packaging-data/accept-submission', {
       submission: row,
@@ -2966,6 +3017,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
     if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
+    if (!pdMayDecide(req, res, row)) return
 
     // The live service errors on an empty form. Choosing "No" is an answer,
     // not an error, and returns to the submission the decision started from.
@@ -2995,6 +3047,8 @@ function registerCdpMigrationRoutes (router) {
     if (choice !== 'yes') return res.redirect(pdDetailsUrlFor(row.refNumber))
 
     applyPackagingOverride(req, row.refNumber, 'Accepted')
+    // A final decision: the submission is held by no one from now on.
+    pdAllocation.release(req, row.refNumber)
     req.session.data[PD_SESSION.ACCEPT_SUCCESS] = row.refNumber
     // The live service returns to the list, not the submission, and shows the
     // decision in a banner there.
@@ -3005,6 +3059,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.query.ref)
     if (!row) return res.redirect(PD_LIST_URL)
     if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
+    if (!pdMayDecide(req, res, row)) return
 
     res.render(VIEW + '/packaging-data/reject-submission', {
       submission: row,
@@ -3018,6 +3073,7 @@ function registerCdpMigrationRoutes (router) {
     var row = findPackagingByRef(req.body.ref)
     if (!row) return res.redirect(PD_LIST_URL)
     if (!pdDecidable(req, row)) return res.redirect(pdDetailsUrlFor(row.refNumber))
+    if (!pdMayDecide(req, res, row)) return
 
     var reason = String(req.body['rejection-reason'] || '').trim()
     var resubmission = req.body['require-resubmission']
@@ -3053,6 +3109,8 @@ function registerCdpMigrationRoutes (router) {
     }
 
     applyPackagingOverride(req, row.refNumber, 'Rejected', reason, resubmission)
+    // A final decision: the submission is held by no one from now on.
+    pdAllocation.release(req, row.refNumber)
     req.session.data[PD_SESSION.REJECT_SUCCESS] = row.refNumber
     res.redirect(pdListUrlFor(req, Object.assign({}, row, { packagingStatus: 'Rejected' })))
   })
@@ -3137,14 +3195,18 @@ function registerCdpMigrationRoutes (router) {
     // (allocation) and whether it waits on the request's approved person.
     var requests = loadRequests(req).filter(function (r) { return r.submissionId === organisation.orgId })
     var applicationsById = {}
+    var decisionRefused = false
     requests.forEach(function (request) {
-      var canDecide = apAllocation.detailLocals(req, request.id).canDecide
+      var holder = apAllocation.detailLocals(req, request.id)
+      if (holder.decisionRefused) decisionRefused = true
+      var canDecide = holder.canDecide
       var approvedPending = request.people.some(function (p) {
         return p.type === 'Approved person' && p.status === 'Pending'
       })
       request.people.forEach(function (p) {
         applicationsById[p.id] = Object.assign({}, p, {
           canDecide: canDecide,
+          holder: holder,
           heldBack: p.type === 'Delegated person' && p.status === 'Pending' && approvedPending
         })
       })
@@ -3168,7 +3230,9 @@ function registerCdpMigrationRoutes (router) {
       moView('organisation-details', AP_LIST_URL, {
         organisation: withLiveType(organisation),
         registeredNation: (record && record.registeredNation) || null,
-        transferId: requests.length ? requests[0].id : null,
+        // Transfer is gated like a decision (user, 2 Dec 2026).
+        decisionRefused: decisionRefused,
+        transferId: requests.length && apAllocation.holds(req, requests[0].id) ? requests[0].id : null,
         addressLines: addressLinesFor(organisation.registeredAddress),
         people: people,
         nomination: nomination,

@@ -884,11 +884,11 @@
   {
    "id": "VAL-S-044",
    "journey": "Deciding a case",
-   "situation": "Admin user decides a case a basic user holds",
+   "situation": "Admin user opens a case a basic user holds",
    "preconditions": "Admin user",
-   "steps": "Open a case in Assigned to team and grant it",
-   "expected": "Allowed. The case moves to Completed with \"Rachel Adams\".",
-   "source": "app/lib/v4/allocation-layer.js:453 canDecide true (team decision 22 Oct 2026)",
+   "steps": "Open a case in Assigned to team; then type its grant link",
+   "expected": "Read only: no decision buttons, and a message says who holds it. A typed action link saves nothing and returns to the case with a message.",
+   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
    "lenses": [
@@ -896,17 +896,17 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
-   "observed": "Granting James Cooper's case moved it to Completed under \"Rachel Adams\".",
+   "observed": "R26EP3233343536 (Assigned to team): no Grant registration, message shown. A refuse sent from a stale page saved nothing; the case stayed Queried. Walked 2 Dec 2026.",
    "gap": null
   },
   {
    "id": "VAL-S-045",
    "journey": "Deciding a case",
-   "situation": "Basic user opens and decides a case someone else holds",
+   "situation": "Basic user opens a case someone else holds",
    "preconditions": "Basic user, case held by Priya Patel",
-   "steps": "Open it by its address and accept it",
-   "expected": "Allowed and recorded against the basic user; it shows in their Completed.",
-   "source": "app/lib/v4/allocation-layer.js:453 canDecide true; VERSION.md \"Who you are\" (team decision, 21 Oct 2026)",
+   "steps": "Open it by its address",
+   "expected": "Read only: no decision buttons, and a message says who holds it, or that it is unassigned.",
+   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/packaging-data/index?persona=basic-user",
    "lenses": [
@@ -914,7 +914,7 @@
    ],
    "result": "pass",
    "checkedUrl": "/v4/packaging-data/index?persona=basic-user",
-   "observed": "Sarah opened Crediton Dairy Limited (held by Priya Patel), the Accept button was there, and accepting it put it in her Completed (32 to 33).",
+   "observed": "Sarah Sheridan opened R26EP4033701777, which is not hers: no Grant registration, message shown. Walked 2 Dec 2026.",
    "gap": null
   },
   {

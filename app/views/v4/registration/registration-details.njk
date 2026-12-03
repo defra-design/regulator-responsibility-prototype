@@ -12,8 +12,9 @@
    Field list checked against the live service's registration
    submission details page (screenshot, 16 September 2026).
 
-   Who may decide (allocation.canDecide): anyone who can open the case,
-   a basic user included on a case someone else holds.
+   Who may decide (allocation.canDecide): only the person the case is
+   assigned to (user, 2 Dec 2026). Anyone else sees a message instead
+   (v4/includes/allocation/holder-message.njk).
 
    Inputs (from the route):
      submission    registration record, displayStatus + formatted fees applied
@@ -132,6 +133,13 @@
         </div>
       </div>
     {% endif %}
+
+    {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ holderMessage.refusedBanner(allocation) }}
+      </div>
+    </div>
 
     {{ wrcHeading({ text: submission.orgName, caption: "Manage registration submissions" }) }}
 
@@ -326,6 +334,13 @@
     {# Grant, Refuse and Query only while the submission is Pending or Queried
        (decidable); a decision is final. A granted original can then only be
        cancelled, and not while a re-submission is open (cancellable). #}
+    {% if not allocation.canDecide %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ holderMessage.inset(allocation) }}
+        </div>
+      </div>
+    {% endif %}
     {% if allocation.canDecide %}
     <div class="govuk-button-group">
       {# A re-submission is accepted or rejected; only an original is granted

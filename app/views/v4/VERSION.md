@@ -91,7 +91,7 @@ it, the last choice stands, and the admin user is the default.
 | Persona | Person | What they see |
 |---------|--------|---------------|
 | Admin user | Rachel Adams | Every case. The allocation panel, Team workload, "Assigned to me" and option 2's status tabs, with assign controls |
-| Basic user | Sarah Sheridan | Only their own cases, as "To action" and "Completed". A case opened by its address is not blocked, even if it is not theirs: every decision is logged against who made it (team decision, 21 Oct 2026) |
+| Basic user | Sarah Sheridan | Only their own cases, as "To action" and "Completed". A case opened by its address still opens, but only the person it is assigned to can action it (user, 2 Dec 2026; replaces the 21 Oct 2026 decision) |
 
 They are the same two people v3's registration, packaging data and enrolment
 allocation explorations use, from the compliance-schemes team in
@@ -120,7 +120,7 @@ registered address's postcode. Detail pages still open by address.
 
 | Section | Admin user list | Basic user list | Detail page |
 |---------|-----------------|-----------------|-------------|
-| Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled; Accepted and Rejected re-submissions) | To action (Pending, Queried), Completed | Anyone who can open the case decides (`canDecide`). Grant, Query, Refuse only while Pending or Queried; Cancel only a Granted original with no open re-submission |
+| Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled; Accepted and Rejected re-submissions) | To action (Pending, Queried), Completed | Only the person it is assigned to decides (`canDecide`); anyone else sees a message (`includes/allocation/holder-message.njk`). Grant, Query, Refuse only while Pending or Queried; Cancel only a Granted original with no open re-submission |
 | Packaging data | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Accepted, Rejected; a Queried row a re-submission has answered) | To action (Pending, Queried), Completed | Accept, Query, Reject only while Pending or an unanswered Query |
 | Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject |
 
@@ -145,8 +145,11 @@ The whole-lane Download report (CSV) is the admin user's only, except on
 certificates, where the basic user has it too. On every section (certificates
 2 Nov 2026, the others 3 Nov 2026) the admin user's tabs follow who holds the
 work: Unassigned offers Assign and Assign to me, Assigned to team and
-Assigned to me offer Unassign only, and Completed is read-only, with whoever
-decided each row in Actioned by (Assigned to on the other tabs). A basic user's Completed holds only what
+Assigned to me offer Unassign only, and Completed lists every decided case,
+with whoever decided each row in Actioned by (Assigned to on the other tabs).
+A decided case is held by no one, so Completed offers Assign and Assign to me:
+whoever cancels a case takes it there first (user, 2 Dec 2026, brief
+`briefs/2026-12-02-action-only-assigned-cases.md`). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and

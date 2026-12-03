@@ -122,6 +122,11 @@ async function sharedEverywhere () {
   // v4 (Option 2.1): a packaging accept shows in v3 caseworking.
   const ref = live.filter(r => r.packagingStatus === 'Pending' && r.typeLabel === 'Large producer').map(r => r.refNumber)[2]
   await go('GET', '/v4/packaging-data/index')
+  // Only the person a case is assigned to can action it (brief
+  // 2026-12-02-action-only-assigned-cases), so the admin user takes it first,
+  // unassigning whoever the seed gave it to.
+  await go('POST', '/v4/packaging-data/unassign', { 'selected-orgs': ref, tab: 'team' })
+  await go('POST', '/v4/packaging-data/assign-to-me', { 'selected-orgs': ref, tab: 'unassigned' })
   await go('POST', '/v4/packaging-data/accept-submission', { ref: ref, 'confirm-accept': 'yes' })
   let r = await go('GET', '/v3/caseworking/manage-packaging-data/allocation/admin-user/submission-details?ref=' + ref)
   expect('v4: v3 caseworking shows a packaging accept made in v4', tagged(r.html, 'Accepted'))

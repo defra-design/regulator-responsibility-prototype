@@ -7,6 +7,8 @@
      version         current version slug (for URLs)
      docTypeLower    'certificate' or 'statement'
      isMonitoring    true for not-submitted/late certs (no actions)
+     holder          optional, the allocation layer's detailLocals: only its
+                     holder sees the buttons
      journeyBase     optional persona root on the allocation journeys —
                      the buttons go to that journey's accept and cancel pages
      secondaryClass  optional override for the Cancel button class —
@@ -20,7 +22,13 @@
 {% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
 {# Main by default; the allocation journeys set journeyBase to the persona root. #}
 {% set _base = journeyBase or "/v3/certificates-of-compliance/main" %}
-{% if not isMonitoring and cert.reviewStatus != 'Cancelled' %}
+{# Only the person the certificate is assigned to can accept or cancel it
+   (holder.canDecide, user 2 Dec 2026). Anyone else sees a message. Pages
+   without allocation pass no holder and keep their buttons. #}
+{% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+{% if holder and not holder.canDecide %}
+  {{ holderMessage.inset(holder) }}
+{% elif not isMonitoring and cert.reviewStatus != 'Cancelled' %}
   {% if cert.reviewStatus == 'Pending' %}
     <div class="govuk-button-group">
       {{ govukButton({

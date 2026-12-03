@@ -1,6 +1,6 @@
 ---
 title: View any case, action only your own
-status: draft
+status: building
 started: 2026-12-02
 area: v4, every workflow (registration, packaging data, approved people, CSoC)
 ---
@@ -137,8 +137,8 @@ Principle (user, 2 Dec 2026): "give clear messaging during these scenarios if un
 | Approved people organisation page | Message when the request is held by someone else and the delegated person is held back | [Inset text] | Placeholder; which message shows is deferred (question 6) |
 | Registration and packaging data detail pages | Holder row key, if the inset reuses existing words | Assigned to | Existing: `app/views/v4/includes/detail-status-block.njk:114` |
 | Same | Holder value when nobody holds it | Unassigned | Existing: `app/views/v4/includes/detail-status-block.njk:111` |
-| Admin user's Completed tab, every v4 list | Assign button | [Button label] | Placeholder. On `/v4/registration` the Unassigned tab's button reads "Assign selected unassigned submissions" (built from the tab's caption, `v4/includes/allocation/submissions-tabs.njk:93`) |
-| Same | Assign to me button | [Button label] | Placeholder. On the same page the Unassigned tab's reads "Assign selected unassigned submissions to me" |
+| Admin user's Completed tab, every v4 list | Assign button | No new wording: the existing button, built from the tab's caption, reads "Assign selected completed submissions" | Existing: `v4/includes/allocation/submissions-tabs.njk:93` |
+| Same | Assign to me button | No new wording: the existing button reads "Assign selected completed submissions to me" | Existing: same macro |
 
 **Wording to remove**
 

@@ -126,8 +126,10 @@ function adminTabs (noun) {
     // Every row here is held, so it goes back to the pot before anyone else
     // can take it: Unassign is the only action.
     { id: 'team', kind: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'date', sortDir: 'ascending', summaryText: n + '{n_s} assigned to the team', captionText: N + 's assigned to the team', buttonObject: n + 's assigned to the team', emptyText: 'No ' + n + 's assigned to the team.', downloadable: true, unassignOnly: true },
-    // Decided work, tagged with its status, with whoever decided it.
-    { id: 'completed', kind: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed ' + n + '{n_s}', captionText: 'Completed ' + n + 's', emptyText: 'No completed ' + n + 's.', readOnly: true, downloadable: true }
+    // Decided work, tagged with its status, with whoever decided it. Held by
+    // no one once decided, so Assign and Assign to me take a case to cancel
+    // it (user, 2 Dec 2026).
+    { id: 'completed', kind: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed ' + n + '{n_s}', captionText: 'Completed ' + n + 's', emptyText: 'No completed ' + n + 's.', noUnassign: true, downloadable: true }
   ]
 }
 
