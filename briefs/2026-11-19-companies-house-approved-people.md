@@ -1,6 +1,6 @@
 ---
 title: Companies House and approved people
-status: draft
+status: done
 started: 2026-11-19
 area: v4 approved people
 ---
@@ -9,6 +9,8 @@ area: v4 approved people
 <!-- For a small change, write "Not needed" and the reason in any section that does not apply. -->
 
 # Companies House and approved people
+
+Superseded by `briefs/2026-12-03-approved-people-companies-house-verification.md` (user, 3 Dec 2026). Closed without a build.
 
 ## 1. Context and goal
 

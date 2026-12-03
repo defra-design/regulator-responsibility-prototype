@@ -122,7 +122,7 @@ registered address's postcode. Detail pages still open by address.
 |---------|-----------------|-----------------|-------------|
 | Registration | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Granted, Refused, Cancelled; Accepted and Rejected re-submissions) | To action (Pending, Queried), Completed | Only the person it is assigned to decides (`canDecide`); anyone else sees a message (`includes/allocation/holder-message.njk`). Grant, Query, Refuse only while Pending or Queried; Cancel only a Granted original with no open re-submission |
 | Packaging data | Unassigned, Assigned to me, Assigned to team (Pending, Queried), Completed (Accepted, Rejected; a Queried row a re-submission has answered) | To action (Pending, Queried), Completed | Accept, Query, Reject only while Pending or an unanswered Query |
-| Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected) | To action (Pending), Completed | Accept, Reject |
+| Approved and delegated people | Unassigned, Assigned to me, Assigned to team (Pending), Completed (Accepted, Rejected, and auto-approved) | To action (Pending), Completed (own decisions and every auto-approved application) | Accept, Reject (a reason is required); Remove, with a reason for an auto-approved person |
 
 A details page's back link returns to the lane and the tab the row now sits in for the signed-in user (`tabFor` in `app/lib/v4/allocation-layer.js`).
 
@@ -218,9 +218,9 @@ Everything else on each page is option 2's: the standing Power BI paragraph,
 the search, the sub-navigation lanes, the columns and the sort.
 
 Not carried across from the allocation explorations: the activity timeline
-and case notes on the registration, packaging data, approved people and
-organisation details pages, and the Compare data button. Certificate details
-do show the activity timeline.
+and case notes on the registration and packaging data pages, and the Compare
+data button. Certificate details show the activity timeline, and since 3 Dec
+2026 so does the organisation page for approved people ("Application history").
 
 ## Certificates and statements of compliance
 
@@ -266,6 +266,26 @@ one nominated (`manage-organisation/nominate`) when nobody holds the role.
 `approved-persons/application-details` now redirects there. The old
 `manage-organisation/index` search still works for the regulator index design
 options that use it.
+
+Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification`):
+
+- **One row per application**, not per request. An organisation's approved
+  person and delegated person are two rows, allocated and decided apart. A
+  delegated person still waits while the organisation's approved person is
+  pending (`apHeldBack`, across rows).
+- **Companies House check.** `app/data/v4-companies-house-checks.json` lists
+  the new approved person applications and their check, made once at
+  submission: verified (auto-approved: Accepted, no person as the decider,
+  shown in Completed), no match, not on Companies House (with the kind of
+  organisation), or entered by hand. Any other approved person application is
+  a change; changes and delegated people always need review. Kept apart from
+  `submissions.json`, so v3 is untouched.
+- **Rejecting** needs one of the EA tracker's 8 fixed reasons or Other.
+  Accepting or rejecting records that the applicant was notified. Rejecting or
+  removing the approved person makes the organisation's delegated people basic
+  users. Removing an auto-approved person asks why.
+- Labels the content designer has not written yet show as placeholders
+  (`[Tag 1]`, `[Column 1]`, `[Body]`, `[Label]`).
 
 ## Manage your account and Manage organisation
 

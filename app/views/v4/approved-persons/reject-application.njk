@@ -1,19 +1,23 @@
 {# ============================================================
-   Reject an approved or delegated person's application — option 2.
-   Ported from v1's reject-person-details.njk, with the v1 journey's
-   base swapped for option 2's own details page. Content carried
-   across verbatim. No validation, as in v1.
+   Reject an approved or delegated person's application.
+   A reason is required: one of the EA Enrolment Tracker's 8 fixed reasons,
+   or Other with the regulator's own words (brief
+   2026-12-03-approved-people-companies-house-verification). The question
+   and hint are carried from the page's earlier single text box.
 
    Inputs:
      person        — the person applying
      organisation  — the record they sit on
+     reasons       — [{ value, text }], the fixed reasons
+     chosen        — the radio to keep checked after an error
+     errors, errorList — from the POST
      detailsBase   — "/v4/approved-persons"
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  Reject application - {{ organisation.orgName }} - GOV.UK
+  {% if errorList %}Error: {% endif %}Reject application - {{ organisation.orgName }} - GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -27,22 +31,43 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <form class="form" method="post" action="reject-application">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+
+      <form class="form" method="post" action="reject-application" novalidate>
         <input type="hidden" name="id" value="{{ person.id }}">
 
-        {{ govukCharacterCount({
+        {% set otherHtml %}
+          {{ govukCharacterCount({
+            name: "rejection-reason-other",
+            id: "rejection-reason-other",
+            maxlength: 200,
+            rows: 5,
+            label: { text: "[Label]" },
+            hint: { text: "We use this information in an email to " ~ person.name },
+            errorMessage: errors.other if errors and errors.other else undefined
+          }) }}
+        {% endset %}
+
+        {% set reasonItems = [] %}
+        {% for r in reasons %}
+          {% set _ = reasonItems.push({ value: r.value, text: r.text, checked: chosen == r.value }) %}
+        {% endfor %}
+        {% set _ = reasonItems.push({ value: "other", text: "[Radio 9]", checked: chosen == "other", conditional: { html: otherHtml } }) %}
+
+        {{ govukRadios({
           name: "rejection-reason",
-          id: "rejection-reason",
-          maxlength: 200,
-          rows: 5,
-          label: {
-            text: "Why are you rejecting " ~ person.name ~ "'s application?",
-            classes: "govuk-label--l",
-            isPageHeading: true
+          idPrefix: "rejection-reason",
+          fieldset: {
+            legend: {
+              text: "Why are you rejecting " ~ person.name ~ "'s application?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
           },
-          hint: {
-            text: "We use this information in an email to " ~ person.name
-          }
+          errorMessage: errors.reason if errors and errors.reason else undefined,
+          items: reasonItems
         }) }}
 
         <div class="govuk-button-group">

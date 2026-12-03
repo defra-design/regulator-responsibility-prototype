@@ -83,6 +83,12 @@
               <li class="moj-side-navigation__item"><a href="#compare">How they differ</a></li>
               <li class="moj-side-navigation__item"><a href="#recommendation">Recommendation and plan</a></li>
               <li class="moj-side-navigation__item"><a href="#questions">Open questions</a></li>
+              <li class="moj-side-navigation__item"><a href="#ch-check">Companies House check and the split list</a></li>
+              <li class="moj-side-navigation__item"><a href="#ch-option-1">Option 1 — lanes, auto-approved tab</a></li>
+              <li class="moj-side-navigation__item"><a href="#ch-option-2">Option 2 — one list, more columns</a></li>
+              <li class="moj-side-navigation__item"><a href="#ch-option-3">Option 3 — lanes, auto-approved lane</a></li>
+              <li class="moj-side-navigation__item"><a href="#ch-compare">How options 1 to 3 differ</a></li>
+              <li class="moj-side-navigation__item"><a href="#ch-recommendation">Recommendation (options 1 to 3)</a></li>
             </ol>
           </nav>
         </div>
@@ -318,6 +324,149 @@
               <li>Does a regulator nomination create an application that goes through the same accept or reject step, or is it accepted on entry?</li>
               <li>Should delegated persons be removable too? Today only the approved person has a Remove link, as on the live service.</li>
             </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="ch-check">Companies House check and the split list (3 December 2026)</h2>
+            <p class="govuk-body">Option B above is built. This part is about the applications list on it. New scope from the user (brief <code>briefs/2026-12-03-approved-people-companies-house-verification.md</code>):</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>A new approved person application is checked against Companies House. If the company is active and the person is a director, company secretary, partner or member there, the application is auto-approved. A regulator can still remove that person.</li>
+              <li>Any other new application needs review, and says why: no match, the organisation is not on Companies House (with what kind of organisation it is), or Companies House was down and the details were entered by hand (rare: 1 example).</li>
+              <li>Changes of approved person and all delegated person applications always need review. Delegated people are listed apart from the approved person.</li>
+              <li>About 120 new applications a year against 4 or 5 changes a day: roughly 1 new to 9 changes. Most of the list is changes.</li>
+            </ul>
+            <p class="govuk-body">Evidence: the EA Enrolment Tracker already auto-assesses (director found in FAME gives "Approve", otherwise "For Review"). User needs <a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">ACC-01, ACC-04, ACC-05, ACC-11 and ACC-13</a>.</p>
+
+            <h3 class="govuk-heading-m">The same in every option</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>One row per application, not per request: an approved person and a delegated person from one organisation are two rows, each allocated and decided on its own.</li>
+              <li>The Companies House result is stored once, at submission, with its date. It is not re-checked.</li>
+              <li>The organisation page gets the application history and case notes that certificates already have (<code>includes/allocation/activity.njk</code>): submitted, check result and date, auto-approved or decided, reason, removed, who was notified.</li>
+              <li>Reject offers the EA tracker's 8 fixed reasons plus free text. Removing an auto-approved person asks for a reason and notifies the applicant.</li>
+              <li>An auto-approved row never names a person as the decider.</li>
+              <li>The admin user and the basic user can both see auto-approved applications.</li>
+            </ul>
+            <p class="govuk-body">All labels in the wireframes are placeholders.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="ch-option-1">Option 1: lanes, with an auto-approved tab</h2>
+            <p class="govuk-body">Sub-navigation lanes split the list by kind of application, as registration's list splits by producer type. Each lane keeps today's allocation tabs. The new approved people lane adds a Companies House check column and one more tab for auto-approved applications.</p>
+
+            <div class="wf" aria-label="Wireframe of option 1">
+              <p class="wf__h">[Heading]</p>
+              <div class="wf__nav"><span class="is-on">[New approved people]</span><span>[Changes]</span><span>[Delegated people]</span></div>
+              <div class="wf__nav"><span>Unassigned</span><span>Assigned to team</span><span class="is-on">Assigned to me</span><span>[Auto-approved]</span></div>
+              <div class="wf__box">Organisation · Organisation ID · Date submitted · <strong>[Companies House check]</strong> · Assigned to<br>
+                Acme Ltd · 123456 · 1 Dec 2026 · [Not verified: no match]<br>
+                Beta Partners · 234567 · 2 Dec 2026 · [Not on Companies House: partnership]<br>
+                Gamma Ltd · 345678 · 2 Dec 2026 · [Entered by hand]</div>
+              <p class="wf__muted">[Auto-approved] tab: organisation, date, date checked. Opens the organisation page, where Remove is.</p>
+            </div>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Gets right:</strong> new, change and delegated are never mixed, so the few new applications are not lost among the changes. Auto-approved sits with the new applications it came from. Reuses v4's lane pattern.</li>
+              <li><strong>Costs:</strong> three lanes to allocate across. The extra tab is not an allocation tab (nobody holds an auto-approved application), so the tab set differs in one lane.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="ch-option-2">Option 2: one list, more columns</h2>
+            <p class="govuk-body">No lanes. One table, with a type column saying new, change or delegated, and a Companies House check column. Auto-approved is one more tab after the allocation tabs.</p>
+
+            <div class="wf" aria-label="Wireframe of option 2">
+              <p class="wf__h">[Heading]</p>
+              <div class="wf__nav"><span class="is-on">Unassigned</span><span>Assigned to team</span><span>Assigned to me</span><span>[Auto-approved]</span></div>
+              <div class="wf__box">Organisation · <strong>[Type]</strong> · Date submitted · <strong>[Companies House check]</strong> · Assigned to<br>
+                Acme Ltd · [New] · 1 Dec 2026 · [Not verified: no match]<br>
+                Delta plc · [Change] · 1 Dec 2026 · [Needs review]<br>
+                Delta plc · [Delegated] · 1 Dec 2026 · [Needs review]</div>
+            </div>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Gets right:</strong> one list, fewest pages, closest to today. An organisation's approved person and delegated person sit next to each other.</li>
+              <li><strong>Costs:</strong> at 1 new to 9 changes, new applications are a few rows among many. The check column is empty or says the same thing on most rows. Sorting by type is the only way to group them.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="ch-option-3">Option 3: lanes, with auto-approved as a lane</h2>
+            <p class="govuk-body">As option 1, but auto-approved is a fourth lane: a plain list with no allocation tabs.</p>
+
+            <div class="wf" aria-label="Wireframe of option 3">
+              <p class="wf__h">[Heading]</p>
+              <div class="wf__nav"><span>[New approved people]</span><span>[Changes]</span><span>[Delegated people]</span><span class="is-on">[Auto-approved]</span></div>
+              <div class="wf__box">Organisation · Organisation ID · Date submitted · [Date checked]<br>
+                Epsilon Ltd · 456789 · 28 Nov 2026 · 28 Nov 2026<br>
+                Zeta Ltd · 567890 · 27 Nov 2026 · 27 Nov 2026</div>
+              <p class="wf__muted">The other three lanes keep the allocation tabs.</p>
+            </div>
+
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Gets right:</strong> every lane's tabs stay the same as today; auto-approved is one click from anywhere.</li>
+              <li><strong>Costs:</strong> a lane that behaves differently from the other three (no tabs, no allocation). Four lanes for a list that is mostly changes.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="ch-compare">How options 1 to 3 differ</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--s">Options 1 to 3 side by side</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header"></th>
+                    <th scope="col" class="govuk-table__header">1: lanes, auto tab</th>
+                    <th scope="col" class="govuk-table__header">2: one list</th>
+                    <th scope="col" class="govuk-table__header">3: lanes, auto lane</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">New kept apart from changes</th>
+                    <td class="govuk-table__cell">Yes</td>
+                    <td class="govuk-table__cell">No, a column</td>
+                    <td class="govuk-table__cell">Yes</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Delegated kept apart</th>
+                    <td class="govuk-table__cell">Yes</td>
+                    <td class="govuk-table__cell">No, a column</td>
+                    <td class="govuk-table__cell">Yes</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Where auto-approved sits</th>
+                    <td class="govuk-table__cell">Tab in the new lane</td>
+                    <td class="govuk-table__cell">Tab on the list</td>
+                    <td class="govuk-table__cell">Own lane</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Companies House column shown on</th>
+                    <td class="govuk-table__cell">New lane only</td>
+                    <td class="govuk-table__cell">Every row</td>
+                    <td class="govuk-table__cell">New lane only</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Lanes or tabs that behave differently</th>
+                    <td class="govuk-table__cell">1 tab</td>
+                    <td class="govuk-table__cell">1 tab</td>
+                    <td class="govuk-table__cell">1 lane</td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <th scope="row" class="govuk-table__header">Effort</th>
+                    <td class="govuk-table__cell">Medium</td>
+                    <td class="govuk-table__cell">Small to medium</td>
+                    <td class="govuk-table__cell">Medium</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="govuk-body">In all three, the bigger cost is the split to one row per application. It is the same in each.</p>
+          </section>
+
+          <section>
+            <h2 class="govuk-heading-l" id="ch-recommendation">Recommendation</h2>
+            <p class="govuk-body">Option 1 was recommended. After reviewing all three, the user chose <strong>option 2, changed</strong> (3 December 2026): no auto-approved tab. Auto-approved applications go in the Completed tab, with a label that shows they were verified at Companies House. The admin user's list gets its Completed tab back for this.</p>
           </section>
 
         </div>

@@ -100,7 +100,6 @@ var regulatorNation = require('../../lib/v4/regulator-nation')
 var submissionHistory = require('../../lib/v4/submission-history')
 var generatedSubmissions = require('../../lib/generated-submissions')
 var searchTermRules = require('../../lib/v4/search-term')
-var APPLICATION_TYPE_LABELS = applications.APPLICATION_TYPE_LABELS
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
 // the Pending / Accepted / Rejected the other two sections use.
@@ -755,9 +754,9 @@ var apAllocation = allocationLayer.createAllocation({
   workloadCaption: 'Caseload by basic user and application status',
   headlineHeading: 'Pending applications',
   noun: 'application',
-  // An application is only ever Pending until decided, so the admin user's
-  // list is open work only: no Completed tab (16 Nov 2026).
-  adminOmitTabs: ['completed'],
+  // The admin user's Completed is back (brief 2026-12-03): auto-approved
+  // applications sit there, with a tag that shows they were verified.
+  adminOmitTabs: [],
   // Every pending application is already with someone, in batches of 10.
   // One roster for every section (brief 2026-11-17-v4-people-picker).
   seedBatch: 10,
@@ -1075,7 +1074,14 @@ var AP_SESSION = {
   ACCEPT_SUCCESS: 'a21a-accept-success',
   REJECT_SUCCESS: 'a21a-reject-success',
   TRANSFERS: 'a21a-transfers',
-  TRANSFER_SUCCESS: 'a21a-transfer-success'
+  TRANSFER_SUCCESS: 'a21a-transfer-success',
+  // Brief 2026-12-03: organisations whose delegated people became basic users,
+  // history events (removed, notified) and case notes, per organisation.
+  DEMOTED_ORGS: 'a21a-demoted-orgs',
+  HISTORY: 'a21a-ap-history',
+  NOTES: 'a21a-ap-notes',
+  NOTE_ERROR: 'a21a-ap-note-error',
+  REMOVE_REASON: 'a21a-remove-reason'
 }
 
 // The regulators an application can be transferred to, from the signed-in
@@ -1088,6 +1094,21 @@ var TRANSFER_REGULATORS = [
   { value: 'sepa', label: 'Scottish Environment Protection Agency (SEPA)', name: 'Scottish Environment Protection Agency (SEPA)' },
   { value: 'nrw', label: 'Natural Resources Wales (NRW)', name: 'Natural Resources Wales (NRW)' }
 ]
+
+// The EA Enrolment Tracker's 8 rejection reasons, word for word (its
+// Reference tab), then Other with the regulator's own words (user, 3 Dec 2026).
+var REJECTION_REASONS = [
+  'The company details are incorrect.',
+  'The application has been withdrawn.',
+  'We are unable to approve the nominated Approved Person as they do not appear on Companies House as a Director or the Company Secretary.',
+  'We are unable to approve the nominated Approved Person as the name submitted does not match that of any Director or the Company Secretary listed on Companies House.',
+  'We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role.',
+  'We are unable to approve the nominated Approved Person because we have not been provided with evidence required to establish that they satisfy this role.',
+  'We are unable to approve the nominated Delegate because we have not been provided with evidence required to establish that they satisfy this role.',
+  'The application has been submitted to the incorrect National Regulator.'
+].map(function (text, i) { return { value: 'reason-' + (i + 1), text: text } })
+// Placeholders until content design gives the wording (brief section 4).
+var REJECT_ERRORS = { noReason: '[Error message]', noOther: '[Error message]' }
 
 var AP_LIST_URL = '/' + version + BASE + '/approved-persons/index'
 var AP_DETAILS_BASE = '/' + version + BASE + '/approved-persons'
@@ -1113,117 +1134,128 @@ function withApplicationOverride (person, bag) {
   })
 }
 
-// Approved person before delegated person, wherever people are listed.
-function byApplicationType (a, b) {
-  return APPLICATION_TYPE_LABELS.indexOf(a.type) - APPLICATION_TYPE_LABELS.indexOf(b.type)
-}
-
-// A request's status, from its people's. Anyone still waiting keeps the whole
-// request Pending, so a request never leaves the queue half decided.
-function requestStatus (people) {
-  var statuses = people.map(function (p) { return p.status })
-  if (statuses.indexOf('Pending') !== -1) return 'Pending'
-  if (statuses.indexOf('Rejected') !== -1) return 'Rejected'
-  return 'Accepted'
-}
-
-// One row per REQUEST, as on the live service: an organisation's enrolment
-// request, holding an approved person, a delegated person, or both.
+// One row per APPLICATION, not per request (brief
+// 2026-12-03-approved-people-companies-house-verification, "split is
+// important"): an organisation's approved person and delegated person are two
+// rows, each allocated and decided on its own. A row keeps `people` (just the
+// one person) so the code that reads a request still works.
 //
-// The data holds people, not requests, so a request is rebuilt from them: an
-// organisation's people who are still pending in the data make up its open
-// request, and the ones already decided make up an earlier one. Decisions
-// taken in this session are laid over afterwards and do not regroup anyone —
-// accepting the approved person leaves them in the same request as the
-// delegated person still waiting.
-//
-// Live records are read before cancelled ones, and a request whose people
-// have already been seen is skipped. A cancelled registration repeats the live
-// record's people under a -C reference, and two organisations are held on two
-// records each, so without this the same people would be listed twice.
-//
-// An organisation transferred to another regulator this session leaves the
-// list altogether: it is no longer the Environment Agency's to decide.
+// Live records are read before cancelled ones, and a person already seen is
+// skipped (lib/data/applications.js). An organisation transferred to another
+// regulator this session leaves the list altogether, and so do delegated
+// people changed to basic users when the approved person went (Q5).
 var AP_PENDING_LIMIT = 30
 
-function loadRequests (req) {
+// New approved person applications and their Companies House check, made once
+// at submission. Any other approved person application is a change.
+var chChecks = require('../../data/v4-companies-house-checks.json').new
+
+// Wording for the check column: placeholders until content design gives it
+// (brief section 4). Tag colours: green verified, orange needs a closer look.
+var CH_CHECK_TAGS = {
+  verified: { text: '[Tag 2]', classes: 'govuk-tag--green', sortValue: '5' },
+  'no-match': { text: '[Tag 3]', classes: 'govuk-tag--orange', sortValue: '1' },
+  'not-on-companies-house': { text: '[Tag 4]', classes: 'govuk-tag--orange', sortValue: '2' },
+  'entered-by-hand': { text: '[Tag 5]', classes: 'govuk-tag--orange', sortValue: '3' },
+  review: { text: '[Tag 6]', classes: 'govuk-tag--grey', sortValue: '4' }
+}
+var AP_DELEGATED_TYPE = '[Tag 1]'
+// History: the approved people workflow's labels, then the events this brief
+// adds, as placeholders.
+var AP_ACTIVITY_LABELS = Object.assign({}, allocationWorkflows.approvedPersons.activityLabels, {
+  checked: '[Body]',
+  autoApproved: '[Body]',
+  removed: '[Body]',
+  notified: '[Body]'
+})
+var AP_AUTO_ACTIONED_BY = '[Body]'
+
+// The check result for one application: a new approved person's from the
+// data, otherwise "needs review" (changes and delegated people, always).
+function chCheckFor (person, record) {
+  var entry = person.type === 'Approved person' ? chChecks[person.id] : null
+  var key = entry ? entry.check : 'review'
+  var tag = CH_CHECK_TAGS[key]
+  var kind = entry && entry.organisationKind
+  return {
+    key: key,
+    isNew: !!entry,
+    tagText: tag.text,
+    tagClasses: tag.classes,
+    sortValue: tag.sortValue,
+    kindText: kind ? (kind === 'other' ? '[Body]' : kind) : null,
+    // Checked once, at submission (Q3).
+    checkedOn: entry && key !== 'entered-by-hand' ? (person.applicationDate || record.date || '') : null
+  }
+}
+
+// Organisations whose approved person was rejected or removed this session:
+// their delegated people are now basic users (user, 3 Dec 2026, Q5).
+function demotedOrgIds (req) {
+  return req ? (req.session.data[AP_SESSION.DEMOTED_ORGS] || []) : []
+}
+
+// uncapped: every application, for the organisation page and the hold-back
+// rule, so an organisation's rows are never split by the list's cap.
+function loadRequests (req, uncapped) {
   var bag = req ? getApplicationOverrides(req) : {}
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
-  // Who is listed is decided once, in lib/data/applications.js. Group the
-  // applicants back onto their records, in reading order.
-  var records = []
-  var byRecord = new Map()
+  var demoted = demotedOrgIds(req)
+  var rows = []
   // Another nation's producers are never this regulator's, as a transfer.
   applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }).forEach(function (a) {
-    if (!byRecord.has(a.record)) { byRecord.set(a.record, []); records.push(a.record) }
-    byRecord.get(a.record).push(a.person)
-  })
-  var requests = []
-  var openIds = []
-
-  records.forEach(function (record) {
-    var buckets = { open: [], decided: [] }
-    byRecord.get(record).forEach(function (person) {
-      var bucket = (person.applicationStatus || 'Pending') === 'Pending' ? 'open' : 'decided'
-      buckets[bucket].push(person)
-    })
-
-    ;['open', 'decided'].forEach(function (bucket) {
-      var people = buckets[bucket].slice().sort(byApplicationType).map(function (p) {
-        return withApplicationOverride(p, bag)
-      })
-      if (!people.length) return
-
-      // The request is dated by its most recent application.
-      var latest = people.reduce(function (acc, p) {
-        var iso = toIsoDate(p.applicationDate)
-        var at = toIsoDateTime(p.applicationDate, p.applicationTime)
-        return at > acc.at ? { iso: iso, at: at, text: p.applicationDate } : acc
-      }, { iso: '', at: '', text: '' })
-      var status = requestStatus(people)
-
-      requests.push({
-        id: people[0].id,
-        organisation: record.orgName,
-        submissionId: record.orgId,
-        record: record,
-        people: people,
-        types: people.map(function (p) { return p.type }).filter(function (t, i, all) {
-          return all.indexOf(t) === i
-        }),
-        personNames: people.map(function (p) { return p.name }).join(' '),
-        // New for an organisation enrolling; Change for one already registered
-        // (a granted registration) changing its people.
-        requestType: record.registrationStatus === 'Granted' ? 'Change' : 'New',
-        // Sorting the Applications column puts multiple applications together, then
-        // single ones by type.
-        typeSortValue: (people.length > 1 ? 'multiple ' : 'single ') +
-          people.map(function (p) { return p.type }).filter(function (t, i, all) {
-            return all.indexOf(t) === i
-          }).join(', ').toLowerCase(),
-        applicationDate: latest.text || record.date || '',
-        applicationDateIso: latest.iso || toIsoDate(record.date),
-        applicationAt: latest.at || toIsoDateTime(record.date, record.time),
-        applicationStatus: status,
-        displayStatus: status,
-        displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
-        // Who decided it, for Completed: the person who did, or a seeded
-        // decider for a decision already in the data, as registration's.
-        actionedBy: people.map(function (p) { return p.actionedBy }).filter(Boolean)[0] ||
-          ((seededDecision({ refNumber: people[0].id, date: latest.text || record.date }, status) || {}).by || null)
-      })
-      if (bucket === 'open') openIds.push(people[0].id)
+    var record = a.record
+    if (a.person.type === 'Delegated person' && demoted.indexOf(record.orgId) !== -1) return
+    var person = withApplicationOverride(a.person, bag)
+    var check = chCheckFor(a.person, record)
+    var autoApproved = check.key === 'verified' && person.status === 'Accepted'
+    var status = person.status
+    rows.push({
+      id: person.id,
+      organisation: record.orgName,
+      submissionId: record.orgId,
+      record: record,
+      person: person,
+      people: [person],
+      types: [person.type],
+      personNames: person.name,
+      // New for a new approved person; Change for a change of approved person;
+      // delegated people have their own label (Q5).
+      requestType: person.type === 'Delegated person' ? AP_DELEGATED_TYPE : (check.isNew ? 'New' : 'Change'),
+      typeSortValue: person.type.toLowerCase(),
+      check: check,
+      autoApproved: autoApproved,
+      applicationDate: person.applicationDate || record.date || '',
+      applicationDateIso: toIsoDate(person.applicationDate || record.date),
+      applicationAt: toIsoDateTime(person.applicationDate || record.date, person.applicationTime || record.time),
+      applicationStatus: status,
+      displayStatus: status,
+      displayStatusClass: REVIEW_TAG_CLASSES[status] || '',
+      // Who decided it, for Completed. Never a person for an auto-approval
+      // (a decision the system made, S19).
+      actionedBy: autoApproved ? AP_AUTO_ACTIONED_BY : (person.actionedBy ||
+        ((seededDecision({ refNumber: person.id, date: person.applicationDate || record.date }, status) || {}).by || null))
     })
   })
-  // The enrolment team is small: only the newest open requests are kept, so
-  // the pending list is a size four people can carry. Decided on the data's
-  // own status, so accepting one does not pull another in.
-  var keep = requests.filter(function (r) { return openIds.indexOf(r.id) !== -1 })
+  // The enrolment team is small: only the newest 30 open rows are kept, so the
+  // pending list is a size four people can carry. Decided on the data's own
+  // status, so accepting one does not pull another in. Counts rows (Q4).
+  var keep = rows.filter(function (r) { return (r.person.applicationStatus || 'Pending') === 'Pending' })
     .sort(function (a, b) { return a.applicationDateIso < b.applicationDateIso ? 1 : -1 })
     .slice(0, AP_PENDING_LIMIT)
     .map(function (r) { return r.id })
-  return requests.filter(function (r) {
-    return openIds.indexOf(r.id) === -1 || keep.indexOf(r.id) !== -1
+  if (uncapped) return rows
+  return rows.filter(function (r) {
+    return (r.person.applicationStatus || 'Pending') !== 'Pending' || keep.indexOf(r.id) !== -1
+  })
+}
+
+// A delegated person waits while the organisation's approved person is still
+// pending — looked for across the organisation's rows, now that they are
+// separate (S2).
+function apHeldBack (row, rows) {
+  return !!row && row.person.type === 'Delegated person' && row.person.status === 'Pending' && rows.some(function (r) {
+    return r.submissionId === row.submissionId && r.person.type === 'Approved person' && r.person.status === 'Pending'
   })
 }
 
@@ -1489,9 +1521,15 @@ function peopleFor (orgId, req) {
   var removed = removedPersonIds(req)
   var grouped = {}
 
+  // Delegated people whose approved person was rejected or removed this
+  // session are basic users now (Q5).
+  var demoted = demotedOrgIds(req).indexOf(orgId) !== -1
+  function typeOf (person) {
+    return demoted && person.type === ORG_PERSON_TYPES.delegated ? ORG_PERSON_TYPES.basic : person.type
+  }
   Object.keys(ORG_PERSON_TYPES).forEach(function (key) {
     grouped[key] = ((record && record.persons) || []).filter(function (person) {
-      return person.type === ORG_PERSON_TYPES[key] && removed.indexOf(person.id) === -1
+      return typeOf(person) === ORG_PERSON_TYPES[key] && removed.indexOf(person.id) === -1
     })
   })
   return grouped
@@ -1575,6 +1613,18 @@ function completeRemoval (req) {
   var personId = req.session.data[ORG_SESSION.SELECTED_PERSON_ID]
   var removed = removedPersonIds(req)
 
+  // On record in the organisation's history. An auto-approved person's
+  // removal carries the reason asked for and notifies them (Q7). Delegated
+  // people become basic users, as the confirm page says (Q5).
+  if (personId && removed.indexOf(personId) === -1) {
+    var reason = req.session.data[AP_SESSION.REMOVE_REASON] || null
+    var name = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] || ''
+    recordApEvent(req, orgId, { event: 'removed', detail: name, reason: reason })
+    if (reason) recordApEvent(req, orgId, { event: 'notified', detail: name })
+    demoteDelegates(req, orgId)
+  }
+  delete req.session.data[AP_SESSION.REMOVE_REASON]
+
   if (personId && removed.indexOf(personId) === -1) removed.push(personId)
   req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] = removed
   req.session.data[ORG_SESSION.REMOVED] = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] || 'Removed'
@@ -1582,6 +1632,59 @@ function completeRemoval (req) {
   recordNomination(req, orgId)
   clearAnswers(req)
   return orgUrlFor(orgId)
+}
+
+// One event in an organisation's application history, stamped now.
+function recordApEvent (req, orgId, event) {
+  var bag = req.session.data[AP_SESSION.HISTORY] || {}
+  var user = req.session.data.currentUser || {}
+  var now = new Date()
+  ;(bag[orgId] = bag[orgId] || []).push(Object.assign({
+    kind: 'system',
+    by: user.name || user.roleLabel || 'Current user',
+    dateText: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+    timeText: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+    sortKey: now.toISOString()
+  }, event))
+  req.session.data[AP_SESSION.HISTORY] = bag
+}
+
+function demoteDelegates (req, orgId) {
+  var orgs = demotedOrgIds(req)
+  if (orgs.indexOf(orgId) === -1) orgs.push(orgId)
+  req.session.data[AP_SESSION.DEMOTED_ORGS] = orgs
+}
+
+// An organisation's application history, newest first: each application's
+// submission, Companies House check and decision (from the data, then this
+// session), removals, notifications and case notes (S23).
+function apHistoryFor (req, orgId) {
+  var bag = getApplicationOverrides(req)
+  var items = []
+  function sortKey (date, time) { return toIsoDateTime(date, time) || '' }
+  applications.getApplicants(function (o) { return String(o) !== String(orgId) }).forEach(function (a) {
+    var p = a.person
+    var date = p.applicationDate || a.record.date
+    var check = chCheckFor(p, a.record)
+    items.push({ kind: 'system', event: 'submitted', detail: p.name, dateText: date, timeText: p.applicationTime, sortKey: sortKey(date, p.applicationTime) })
+    if (check.isNew) {
+      items.push({ kind: 'system', event: 'checked', detail: p.name, status: check.tagText, statusClass: check.tagClasses, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'a' })
+    }
+    if (check.key === 'verified' && p.applicationStatus === 'Accepted') {
+      items.push({ kind: 'system', event: 'autoApproved', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
+    } else if (p.applicationStatus === 'Accepted' || p.applicationStatus === 'Rejected') {
+      var seeded = seededDecision({ refNumber: p.id, date: date }, p.applicationStatus)
+      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
+    }
+    ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry) {
+      items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time) })
+    })
+  })
+  ;((req.session.data[AP_SESSION.HISTORY] || {})[orgId] || []).forEach(function (e) { items.push(e) })
+  ;((req.session.data[AP_SESSION.NOTES] || {})[orgId] || []).forEach(function (n) {
+    items.push({ kind: 'note', author: n.author, text: n.text, timestamp: n.timestamp, sortKey: n.timestamp })
+  })
+  return items.sort(function (a, b) { return a.sortKey < b.sortKey ? 1 : (a.sortKey > b.sortKey ? -1 : 0) })
 }
 
 // Nominating without removing anyone: the nominee joins the page as a pending
@@ -2481,6 +2584,7 @@ function registerCdpMigrationRoutes (router) {
     organisationId: function (r) { return String(r.submissionId || '') },
     dateSubmitted: function (r) { return r.applicationAt || '' },
     applications: function (r) { return r.typeSortValue },
+    check: function (r) { return r.check ? r.check.sortValue : '' },
     type: function (r) { return r.requestType || '' }
   }, ALLOCATION_SORT_COLUMNS)
 
@@ -2498,6 +2602,17 @@ function registerCdpMigrationRoutes (router) {
     delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
 
     var locals = allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true))
+    // Nobody decided an auto-approved application, so it is in no one's own
+    // Completed: the basic user sees them there too (user, 3 Dec 2026, Q2).
+    // Mutated in place: the persona's tabs already point at this object.
+    if (!allocationLayer.isAdmin(req)) {
+      var own = locals.completedTab
+      requests.forEach(function (r) {
+        if (r.autoApproved && own.data.indexOf(r) === -1) own.data.push(r)
+      })
+      own.data.sort(sort)
+      own.count = own.data.length
+    }
 
     res.render(VIEW + '/approved-persons/index', Object.assign(locals,
       serverTab(locals, req, AP_SORT_COLUMNS, function (r) { return r.organisation }), {
@@ -2553,12 +2668,8 @@ function registerCdpMigrationRoutes (router) {
   }
 
   function heldBack (personId, req) {
-    var request = findRequest(personId, req)
-    if (!request) return false
-    var person = request.people.filter(function (p) { return p.id === personId })[0]
-    return !!person && person.type === 'Delegated person' && request.people.some(function (p) {
-      return p.type === 'Approved person' && p.status === 'Pending'
-    })
+    var rows = loadRequests(req, true)
+    return apHeldBack(rows.filter(function (r) { return r.id === personId })[0], rows)
   }
 
   function apDetailsUrlFor (personId) {
@@ -2617,6 +2728,7 @@ function registerCdpMigrationRoutes (router) {
     if (choice === 'no') return res.redirect(apDetailsUrlFor(personId))
 
     applyApplicationOverride(req, personId, 'Accepted')
+    recordApEvent(req, record.orgId, { event: 'notified', detail: person.name })
     releaseIfDecided(personId, req)
     req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))
@@ -2630,24 +2742,53 @@ function registerCdpMigrationRoutes (router) {
     if (!person) return res.redirect(AP_LIST_URL)
     if (heldBack(person.id, req) || cannotDecide(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
 
-    res.render(VIEW + '/approved-persons/reject-application', {
-      person: person,
-      organisation: record,
-      detailsBase: AP_DETAILS_BASE,
-      version: version
-    })
+    renderReject(res, person, record)
   })
 
-  // No validation, as in v1: an empty reason still rejects.
+  function renderReject (res, person, record, extra) {
+    res.render(VIEW + '/approved-persons/reject-application', Object.assign({
+      person: person,
+      organisation: record,
+      reasons: REJECTION_REASONS,
+      detailsBase: AP_DETAILS_BASE,
+      version: version
+    }, extra || {}))
+  }
+
+  // A reason is required: one of the 8 fixed reasons, or Other with its own
+  // words (user, 3 Dec 2026). The reason is kept as its text, so the card and
+  // the history show it as written.
   router.post(BASE + '/approved-persons/reject-application', function (req, res) {
     var personId = req.body.id
     var record = findApplicationRecord(personId)
     if (!record) return res.redirect(AP_LIST_URL)
+    var person = findPerson(record, personId)
+    if (!person) return res.redirect(AP_LIST_URL)
 
     if (heldBack(personId, req) || cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
-    var reason = String(req.body['rejection-reason'] || '').trim()
-    applyApplicationOverride(req, personId, 'Rejected', reason)
+    var choice = String(req.body['rejection-reason'] || '')
+    var otherText = String(req.body['rejection-reason-other'] || '').trim()
+    var fixed = REJECTION_REASONS.filter(function (r) { return r.value === choice })[0]
+    if (!fixed && choice !== 'other') {
+      return renderReject(res, person, record, {
+        errors: { reason: { text: REJECT_ERRORS.noReason } },
+        errorList: [{ text: REJECT_ERRORS.noReason, href: '#rejection-reason' }]
+      })
+    }
+    if (choice === 'other' && !otherText) {
+      return renderReject(res, person, record, {
+        chosen: 'other',
+        errors: { other: { text: REJECT_ERRORS.noOther } },
+        errorList: [{ text: REJECT_ERRORS.noOther, href: '#rejection-reason-other' }]
+      })
+    }
+
+    applyApplicationOverride(req, personId, 'Rejected', fixed ? fixed.text : otherText)
+    recordApEvent(req, record.orgId, { event: 'notified', detail: person.name })
+    // A rejected approved person takes the delegated people with them: they
+    // become basic users (Q5).
+    if (person.type === 'Approved person') demoteDelegates(req, record.orgId)
     releaseIfDecided(personId, req)
     req.session.data[AP_SESSION.REJECT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))
@@ -3202,24 +3343,22 @@ function registerCdpMigrationRoutes (router) {
 
     // Each applicant's application, with whether this user can decide it
     // (allocation) and whether it waits on the request's approved person.
-    var requests = loadRequests(req).filter(function (r) { return r.submissionId === organisation.orgId })
+    var requests = loadRequests(req, true).filter(function (r) { return r.submissionId === organisation.orgId })
     var applicationsById = {}
     var decisionRefused = false
     requests.forEach(function (request) {
       var holder = apAllocation.detailLocals(req, request.id)
       if (holder.decisionRefused) decisionRefused = true
-      var canDecide = holder.canDecide
-      var approvedPending = request.people.some(function (p) {
-        return p.type === 'Approved person' && p.status === 'Pending'
-      })
-      request.people.forEach(function (p) {
-        applicationsById[p.id] = Object.assign({}, p, {
-          canDecide: canDecide,
-          holder: holder,
-          heldBack: p.type === 'Delegated person' && p.status === 'Pending' && approvedPending
-        })
+      applicationsById[request.id] = Object.assign({}, request.person, {
+        canDecide: holder.canDecide,
+        holder: holder,
+        heldBack: apHeldBack(request, requests),
+        check: request.check,
+        autoApproved: request.autoApproved
       })
     })
+    var noteError = !!req.session.data[AP_SESSION.NOTE_ERROR]
+    delete req.session.data[AP_SESSION.NOTE_ERROR]
 
     var people = peopleFor(organisation.orgId, req)
     Object.keys(people).forEach(function (key) {
@@ -3250,8 +3389,34 @@ function registerCdpMigrationRoutes (router) {
         removed: removed || null,
         nominatedName: nominatedName || null,
         acceptedPerson: acceptedId ? applicationsById[acceptedId] || null : null,
-        rejectedPerson: rejectedId ? applicationsById[rejectedId] || null : null
+        rejectedPerson: rejectedId ? applicationsById[rejectedId] || null : null,
+        // Application history and case notes, as certificates have (S23).
+        activity: apHistoryFor(req, organisation.orgId),
+        activityLabels: AP_ACTIVITY_LABELS,
+        // Heading as the enrolment workflow's (allocation-workflows.js).
+        wf: { activityHeading: 'Application history', idParam: 'id' },
+        addCommentUrl: MO_BASE + '/add-note',
+        recordId: organisation.orgId,
+        commentError: noteError
       }))
+  })
+
+  // A case note on the organisation's applications. Empty: back to the page
+  // with the error, as certificates do.
+  router.post(MO_PAGES + '/add-note', function (req, res) {
+    var orgId = String(req.body.id || '')
+    var organisation = findOrganisation(orgId)
+    if (!organisation) return res.redirect(MO_INDEX_URL)
+    var text = String(req.body['comment-text'] || '').trim()
+    if (!text) {
+      req.session.data[AP_SESSION.NOTE_ERROR] = true
+      return res.redirect(orgUrlFor(orgId))
+    }
+    var user = req.session.data.currentUser || {}
+    var bag = req.session.data[AP_SESSION.NOTES] || {}
+    ;(bag[orgId] = bag[orgId] || []).push({ author: user.name || 'Unknown user', text: text, timestamp: new Date().toISOString() })
+    req.session.data[AP_SESSION.NOTES] = bag
+    res.redirect(orgUrlFor(orgId) + '#case-notes')
   })
 
   // Confirm remove — the page that states what removing the approved person
@@ -3273,14 +3438,40 @@ function registerCdpMigrationRoutes (router) {
     req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] = person.name
     delete req.session.data[ORG_SESSION.MODE]
 
-    res.render(VIEW + '/manage-organisation/confirm-remove',
-      moView('confirm-remove', orgUrlFor(organisation.orgId), {
-        organisation: organisation,
-        person: person
-      }))
+    renderConfirmRemove(req, res, organisation, person)
   })
 
+  // An auto-approved person: nobody decided them, so removing them asks why
+  // and notifies them (user, 3 Dec 2026, Q7).
+  function isAutoApproved (personId, req) {
+    return loadRequests(req, true).some(function (r) { return r.id === personId && r.autoApproved })
+  }
+
+  function renderConfirmRemove (req, res, organisation, person, extra) {
+    res.render(VIEW + '/manage-organisation/confirm-remove',
+      moView('confirm-remove', orgUrlFor(organisation.orgId), Object.assign({
+        organisation: organisation,
+        person: person,
+        askReason: isAutoApproved(person.id, req)
+      }, extra || {})))
+  }
+
   router.post(MO_PAGES + '/confirm-remove', function (req, res) {
+    var personId = req.session.data[ORG_SESSION.SELECTED_PERSON_ID]
+    delete req.session.data[AP_SESSION.REMOVE_REASON]
+    if (personId && isAutoApproved(personId, req)) {
+      var reason = String(req.body['remove-reason'] || '').trim()
+      if (!reason) {
+        var organisation = findOrganisation(req.session.data[ORG_SESSION.SELECTED_ORG_ID])
+        var person = findPersonOnRecord(recordForOrganisation(organisation.orgId), personId)
+        var errText = '[Error message]'
+        return renderConfirmRemove(req, res, organisation, person, {
+          errors: { reason: { text: errText } },
+          errorList: [{ text: errText, href: '#remove-reason' }]
+        })
+      }
+      req.session.data[AP_SESSION.REMOVE_REASON] = reason
+    }
     res.redirect(MO_BASE + '/nominated-new-ap')
   })
 
@@ -3480,4 +3671,4 @@ function registerCdpMigrationRoutes (router) {
   })
 }
 
-module.exports = { registerCdpMigrationRoutes, newestFirst, toIsoDateTime }
+module.exports = { registerCdpMigrationRoutes, newestFirst, toIsoDateTime, loadRequests, apHeldBack, REJECTION_REASONS }

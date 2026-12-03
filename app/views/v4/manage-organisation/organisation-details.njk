@@ -70,6 +70,15 @@
        "<name> has been nominated as the approved person." ready to carry if
        that is ever wanted. #}
     {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+    {# An empty case note: the summary here, the message by the field below
+       (activity.njk), as on certificate details. #}
+    {% if commentError %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Enter a note", href: "#comment-text" }] }) }}
+        </div>
+      </div>
+    {% endif %}
     {% if decisionRefused %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -268,6 +277,12 @@
             {% if app %}
               {% set _ = personRows.push({ key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + app.displayStatusClass + '">' + app.status + '</strong>' } }) %}
             {% endif %}
+            {# A new approved person's Companies House check, made once at
+               submission, with its date (brief 2026-12-03, Q3). #}
+            {% if app and app.check and app.check.isNew %}
+              {% set checkHtml %}{{ govukTag({ text: app.check.tagText, classes: app.check.tagClasses }) }}{% if app.check.kindText %}<br>{{ app.check.kindText }}{% endif %}{% if app.check.checkedOn %}<br><span class="govuk-hint govuk-!-margin-bottom-0">{{ app.check.checkedOn }}</span>{% endif %}{% endset %}
+              {% set _ = personRows.push({ key: { text: "[Label]" }, value: { html: checkHtml } }) %}
+            {% endif %}
             {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
             {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } }) %}
             {% set _ = personRows.push({ key: { text: "Email" }, value: { text: person.email or "Not provided" } }) %}
@@ -351,6 +366,14 @@
         {% endif %}
       </div>
     {% endfor %}
+    </div>
+
+    {# Application history and case notes, as certificate details have
+       (brief 2026-12-03, S23). #}
+    <div class="govuk-grid-row govuk-!-margin-top-6">
+      <div class="govuk-grid-column-two-thirds">
+        {% include "v4/includes/allocation/activity.njk" %}
+      </div>
     </div>
 
   </div>

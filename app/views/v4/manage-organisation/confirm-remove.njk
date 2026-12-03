@@ -13,12 +13,15 @@
      person       — the approved person being removed
      moBase       — "/v4/manage-organisation"
      backHref     — back to the organisation page
+     askReason    — an auto-approved person: ask why, and they are notified
+                    (brief 2026-12-03-approved-people-companies-house-verification, Q7)
+     errors, errorList — from the POST
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account – pEPR: Regulators' Service – GOV.UK
+  {% if errorList %}Error: {% endif %}You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account – pEPR: Regulators' Service – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -32,6 +35,9 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if errorList %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
     <h1 class="govuk-heading-l">You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account</h1>
 
     {{ govukWarningText({
@@ -44,7 +50,16 @@
     {# No query string on the action: the POST handler reads neither parameter,
        and the organisation and person were both put in session by the GET that
        rendered this page. #}
-    <form method="post" action="{{ moBase }}/confirm-remove">
+    <form method="post" action="{{ moBase }}/confirm-remove" novalidate>
+      {% if askReason %}
+        {{ govukTextarea({
+          name: "remove-reason",
+          id: "remove-reason",
+          label: { text: "[Label]", classes: "govuk-label--s" },
+          hint: { text: "[Hint]" },
+          errorMessage: errors.reason if errors and errors.reason else undefined
+        }) }}
+      {% endif %}
 
       {{ govukButton({
         text: "Continue"
