@@ -279,9 +279,12 @@
             {% endif %}
             {# A new approved person's Companies House check, made once at
                submission, with its date (brief 2026-12-03, Q3). #}
+            {# Organisation type first (user, 3 Dec 2026), then the check's tag,
+               except for an organisation not on Companies House, whose type
+               already says so. #}
             {% if app and app.check and app.check.isNew %}
-              {% set checkHtml %}{{ govukTag({ text: app.check.tagText, classes: app.check.tagClasses }) }}{% if app.check.kindText %}<br>{{ app.check.kindText }}{% endif %}{% if app.check.checkedOn %}<br><span class="govuk-hint govuk-!-margin-bottom-0">{{ app.check.checkedOn }}</span>{% endif %}{% endset %}
-              {% set _ = personRows.push({ key: { text: "[Label]" }, value: { html: checkHtml } }) %}
+              {% set checkHtml %}{{ app.check.organisationType or "Not provided" }}{% if app.check.key != 'not-on-companies-house' %}<br>{{ govukTag({ text: app.check.tagText, classes: app.check.tagClasses }) }}{% if app.check.checkedOn %}<br><span class="govuk-hint govuk-!-margin-bottom-0">{{ app.check.checkedOn }}</span>{% endif %}{% endif %}{% endset %}
+              {% set _ = personRows.push({ key: { text: "Organisation type" }, value: { html: checkHtml } }) %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
             {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } }) %}

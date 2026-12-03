@@ -1197,14 +1197,15 @@ function chCheckFor (person, record) {
   var entry = person.type === 'Approved person' ? chChecks[person.id] : null
   var key = entry ? entry.check : 'review'
   var tag = CH_CHECK_TAGS[key]
-  var kind = entry && entry.organisationKind
   return {
     key: key,
     isNew: !!entry,
     tagText: tag.text,
     tagClasses: tag.classes,
     sortValue: tag.sortValue,
-    kindText: kind ? (kind === 'other' ? '[Body]' : kind) : null,
+    // The record's organisationType, as the live enrolment request shows it
+    // (epr-regulator-service Views/Applications/EnrolmentRequests.cshtml:66-67).
+    organisationType: record.organisationType || null,
     // Checked once, at submission (Q3).
     checkedOn: entry && key !== 'entered-by-hand' ? (person.applicationDate || record.date || '') : null
   }

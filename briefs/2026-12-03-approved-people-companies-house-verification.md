@@ -214,7 +214,7 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | List | Check tag: not verified, no match | Removed: can't happen | User, 3 Dec 2026: "the user cant add this in because the name wont appear in the frontstage". app-8187 is now a change |
 | List | Check tag: not verified, not on Companies House | Other company type | User, 3 Dec 2026 |
 | List | Kind of organisation beside Tag 4: sole trader | Sole Trader | Existing: `app/data/submissions.json:15900` (`organisationType`) |
-| List | Kind of organisation beside Tag 4: other kinds (partnership, overseas company) | [Body] | Placeholder (new mock data) |
+| List | Kind of organisation beside Tag 4: other kinds (partnership, overseas company) | Removed: no list column; the 'other' example (app-8247, 000133) is now a change, as its data says Companies House Company | User, 3 Dec 2026 |
 | List | Check tag: Companies House unavailable, entered by hand | Unverified | User, 3 Dec 2026: "Unverfied is entered manually" |
 | List | Check value on change and delegated rows: needs review | Unverified | User, 3 Dec 2026 (replaces [Tag 6]) |
 | List | Status tag on an accepted row whose person was later removed (grey) | Removed | Existing: `app/views/v3/caseworking/producer-view/version-2/includes/section-approved-persons.njk:30`. Decided by the user, 3 Dec 2026: "flag it as removed in the same column where we put it in as accepted or verified" |
@@ -232,7 +232,7 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | Organisation | History event: removed, with reason | [Body] | Placeholder |
 | Organisation | History event: applicant notified | [Body] | Placeholder |
 | Organisation | Case notes (field, button; they share the history's one heading, `activity.njk:37`) | Carried verbatim from `app/views/v4/includes/allocation/activity.njk` | Existing |
-| Organisation | Person card: CH check result and date | [Label] / [Body] | Placeholder |
+| Organisation | Person card: CH check row key, then the record's `organisationType` (Companies House Company, Sole Trader), then the check tag and date (no tag or date for an organisation not on Companies House) | Organisation type | User, 3 Dec 2026: "Organisation type    Companies House Company", from the live service (`epr-regulator-service` `Views/Applications/EnrolmentRequests.cshtml:66-67`, resx "Organisation type") |
 
 **Reject an application** (`/v4/approved-persons/reject-application`)
 
@@ -331,4 +331,5 @@ Agreed by the user, 3 Dec 2026 ("yes agree").
 - Columns (user, 3 Dec 2026): Application type (New or Change, plain text) moved beside Applications so the person and new-or-change read apart; the check column is headed Verification status.
 - No Companies House column on the list (user, 3 Dec 2026): an auto-approved row's status says Auto approved (green); a person's acceptance stays Accepted. The tags Verified, Other company type and Unverified now show only on the organisation page card and in the history. Supersedes "status stays Accepted" above.
 - Actioned by on an auto-approved row says Not applicable in the grey hint style (user, 3 Dec 2026), checked on the admin user's Completed tab.
-- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), d394f4d0 (list tags), 072f1983 (columns), 986b341b (Auto approved), then Not applicable.
+- Organisation page card (user, 3 Dec 2026): the check row is "Organisation type" with the record's value, then the check tag and date. app-8247 (000133) is now a change, so new applications are 6. Walked on 000114 (Companies House Company, Unverified), 000099 (Sole Trader), 900143 (Companies House Company, Verified, 7 Aug 2026).
+- Commits: b7d65423, 6f6e8cca, 9a445bf6 (S7), 6d615cd3 (one approved person), d394f4d0 (list tags), 072f1983 (columns), 986b341b (Auto approved), 690fb006 (Not applicable), then Organisation type.
