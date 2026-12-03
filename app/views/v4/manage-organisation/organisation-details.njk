@@ -276,14 +276,12 @@
           {% for person in tab.people %}
             {% set app = person.application %}
             {% set personRows = [] %}
+            {# An auto-approved application says so, as the list does (user,
+               3 Dec 2026). The Companies House check row is gone: the
+               organisation type is in the summary above. #}
             {% if app %}
-              {% set _ = personRows.push({ key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + app.displayStatusClass + '">' + app.status + '</strong>' } }) %}
-            {% endif %}
-            {# A new approved person's Companies House check, made once at
-               submission, with its date (brief 2026-12-03, Q3). #}
-            {% if app and app.check and app.check.isNew %}
-              {% set checkHtml %}{{ govukTag({ text: app.check.tagText, classes: app.check.tagClasses }) }}{% if app.check.key == 'not-on-companies-house' and app.check.organisationType %}<br>{{ app.check.organisationType }}{% endif %}{% if app.check.checkedOn %}<br><span class="govuk-hint govuk-!-margin-bottom-0">{{ app.check.checkedOn }}</span>{% endif %}{% endset %}
-              {% set _ = personRows.push({ key: { text: "[Label]" }, value: { html: checkHtml } }) %}
+              {% set statusText = "Auto approved" if (app.check and app.check.key == "verified" and app.status == "Accepted") else app.status %}
+              {% set _ = personRows.push({ key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + app.displayStatusClass + '">' + statusText + '</strong>' } }) %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
             {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } }) %}
