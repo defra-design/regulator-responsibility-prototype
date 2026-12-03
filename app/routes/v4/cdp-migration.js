@@ -1185,7 +1185,6 @@ var CH_CHECK_TAGS = {
 // History: the approved people workflow's labels, then the events this brief
 // adds, as placeholders.
 var AP_ACTIVITY_LABELS = Object.assign({}, allocationWorkflows.approvedPersons.activityLabels, {
-  checked: '[Body]',
   autoApproved: '[Body]',
   removed: '[Body]',
   notified: '[Body]'
@@ -1712,9 +1711,7 @@ function apHistoryFor (req, orgId) {
     var date = p.applicationDate || a.record.date
     var check = chCheckFor(p, a.record)
     items.push({ kind: 'system', event: 'submitted', detail: p.name, dateText: date, timeText: p.applicationTime, sortKey: sortKey(date, p.applicationTime) })
-    if (check.isNew) {
-      items.push({ kind: 'system', event: 'checked', detail: p.name, status: check.tagText, statusClass: check.tagClasses, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'a' })
-    }
+    // No separate check row: it repeated the submission row (user, 3 Dec 2026).
     if (check.key === 'verified' && p.applicationStatus === 'Accepted') {
       items.push({ kind: 'system', event: 'autoApproved', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
     } else if (p.applicationStatus === 'Accepted' || p.applicationStatus === 'Rejected') {
