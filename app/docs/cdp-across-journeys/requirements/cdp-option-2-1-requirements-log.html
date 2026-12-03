@@ -223,7 +223,7 @@
             <p class="govuk-body">The agreed allocation requirements from Business Analysis, received 20 November 2026, verbatim. They replace the list of 13 November 2026: CA-03 to CA-09 changed. Every requirement is for a single role. Status is the first release of v4, where everyone has one role (the admin user in the prototype), reviewed 20 November 2026 across all four sections. Full notes in <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements">Allocation: roles and requirements</a>.</p>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
-                <caption class="govuk-table__caption govuk-table__caption--m">Allocation requirements</caption>
+                <caption class="govuk-table__caption govuk-table__caption--m">Existing allocation requirements</caption>
                 <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">ID</th>
@@ -360,7 +360,7 @@
                       <strong>Decisions</strong>
                       <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Make a decision on any case, whether unassigned or assigned to someone else</p>
                     </td>
-                    <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-25</a>. In v4: Decision buttons show on every case. <strong>Replaced</strong> by <a class="govuk-link" href="#alc-r03">ALC-R03</a> (user, 2 December 2026): the prototype no longer does this; only the person a case is assigned to can action it.</td>
+                    <td class="govuk-table__cell"><a class="govuk-link" href="/docs/caseworking/research/regulator-user-needs">CWM-25</a>. In v4: Decision buttons show on every case. <strong>Replaced</strong> (user, 2 December 2026): only the person a case is assigned to can action it. This change brings the <a class="govuk-link" href="#allocation-action-only-own">additional requirements ALC-R01 to ALC-R15</a>.</td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Replaced</strong></td>
                   </tr>
@@ -377,19 +377,10 @@
                 </tbody>
               </table>
             </div>
-            <h3 class="govuk-heading-m" id="allocation-action-only-own">View any case, action only your own</h3>
-            <p class="govuk-body">A new rule from the prototype owner, 2 December 2026, for every v4 workflow: anyone can open any case in their nation, but only the person it is assigned to can action it. It has no Business Analysis ID yet. Brief: <code>briefs/2026-12-02-action-only-assigned-cases.md</code>.</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li><strong>The problem:</strong> anyone who can open a case can decide it (<a class="govuk-link" href="#allocation">CA-13</a>), so two people can act on one case.</li>
-              <li><strong>Who it affects:</strong> every caseworker, the admin user included.</li>
-              <li><strong>The impact:</strong> today&rsquo;s spreadsheet trackers let anyone edit any row, which the user says is prone to human error (2 December 2026).</li>
-              <li><strong>What changes:</strong> who holds a case now decides who can act on it, so assigning, deciding, cancelling and re-submissions all change. The requirements below set out each knock-on.</li>
-              <li><strong>Measures of success:</strong> none set yet, for the product manager.</li>
-            </ul>
-            <p class="govuk-body">Written as user stories with acceptance criteria, as the <a class="govuk-link" href="https://www.gov.uk/service-manual/agile-delivery/writing-user-stories">GOV.UK Service Manual</a> describes. Existing requirements come first: what the prototype already did, which this change keeps. Then the additional requirements this change brings. Status is what the prototype does today. Inference: it stops accidental actions on someone else&rsquo;s case; it does not stop someone taking a case on purpose, and taking a case is not yet recorded outside CSoC (<a class="govuk-link" href="#allocation">CA-14</a>).</p>
+            <h3 class="govuk-heading-m" id="allocation-action-only-own">Additional requirements from the change to CA-13</h3>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
-                <caption class="govuk-table__caption govuk-table__caption--m">View any case, action only your own: existing requirements</caption>
+                <caption class="govuk-table__caption govuk-table__caption--m">Additional allocation requirements</caption>
                 <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">ID</th>
@@ -420,22 +411,6 @@
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
                     <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
                   </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-              <table class="govuk-table">
-                <caption class="govuk-table__caption govuk-table__caption--m">View any case, action only your own: additional requirements</caption>
-                <thead class="govuk-table__head">
-                  <tr class="govuk-table__row">
-                    <th scope="col" class="govuk-table__header">ID</th>
-                    <th scope="col" class="govuk-table__header">Requirement</th>
-                    <th scope="col" class="govuk-table__header">Why</th>
-                    <th scope="col" class="govuk-table__header">Type</th>
-                    <th scope="col" class="govuk-table__header">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="govuk-table__body">
                   <tr class="govuk-table__row" id="alc-r03">
                     <td class="govuk-table__cell">ALC-R03</td>
                     <td class="govuk-table__cell">
