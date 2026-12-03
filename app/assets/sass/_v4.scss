@@ -301,6 +301,19 @@
     padding: govuk-spacing(4) govuk-spacing(4) govuk-spacing(2);
     border: 1px solid govuk-functional-colour(border);
 
+    // A panel holding only a search: even padding all round. The search
+    // macro's wrapper (govuk-!-margin-bottom-4) and .moj-search's bottom
+    // margin left about 80px under the button; !important only to beat the
+    // macro's utility class, which the macro gives no way to turn off.
+    &--search {
+      padding-bottom: govuk-spacing(4);
+
+      .v3-search-panel,
+      .moj-search {
+        margin-bottom: 0 !important;
+      }
+    }
+
     // MoJ Frontend's scrollable pane paints itself white, which shows as a
     // white block on this grey panel. Repaint it in the panel's grey, keeping
     // the pane's own recipe so its scroll shadows still appear at the edges.

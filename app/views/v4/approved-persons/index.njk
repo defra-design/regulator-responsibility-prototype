@@ -51,15 +51,15 @@
       {# Find an organisation — the way in to remove or nominate.      #}
       {# ============================================================ #}
       {# Same grey panel as the allocation panel below. #}
-      <div class="v4-allocation-panel">
-      <h2 class="govuk-heading-l">Change an approved person</h2>
+      <div class="v4-allocation-panel v4-allocation-panel--search">
+      <h2 class="govuk-heading-m">Change an approved person</h2>
       {% if searchError %}
         {{ govukErrorSummary({
           titleText: "There is a problem",
           errorList: [{ text: searchError, href: "#option-2-ap-search" }]
         }) }}
       {% endif %}
-      <div class="v4-search-panel govuk-!-margin-bottom-4">
+      <div class="v4-search-panel govuk-!-margin-bottom-0">
         {# The defra-internal-frontend package's search. Its explicit action drops
            any hash from the current URL (tabs set location.hash on click), so
            submitting Search lands at the top and not at the tab panel anchor. #}
