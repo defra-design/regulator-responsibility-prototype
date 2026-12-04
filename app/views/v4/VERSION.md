@@ -281,7 +281,7 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
   a change; changes and delegated people always need review. Only the check
   result is kept apart; everything else is in the central data, and tests
   check the two agree. The list has no Companies House column: an
-  auto-approved row's status says Auto approved, and so does its card. Type
+  auto-approved row's status says Auto accepted, and so does its card. Type
   is New or Change; a delegated person is a Change.
 - **Enrolment-only organisations.** A pending new application comes from an
   organisation that has enrolled but not submitted: made up, in

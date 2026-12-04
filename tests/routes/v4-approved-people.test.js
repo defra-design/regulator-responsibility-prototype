@@ -27,7 +27,7 @@ test('only verified new approved people are auto-approved, and no person is name
     expect(r.actionedBy).toBeNull()
     expect(r.actionedByNotApplicable).toBe(true)
     // Removed later, from the data, it says Removed (user, 3 Dec 2026).
-    expect(r.displayStatus).toBe(r.person.removal ? 'Removed' : 'Auto approved')
+    expect(r.displayStatus).toBe(r.person.removal ? 'Removed' : 'Auto accepted')
   })
   expect(auto.filter(r => r.person.removal).length).toBeGreaterThan(0)
 })
@@ -60,7 +60,7 @@ test('a person removed after being accepted shows Removed in the status column',
   expect(removed.displayStatus).toBe('Removed')
   expect(removed.displayStatusClass).toBe('govuk-tag--grey')
   expect(removed.applicationStatus).toBe('Accepted')
-  expect(after.find(r => r.id === 'app-9273').displayStatus).toBe('Auto approved')
+  expect(after.find(r => r.id === 'app-9273').displayStatus).toBe('Auto accepted')
 })
 
 test('an organisation has one approved person: a pending one replaces the accepted one', () => {

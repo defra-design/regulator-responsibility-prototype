@@ -47,9 +47,9 @@ flowchart TD
     S11 -->|Yes| S12["Held back until the approved person is decided"]
   end
 
-  subgraph AUTO["Auto approved"]
+  subgraph AUTO["Auto accepted"]
     direction TB
-    S5["Status Auto approved. Actioned by: Not applicable. No email: the producer's screen says it"] --> O1["Completed tab"]
+    S5["Status Auto accepted. Actioned by: Not applicable. No email: the producer's screen says it"] --> O1["Completed tab"]
     O1 -.->|Regulator spots a problem| R7["Regulator removes the approved person and gives a reason"]
     R7 --> S17["Applicant notified. Delegated people become basic users. Status Removed"]
   end
@@ -94,7 +94,7 @@ flowchart TD
 
 | Application | Company type and check | What the system does | What the regulator does |
 |---|---|---|---|
-| New | Companies House company, API up, company active, person is an officer | Auto approves it. Status Auto approved, no email | Nothing. Can remove it later with a reason |
+| New | Companies House company, API up, company active, person is an officer | Auto approves it. Status Auto accepted, no email | Nothing. Can remove it later with a reason |
 | New | Companies House company, API down | Sends it for review | Assign, check by hand, accept or reject |
 | New | Not on Companies House (sole trader, partnership, overseas company with no UK number, mutual society, joint venture) | Sends it for review | Assign, ask for evidence, accept or reject |
 | Change of approved person | Not checked by the system | Lists it as a Change | Remove the old person and nominate the new one first, then assign, check, accept or reject |

@@ -281,7 +281,7 @@
                organisation type is in the summary above. #}
             {% if app %}
               {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
-              {% set statusText = "Auto approved" if autoApproved else app.status %}
+              {% set statusText = "Auto accepted" if autoApproved else app.status %}
               {# Why it was auto approved, on a new line (user, 4 Dec 2026). #}
               {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Verified on Companies House<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
               {% set _ = personRows.push({ key: { text: "Status" }, value: { html: statusHtml } }) %}
