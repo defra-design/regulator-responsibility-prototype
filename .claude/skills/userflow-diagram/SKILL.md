@@ -4,9 +4,9 @@ description: >
   For GOV.UK Prototype Kit prototypes only. Userflow diagrams show each
   scenario as a lane of screenshots, with an arrow from the button that was
   clicked to the next screen. Each screen has a label above it. Output is one self-contained
-  HTML page served by the prototype, with "Download as PNG" and "Copy to
-  Mural" buttons so it can be dropped into slides, Confluence or a Mural
-  board as editable objects. Starts by asking whether to map every user flow as a sitemap or a
+  HTML page served by the prototype, with "Download as PNG", "Copy to
+  Mural" and "Copy to FigJam" buttons so it can be dropped into slides,
+  Confluence, or a Mural or FigJam board as editable objects. Starts by asking whether to map every user flow as a sitemap or a
   single user journey, and which URL to start from. Use when the user wants
   to "show the userflow", "map the scenarios of a journey", "diagram how
   these screens link together", "map all the user flows", or share a
@@ -396,6 +396,38 @@ Caveats:
 - A **successful copy proves nothing**: a malformed widget still copies
   cleanly and then silently fails to arrive. Only a paste into a real board
   proves a change to the payload.
+
+## Copy to FigJam
+
+Each scenario also has a **Copy to FigJam** button. Pasting into a FigJam
+board recreates the scenario as FigJam objects: screenshots, editable text,
+the orange highlights, and connectors joined to the screens, with their
+labels. Nothing to set up, and no Figma account needed on the page's side.
+
+How it works (`figjam-client.js`<!-- repo-only -->, in `_shared/`<!-- /repo-only -->): FigJam's clipboard is
+text/html carrying Figma's own scene format, a kiwi-encoded message. Each
+node is cloned from a real FigJam copy (the template inside the file), and
+only what pastes proved safe to change is changed. Proved by pasting into
+real boards (4 Dec 2026):
+
+- a copy made outside Figma pastes, deflate-compressed by the browser
+- a screenshot pastes only when its PNG travels in the copy (`dataBlob`);
+  FigJam's own copies link to pictures on Figma's servers instead
+- text shows only with its layout data removed and its layer name matching
+  the words; FigJam doesn't re-size it, so the page estimates the height
+- connectors stay joined to the nodes they name, labelled and coloured
+- the copy goes through the page's copy event: `navigator.clipboard.write`
+  escapes the `<!--` markers FigJam looks for. That needs a recent click, so
+  the button prepares when the pointer reaches it, and asks for a second
+  click if a big scenario wasn't ready in time
+
+If a FigJam update breaks pasting, remake the template: copy a pasted
+screenshot, a text box and two shapes joined by a connector out of a
+throwaway board, paste into `tools/clipboard-inspector.html`, download the
+JSON, and run `node make-figjam-template.js <that file>` (Node 22.15+). The
+copy names the board it came from; the script keeps none of that. Delete
+the download after. As with Mural, only a paste into a real board proves a
+change.
 
 ## Notes & caveats
 

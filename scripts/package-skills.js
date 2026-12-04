@@ -39,6 +39,8 @@ const PACKAGES = [
         dirs: ['test'],
         extra: [
           ['.claude/skills/_shared/doc-export-client.js', 'doc-export-client.js'],
+          ['.claude/skills/_shared/figjam-client.js', 'figjam-client.js'],
+          ['.claude/skills/_shared/make-figjam-template.js', 'make-figjam-template.js'],
           ['app/assets/clipboard-inspector.html', 'tools/clipboard-inspector.html'],
           ['app/assets/mural-paste-test.html', 'tools/mural-paste-test.html']
         ]

@@ -15,6 +15,8 @@ buttons:
 - **Copy to Mural**, which pastes into a Mural board as editable objects:
   screenshots, text, and arrows that stay attached to the screens when you
   move them, all inside one area
+- **Copy to FigJam**, which pastes into a FigJam board as FigJam objects:
+  screenshots, editable text, and connectors joined to the screens
 
 ## What you need
 
@@ -95,6 +97,14 @@ in the header:
 | `mural` | empty | Mural IDs added to each paste, see below |
 
 `out` and `url` can use `{slug}` and `{topic}` from the flow file.
+
+## FigJam
+
+Copy to FigJam writes Figma's own clipboard format, cloning objects from a
+real FigJam copy kept in `figjam-client.js`. Nothing to set up: click Copy
+to FigJam, then paste into any board you can edit. If a FigJam update
+breaks it, `make-figjam-template.js` remakes the template from a fresh
+copy: see SKILL.md.
 
 ## Mural
 

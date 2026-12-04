@@ -41,6 +41,11 @@ const DOC_EXPORT_JS = fs.readFileSync([
   path.join(__dirname, 'doc-export-client.js'),
   path.join(__dirname, '..', '_shared', 'doc-export-client.js')
 ].find(function (f) { return fs.existsSync(f) }), 'utf8')
+// Browser side of Copy to FigJam, found the same way
+const FIGJAM_JS = fs.readFileSync([
+  path.join(__dirname, 'figjam-client.js'),
+  path.join(__dirname, '..', '_shared', 'figjam-client.js')
+].find(function (f) { return fs.existsSync(f) }), 'utf8')
 const outHtml = process.argv[3] ||
   project.outPath(flow)
 
@@ -350,6 +355,7 @@ function renderView (view, offset) {
       '  </div>',
       '  <div class="flow-scenario__actions">',
       modelJson ? '    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="' + built.id + '">Copy to Mural</button>' : '',
+      modelJson ? '    <button type="button" class="govuk-button govuk-button--secondary" data-copy-figjam="' + built.id + '">Copy to FigJam</button>' : '',
       '    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="' + built.id + '" data-filename="' + esc(filename) + '.png">Download scenario as PNG</button>',
       '  </div>',
       modelJson ? '  <script type="application/json" data-mural-model="' + built.id + '">' + modelJson + '</script>' : '',
@@ -480,6 +486,7 @@ ${viewBlocks}
 
   <script>
 ${DOC_EXPORT_JS}
+${FIGJAM_JS}
 ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.config.mural).replace(/</g, '\\u003c') + ')\n' : ''}  </script>
   <script>
   (function () {
@@ -592,6 +599,66 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
 
     document.querySelectorAll('[data-copy-mural]').forEach(function (btn) {
       M.wireButton(btn, function () { return buildMuralPayload(btn.getAttribute('data-copy-mural')) }, 'Userflow diagram — paste into Mural')
+    })
+
+    // ---- Copy to FigJam ----
+    // The format and the nodes it proved live in figjam-client.js; this lays
+    // out one scenario as Copy to Mural does, at the diagram's own size.
+    var FJ = DocExport.figjam
+    var figjamCache = {}
+
+    function buildFigjamPayload (svgId) {
+      if (figjamCache[svgId]) return figjamCache[svgId]
+      var model = JSON.parse(document.querySelector('script[data-mural-model="' + svgId + '"]').textContent)
+      var imageEls = document.getElementById(svgId).querySelectorAll('image')
+      var scene = FJ.scene()
+      var screens = []
+      var hls = []
+      var imageIdx = 0
+      figjamCache[svgId] = model.tiles.reduce(function (chain, t) {
+        return chain.then(function (imgs) {
+          if (t.missing) { imgs.push(null); return imgs }
+          return M.cropAndScale(imageEls[imageIdx++].getAttribute('href'), t.w, t.h, MURAL_IMG_MAX_W).then(function (r) { imgs.push(r); return imgs })
+        })
+      }, Promise.resolve([])).then(function (imgs) {
+        var first = model.tiles[0]
+        var head = (model.group ? model.group + '\\n' : '') + model.name
+        scene.text({ x: first.x, y: first.y - 90 - FJ.textHeight(head, 28, 1200), w: 1200, text: head, size: 28, bold: true })
+        model.tiles.forEach(function (t, i) {
+          // Label then note, ending just above the screen
+          var labelH = FJ.textHeight(t.label, ${LABEL_FONT}, t.w)
+          var noteH = t.note ? FJ.textHeight(t.note, ${NOTE_FONT}, t.w) : 0
+          var top = t.y - 8 - labelH - noteH
+          scene.text({ x: t.x, y: top, w: t.w, text: t.label, size: ${LABEL_FONT}, bold: true })
+          if (t.note) scene.text({ x: t.x, y: top + labelH, w: t.w, text: t.note, size: ${NOTE_FONT} })
+          if (t.missing) {
+            screens.push(scene.rect({ x: t.x, y: t.y, w: t.w, h: t.h, fill: '#ffffff', stroke: '#b1b4b6', thick: 2 }))
+            scene.text({ x: t.x + 16, y: t.y + t.h / 2 - 20, w: t.w - 32, text: t.missing, size: 16, align: 'CENTER' })
+          } else {
+            screens.push(scene.image({ x: t.x, y: t.y, w: t.w, h: t.h, pxW: imgs[i].w, pxH: imgs[i].h, png: FJ.pngBytes(imgs[i].uri) }))
+          }
+        })
+        model.arrows.forEach(function (a, i) {
+          // The orange box around the button that was clicked, above the screen
+          hls[i] = a.hl ? scene.rect({ x: a.hl.x, y: a.hl.y, w: a.hl.w, h: a.hl.h, stroke: '${HIGHLIGHT_COLOUR}', thick: 3 }) : null
+        })
+        model.arrows.forEach(function (a, i) {
+          // From the highlighted button to the next screen; a backward arrow
+          // goes under the lane, as in the diagram
+          var back = model.tiles[a.to].x <= model.tiles[a.from].x
+          scene.connector({
+            from: hls[i] || screens[a.from], to: screens[a.to], label: a.label, dashed: a.dashed, color: '#be1a64',
+            fromSide: back ? 'BOTTOM' : 'RIGHT', toSide: back ? 'BOTTOM' : 'LEFT'
+          })
+        })
+        return scene.html()
+      })
+      figjamCache[svgId].catch(function () { delete figjamCache[svgId] })
+      return figjamCache[svgId]
+    }
+
+    document.querySelectorAll('[data-copy-figjam]').forEach(function (btn) {
+      FJ.wireButton(btn, function () { return buildFigjamPayload(btn.getAttribute('data-copy-figjam')) }, 'Userflow diagram — paste into FigJam')
     })
   })()
   </script>

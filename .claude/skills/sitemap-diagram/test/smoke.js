@@ -28,6 +28,31 @@ if (!KIT || !SKILL || !URL) { console.error('Set KIT_DIR, SKILL_DIR and PROTOTYP
 if (!fs.existsSync(path.join(KIT, '.skills-new-kit'))) { console.error('KIT_DIR is not a kit made by scripts/test-in-new-kit.js: refusing to change it'); process.exit(1) }
 const USERFLOW = path.join(SKILL, '..', 'userflow-diagram')
 
+// What a Copy to FigJam click put on the clipboard, decoded with the skill's
+// own figjam-client.js
+async function figjamCopy (page, selector, clientPath) {
+  await page.evaluate(function () { window.__fj = null })
+  await page.click(selector)
+  await page.waitForFunction(function () { return window.__fj }, null, { timeout: 60000 })
+  const html = await page.evaluate(function () { return window.__fj })
+  const fj = require(clientPath)
+  const k = fj.kiwi
+  const a = k.readArchive(k.fromB64(html.split('<!--(figma)')[1].split('(/figma)-->')[0]))
+  const S = k.decodeSchema(await k.inflate(a.chunks[0]))
+  const m = k.decode(S, 'Message', await k.inflate(a.chunks[1]))
+  const meta = JSON.parse(Buffer.from(html.split('<!--(figmeta)')[1].split('(/figmeta)-->')[0], 'base64').toString())
+  const ids = new Set(m.nodeChanges.map(function (n) { return n.guid.sessionID + ':' + n.guid.localID }))
+  const key = function (g) { return g.sessionID + ':' + g.localID }
+  const connectors = m.nodeChanges.filter(function (n) { return n.type === 'CONNECTOR' })
+  return {
+    blank: meta.fileKey === '' && m.pasteFileKey === '',
+    pictures: m.nodeChanges.filter(function (n) { return (n.fillPaints || []).some(function (p) { return p.image && m.blobs[p.image.dataBlob] }) }).length,
+    connectors: connectors.length,
+    attached: connectors.every(function (c) { return ids.has(key(c.connectorStart.endpointNodeID)) && ids.has(key(c.connectorEnd.endpointNodeID)) }),
+    textNamed: m.nodeChanges.filter(function (n) { return n.type === 'TEXT' }).every(function (n) { return n.name === n.textData.characters.slice(0, 200) && !n.derivedTextData })
+  }
+}
+
 function check (ok, what) {
   console.log((ok ? '  ✓ ' : '  ✗ ') + what)
   if (!ok) process.exit(1)
@@ -91,6 +116,9 @@ function check (ok, what) {
   page.on('response', function (r) { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url()) })
   await page.addInitScript(function () {
     navigator.clipboard.write = async function (items) { window.__clip = await items[0].getType('text/html').then(function (b) { return b.text() }) }
+    // Copy to FigJam writes through the copy event
+    var setData = DataTransfer.prototype.setData
+    DataTransfer.prototype.setData = function (type, value) { if (type === 'text/html' && value.indexOf('(figma)') !== -1) window.__fj = value; return setData.call(this, type, value) }
   })
   const res = await page.goto(URL + '/public/flows/smoke-sitemap.html', { waitUntil: 'networkidle' })
   check(res.status() === 200, 'the kit serves the sitemap')
@@ -116,6 +144,9 @@ function check (ok, what) {
     })
     check(m.blank && m.area && m.arrows === 3 && m.attached && m.photos === (view === 'shots' ? 4 : 0),
       'Copy to Mural (' + view + ' view): blank IDs, one area, 3 attached arrows' + (view === 'shots' ? ', 4 screenshots' : ''))
+    const fjm = await figjamCopy(page, '[data-sm-figjam]', path.join(SKILL, '..', 'userflow-diagram', 'figjam-client.js'))
+    check(fjm.blank && fjm.connectors === 3 && fjm.attached && fjm.textNamed && fjm.pictures === (view === 'shots' ? 4 : 0),
+      'Copy to FigJam (' + view + ' view): no FigJam file named, 3 attached connectors, text named' + (view === 'shots' ? ', 4 screenshots' : ''))
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-sm-download]')])
     check(download.suggestedFilename() === 'smoke-sitemap-' + view + '.png', 'Download as PNG (' + view + ' view)')
   }

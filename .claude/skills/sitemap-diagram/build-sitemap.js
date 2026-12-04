@@ -44,6 +44,11 @@ const DOC_EXPORT_JS = fs.readFileSync([
   path.join(__dirname, '..', 'userflow-diagram', 'doc-export-client.js'),
   path.join(__dirname, '..', '_shared', 'doc-export-client.js')
 ].find(function (f) { return fs.existsSync(f) }), 'utf8')
+// Browser side of Copy to FigJam, found the same way
+const FIGJAM_JS = fs.readFileSync([
+  path.join(__dirname, '..', 'userflow-diagram', 'figjam-client.js'),
+  path.join(__dirname, '..', '_shared', 'figjam-client.js')
+].find(function (f) { return fs.existsSync(f) }), 'utf8')
 
 const MODEL = process.argv[2] ? path.resolve(process.argv[2]) : null
 // --reuse-images <doc.html>: take the already-cropped tiles from a previous
@@ -561,6 +566,7 @@ ${LEGEND_ORDER.filter(function (k) { return m.legend && m.legend[k] }).map(funct
   }).join('')}          </ul>
           <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="${esc(DOC.slug + (P ? '-' + m.id : ''))}">Download as PNG</button>
           <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-figjam>Copy to FigJam</button>
         </div>
 ${activeViews.map(function (v) {
     return '        <div class="sm-scroll" id="sm-map-' + P + v + '"' + (v === defaultView ? '' : ' hidden') + '>\n' + svgs[v] + '\n        </div>\n' +
@@ -651,6 +657,7 @@ ${SECTIONS.map(function (m) { return sectionHtml(m, svgs[m.prefix], muralModels[
 
   <script>
 ${DOC_EXPORT_JS}
+${FIGJAM_JS}
 ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.config.mural).replace(/</g, '\\u003c') + ')\n' : ''}  </script>
   <script>
     // One set of controls per map; a plain sitemap has one, with no prefix
@@ -767,6 +774,67 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
       }
 
       M.wireButton(root.querySelector('[data-sm-mural]'), function () { return buildMuralPayload(viewShowing()) }, 'Sitemap — paste into Mural')
+
+      // Copy to FigJam: the view that is showing, laid out as Copy to Mural
+      // does, at the map's own size. The format lives in figjam-client.js.
+      var FJ = DocExport.figjam
+      var figjamCache = {}
+      // The side of a box a route's end point sits on
+      function sideOf (n, p) {
+        var d = { LEFT: Math.abs(p.x - n.x), RIGHT: Math.abs(p.x - n.x - n.w), TOP: Math.abs(p.y - n.y), BOTTOM: Math.abs(p.y - n.y - n.h) }
+        return Object.keys(d).sort(function (a, b) { return d[a] - d[b] })[0]
+      }
+
+      function buildFigjamPayload (view) {
+        if (figjamCache[view]) return figjamCache[view]
+        var model = JSON.parse(document.querySelector('script[data-mural-model="' + P + view + '"]').textContent)
+        var scene = FJ.scene()
+        var ids = {}
+        var byUid = {}
+        figjamCache[view] = model.nodes.reduce(function (chain, n) {
+          return chain.then(function (imgs) {
+            if (!n.img) { imgs.push(null); return imgs }
+            var href = document.querySelector('#sm-map-' + P + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return Promise.all([M.decodeImage(href, 0), M.toDataUri(href)]).then(function (r) {
+              imgs.push({ uri: r[1], w: r[0].naturalWidth, h: r[0].naturalHeight })
+              return imgs
+            })
+          })
+        }, Promise.resolve([])).then(function (imgs) {
+          var head = model.title + '\\n' + model.viewLabel
+          scene.text({ x: model.left, y: model.top - 40 - FJ.textHeight(head, 32, 1200), w: 1200, text: head, size: 32, bold: true })
+          model.bands.forEach(function (b) { scene.text({ x: b.x, y: b.y, w: 800, text: b.title, size: 20, bold: true }) })
+          model.nodes.forEach(function (n, i) {
+            byUid[n.uid] = n
+            if (!model.tiles) {
+              var box = MURAL_BOX[n.type] || MURAL_BOX.page
+              ids[n.uid] = scene.rect({ x: n.x, y: n.y, w: n.w, h: n.h, fill: box.bg === 'rgba(29,112,184,1)' ? '#1d70b8' : box.bg === 'rgba(204,226,216,1)' ? '#cce2d8' : '#ffffff', stroke: box.border, thick: box.thick })
+              var text = n.title + (n.sub ? '\\n' + n.sub : '')
+              scene.text({ x: n.x + 10, y: n.y + 8, w: n.w - 20, text: text, size: 12, bold: true, color: n.type === 'index' ? '#ffffff' : '#0b0c0c', align: n.type === 'outcome' ? 'CENTER' : 'LEFT' })
+              return
+            }
+            scene.text({ x: n.x, y: n.labelY, w: n.w, text: n.title, size: 13, bold: true })
+            ids[n.uid] = imgs[i]
+              ? scene.image({ x: n.x, y: n.y, w: n.w, h: n.h, pxW: imgs[i].w, pxH: imgs[i].h, png: FJ.pngBytes(imgs[i].uri) })
+              : scene.rect({ x: n.x, y: n.y, w: n.w, h: n.h, fill: '#f3f2f1', stroke: '#b1b4b6', thick: 2 })
+            if (!imgs[i] && n.note) scene.text({ x: n.x + 10, y: n.y + n.h / 2 - 12, w: n.w - 20, text: n.note, size: 12, align: 'CENTER' })
+            if (n.sub) scene.text({ x: n.x, y: n.y + n.h + 4, w: n.w, text: n.sub, size: 10 })
+          })
+          model.arrows.forEach(function (a) {
+            var pts = a.points
+            scene.connector({
+              from: ids[a.from], to: ids[a.to], label: a.label, dashed: a.dashed, color: a.dashed ? '#505a5f' : '#1d70b8',
+              // points run from the end back to the start
+              fromSide: sideOf(byUid[a.from], pts[pts.length - 1]), toSide: sideOf(byUid[a.to], pts[0])
+            })
+          })
+          return scene.html()
+        })
+        figjamCache[view].catch(function () { delete figjamCache[view] })
+        return figjamCache[view]
+      }
+
+      FJ.wireButton(root.querySelector('[data-sm-figjam]'), function () { return buildFigjamPayload(viewShowing()) }, 'Sitemap — paste into FigJam')
     })
   </script>
 </body>

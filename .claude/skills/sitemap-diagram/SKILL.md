@@ -7,8 +7,8 @@ description: >
   Readers switch between boxes, prototype screenshots and, optionally, the
   equivalent screens of the current live service, so each prototype page can
   be set against the one it replaces. Output is one self-contained HTML page
-  served by the prototype, with "Download as PNG" and "Copy to Mural"
-  buttons, generated from a committed JSON model. Use when the user wants to
+  served by the prototype, with "Download as PNG", "Copy to Mural" and
+  "Copy to FigJam" buttons, generated from a committed JSON model. Use when the user wants to
   "make a sitemap", "map every page in option X", "show all the pages and
   how they link", "one map of the whole service", or wants the prototype's
   pages set against the current service's screens. For scenario-by-scenario
@@ -68,8 +68,9 @@ A **Download as PNG** button beside the legend saves whichever view is
 showing as `<slug>-<view>.png`, at up to 2× (lower on very large maps, to keep
 within browser canvas limits). **Copy to Mural** copies the view on show,
 with the map title, band titles, page titles and subs, frames or
-screenshots, and arrows, all inside one Mural area. Both are client-side
-and need no libraries.
+screenshots, and arrows, all inside one Mural area. **Copy to FigJam**
+copies the same view as FigJam objects: boxes or screenshots, text, and
+connectors joined to them. All are client-side and need no libraries.
 
 ## Workflow
 
@@ -211,8 +212,9 @@ not changed: then `--reuse-images <slug>.html` (copy the current page to a
 scratch folder first) takes the tiles from the previous build, matched by
 position, so a change to the page code or copy rebuilds with no capture.
 
-The browser code for Copy to Mural and Download as PNG is shared with
-userflow-diagram, whose SKILL.md documents the Mural clipboard format.
+The browser code for Copy to Mural, Copy to FigJam and Download as PNG is
+shared with userflow-diagram, whose SKILL.md documents both clipboard
+formats.
 
 ## Notes
 - Geometry lives in the `VIEWS` constant in `build-sitemap.js`. Tiles are 260px
