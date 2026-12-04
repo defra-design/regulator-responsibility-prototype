@@ -1,0 +1,40 @@
+{
+  "slug": "action-only-assigned-cases",
+  "title": "Let only the person a case is assigned to action it",
+  "type": "change",
+  "categories": ["logic", "content", "data"],
+  "date": "2026-12-04",
+  "summary": "In v4, anyone can open a case to read it. Only the person the case is assigned to can grant, query, refuse, accept, reject or cancel it.",
+  "why": "Before, anyone who could open a v4 case could make a decision on it, even when a colleague held it. A new Business Analysis requirement says only the person a case is assigned to can action it. Today's Grey IT trackers let a colleague change a row that someone else is assessing, and this is prone to human error.\n\n**What changed**\n\n- On registration, packaging data, approved people and CSoC detail pages, the decision buttons show only to the person who holds the case.\n- Anyone else sees a message. It says who holds the case, or that the case is unassigned.\n- The admin user follows the same rule. To action a case, they assign it to themselves first.\n- A decision sent by someone who does not hold the case is refused. Nothing is saved.\n- After a final decision, no one holds the case. It stays in the Completed tab of the person who actioned it.\n- The admin user's Completed tab now has Assign and Assign to me, so someone can take a decided case to cancel it.\n- This replaces requirement CA-13 (\"Make a decision on any case … or assigned to someone else\").\n\n**Placeholder copy**\n\n- A basic user on an unassigned case sees \"[Inset text]\" under the first sentence.\n- A refused decision shows a banner that says \"[Notification banner text]\".",
+  "businessRules": "### Who can action a case\n\n- Only the person the case is assigned to can grant, query, refuse, accept, reject or cancel it. This applies to the admin user and the basic user.\n- On approved people, Accept, Reject and Transfer organisation follow the same rule, for each request.\n- Nominate and Remove an approved person stay open to every caseworker. An organisation asks a caseworker to do them, and in future they will be self-service.\n- Anyone can open any case in their own nation to read it. Nation rules do not change.\n- The status rules do not change. For example, Cancel is still only for a Granted original with no open re-submission.\n\n### The message in place of the buttons\n\n| Who holds the case | What the page shows |\n|---|---|\n| The signed-in user | The decision buttons, as before |\n| Someone else | \"This <noun> is assigned to <name>. Only they can action it.\" |\n| No one, admin user | \"This <noun> is unassigned. Assign it to yourself from the Unassigned tab to action it.\" |\n| No one, basic user | \"This <noun> is unassigned.\" and \"[Inset text]\" (placeholder) |\n\nThe noun is the page's own word: submission (registration, packaging data), application (approved people), certificate or statement (CSoC).\n\n- The packaging data warning \"cannot resubmit until this submission has been actioned\" shows to everyone. Only the buttons are hidden.\n\n### A decision from a page that is out of date\n\n- The system checks who holds the case when the user presses a decision button and again when they confirm.\n- If the case was reassigned or unassigned in the meantime, or the address was typed, the decision is refused.\n- Nothing is saved. Any reason the user typed is lost. The user goes back to the case page, which shows the message and \"[Notification banner text]\" (placeholder).\n- The CSoC cancel journey checks at each step: cancel, check and confirm.\n\n### What happens after a decision\n\n- Grant, refuse, accept, reject and cancel are final decisions. After one, no one holds that submission.\n- Query is not a final decision. A queried case stays with the person who holds it.\n- Only the decided submission loses its holder. The producer's other open work, such as H1 packaging data, stays with the same person.\n- The system keeps each producer's last holder. A later re-submission from that producer goes to that person.\n- Completed lists cases by who actioned them, not by who holds them.\n\n### Cancelling a decided case\n\n- A decided case is held by no one, so no one can cancel it straight away.\n- The admin user's Completed tab lists every decided case, with Assign and Assign to me. Search also finds the case.\n- The person who cancels takes the case first: from Completed, or the admin user assigns it to them.\n- While someone holds a decided case, it also shows in Assigned to me or Assigned to team (a basic user's To action). It counts in their workload, and it can be unassigned there.\n- After a CSoC cancel, the case is unassigned again.\n\n### Taking a case someone else holds\n\n- There is no one-step take. The admin user unassigns the case, then assigns it to themselves. In between, no one can action it.\n\n### Mock data\n\n- Decided cases are held by no one. Six accepted certificates that a basic user held lost their holder.\n- The basic user's exploration dashboard lists completed work by who actioned it, and open work by who holds it.\n\n### Requirements and docs that changed with it\n\n- CA-13 is marked Replaced. Its wording stays as the BA wrote it.\n- The CDP requirements log has the new allocation requirements, ALC-R01 to ALC-R15, and questions ALC-Q09 to ALC-Q22.\n- Scenarios VAL-S-044, VAL-S-045, CSA-S-062 and CSA-S-069 now expect the opposite result.\n\n### Not in this change\n\n- v3 does not change.\n- A basic user's lists and search do not change.\n- Who can assign does not change.\n- Changes of holder are still not recorded on registration, packaging data or approved people (CA-14 stays partial).\n- Still open: which message shows when an approved people request is held by someone else and a delegated person is held back.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "requirements": [
+    { "label": "CDP requirements log: allocation, action only your own (ALC-R01 to ALC-R15)", "url": "/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation-action-only-own" },
+    { "label": "CA-13, marked Replaced", "url": "/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements" }
+  ],
+  "pages": [
+    { "label": "Registration, assigned to someone else (admin user)", "url": "/v4/registration/registration-details?ref=R26EP3233343536&persona=admin-user" },
+    { "label": "Registration, unassigned (admin user)", "url": "/v4/registration/registration-details?ref=R26EP4033701777&persona=admin-user" },
+    { "label": "Packaging data, assigned to someone else (admin user)", "url": "/v4/packaging-data/submission-details?ref=R26EP4033701777&persona=admin-user" },
+    { "label": "Approved people, assigned to someone else (admin user)", "url": "/v4/manage-organisation/organisation-details?id=242526&persona=admin-user" },
+    { "label": "Certificate, assigned to someone else (admin user)", "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=116454&persona=admin-user" },
+    { "label": "Registration Completed tab, with Assign (admin user)", "url": "/v4/registration?persona=admin-user&producer-type=large-producer&tab=completed" },
+    { "label": "Certificates Completed tab, with Assign (admin user)", "url": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=completed" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration assigned to someone else",
+      "before": "changes/action-only-assigned-cases/before--registration-held-by-someone-else.png",
+      "after": "changes/action-only-assigned-cases/after--registration-held-by-someone-else.png"
+    },
+    {
+      "label": "Certificate assigned to someone else",
+      "before": "changes/action-only-assigned-cases/before--certificate-held-by-someone-else.png",
+      "after": "changes/action-only-assigned-cases/after--certificate-held-by-someone-else.png"
+    },
+    {
+      "label": "Admin user's registration Completed tab (before: no checkboxes, Assign or Assign to me)",
+      "after": "changes/action-only-assigned-cases/after--registration-completed-tab.png"
+    }
+  ]
+}
