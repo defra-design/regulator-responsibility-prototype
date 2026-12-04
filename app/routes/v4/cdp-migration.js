@@ -764,6 +764,8 @@ var apAllocation = allocationLayer.createAllocation({
   // 30 waiting in Unassigned (user, 3 Dec 2026): every new application that
   // needs review (none is assigned yet), then 24 more. The team keeps its 25.
   seedUnassignedRow: function (r) { return !!(r.check && r.check.isNew) },
+  // After assigning to the team, back on Unassigned to carry on (user, 4 Dec 2026).
+  afterAssignTab: 'unassigned',
   seedUnassigned: 24,
   subNavParam: null,
   allRows: function (req) { return loadRequests(req) },
@@ -1166,7 +1168,7 @@ function organisationTypeFor (record) {
 // page and out of the lists. v3 reads the same data and is untouched.
 var REPLACED_AP_IDS = (function () {
   var byOrg = {}
-  applications.getApplicants(null, { withEnrolments: true }).forEach(function (a) {
+  applications.getApplicants(null, { withEnrolments: true, recentPending: true }).forEach(function (a) {
     if (a.person.type !== 'Approved person') return
     ;(byOrg[a.record.orgId] = byOrg[a.record.orgId] || []).push(a.person)
   })
@@ -1185,7 +1187,7 @@ var REPLACED_AP_IDS = (function () {
 // whose delegated people are basic users now (Q5).
 var SEEDED_REMOVED_IDS = []
 var SEEDED_DEMOTED_ORGS = []
-applications.getApplicants(null, { withEnrolments: true }).forEach(function (a) {
+applications.getApplicants(null, { withEnrolments: true, recentPending: true }).forEach(function (a) {
   if (a.person.type !== 'Approved person' || REPLACED_AP_IDS[a.person.id]) return
   if (a.person.removal) SEEDED_REMOVED_IDS.push(a.person.id)
   if ((a.person.removal || a.person.applicationStatus === 'Rejected') && SEEDED_DEMOTED_ORGS.indexOf(a.record.orgId) === -1) SEEDED_DEMOTED_ORGS.push(a.record.orgId)
@@ -1246,7 +1248,7 @@ function loadRequests (req, uncapped) {
   var removedIds = removedPersonIds(req)
   var rows = []
   // Another nation's producers are never this regulator's, as a transfer.
-  applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }, { withEnrolments: true }).forEach(function (a) {
+  applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }, { withEnrolments: true, recentPending: true }).forEach(function (a) {
     var record = a.record
     if (REPLACED_AP_IDS[a.person.id]) return
     // A delegated person changed to a basic user leaves the queue; one
@@ -1301,7 +1303,8 @@ function loadRequests (req, uncapped) {
   var pending = rows.filter(function (r) { return (r.person.applicationStatus || 'Pending') === 'Pending' })
   var keep = pending.filter(function (r) { return r.check.isNew }).map(function (r) { return r.id })
   pending.filter(function (r) { return !r.check.isNew })
-    .sort(function (a, b) { return a.applicationDateIso < b.applicationDateIso ? 1 : -1 })
+    // Chosen on the date in the data, so the same rows are kept whatever today is.
+    .sort(function (a, b) { return toIsoDate(a.person.originalApplicationDate) < toIsoDate(b.person.originalApplicationDate) ? 1 : -1 })
     .slice(0, AP_PENDING_LIMIT - keep.length)
     .forEach(function (r) { keep.push(r.id) })
   if (uncapped) return rows
@@ -1733,7 +1736,7 @@ function apHistoryFor (req, orgId) {
   var bag = getApplicationOverrides(req)
   var items = []
   function sortKey (date, time) { return toIsoDateTime(date, time) || '' }
-  applications.getApplicants(function (o) { return String(o) !== String(orgId) }, { withEnrolments: true }).forEach(function (a) {
+  applications.getApplicants(function (o) { return String(o) !== String(orgId) }, { withEnrolments: true, recentPending: true }).forEach(function (a) {
     var p = a.person
     var date = p.applicationDate || a.record.date
     var check = chCheckFor(p, a.record)

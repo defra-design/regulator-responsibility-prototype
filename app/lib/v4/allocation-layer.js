@@ -180,6 +180,8 @@ function futureView (req) {
 //                    producer, and assigning or unassigning one moves all.
 //   familyOwners(req) optional: { producer: assignee } from another process,
 //                    taken by a producer here that nobody holds yet
+//   afterAssignTab   optional: the tab a confirmed assign to the team lands
+//                    on (default 'team')
 //   seedUnassignedRow optional: row => true for a row the seed leaves
 //                    unassigned, outside the seedUnassigned count
 //   seedUnassignedFamilies optional: producers (familyKeyOf values) the seed
@@ -929,7 +931,7 @@ function createAllocation (config) {
       enter(req)
       var value = lane(req.session.data[bulkKeys.LANE])
       var proposed = req.session.data[bulkKeys.PROPOSED] || {}
-      var target = (req.session.data[keys.PENDING_ASSIGN] || {}).tab === 'completed' ? 'completed' : 'team'
+      var target = (req.session.data[keys.PENDING_ASSIGN] || {}).tab === 'completed' ? 'completed' : (config.afterAssignTab || 'team')
       // Confirmed already (Back, then Confirm again): nothing left to assign.
       if (!Object.keys(proposed).length) return backToList(req, res, value, target)
       // Someone may have taken cases since the review page was shown. If that

@@ -288,6 +288,13 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
   `organisations.json` (900181 to 900188) with their people in
   `app/data/enrolments.json`. v4 reads them through
   `applications.getApplicants(..., { withEnrolments: true })`; v3 does not.
+- **Pending is recent** (user, 4 Dec 2026). Regulators decide within 28
+  days, so v4 moves every pending application into the last 28 days, relative
+  to today (`getApplicants(..., { recentPending: true })`). Each person keeps
+  the same offset, so the list order is stable. The date in the data is kept
+  as `originalApplicationDate`, and the 55-row cap is chosen on it. Decided
+  applications keep their dates. After assigning to the team, the admin user
+  lands back on Unassigned (`afterAssignTab`, approved people only).
 - **Decided in the data.** `person.decision` (by, date, time, reason) and
   `person.removal` in `submissions.json` or `enrolments.json` are read as a
   session decision is: card, list, history, and the delegated people become
