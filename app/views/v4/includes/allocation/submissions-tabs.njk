@@ -192,7 +192,7 @@
         {# The package's pagination reads the page's `pagination`, set by the
            route for this tab, and shows nothing for one page. #}
         {% if _b.pagination %}
-          {% include "node_modules/defra-internal-frontend/dist/wrc/components/pagination/template.njk" %}
+          {% include "wrc/components/pagination/template.njk" %}
         {% endif %}
       {% else %}
         <p class="govuk-body">{{ _b.emptyText }}</p>
@@ -247,7 +247,7 @@
   {% include aboveTabsInclude %}
 {% endif %}
 
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/tabs-list/macro.njk" import wrcTabsList %}
+{% from "wrc/components/tabs-list/macro.njk" import wrcTabsList %}
 
 <div class="govuk-tabs">
 

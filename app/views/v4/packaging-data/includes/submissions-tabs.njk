@@ -43,7 +43,7 @@
    2026-11-11-v4-resubmission-tree-rows). #}
 {% import "v4/packaging-data/includes/previous-submissions.njk" as prevSubs with context %}
 
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
+{% from "wrc/components/sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
 
 <div class="govuk-tabs">
 
@@ -118,7 +118,7 @@
 
       {# The package's pagination reads `pagination` and shows nothing for one page. #}
       {% set pagination = listPagination %}
-      {% include "node_modules/defra-internal-frontend/dist/wrc/components/pagination/template.njk" %}
+      {% include "wrc/components/pagination/template.njk" %}
 
     {% else %}
       <p class="govuk-body">{{ emptyText }}</p>

@@ -52,9 +52,9 @@ package's:
 ### Calling the components
 
 ```nunjucks
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/header/macro.njk" import wrcHeader %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/service-header/macro.njk" import wrcServiceHeader %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/footer/macro.njk" import wrcFooter %}
+{% from "wrc/components/header/macro.njk" import wrcHeader %}
+{% from "wrc/components/service-header/macro.njk" import wrcServiceHeader %}
+{% from "wrc/components/footer/macro.njk" import wrcFooter %}
 
 {{ wrcHeader({ navigation: accountNavigation }) }}
 

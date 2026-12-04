@@ -6,17 +6,17 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
 {# The Defra chrome comes from the defra-internal-frontend package. #}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/header/macro.njk" import wrcHeader %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/service-header/macro.njk" import wrcServiceHeader %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/footer/macro.njk" import wrcFooter %}
+{% from "wrc/components/header/macro.njk" import wrcHeader %}
+{% from "wrc/components/service-header/macro.njk" import wrcServiceHeader %}
+{% from "wrc/components/footer/macro.njk" import wrcFooter %}
 
 {# Page components from the package. Imported here once, so every page that
    extends this layout can call them. #}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/subnavigation/macro.njk" import wrcSubnavigation %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/submission-status-tag/macro.njk" import wrcSubmissionStatusTag %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/status-tag/macro.njk" import wrcStatusTag %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/search/macro.njk" import wrcSearch %}
-{% from "node_modules/defra-internal-frontend/dist/wrc/components/heading/macro.njk" import wrcHeading %}
+{% from "wrc/components/subnavigation/macro.njk" import wrcSubnavigation %}
+{% from "wrc/components/submission-status-tag/macro.njk" import wrcSubmissionStatusTag %}
+{% from "wrc/components/status-tag/macro.njk" import wrcStatusTag %}
+{% from "wrc/components/search/macro.njk" import wrcSearch %}
+{% from "wrc/components/heading/macro.njk" import wrcHeading %}
 
 {# Defra favicon, from https://digital.defra.gov.uk/design/branding. #}
 {% block headIcons %}
