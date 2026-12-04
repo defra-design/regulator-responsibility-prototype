@@ -81,6 +81,7 @@
             {{ alloc.headLead(kind, id) }}
             {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: "Organisation", sort: listSort, firstColumn: true }) }}
             {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: "Organisation ID", sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisationType", columnLabel: "Organisation type", sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {{ wrcSortingColumnHeader({ columnName: "applications", columnLabel: "Applications", sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "type", columnLabel: "Application type", sort: listSort }) }}
@@ -94,6 +95,9 @@
               {# Lands on the tab that holds this application (user, 3 Dec 2026). #}
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}#{{ 'delegated-persons' if app.person.type == 'Delegated person' else 'approved-person' }}">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell">{{ app.submissionId }}</td>
+              {# Tells a Companies House company (needs checking by hand when
+                 it is pending) from one not on Companies House (user, 4 Dec 2026). #}
+              <td class="govuk-table__cell">{{ app.check.organisationType or "Not provided" }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationAt }}">{{ app.applicationDate or '—' }}</td>
               {# One row per application (brief 2026-12-03): approved person
                  or delegated person. #}

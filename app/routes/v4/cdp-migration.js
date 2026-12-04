@@ -2660,6 +2660,7 @@ function registerCdpMigrationRoutes (router) {
   var AP_SORT_COLUMNS = Object.assign({
     organisation: function (r) { return String(r.organisation || '').toLowerCase() },
     organisationId: function (r) { return String(r.submissionId || '') },
+    organisationType: function (r) { return String(r.check.organisationType || '').toLowerCase() },
     dateSubmitted: function (r) { return r.applicationAt || '' },
     applications: function (r) { return r.typeSortValue },
     type: function (r) { return r.requestType || '' }
