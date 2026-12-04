@@ -90,6 +90,18 @@ flowchart TD
   style REV fill:#f3f2f1,stroke:#b1b4b6
 ```
 
+## Application types
+
+The five types of application, and where each one is in the prototype. [Approved people user flows](/docs/cdp-across-journeys/flows/approved-people-user-flows) shows each one as a lane of screens.
+
+| Type | Check | Example in the prototype | Lane |
+|---|---|---|---|
+| New approved person, Companies House company, verified | Verified via the front end: auto accepted | HAPPY PLANTS LIMITED (900143), in Completed | New approved person verified on Companies House: auto accepted |
+| New approved person, Companies House company, not verified | Not verified, needs assessing: details entered by hand | Brightwater Bottling Ltd (900186), in Unassigned | New approved person on Companies House that couldn't be verified |
+| New approved person, not on Companies House | Not verified, needs assessing | Fenwick & Dale, a partnership (900182), in Unassigned; 4 more types beside it | New approved person, not on Companies House |
+| Change of approved person | Not verified, needs assessing | DISTRIBUTION SUPPLIES LTD (353637), in Unassigned | Change of approved person |
+| Delegated person | Not verified, needs assessing. Listed as a Change (user, 4 Dec 2026) | Excel ManufacturingLimited (585960), a consultant, in Unassigned | Delegated person |
+
 ## The paths, in short
 
 | Application | Company type and check | What the system does | What the regulator does |

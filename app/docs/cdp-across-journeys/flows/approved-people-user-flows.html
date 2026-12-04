@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Approved people user flows</title>
+  <meta name="description" content="v4 approved and delegated people: assigning work, each type of application (new on Companies House and verified, new on Companies House but not verified, new not on Companies House, change of approved person, delegated person), Completed, removing an approved person and nominating a new one, and delegated people.">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-12-04">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+    .flow-container { padding: 0 30px; max-width: none; }
+    .flow-scenario { margin-bottom: 50px; }
+    .flow-scenario__head { max-width: 60em; }
+    .flow-scenario__actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 10px;
+      padding-top: 8px;
+      border-top: 1px solid #b1b4b6;
+    }
+    .flow-scenario__actions .govuk-button {
+      margin-bottom: 0;
+      padding: 7px 14px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
+    .flow-group__break { margin-top: 60px; margin-bottom: 40px; border-bottom-width: 4px; border-bottom-color: #0b0c0c; }
+    .flow-group__heading { margin-bottom: 30px; }
+    .flow-scroll { overflow-x: auto; padding: 10px; background: #f3f2f1; }
+    .flow-scroll svg { display: block; }
+    .flow-views .govuk-radios__label { white-space: nowrap; }
+    @media print {
+      body > header, body > footer, .govuk-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .govuk-footer, .govuk-button, .flow-views { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="flow-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Userflow</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">Documentation</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <span class="govuk-caption-xl">Userflow diagram</span>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-2">Approved people user flows</h1>
+      
+
+<nav id="flow-contents" aria-label="Contents" class="govuk-!-margin-bottom-6 govuk-!-margin-top-8">
+  <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Contents</h2>
+  <ul class="govuk-list govuk-!-margin-bottom-0">
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-assign-work">Assign work</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-1">Assign applications to the team</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-action-each-type-of-application">Action each type of application</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-2">New approved person verified on Companies House: auto accepted</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-3">New approved person on Companies House that couldn't be verified: take it and accept it</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-4">New approved person, not on Companies House: take it and reject it with a reason</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-5">Change of approved person: take it from the queue and accept it</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-6">Delegated person: take it and accept it</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-basic-user">Basic user</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-7">Action an application from To action</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-completed">Completed</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-8">Check a rejected change of approved person</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-9">Check an auto accepted person who was removed later</a></li>
+      </ul>
+    </li>
+    <li class="govuk-!-margin-bottom-2"><a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="#group-find-an-organisation">Find an organisation</a>
+      <ul class="govuk-list govuk-!-margin-top-1 govuk-!-margin-bottom-0 govuk-!-padding-left-4">
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-10">Remove an auto accepted approved person and nominate someone new</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-11">See a delegated person</a></li>
+        <li>&mdash; <a class="govuk-link govuk-link--no-visited-state" href="#scenario-h-12">A delegated person waits for the approved person</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-assign-work">Assign work</h2>
+<section class="flow-scenario" aria-labelledby="scenario-h-1">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-1">Assign applications to the team</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Select applications in Unassigned, set how many each person gets, check and confirm.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-1">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-1" data-filename="approved-people-user-flows-1.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-1">{"group":"Assign work","name":"Assign applications to the team","tiles":[{"x":32,"y":76,"w":550,"h":644.53125,"label":"1. Unassigned","note":"","missing":null},{"x":712,"y":76,"w":550,"h":2668.7890625,"label":"2. Set how many each person gets","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":401.7578125,"label":"3. Check the split","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":558.59375,"label":"4. Assigned to team, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Assign","dashed":false,"hl":{"x":106.7734375,"y":407.7265625,"w":40.818115234375,"h":22.328125},"sx":148.591552734375,"sy":418.890625,"ex":706,"ey":102},{"from":1,"to":2,"label":"Continue","dashed":false,"hl":{"x":777.75,"y":2708.2734375,"w":48.99560546875,"h":22.328125},"sx":827.74560546875,"sy":2719.4375,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Confirm","dashed":false,"hl":{"x":1457.75,"y":293.859375,"w":44.8934326171875,"h":22.328125},"sx":1503.6434326171875,"sy":305.0234375,"ex":2066,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="2777" viewBox="0 0 2654 2777" role="img" aria-label="Assign applications to the team — userflow diagram">
+<defs><marker id="arr-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="2654" height="2777" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Unassigned</text>
+<clipPath id="clip-0-0"><rect x="32" y="76" width="550" height="644.53125"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1046.71875" clip-path="url(#clip-0-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/6d9946e752a44b1a.png"/>
+</a>
+<rect x="32" y="76" width="550" height="644.53125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="736.53125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Set how many each person gets</text>
+<clipPath id="clip-0-1"><rect x="712" y="76" width="550" height="2668.7890625"/></clipPath>
+<a href="/v4/approved-persons/distribute-settings" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="2816.171875" clip-path="url(#clip-0-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/fed1d2615ba6bc1a.png"/>
+</a>
+<rect x="712" y="76" width="550" height="2668.7890625" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="2760.7890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Check the split</text>
+<clipPath id="clip-0-2"><rect x="1392" y="76" width="550" height="401.7578125"/></clipPath>
+<a href="/v4/approved-persons/distribute-review" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="401.7578125" clip-path="url(#clip-0-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/954a385d08175071.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="401.7578125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to team, with a banner</text>
+<clipPath id="clip-0-3"><rect x="2072" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?tab=team" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="1217.3046875" clip-path="url(#clip-0-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/a00bee1d0c3cca58.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="2347" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="106.7734375" y="407.7265625" width="40.818115234375" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M148.591552734375 418.890625 C 427.2957763671875 418.890625, 427.2957763671875 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-0)"/>
+<text x="427.2957763671875" y="250.4453125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assign</text>
+<rect x="777.75" y="2708.2734375" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M827.74560546875 2719.4375 C 1106.872802734375 2719.4375, 1106.872802734375 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-0)"/>
+<text x="1106.872802734375" y="1400.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+<rect x="1457.75" y="293.859375" width="44.8934326171875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1503.6434326171875 305.0234375 C 1784.8217163085938 305.0234375, 1784.8217163085938 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-0)"/>
+<text x="1784.8217163085938" y="193.51171875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Confirm</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-action-each-type-of-application">Action each type of application</h2>
+<section class="flow-scenario" aria-labelledby="scenario-h-2">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-2">New approved person verified on Companies House: auto accepted</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Verified via the front end. The system accepts it, so it goes straight to Completed with no one assigned.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-2">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-2" data-filename="approved-people-user-flows-2.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-2">{"group":"Action each type of application","name":"New approved person verified on Companies House: auto accepted","tiles":[{"x":32,"y":76,"w":550,"h":661.6717529296875,"label":"1. Completed, sorted by status","note":"","missing":null},{"x":712,"y":76,"w":550,"h":773.4375,"label":"2. Auto accepted, verified on Companies House","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Organisation name","dashed":false,"hl":{"x":125.6796875,"y":701.135986328125,"w":40.3951416015625,"h":22.3482666015625},"sx":167.0748291015625,"sy":712.3101196289062,"ex":706,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1294" height="882" viewBox="0 0 1294 882" role="img" aria-label="New approved person verified on Companies House: auto accepted — userflow diagram">
+<defs><marker id="arr-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="1294" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Completed, sorted by status</text>
+<clipPath id="clip-1-0"><rect x="32" y="76" width="550" height="661.6717529296875"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=completed&amp;sort=status%5Bdesc%5D" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1256.8359375" clip-path="url(#clip-1-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/7cb24f50be400f43.png"/>
+</a>
+<rect x="32" y="76" width="550" height="661.6717529296875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="753.6717529296875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Auto accepted, verified on Companies House</text>
+<clipPath id="clip-1-1"><rect x="712" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900128" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="944.8828125" clip-path="url(#clip-1-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/1ca954cb7cef4cd3.png"/>
+</a>
+<rect x="712" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="125.6796875" y="701.135986328125" width="40.3951416015625" height="22.3482666015625" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M167.0748291015625 712.3101196289062 C 436.53741455078125 712.3101196289062, 436.53741455078125 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-1)"/>
+<text x="436.53741455078125" y="397.1550598144531" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-3">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-3">New approved person on Companies House that couldn't be verified: take it and accept it</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Not verified, needs assessing. The Companies House check was down, so the details were entered by hand.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-3">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-3" data-filename="approved-people-user-flows-3.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-3">{"group":"Action each type of application","name":"New approved person on Companies House that couldn't be verified: take it and accept it","tiles":[{"x":32,"y":76,"w":550,"h":558.59375,"label":"1. Unassigned, page 2","note":"","missing":null},{"x":712,"y":76,"w":550,"h":558.59375,"label":"2. Assigned to you, with a banner","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":590.390625,"label":"3. Assigned to me","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":773.4375,"label":"4. Organisation page: details entered by hand","note":"","missing":null},{"x":2752,"y":76,"w":550,"h":395.3125,"label":"5. Confirm the decision","note":"","missing":null},{"x":3432,"y":76,"w":550,"h":773.4375,"label":"6. Accepted, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Assign to me","dashed":false,"hl":{"x":148.036865234375,"y":407.7265625,"w":63.510986328125,"h":22.328125},"sx":212.5478515625,"sy":418.890625,"ex":706,"ey":102},{"from":1,"to":2,"label":"Assigned to me","dashed":false,"hl":{"x":865.5875244140625,"y":432.21875,"w":74.521728515625,"h":16.7421875},"sx":941.1092529296875,"sy":440.58984375,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Organisation name","dashed":false,"hl":{"x":1492.5546875,"y":459.9403076171875,"w":77.0797119140625,"h":13.3046875},"sx":1570.6343994140625,"sy":466.5926513671875,"ex":2066,"ey":102},{"from":3,"to":4,"label":"Accept","dashed":false,"hl":{"x":2155.796875,"y":693.8984375,"w":41.274658203125,"h":22.328125},"sx":2198.071533203125,"sy":705.0625,"ex":2746,"ey":102},{"from":4,"to":5,"label":"Continue","dashed":false,"hl":{"x":2817.75,"y":287.4140625,"w":48.99560546875,"h":22.328125},"sx":2867.74560546875,"sy":298.578125,"ex":3426,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4014" height="882" viewBox="0 0 4014 882" role="img" aria-label="New approved person on Companies House that couldn't be verified: take it and accept it — userflow diagram">
+<defs><marker id="arr-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="4014" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Unassigned, page 2</text>
+<clipPath id="clip-2-0"><rect x="32" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned&amp;page=2" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="821.9921875" clip-path="url(#clip-2-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/258ca6e6519a2bee.png"/>
+</a>
+<rect x="32" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to you, with a banner</text>
+<clipPath id="clip-2-1"><rect x="712" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1123.203125" clip-path="url(#clip-2-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/c78d1155deb87d20.png"/>
+</a>
+<rect x="712" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to me</text>
+<clipPath id="clip-2-2"><rect x="1392" y="76" width="550" height="590.390625"/></clipPath>
+<a href="/v4/approved-persons/index?tab=mine" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="590.390625" clip-path="url(#clip-2-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/a71d8a489610c1ab.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="590.390625" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Organisation page: details entered by hand</text>
+<clipPath id="clip-2-3"><rect x="2072" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900186" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="1015.78125" clip-path="url(#clip-2-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/a286406a20de02af.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="2347" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="2765" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2765" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">5</text>
+<text x="2788" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Confirm the decision</text>
+<clipPath id="clip-2-4"><rect x="2752" y="76" width="550" height="395.3125"/></clipPath>
+<a href="/v4/approved-persons/accept-application?id=app-9506" target="_blank" rel="noopener">
+<image x="2752" y="76" width="550" height="395.3125" clip-path="url(#clip-2-4)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/4106e0dfc2865ceb.png"/>
+</a>
+<rect x="2752" y="76" width="550" height="395.3125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="3445" cy="48" r="13" fill="#0b0c0c"/>
+<text x="3445" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">6</text>
+<text x="3468" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Accepted, with a banner</text>
+<clipPath id="clip-2-5"><rect x="3432" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900186" target="_blank" rel="noopener">
+<image x="3432" y="76" width="550" height="1059.609375" clip-path="url(#clip-2-5)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/b7a61f9e8c791cf4.png"/>
+</a>
+<rect x="3432" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="3707" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="148.036865234375" y="407.7265625" width="63.510986328125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M212.5478515625 418.890625 C 459.27392578125 418.890625, 459.27392578125 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-2)"/>
+<text x="459.27392578125" y="250.4453125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assign to me</text>
+<rect x="865.5875244140625" y="432.21875" width="74.521728515625" height="16.7421875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M941.1092529296875 440.58984375 C 1163.5546264648438 440.58984375, 1163.5546264648438 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-2)"/>
+<text x="1163.5546264648438" y="261.294921875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assigned to me</text>
+<rect x="1492.5546875" y="459.9403076171875" width="77.0797119140625" height="13.3046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1570.6343994140625 466.5926513671875 C 1818.3171997070312 466.5926513671875, 1818.3171997070312 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-2)"/>
+<text x="1818.3171997070312" y="274.29632568359375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+<rect x="2155.796875" y="693.8984375" width="41.274658203125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2198.071533203125 705.0625 C 2472.0357666015625 705.0625, 2472.0357666015625 102, 2746 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-2)"/>
+<text x="2472.0357666015625" y="393.53125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Accept</text>
+<rect x="2817.75" y="287.4140625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2867.74560546875 298.578125 C 3146.872802734375 298.578125, 3146.872802734375 102, 3426 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-2)"/>
+<text x="3146.872802734375" y="190.2890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-4">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-4">New approved person, not on Companies House: take it and reject it with a reason</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Not verified, needs assessing. A partnership's first approved person, rejected with one of the 8 fixed reasons.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-4">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-4" data-filename="approved-people-user-flows-4.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-4">{"group":"Action each type of application","name":"New approved person, not on Companies House: take it and reject it with a reason","tiles":[{"x":32,"y":76,"w":550,"h":558.59375,"label":"1. Unassigned, page 2","note":"","missing":null},{"x":712,"y":76,"w":550,"h":558.59375,"label":"2. Assigned to you, with a banner","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":590.390625,"label":"3. Assigned to me","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":773.4375,"label":"4. Organisation page: a partnership, no Companies House number","note":"","missing":null},{"x":2752,"y":76,"w":550,"h":644.53125,"label":"5. Choose a reason","note":"","missing":null},{"x":3432,"y":76,"w":550,"h":773.4375,"label":"6. Rejected, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Assign to me","dashed":false,"hl":{"x":148.036865234375,"y":407.7265625,"w":63.510986328125,"h":22.328125},"sx":212.5478515625,"sy":418.890625,"ex":706,"ey":102},{"from":1,"to":2,"label":"Assigned to me","dashed":false,"hl":{"x":865.5875244140625,"y":432.21875,"w":74.521728515625,"h":16.7421875},"sx":941.1092529296875,"sy":440.58984375,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Organisation name","dashed":false,"hl":{"x":1492.5546875,"y":459.9403076171875,"w":53.762451171875,"h":13.3046875},"sx":1547.317138671875,"sy":466.5926513671875,"ex":2066,"ey":102},{"from":3,"to":4,"label":"Reject","dashed":false,"hl":{"x":2197.516845703125,"y":652.6484375,"w":39.4552001953125,"h":22.328125},"sx":2237.9720458984375,"sy":663.8125,"ex":2746,"ey":102},{"from":4,"to":5,"label":"Reject application","dashed":false,"hl":{"x":2817.75,"y":559.40625,"w":80.7589111328125,"h":22.328125},"sx":2899.5089111328125,"sy":570.5703125,"ex":3426,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-4" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4014" height="882" viewBox="0 0 4014 882" role="img" aria-label="New approved person, not on Companies House: take it and reject it with a reason — userflow diagram">
+<defs><marker id="arr-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="4014" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Unassigned, page 2</text>
+<clipPath id="clip-3-0"><rect x="32" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned&amp;page=2" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="821.9921875" clip-path="url(#clip-3-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/5b15db37fb0221e4.png"/>
+</a>
+<rect x="32" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to you, with a banner</text>
+<clipPath id="clip-3-1"><rect x="712" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1123.203125" clip-path="url(#clip-3-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/c78d1155deb87d20.png"/>
+</a>
+<rect x="712" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to me</text>
+<clipPath id="clip-3-2"><rect x="1392" y="76" width="550" height="590.390625"/></clipPath>
+<a href="/v4/approved-persons/index?tab=mine" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="590.390625" clip-path="url(#clip-3-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/ee70ef3348cb3588.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="590.390625" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Organisation page: a partnership, no Companies House number</text>
+<clipPath id="clip-3-3"><rect x="2072" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900182" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="974.53125" clip-path="url(#clip-3-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/4322f9562e93f271.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="2347" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="2765" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2765" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">5</text>
+<text x="2788" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Choose a reason</text>
+<clipPath id="clip-3-4"><rect x="2752" y="76" width="550" height="644.53125"/></clipPath>
+<a href="/v4/approved-persons/reject-application?id=app-9502" target="_blank" rel="noopener">
+<image x="2752" y="76" width="550" height="667.3046875" clip-path="url(#clip-3-4)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/eb87fabed99b9846.png"/>
+</a>
+<rect x="2752" y="76" width="550" height="644.53125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="3027" y="736.53125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="3445" cy="48" r="13" fill="#0b0c0c"/>
+<text x="3445" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">6</text>
+<text x="3468" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Rejected, with a banner</text>
+<clipPath id="clip-3-5"><rect x="3432" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900182" target="_blank" rel="noopener">
+<image x="3432" y="76" width="550" height="1134.8046875" clip-path="url(#clip-3-5)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/0ae66c04b56eea30.png"/>
+</a>
+<rect x="3432" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="3707" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="148.036865234375" y="407.7265625" width="63.510986328125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M212.5478515625 418.890625 C 459.27392578125 418.890625, 459.27392578125 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-3)"/>
+<text x="459.27392578125" y="250.4453125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assign to me</text>
+<rect x="865.5875244140625" y="432.21875" width="74.521728515625" height="16.7421875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M941.1092529296875 440.58984375 C 1163.5546264648438 440.58984375, 1163.5546264648438 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-3)"/>
+<text x="1163.5546264648438" y="261.294921875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assigned to me</text>
+<rect x="1492.5546875" y="459.9403076171875" width="53.762451171875" height="13.3046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1547.317138671875 466.5926513671875 C 1806.6585693359375 466.5926513671875, 1806.6585693359375 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-3)"/>
+<text x="1806.6585693359375" y="274.29632568359375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+<rect x="2197.516845703125" y="652.6484375" width="39.4552001953125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2237.9720458984375 663.8125 C 2491.9860229492188 663.8125, 2491.9860229492188 102, 2746 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-3)"/>
+<text x="2491.9860229492188" y="372.90625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Reject</text>
+<rect x="2817.75" y="559.40625" width="80.7589111328125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2899.5089111328125 570.5703125 C 3162.7544555664062 570.5703125, 3162.7544555664062 102, 3426 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-3)"/>
+<text x="3162.7544555664062" y="326.28515625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Reject application</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-5">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-5">Change of approved person: take it from the queue and accept it</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Not verified, needs assessing. The admin user assigns it to themselves, opens it from Assigned to me and accepts it.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-5">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-5" data-filename="approved-people-user-flows-5.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-5">{"group":"Action each type of application","name":"Change of approved person: take it from the queue and accept it","tiles":[{"x":32,"y":76,"w":550,"h":644.53125,"label":"1. Unassigned","note":"","missing":null},{"x":712,"y":76,"w":550,"h":558.59375,"label":"2. Assigned to you, with a banner","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":598.125,"label":"3. Assigned to me","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":773.4375,"label":"4. Organisation page: a change of approved person","note":"","missing":null},{"x":2752,"y":76,"w":550,"h":395.3125,"label":"5. Confirm the decision","note":"","missing":null},{"x":3432,"y":76,"w":550,"h":773.4375,"label":"6. Accepted, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Assign to me","dashed":false,"hl":{"x":148.036865234375,"y":407.7265625,"w":63.510986328125,"h":22.328125},"sx":212.5478515625,"sy":418.890625,"ex":706,"ey":102},{"from":1,"to":2,"label":"Assigned to me","dashed":false,"hl":{"x":865.5875244140625,"y":432.21875,"w":74.521728515625,"h":16.7421875},"sx":941.1092529296875,"sy":440.58984375,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Organisation name","dashed":false,"hl":{"x":1492.5546875,"y":459.3092041015625,"w":90.044189453125,"h":22.3482666015625},"sx":1583.598876953125,"sy":470.48333740234375,"ex":2066,"ey":102},{"from":3,"to":4,"label":"Accept","dashed":false,"hl":{"x":2155.796875,"y":672.4140625,"w":41.274658203125,"h":22.328125},"sx":2198.071533203125,"sy":683.578125,"ex":2746,"ey":102},{"from":4,"to":5,"label":"Continue","dashed":false,"hl":{"x":2817.75,"y":287.4140625,"w":48.99560546875,"h":22.328125},"sx":2867.74560546875,"sy":298.578125,"ex":3426,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-5" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4014" height="882" viewBox="0 0 4014 882" role="img" aria-label="Change of approved person: take it from the queue and accept it — userflow diagram">
+<defs><marker id="arr-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="4014" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Unassigned</text>
+<clipPath id="clip-4-0"><rect x="32" y="76" width="550" height="644.53125"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1046.71875" clip-path="url(#clip-4-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/c490f5616ad03936.png"/>
+</a>
+<rect x="32" y="76" width="550" height="644.53125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="736.53125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to you, with a banner</text>
+<clipPath id="clip-4-1"><rect x="712" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1115.46875" clip-path="url(#clip-4-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/a590e7775ac72f7c.png"/>
+</a>
+<rect x="712" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to me</text>
+<clipPath id="clip-4-2"><rect x="1392" y="76" width="550" height="598.125"/></clipPath>
+<a href="/v4/approved-persons/index?tab=mine" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="598.125" clip-path="url(#clip-4-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/dd619e37d93cd9f2.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="598.125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Organisation page: a change of approved person</text>
+<clipPath id="clip-4-3"><rect x="2072" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=353637" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="1157.578125" clip-path="url(#clip-4-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/f39b6b7e2d37c109.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="2347" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="2765" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2765" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">5</text>
+<text x="2788" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Confirm the decision</text>
+<clipPath id="clip-4-4"><rect x="2752" y="76" width="550" height="395.3125"/></clipPath>
+<a href="/v4/approved-persons/accept-application?id=app-8095" target="_blank" rel="noopener">
+<image x="2752" y="76" width="550" height="395.3125" clip-path="url(#clip-4-4)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/6fcbb412bd27142e.png"/>
+</a>
+<rect x="2752" y="76" width="550" height="395.3125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="3445" cy="48" r="13" fill="#0b0c0c"/>
+<text x="3445" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">6</text>
+<text x="3468" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Accepted, with a banner</text>
+<clipPath id="clip-4-5"><rect x="3432" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=353637" target="_blank" rel="noopener">
+<image x="3432" y="76" width="550" height="1212.1484375" clip-path="url(#clip-4-5)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/57da72b5cf8f1e13.png"/>
+</a>
+<rect x="3432" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="3707" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="148.036865234375" y="407.7265625" width="63.510986328125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M212.5478515625 418.890625 C 459.27392578125 418.890625, 459.27392578125 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-4)"/>
+<text x="459.27392578125" y="250.4453125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assign to me</text>
+<rect x="865.5875244140625" y="432.21875" width="74.521728515625" height="16.7421875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M941.1092529296875 440.58984375 C 1163.5546264648438 440.58984375, 1163.5546264648438 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-4)"/>
+<text x="1163.5546264648438" y="261.294921875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assigned to me</text>
+<rect x="1492.5546875" y="459.3092041015625" width="90.044189453125" height="22.3482666015625" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1583.598876953125 470.48333740234375 C 1824.7994384765625 470.48333740234375, 1824.7994384765625 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-4)"/>
+<text x="1824.7994384765625" y="276.2416687011719" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+<rect x="2155.796875" y="672.4140625" width="41.274658203125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2198.071533203125 683.578125 C 2472.0357666015625 683.578125, 2472.0357666015625 102, 2746 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-4)"/>
+<text x="2472.0357666015625" y="382.7890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Accept</text>
+<rect x="2817.75" y="287.4140625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2867.74560546875 298.578125 C 3146.872802734375 298.578125, 3146.872802734375 102, 3426 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-4)"/>
+<text x="3146.872802734375" y="190.2890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-6">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-6">Delegated person: take it and accept it</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Not verified, needs assessing. Always a change; this one is a consultant, not an employee.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-6">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-6" data-filename="approved-people-user-flows-6.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-6">{"group":"Action each type of application","name":"Delegated person: take it and accept it","tiles":[{"x":32,"y":76,"w":550,"h":558.59375,"label":"1. Unassigned","note":"","missing":null},{"x":712,"y":76,"w":550,"h":558.59375,"label":"2. Assigned to you, with a banner","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":590.390625,"label":"3. Assigned to me","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":773.4375,"label":"4. Organisation page: delegated people tab","note":"","missing":null},{"x":2752,"y":76,"w":550,"h":395.3125,"label":"5. Confirm the decision","note":"","missing":null},{"x":3432,"y":76,"w":550,"h":773.4375,"label":"6. Accepted, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Assign to me","dashed":false,"hl":{"x":148.036865234375,"y":407.7265625,"w":63.510986328125,"h":22.328125},"sx":212.5478515625,"sy":418.890625,"ex":706,"ey":102},{"from":1,"to":2,"label":"Assigned to me","dashed":false,"hl":{"x":865.5875244140625,"y":432.21875,"w":74.521728515625,"h":16.7421875},"sx":941.1092529296875,"sy":440.58984375,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Organisation name","dashed":false,"hl":{"x":1492.5546875,"y":459.9403076171875,"w":90.4537353515625,"h":13.3046875},"sx":1584.0084228515625,"sy":466.5926513671875,"ex":2066,"ey":102},{"from":3,"to":4,"label":"Accept","dashed":false,"hl":{"x":2155.796875,"y":728.703125,"w":41.274658203125,"h":22.328125},"sx":2198.071533203125,"sy":739.8671875,"ex":2746,"ey":102},{"from":4,"to":5,"label":"Continue","dashed":false,"hl":{"x":2817.75,"y":287.4140625,"w":48.99560546875,"h":22.328125},"sx":2867.74560546875,"sy":298.578125,"ex":3426,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-6" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4014" height="882" viewBox="0 0 4014 882" role="img" aria-label="Delegated person: take it and accept it — userflow diagram">
+<defs><marker id="arr-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="4014" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Unassigned</text>
+<clipPath id="clip-5-0"><rect x="32" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=unassigned" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1046.71875" clip-path="url(#clip-5-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/acf771540ebc1077.png"/>
+</a>
+<rect x="32" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to you, with a banner</text>
+<clipPath id="clip-5-1"><rect x="712" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1123.203125" clip-path="url(#clip-5-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/8feb921a777c6892.png"/>
+</a>
+<rect x="712" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Assigned to me</text>
+<clipPath id="clip-5-2"><rect x="1392" y="76" width="550" height="590.390625"/></clipPath>
+<a href="/v4/approved-persons/index?tab=mine" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="590.390625" clip-path="url(#clip-5-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/fb1ebeb877865b46.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="590.390625" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Organisation page: delegated people tab</text>
+<clipPath id="clip-5-3"><rect x="2072" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=585960" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="1161.875" clip-path="url(#clip-5-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/a7a74ee6673f7c21.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="2347" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="2765" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2765" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">5</text>
+<text x="2788" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Confirm the decision</text>
+<clipPath id="clip-5-4"><rect x="2752" y="76" width="550" height="395.3125"/></clipPath>
+<a href="/v4/approved-persons/accept-application?id=del-8126" target="_blank" rel="noopener">
+<image x="2752" y="76" width="550" height="395.3125" clip-path="url(#clip-5-4)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/b20388a676310f5c.png"/>
+</a>
+<rect x="2752" y="76" width="550" height="395.3125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="3445" cy="48" r="13" fill="#0b0c0c"/>
+<text x="3445" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">6</text>
+<text x="3468" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Accepted, with a banner</text>
+<clipPath id="clip-5-5"><rect x="3432" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=585960" target="_blank" rel="noopener">
+<image x="3432" y="76" width="550" height="1134.375" clip-path="url(#clip-5-5)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/80ebbcf94f99c789.png"/>
+</a>
+<rect x="3432" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="3707" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="148.036865234375" y="407.7265625" width="63.510986328125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M212.5478515625 418.890625 C 459.27392578125 418.890625, 459.27392578125 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-5)"/>
+<text x="459.27392578125" y="250.4453125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assign to me</text>
+<rect x="865.5875244140625" y="432.21875" width="74.521728515625" height="16.7421875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M941.1092529296875 440.58984375 C 1163.5546264648438 440.58984375, 1163.5546264648438 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-5)"/>
+<text x="1163.5546264648438" y="261.294921875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Assigned to me</text>
+<rect x="1492.5546875" y="459.9403076171875" width="90.4537353515625" height="13.3046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1584.0084228515625 466.5926513671875 C 1825.0042114257812 466.5926513671875, 1825.0042114257812 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-5)"/>
+<text x="1825.0042114257812" y="274.29632568359375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+<rect x="2155.796875" y="728.703125" width="41.274658203125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2198.071533203125 739.8671875 C 2472.0357666015625 739.8671875, 2472.0357666015625 102, 2746 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-5)"/>
+<text x="2472.0357666015625" y="410.93359375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Accept</text>
+<rect x="2817.75" y="287.4140625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2867.74560546875 298.578125 C 3146.872802734375 298.578125, 3146.872802734375 102, 3426 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-5)"/>
+<text x="3146.872802734375" y="190.2890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-basic-user">Basic user</h2>
+<section class="flow-scenario" aria-labelledby="scenario-h-7">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-7">Action an application from To action</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">A basic user opens an application assigned to them and accepts it.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-7">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-7" data-filename="approved-people-user-flows-7.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-7">{"group":"Basic user","name":"Action an application from To action","tiles":[{"x":32,"y":76,"w":550,"h":558.59375,"label":"1. To action","note":"","missing":null},{"x":712,"y":76,"w":550,"h":773.4375,"label":"2. Organisation page: the application is theirs","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":395.3125,"label":"3. Confirm the decision","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":773.4375,"label":"4. Accepted, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Organisation name","dashed":false,"hl":{"x":106.7734375,"y":467.10400390625,"w":64.0816650390625,"h":22.3482666015625},"sx":171.8551025390625,"sy":478.27813720703125,"ex":706,"ey":102},{"from":1,"to":2,"label":"Accept","dashed":false,"hl":{"x":795.796875,"y":683.15625,"w":41.274658203125,"h":22.328125},"sx":838.071533203125,"sy":694.3203125,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Continue","dashed":false,"hl":{"x":1457.75,"y":287.4140625,"w":48.99560546875,"h":22.328125},"sx":1507.74560546875,"sy":298.578125,"ex":2066,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-7" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2654" height="882" viewBox="0 0 2654 882" role="img" aria-label="Action an application from To action — userflow diagram">
+<defs><marker id="arr-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="2654" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">To action</text>
+<clipPath id="clip-6-0"><rect x="32" y="76" width="550" height="558.59375"/></clipPath>
+<a href="/v4/approved-persons/index?persona=basic-user" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="822.8515625" clip-path="url(#clip-6-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/e4773b10b9b2a212.png"/>
+</a>
+<rect x="32" y="76" width="550" height="558.59375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="650.59375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Organisation page: the application is theirs</text>
+<clipPath id="clip-6-1"><rect x="712" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=000128" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1159.296875" clip-path="url(#clip-6-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/c496a725c151e6d2.png"/>
+</a>
+<rect x="712" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Confirm the decision</text>
+<clipPath id="clip-6-2"><rect x="1392" y="76" width="550" height="395.3125"/></clipPath>
+<a href="/v4/approved-persons/accept-application?id=app-8237" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="395.3125" clip-path="url(#clip-6-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/7317d28cdc5741cf.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="395.3125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Accepted, with a banner</text>
+<clipPath id="clip-6-3"><rect x="2072" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=000128" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="1213.8671875" clip-path="url(#clip-6-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/9deddb9fd9fce483.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="2347" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="106.7734375" y="467.10400390625" width="64.0816650390625" height="22.3482666015625" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M171.8551025390625 478.27813720703125 C 438.92755126953125 478.27813720703125, 438.92755126953125 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-6)"/>
+<text x="438.92755126953125" y="280.1390686035156" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+<rect x="795.796875" y="683.15625" width="41.274658203125" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M838.071533203125 694.3203125 C 1112.0357666015625 694.3203125, 1112.0357666015625 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-6)"/>
+<text x="1112.0357666015625" y="388.16015625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Accept</text>
+<rect x="1457.75" y="287.4140625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1507.74560546875 298.578125 C 1786.872802734375 298.578125, 1786.872802734375 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-6)"/>
+<text x="1786.872802734375" y="190.2890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-completed">Completed</h2>
+<section class="flow-scenario" aria-labelledby="scenario-h-8">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-8">Check a rejected change of approved person</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">The reason, who rejected it and when. The organisation's delegated people are now basic users.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-8">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-8" data-filename="approved-people-user-flows-8.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-8">{"group":"Completed","name":"Check a rejected change of approved person","tiles":[{"x":32,"y":76,"w":550,"h":644.53125,"label":"1. Completed, sorted by status","note":"","missing":null},{"x":712,"y":76,"w":550,"h":859.375,"label":"2. Rejected, with the reason","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Organisation name","dashed":false,"hl":{"x":125.6796875,"y":619.7840576171875,"w":49.948974609375,"h":40.4354248046875},"sx":176.628662109375,"sy":640.0017700195312,"ex":706,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-8" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1294" height="968" viewBox="0 0 1294 968" role="img" aria-label="Check a rejected change of approved person — userflow diagram">
+<defs><marker id="arr-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="1294" height="968" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Completed, sorted by status</text>
+<clipPath id="clip-7-0"><rect x="32" y="76" width="550" height="644.53125"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=completed&amp;sort=status%5Bdesc%5D" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1256.8359375" clip-path="url(#clip-7-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/7cb24f50be400f43.png"/>
+</a>
+<rect x="32" y="76" width="550" height="644.53125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="736.53125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Rejected, with the reason</text>
+<clipPath id="clip-7-1"><rect x="712" y="76" width="550" height="859.375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=000103" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1165.7421875" clip-path="url(#clip-7-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/cf776096940aaaed.png"/>
+</a>
+<rect x="712" y="76" width="550" height="859.375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="951.375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="125.6796875" y="619.7840576171875" width="49.948974609375" height="40.4354248046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M176.628662109375 640.0017700195312 C 441.3143310546875 640.0017700195312, 441.3143310546875 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-7)"/>
+<text x="441.3143310546875" y="361.0008850097656" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-9">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-9">Check an auto accepted person who was removed later</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Removed after the system accepted them. The removal and its reason are in the history.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-9">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-9" data-filename="approved-people-user-flows-9.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-9">{"group":"Completed","name":"Check an auto accepted person who was removed later","tiles":[{"x":32,"y":76,"w":550,"h":644.53125,"label":"1. Completed, sorted by status","note":"","missing":null},{"x":712,"y":76,"w":550,"h":910.9375,"label":"2. No approved person; removal in the history","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Organisation name","dashed":false,"hl":{"x":125.6796875,"y":538.4522705078125,"w":37.971435546875,"h":22.3482666015625},"sx":164.651123046875,"sy":549.6264038085938,"ex":706,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-9" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1294" height="1019" viewBox="0 0 1294 1019" role="img" aria-label="Check an auto accepted person who was removed later — userflow diagram">
+<defs><marker id="arr-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="1294" height="1019" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Completed, sorted by status</text>
+<clipPath id="clip-8-0"><rect x="32" y="76" width="550" height="644.53125"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user&amp;tab=completed&amp;sort=status%5Bdesc%5D" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1256.8359375" clip-path="url(#clip-8-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/7cb24f50be400f43.png"/>
+</a>
+<rect x="32" y="76" width="550" height="644.53125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="736.53125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">No approved person; removal in the history</text>
+<clipPath id="clip-8-1"><rect x="712" y="76" width="550" height="910.9375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900101" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="910.9375" clip-path="url(#clip-8-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/8623f74561980689.png"/>
+</a>
+<rect x="712" y="76" width="550" height="910.9375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<rect x="125.6796875" y="538.4522705078125" width="37.971435546875" height="22.3482666015625" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M164.651123046875 549.6264038085938 C 435.3255615234375 549.6264038085938, 435.3255615234375 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-8)"/>
+<text x="435.3255615234375" y="315.8132019042969" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible flow-group__break">
+<h2 class="govuk-heading-l flow-group__heading" id="group-find-an-organisation">Find an organisation</h2>
+<section class="flow-scenario" aria-labelledby="scenario-h-10">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-10">Remove an auto accepted approved person and nominate someone new</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Search for the organisation, remove the approved person with a reason, and nominate a new one.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-10">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-10" data-filename="approved-people-user-flows-10.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-10">{"group":"Find an organisation","name":"Remove an auto accepted approved person and nominate someone new","tiles":[{"x":32,"y":76,"w":550,"h":386.71875,"label":"1. Search for the organisation","note":"","missing":null},{"x":712,"y":76,"w":550,"h":386.71875,"label":"2. Search results","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":773.4375,"label":"3. Auto accepted approved person","note":"","missing":null},{"x":2072,"y":76,"w":550,"h":534.9609375,"label":"4. Why they are being removed","note":"","missing":null},{"x":2752,"y":76,"w":550,"h":395.3125,"label":"5. Has someone been nominated?","note":"","missing":null},{"x":3432,"y":76,"w":550,"h":433.5546875,"label":"6. Who has been nominated","note":"","missing":null},{"x":4112,"y":76,"w":550,"h":426.25,"label":"7. Their name","note":"","missing":null},{"x":4792,"y":76,"w":550,"h":386.71875,"label":"8. Their email address","note":"","missing":null},{"x":5472,"y":76,"w":550,"h":440.4296875,"label":"9. Check the details","note":"","missing":null},{"x":6152,"y":76,"w":550,"h":773.4375,"label":"10. Removed, nominee pending, with a banner","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Search","dashed":false,"hl":{"x":329.257568359375,"y":269.3671875,"w":42.1810302734375,"h":22.328125},"sx":372.4385986328125,"sy":280.53125,"ex":706,"ey":102},{"from":1,"to":2,"label":"Organisation name","dashed":false,"hl":{"x":786.7734375,"y":333.4107666015625,"w":86.8685302734375,"h":13.3046875},"sx":874.6419677734375,"sy":340.0631103515625,"ex":1386,"ey":102},{"from":2,"to":3,"label":"Remove","dashed":false,"hl":{"x":1821.802734375,"y":456.7109375,"w":36.400390625,"h":16.7421875},"sx":1859.203125,"sy":465.08203125,"ex":2066,"ey":102},{"from":3,"to":4,"label":"Continue","dashed":false,"hl":{"x":2137.75,"y":426.955078125,"w":48.99560546875,"h":22.328125},"sx":2187.74560546875,"sy":438.119140625,"ex":2746,"ey":102},{"from":4,"to":5,"label":"Continue","dashed":false,"hl":{"x":2817.75,"y":287.4140625,"w":48.99560546875,"h":22.328125},"sx":2867.74560546875,"sy":298.578125,"ex":3426,"ey":102},{"from":5,"to":6,"label":"Continue","dashed":false,"hl":{"x":3497.75,"y":325.65625,"w":48.99560546875,"h":22.328125},"sx":3547.74560546875,"sy":336.8203125,"ex":4106,"ey":102},{"from":6,"to":7,"label":"Continue","dashed":false,"hl":{"x":4177.75,"y":318.3515625,"w":48.99560546875,"h":22.328125},"sx":4227.74560546875,"sy":329.515625,"ex":4786,"ey":102},{"from":7,"to":8,"label":"Continue","dashed":false,"hl":{"x":4857.75,"y":273.234375,"w":48.99560546875,"h":22.328125},"sx":4907.74560546875,"sy":284.3984375,"ex":5466,"ey":102},{"from":8,"to":9,"label":"Continue","dashed":false,"hl":{"x":5537.75,"y":332.53125,"w":48.99560546875,"h":22.328125},"sx":5587.74560546875,"sy":343.6953125,"ex":6146,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="6734" height="882" viewBox="0 0 6734 882" role="img" aria-label="Remove an auto accepted approved person and nominate someone new — userflow diagram">
+<defs><marker id="arr-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="6734" height="882" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Search for the organisation</text>
+<clipPath id="clip-9-0"><rect x="32" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1046.71875" clip-path="url(#clip-9-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/b4a23bbbad65707b.png"/>
+</a>
+<rect x="32" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="478.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Search results</text>
+<clipPath id="clip-9-1"><rect x="712" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned&amp;reg-search=900143" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1106.4453125" clip-path="url(#clip-9-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/ba7aa19a037a072a.png"/>
+</a>
+<rect x="712" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="478.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Auto accepted approved person</text>
+<clipPath id="clip-9-2"><rect x="1392" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900143" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="894.609375" clip-path="url(#clip-9-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/1d5c9d3653366f33.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="1667" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="2085" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2085" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">4</text>
+<text x="2108" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Why they are being removed</text>
+<clipPath id="clip-9-3"><rect x="2072" y="76" width="550" height="534.9609375"/></clipPath>
+<a href="/v4/manage-organisation/confirm-remove?id=900143&amp;personId=app-9218" target="_blank" rel="noopener">
+<image x="2072" y="76" width="550" height="534.9609375" clip-path="url(#clip-9-3)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/61b83bbc87794b80.png"/>
+</a>
+<rect x="2072" y="76" width="550" height="534.9609375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="2765" cy="48" r="13" fill="#0b0c0c"/>
+<text x="2765" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">5</text>
+<text x="2788" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Has someone been nominated?</text>
+<clipPath id="clip-9-4"><rect x="2752" y="76" width="550" height="395.3125"/></clipPath>
+<a href="/v4/manage-organisation/nominated-new-ap" target="_blank" rel="noopener">
+<image x="2752" y="76" width="550" height="395.3125" clip-path="url(#clip-9-4)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/ba839d9e69316b4e.png"/>
+</a>
+<rect x="2752" y="76" width="550" height="395.3125" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="3445" cy="48" r="13" fill="#0b0c0c"/>
+<text x="3445" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">6</text>
+<text x="3468" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Who has been nominated</text>
+<clipPath id="clip-9-5"><rect x="3432" y="76" width="550" height="433.5546875"/></clipPath>
+<a href="/v4/manage-organisation/select-new-ap" target="_blank" rel="noopener">
+<image x="3432" y="76" width="550" height="433.5546875" clip-path="url(#clip-9-5)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/934786dfb85b5847.png"/>
+</a>
+<rect x="3432" y="76" width="550" height="433.5546875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="4125" cy="48" r="13" fill="#0b0c0c"/>
+<text x="4125" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">7</text>
+<text x="4148" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Their name</text>
+<clipPath id="clip-9-6"><rect x="4112" y="76" width="550" height="426.25"/></clipPath>
+<a href="/v4/manage-organisation/new-ap-name" target="_blank" rel="noopener">
+<image x="4112" y="76" width="550" height="426.25" clip-path="url(#clip-9-6)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/d856e2e27df9fd26.png"/>
+</a>
+<rect x="4112" y="76" width="550" height="426.25" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="4805" cy="48" r="13" fill="#0b0c0c"/>
+<text x="4805" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">8</text>
+<text x="4828" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Their email address</text>
+<clipPath id="clip-9-7"><rect x="4792" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/manage-organisation/new-ap-email" target="_blank" rel="noopener">
+<image x="4792" y="76" width="550" height="386.71875" clip-path="url(#clip-9-7)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/7f4b0ee9322060ea.png"/>
+</a>
+<rect x="4792" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="5485" cy="48" r="13" fill="#0b0c0c"/>
+<text x="5485" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">9</text>
+<text x="5508" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Check the details</text>
+<clipPath id="clip-9-8"><rect x="5472" y="76" width="550" height="440.4296875"/></clipPath>
+<a href="/v4/manage-organisation/check-answers" target="_blank" rel="noopener">
+<image x="5472" y="76" width="550" height="440.4296875" clip-path="url(#clip-9-8)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/39159991391f9eb5.png"/>
+</a>
+<rect x="5472" y="76" width="550" height="440.4296875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<circle cx="6165" cy="48" r="13" fill="#0b0c0c"/>
+<text x="6165" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">10</text>
+<text x="6188" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Removed, nominee pending, with a banner</text>
+<clipPath id="clip-9-9"><rect x="6152" y="76" width="550" height="773.4375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=900143" target="_blank" rel="noopener">
+<image x="6152" y="76" width="550" height="1011.0546875" clip-path="url(#clip-9-9)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/db77610ab6ce8173.png"/>
+</a>
+<rect x="6152" y="76" width="550" height="773.4375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="6427" y="865.4375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="329.257568359375" y="269.3671875" width="42.1810302734375" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M372.4385986328125 280.53125 C 539.2192993164062 280.53125, 539.2192993164062 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="539.2192993164062" y="181.265625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Search</text>
+<rect x="786.7734375" y="333.4107666015625" width="86.8685302734375" height="13.3046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M874.6419677734375 340.0631103515625 C 1130.3209838867188 340.0631103515625, 1130.3209838867188 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="1130.3209838867188" y="211.03155517578125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+<rect x="1821.802734375" y="456.7109375" width="36.400390625" height="16.7421875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M1859.203125 465.08203125 C 1962.6015625 465.08203125, 1962.6015625 102, 2066 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="1962.6015625" y="273.541015625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Remove</text>
+<rect x="2137.75" y="426.955078125" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2187.74560546875 438.119140625 C 2466.872802734375 438.119140625, 2466.872802734375 102, 2746 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="2466.872802734375" y="260.0595703125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+<rect x="2817.75" y="287.4140625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M2867.74560546875 298.578125 C 3146.872802734375 298.578125, 3146.872802734375 102, 3426 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="3146.872802734375" y="190.2890625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+<rect x="3497.75" y="325.65625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M3547.74560546875 336.8203125 C 3826.872802734375 336.8203125, 3826.872802734375 102, 4106 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="3826.872802734375" y="209.41015625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+<rect x="4177.75" y="318.3515625" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M4227.74560546875 329.515625 C 4506.872802734375 329.515625, 4506.872802734375 102, 4786 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="4506.872802734375" y="205.7578125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+<rect x="4857.75" y="273.234375" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M4907.74560546875 284.3984375 C 5186.872802734375 284.3984375, 5186.872802734375 102, 5466 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="5186.872802734375" y="183.19921875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+<rect x="5537.75" y="332.53125" width="48.99560546875" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M5587.74560546875 343.6953125 C 5866.872802734375 343.6953125, 5866.872802734375 102, 6146 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-9)"/>
+<text x="5866.872802734375" y="212.84765625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Continue</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-11">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-11">See a delegated person</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">Delegated people have their own tab. A consultant is not an employee of the organisation.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-11">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-11" data-filename="approved-people-user-flows-11.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-11">{"group":"Find an organisation","name":"See a delegated person","tiles":[{"x":32,"y":76,"w":550,"h":386.71875,"label":"1. Search for the organisation","note":"","missing":null},{"x":712,"y":76,"w":550,"h":386.71875,"label":"2. Search results","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":859.375,"label":"3. Delegated people tab","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Search","dashed":false,"hl":{"x":329.257568359375,"y":269.3671875,"w":42.1810302734375,"h":22.328125},"sx":372.4385986328125,"sy":280.53125,"ex":706,"ey":102},{"from":1,"to":2,"label":"Organisation name","dashed":false,"hl":{"x":786.7734375,"y":333.4107666015625,"w":35.43359375,"h":13.3046875},"sx":823.20703125,"sy":340.0631103515625,"ex":1386,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-11" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="968" viewBox="0 0 1974 968" role="img" aria-label="See a delegated person — userflow diagram">
+<defs><marker id="arr-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="1974" height="968" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Search for the organisation</text>
+<clipPath id="clip-10-0"><rect x="32" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1046.71875" clip-path="url(#clip-10-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/21b8d531f2e5bc34.png"/>
+</a>
+<rect x="32" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="478.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Search results</text>
+<clipPath id="clip-10-1"><rect x="712" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned&amp;reg-search=606162" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1106.4453125" clip-path="url(#clip-10-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/f7c15674807d979d.png"/>
+</a>
+<rect x="712" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="478.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Delegated people tab</text>
+<clipPath id="clip-10-2"><rect x="1392" y="76" width="550" height="859.375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=606162" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="1219.8828125" clip-path="url(#clip-10-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/58e4b80c0999e2fe.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="859.375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="1667" y="951.375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="329.257568359375" y="269.3671875" width="42.1810302734375" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M372.4385986328125 280.53125 C 539.2192993164062 280.53125, 539.2192993164062 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-10)"/>
+<text x="539.2192993164062" y="181.265625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Search</text>
+<rect x="786.7734375" y="333.4107666015625" width="35.43359375" height="13.3046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M823.20703125 340.0631103515625 C 1104.603515625 340.0631103515625, 1104.603515625 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-10)"/>
+<text x="1104.603515625" y="211.03155517578125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+
+<section class="flow-scenario" aria-labelledby="scenario-h-12">
+  <div class="flow-scenario__head">
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2" id="scenario-h-12">A delegated person waits for the approved person</h3>
+    <p class="govuk-hint govuk-!-margin-bottom-3 flow-scenario__description">While the organisation's approved person is pending, its delegated person cannot be decided.</p>
+  </div>
+  <div class="flow-scenario__actions">
+    <button type="button" class="govuk-button govuk-button--secondary" data-copy-mural="flow-svg-12">Copy to Mural</button>
+    <button type="button" class="govuk-button govuk-button--secondary" data-download-svg="flow-svg-12" data-filename="approved-people-user-flows-12.png">Download scenario as PNG</button>
+  </div>
+  <script type="application/json" data-mural-model="flow-svg-12">{"group":"Find an organisation","name":"A delegated person waits for the approved person","tiles":[{"x":32,"y":76,"w":550,"h":386.71875,"label":"1. Search for the organisation","note":"","missing":null},{"x":712,"y":76,"w":550,"h":386.71875,"label":"2. Search results","note":"","missing":null},{"x":1392,"y":76,"w":550,"h":859.375,"label":"3. Delegated person waiting","note":"","missing":null}],"arrows":[{"from":0,"to":1,"label":"Search","dashed":false,"hl":{"x":329.257568359375,"y":269.3671875,"w":42.1810302734375,"h":22.328125},"sx":372.4385986328125,"sy":280.53125,"ex":706,"ey":102},{"from":1,"to":2,"label":"Organisation name","dashed":false,"hl":{"x":786.7734375,"y":333.4107666015625,"w":105.351806640625,"h":13.3046875},"sx":893.125244140625,"sy":340.0631103515625,"ex":1386,"ey":102}]}</script>
+  <div class="flow-scroll">
+<svg id="flow-svg-12" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1974" height="968" viewBox="0 0 1974 968" role="img" aria-label="A delegated person waits for the approved person — userflow diagram">
+<defs><marker id="arr-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1d70b8"/></marker></defs>
+<rect x="0" y="0" width="1974" height="968" fill="#f3f2f1"/>
+<circle cx="45" cy="48" r="13" fill="#0b0c0c"/>
+<text x="45" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">1</text>
+<text x="68" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Search for the organisation</text>
+<clipPath id="clip-11-0"><rect x="32" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/approved-persons/index?persona=admin-user" target="_blank" rel="noopener">
+<image x="32" y="76" width="550" height="1046.71875" clip-path="url(#clip-11-0)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/855be881571ddd44.png"/>
+</a>
+<rect x="32" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="307" y="478.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="725" cy="48" r="13" fill="#0b0c0c"/>
+<text x="725" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">2</text>
+<text x="748" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Search results</text>
+<clipPath id="clip-11-1"><rect x="712" y="76" width="550" height="386.71875"/></clipPath>
+<a href="/v4/approved-persons/index?tab=unassigned&amp;reg-search=000086" target="_blank" rel="noopener">
+<image x="712" y="76" width="550" height="1106.4453125" clip-path="url(#clip-11-1)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/53cc8510d0292688.png"/>
+</a>
+<rect x="712" y="76" width="550" height="386.71875" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="987" y="478.71875" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<circle cx="1405" cy="48" r="13" fill="#0b0c0c"/>
+<text x="1405" y="53" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="14" font-weight="700" fill="#ffffff">3</text>
+<text x="1428" y="53" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="15" font-weight="700" fill="#0b0c0c">Delegated person waiting</text>
+<clipPath id="clip-11-2"><rect x="1392" y="76" width="550" height="859.375"/></clipPath>
+<a href="/v4/manage-organisation/organisation-details?id=000086" target="_blank" rel="noopener">
+<image x="1392" y="76" width="550" height="1216.015625" clip-path="url(#clip-11-2)" preserveAspectRatio="xMidYMin meet" href="/public/images/docs/approved-people-user-flows/8ba9631eb7f0f674.png"/>
+</a>
+<rect x="1392" y="76" width="550" height="859.375" fill="none" stroke="#b1b4b6" stroke-width="1.5"/>
+<text x="1667" y="951.375" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="12" fill="#505a5f" font-style="italic">Page continues</text>
+<rect x="329.257568359375" y="269.3671875" width="42.1810302734375" height="22.328125" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M372.4385986328125 280.53125 C 539.2192993164062 280.53125, 539.2192993164062 102, 706 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-11)"/>
+<text x="539.2192993164062" y="181.265625" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Search</text>
+<rect x="786.7734375" y="333.4107666015625" width="105.351806640625" height="13.3046875" rx="4" fill="none" stroke="#f47738" stroke-width="2.5"/>
+<path d="M893.125244140625 340.0631103515625 C 1139.5626220703125 340.0631103515625, 1139.5626220703125 102, 1386 102" fill="none" stroke="#1d70b8" stroke-width="2.5" marker-end="url(#arr-11)"/>
+<text x="1139.5626220703125" y="211.03155517578125" text-anchor="middle" font-family='&quot;GDS Transport&quot;, arial, sans-serif' font-size="13" font-weight="700" fill="#1d70b8" stroke="#ffffff" stroke-width="4" paint-order="stroke">Organisation name</text>
+</svg>
+  </div>
+  <p class="flow-scenario__backtotop govuk-!-margin-top-2"><a class="govuk-link govuk-link--no-visited-state" href="#flow-contents">&uarr; Back to contents</a></p>
+</section>
+    </main>
+  </div>
+
+  <footer class="govuk-footer">
+    <div class="govuk-width-container">
+      <div class="govuk-footer__meta">
+        <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <ul class="govuk-footer__inline-list">
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/docs">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+/*
+ * doc-export-client.js — the browser side of "Download as PNG" and
+ * "Copy to Mural", shared by the diagram skills.
+ * Each builder inlines this file into the page it writes (the docs are
+ * self-contained), so a fix here reaches a doc the next time it is built.
+ *
+ * Exposes window.DocExport:
+ *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
+ *   mural.text / shape / photo / arrow — one Mural widget each
+ *   mural.inArea(widgets, now)   — wrap them all in one Mural area
+ *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
+ *   mural.decodeImage / cropAndScale / toDataUri
+ *   mural.wireButton(btn, buildHtml, plainText)
+ */
+(function () {
+  // ---- Download as PNG ----
+  // Serialise with explicit scaled pixel dimensions so every browser
+  // rasterises the SVG (and the screenshots inside it) at full resolution.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
+  var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+  var MAX_AREA = 100e6 // and very large areas, depending on the browser
+
+  function downloadSvgAsPng (svgEl, opts) {
+    var w = svgEl.viewBox.baseVal.width
+    var h = svgEl.viewBox.baseVal.height
+    var scale = Math.min(opts.maxScale || 2, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+    var cw = Math.round(w * scale)
+    var ch = Math.round(h * scale)
+    var clone = svgEl.cloneNode(true)
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    clone.setAttribute('width', cw)
+    clone.setAttribute('height', ch)
+    if (opts.css) {
+      var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+      style.textContent = opts.css
+      clone.insertBefore(style, clone.firstChild)
+    }
+    var img = new Image()
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
+      var canvas = document.createElement('canvas')
+      canvas.width = cw
+      canvas.height = ch
+      var ctx = canvas.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, cw, ch)
+      ctx.drawImage(img, 0, 0, cw, ch)
+      canvas.toBlob(function (blob) {
+        var a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = opts.filename
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+      }, 'image/png')
+    })
+  }
+
+  // ---- Copy to Mural ----
+  // Writes Mural's own clipboard format (reverse-engineered 9 Jul 2026 by
+  // copying a mixed selection out of Mural and inspecting the clipboard):
+  // text/html containing <murally hiddenContent="mly://<base64 widget JSON>">.
+  // Verified by pasting a synthesized payload into a live board: text
+  // widgets arrive editable, arrows arrive bound to their widgets via
+  // startRefId/endRefId, and PhotoWidgets render from data-URI photoURLs.
+  // The arrowHEAD renders at the START end, so startRefId = the target.
+  // Mural does not crop a PhotoWidget: send the image already cut to the
+  // frame's shape, or it is squashed to fit.
+  //
+  // Provenance a real Mural copy carries. Empty strings paste fine; a
+  // project sets its own with the `mural` setting, and a page can swap them
+  // with setIds(). (They are not secrets: muralId and canvasLink appear in
+  // every board URL.)
+  var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
+  var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
+  var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+
+  function setIds (ids) {
+    if ('owner' in ids) MURAL_OWNER = ids.owner
+    if ('muralId' in ids) MURAL_SOURCE_ID = ids.muralId
+    if ('canvasLink' in ids) MURAL_SOURCE_LINK = ids.canvasLink
+  }
+
+  function baseProps (now) {
+    return {
+      appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null
+    }
+  }
+
+  function esc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+
+  function widget (type, o, props) {
+    return {
+      height: o.h, id: o.id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+      stackingOrder: o.order, type: type, width: o.w, x: o.x, y: o.y, properties: props
+    }
+  }
+
+  // A text box. lines: [{ text, bold }], one <div> each. textType must be
+  // 'stickyNote' — only a live paste proves another value works.
+  function text (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
+    props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = '<html v="1">' + o.lines.map(function (l) {
+      return '<div>' + (l.bold ? '<b><span>' + esc(l.text) + '</span></b>' : '<span>' + esc(l.text) + '</span>') + '</div>'
+    }).join('') + '</html>'
+    props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
+    props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
+    return widget('murally.widget.TextWidget', o, props)
+  }
+
+  // An empty rectangle outline, as copied from a board (30 Sep 2026). Unlike
+  // an empty text box, Mural keeps the height it is given.
+  function shape (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = 'center'; props.fontSize = 24; props.color = ''
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = ''; props.htmlText = '<html v="1"><div><br></div></html>'
+    props.background = o.bg || 'rgba(255,255,255,0)'
+    props.shapeType = 'rectangle'; props.strokeSize = o.thick; props.strokeColor = o.border
+    props.strokeStyle = 'solid'; props.verticalAlign = 'middle'
+    return widget('murally.widget.ShapeWidget', o, props)
+  }
+
+  // A screenshot. image: { uri, w, h } — already cut to the frame's shape.
+  function photo (o) {
+    var props = baseProps(o.now)
+    props.aspectRatio = o.w / o.h
+    props.border = true; props.contentPrivate = false; props.footer = ''
+    props.link = null; props.mask = null
+    props.naturalHeight = o.image.h; props.naturalWidth = o.image.w
+    props.photoURL = o.image.uri
+    props.privateImage = false; props.scanning = false; props.showCaption = true
+    props.tags = []; props.thumbURL = ''
+    return widget('murally.widget.PhotoWidget', o, props)
+  }
+
+  // An arrow bound to two widgets. points: board px, TARGET end first, as
+  // Mural draws it. The caller lays out the orthogonal elbows. Solid
+  // arrowhead on the target, solid circle on the source; tip counts the tips.
+  // An unfixed bound arrow is re-routed by Mural around the widgets it joins;
+  // fixed keeps the elbows given, so it draws over them and stays bound
+  // (live paste test, 30 Sep 2026).
+  function arrow (o) {
+    var xs = o.points.map(function (p) { return p.x })
+    var ys = o.points.map(function (p) { return p.y })
+    var bx = Math.min.apply(null, xs); var by = Math.min.apply(null, ys)
+    var props = baseProps(o.now)
+    props.title = o.label || ''
+    props.arrowType = 2
+    props.startRefId = o.toId
+    props.endRefId = o.fromId
+    props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+    props.tip = 2
+    props.points = o.points.map(function (p) { return { x: p.x - bx, y: p.y - by } })
+    props.stackable = true
+    props.strategy = { fixed: !!o.fixed, type: 'orthogonal' }
+    props.strokeColor = o.color
+    props.strokeStyle = o.dashed ? 'dashed' : 'solid'
+    props.strokeWidth = 3
+    return widget('murally.widget.arrow', {
+      id: o.id, order: o.order, x: bx, y: by,
+      w: Math.max(1, Math.max.apply(null, xs) - bx), h: Math.max(1, Math.max.apply(null, ys) - by)
+    }, props)
+  }
+
+  // Put every widget inside one Mural area (a ClusterWidget), styled as a
+  // user set one up by hand: light grey, black border. Copied from a real
+  // area (28 Sep 2026): children carry parentId = the area's id. That copy
+  // had the area at 0,0, so it can't show whether children are placed on
+  // the board or relative to the area — the area goes at 0,0 here too, which
+  // makes both readings the same.
+  var AREA_PAD = 120
+
+  function inArea (widgets, now) {
+    var minX = Infinity; var minY = Infinity; var maxX = -Infinity; var maxY = -Infinity
+    widgets.forEach(function (w) {
+      minX = Math.min(minX, w.x); minY = Math.min(minY, w.y)
+      maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height)
+    })
+    var id = 'area-' + now
+    var dx = AREA_PAD - minX; var dy = AREA_PAD - minY
+    widgets.forEach(function (w) {
+      w.x += dx; w.y += dy
+      w.properties.parentId = id
+    })
+    var props = baseProps(now)
+    props.strokeColor = '#000000'; props.strokeWidth = 3; props.strokeStyle = 'solid'
+    props.background = '#f7f7f7'
+    props.showTitle = false; props.titleFontSize = 36; props.layout = 'free'; props.group = false
+    return [widget('murally.widget.ClusterWidget', {
+      id: id, order: 0, x: 0, y: 0, w: maxX - minX + AREA_PAD * 2, h: maxY - minY + AREA_PAD * 2
+    }, props)].concat(widgets)
+  }
+
+  function clipboardHtml (widgets) {
+    var payload = {
+      canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
+      muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
+    }
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+    return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
+  }
+
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
+  // Decoding several 2560px-wide retina screenshots at once can fail with
+  // EncodingError under memory pressure — decode with a retry, and callers
+  // process images one at a time rather than in parallel.
+  function decodeImage (href, attempt) {
+    var img = new Image()
+    img.src = href
+    return img.decode().then(function () { return img }).catch(function (err) {
+      if (attempt >= 2) throw err
+      return new Promise(function (resolve) { setTimeout(resolve, 400) })
+        .then(function () { return decodeImage(href, (attempt || 0) + 1) })
+    })
+  }
+
+  // Cut a screenshot to the frame's shape (from the top, as the SVG clip
+  // does) and downscale it to maxW for payload size.
+  function cropAndScale (href, frameW, frameH, maxW) {
+    return decodeImage(href, 0).then(function (img) {
+      var srcW = img.naturalWidth
+      var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
+      if (srcW <= maxW && srcH >= img.naturalHeight) {
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
+      }
+      var w = Math.min(srcW, maxW)
+      var h = Math.round(srcH * (w / srcW))
+      var c = document.createElement('canvas')
+      c.width = w; c.height = h
+      var ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(img, 0, 0, srcW, srcH, 0, 0, w, h)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0 // release canvas memory before the next image
+      return { uri: uri, w: w, h: h }
+    })
+  }
+
+  // buildHtml() returns a promise of the clipboard HTML (cache it there).
+  function wireButton (btn, buildHtml, plainText) {
+    var original = btn.textContent
+    btn.addEventListener('click', function () {
+      btn.textContent = 'Preparing…'
+      buildHtml().then(function (html) {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plainText], { type: 'text/plain' })
+        })])
+      }).then(function () {
+        btn.textContent = 'Copied — paste into Mural'
+        setTimeout(function () { btn.textContent = original }, 4000)
+      }).catch(function (err) {
+        btn.textContent = 'Copy failed — click again'
+        console.error('Copy to Mural failed:', err)
+        setTimeout(function () { btn.textContent = original }, 4000)
+      })
+    })
+  }
+
+  window.DocExport = {
+    downloadSvgAsPng: downloadSvgAsPng,
+    mural: {
+      setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
+    }
+  }
+})()
+
+  </script>
+  <script>
+  (function () {
+    // ---- View radios ----
+    var viewRadios = document.querySelectorAll('input[name="flow-view"]')
+    var VIEW_KEY = "flow-view-approved-people-user-flows"
+    function showView (id) {
+      document.querySelectorAll('.flow-view').forEach(function (el) { el.hidden = el.id !== 'flow-view-' + id })
+      try { localStorage.setItem(VIEW_KEY, id) } catch (e) {}
+    }
+    var savedView = null
+    try { savedView = localStorage.getItem(VIEW_KEY) } catch (e) {}
+    viewRadios.forEach(function (r) {
+      r.addEventListener('change', function () { showView(r.value) })
+      if (savedView && r.value === savedView) { r.checked = true; showView(savedView) }
+    })
+
+    document.querySelectorAll('[data-download-svg]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        DocExport.downloadSvgAsPng(document.getElementById(btn.getAttribute('data-download-svg')), {
+          filename: btn.getAttribute('data-filename'), maxScale: 4
+        })
+      })
+    })
+
+    // ---- Copy to Mural ----
+    // The clipboard format and each widget's proven properties live in
+    // doc-export-client.js; this lays out one scenario.
+    var M = DocExport.mural
+    var MURAL_SCALE = 2            // SVG CSS px -> Mural board px
+    var MURAL_IMG_MAX_W = 1280     // downscale embedded screenshots for payload size
+    var muralPayloadCache = {}
+
+    function buildMuralPayload (svgId) {
+      if (muralPayloadCache[svgId]) return Promise.resolve(muralPayloadCache[svgId])
+      var model = JSON.parse(document.querySelector('script[data-mural-model="' + svgId + '"]').textContent)
+      var imageEls = document.getElementById(svgId).querySelectorAll('image')
+      var S = MURAL_SCALE
+      var now = Date.now()
+      var widgets = []
+      var photoIds = []
+
+      // One image at a time; placeholder tiles have no <image>, so walk the
+      // images separately.
+      var imageIdx = 0
+      return model.tiles.reduce(function (chain, t) {
+        return chain.then(function (imgs) {
+          if (t.missing) { imgs.push(null); return imgs }
+          return M.cropAndScale(imageEls[imageIdx++].getAttribute('href'), t.w, t.h, MURAL_IMG_MAX_W).then(function (r) {
+            imgs.push(r)
+            return imgs
+          })
+        })
+      }, Promise.resolve([])).then(function (imgs) {
+        model.tiles.forEach(function (t, i) {
+          var pid = 'p' + i + '-' + now
+          photoIds.push(pid)
+          var frame = { id: pid, now: now, order: 100 + i, x: t.x * S, y: t.y * S, w: t.w * S, h: t.h * S }
+          if (t.missing) {
+            // a screen nobody captured: a text box the size of the tile
+            widgets.push(M.text(Object.assign(frame, {
+              lines: [{ text: t.missing }], size: 28, align: 'center', bg: 'rgba(255,255,255,1)', border: '#b1b4b6', thick: 2
+            })))
+          } else {
+            widgets.push(M.photo(Object.assign(frame, { image: imgs[i] })))
+          }
+          var lines = [{ text: t.label, bold: true }]
+          if (t.note) lines.push({ text: t.note })
+          widgets.push(M.text({ id: 't' + i + '-' + now, now: now, order: 300 + i, x: t.x * S, y: t.y * S - 120, w: t.w * S, h: 100, lines: lines, size: 33 }))
+        })
+
+        // Journey (group) and sub-journey (scenario) names above the tile labels
+        var first = model.tiles[0]
+        var headLines = []
+        if (model.group) headLines.push({ text: model.group, bold: true })
+        headLines.push({ text: model.name })
+        var headH = model.group ? 180 : 100
+        widgets.push(M.text({
+          id: 'h-' + now, now: now, order: 400, x: first.x * S, y: first.y * S - 120 - 40 - headH,
+          w: 1600, h: headH, lines: headLines, size: 56
+        }))
+
+        model.arrows.forEach(function (a, i) {
+          // The orange box around the button that was clicked, above the screenshot
+          if (a.hl) {
+            widgets.push(M.shape({
+              id: 'hl' + i + '-' + now, now: now, order: 500 + i, x: a.hl.x * S, y: a.hl.y * S, w: a.hl.w * S, h: a.hl.h * S,
+              border: '#f47738', thick: 5
+            }))
+          }
+          // Endpoints mirror the diagram exactly: the tail sits on the
+          // highlighted button that was clicked (a.sx/a.sy), the head on the
+          // target screen's entry edge (a.ex/a.ey). Routed as the same H-V-H
+          // midpoint elbows Mural itself writes for an orthogonal arrow, fixed
+          // so it runs over the screenshots as the diagram's own arrows do.
+          var x1 = a.sx * S; var y1 = a.sy * S
+          var x2 = a.ex * S; var y2 = a.ey * S
+          var midX = (x1 + x2) / 2
+          widgets.push(M.arrow({
+            id: 'a' + i + '-' + now, now: now, order: 600 + i,
+            points: [{ x: x2, y: y2 }, { x: midX, y: y2 }, { x: midX, y: y1 }, { x: x1, y: y1 }],
+            fromId: photoIds[a.from], toId: photoIds[a.to], label: a.label, dashed: a.dashed, color: '#be1a64', fixed: true
+          }))
+        })
+
+        muralPayloadCache[svgId] = M.clipboardHtml(M.inArea(widgets, now))
+        return muralPayloadCache[svgId]
+      })
+    }
+
+    document.querySelectorAll('[data-copy-mural]').forEach(function (btn) {
+      M.wireButton(btn, function () { return buildMuralPayload(btn.getAttribute('data-copy-mural')) }, 'Userflow diagram — paste into Mural')
+    })
+  })()
+  </script>
+  <script type="application/json" id="flow-fingerprint">[{"s":1,"i":1,"id":"a-list","sig":null,"h":2436,"w":1280},{"s":1,"i":2,"id":"a-counts","sig":null,"h":6554,"w":1280},{"s":1,"i":3,"id":"a-review","sig":null,"h":935,"w":1280},{"s":1,"i":4,"id":"a-done","sig":null,"h":2833,"w":1280},{"s":2,"i":1,"id":"e-list","sig":null,"h":2925,"w":1280},{"s":2,"i":2,"id":"e-org","sig":null,"h":2199,"w":1280},{"s":3,"i":1,"id":"k-list","sig":null,"h":1913,"w":1280},{"s":3,"i":2,"id":"k-assigned","sig":null,"h":2614,"w":1280},{"s":3,"i":3,"id":"k-mine","sig":null,"h":1374,"w":1280},{"s":3,"i":4,"id":"k-org","sig":null,"h":2364,"w":1280},{"s":3,"i":5,"id":"k-accept","sig":null,"h":920,"w":1280},{"s":3,"i":6,"id":"k-done","sig":null,"h":2466,"w":1280},{"s":4,"i":1,"id":"c-list","sig":null,"h":1913,"w":1280},{"s":4,"i":2,"id":"c-assigned","sig":null,"h":2614,"w":1280},{"s":4,"i":3,"id":"c-mine","sig":null,"h":1374,"w":1280},{"s":4,"i":4,"id":"c-org","sig":null,"h":2268,"w":1280},{"s":4,"i":5,"id":"c-reject","sig":null,"h":1553,"w":1280},{"s":4,"i":6,"id":"c-done","sig":null,"h":2641,"w":1280},{"s":5,"i":1,"id":"b-list","sig":null,"h":2436,"w":1280},{"s":5,"i":2,"id":"b-assigned","sig":null,"h":2596,"w":1280},{"s":5,"i":3,"id":"b-mine","sig":null,"h":1392,"w":1280},{"s":5,"i":4,"id":"b-org","sig":null,"h":2694,"w":1280},{"s":5,"i":5,"id":"b-accept","sig":null,"h":920,"w":1280},{"s":5,"i":6,"id":"b-done","sig":null,"h":2821,"w":1280},{"s":6,"i":1,"id":"l-list","sig":null,"h":2436,"w":1280},{"s":6,"i":2,"id":"l-assigned","sig":null,"h":2614,"w":1280},{"s":6,"i":3,"id":"l-mine","sig":null,"h":1374,"w":1280},{"s":6,"i":4,"id":"l-org","sig":null,"h":2704,"w":1280},{"s":6,"i":5,"id":"l-accept","sig":null,"h":920,"w":1280},{"s":6,"i":6,"id":"l-done","sig":null,"h":2640,"w":1280},{"s":7,"i":1,"id":"d-list","sig":null,"h":1915,"w":1280},{"s":7,"i":2,"id":"d-org","sig":null,"h":2698,"w":1280},{"s":7,"i":3,"id":"d-accept","sig":null,"h":920,"w":1280},{"s":7,"i":4,"id":"d-done","sig":null,"h":2825,"w":1280},{"s":8,"i":1,"id":"f-list","sig":null,"h":2925,"w":1280},{"s":8,"i":2,"id":"f-org","sig":null,"h":2713,"w":1280},{"s":9,"i":1,"id":"g-list","sig":null,"h":2925,"w":1280},{"s":9,"i":2,"id":"g-org","sig":null,"h":2120,"w":1280},{"s":10,"i":1,"id":"h-search","sig":null,"h":2436,"w":1280},{"s":10,"i":2,"id":"h-results","sig":null,"h":2575,"w":1280},{"s":10,"i":3,"id":"h-org","sig":null,"h":2082,"w":1280},{"s":10,"i":4,"id":"h-remove","sig":null,"h":1245,"w":1280},{"s":10,"i":5,"id":"h-nominated","sig":null,"h":920,"w":1280},{"s":10,"i":6,"id":"h-select","sig":null,"h":1009,"w":1280},{"s":10,"i":7,"id":"h-name","sig":null,"h":992,"w":1280},{"s":10,"i":8,"id":"h-email","sig":null,"h":900,"w":1280},{"s":10,"i":9,"id":"h-check","sig":null,"h":1025,"w":1280},{"s":10,"i":10,"id":"h-done","sig":null,"h":2353,"w":1280},{"s":11,"i":1,"id":"i-search","sig":null,"h":2436,"w":1280},{"s":11,"i":2,"id":"i-results","sig":null,"h":2575,"w":1280},{"s":11,"i":3,"id":"i-org","sig":null,"h":2839,"w":1280},{"s":12,"i":1,"id":"j-search","sig":null,"h":2436,"w":1280},{"s":12,"i":2,"id":"j-results","sig":null,"h":2575,"w":1280},{"s":12,"i":3,"id":"j-org","sig":null,"h":2830,"w":1280}]</script>
+</body>
+</html>
