@@ -266,6 +266,7 @@ function buildScenarioSvg (scenario, sIndex) {
         x: st._x, y: tileTop, w: TILE_W, h: st._tileH,
         label: (i + 1) + '. ' + (st.label || st.id),
         note: st.note || '',
+        stage: st.stage || '',
         missing: st.image ? null : st.missing
       }
     }),
@@ -622,15 +623,37 @@ ${project.config.mural ? '    DocExport.mural.setIds(' + JSON.stringify(project.
         })
       }, Promise.resolve([])).then(function (imgs) {
         var first = model.tiles[0]
+        var last = model.tiles[model.tiles.length - 1]
+        var PAD = 12
+        // A header box across the top of each screen holds its label and
+        // note; every header in the lane is as tall as the tallest
+        var parts = model.tiles.map(function (t) {
+          var labelH = FJ.textHeight(t.label, 18, t.w - 2 * PAD)
+          return { labelH: labelH, noteH: t.note ? FJ.textHeight(t.note, 15, t.w - 2 * PAD) : 0 }
+        })
+        var headerH = 2 * PAD + Math.max.apply(null, parts.map(function (p) { return p.labelH + p.noteH }))
+        var headerY = first.y - headerH
+        // Above the headers, one box per run of screens in the same stage
+        var STAGE_H = 52
+        var hasStages = model.tiles.some(function (t) { return t.stage })
+        var stageY = headerY - 12 - STAGE_H
+        if (hasStages) {
+          model.tiles.forEach(function (t, i) {
+            if (!t.stage || (i > 0 && model.tiles[i - 1].stage === t.stage)) return
+            var j = i
+            while (j + 1 < model.tiles.length && model.tiles[j + 1].stage === t.stage) j++
+            var w = model.tiles[j].x + model.tiles[j].w - t.x
+            scene.rect({ x: t.x, y: stageY, w: w, h: STAGE_H, fill: '#1d70b8', stroke: '#1d70b8', thick: 2, name: t.stage })
+            scene.text({ x: t.x + PAD, y: stageY + 13, w: w - 2 * PAD, h: 27, text: t.stage, size: 20, bold: true, color: '#ffffff' })
+          })
+        }
         var head = (model.group ? model.group + '\\n' : '') + model.name
-        scene.text({ x: first.x, y: first.y - 90 - FJ.textHeight(head, 28, 1200), w: 1200, text: head, size: 28, bold: true })
+        var headTop = (hasStages ? stageY : headerY) - 40 - FJ.textHeight(head, 28, Math.max(1200, last.x + last.w - first.x))
+        scene.text({ x: first.x, y: headTop, w: Math.max(1200, last.x + last.w - first.x), text: head, size: 28, bold: true })
         model.tiles.forEach(function (t, i) {
-          // Label then note, ending just above the screen
-          var labelH = FJ.textHeight(t.label, ${LABEL_FONT}, t.w)
-          var noteH = t.note ? FJ.textHeight(t.note, ${NOTE_FONT}, t.w) : 0
-          var top = t.y - 8 - labelH - noteH
-          scene.text({ x: t.x, y: top, w: t.w, text: t.label, size: ${LABEL_FONT}, bold: true })
-          if (t.note) scene.text({ x: t.x, y: top + labelH, w: t.w, text: t.note, size: ${NOTE_FONT} })
+          scene.rect({ x: t.x, y: headerY, w: t.w, h: headerH, fill: '#d2e2f1', stroke: '#1d70b8', thick: 2, name: t.label })
+          scene.text({ x: t.x + PAD, y: headerY + PAD, w: t.w - 2 * PAD, h: parts[i].labelH, text: t.label, size: 18, bold: true })
+          if (t.note) scene.text({ x: t.x + PAD, y: headerY + PAD + parts[i].labelH, w: t.w - 2 * PAD, h: parts[i].noteH, text: t.note, size: 15 })
           if (t.missing) {
             screens.push(scene.rect({ x: t.x, y: t.y, w: t.w, h: t.h, fill: '#ffffff', stroke: '#b1b4b6', thick: 2 }))
             scene.text({ x: t.x + 16, y: t.y + t.h / 2 - 20, w: t.w - 32, text: t.missing, size: 16, align: 'CENTER' })

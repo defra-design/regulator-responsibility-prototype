@@ -280,6 +280,10 @@ Manifest rules:
   "<text>"` and no screenshot draws a dashed placeholder tile carrying that
   text — for outcomes nobody captured. Capture and refresh multi-view flows
   with `CAPTURE_SCALE=1`, or the doc passes 60MB.
+- `stage` (optional, on a step) names the stage of the process the screen
+  belongs to. Copy to FigJam draws one box above each run of screens with
+  the same stage, and puts each screen's label and note in a header box
+  across its top. The diagram page and Copy to Mural don't show stages.
 - `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
   crop auto-extends to keep the arrow's source button visible and renders a
   "Page continues" note.
