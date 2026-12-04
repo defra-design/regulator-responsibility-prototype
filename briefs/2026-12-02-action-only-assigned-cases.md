@@ -1,6 +1,6 @@
 ---
 title: View any case, action only your own
-status: building
+status: done
 started: 2026-12-02
 area: v4, every workflow (registration, packaging data, approved people, CSoC)
 ---
@@ -248,4 +248,4 @@ Built and checked 2–3 Dec 2026.
   - Walked (Playwright): registration and CSoC, assign a granted or accepted case from Completed to me, then it is in Assigned to me and still in Completed. Unassign removes it from Assigned to me; it is not in Unassigned, and Cancel no longer shows. The basic user's dashboard Completed lists are filled again.
   - Requirements log: split into existing (ALC-R01, R02) and additional (ALC-R03 to R15) requirements, renumbered to read in order. ALC-Q13, ALC-Q14 and ALC-Q16 are answered.
 - `/assessments` children now stale: v4 allocation, v4 CSoC, v4 registration, v4 packaging data, v4 approved people.
-- Commit: 879dca40.
+- Commits: 879dca40 (build), 98f3c135 (decided case can be unassigned), 2f7afdcf (holder message wording). Closed 4 Dec 2026.
