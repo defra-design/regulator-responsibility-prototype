@@ -280,8 +280,11 @@
                3 Dec 2026). The Companies House check row is gone: the
                organisation type is in the summary above. #}
             {% if app %}
-              {% set statusText = "Auto approved" if (app.check and app.check.key == "verified" and app.status == "Accepted") else app.status %}
-              {% set _ = personRows.push({ key: { text: "Status" }, value: { html: '<strong class="govuk-tag ' + app.displayStatusClass + '">' + statusText + '</strong>' } }) %}
+              {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
+              {% set statusText = "Auto approved" if autoApproved else app.status %}
+              {# Why it was auto approved, on a new line (user, 4 Dec 2026). #}
+              {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Verified on Companies House<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
+              {% set _ = personRows.push({ key: { text: "Status" }, value: { html: statusHtml } }) %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
             {# A delegated person can be a consultant: the live service's enrolment

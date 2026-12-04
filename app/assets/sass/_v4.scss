@@ -2468,4 +2468,17 @@ body:has(.v4-sticky-actions) {
   .v3-email-preview {
     overflow-wrap: anywhere;
   }
+
+  // After "Verified on Companies House" (user, 4 Dec 2026): MoJ Frontend's
+  // progress tick, white, on a GOV.UK green circle. Decorative: the sentence
+  // says it. Served by the kit's plugin route, as .v4-filter-layout's icons.
+  .v4-verified-tick {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-left: govuk-spacing(1);
+    vertical-align: text-bottom;
+    border-radius: 50%;
+    background: govuk-colour("green") url("/plugin-assets/%40ministryofjustice%2Ffrontend/moj/assets/images/icon-progress-tick.svg") no-repeat center / 12px 10px;
+  }
 }
