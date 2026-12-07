@@ -34,4 +34,19 @@ currentYearHeading: Current year
 previousYearsHeading: Previous years
 emailLink: "View the email sent to {orgName}"
 actionsLabel: Actions
+# The bold lead of each event on the activity timeline, built in the route
+# (app/routes/v4/certificates-of-compliance.js) for both details pages
+activity:
+  submitted: "{Document} of compliance submitted"
+  unassigned: Unassigned
+  accepted: "Accepted {document}"
+  cancelled: "Cancelled {document}"
+  # The words in the gaps above: a producer files a certificate, a
+  # compliance scheme files a statement
+  producer:
+    document: certificate
+    Document: Certificate
+  complianceScheme:
+    document: statement
+    Document: Statement
 ---

@@ -1,7 +1,6 @@
 ---
 # Words on the basic user's certificate details page (basic-user/certificate-details.njk).
-# The activity words are in admin-user/certificate-details.content.md, which
-# both details pages share. The rest of the page is in the shared include
+# The rest of the page, and the activity words, are in the shared include
 # v4/includes/detail-body.njk.
 # Text in curly brackets, such as {orgName}, marks where data goes.
 errorPrefix: "Error: "

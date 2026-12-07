@@ -1,6 +1,6 @@
 ---
 title: Content doc into prototype
-status: done
+status: building
 started: 2026-11-17
 area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 ---
@@ -140,7 +140,11 @@ Option F, v4 CSoC trial, 7 Dec 2026:
 - Copy check: the wording it can trace cancels out as moved; the 115 pieces it cannot trace are listed in section 4, each unchanged on the page per the two checks above.
 - Scenarios walked: a page-only word changes one page only; a shared word (`tabs-list`) changes registration, packaging data and approved people together; a deleted key fails the test and names the file and key; an empty value (`back:`) stops the page with "back has no words"; a page with no words file says so in `/content`; an edit shows on the next reload with no restart. Not caught: a content designer removing a `{gap}` from a sentence (the page just leaves the data out).
 - Not done in this trial: wording built in `app/lib/v4/allocation-workflows.js` (tab labels, captions, empty states) and `app/lib` (cancel reasons), v4 chrome, status tag labels, `allocation-cells.njk` (not reached by CSoC). Three words files hold HTML round data (`search-panel` resultsFor, `activity` viewSubmission, `allocation-panel--allocation-first` assignTo).
-- Not checked: the compliance scheme (statement) version of the cancel page in a fresh session, the basic user "Your tasks" labels, the Cancelled tab panel body.
+- Action states against a true before (the commit before d0a58544, served from a worktree on a second port, one session per journey, redirects followed): CSoC admin list action errors (nothing selected, already unassigned), assign to me and unassign banners, Assigned to me, team, completed and Cancelled tabs, search with and without a term; basic user accept and cancel journeys with an organisation (check, email preview, confirm, cancelled email, cancelled submission, the four cancel reasons, the accept error); registration, packaging data and approved people assign errors and banners, and `?view=future`. 53 pages, 0 changed in words or markup (3 differ only in the clock time of the decision).
+- `/content` reach: follows includes named in a variable (`allocationPanelInclude`, `aboveTabsInclude`, a tab's `include`), `version ~ "…"` includes, macros' `./template.njk`, and words a template reads from another file. The activity timeline labels moved from the admin details words file to `detail-body.content.md`, the include both details pages share, so their reach is right. A words file with no template beside it is never shown as "only this page".
+- Size of the change: templates +466 −363 lines, words files +647, route +37 −26. Logic changes beyond a move: `CANCELLED_TAB_SPECS` became `cancelledTabSpecs(words)` so edits show on reload; the producer certificate's statement and certificate declarations became one block with `{document}` gaps.
+- Not checked: the compliance scheme (statement) version of the cancel and accept pages (no scheme can be cancelled in a fresh session), distribute, the basic user "Your tasks" labels with work in them.
+- Open: plan items 5 and 6 (wording in `allocation-workflows.js`, status tag labels) are not built; waiting on the user's choice (A leave in JS, B shared words file read at start, C read on each request).
 
 Export link (plan items 1–4), 2 Dec 2026: built and checked as below, then removed at the user's request. Plan item 5 was not started. The record below is kept for reference.
 

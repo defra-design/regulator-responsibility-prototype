@@ -18,8 +18,15 @@ const PREFIX = '/content'
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])
 
-// Templates a template includes, imports or extends by a fixed name.
-const refsOf = src => [...src.matchAll(/(?:include|import|from)\s+"([^"]+\.njk)"/g)].map(m => m[1].replace(/\.njk$/, ''))
+// What a template reaches: any template name written in it (an include, or
+// one set in a variable and included later, such as allocationPanelInclude),
+// one built from the version (version ~ "/includes/before-content.njk"), and
+// the words of another template it reads (pageContent("…/list-body")).
+const refsOf = src => [
+  ...[...src.matchAll(/"(v4\/[^"]+)\.njk"/g)].map(m => m[1]),
+  ...[...src.matchAll(/version\s*[~+]\s*"(\/[^"]+)\.njk"/g)].map(m => 'v4' + m[1]),
+  ...[...src.matchAll(/pageContent\("([^"]+)"\)/g)].map(m => m[1])
+]
 
 // Every v4 page template (not an include or macro) and the templates it
 // reaches, read fresh each time so new words files show without a restart.
@@ -28,12 +35,11 @@ function reach () {
     .filter(f => f.endsWith('.njk'))
     .map(f => path.relative(VIEWS, f).replace(/\.njk$/, ''))
   const refs = {}
-  for (const n of names) refs[n] = refsOf(fs.readFileSync(path.join(VIEWS, n + '.njk'), 'utf8'))
-  // Templates that include another by a name built from data
-  // (version + "/includes/detail-materials.njk") are matched by the literal part.
   for (const n of names) {
     const src = fs.readFileSync(path.join(VIEWS, n + '.njk'), 'utf8')
-    for (const m of src.matchAll(/version\s*\+\s*"(\/[^"]+)\.njk"/g)) refs[n].push('v4' + m[1])
+    // A macro's include "./template.njk" is beside it
+    const local = [...src.matchAll(/"\.\/([^"]+)\.njk"/g)].map(m => path.posix.join(path.posix.dirname(n), m[1]))
+    refs[n] = refsOf(src).concat(local)
   }
   const pages = names.filter(n => !/\/(includes|macros)\//.test(n) && !/(^|\/)_/.test(n))
   const usedOn = {}
@@ -68,9 +74,11 @@ function model (target, view, html, used) {
     file: name + '.content.md',
     editUrl: EDIT_URL + name + '.content.md',
     rows: rows(pageContent.load(name)),
+    // A words file with no template beside it has an unknown reach: never "only this page"
+    known: Boolean(usedOn[name]),
     usedOn: (usedOn[name] || [view]).map(p => '/' + p)
   }))
-  const own = files.filter(f => f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
+  const own = files.filter(f => f.known && f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
   return {
     pagePath: target.split('?')[0],
     pageUrl: target,

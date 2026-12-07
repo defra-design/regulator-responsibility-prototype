@@ -810,9 +810,9 @@ function addSubmissionLinks (items, events, cert, urls) {
 // so the wording can follow the document type: a scheme's statement, a
 // producer's certificate. "Assigned to <name>" is composed by the component.
 function activityLabelsFor (cert) {
-  // Shared by the admin and basic users' details pages, so one words file.
-  var detailWords = pageContent.load('v4/certificates-of-compliance/admin-user/certificate-details')
-  var who = cert && cert.type === 'compliance-scheme' ? detailWords.complianceScheme : detailWords.producer
+  // Both details pages show these, through the include they share.
+  var detailWords = pageContent.load('v4/includes/detail-body')
+  var who = cert && cert.type === 'compliance-scheme' ? detailWords.activity.complianceScheme : detailWords.activity.producer
   return {
     submitted: pageContent.fill(detailWords.activity.submitted, who),
     unassigned: detailWords.activity.unassigned,
