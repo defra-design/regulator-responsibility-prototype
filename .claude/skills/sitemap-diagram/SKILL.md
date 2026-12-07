@@ -71,6 +71,8 @@ with the map title, band titles, page titles and subs, frames or
 screenshots, and arrows, all inside one Mural area. **Copy to FigJam**
 copies the same view as FigJam objects: boxes or screenshots, text, and
 connectors joined to them. All are client-side and need no libraries.
+Copy to Mural and Copy to FigJam on the `live` view put screenshots of the
+live service on that board: only copy it when those screens show test data.
 
 ## Workflow
 

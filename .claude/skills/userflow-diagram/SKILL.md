@@ -4,9 +4,9 @@ description: >
   For GOV.UK Prototype Kit prototypes only. Userflow diagrams show each
   scenario as a lane of screenshots, with an arrow from the button that was
   clicked to the next screen. Each screen has a label above it. Output is one self-contained
-  HTML page served by the prototype, with "Download as PNG", "Copy to
-  Mural" and "Copy to FigJam" buttons so it can be dropped into slides,
-  Confluence, or a Mural or FigJam board as editable objects. Starts by asking whether to map every user flow as a sitemap or a
+  HTML page served by the prototype. Its "Download as PNG", "Copy to Mural"
+  and "Copy to FigJam" buttons drop the diagram into slides, Confluence, or
+  a Mural or FigJam board as editable objects. Starts by asking whether to map every user flow as a sitemap or a
   single user journey, and which URL to start from. Use when the user wants
   to "show the userflow", "map the scenarios of a journey", "diagram how
   these screens link together", "map all the user flows", or share a
@@ -281,9 +281,9 @@ Manifest rules:
   text — for outcomes nobody captured. Capture and refresh multi-view flows
   with `CAPTURE_SCALE=1`, or the doc passes 60MB.
 - `stage` (optional, on a step) names the stage of the process the screen
-  belongs to. Copy to FigJam draws one box above each run of screens with
-  the same stage, and puts each screen's label and note in a header box
-  across its top. The diagram page and Copy to Mural don't show stages.
+  belongs to. Copy to FigJam draws a box above each run of consecutive
+  screens with the same stage. Each screen's label and note go in a header
+  box across its top. The diagram page and Copy to Mural don't show stages.
 - `maxHeight` (CSS px) on a step crops very tall pages in the diagram; the
   crop auto-extends to keep the arrow's source button visible and renders a
   "Page continues" note.
@@ -408,11 +408,11 @@ board recreates the scenario as FigJam objects: screenshots, editable text,
 the orange highlights, and connectors joined to the screens, with their
 labels. Nothing to set up, and no Figma account needed on the page's side.
 
-How it works (`figjam-client.js`<!-- repo-only -->, in `_shared/`<!-- /repo-only -->): FigJam's clipboard is
-text/html carrying Figma's own scene format, a kiwi-encoded message. Each
-node is cloned from a real FigJam copy (the template inside the file), and
-only what pastes proved safe to change is changed. Proved by pasting into
-real boards (4 Dec 2026):
+How it works (`figjam-client.js`<!-- repo-only -->, in `_shared/`<!-- /repo-only -->): FigJam reads Figma's own
+clipboard format, a kiwi-encoded message inside text/html. Each object is
+cloned from a real FigJam copy kept in the file, and only the parts that
+tests showed are safe to change are changed. Tested by pasting into real
+boards on 4 December 2026:
 
 - a copy made outside Figma pastes, deflate-compressed by the browser
 - a screenshot pastes only when its PNG travels in the copy (`dataBlob`);
@@ -420,8 +420,9 @@ real boards (4 Dec 2026):
 - text shows only with its layout data removed and its layer name matching
   the words; FigJam doesn't re-size it, so the page estimates the height
 - connectors stay joined to the nodes they name, labelled and coloured
-- the copy goes through the page's copy event: `navigator.clipboard.write`
-  escapes the `<!--` markers FigJam looks for. That needs a recent click, so
+- the copy goes through the page's copy event, because
+  `navigator.clipboard.write` rewrites the `<!--` markers FigJam looks for
+  as `&lt;!--`. That needs a recent click, so
   the button prepares when the pointer reaches it, and asks for a second
   click if a big scenario wasn't ready in time
 

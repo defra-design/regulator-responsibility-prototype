@@ -31,7 +31,10 @@
   Reader.prototype.byte = function () { return this.b[this.i++] }
   Reader.prototype.uint = function () {
     var v = 0; var s = 0; var c
-    do { c = this.b[this.i++]; v |= (c & 127) << s; s += 7 } while ((c & 128) && s < 35)
+    do {
+      if (this.i >= this.b.length) throw new Error('Read past the end')
+      c = this.b[this.i++]; v |= (c & 127) << s; s += 7
+    } while ((c & 128) && s < 35)
     return v >>> 0
   }
   Reader.prototype.int = function () { var v = this.uint(); return v & 1 ? ~(v >>> 1) : v >>> 1 }
@@ -45,7 +48,8 @@
   }
   Reader.prototype.string = function () {
     var s = this.i
-    while (this.b[this.i] !== 0) this.i++
+    while (this.i < this.b.length && this.b[this.i] !== 0) this.i++
+    if (this.i >= this.b.length) throw new Error('Unterminated string')
     return new TextDecoder().decode(this.b.subarray(s, this.i++))
   }
   Reader.prototype.bytes = function () { var n = this.uint(); var r = this.b.slice(this.i, this.i + n); this.i += n; return r }
@@ -103,10 +107,11 @@
       }
       defs.push(d)
     }
-    var byName = {}
+    // No prototype, so a definition named __proto__ can't change one
+    var byName = Object.create(null)
     defs.forEach(function (d) {
       byName[d.name] = d
-      d.byName = {}; d.byValue = {}
+      d.byName = Object.create(null); d.byValue = Object.create(null)
       d.fields.forEach(function (f) {
         if (d.kind !== 'ENUM') f.type = f.type < 0 ? TYPES[~f.type] : defs[f.type].name
         d.byName[f.name] = f; d.byValue[f.value] = f
@@ -161,7 +166,7 @@
     return out
   }
   function decodeDef (S, r, d) {
-    var o = {}
+    var o = Object.create(null)
     if (d.kind === 'STRUCT') { d.fields.forEach(function (f) { o[f.name] = decodeField(S, r, f) }); return o }
     for (;;) {
       var tag = r.uint()
@@ -365,8 +370,10 @@
               var meta = toB64(new TextEncoder().encode(JSON.stringify({
                 fileKey: '', pasteID: pasteID, dataType: 'scene', editorType: 'figjam', environment: 'www.figma.com', imageHashes: {}
               })))
-              return '<meta charset="utf-8"><span data-metadata="<!--(figmeta)' + meta + '(/figmeta)-->"></span>' +
-                '<span data-buffer="<!--(figma)' + fig + '(/figma)-->"></span>'
+              // The markers are split so this inlined script never holds one whole
+              var open = '<!-' + '-'; var close = '-' + '->'
+              return '<meta charset="utf-8"><span data-metadata="' + open + '(figmeta)' + meta + '(/figmeta)' + close + '"></span>' +
+                '<span data-buffer="' + open + '(figma)' + fig + '(/figma)' + close + '"></span>'
             })
           })
         })
@@ -378,7 +385,7 @@
   function pngBytes (uri) { return fromB64(uri.slice(uri.indexOf(',') + 1)) }
 
   // Written through the page's copy event: navigator.clipboard.write escapes
-  // the "<!--" markers FigJam looks for. The copy event needs a recent
+  // the comment markers FigJam looks for. The copy event needs a recent
   // click, so preparing starts when the pointer reaches the button, and a
   // copy that takes too long to prepare asks for a second click.
   // buildHtml() returns a promise of the clipboard HTML; cache it there, so
