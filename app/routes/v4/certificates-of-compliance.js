@@ -1591,6 +1591,8 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
           displayStatusClass: submission.statusClass,
           viewUrl: submission.viewUrl,
           assignedToName: assignedToName,
+          // Accepted and cancelled submissions show their name under Actioned by.
+          isActioned: submission.status === 'Accepted' || submission.status === 'Cancelled',
           displaySubmittedDate: submittedDates[submissions.length - 1 - i],
           isLiveSubmission: i === 0
         }))
