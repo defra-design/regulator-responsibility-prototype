@@ -1,0 +1,16 @@
+---
+# Words on the allocation list's tabs and panels (submissions-tabs.njk): the
+# tab contents heading, the download link, the error by the checkboxes and the
+# hidden text that names what a button acts on.
+# The words of the Assign, Unassign and Assign to me buttons are in
+# list-body.content.md; this file matches them to add the hidden text.
+# {hidden} is that hidden text, {noun} what the cases are called (plural),
+# {object} the tab's own name for them.
+contents: Contents
+downloadCsv: Download list (CSV)
+error: "Error:"
+defaultNoun: submissions
+assignToMeNamed: "Assign{hidden} to me"
+selected: "selected {object}"
+selectedMine: "selected {noun} assigned to you"
+---

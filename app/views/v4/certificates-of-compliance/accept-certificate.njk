@@ -3,27 +3,28 @@
 {# Also rendered by every allocation journey: their routes set journeyBase to
    the persona root, so the links stay inside that journey. Main sets nothing. #}
 {% set journeyBase = journeyBase or "/v3/certificates-of-compliance/main" %}
+{% set words = pageContent("v4/certificates-of-compliance/accept-certificate") %}
+{# Who submitted decides the word in the gap: certificate or statement #}
+{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Accept {{ "certificate" if cert.type != "compliance-scheme" else "statement" }} - {{ cert.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill(who) | fill({ orgName: cert.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: words.back,
     href: journeyBase + "/certificate-details?orgId=" + orgId
   }) }}
 {% endblock %}
 
 {% block content %}
-  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -35,7 +36,7 @@
           name: "confirm-accept",
           fieldset: {
             legend: {
-              text: "Are you sure you want to accept this " + docTypeLower + " for " + cert.orgName + "?",
+              text: words.legend | fill(who) | fill({ orgName: cert.orgName }),
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -44,17 +45,17 @@
           items: [
             {
               value: "yes",
-              text: "Yes"
+              text: words.options.yes
             },
             {
               value: "no",
-              text: "No"
+              text: words.options.no
             }
           ]
         }) }}
 
         {{ govukButton({
-          text: "Continue"
+          text: words.button
         }) }}
       </form>
     </div>

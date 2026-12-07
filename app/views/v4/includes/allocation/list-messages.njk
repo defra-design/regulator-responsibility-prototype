@@ -17,24 +17,26 @@
 
 {# ── Success banner ───────────────────────────── #}
 {% set _n = wf.copy.noun or "submission" %}
+{% set _words = pageContent("v4/includes/allocation/list-messages") %}
 {% if successBanner %}
+  {% set _gaps = { count: successBanner.count, noun: _n, s: (_words.plural if successBanner.count != 1 else ""), memberName: successBanner.memberName, suffix: wf.copy.assignBannerSuffix } %}
   {% if successBanner.type == 'distribute' %}
     {{ govukNotificationBanner({
       type: "success",
-      text: successBanner.count + " " + _n + ("s" if successBanner.count != 1 else "") + " assigned"
+      text: _words.distributed | fill(_gaps)
     }) }}
   {% elif successBanner.type == 'assign' %}
     {{ govukNotificationBanner({
       type: "success",
-      text: successBanner.count + " " + _n + ("s" if successBanner.count != 1 else "") + " assigned to " + successBanner.memberName + wf.copy.assignBannerSuffix
+      text: _words.assigned | fill(_gaps)
     }) }}
   {% elif successBanner.type == 'self-assign' %}
     {% set _mineHref = "?tab=mine&" + wf.subNav.param + "=" + subNavValue %}
-    {% set _selfAssignHeading = '<p class="govuk-notification-banner__heading">' + successBanner.count + ' ' + _n + ('s' if successBanner.count != 1 else '') + ' assigned to you</p>' %}
+    {% set _selfAssignHeading = '<p class="govuk-notification-banner__heading">' + (_words.selfAssigned | fill(_gaps)) + '</p>' %}
     {% if wf.copy.selfAssignBannerLink %}
       {{ govukNotificationBanner({
         type: "success",
-        html: _selfAssignHeading + '<p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">View ' + _n + 's assigned to you</a></p>'
+        html: _selfAssignHeading + '<p class="govuk-body"><a class="govuk-notification-banner__link" href="' + _mineHref + '">' + (_words.viewMine | fill(_gaps)) + '</a></p>'
       }) }}
     {% else %}
       {{ govukNotificationBanner({
@@ -45,7 +47,7 @@
   {% elif successBanner.type == 'unassign' %}
     {{ govukNotificationBanner({
       type: "success",
-      text: successBanner.count + " " + _n + ("s" if successBanner.count != 1 else "") + " unassigned"
+      text: _words.unassigned | fill(_gaps)
     }) }}
   {% endif %}
 {% endif %}
@@ -56,7 +58,7 @@
 {% if assignError %}
   {% from "v4/includes/allocation/assign-error-text.njk" import assignErrorText %}
   {{ govukErrorSummary({
-    titleText: "There is a problem",
+    titleText: _words.errorSummaryTitle,
     errorList: [
       { text: assignErrorText(assignError, wf.copy), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }
     ]

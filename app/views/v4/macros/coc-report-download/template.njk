@@ -23,9 +23,10 @@
     href — the export route, including its producer-type query string
 #}
 {% from "govuk/components/button/macro.njk" import govukButton %}
+{% set _words = pageContent("v4/macros/coc-report-download/template") %}
 
 {{ govukButton({
-  text: "Download report (Excel)",
+  text: _words.button,
   href: params.href,
   classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
 }) }}

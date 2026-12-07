@@ -1,48 +1,51 @@
 {% extends "layouts/" + version + ".njk" %}
 {# v4's own copy of main's cancellation email page (CSOC-02). #}
+{% set words = pageContent("v4/certificates-of-compliance/email-cancelled") %}
+{# Who submitted decides the word in the gap: certificate or statement #}
+{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
 {% from "v4/certificates-of-compliance/includes/email-preview.njk" import emailPreview %}
 
 {% block pageTitle %}
-  Email: submission cancelled – {{ cert.orgName }} – GOV.UK
+  {{ words.pageTitle | fill({ orgName: cert.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: words.back,
     href: journeyBase + "/certificate-details?orgId=" + cert.orgId
   }) }}
 {% endblock %}
 
 {% block content %}
-  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
+  {% set orgHtml %}<strong>{{ cert.orgName }}</strong>{% endset %}
+  {% set deadlineHtml %}<strong>{{ words.deadline | fill({ year: cert.complianceYear | int + 1 }) }}</strong>{% endset %}
 
-  {% call emailPreview({ to: cert.contact.email, subject: "Your " + docTypeLower + " of compliance submission has been cancelled" }) %}
+  {% call emailPreview({ to: cert.contact.email, subject: words.subject | fill(who) }) %}
 
-    <p class="govuk-body">Dear {{ cert.contact.name }},</p>
+    <p class="govuk-body">{{ words.greeting | fill({ name: cert.contact.name or "" }) }}</p>
 
-    <p class="govuk-body">Your {{ docTypeLower }} of compliance for <strong>{{ cert.orgName }}</strong> ({{ cert.orgId }}) for the {{ cert.complianceYear }} compliance year has been cancelled by your regulator.</p>
+    <p class="govuk-body">{{ words.cancelled | fill(who) | fill({ org: orgHtml, orgId: cert.orgId | escape, year: cert.complianceYear | escape }) | safe }}</p>
 
     {% if cancelReason %}
-      <h2 class="govuk-heading-s">Reason for cancellation</h2>
+      <h2 class="govuk-heading-s">{{ words.reasonHeading }}</h2>
       <p class="govuk-body">{{ cancelReason }}</p>
     {% endif %}
 
     {% if cancelNote %}
-      <h2 class="govuk-heading-s">Note from your regulator</h2>
+      <h2 class="govuk-heading-s">{{ words.noteHeading }}</h2>
       <p class="govuk-body">{{ cancelNote }}</p>
     {% endif %}
 
     <hr>
 
-    <h2 class="govuk-heading-s">What you need to do</h2>
+    <h2 class="govuk-heading-s">{{ words.whatToDo }}</h2>
 
-    <p class="govuk-body">Review the reason for cancellation and resubmit your {{ docTypeLower }} of compliance before the deadline of <strong>31 January {{ cert.complianceYear | int + 1 }}</strong>.</p>
+    <p class="govuk-body">{{ words.review | fill(who) | fill({ deadline: deadlineHtml }) | safe }}</p>
 
-    <p class="govuk-body">Sign in to the pEPR service to resubmit:</p>
-    <p class="govuk-body"><a href="#" class="govuk-link">https://packaging-extended-producer-responsibility.service.gov.uk</a></p>
+    <p class="govuk-body">{{ words.signIn }}</p>
+    <p class="govuk-body"><a href="#" class="govuk-link">{{ words.serviceLink }}</a></p>
 
-    <p class="govuk-body">If you have any questions, contact your regulator.</p>
+    <p class="govuk-body">{{ words.questions }}</p>
 
   {% endcall %}
 {% endblock %}

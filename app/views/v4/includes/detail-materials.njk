@@ -1,3 +1,4 @@
+{% set _words = pageContent("v4/includes/detail-materials") %}
 {% if breakdown and breakdown.length > 0 %}
 
   {% set materialRows = [] %}
@@ -15,9 +16,9 @@
 
     {% set statusTagHtml %}
       {% if m.status == 'met' %}
-        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
       {% elif m.status == 'not-met' %}
-        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
       {% endif %}
     {% endset %}
 
@@ -38,14 +39,14 @@
 
   {% set totalStatusHtml %}
     {% if totalShortfall == 0 %}
-      {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+      {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
     {% else %}
-      {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+      {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
     {% endif %}
   {% endset %}
 
   {% set materialRows = (materialRows.push([
-    { text: "Totals", classes: "govuk-!-font-weight-bold" },
+    { text: _words.totals, classes: "govuk-!-font-weight-bold" },
     { text: totalObligation | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
     { text: totalAwaiting | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
     { text: totalAcquired | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
@@ -53,18 +54,18 @@
     { html: totalStatusHtml }
   ]), materialRows) %}
 
-  <p class="govuk-!-margin-bottom-3">All values are in tonnes.</p>
+  <p class="govuk-!-margin-bottom-3">{{ _words.valuesInTonnes }}</p>
 
   {# Named by the "Recycling obligations" heading in detail-body.njk #}
   <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="recycling-obligations-heading">
     {{ govukTable({
       head: [
-        { text: "Material" },
-        { text: "Recycling obligations to meet", format: "numeric" },
-        { text: "Tonnage awaiting acceptance", format: "numeric" },
-        { text: "Tonnage accepted", format: "numeric" },
-        { text: "Tonnage outstanding", format: "numeric" },
-        { text: "Status" }
+        { text: _words.columns.material },
+        { text: _words.columns.obligation, format: "numeric" },
+        { text: _words.columns.awaiting, format: "numeric" },
+        { text: _words.columns.accepted, format: "numeric" },
+        { text: _words.columns.outstanding, format: "numeric" },
+        { text: _words.columns.status }
       ],
       rows: materialRows
     }) }}
@@ -95,31 +96,31 @@
 
     {% set remeltStatusHtml %}
       {% if remeltStatus == 'met' %}
-        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
       {% else %}
-        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
       {% endif %}
     {% endset %}
 
     {% set remainingStatusHtml %}
       {% if remainingStatus == 'met' %}
-        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
       {% else %}
-        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
       {% endif %}
     {% endset %}
 
     {% set glassTotalsStatusHtml %}
       {% if glassRow.status == 'met' %}
-        {{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
       {% else %}
-        {{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
       {% endif %}
     {% endset %}
 
     {% set glassRows = [
       [
-        { text: "Glass remelt" },
+        { text: _words.glass.remelt },
         { text: remeltObligation | numComma, format: "numeric" },
         { text: remeltAwaiting | numComma, format: "numeric" },
         { text: remeltAcquired | numComma, format: "numeric" },
@@ -127,7 +128,7 @@
         { html: remeltStatusHtml }
       ],
       [
-        { text: "Remaining glass" },
+        { text: _words.glass.remaining },
         { text: remainingObligation | numComma, format: "numeric" },
         { text: remainingAwaiting | numComma, format: "numeric" },
         { text: remainingAcquired | numComma, format: "numeric" },
@@ -135,7 +136,7 @@
         { html: remainingStatusHtml }
       ],
       [
-        { text: "Totals", classes: "govuk-!-font-weight-bold" },
+        { text: _words.totals, classes: "govuk-!-font-weight-bold" },
         { text: glassRow.obligationTonnes | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
         { text: glassRow.awaitingTonnes | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
         { text: glassRow.acquiredTonnes | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
@@ -144,17 +145,17 @@
       ]
     ] %}
 
-    <h3 class="govuk-heading-s govuk-!-margin-top-8" id="glass-breakdown-heading">Glass recycling obligation breakdown</h3>
+    <h3 class="govuk-heading-s govuk-!-margin-top-8" id="glass-breakdown-heading">{{ _words.glass.heading }}</h3>
 
     <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="glass-breakdown-heading">
       {{ govukTable({
         head: [
-          { text: "Material" },
-          { text: "Recycling obligations to meet", format: "numeric" },
-          { text: "Tonnage awaiting acceptance", format: "numeric" },
-          { text: "Tonnage accepted", format: "numeric" },
-          { text: "Tonnage outstanding", format: "numeric" },
-          { text: "Status" }
+          { text: _words.columns.material },
+          { text: _words.columns.obligation, format: "numeric" },
+          { text: _words.columns.awaiting, format: "numeric" },
+          { text: _words.columns.accepted, format: "numeric" },
+          { text: _words.columns.outstanding, format: "numeric" },
+          { text: _words.columns.status }
         ],
         rows: glassRows
       }) }}
@@ -162,5 +163,5 @@
   {% endif %}
 
 {% else %}
-  <p class="govuk-hint">No data</p>
+  <p class="govuk-hint">{{ _words.noData }}</p>
 {% endif %}

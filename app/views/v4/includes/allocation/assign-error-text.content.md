@@ -1,0 +1,20 @@
+---
+# Words on the message for an allocation action that had nothing selected or
+# hit a case in the wrong state (assign-error-text.njk). Shown in the error
+# summary and by the checkboxes on every allocation list.
+# {noun} is what a case is called, {suffix} is the list's own ending.
+empty:
+  assignCaseworker: "Select a {noun} to assign to a basic user"
+  unassign: "Select a {noun} to unassign"
+  assignToMe: "Select a {noun} to assign to you"
+alreadyUnassigned:
+  one: "This {noun} is already unassigned"
+  many: "These {noun}s are already unassigned"
+alreadyAssigned:
+  one: "This {noun} is already assigned{suffix}"
+  many: "These {noun}s are already assigned"
+alreadyAssignedToYou:
+  one: "This {noun} is already assigned to you{suffix}"
+  many: "These {noun}s are already assigned to you"
+mustUnassign: "You must unassign a {noun} before you can assign it to yourself"
+---

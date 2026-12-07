@@ -29,6 +29,8 @@
    search vars, currentUserId, activeTab, subNavValue.
    ============================================================ #}
 
+{% set _words = pageContent("v4/includes/allocation/list-body") %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
@@ -68,7 +70,7 @@
         {% include allocationPanelInclude %}
 
         <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-4">All submissions</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-4">{{ _words.allSubmissions }}</h2>
       {% endif %}
 
       {# ── Submissions tabs — multi-select assigns to a basic user.
@@ -77,11 +79,11 @@
       <form method="post" action="{{ journeyBase }}/assign-to-basic-user" novalidate>
         <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
         {% set multiSelect = true %}
-        {% set actionButtonText = "Assign" %}
+        {% set actionButtonText = _words.assign %}
         {% set actionButtonSecondary = false %}
-        {% set secondaryButtonText = "Unassign" %}
+        {% set secondaryButtonText = _words.unassign %}
         {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
-        {% set tertiaryButtonText = "Assign to me" %}
+        {% set tertiaryButtonText = _words.assignToMe %}
         {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}
         {% set selectableWhen = 'all' %}
         {% set showSelectAll = true %}

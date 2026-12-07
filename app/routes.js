@@ -15,6 +15,8 @@
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter();
 require('./lib/session-store-reaper');
+// /content/v4/… shows the words files a v4 page uses (app/lib/content-view.js)
+router.use(require('./lib/content-view').middleware);
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');

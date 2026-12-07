@@ -72,3 +72,19 @@ describe('check-copy JS and JSON', () => {
     expect(netChanges(diff)).toEqual({ added: ['Real label'], removed: [] })
   })
 })
+
+describe('check-copy words files', () => {
+  test('a words file value counts as wording, split at its gaps', () => {
+    const diff = [
+      'diff --git a/app/views/x.njk b/app/views/x.njk',
+      '-              text: "" + producerType + " requested to cancel",',
+      '-  text: "Why are you cancelling " + cert.orgName + "\'s " + docTypeLower + "?",',
+      'diff --git a/app/views/x.content.md b/app/views/x.content.md',
+      '+# Words on the cancel page',
+      '+  label: "{Producer} requested to cancel"',
+      '+legend: "Why are you cancelling {orgName}\'s {document}?"',
+      '+button: Continue'
+    ].join('\n')
+    expect(netChanges(diff)).toEqual({ added: ['Continue'], removed: [] })
+  })
+})

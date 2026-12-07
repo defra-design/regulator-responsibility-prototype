@@ -25,6 +25,12 @@ const { marked } = require('marked')
 
 // Add your custom filters below this line
 
+// Words files (app/lib/page-content.js): pageContent("<template path>")
+// returns the words beside a template; fill puts data into its {gaps}.
+const pageContent = require('./lib/page-content')
+govukPrototypeKit.views.addFunction('pageContent', pageContent.pageContent)
+addFilter('fill', pageContent.fill)
+
 addFilter('numComma', function (value) {
   if (value === null || value === undefined) return ''
   return formatNumber(value)

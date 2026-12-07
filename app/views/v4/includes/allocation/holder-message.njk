@@ -16,8 +16,9 @@
    ============================================================ #}
 
 {% macro refusedBanner(holder) %}
+  {% set _words = pageContent("v4/includes/allocation/holder-message") %}
   {% if holder and holder.decisionRefused %}
-    {{ govukNotificationBanner({ text: "[Notification banner text]" }) }}
+    {{ govukNotificationBanner({ text: _words.refusedBanner }) }}
   {% endif %}
 {% endmacro %}
 
@@ -26,16 +27,17 @@
    designer and confirmed by the user, 3 Dec 2026. Only the admin user can
    assign (CLAUDE.md), so a basic user gets a placeholder for what to do. #}
 {% macro inset(holder, noun) %}
+  {% set _words = pageContent("v4/includes/allocation/holder-message") %}
   {% if holder and not holder.canDecide %}
     {% if holder.allocatedToName %}
       {# Assigned to someone else. #}
-      {{ govukInsetText({ text: "This " + noun + " is assigned to " + holder.allocatedToName + ". Only they can action it." }) }}
+      {{ govukInsetText({ text: _words.inset.assignedToOther | fill({ noun: noun, name: holder.allocatedToName }) }) }}
     {% elif a21 and a21.isAdmin %}
       {# Unassigned, admin user. #}
-      {{ govukInsetText({ text: "This " + noun + " is unassigned. Assign it to yourself from the Unassigned tab to action it." }) }}
+      {{ govukInsetText({ text: _words.inset.unassignedAdmin | fill({ noun: noun }) }) }}
     {% else %}
       {# Unassigned, basic user. #}
-      {{ govukInsetText({ html: "<p class=\"govuk-body\">This " + noun + " is unassigned.</p><p class=\"govuk-body\">[Inset text]</p>" }) }}
+      {{ govukInsetText({ html: "<p class=\"govuk-body\">" + (_words.inset.unassigned | fill({ noun: noun })) + "</p><p class=\"govuk-body\">" + _words.inset.basicUserPlaceholder + "</p>" }) }}
     {% endif %}
   {% endif %}
 {% endmacro %}

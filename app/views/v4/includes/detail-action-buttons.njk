@@ -19,6 +19,7 @@
    Cancel stays after the deadline: the team decided on 1 October 2026 that
    cancelling after 31 January is allowed (csoc-states model Q2, T7).
    ============================================================ #}
+{% set _words = pageContent("v4/includes/detail-action-buttons") %}
 {% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
 {# Main by default; the allocation journeys set journeyBase to the persona root. #}
 {% set _base = journeyBase or "/v3/certificates-of-compliance/main" %}
@@ -32,11 +33,11 @@
   {% if cert.reviewStatus == 'Pending' %}
     <div class="govuk-button-group">
       {{ govukButton({
-        text: "Accept " + docTypeLower,
+        text: _words.accept | fill({ docTypeLower: docTypeLower }),
         href: _base + "/accept-certificate?orgId=" + cert.orgId
       }) }}
       {{ govukButton({
-        text: "Cancel " + docTypeLower,
+        text: _words.cancel | fill({ docTypeLower: docTypeLower }),
         classes: secondaryClass,
         href: _base + "/cancel-certificate?orgId=" + cert.orgId
       }) }}
@@ -44,7 +45,7 @@
   {% elif cert.reviewStatus == 'Accepted' %}
     <div class="govuk-button-group">
       {{ govukButton({
-        text: "Cancel " + docTypeLower,
+        text: _words.cancel | fill({ docTypeLower: docTypeLower }),
         classes: secondaryClass,
         href: _base + "/cancel-certificate?orgId=" + cert.orgId
       }) }}

@@ -17,13 +17,15 @@
   the historical routes do not pass isMonitoring.
 #}
 
+{% set _words = pageContent("v4/includes/detail-status-block") %}
+
 {# Build obligation status tag — shown for all producer types #}
 {% set obligationTagHtml %}
 {# Not submitted yet: the obligation is not known until the producer submits (CS-09). #}
 {% if isMonitoring %}
-  <span class="govuk-hint">No data</span>
+  <span class="govuk-hint">{{ _words.noData }}</span>
 {% elif obligationStatus == 'met' or obligationStatus == 'not-met' %}
-  {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: "Met", falseText: "Not met", fontSize: "" }) }}
+  {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: _words.statusTags.met, falseText: _words.statusTags.notMet, fontSize: "" }) }}
 {% endif %}
 {% endset %}
 
@@ -31,9 +33,9 @@
 {% if cert.type == 'compliance-scheme' %}
   {% set reg43TagHtml %}
   {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
-    <span class="govuk-hint">No data</span>
+    <span class="govuk-hint">{{ _words.noData }}</span>
   {% else %}
-    {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: "Compliant", falseText: "Not compliant", fontSize: "" }) }}
+    {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: _words.statusTags.compliant, falseText: _words.statusTags.notCompliant, fontSize: "" }) }}
   {% endif %}
   {% endset %}
 {% endif %}
@@ -55,9 +57,9 @@
 {# No company number means no Companies House record to link to. #}
 {% set chLinkHtml %}
   {% if cert.companyNumber %}
-    {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House (opens in new tab)</a>
+    {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">{{ _words.companiesHouseLink }}</a>
   {% else %}
-    <span class="app-empty-state">No data</span>
+    <span class="app-empty-state">{{ _words.noData }}</span>
   {% endif %}
 {% endset %}
 
@@ -67,7 +69,7 @@
 {% if cert.type == 'compliance-scheme' %}
   {% set statusRows = (statusRows.push({
     key: {
-      text: "Regulation 43"
+      text: _words.statusRows.regulation43
     },
     value: {
       html: reg43TagHtml
@@ -77,7 +79,7 @@
 
 {% set statusRows = (statusRows.push({
   key: {
-    text: "Recycling obligations"
+    text: _words.statusRows.recyclingObligations
   },
   value: {
     html: obligationTagHtml
@@ -86,7 +88,7 @@
 
 {% set statusRows = (statusRows.push({
   key: {
-    text: "Submission status"
+    text: _words.statusRows.submissionStatus
   },
   value: {
     html: submissionStatusTagHtml
@@ -94,10 +96,10 @@
 }), statusRows) %}
 
 {% if not isMonitoring %}
-  {% set submittedText = (cert.submissionDate | displayDate) + (" at " + cert.submissionTime if cert.submissionTime else "") %}
+  {% set submittedText = _words.dateAt | fill({ date: cert.submissionDate | displayDate, time: cert.submissionTime }) if cert.submissionTime else (cert.submissionDate | displayDate) %}
   {% set statusRows = (statusRows.push({
     key: {
-      text: "Submitted on"
+      text: _words.statusRows.submittedOn
     },
     value: {
       text: submittedText
@@ -108,10 +110,10 @@
 {# Who holds it (CS-10): admin user only, set by their page; a basic user sees only their own cases.
    Open cases only: once actioned, the Accepted by or Cancelled by row says who closed it. #}
 {% if showAssignedTo and not isMonitoring and cert.reviewStatus != 'Accepted' and cert.reviewStatus != 'Cancelled' %}
-  {% set assignedToHtml %}{% if cert.allocatedToName %}{{ cert.allocatedToName }}{% else %}<span class="govuk-hint">Unassigned</span>{% endif %}{% endset %}
+  {% set assignedToHtml %}{% if cert.allocatedToName %}{{ cert.allocatedToName }}{% else %}<span class="govuk-hint">{{ _words.unassigned }}</span>{% endif %}{% endset %}
   {% set statusRows = (statusRows.push({
     key: {
-      text: "Assigned to"
+      text: _words.statusRows.assignedTo
     },
     value: {
       html: assignedToHtml
@@ -120,10 +122,11 @@
 {% endif %}
 
 {% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
-  {% set actionVerb = "Accepted" if cert.reviewStatus == 'Accepted' else "Cancelled" %}
+  {% set actionByLabel = _words.statusRows.acceptedBy if cert.reviewStatus == 'Accepted' else _words.statusRows.cancelledBy %}
+  {% set actionDateLabel = _words.statusRows.acceptedDate if cert.reviewStatus == 'Accepted' else _words.statusRows.cancelledDate %}
   {% set statusRows = (statusRows.push({
     key: {
-      text: actionVerb + " by"
+      text: actionByLabel
     },
     value: {
       text: cert.reviewedBy
@@ -131,16 +134,16 @@
   }), statusRows) %}
   {% set statusRows = (statusRows.push({
     key: {
-      text: actionVerb + " date"
+      text: actionDateLabel
     },
     value: {
-      text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "")
+      text: _words.dateAt | fill({ date: cert.reviewDate | displayDate, time: cert.actionTime }) if cert.actionTime else (cert.reviewDate | displayDate)
     }
   }), statusRows) %}
   {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
     {% set statusRows = (statusRows.push({
       key: {
-        text: "Reason for cancellation"
+        text: _words.statusRows.cancellationReason
       },
       value: {
         text: cert.cancelReason
@@ -159,7 +162,7 @@
 {% set certRows = [] %}
 {% set certRows = (certRows.push({
   key: {
-    text: "Organisation type"
+    text: _words.organisationRows.organisationType
   },
   value: {
     text: cert.typeLabel
@@ -167,7 +170,7 @@
 }), certRows) %}
 {% set certRows = (certRows.push({
   key: {
-    text: "Organisation ID"
+    text: _words.organisationRows.organisationId
   },
   value: {
     text: cert.orgId
@@ -175,7 +178,7 @@
 }), certRows) %}
 {% set certRows = (certRows.push({
   key: {
-    text: "Company number"
+    text: _words.organisationRows.companyNumber
   },
   value: {
     html: chLinkHtml
@@ -184,7 +187,7 @@
 {% if not isMonitoring %}
   {% set certRows = (certRows.push({
     key: {
-      text: "Name on account"
+      text: _words.organisationRows.nameOnAccount
     },
     value: {
       text: cert.signer.name
@@ -193,7 +196,7 @@
 {% endif %}
 {% set certRows = (certRows.push({
   key: {
-    text: "Email address"
+    text: _words.organisationRows.emailAddress
   },
   value: {
     text: cert.contact.email
@@ -201,7 +204,7 @@
 }), certRows) %}
 {% set certRows = (certRows.push({
   key: {
-    text: "Phone number"
+    text: _words.organisationRows.phoneNumber
   },
   value: {
     text: cert.contact.phone

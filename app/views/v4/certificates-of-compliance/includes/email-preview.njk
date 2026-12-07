@@ -6,6 +6,7 @@
 #}
 
 {% macro emailPreview(params) %}
+{% set _words = pageContent("v4/certificates-of-compliance/includes/email-preview") %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -35,14 +36,14 @@
       <div class="v3-email-preview__org">
         <span class="v3-email-preview__org-logo">
           <img src="/public/images/gov-crest.png" alt="" width="36">
-          <span>Department for Environment, Food &amp; Rural Affairs</span>
+          <span>{{ _words.department }}</span>
         </span>
       </div>
 
       <div class="v3-email-preview__meta">
-        <p><strong>From:</strong> Extended Producer Responsibility for Packaging (pEPR) &lt;noreply@notifications.service.gov.uk&gt;</p>
-        <p><strong>To:</strong> {{ params.to }}</p>
-        <p><strong>Subject:</strong> {{ params.subject }}</p>
+        <p><strong>{{ _words.from }}</strong> {{ _words.fromName }} &lt;{{ _words.fromAddress }}&gt;</p>
+        <p><strong>{{ _words.to }}</strong> {{ params.to }}</p>
+        <p><strong>{{ _words.subject }}</strong> {{ params.subject }}</p>
       </div>
 
       <div class="v3-email-preview__body">

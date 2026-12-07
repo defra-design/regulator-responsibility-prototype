@@ -8,13 +8,17 @@
 
 {% extends "layouts/" + version + ".njk" %}
 
+{% set words = pageContent("v4/certificates-of-compliance/admin-user/certificate-details") %}
+{# Who submitted decides the word in the gap: certificate or statement #}
+{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
+
 {% block pageTitle %}
-  {% if commentError %}Error: {% endif %}{{ cert.orgName }} – {{ "Certificate" if cert.type != "compliance-scheme" else "Statement" }} of compliance – GOV.UK
+  {{ words.errorPrefix if commentError }}{{ words.pageTitle | fill(who) | fill({ orgName: cert.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back to all submissions",
+    text: words.back,
     href: "/" + version + "/certificates-of-compliance/admin-user/certificates?producer-type=" + cert.type + "&tab=" + activeTab
   }) }}
 {% endblock %}

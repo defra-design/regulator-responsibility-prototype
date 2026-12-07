@@ -3,50 +3,51 @@
 {# Also rendered by every allocation journey: their routes set journeyBase to
    the persona root, so the links stay inside that journey. Main sets nothing. #}
 {% set journeyBase = journeyBase or "/v3/certificates-of-compliance/main" %}
+{% set words = pageContent("v4/certificates-of-compliance/cancel-certificate-check") %}
+{# Who submitted decides the word in the gap: certificate or statement #}
+{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
 
 {% block pageTitle %}
-  Confirm and send cancellation email - {{ cert.orgName }} - GOV.UK
+  {{ words.pageTitle | fill({ orgName: cert.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: words.back,
     href: journeyBase + "/cancel-certificate?orgId=" + orgId
   }) }}
 {% endblock %}
 
 {% block content %}
-  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <h1 class="govuk-heading-l">Confirm and send cancellation email</h1>
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
       {% set emailLinkHtml %}
-        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-email-preview?orgId={{ orgId }}" target="_blank" rel="noreferrer noopener">View the cancellation email (opens in new tab)</a>
+        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-email-preview?orgId={{ orgId }}" target="_blank" rel="noreferrer noopener">{{ words.summary.emailLink }}</a>
       {% endset %}
 
       {{ govukSummaryList({
         rows: [
           {
-            key: { text: "Organisation" },
+            key: { text: words.summary.organisation },
             value: { text: cert.orgName }
           },
           {
-            key: { text: "Cancel reason" },
+            key: { text: words.summary.reason },
             value: { text: reasonLabel },
             actions: {
               items: [
                 {
                   href: journeyBase + "/cancel-certificate?orgId=" + orgId,
-                  text: "Change",
-                  visuallyHiddenText: "reason for cancelling"
+                  text: words.summary.change,
+                  visuallyHiddenText: words.summary.changeHidden
                 }
               ]
             }
           },
           {
-            key: { text: "Email" },
+            key: { text: words.summary.email },
             value: { html: emailLinkHtml }
           }
         ]
@@ -57,11 +58,11 @@
         <input type="hidden" name="cancel-reason" value="{{ reasonKey }}">
 
         {{ govukInsetText({
-          text: "When you confirm and send, we'll cancel the " + docTypeLower + " and email the person who submitted it."
+          text: words.inset | fill(who)
         }) }}
 
         {{ govukButton({
-          text: "Confirm and send"
+          text: words.button
         }) }}
       </form>
     </div>

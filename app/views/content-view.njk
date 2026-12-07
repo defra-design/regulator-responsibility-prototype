@@ -1,0 +1,60 @@
+{% extends "layouts/main.html" %}
+
+{# The /content view (app/lib/content-view.js): every words file a v4 page
+   used, split into words used only on that page and shared words. #}
+
+{% block pageTitle %}
+  Words on this page
+{% endblock %}
+
+{% macro wordsTable(file) %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      caption: file.file,
+      captionClasses: "govuk-table__caption--s",
+      firstCellIsHeader: true,
+      head: [{ text: "Name" }, { text: "Words" }],
+      rows: file.rows
+    }) }}
+  </div>
+  <p class="govuk-body"><a class="govuk-link" href="{{ file.editUrl }}">Edit on GitHub<span class="govuk-visually-hidden"> {{ file.file }}</span></a></p>
+{% endmacro %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <span class="govuk-caption-l">{{ pagePath }}</span>
+      <h1 class="govuk-heading-l">Words on this page</h1>
+
+      <p class="govuk-body">Change the words on this page. Data, such as organisation names, references and dates, is not shown as editable. It comes from the prototype's example data.</p>
+      <p class="govuk-body">Text in curly brackets, such as {orgName}, marks where data goes. Do not change it.</p>
+      <p class="govuk-body"><a class="govuk-link" href="{{ pageUrl }}">View {{ pageName }}</a></p>
+
+      {% if not hasWords %}
+        <p class="govuk-body">This page does not have a words file yet.</p>
+      {% else %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Words used only on this page</h2>
+        <p class="govuk-hint">Changing these words changes this page only.</p>
+        {% for file in own %}
+          {{ wordsTable(file) }}
+        {% else %}
+          <p class="govuk-body">This page has no words of its own.</p>
+        {% endfor %}
+
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Shared words</h2>
+        <p class="govuk-hint">Changing these words changes every page that uses them.</p>
+        {% for file in shared %}
+          {{ wordsTable(file) }}
+          <h3 class="govuk-heading-s">Used on pages</h3>
+          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-8">
+            {% for page in file.usedOn %}
+              <li>{{ page }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="govuk-body">This page uses no shared words.</p>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

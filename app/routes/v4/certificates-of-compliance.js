@@ -14,6 +14,7 @@ var certificatesData = require('../../data/certificates.json')
 var allSubmissions = require('../../data/submissions.json')
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
+var pageContent = require('../../lib/page-content')
 var teamConfig = require('../../data/team-config.json')
 var formatDisplayDate = require('../../utils/date-utils').formatDisplayDate
 var getObligationStatus = cocUtils.getObligationStatus
@@ -242,17 +243,20 @@ function validTab (tab, cancelledTabOn) {
 // each sorted as the team tab always was (brief
 // 2026-11-12-v4-certificates-tabs-wrap). Tabs keep the ids 'team' and
 // 'completed' so their columns and buttons are unchanged.
-var CANCELLED_TAB_SPECS = WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
-  if (t.id === 'team') {
-    return Object.assign({}, t, { label: 'Assigned', summaryText: 'assigned submission{n_s}' })
-  }
-  return t.id !== 'completed' ? t : Object.assign({}, t, {
-    label: 'Accepted',
-    summaryText: 'accepted submission{n_s}',
-    captionText: 'Accepted submissions',
-    emptyText: 'No accepted submissions.'
+// A function, not a constant, so the words are read when the page is built.
+function cancelledTabSpecs (words) {
+  return WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
+    if (t.id === 'team') {
+      return Object.assign({}, t, { label: words.assignedTab.label, summaryText: words.assignedTab.summaryText })
+    }
+    return t.id !== 'completed' ? t : Object.assign({}, t, {
+      label: words.acceptedTab.label,
+      summaryText: words.acceptedTab.summaryText,
+      captionText: words.acceptedTab.caption,
+      emptyText: words.acceptedTab.empty
+    })
   })
-})
+}
 
 // ============================================
 // ACCEPT / CANCEL JOURNEY — one set of routes per persona
@@ -320,7 +324,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var choice = req.body['confirm-accept']
     if (choice !== 'yes' && choice !== 'no') {
-      var errText = 'Select yes or no'
+      var acceptWords = pageContent.load('v4/certificates-of-compliance/accept-certificate')
+      var errText = acceptWords.errors.required
       return res.render(view + '/accept-certificate', locals(cert, {
         errors: {
           summary: [{ text: errText, href: '#confirm-accept' }],
@@ -351,7 +356,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     var reason = req.body['cancel-reason']
     if (!CANCEL_REASON_TEMPLATES[reason]) {
       // Names the document as the page's legend does: a compliance scheme files a statement.
-      var cancelError = 'Select why you are cancelling this ' + (cert.type === 'compliance-scheme' ? 'statement' : 'certificate')
+      var cancelWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate')
+      var cancelError = pageContent.fill(cancelWords.errors.required, cert.type === 'compliance-scheme' ? cancelWords.complianceScheme : cancelWords.producer)
       return res.render(view + '/cancel-certificate', locals(cert, {
         errors: {
           summary: [{ text: cancelError, href: '#cancel-reason' }],
@@ -804,13 +810,14 @@ function addSubmissionLinks (items, events, cert, urls) {
 // so the wording can follow the document type: a scheme's statement, a
 // producer's certificate. "Assigned to <name>" is composed by the component.
 function activityLabelsFor (cert) {
-  var docType = cert && cert.type === 'compliance-scheme' ? 'Statement' : 'Certificate'
-  var docTypeLower = docType.toLowerCase()
+  // Shared by the admin and basic users' details pages, so one words file.
+  var detailWords = pageContent.load('v4/certificates-of-compliance/admin-user/certificate-details')
+  var who = cert && cert.type === 'compliance-scheme' ? detailWords.complianceScheme : detailWords.producer
   return {
-    submitted: docType + ' of compliance submitted',
-    unassigned: 'Unassigned',
-    accepted: 'Accepted ' + docTypeLower,
-    cancelled: 'Cancelled ' + docTypeLower
+    submitted: pageContent.fill(detailWords.activity.submitted, who),
+    unassigned: detailWords.activity.unassigned,
+    accepted: pageContent.fill(detailWords.activity.accepted, who),
+    cancelled: pageContent.fill(detailWords.activity.cancelled, who)
   }
 }
 
@@ -1788,6 +1795,7 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
+    var adminWords = pageContent.load('v4/certificates-of-compliance/admin-user/certificates')
     var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
     if (cancelledTabOn) {
       var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
@@ -1797,8 +1805,8 @@ function registerM3AllocationRoutes (router) {
         data: [],
         count: data.mineTab.count + data.teamTab.count,
         sections: [
-          { id: 'team-mine', heading: 'Assigned to me', columnsFrom: 'mine', buttonObject: 'submissions assigned to you', emptyText: 'You have no submissions assigned to you.', data: data.mineTab.data },
-          { id: 'team-others', heading: 'Assigned to others', buttonObject: 'submissions assigned to others', emptyText: 'No submissions assigned to others.', data: data.teamTab.data }
+          { id: 'team-mine', heading: adminWords.assignedToMe.heading, columnsFrom: 'mine', buttonObject: adminWords.assignedToMe.buttonObject, emptyText: adminWords.assignedToMe.empty, data: data.mineTab.data },
+          { id: 'team-others', heading: adminWords.assignedToOthers.heading, buttonObject: adminWords.assignedToOthers.buttonObject, emptyText: adminWords.assignedToOthers.empty, data: data.teamTab.data }
         ]
       }
       // Same rows and columns as main's Cancelled tab: one per cancellation.
@@ -1809,12 +1817,12 @@ function registerM3AllocationRoutes (router) {
     }
 
     var listLocals = listView.buildListLocals(WF, data, {
-      tabSpecs: cancelledTabOn ? CANCELLED_TAB_SPECS : null,
+      tabSpecs: cancelledTabOn ? cancelledTabSpecs(adminWords) : null,
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
       base: BASE,
-      labels: { completedDescription: 'These are ' + (cancelledTabOn ? 'accepted' : 'completed') + ' submissions for the ' + COMPLIANCE_YEAR + ' relevant year.' }
+      labels: { completedDescription: pageContent.fill(cancelledTabOn ? adminWords.acceptedDescription : adminWords.completedDescription, { year: COMPLIANCE_YEAR }) }
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
@@ -2133,6 +2141,7 @@ function registerM3AllocationRoutes (router) {
     var ownPagination = listView.sortAndPageTab(listLocals.listTabs, ownTab, req.query,
       '?producer-type=' + encodeURIComponent(producerType) + searchQuery(req) + '&tab=' + ownTab, WF.rowLabelField)
 
+    var basicWords = pageContent.load('v4/certificates-of-compliance/basic-user/certificates')
     res.render(version + ROUTE_ROOT + '/basic-user/certificates', Object.assign(data, search, listLocals, {
       // Caseworkers no longer allocate their own work — the team lead manages
       // allocation — so the page shows a single "Your tasks" list, not the
@@ -2147,10 +2156,10 @@ function registerM3AllocationRoutes (router) {
       complianceSchemeCount: complianceSchemeCount,
       // The caseworker "your tasks" list is active-focused: completed reviews
       // drop into a separate audit table, so the copy emphasises work to do.
-      mineTabLabel: 'Your tasks',
-      mineSummaryBase: 'submission{n_s} to action',
-      mineCaptionText: 'Active submissions',
-      mineEmptyText: 'You have no submissions to action.',
+      mineTabLabel: basicWords.yourTasks.label,
+      mineSummaryBase: basicWords.yourTasks.summaryText,
+      mineCaptionText: basicWords.yourTasks.caption,
+      mineEmptyText: basicWords.yourTasks.empty,
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       version: version
     }))

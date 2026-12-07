@@ -6,14 +6,15 @@
    the URLs and option 2's back link are 2.1's.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/certificates-of-compliance/basic-user/certificates") %}
 
 {% block pageTitle %}
-  {% if searchError %}Error: {% endif %}Certificates and statements of compliance — Basic user — pEPR – GOV.UK
+  {{ words.errorPrefix if searchError }}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back to home" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -22,7 +23,7 @@
   {% set journeyBase = "/" + version + "/certificates-of-compliance/basic-user" %}
   {% set dataSourceId = "caseworker-search-data" %}
   {% set mineOnly = true %}
-  {% set listNoticeText = "The submission deadline of 31 January 2027 has passed." if deadlinePassed else "" %}
+  {% set listNoticeText = words.deadlineNotice if deadlinePassed else "" %}
   {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/report-download.njk" %}
   {% include "v4/includes/allocation/list-body.njk" %}
 {% endblock %}

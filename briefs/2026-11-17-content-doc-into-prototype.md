@@ -1,6 +1,6 @@
 ---
 title: Content doc into prototype
-status: draft
+status: done
 started: 2026-11-17
 area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 ---
@@ -24,7 +24,7 @@ Saved for later on 17 Nov 2026; picked up 2 Dec 2026. The user chose option E an
 - **Out of scope:** New scripts (`content-sheet.js`, `read-sheet.js`) — not needed until a trial shows it; writing results back into a Google Sheet — not verified; a template-path marker on pages — the URL already identifies the page; one row changing v3 and v4 together — they are independent.
 - **Constraints:** Claude never writes or rewords copy; wording goes in verbatim; `scripts/check-copy.js` must pass without a `Copy-from-user` trailer; v3 and v4 are independent; v3 Option 2 and CSoC allocation are frozen.
 - **Data:** Not applicable — no mock data changes.
-- **Decisions already made:** The prototype stays in Nunjucks; it is not markdown-driven, because a markdown engine cannot handle its data-driven lists, persona views and case states. The content designer's markdown file is a request and a record that Claude applies, not the source a page renders from (user, 2 Dec 2026; evidence: `findings.md` beside this brief).
+- **Decisions already made:** The prototype stays in Nunjucks; it is not markdown-driven, because a markdown engine cannot handle its data-driven lists, persona views and case states. The content designer's markdown file is a request and a record that Claude applies, not the source a page renders from (user, 2 Dec 2026; evidence: `findings.md` beside this brief). **Changed 4 Dec 2026 (user):** content design is kept apart from data and logic, so a content designer can change wording simply, without making the logic or data any more complicated. Each page's wording moves into a words file beside its template, and the page renders from that file. The prototype stays in Nunjucks, with no markdown engine (evidence: NRF analysis in chat, 3 Dec 2026, `DEFRA/nrf-prototypes` at 44a0152). The decision record `markdown-driven-prototype-decision.md` needs updating to match.
 - **Assumptions:** Designers work from the hosted prototype URL. **Assumption**
 
 **Clarity:** Not scored — brief not started.
@@ -66,6 +66,7 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | C | Designer round trip: sheet in, results written back into the same sheet | | |
 | D | A plus: "Apply to" column with no v3+v4 option, one batched confirmation table, shared `app/lib` matches always a Decision, "Already applied" detection | Yes (workflow, 17 Nov 2026) | |
 | E | Export link: a link in the v4 footer, behind a feature flag, downloads the page's wording as a `.md` file; the designer edits lines in place; Claude compares it with a fresh export to get old → new pairs, then applies them as in D | Yes (2 Dec 2026) | Built, then dropped: not useful (user, 2 Dec 2026) |
+| F | Words file beside each template: `<page>.content.md` (YAML front matter of named wording, markdown body) sits next to `<page>.njk`; the template reads it with a `pageContent()` global and fills gaps such as `{orgName}` with a `fill` filter. Option values, data, routes and state stay where they are. The words file can be viewed by URL. Every page follows it, list and details pages included; wording built in JS (`app/lib/v4/allocation-workflows.js`) moves to the words file of the page or include that shows it. Rule for designers: anything not data is content (user, 4 Dec 2026). Data (organisation names, references, dates, amounts) stays in the mock data; fixed words inside table rows (status tags, "No data", link and button text) are content. Shared wording has one home (v4 only): a words file beside a shared include, or a shared v4 words file for wording with no include, such as status labels; a page never overrides it. The `/content` view splits each page's wording into "This page only" and "Shared", and lists the pages a shared change reaches. Trial: every v4 CSoC page, as an isolated approach, because it uses allocation and so tests the effect on shared components (user, 7 Dec 2026; replaces the 5 decision pages agreed 4 Dec). Other pages move when someone works on them | Yes (Claude, 3 Dec 2026) | Yes: beside the template, viewable by URL (user, 4 Dec 2026); trial is v4 CSoC (user, 7 Dec 2026) |
 
 **Flow (option E):**
 1. Content designer turns on the flag, opens the page in the state they want and selects the footer link. A `.md` file downloads: front matter (`url`, `version`, `exported`, `apply-to`) and one line per piece of wording.
@@ -81,6 +82,24 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | None | Export link removed (2 Dec 2026) | | |
 | `app/routes.js` (`DOCS_SECTIONS`) | Docs index section title for the decision record | Decision records | User asked for the section in chat, 2 Dec 2026 |
 | `app/routes.js` (`DOCS_SECTIONS`) | Docs index section description | Decisions the team has made about the prototype and how we work, and why. | Claude, written for the new section (user asked for it, 2 Dec 2026) |
+| Every v4 CSoC page and the shared parts it uses (option F) | All wording | Moved into each page's `.content.md` character for character; no wording added, changed or removed | Each page's current template |
+| Every v4 CSoC page and the shared parts it uses (option F) | Pieces of moved wording the copy check cannot trace to where they came from (page titles, words chosen by a condition, sentences with data, JS variables). Each is unchanged on the page: snapshot compare and full-page check, 7 Dec 2026 | - GOV.UK · of compliance – GOV.UK · of compliance submitted · Statement · Certificates and statements of compliance — Admin user — pEPR – GOV.UK · assigned submission · accepted submission · submissions assigned to others · These are completed submissions for the · relevant year. · These are accepted submissions for the · Certificates and statements of compliance — Basic user — pEPR – GOV.UK · Confirm and send cancellation email - · You need to resubmit your certificate of compliance · From: · Extended Producer Responsibility for Packaging (pEPR) · noreply@notifications.service.gov.uk · Department for Environment, Food & Rural Affairs · Dear · packagingproducers@environment-agency.gov.uk · Select why you are cancelling this · as not met · Cancelled submission – · Email: submission cancelled – · of compliance submission has been cancelled · of compliance for · ) for the · compliance year has been cancelled by your regulator. · Review the reason for cancellation and resubmit your · of compliance before the deadline of · 31 January · of compliance – · met its · recycling obligations and complied with all other regulation 43 requirements. · recycling obligations but did not comply with all other regulation 43 requirements. · did not meet its · recycling obligations but did comply with all other regulation 43 requirements. · recycling obligations or comply with all other regulation 43 requirements. · Recycling obligations · Glass recycling obligation breakdown · By entering your name and submitting this · of compliance, you are verifying: · you are an approved or delegated person who is eligible to submit this · of compliance on behalf of · verified by: · View submission from · to assign to a basic user · to unassign · to assign to you · is already unassigned · s are already unassigned · is already assigned · s are already assigned · is already assigned to you · s are already assigned to you · You must unassign a · before you can assign it to yourself · is unassigned. · The information on this · was correct at the time of submission. · Cancelled by · Cancelled date · they are an approved or delegated person who is eligible to submit this · has been cancelled and an email sent to the · is not submitted so the information will update if changed by the · Accepted by · Accepted date · cancelled submissions · Accept - - GOV.UK · Error: – of compliance – GOV.UK · Error: Certificates and statements of compliance — Admin user — pEPR – GOV.UK · Error: Certificates and statements of compliance — Basic user — pEPR – GOV.UK · Confirm and send cancellation email - - GOV.UK · Contact packagingproducers@environment-agency.gov.uk . · Cancel - - GOV.UK · Cancelled submission – – GOV.UK · Dear , · Your of compliance for ( ) for the compliance year has been cancelled by your regulator. · Review the reason for cancellation and resubmit your of compliance before the deadline of 31 January . · Met · Not met · Recycling obligations to meet · Tonnage awaiting acceptance · Tonnage accepted · Tonnage outstanding · Address · Name on account · Date of submission · the information you are submitting is accurate · you understand that you may face enforcement action if you submit false or misleading information · of compliance – – GOV.UK · met its recycling obligations and complied with all other regulation 43 requirements. · met its recycling obligations but did not comply with all other regulation 43 requirements. · did not meet its recycling obligations but did comply with all other regulation 43 requirements. · did not meet its recycling obligations or comply with all other regulation 43 requirements. · By entering your name and submitting this statement of compliance, you are verifying: · you are an approved or delegated person who is eligible to submit this statement of compliance on behalf of · Statement verified by: · By entering your name and submitting this certificate of compliance, you are verifying: · you are an approved or delegated person who is eligible to submit this certificate of compliance on behalf of · Certificate verified by: · Assigned to by · View submission from (opens in new tab) · Select a to assign to a basic user · Select a to unassign · Select a to assign to you · You must unassign a before you can assign it to yourself · is unassigned. [Inset text] · Download list (CSV) · The information on this was correct at the time of submission. · they are an approved or delegated person who is eligible to submit this of compliance on behalf of · has been cancelled and an email sent to the . · This is not submitted so the information will update if changed by the . · Totals · View for (opens in new tab) | Each page's template or route, moved verbatim |
+| `/content/<page path>` | Caption | The page path (data) | Not copy |
+| `/content/<page path>` | H1 and page title | Words on this page | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | Body | Change the words on this page. Data, such as organisation names, references and dates, is not shown as editable. It comes from the prototype's example data. | content-designer, 7 Dec 2026; user chose it |
+| `/content/<page path>` | Body | Text in curly brackets, such as {orgName}, marks where data goes. Do not change it. | content-designer, 7 Dec 2026; user chose it |
+| `/content/<page path>` | Link (`{page name}` is the page's H1, data) | View {page name} | content-designer, 7 Dec 2026; user chose it |
+| `/content/<page path>` | H2 (built as a heading, not a table caption, because the group can hold more than one words file; each table's caption is its file name) | Words used only on this page | content-designer, 7 Dec 2026; user chose it |
+| `/content/<page path>` | Hint | Changing these words changes this page only. | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | H2 | Shared words | content-designer, 7 Dec 2026; user chose it |
+| `/content/<page path>` | Hint | Changing these words changes every page that uses them. | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | Table caption per shared file | The file name (data) | Not copy |
+| `/content/<page path>` | Column headers | Name, Words | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | Link (visually hidden suffix: the file name) | Edit on GitHub | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | Label before the pages a shared file reaches | Used on pages | content-designer, 7 Dec 2026; user chose it |
+| `/content/<page path>` | Empty state | This page has no words of its own. | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | Empty state | This page uses no shared words. | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | Page with no words file yet | This page does not have a words file yet. | content-designer, 7 Dec 2026; user chose it |
 
 **Wording to remove**
 
@@ -88,24 +107,40 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 |---|---|
 | None | |
 
-**Content designer check:** Not run.
+**Content designer check:** Run 7 Dec 2026 on the `/content` view wording. Suggestions for items 3, 4, 5, 6, 8, 13 and 16 (`content-designer`); the rest OK. The user applied all of them, for the `/content` view only, not the prototype's own pages (7 Dec 2026).
 
 ## 5. Plan
 
+Option F, trial on v4 CSoC (7 Dec 2026). The option E plan that was here was built and removed on 2 Dec; its record is in section 6.
+
 - **Pages and files that change:**
-  1. `app/assets/javascripts/content-export.js` — new: builds the markdown from `main` and downloads it.
-  2. `app/views/layouts/main.njk` — on v4 pages with the flag on, adds the link to the Defra footer's links and loads the script. (v4 pages use the branded footer, not `v4/includes/footer.njk`.)
-  3. `app/views/index.njk` — one item in the v4 feature flags.
-  4. `app/routes/v4/cdp-migration.js` — the feature flags POST saves the new flag (one line).
-  5. Later, after a trial export: `.claude/skills/brief/SKILL.md` — "Content doc" section for the apply side.
-- **Must not change:** Any v4 page with the flag off; v3; check-copy's behaviour.
+  1. **Loader, new, about 40 lines** (`app/lib/page-content.js`, registered in `app/filters.js` or the kit's globals): a `pageContent("<template path>")` global that reads the `.content.md` beside the template (Nunjucks does not tell a global which template called it, so the path is passed) (YAML front matter with the installed `js-yaml`, body with the installed `marked`), and a `fill` filter for gaps such as `{orgName}`. It reads the file on each request, so edits show on the next page load.
+  2. **Words files, new, beside each template:** the 10 v4 CSoC pages and 3 CSoC includes in `app/views/v4/certificates-of-compliance/`, and the 3 CSoC macros (`v4/macros/coc-report-download`, `coc-cancelled-panel`, `coc-previous-years`).
+  3. **Shared v4 parts the CSoC pages use, each with a words file beside it:** `v4/includes/allocation/` (`list-body`, `list-messages`, `assign-error-text`, `search-panel`, `sub-nav`, `submissions-tabs`, `_table-cells`, `holder-message`, `activity`, and the allocation panel `list-body` picks at render time), `v4/includes/detail-body.njk` and the `detail-*.njk` includes it pulls in, `v4/includes/cancelled-submission-body.njk`. Four of these (`activity`, `assign-error-text`, `holder-message`, `list-messages`) are also used by v4 registration, packaging data, approved people or manage organisation: those pages read the same shared words file and must look exactly the same.
+  4. **Templates:** each file in 2 and 3 swaps its literal wording for keys. Option values, conditions, data and layout stay as they are.
+  5. **Wording in JS:** about 40 pieces in `app/routes/v4/certificates-of-compliance.js` (errors, empty states, labels) move to the words file of the page that shows them; the route reads the key. The wording in `app/lib/v4/allocation-workflows.js` (tab labels, captions, empty states; also used by the other v4 lists) moves to one shared allocation words file. No logic changes: each string becomes a lookup.
+  6. **Shared v4 status labels:** one words file for the CSoC status tag labels, keyed by the status value the logic already uses.
+  7. **`/content` view, new:** one route and one template. `/content/<page path>` renders the page, records which words files it used, and shows them in the two groups with the wording in section 4.
+  8. **Checks:** a test that every key a template or route asks for exists in its words file; `scripts/check-copy.js` reads `.content.md` files, and wording that moves between a template or JS file and a words file counts as moved, not added or removed.
+- **Must not change:** what any page shows (wording, layout, data); v3, including `app/lib/coc-report.js` and other `app/lib` files v3 uses, whose wording stays where it is; routes' logic, `app/lib/data/`, `app/lib/state/`; v4 chrome (`layouts/v4.njk`, header, footer), which is shared by every v4 page and is left for later.
 - **How we check it:**
-  - `npm test` passes
-  - Pages expected to change in the snapshot compare: the home page only (new flag item)
-  - Pages to open: home page; a v4 list and a v4 details page with the flag on, then export each
-  - Scenarios to walk: flag off (no link); flag on (link shows, file downloads, hidden tab panels included, table body rows left out)
+  - `npm test` passes, with the new missing-key test
+  - Snapshot compare: no page changes. Every v4 CSoC page, and the v4 registration, packaging data, approved people and manage organisation pages that share allocation includes, must be identical. The only new pages are under `/content/`
+  - Open the `/content` view for a CSoC list, a details page and the cancel journey, as admin user and basic user
+  - Scenarios to walk: change a page-only word (one page changes); change a shared allocation word (every list changes); delete a key (the test fails and names the file); a gap `{orgName}` left out (the page shows the wording without the name: check it is caught); a page with no words file (`/content` says so); a `.md` edit shows on reload without a restart
+  - Count before and after: how many template lines and JS lines changed, to judge whether the logic got harder to read
 
 ## 6. Verification
+
+Option F, v4 CSoC trial, 7 Dec 2026:
+
+- `npm test`: 23 suites, 341 tests pass, including the new words-file key test (`tests/lib/page-content.test.js`) and the copy check's words-file test; data and journey checks pass.
+- Snapshot compare (1,008 pages, `content-before` → `content-after`): 20 changed, all the admin and basic user producer certificate pages, and all 20 differ only in whitespace (indentation of the declaration, whose two branches were merged into one with `{document}` gaps). 0 pages differ in words or markup.
+- Full-page check (title, back link, error states; outside `<main>` too) on 36 CSoC, registration, packaging data and approved people pages, including the accept and cancel POST errors: 0 of 36 changed, whitespace ignored.
+- Copy check: the wording it can trace cancels out as moved; the 115 pieces it cannot trace are listed in section 4, each unchanged on the page per the two checks above.
+- Scenarios walked: a page-only word changes one page only; a shared word (`tabs-list`) changes registration, packaging data and approved people together; a deleted key fails the test and names the file and key; an empty value (`back:`) stops the page with "back has no words"; a page with no words file says so in `/content`; an edit shows on the next reload with no restart. Not caught: a content designer removing a `{gap}` from a sentence (the page just leaves the data out).
+- Not done in this trial: wording built in `app/lib/v4/allocation-workflows.js` (tab labels, captions, empty states) and `app/lib` (cancel reasons), v4 chrome, status tag labels, `allocation-cells.njk` (not reached by CSoC). Three words files hold HTML round data (`search-panel` resultsFor, `activity` viewSubmission, `allocation-panel--allocation-first` assignTo).
+- Not checked: the compliance scheme (statement) version of the cancel page in a fresh session, the basic user "Your tasks" labels, the Cancelled tab panel body.
 
 Export link (plan items 1–4), 2 Dec 2026: built and checked as below, then removed at the user's request. Plan item 5 was not started. The record below is kept for reference.
 

@@ -28,6 +28,7 @@
    attribute (which is what the sortable table expects).
    ----- #}
 {% macro renderCell (row, col, detailBasePath, wf) %}
+  {%- set _words = pageContent("v4/includes/allocation/_table-cells") -%}
   {%- set _empty = (col.emptyWhen and (row[col.emptyWhen.field] in col.emptyWhen.in)) or (col.emptyWhenBlank and not row[col.field]) -%}
   {%- if col.kind == 'link' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
@@ -39,7 +40,7 @@
       {%- if col.filter == 'displayDate' %}{{ row[col.field] | displayDate }}{% else %}{{ row[col.field] }}{% endif %}
     {%- elif _empty %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.emptyText }}</span>
     {%- elif col.noDataText %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.noDataText }}</span>
-    {%- else %}{{ col.fallback or '—' }}{% endif %}
+    {%- else %}{{ col.fallback or _words.dash }}{% endif %}
   </td>
   {%- elif col.kind == 'tag' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
@@ -66,12 +67,12 @@
   {%- if row[col.field] is number %}
   <td class="govuk-table__cell" data-sort-value="{{ row[col.field] }}">{{ row[col.field] }}%</td>
   {%- else %}
-  <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.emptyText or 'No data' }}</span></td>
+  <td class="govuk-table__cell" data-sort-value="-1"><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.emptyText or _words.noData }}</span></td>
   {%- endif %}
   {%- elif col.kind == 'assigned-to' %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>
     {%- if row.allocatedToName %}{{ row.allocatedToName }}
-    {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>{% endif %}
+    {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.unassigned }}</span>{% endif %}
   </td>
   {%- else %}
   <td class="govuk-table__cell"{% if col.sortValue %} data-sort-value="{{ row.sortValues[col.key] }}"{% endif %}>{% if row[col.field] %}{{ row[col.field] }}{% elif col.noDataText %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ col.noDataText }}</span>{% else %}{{ col.fallback or '' }}{% endif %}</td>
@@ -87,6 +88,7 @@
    ----- #}
 {% macro renderRowsTable (tab, captionText, multiSelect, showSelectAll, selectable,
                           detailBasePath, currentUserId, wf) %}
+  {% set _words = pageContent("v4/includes/allocation/_table-cells") %}
   {% set _sortDir = tab.sortDir or 'ascending' %}
   {# Only render the checkbox column when this panel actually allows selection —
      avoids an empty column on the basic user's own-work tabs. #}
@@ -120,7 +122,7 @@
               <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
                 <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tab.id }}">
                 <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tab.id }}">
-                  <span class="govuk-visually-hidden">Select all</span>
+                  <span class="govuk-visually-hidden">{{ _words.selectAll }}</span>
                 </label>
               </div>
             {% endif %}
@@ -153,7 +155,7 @@
                 <div class="govuk-checkboxes__item govuk-checkboxes--small">
                   <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ row[wf.idField] }}-{{ tab.id }}" value="{{ row[wf.idField] }}">
                   <label class="govuk-label govuk-checkboxes__label" for="select-{{ row[wf.idField] }}-{{ tab.id }}">
-                    <span class="govuk-visually-hidden">Select {{ row[wf.rowLabelField or 'orgName'] }}</span>
+                    <span class="govuk-visually-hidden">{{ _words.selectRow | fill({ name: row[wf.rowLabelField or 'orgName'] or "" }) }}</span>
                   </label>
                 </div>
               {% endif %}

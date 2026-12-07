@@ -3,30 +3,28 @@
 {# Also rendered by every allocation journey: their routes set journeyBase to
    the persona root, so the links stay inside that journey. Main sets nothing. #}
 {% set journeyBase = journeyBase or "/v3/certificates-of-compliance/main" %}
+{% set words = pageContent("v4/certificates-of-compliance/cancel-certificate") %}
+{# Who submitted decides the words in the gaps: certificate or statement #}
+{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Cancel {{ "certificate" if cert.type != "compliance-scheme" else "statement" }} - {{ cert.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill(who) | fill({ orgName: cert.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: words.back,
     href: journeyBase + "/certificate-details?orgId=" + orgId
   }) }}
 {% endblock %}
 
 {% block content %}
-  {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
-  {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
-  {% set producerType = "Producer" if cert.type != "compliance-scheme" else "Compliance scheme" %}
-  {% set producerTypeLower = "producer" if cert.type != "compliance-scheme" else "compliance scheme" %}
-  {% set notMet = "as not met" if cert.type != "compliance-scheme" else "" %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -38,43 +36,43 @@
           name: "cancel-reason",
           fieldset: {
             legend: {
-              text: "Why are you cancelling " + cert.orgName + "'s " + docTypeLower + "?",
+              text: words.legend | fill(who) | fill({ orgName: cert.orgName }),
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: ""
+            text: words.hint
           },
           errorMessage: errors.cancelReason if errors,
           items: [
             {
               value: "incorrect-signer",
-              text: "Not signed by correct person",
+              text: words.options["incorrect-signer"].label,
               hint: {
-                text: "Name entered is not an approved or delegated person"
+                text: words.options["incorrect-signer"].hint
                     }
             },
             {
               value: "obligations-changed",
-              text: "Recycling obligations changed",
+              text: words.options["obligations-changed"].label,
               hint: {
-                text: "For example, the " + producerTypeLower + " resubmitted packaging data"
+                text: words.options["obligations-changed"].hint | fill(who)
                     }
 
             },
             {
               value: "submitted-early",
-              text: "" + producerType + " can meet recycling obligations",
+              text: words.options["submitted-early"].label | fill(who),
               hint: {
-                text: "" + docType + " submitted " + notMet + " with time to acquire PRNs or PERNs"
+                text: words.options["submitted-early"].hint | fill(who)
                     }
             },
             {
               value: "producer-request",
-              text: "" + producerType + " requested to cancel",
+              text: words.options["producer-request"].label | fill(who),
               hint: {
-                text: "For example, to update information and resubmit"
+                text: words.options["producer-request"].hint
                     }
             }
           ]
@@ -82,7 +80,7 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Continue"
+            text: words.button
           }) }}
         </div>
       </form>

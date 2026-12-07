@@ -36,9 +36,10 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
-{% set _noDateHtml = params.noDateHtml or '<span class="app-empty-state">Not applicable</span>' %}
-{% set _emptyHtml = params.emptyHtml or '<p class="govuk-body"><span class="app-empty-state">No data</span></p>' %}
-{% set _docType = "statement" if params.isStatement else "certificate" %}
+{% set _words = pageContent("v4/macros/coc-previous-years/template") %}
+{% set _noDateHtml = params.noDateHtml or ('<span class="app-empty-state">' + _words.notApplicable + '</span>') %}
+{% set _emptyHtml = params.emptyHtml or ('<p class="govuk-body"><span class="app-empty-state">' + _words.noData + '</span></p>') %}
+{% set _docType = _words.docTypes.statement.lower if params.isStatement else _words.docTypes.certificate.lower %}
 {% set _fromQuery = ("&amp;from=" + (params.detailsHref | urlencode)) if params.detailsHref else "" %}
 
 {% if params.certificates and params.certificates.length > 0 %}
@@ -61,7 +62,7 @@
         {% set reg43TagHtml %}{{ govukTag({ text: entry.reg43Status, classes: entry.reg43StatusClass }) }}{% endset %}
         {% set row = (row.push({ html: reg43TagHtml }), row) %}
       {% else %}
-        {% set row = (row.push({ html: '<span class="app-empty-state">No data</span>' }), row) %}
+        {% set row = (row.push({ html: '<span class="app-empty-state">' + _words.noData + '</span>' }), row) %}
       {% endif %}
     {% endif %}
 
@@ -69,7 +70,7 @@
     {% if entry.submissionStatus == 'Not submitted' %}
       {% set row = (row.push({ text: "" }), row) %}
     {% else %}
-      {% set certificateLinkHtml %}<a class="govuk-link" href="{{ params.certificateHref }}?orgId={{ params.orgId | urlencode }}&amp;year={{ entry.year }}{{ _fromQuery | safe }}" target="_blank" rel="noopener noreferrer">View {{ _docType }}<span class="govuk-visually-hidden"> for {{ entry.year }}</span> (opens in new tab)</a>{% endset %}
+      {% set certificateLinkHtml %}<a class="govuk-link" href="{{ params.certificateHref }}?orgId={{ params.orgId | urlencode }}&amp;year={{ entry.year }}{{ _fromQuery | safe }}" target="_blank" rel="noopener noreferrer">{{ _words.viewLink | fill({ docType: _docType }) }}<span class="govuk-visually-hidden">{{ _words.viewLinkHidden | fill({ year: entry.year }) }}</span>{{ _words.opensInNewTab }}</a>{% endset %}
       {% set row = (row.push({ html: certificateLinkHtml }), row) %}
     {% endif %}
 
@@ -77,19 +78,19 @@
   {% endfor %}
 
   {% set headCols = [
-    { text: params.yearHeading or "Relevant year" },
-    { text: "Date submitted" },
-    { text: "Submission status" },
-    { text: "Recycling obligations" }
+    { text: params.yearHeading or _words.columns.year },
+    { text: _words.columns.dateSubmitted },
+    { text: _words.columns.submissionStatus },
+    { text: _words.columns.recyclingObligations }
   ] %}
   {% if params.isStatement %}
-    {% set headCols = (headCols.push({ text: "Regulation 43" }), headCols) %}
+    {% set headCols = (headCols.push({ text: _words.columns.regulation43 }), headCols) %}
   {% endif %}
-  {% set headCols = (headCols.push({ html: '<span class="govuk-visually-hidden">' + (_docType | capitalize) + '</span>' }), headCols) %}
+  {% set headCols = (headCols.push({ html: '<span class="govuk-visually-hidden">' + (_words.docTypes.statement.capitalised if params.isStatement else _words.docTypes.certificate.capitalised) + '</span>' }), headCols) %}
 
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
-      caption: params.caption or "Last 3 compliance years",
+      caption: params.caption or _words.caption,
       captionClasses: "govuk-visually-hidden",
       firstCellIsHeader: true,
       head: headCols,

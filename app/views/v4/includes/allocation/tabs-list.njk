@@ -11,8 +11,9 @@
    search (e.g. "producer-type=large-producer&reg-search=foods&").
    ============================================================ #}
 {% from "wrc/components/tabs-list/macro.njk" import wrcTabsList %}
+{% set _words = pageContent("v4/includes/allocation/tabs-list") %}
 
-<h2 class="govuk-tabs__title">Contents</h2>
+<h2 class="govuk-tabs__title">{{ _words.contents }}</h2>
 
 {% set _tabItems = [] %}
 {% for t in allocTabs %}

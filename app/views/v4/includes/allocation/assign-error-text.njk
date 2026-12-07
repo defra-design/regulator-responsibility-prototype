@@ -9,20 +9,22 @@
                  or "application" on approved people)
    ============================================================ #}
 {% macro assignErrorText (assignError, copy) -%}
+  {%- set _words = pageContent("v4/includes/allocation/assign-error-text") -%}
   {%- set _n = copy.noun or 'submission' -%}
+  {%- set _gaps = { noun: _n, suffix: copy.alreadyAssignedSuffix } -%}
   {%- if assignError.problem == 'empty' -%}
-    {%- if assignError.action == 'assign-caseworker' -%}Select a {{ _n }} to assign to a basic user
-    {%- elif assignError.action == 'unassign' -%}Select a {{ _n }} to unassign
-    {%- else -%}Select a {{ _n }} to assign to you
+    {%- if assignError.action == 'assign-caseworker' -%}{{ _words.empty.assignCaseworker | fill(_gaps) }}
+    {%- elif assignError.action == 'unassign' -%}{{ _words.empty.unassign | fill(_gaps) }}
+    {%- else -%}{{ _words.empty.assignToMe | fill(_gaps) }}
     {%- endif -%}
   {%- elif assignError.problem == 'already-unassigned' -%}
-    {{- ("This " + _n + " is already unassigned") if assignError.count == 1 else ("These " + _n + "s are already unassigned") -}}
+    {{- (_words.alreadyUnassigned.one if assignError.count == 1 else _words.alreadyUnassigned.many) | fill(_gaps) -}}
   {%- elif assignError.problem == 'already-assigned' -%}
     {%- if assignError.action == 'assign-caseworker' -%}
-      {{- ("This " + _n + " is already assigned" + copy.alreadyAssignedSuffix) if assignError.count == 1 else ("These " + _n + "s are already assigned") -}}
+      {{- (_words.alreadyAssigned.one if assignError.count == 1 else _words.alreadyAssigned.many) | fill(_gaps) -}}
     {%- elif assignError.reason == 'self' -%}
-      {{- ("This " + _n + " is already assigned to you" + copy.alreadyAssignedSuffix) if assignError.count == 1 else ("These " + _n + "s are already assigned to you") -}}
-    {%- else -%}You must unassign a {{ _n }} before you can assign it to yourself
+      {{- (_words.alreadyAssignedToYou.one if assignError.count == 1 else _words.alreadyAssignedToYou.many) | fill(_gaps) -}}
+    {%- else -%}{{ _words.mustUnassign | fill(_gaps) }}
     {%- endif -%}
   {%- endif -%}
 {%- endmacro %}

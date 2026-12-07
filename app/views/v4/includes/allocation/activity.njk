@@ -33,8 +33,10 @@
      item.status, item.statusClass  optional tag after a system event's lead
    ============================================================ #}
 
+{% set _words = pageContent("v4/includes/allocation/activity") %}
+
 {% if not wf.hideActivityHeading %}
-<h2 class="govuk-heading-m" id="case-notes">{{ wf.activityHeading or "Submission history" }}</h2>
+<h2 class="govuk-heading-m" id="case-notes">{{ wf.activityHeading or _words.heading }}</h2>
 {% endif %}
 
 {% if showNoteForm !== false %}
@@ -44,14 +46,14 @@
     name: "comment-text",
     id: "comment-text",
     label: {
-      text: wf.noteLabel or "Add a note",
+      text: wf.noteLabel or _words.note.label,
       classes: "govuk-label--s"
     },
     rows: 4,
-    errorMessage: { text: "Enter a note" } if commentError else null
+    errorMessage: { text: _words.note.error } if commentError else null
   }) }}
   {{ govukButton({
-    text: "Add note",
+    text: _words.note.button,
     classes: "govuk-button--secondary"
   }) }}
 </form>
@@ -63,17 +65,17 @@
 
     {% if item.kind == 'system' %}
       {% set descHtml %}
-        <span class="govuk-!-font-weight-bold">{% if item.event == 'assigned' %}Assigned to {{ item.to }}{% else %}{{ activityLabels[item.event] }}{% if item.detail %} {{ item.detail }}{% endif %}{% endif %}</span>{% if item.status %} {{ govukTag({ text: item.status, classes: item.statusClass }) }}{% endif %}{% if item.by and item.event != 'submitted' %} by {{ item.by }}{% endif %}
-        {% if item.reason %}<br><span class="govuk-hint govuk-!-margin-bottom-0">Reason: {{ item.reason }}</span>{% endif %}
+        <span class="govuk-!-font-weight-bold">{% if item.event == 'assigned' %}{{ _words.assignedTo | fill({ name: item.to or "" }) }}{% else %}{{ activityLabels[item.event] }}{% if item.detail %} {{ item.detail }}{% endif %}{% endif %}</span>{% if item.status %} {{ govukTag({ text: item.status, classes: item.statusClass }) }}{% endif %}{% if item.by and item.event != 'submitted' %} {{ _words.by | fill({ name: item.by }) }}{% endif %}
+        {% if item.reason %}<br><span class="govuk-hint govuk-!-margin-bottom-0">{{ _words.reason | fill({ reason: item.reason }) }}</span>{% endif %}
       {% endset %}
-      {% set dateHtml %}{{ item.dateText }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
+      {% set dateHtml %}{{ item.dateText }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.at | fill({ time: item.timeText }) }}</span>{% endif %}{% endset %}
     {% else %}
       {% set noteDate = item.dateText if item.dateText else (item.timestamp | displayDate) %}
       {% set descHtml %}
-        <span class="govuk-!-font-weight-bold">{{ wf.noteLead or "Case note added" }}</span> by {{ item.author }}
+        <span class="govuk-!-font-weight-bold">{{ wf.noteLead or _words.note.lead }}</span> {{ _words.by | fill({ name: item.author or "" }) }}
         <br><span class="v4-note-text" data-module="v4-note-truncate" style="white-space: pre-wrap;">{{ item.text }}</span>
       {% endset %}
-      {% set dateHtml %}{{ noteDate }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">at {{ item.timeText }}</span>{% endif %}{% endset %}
+      {% set dateHtml %}{{ noteDate }}{% if item.timeText %}<br><span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.at | fill({ time: item.timeText }) }}</span>{% endif %}{% endset %}
     {% endif %}
 
     {# Each submission event links to the submission it was taken on — a
@@ -82,7 +84,7 @@
        than the submission record, so they carry no link. #}
     {% set viewLinkHtml %}
       {% if item.viewUrl %}
-        <a href="{{ item.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">View submission<span class="govuk-visually-hidden"> from {{ item.dateText }}</span> (opens in new tab)</a>
+        <a href="{{ item.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">{{ _words.viewSubmission | fill({ date: item.dateText | escape }) | safe }}</a>
       {% endif %}
     {% endset %}
 
@@ -101,21 +103,21 @@
   {% endfor %}
 
   {% set activityHead = [
-    { text: "Date", classes: "govuk-!-width-one-quarter" },
-    { text: "Description" }
+    { text: _words.table.date, classes: "govuk-!-width-one-quarter" },
+    { text: _words.table.description }
   ] %}
   {% if showViewColumn %}
-    {% set _ = activityHead.push({ html: '<span class="govuk-visually-hidden">Actions</span>' }) %}
+    {% set _ = activityHead.push({ html: '<span class="govuk-visually-hidden">' + _words.table.actions + '</span>' }) %}
   {% endif %}
 
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
-      caption: "Activity",
+      caption: _words.table.caption,
       captionClasses: "govuk-visually-hidden",
       head: activityHead,
       rows: activityRows
     }) }}
   </div>
 {% else %}
-  <p class="govuk-body govuk-hint">No data</p>
+  <p class="govuk-body govuk-hint">{{ _words.empty }}</p>
 {% endif %}

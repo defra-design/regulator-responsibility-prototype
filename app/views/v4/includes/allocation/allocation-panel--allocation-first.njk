@@ -32,17 +32,19 @@
      showDistributeButton
    ============================================================ #}
 
+{% set _words = pageContent("v4/includes/allocation/allocation-panel--allocation-first") %}
+
 {# ── Headline figures: to assign + assigned ──── #}
 <div class="v4-allocation-panel govuk-!-margin-bottom-4">
   <h2 class="govuk-heading-m govuk-!-margin-bottom-4">{{ headlineHeading }}</h2>
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-one-half">
-      <p class="govuk-body-s govuk-!-margin-bottom-1">To assign</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-1">{{ _words.toAssign }}</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-1">{{ allocationStats.toAllocate | numComma }}</p>
     </div>
     <div class="govuk-grid-column-one-half">
-      <p class="govuk-body-s govuk-!-margin-bottom-1">Assigned</p>
+      <p class="govuk-body-s govuk-!-margin-bottom-1">{{ _words.assigned }}</p>
       <p class="govuk-heading-xl govuk-!-margin-bottom-1">{{ allocationStats.inProgress | numComma }}</p>
     </div>
   </div>
@@ -50,7 +52,7 @@
   {% if showDistributeButton %}
     <div class="govuk-button-group govuk-!-margin-top-4 govuk-!-margin-bottom-0">
       {{ govukButton({
-        text: "Assign",
+        text: _words.assign,
         href: distributeHref
       }) }}
     </div>
@@ -59,19 +61,19 @@
 
 {# ── Who is carrying the work — caseload distribution per basic user ── #}
 <div class="v4-allocation-panel govuk-!-margin-bottom-6">
-  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">Team workload</h2>
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-3">{{ _words.workloadHeading }}</h2>
 
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     <table class="govuk-table v4-compact-table govuk-!-margin-bottom-0">
       <caption class="govuk-table__caption govuk-visually-hidden">{{ wf.workloadCaption }}</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Basic user</th>
+          <th scope="col" class="govuk-table__header">{{ _words.columns.basicUser }}</th>
           {% for col in wf.workloadColumns %}
             <th scope="col" class="govuk-table__header govuk-table__header--numeric">{{ col.label }}</th>
           {% endfor %}
           {% if wf.workloadRowAction %}
-            <th scope="col" class="govuk-table__header">Action</th>
+            <th scope="col" class="govuk-table__header">{{ _words.columns.action }}</th>
           {% endif %}
         </tr>
       </thead>
@@ -87,14 +89,14 @@
                 {# Someone outside this producer type's team holds some of its
                    cases, but can't be assigned more from here. #}
                 {% if not cw.outsideRoster %}
-                  <a class="govuk-link govuk-link--no-visited-state" href="{{ assignCountBase }}?member={{ cw.id }}&amp;{{ wf.subNav.param }}={{ subNavValue }}">Assign<span class="govuk-visually-hidden"> to {{ cw.name }}</span></a>
+                  <a class="govuk-link govuk-link--no-visited-state" href="{{ assignCountBase }}?member={{ cw.id }}&amp;{{ wf.subNav.param }}={{ subNavValue }}">{{ _words.assignTo | fill({ name: cw.name | escape }) | safe }}</a>
                 {% endif %}
               </td>
             {% endif %}
           </tr>
         {% endfor %}
         <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">Assigned to me</th>
+          <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">{{ _words.rows.assignedToMe }}</th>
           {% for col in wf.workloadColumns %}
             <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation[col.key] | numComma }}</td>
           {% endfor %}
@@ -103,7 +105,7 @@
           {% endif %}
         </tr>
         <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">Total</th>
+          <th scope="row" class="govuk-table__header">{{ _words.rows.total }}</th>
           {% for col in wf.workloadColumns %}
             <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ workloadTotals[col.key] | numComma }}</td>
           {% endfor %}

@@ -11,18 +11,19 @@
   Reads from the caller's context, all set by the route:
     cert (the cancellation snapshot), obligationStatus, breakdown, isMonitoring
 #}
+{% set _words = pageContent("v4/includes/cancelled-submission-body") %}
 {% set docType = "Certificate" if cert.type != "compliance-scheme" else "Statement" %}
 {% set docTypeLower = "certificate" if cert.type != "compliance-scheme" else "statement" %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    {{ wrcHeading({ text: cert.orgName, caption: (cert.complianceYear or "") ~ " " ~ (docTypeLower or "") ~ " of compliance" }) }}
+    {{ wrcHeading({ text: cert.orgName, caption: _words.caption | fill({ year: cert.complianceYear or "", docTypeLower: docTypeLower or "" }) }) }}
 
     {# Caption and inset carried verbatim from detail-body.njk's submitted
        state, so a cancelled submission reads like the certificate it was. #}
     {% set snapshotInsetHtml %}
-      <p class="govuk-body">The information on this {{ docTypeLower }} was correct at the time of submission.</p>
+      <p class="govuk-body">{{ _words.snapshotInset | fill({ docTypeLower: docTypeLower }) }}</p>
     {% endset %}
     {{ govukInsetText({
       html: snapshotInsetHtml,
@@ -32,14 +33,14 @@
     {# Obligation status tag — shown for all producer types, as on certificate details #}
     {% set obligationTagHtml %}
       {% if obligationStatus == 'met' or obligationStatus == 'not-met' %}
-        {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: "Met", falseText: "Not met", fontSize: "" }) }}
+        {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: _words.statusTags.met, falseText: _words.statusTags.notMet, fontSize: "" }) }}
       {% endif %}
     {% endset %}
 
     {# Regulation 43 requirements tag (compliance schemes only) #}
     {% if cert.type == 'compliance-scheme' %}
       {% set reg43TagHtml %}
-        {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: "Compliant", falseText: "Not compliant", fontSize: "" }) }}
+        {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: _words.statusTags.compliant, falseText: _words.statusTags.notCompliant, fontSize: "" }) }}
       {% endset %}
     {% endif %}
 
@@ -50,9 +51,9 @@
     {# No company number means no Companies House record to link to. #}
     {% set chLinkHtml %}
       {% if cert.companyNumber %}
-        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">View on Companies House (opens in new tab)</a>
+        {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">{{ _words.companiesHouseLink }}</a>
       {% else %}
-        <span class="app-empty-state">No data</span>
+        <span class="app-empty-state">{{ _words.noData }}</span>
       {% endif %}
     {% endset %}
 
@@ -62,27 +63,27 @@
        a producer that has since re-submitted belongs to the newer submission. #}
     {% set submittedHtml %}
       {%- if cert.submissionDate -%}
-        {{ cert.submissionDate | displayDate }}{{ " at " + cert.submissionTime if cert.submissionTime }}
+        {{ _words.dateAt | fill({ date: cert.submissionDate | displayDate, time: cert.submissionTime }) if cert.submissionTime else (cert.submissionDate | displayDate) }}
       {%- else -%}
-        <span class="app-empty-state">No data</span>
+        <span class="app-empty-state">{{ _words.noData }}</span>
       {%- endif -%}
     {% endset %}
 
     {% set statusRows = [] %}
     {% if cert.type == 'compliance-scheme' %}
-      {% set statusRows = (statusRows.push({ key: { text: "Regulation 43" }, value: { html: reg43TagHtml } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.regulation43 }, value: { html: reg43TagHtml } }), statusRows) %}
     {% endif %}
-    {% set statusRows = (statusRows.push({ key: { text: "Recycling obligations" }, value: { html: obligationTagHtml } }), statusRows) %}
-    {% set statusRows = (statusRows.push({ key: { text: "Submission status" }, value: { html: cancelledTagHtml } }), statusRows) %}
-    {% set statusRows = (statusRows.push({ key: { text: "Submitted on" }, value: { html: submittedHtml } }), statusRows) %}
+    {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.recyclingObligations }, value: { html: obligationTagHtml } }), statusRows) %}
+    {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.submissionStatus }, value: { html: cancelledTagHtml } }), statusRows) %}
+    {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.submittedOn }, value: { html: submittedHtml } }), statusRows) %}
     {% if cert.reviewedBy %}
-      {% set statusRows = (statusRows.push({ key: { text: "Cancelled by" }, value: { text: cert.reviewedBy } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.cancelledBy }, value: { text: cert.reviewedBy } }), statusRows) %}
     {% endif %}
     {% if cert.reviewDate %}
-      {% set statusRows = (statusRows.push({ key: { text: "Cancelled date" }, value: { text: (cert.reviewDate | displayDate) + (" at " + cert.actionTime if cert.actionTime else "") } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.cancelledDate }, value: { text: _words.dateAt | fill({ date: cert.reviewDate | displayDate, time: cert.actionTime }) if cert.actionTime else (cert.reviewDate | displayDate) } }), statusRows) %}
     {% endif %}
     {% if cert.cancelReason %}
-      {% set statusRows = (statusRows.push({ key: { text: "Reason for cancellation" }, value: { text: cert.cancelReason } }), statusRows) %}
+      {% set statusRows = (statusRows.push({ key: { text: _words.statusRows.cancellationReason }, value: { text: cert.cancelReason } }), statusRows) %}
     {% endif %}
 
     <div class="govuk-grid-row">
@@ -93,12 +94,12 @@
 
     {# Organisation details — captured at time of submission #}
     {% set certRows = [] %}
-    {% set certRows = (certRows.push({ key: { text: "Organisation type" }, value: { text: cert.typeLabel } }), certRows) %}
-    {% set certRows = (certRows.push({ key: { text: "Organisation ID" }, value: { text: cert.orgId } }), certRows) %}
-    {% set certRows = (certRows.push({ key: { text: "Company number" }, value: { html: chLinkHtml } }), certRows) %}
+    {% set certRows = (certRows.push({ key: { text: _words.organisationRows.organisationType }, value: { text: cert.typeLabel } }), certRows) %}
+    {% set certRows = (certRows.push({ key: { text: _words.organisationRows.organisationId }, value: { text: cert.orgId } }), certRows) %}
+    {% set certRows = (certRows.push({ key: { text: _words.organisationRows.companyNumber }, value: { html: chLinkHtml } }), certRows) %}
     {% set certRows = (certRows.push({ key: { text: cert.signer.personType }, value: { text: cert.signer.name } }), certRows) %}
-    {% set certRows = (certRows.push({ key: { text: "Email address" }, value: { text: cert.contact.email } }), certRows) %}
-    {% set certRows = (certRows.push({ key: { text: "Phone number" }, value: { text: cert.contact.phone } }), certRows) %}
+    {% set certRows = (certRows.push({ key: { text: _words.organisationRows.emailAddress }, value: { text: cert.contact.email } }), certRows) %}
+    {% set certRows = (certRows.push({ key: { text: _words.organisationRows.phoneNumber }, value: { text: cert.contact.phone } }), certRows) %}
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
@@ -111,18 +112,18 @@
     {# Declaration — the text the signer agreed to at submission. Copy is
        carried verbatim from certificate-details.njk, which is the source of
        truth for it across main/ and the four allocation folders. #}
-    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Declaration</h2>
-    <p class="govuk-body">{{ cert.signer.name }} signed the declaration to verify that:</p>
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">{{ _words.declaration.heading }}</h2>
+    <p class="govuk-body">{{ _words.declaration.signed | fill({ name: cert.signer.name or "" }) }}</p>
     <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
-      <li>they are an approved or delegated person who is eligible to submit this {{ docTypeLower }} of compliance on behalf of {{ cert.orgName }}</li>
-      <li>the information they submitted is accurate</li>
-      <li>they understand that they may face enforcement action if they submit false or misleading information</li>
+      <li>{{ _words.declaration.eligible | fill({ docTypeLower: docTypeLower, orgName: cert.orgName or "" }) }}</li>
+      <li>{{ _words.declaration.accurate }}</li>
+      <li>{{ _words.declaration.enforcement }}</li>
     </ul>
 
     <hr class="govuk-section-break govuk-section-break--l">
 
     {# Material obligations — snapshot view (isMonitoring=false from route) #}
-    <h2 class="govuk-heading-m" id="recycling-obligations-heading">Recycling obligations</h2>
+    <h2 class="govuk-heading-m" id="recycling-obligations-heading">{{ _words.recyclingObligationsHeading }}</h2>
     {% include version + "/includes/detail-materials.njk" %}
 
     {# No Current year section. A cancelled submission opens in a new tab from

@@ -65,9 +65,11 @@
    "Assign to me" reads "Assign selected pending submissions to me".
    Any other label is left as it is. ----- #}
 {% macro namedButton (label, phrase) -%}
+  {%- set _words = pageContent("v4/includes/allocation/submissions-tabs") -%}
+  {%- set _listWords = pageContent("v4/includes/allocation/list-body") -%}
   {%- set _hidden = '<span class="govuk-visually-hidden"> ' + phrase + '</span>' -%}
-  {%- if label == 'Assign to me' -%}Assign{{ _hidden | safe }} to me
-  {%- elif label == 'Assign' or label == 'Unassign' -%}{{ label }}{{ _hidden | safe }}
+  {%- if label == _listWords.assignToMe -%}{{ _words.assignToMeNamed | fill({ hidden: _hidden }) | safe }}
+  {%- elif label == _listWords.assign or label == _listWords.unassign -%}{{ label }}{{ _hidden | safe }}
   {%- else -%}{{ label }}{%- endif -%}
 {%- endmacro %}
 
@@ -76,6 +78,7 @@
    bag, so the two branches below cannot pass a different set of options.
    ----- #}
 {% macro renderTabPanel (tab, o) %}
+  {% set _words = pageContent("v4/includes/allocation/submissions-tabs") %}
   {# The "Assigned to me" panel holds cases that are already the user's, so
      "Assign to me" does not apply there. For an admin user it keeps every row
      selectable and offers Unassign alone; otherwise it is read-only. #}
@@ -90,7 +93,7 @@
   {% set _panelFormAction = o.secondaryButtonFormAction if _unassignOnly else ((o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null) %}
   {% set _secondaryButtonText = null if (_isMineTab or _unassignOnly or tab.noUnassign) else o.secondaryButtonText %}
   {% set _tertiaryButtonText = null if (_isMineTab or _unassignOnly) else o.tertiaryButtonText %}
-  {% set _phrase = ('selected ' + ((o.wf.caseNoun or 'submissions') + ' assigned to you')) if _isMineTab else ('selected ' + (tab.buttonObject or (tab.captionText | lower))) %}
+  {% set _phrase = (_words.selectedMine | fill({ noun: o.wf.caseNoun or _words.defaultNoun })) if _isMineTab else (_words.selected | fill({ object: tab.buttonObject or (tab.captionText | lower) })) %}
 
   <div class="govuk-tabs__panel{% if tab.id != o.activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
     <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -111,7 +114,7 @@
     {% if _showError %}
       <div class="govuk-form-group govuk-form-group--error">
         <p class="govuk-error-message" id="{{ tab.id }}-selection-error">
-          <span class="govuk-visually-hidden">Error:</span> {{ o.assignErrorText }}
+          <span class="govuk-visually-hidden">{{ _words.error }}</span> {{ o.assignErrorText }}
         </p>
     {% endif %}
 
@@ -122,12 +125,12 @@
     {% if tab.sections %}
       {% if o.tabDownloadBase and tab.downloadable %}
         <p class="govuk-body govuk-!-margin-bottom-4">
-          <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">Download list (CSV)</a>
+          <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
         </p>
       {% endif %}
     {% endif %}
     {% for _b in _blocks %}
-      {% set _bPhrase = ('selected ' + _b.buttonObject) if tab.sections else _phrase %}
+      {% set _bPhrase = (_words.selected | fill({ object: _b.buttonObject })) if tab.sections else _phrase %}
       {% if tab.sections %}
         <h2 class="govuk-heading-m{% if not loop.first %} govuk-!-margin-top-6{% endif %}">{{ _b.heading }}</h2>
       {% endif %}
@@ -181,7 +184,7 @@
            still offers the download; that file is the header row on its own. #}
         {% if o.tabDownloadBase and tab.downloadable %}
           <p class="govuk-body govuk-!-margin-bottom-4">
-            <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">Download list (CSV)</a>
+            <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
           </p>
         {% endif %}
       {% endif %}
@@ -248,10 +251,11 @@
 {% endif %}
 
 {% from "wrc/components/tabs-list/macro.njk" import wrcTabsList %}
+{% set _words = pageContent("v4/includes/allocation/submissions-tabs") %}
 
 <div class="govuk-tabs">
 
-  <h2 class="govuk-tabs__title">Contents</h2>
+  <h2 class="govuk-tabs__title">{{ _words.contents }}</h2>
 
   {# Each tab links to its own page, keeping the sub-navigation's value and
      any search (tabSearchQuery, from the route). The

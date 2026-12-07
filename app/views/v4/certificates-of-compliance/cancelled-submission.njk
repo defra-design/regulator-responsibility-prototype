@@ -1,12 +1,14 @@
 {% extends "layouts/" + version + ".njk" %}
 
+{% set words = pageContent("v4/certificates-of-compliance/cancelled-submission") %}
+
 {% block pageTitle %}
-  Cancelled submission – {{ cert.orgName }} – GOV.UK
+  {{ words.pageTitle | fill({ orgName: cert.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back to all submissions",
+    text: words.back,
     href: journeyBase + "/certificates?producer-type=" + cert.type
   }) }}
 {% endblock %}
