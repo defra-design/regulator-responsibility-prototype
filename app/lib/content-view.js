@@ -57,11 +57,28 @@ function reach () {
   return usedOn
 }
 
-// { options: { a: { label: 'x' } } } as rows: options.a.label → x
+// { options: { a: { label: 'x' } } } as rows: options.a.label → x. The
+// top-level `section` names the table, so it is not a row.
 function rows (words, prefix = '') {
-  return Object.entries(words).flatMap(([k, v]) => typeof v === 'object'
-    ? rows(v, prefix + k + '.')
-    : [[{ text: prefix + k }, { text: v }]])
+  return Object.entries(words).flatMap(([k, v]) => !prefix && k === 'section' ? []
+    : typeof v === 'object' ? rows(v, prefix + k + '.')
+      : [[{ text: prefix + k }, { text: v }]])
+}
+
+// The pieces of a file's words that can be found in the page's text: the
+// words between gaps and tags, at least 6 characters long.
+const pieces = words => Object.entries(words).flatMap(([k, v]) => k === 'section' ? []
+  : typeof v === 'object' ? pieces(v)
+    : String(v).split(/\{\w+\}|<[^>]+>/).map(t => t.replace(/\s+/g, ' ').trim()).filter(t => t.length >= 6))
+
+// Files in page order: where each file's own words (not ones another file on
+// the page also has, such as "No data") first appear in the page's text.
+// Files with nothing found keep their place at the end.
+function pageOrder (files, text) {
+  const counts = {}
+  for (const f of files) for (const t of new Set(f.pieces)) counts[t] = (counts[t] || 0) + 1
+  const at = f => Math.min(...f.pieces.filter(t => counts[t] === 1).map(t => text.indexOf(t)).filter(i => i >= 0))
+  return files.map(f => ({ f, i: at(f) })).sort((a, b) => a.i === b.i ? 0 : a.i < b.i ? -1 : 1).map(x => x.f)
 }
 
 const textOf = html => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
@@ -69,15 +86,18 @@ const textOf = html => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").repla
 function model (target, view, html, used) {
   const usedOn = reach()
   const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)
-  const files = used.map(name => ({
+  const body = /<main\b[\s\S]*<\/main>/i.exec(html)
+  const files = pageOrder(used.map(name => ({
     name,
+    section: pageContent.load(name).section,
     file: name + '.content.md',
     editUrl: EDIT_URL + name + '.content.md',
     rows: rows(pageContent.load(name)),
+    pieces: pieces(pageContent.load(name)),
     // A words file with no template beside it has an unknown reach: never "only this page"
     known: Boolean(usedOn[name]),
     usedOn: (usedOn[name] || [view]).map(p => '/' + p)
-  }))
+  })), textOf(body ? body[0] : html))
   const own = files.filter(f => f.known && f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
   return {
     pagePath: target.split('?')[0],
@@ -91,6 +111,9 @@ function model (target, view, html, used) {
 
 // Middleware: /content/v4/… renders the page at /v4/…, then shows its words.
 function middleware (req, res, next) {
+  // The "Words on this page" link in the v4 footer: CSoC pages only, and not
+  // after a POST, whose page /content could not show (it renders by GET)
+  if (req.method === 'GET' && req.path.startsWith('/v4/certificates-of-compliance/')) res.locals.wordsUrl = PREFIX + req.originalUrl
   if (!req.path.startsWith(PREFIX + '/v4/')) return next()
   const target = req.originalUrl.slice(PREFIX.length)
   req.url = req.url.slice(PREFIX.length)
@@ -108,4 +131,4 @@ function middleware (req, res, next) {
   next()
 }
 
-module.exports = { middleware, reach, rows }
+module.exports = { middleware, reach, rows, pieces, pageOrder }

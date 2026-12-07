@@ -1,6 +1,7 @@
 ---
 # Words on "Why are you cancelling …?" (cancel-certificate.njk).
 # Text in curly brackets, such as {orgName}, marks where data goes.
+section: Cancel reasons, button and error
 pageTitle: "Cancel {document} - {orgName} - GOV.UK"
 errorPrefix: "Error: "
 back: Back

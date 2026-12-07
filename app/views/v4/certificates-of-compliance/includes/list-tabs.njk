@@ -1,0 +1,290 @@
+{# ============================================================
+   Allocation-aware submissions tabs — shared across every v3 workflow.
+
+   ONE table component for certificates of compliance, registration,
+   packaging data and approved persons. The component knows nothing about any
+   of them: it iterates the `listTabs` and per-tab `columns` the route built
+   through app/lib/allocation-list-view.js. The markup therefore cannot drift
+   between workflows, and a new workflow is a config entry, not a new template.
+
+   The defra-internal-frontend package's tabs, sorting and pagination
+   (brief 2026-11-23, step 3). Each tab is a link to its own page, so only
+   the active tab's panel is rendered. A column header is a link that
+   reloads the page sorted, and the page links reload it paged: the route
+   does both (sortAndPageTab in app/lib/v4/allocation-list-view.js), and
+   sets tab.sort and tab.pagination.
+
+   Expects (set by the calling page, or passed by the route):
+     wf                workflow config — idField, idParam, rowLabelField,
+                       rowIdAttr
+     listTabs          materialised tabs: { id, label, count, rows, columns,
+                       sortColumn, sortDir, summaryText, captionText,
+                       emptyText, downloadable }
+     activeTab         id of the tab to open
+     detailBasePath    detail page URL, without the query string
+     currentUserId
+     multiSelect       render the checkbox column
+     selectableWhen    'unallocated' | 'mine' | 'all' | 'none'
+     showSelectAll     render our own header select-all (keeps MoJ's
+                       multi-select module off the table)
+     mineOnly          basic user "Your tasks" view — own-work tabs only
+     mineActionable    the "Assigned to me" panel keeps its rows selectable
+     mineFormAction    self-organising teams unassign their own cases from that
+                       panel instead — the route it posts to
+     mineUnassignLabel button text on that panel (defaults to the
+                       workflow's own wording)
+     tabDownloadBase   export route; renders a per-tab CSV link when set
+     extraTable        optional read-only second table on the "mine" tab
+     actionButtonText / secondaryButtonText / tertiaryButtonText (+ FormAction)
+     aboveTabsInclude  optional include rendered above the tabs — a process's
+                       own download, say
+     extraTabs         optional [{ id, label, count, include }] — tabs a
+                       process adds beyond its status tabs, after them. The
+                       component renders the tab; the panel comes from the
+                       named include, which reads extraTabActiveTab for the
+                       tab the page opens on and is responsible for its own
+                       govuk-tabs__panel markup, including hiding itself
+                       when it is not that tab. Certificates add their
+                       Cancelled tab this way. Never on the own-work shape.
+
+   This component knows nothing about any one process. What a process adds
+   to the list — a report download, a tab of records that are not cases — it
+   hooks in through the two includes above, so the markup here stays one
+   definition for every process.
+   ============================================================ #}
+
+{% set _selectable = 'none' if mineOnly else (selectableWhen or 'unallocated') %}
+
+{% import "v4/certificates-of-compliance/includes/list-table-cells.njk" as cells with context %}
+
+{# ----- Macro: a button's content, named for screen readers -----
+   Every status tab carries the same buttons, and every panel is in the page,
+   so each button's accessible name says which rows it acts on, in visually
+   hidden text after the visible verb — the pattern GOV.UK uses for repeated
+   Change links. "Assign" reads "Assign selected pending submissions",
+   "Assign to me" reads "Assign selected pending submissions to me".
+   Any other label is left as it is. ----- #}
+{% macro namedButton (label, phrase) -%}
+  {%- set _words = pageContent("v4/certificates-of-compliance/includes/list-tabs") -%}
+  {%- set _listWords = pageContent("v4/certificates-of-compliance/includes/list-content") -%}
+  {%- set _hidden = '<span class="govuk-visually-hidden"> ' + phrase + '</span>' -%}
+  {%- if label == _listWords.assignToMe -%}{{ _words.assignToMeNamed | fill({ hidden: _hidden }) | safe }}
+  {%- elif label == _listWords.assign or label == _listWords.unassign -%}{{ label }}{{ _hidden | safe }}
+  {%- else -%}{{ label }}{%- endif -%}
+{%- endmacro %}
+
+{# ----- Macro: one tab panel -----
+   Everything the panel varies by is derived from the tab and the single option
+   bag, so the two branches below cannot pass a different set of options.
+   ----- #}
+{% macro renderTabPanel (tab, o) %}
+  {% set _words = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
+  {# The "Assigned to me" panel holds cases that are already the user's, so
+     "Assign to me" does not apply there. For an admin user it keeps every row
+     selectable and offers Unassign alone; otherwise it is read-only. #}
+  {% set _isMineTab = tab.id == 'mine' %}
+  {# A tab of held rows offers Unassign alone, as "Assigned to me" does. #}
+  {% set _unassignOnly = tab.unassignOnly and not tab.readOnly %}
+  {% set _mineOwnUnassign = o.mineActionable or o.mineFormAction %}
+  {# A tab the workflow marks readOnly carries no checkboxes or buttons. #}
+  {% set _multiSelect = o.multiSelect and not tab.readOnly %}
+  {% set _selectable = 'none' if tab.readOnly else (('all' if o.mineActionable else ('mine' if o.mineFormAction else 'none')) if _isMineTab else o.selectable) %}
+  {% set _actionButtonText = null if tab.readOnly else (o.secondaryButtonText if _unassignOnly else ((o.mineUnassignLabel if _mineOwnUnassign else null) if _isMineTab else o.actionButtonText)) %}
+  {% set _panelFormAction = o.secondaryButtonFormAction if _unassignOnly else ((o.secondaryButtonFormAction if o.mineActionable else o.mineFormAction) if _isMineTab else null) %}
+  {% set _secondaryButtonText = null if (_isMineTab or _unassignOnly or tab.noUnassign) else o.secondaryButtonText %}
+  {% set _tertiaryButtonText = null if (_isMineTab or _unassignOnly) else o.tertiaryButtonText %}
+  {% set _phrase = (_words.selectedMine | fill({ noun: o.wf.caseNoun or _words.defaultNoun })) if _isMineTab else (_words.selected | fill({ object: tab.buttonObject or (tab.captionText | lower) })) %}
+
+  <div class="govuk-tabs__panel{% if tab.id != o.activeTab %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      <strong>{{ tab.count }}</strong> {{ tab.summaryText | replace("{n_s}", "s" if tab.count != 1 else "") | replace("{n}", tab.count) | safe }}
+    </p>
+    {% if tab.descriptionText %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          <p class="govuk-body">{{ tab.descriptionText }}</p>
+        </div>
+      </div>
+    {% endif %}
+
+    {# An allocation action on this tab failed: the message sits by the
+       checkboxes, inside an error group, as GOV.UK does for a checkbox group.
+       The error summary above the heading links to the select-all. #}
+    {% set _showError = o.assignErrorText and tab.id == o.activeTab and (tab.sections or (tab.rows and tab.rows.length > 0)) and _multiSelect %}
+    {% if _showError %}
+      <div class="govuk-form-group govuk-form-group--error">
+        <p class="govuk-error-message" id="{{ tab.id }}-selection-error">
+          <span class="govuk-visually-hidden">{{ _words.error }}</span> {{ o.assignErrorText }}
+        </p>
+    {% endif %}
+
+    {# A panel holds one table, or with tab.sections several, each under its
+       own heading with its own buttons (the Assigned tab, Cancelled tab flag on). The
+       download covers the whole tab, so it comes once, above them. #}
+    {% set _blocks = tab.sections or [tab] %}
+    {% if tab.sections %}
+      {% if o.tabDownloadBase and tab.downloadable %}
+        <p class="govuk-body govuk-!-margin-bottom-4">
+          <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
+        </p>
+      {% endif %}
+    {% endif %}
+    {% for _b in _blocks %}
+      {% set _bPhrase = (_words.selected | fill({ object: _b.buttonObject })) if tab.sections else _phrase %}
+      {% if tab.sections %}
+        <h2 class="govuk-heading-m{% if not loop.first %} govuk-!-margin-top-6{% endif %}">{{ _b.heading }}</h2>
+      {% endif %}
+      {% if _b.rows and _b.rows.length > 0 and _multiSelect and _actionButtonText %}
+        {# Panels that override the wrapping form action use the secondary button
+           style; the calling page can also opt the default button into secondary. #}
+        {% set _useSecondary = _panelFormAction or o.actionButtonSecondary %}
+        {% if _secondaryButtonText or _tertiaryButtonText %}
+          <div class="govuk-button-group govuk-!-margin-bottom-4">
+            {{ govukButton({
+              name: "tab",
+              value: _b.id,
+              html: namedButton(_actionButtonText, _bPhrase),
+              classes: ("govuk-button--secondary" if _useSecondary else ""),
+              attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
+            }) }}
+            {% if _tertiaryButtonText %}
+              {{ govukButton({
+                name: "tab",
+                value: _b.id,
+                html: namedButton(_tertiaryButtonText, _bPhrase),
+                classes: "govuk-button--secondary",
+                attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
+              }) }}
+            {% endif %}
+            {% if _secondaryButtonText %}
+              {{ govukButton({
+                name: "tab",
+                value: _b.id,
+                html: namedButton(_secondaryButtonText, _bPhrase),
+                classes: "govuk-button--secondary",
+                attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
+              }) }}
+            {% endif %}
+          </div>
+        {% else %}
+          {{ govukButton({
+            name: "tab",
+            value: _b.id,
+            html: namedButton(_actionButtonText, _bPhrase),
+            classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
+            attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
+          }) }}
+        {% endif %}
+      {% endif %}
+
+      {% if not tab.sections %}
+        {# Sits under the assign buttons: those act on the rows the user has ticked,
+           this leaves the page with the whole tab — so it is a link, and it comes
+           after the actions. Rendered outside the has-rows guard so an empty tab
+           still offers the download; that file is the header row on its own. #}
+        {% if o.tabDownloadBase and tab.downloadable %}
+          <p class="govuk-body govuk-!-margin-bottom-4">
+            <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
+          </p>
+        {% endif %}
+      {% endif %}
+
+      {% if _b.rows and _b.rows.length > 0 %}
+        {{ cells.renderRowsTable(_b, _b.captionText, _multiSelect, o.showSelectAll,
+             _selectable, o.detailBasePath, o.currentUserId, o.wf) }}
+        {# The package's pagination reads the page's `pagination`, set by the
+           route for this tab, and shows nothing for one page. #}
+        {% if _b.pagination %}
+          {% include "wrc/components/pagination/template.njk" %}
+        {% endif %}
+      {% else %}
+        <p class="govuk-body">{{ _b.emptyText }}</p>
+      {% endif %}
+    {% endfor %}
+
+    {% if _showError %}
+      </div>
+    {% endif %}
+
+    {# A second, read-only table beneath the active list — cancelled records on
+       the "Assigned to me" tab. They are a record, not work to action, so they
+       carry no count line and no actions, and the section is left out
+       altogether when there is nothing in it. #}
+    {% if _isMineTab and o.extraTable and o.extraTable.count > 0 %}
+      <h2 class="{{ o.extraTable.headingClasses or 'govuk-heading-s' }} govuk-!-margin-top-2">{{ o.extraTable.heading }}</h2>
+      {{ cells.renderRowsTable({ id: 'mine', columns: tab.columns, rows: o.extraTable.rows, sortColumn: 'none', sortDir: tab.sortDir },
+           o.extraTable.heading, false, false, 'none', o.detailBasePath, o.currentUserId, o.wf) }}
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{# One option bag, built once. The own-work view differs only in which tab
+   opens and that it carries no selection, so those are folded in here rather
+   than duplicated into a second bag that could fall out of step. #}
+{% set _panelOpts = {
+  activeTab: ((ownTab or listTabs[0].id) if mineOnly else activeTab),
+  detailBasePath: detailBasePath,
+  currentUserId: currentUserId,
+  wf: wf,
+  subNavParam: (wf.subNav.param if wf.subNav else null),
+  subNavValue: subNavValue,
+  multiSelect: (false if mineOnly else multiSelect),
+  showSelectAll: showSelectAll,
+  selectable: _selectable,
+  mineActionable: mineActionable,
+  mineFormAction: mineFormAction,
+  mineUnassignLabel: mineUnassignLabel or wf.copy.mineUnassignLabel,
+  actionButtonText: actionButtonText,
+  actionButtonSecondary: actionButtonSecondary,
+  secondaryButtonText: secondaryButtonText,
+  secondaryButtonFormAction: secondaryButtonFormAction,
+  tertiaryButtonText: tertiaryButtonText,
+  tertiaryButtonFormAction: tertiaryButtonFormAction,
+  tabDownloadBase: tabDownloadBase,
+  extraTable: extraTable,
+  assignErrorText: listAssignErrorText
+} %}
+
+{# Whatever the process puts above its tabs. #}
+{% if aboveTabsInclude %}
+  {% include aboveTabsInclude %}
+{% endif %}
+
+{% from "wrc/components/tabs-list/macro.njk" import wrcTabsList %}
+{% set _words = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
+
+<div class="govuk-tabs">
+
+  <h2 class="govuk-tabs__title">{{ _words.contents }}</h2>
+
+  {# Each tab links to its own page, keeping the sub-navigation's value and
+     any search (tabSearchQuery, from the route). The
+     process's own tabs come after the status tabs. Their count is whatever
+     their list is of — a tab of cancellations counts cancellations, not
+     records — so the label has to say the figure its own panel shows. #}
+  {% set _tabQuery = (("?" ~ _panelOpts.subNavParam ~ "=" ~ (subNavValue | urlencode)) if _panelOpts.subNavParam else "?") ~ (tabSearchQuery or "") ~ "&" %}
+  {% set _tabItems = [] %}
+  {% for tab in listTabs %}
+    {% set _ = _tabItems.push({ text: tab.label ~ " (" ~ (tab.count | numComma) ~ ")", href: _tabQuery ~ "tab=" ~ tab.id, current: tab.id == _panelOpts.activeTab }) %}
+  {% endfor %}
+  {% if extraTabs and not mineOnly %}
+    {% for tab in extraTabs %}
+      {% set _ = _tabItems.push({ text: tab.label ~ " (" ~ (tab.count | numComma) ~ ")", href: _tabQuery ~ "tab=" ~ tab.id, current: tab.id == _panelOpts.activeTab }) %}
+    {% endfor %}
+  {% endif %}
+  {{ wrcTabsList({ items: _tabItems }) }}
+
+  {% for tab in listTabs %}
+    {% if tab.id == _panelOpts.activeTab %}
+      {{ renderTabPanel(tab, _panelOpts) }}
+    {% endif %}
+  {% endfor %}
+
+  {% if extraTabs and not mineOnly %}
+    {% set extraTabActiveTab = _panelOpts.activeTab %}
+    {% for tab in extraTabs %}
+      {% include tab.include %}
+    {% endfor %}
+  {% endif %}
+
+</div>

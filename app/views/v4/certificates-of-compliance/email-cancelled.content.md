@@ -2,6 +2,7 @@
 # Words on the cancellation email page (email-cancelled.njk): the email as the
 # producer receives it, shown inside the page.
 # Text in curly brackets, such as {orgName}, marks where data goes.
+section: Cancellation email sent
 pageTitle: "Email: submission cancelled – {orgName} – GOV.UK"
 back: Back
 subject: "Your {document} of compliance submission has been cancelled"

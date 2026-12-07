@@ -4,6 +4,7 @@
 # list files; the words below are the ones this page adds.
 # Text in curly brackets, such as {year}, marks where data goes. {n_s} is
 # filled in later with "s" when there is more than one.
+section: Page title, deadline notice and tabs
 errorPrefix: "Error: "
 pageTitle: Certificates and statements of compliance — Admin user — pEPR – GOV.UK
 back: Back to home

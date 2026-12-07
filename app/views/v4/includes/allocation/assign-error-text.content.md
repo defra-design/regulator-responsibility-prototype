@@ -3,6 +3,7 @@
 # hit a case in the wrong state (assign-error-text.njk). Shown in the error
 # summary and by the checkboxes on every allocation list.
 # {noun} is what a case is called, {suffix} is the list's own ending.
+section: Assign and unassign errors
 empty:
   assignCaseworker: "Select a {noun} to assign to a basic user"
   unassign: "Select a {noun} to unassign"

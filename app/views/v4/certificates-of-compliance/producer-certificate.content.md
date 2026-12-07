@@ -2,6 +2,7 @@
 # Words on the certificate or statement of compliance as the producer sees it
 # (producer-certificate.njk), opened in a new tab from "Previous years".
 # Text in curly brackets, such as {orgName}, marks where data goes.
+section: Producer view of certificate or statement
 pageTitle: "{year} {document} of compliance – {orgName} – GOV.UK"
 heading: "{year} {document} of compliance"
 caption: Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024

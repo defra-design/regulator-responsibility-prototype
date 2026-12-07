@@ -1,0 +1,47 @@
+{% set _words = pageContent("v4/certificates-of-compliance/includes/details-submission-history") %}
+{% if cert.submissionHistory and cert.submissionHistory.length > 0 %}
+
+  {% set historyRows = [] %}
+  {% for entry in cert.submissionHistory | reverse %}
+    {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
+
+    {% set dateText = (_words.dateAt | fill({ date: entry.date, time: entry.time }) if entry.time else entry.date) if entry.date else "" %}
+
+    {# One row per acceptance and cancellation. A cancellation links to the
+       frozen snapshot of the submission it closed; an acceptance, and the
+       cancellation of the submission the page is showing, have no link (the
+       route leaves viewUrl off). Every link opens in a new tab, on every page
+       this table is on, so the regulator never loses the page they came from. #}
+    {% set viewLinkHtml %}
+      {% if entry.viewUrl %}
+        <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">{{ _words.viewSubmission }}{% if dateText %}<span class="govuk-visually-hidden">{{ _words.viewSubmissionFrom | fill({ date: dateText }) }}</span>{% endif %}{{ _words.opensInNewTab }}</a>
+      {% endif %}
+    {% endset %}
+
+    {# An acceptance has no reason, so Reason shows Not applicable. A missing
+       date or name shows No data. #}
+    {% set historyRows = (historyRows.push([
+      { html: dateText if dateText else ('<span class="app-empty-state">' + _words.noData + '</span>') },
+      { html: statusTagHtml },
+      { html: (entry.by | escape) if entry.by else ('<span class="app-empty-state">' + _words.noData + '</span>') },
+      { html: (entry.reason | escape) if entry.reason else ('<span class="govuk-hint">' + _words.notApplicable + '</span>') },
+      { html: viewLinkHtml }
+    ]), historyRows) %}
+  {% endfor %}
+
+  <div class="moj-scrollable-pane" role="region" tabindex="0">
+    {{ govukTable({
+      head: [
+        { text: _words.columns.dateActioned },
+        { text: _words.columns.action },
+        { text: _words.columns.by },
+        { text: _words.columns.reason },
+        { html: '<span class="govuk-visually-hidden">' + _words.columns.actions + '</span>' }
+      ],
+      rows: historyRows
+    }) }}
+  </div>
+
+{% else %}
+  <p class="govuk-hint">{{ _words.empty }}</p>
+{% endif %}

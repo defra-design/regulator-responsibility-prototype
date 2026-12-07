@@ -4,6 +4,7 @@
 # packaging data and organisation detail pages. A workflow can override the
 # heading, the note label and the note lead (wf.activityHeading, wf.noteLabel,
 # wf.noteLead); the words here are what it falls back to.
+section: "Activity section: add note form and activity table"
 heading: Submission history
 note:
   label: Add a note

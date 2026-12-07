@@ -3,7 +3,7 @@
 {% set words = pageContent("v4/certificates-of-compliance/email-cancelled") %}
 {# Who submitted decides the word in the gap: certificate or statement #}
 {% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
-{% from "v4/certificates-of-compliance/includes/email-preview.njk" import emailPreview %}
+{% from "v4/certificates-of-compliance/includes/cancel-email-preview.njk" import emailPreview %}
 
 {% block pageTitle %}
   {{ words.pageTitle | fill({ orgName: cert.orgName }) }}

@@ -44,6 +44,7 @@
   {# The prototype's own buttons, moved here from the old phase banner. #}
   <div class="govuk-width-container govuk-!-margin-bottom-6">
     <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>{{ _pageContextTrigger | safe }}
+    {%- if wordsUrl %} <a class="govuk-link govuk-!-margin-left-2" href="{{ wordsUrl }}">Words on this page</a>{% endif %}
   </div>
   {% if brand %}{{ super() }}{% else %}{% include version ~ "/includes/footer.njk" %}{% endif %}
 {% endblock %}

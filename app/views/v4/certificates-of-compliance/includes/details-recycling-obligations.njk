@@ -1,0 +1,167 @@
+{% set _words = pageContent("v4/certificates-of-compliance/includes/details-recycling-obligations") %}
+{% if breakdown and breakdown.length > 0 %}
+
+  {% set materialRows = [] %}
+  {% set totalObligation = 0 %}
+  {% set totalAcquired = 0 %}
+  {% set totalAwaiting = 0 %}
+  {% set totalShortfall = 0 %}
+  {% for m in breakdown %}
+    {% set totalObligation = totalObligation + m.obligationTonnes %}
+    {% set totalAcquired = totalAcquired + m.acquiredTonnes %}
+    {% set totalAwaiting = totalAwaiting + m.awaitingTonnes %}
+    {% if m.status == 'not-met' %}
+      {% set totalShortfall = totalShortfall + m.shortfall %}
+    {% endif %}
+
+    {% set statusTagHtml %}
+      {% if m.status == 'met' %}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
+      {% elif m.status == 'not-met' %}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set outstandingDisplay = 0 %}
+    {% if m.status == 'not-met' %}
+      {% set outstandingDisplay = m.shortfall %}
+    {% endif %}
+
+    {% set materialRows = (materialRows.push([
+      { text: m.materialLabel },
+      { text: m.obligationTonnes | numComma, format: "numeric" },
+      { text: m.awaitingTonnes | numComma, format: "numeric" },
+      { text: m.acquiredTonnes | numComma, format: "numeric" },
+      { text: outstandingDisplay | numComma, format: "numeric" },
+      { html: statusTagHtml }
+    ]), materialRows) %}
+  {% endfor %}
+
+  {% set totalStatusHtml %}
+    {% if totalShortfall == 0 %}
+      {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
+    {% else %}
+      {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
+    {% endif %}
+  {% endset %}
+
+  {% set materialRows = (materialRows.push([
+    { text: _words.totals, classes: "govuk-!-font-weight-bold" },
+    { text: totalObligation | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { text: totalAwaiting | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { text: totalAcquired | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { text: (totalShortfall if totalShortfall > 0 else 0) | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+    { html: totalStatusHtml }
+  ]), materialRows) %}
+
+  <p class="govuk-!-margin-bottom-3">{{ _words.valuesInTonnes }}</p>
+
+  {# Named by the "Recycling obligations" heading in details-content.njk #}
+  <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="recycling-obligations-heading">
+    {{ govukTable({
+      head: [
+        { text: _words.columns.material },
+        { text: _words.columns.obligation, format: "numeric" },
+        { text: _words.columns.awaiting, format: "numeric" },
+        { text: _words.columns.accepted, format: "numeric" },
+        { text: _words.columns.outstanding, format: "numeric" },
+        { text: _words.columns.status }
+      ],
+      rows: materialRows
+    }) }}
+  </div>
+
+  {# Glass recycling obligation breakdown — splits the glass row into
+     remelt (75%) and remaining glass (25%) sub-obligations. Always rendered,
+     even when all values are 0, so the table layout is consistent across certs. #}
+  {% set glassRow = null %}
+  {% for m in breakdown %}
+    {% if m.materialKey == 'glass' %}
+      {% set glassRow = m %}
+    {% endif %}
+  {% endfor %}
+
+  {% if glassRow %}
+    {% set remeltObligation = (glassRow.obligationTonnes * 0.75) | round %}
+    {% set remainingObligation = glassRow.obligationTonnes - remeltObligation %}
+    {% set remeltAcquired = (glassRow.acquiredTonnes * 0.75) | round %}
+    {% set remainingAcquired = glassRow.acquiredTonnes - remeltAcquired %}
+    {% set remeltAwaiting = (glassRow.awaitingTonnes * 0.75) | round %}
+    {% set remainingAwaiting = glassRow.awaitingTonnes - remeltAwaiting %}
+
+    {% set remeltStatus = 'met' if remeltAcquired >= remeltObligation else 'not-met' %}
+    {% set remainingStatus = 'met' if remainingAcquired >= remainingObligation else 'not-met' %}
+    {% set remeltOutstanding = 0 if remeltStatus == 'met' else (remeltObligation - remeltAcquired) %}
+    {% set remainingOutstanding = 0 if remainingStatus == 'met' else (remainingObligation - remainingAcquired) %}
+
+    {% set remeltStatusHtml %}
+      {% if remeltStatus == 'met' %}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
+      {% else %}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set remainingStatusHtml %}
+      {% if remainingStatus == 'met' %}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
+      {% else %}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set glassTotalsStatusHtml %}
+      {% if glassRow.status == 'met' %}
+        {{ govukTag({ text: _words.status.met, classes: "govuk-tag--green" }) }}
+      {% else %}
+        {{ govukTag({ text: _words.status.notMet, classes: "govuk-tag--red" }) }}
+      {% endif %}
+    {% endset %}
+
+    {% set glassRows = [
+      [
+        { text: _words.glass.remelt },
+        { text: remeltObligation | numComma, format: "numeric" },
+        { text: remeltAwaiting | numComma, format: "numeric" },
+        { text: remeltAcquired | numComma, format: "numeric" },
+        { text: remeltOutstanding | numComma, format: "numeric" },
+        { html: remeltStatusHtml }
+      ],
+      [
+        { text: _words.glass.remaining },
+        { text: remainingObligation | numComma, format: "numeric" },
+        { text: remainingAwaiting | numComma, format: "numeric" },
+        { text: remainingAcquired | numComma, format: "numeric" },
+        { text: remainingOutstanding | numComma, format: "numeric" },
+        { html: remainingStatusHtml }
+      ],
+      [
+        { text: _words.totals, classes: "govuk-!-font-weight-bold" },
+        { text: glassRow.obligationTonnes | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+        { text: glassRow.awaitingTonnes | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+        { text: glassRow.acquiredTonnes | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+        { text: (glassRow.shortfall if glassRow.status == 'not-met' else 0) | numComma, format: "numeric", classes: "govuk-!-font-weight-bold" },
+        { html: glassTotalsStatusHtml }
+      ]
+    ] %}
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-8" id="glass-breakdown-heading">{{ _words.glass.heading }}</h3>
+
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-labelledby="glass-breakdown-heading">
+      {{ govukTable({
+        head: [
+          { text: _words.columns.material },
+          { text: _words.columns.obligation, format: "numeric" },
+          { text: _words.columns.awaiting, format: "numeric" },
+          { text: _words.columns.accepted, format: "numeric" },
+          { text: _words.columns.outstanding, format: "numeric" },
+          { text: _words.columns.status }
+        ],
+        rows: glassRows
+      }) }}
+    </div>
+  {% endif %}
+
+{% else %}
+  <p class="govuk-hint">{{ _words.noData }}</p>
+{% endif %}

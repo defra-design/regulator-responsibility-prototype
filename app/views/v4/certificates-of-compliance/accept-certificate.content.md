@@ -1,6 +1,7 @@
 ---
 # Words on "Are you sure you want to accept this …?" (accept-certificate.njk).
 # Text in curly brackets, such as {orgName}, marks where data goes.
+section: Accept question, buttons and error
 pageTitle: "Accept {document} - {orgName} - GOV.UK"
 errorPrefix: "Error: "
 back: Back

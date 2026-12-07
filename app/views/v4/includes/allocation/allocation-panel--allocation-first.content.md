@@ -5,6 +5,7 @@
 # workload columns and caption come from the workflow's own settings in
 # app/lib/v4/allocation-workflows.js.
 # {name} is the basic user the row is about.
+section: Allocation panel and team workload
 toAssign: To assign
 assigned: Assigned
 assign: Assign

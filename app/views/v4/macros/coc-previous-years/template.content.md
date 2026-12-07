@@ -1,6 +1,7 @@
 ---
 # Words on the "Previous years" table (coc-previous-years/template.njk).
 # {docType} is certificate or statement; {year} is the compliance year.
+section: Previous years table
 notApplicable: Not applicable
 noData: No data
 columns:

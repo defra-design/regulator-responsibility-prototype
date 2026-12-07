@@ -10,13 +10,14 @@
 {% macro wordsTable(file) %}
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
-      caption: file.file,
+      caption: file.section or file.file,
       captionClasses: "govuk-table__caption--s",
       firstCellIsHeader: true,
       head: [{ text: "Name" }, { text: "Words" }],
       rows: file.rows
     }) }}
   </div>
+  <p class="govuk-body-s govuk-!-margin-bottom-1">{{ file.file }}</p>
   <p class="govuk-body"><a class="govuk-link" href="{{ file.editUrl }}">Edit on GitHub<span class="govuk-visually-hidden"> {{ file.file }}</span></a></p>
 {% endmacro %}
 

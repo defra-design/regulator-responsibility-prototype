@@ -811,7 +811,7 @@ function addSubmissionLinks (items, events, cert, urls) {
 // producer's certificate. "Assigned to <name>" is composed by the component.
 function activityLabelsFor (cert) {
   // Both details pages show these, through the include they share.
-  var detailWords = pageContent.load('v4/includes/detail-body')
+  var detailWords = pageContent.load('v4/certificates-of-compliance/includes/details-content')
   var who = cert && cert.type === 'compliance-scheme' ? detailWords.activity.complianceScheme : detailWords.activity.producer
   return {
     submitted: pageContent.fill(detailWords.activity.submitted, who),

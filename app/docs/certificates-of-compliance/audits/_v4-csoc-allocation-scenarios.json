@@ -691,7 +691,7 @@
     "type": "rule-unclear",
     "severity": "low",
     "gap": "Not-submitted rows show 'Not applicable' for Date submitted across v3 and v4, by design. The empty-state rule says a date not yet set is 'No data'. Content needs a ruling.",
-    "source": "reference-empty-state-styling.md; app/lib/v4/allocation-workflows.js searchColumnsFor (emptyText 'Not applicable'); app/views/v4/includes/allocation/_table-cells.njk",
+    "source": "reference-empty-state-styling.md; app/lib/v4/allocation-workflows.js searchColumnsFor (emptyText 'Not applicable'); app/views/v4/certificates-of-compliance/includes/list-table-cells.njk",
     "suggestedFix": "Confirm the wording with the content designer; do not change the copy without agreement.",
     "question": "Is \"Not applicable\" deliberate here?"
    },
@@ -922,7 +922,7 @@
     "type": "behaviour-missing",
     "severity": "medium",
     "gap": "The admin search offers an Assign action on a Not submitted re-submission that the first-release bulk assign then refuses, a dead end. Nothing in the first release can allocate an owed re-submission, although the team decision says a cancelled certificate returns to the pot for re-allocation.",
-    "source": "app/views/v4/includes/allocation/search-panel.njk lines 140-156; app/routes/v4/certificates-of-compliance.js lines 877-894; app/views/v4/includes/allocation/distribute-settings.njk lines 93-94",
+    "source": "app/views/v4/certificates-of-compliance/includes/list-search.njk lines 140-156; app/routes/v4/certificates-of-compliance.js lines 877-894; app/views/v4/includes/allocation/distribute-settings.njk lines 93-94",
     "suggestedFix": "Either hide Assign on search rows whose status is Not submitted (show a hint like the cancelled record's cell), or scope the bulk pool to the selected ids whatever their status.",
     "question": "Should an owed re-submission be allocatable before it arrives, or only once it is Pending on the Unassigned tab?"
    },
@@ -992,7 +992,7 @@
     "type": "contradicts-rule",
     "severity": "medium",
     "gap": "Admin search offers Assign on an Accepted (or any decided) unassigned row, but the bulk assign it leads to only draws from pending submissions, so the admin lands on \"All submissions are assigned\" with no explanation. The 21 Oct 2026 decision that decided cases are re-assignable is no longer honoured by the list (Completed is read-only) and the search action is a dead end.",
-    "source": "app/views/v4/includes/allocation/search-panel.njk Action column (Assign rendered whenever row.isLiveSubmission and no allocatedTo); app/routes/v4/certificates-of-compliance.js bulkAssignPool / unallocatedForStatus (pending only); team decision 21 Oct 2026 (decided cases re-assignable); first-release decision 2 Nov 2026 (Completed read-only)",
+    "source": "app/views/v4/certificates-of-compliance/includes/list-search.njk Action column (Assign rendered whenever row.isLiveSubmission and no allocatedTo); app/routes/v4/certificates-of-compliance.js bulkAssignPool / unallocatedForStatus (pending only); team decision 21 Oct 2026 (decided cases re-assignable); first-release decision 2 Nov 2026 (Completed read-only)",
     "suggestedFix": "Either only render Assign on search rows whose status is Pending (and show \"Not applicable\" for decided ones, as closed submissions already do), or let bulk assign accept the selected decided case. Decide which rule stands in the first release.",
     "question": "Are decided (Accepted) cases still re-assignable in the first release? If not, the search Assign action should not be offered on them."
    },

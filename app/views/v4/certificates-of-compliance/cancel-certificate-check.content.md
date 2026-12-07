@@ -1,6 +1,7 @@
 ---
 # Words on "Confirm and send cancellation email" (cancel-certificate-check.njk).
 # Text in curly brackets, such as {orgName}, marks where data goes.
+section: Confirm and send cancellation email page
 pageTitle: "Confirm and send cancellation email - {orgName} - GOV.UK"
 back: Back
 heading: Confirm and send cancellation email

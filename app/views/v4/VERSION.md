@@ -56,9 +56,9 @@ anything in the left column changes v4 only.
 |----------|-------|
 | Pages | `app/views/v4/` |
 | Layout and chrome includes | `app/views/layouts/v4.njk`, `app/views/v4/includes/` |
-| Allocation components (panel, tabs, table cells, assign and distribute screens) | `app/views/v4/includes/allocation/` |
-| Certificate detail body | `app/views/v4/includes/detail-*.njk` |
-| Macros | `app/views/v4/macros/` |
+| Shared allocation components (panel, messages, activity, assign and distribute screens) | `app/views/v4/includes/allocation/` |
+| Certificates and statements of compliance: includes and macros only those pages use, named after the page they serve (`details-…`, `list-…`, `cancelled-submission-…`) | `app/views/v4/certificates-of-compliance/includes/`, `app/views/v4/certificates-of-compliance/macros/` |
+| Macros shared by more than one area | `app/views/v4/macros/` |
 | Styles | `app/assets/sass/_v4.scss`, scoped to `.v4` |
 | Router | `app/routes/v4/index.js` |
 | Routes for every section | `app/routes/v4/cdp-migration.js` |
@@ -241,7 +241,7 @@ place:
 | The admin user's tabs: order, labels, summary, caption and empty text | `adminTabs()` in `app/lib/v4/allocation-workflows.js` (the basic user's: `ownWorkTabs()`) |
 | Who holds what (Unassigned, Assigned to me, Assigned to team) | `byHolder()` in `app/lib/v4/allocation-layer.js` |
 | Assign, Assign to me, Unassign, assign by count, bulk assign and their errors | `register()` in `app/lib/v4/allocation-layer.js` |
-| Buttons, checkboxes and columns per tab | `app/views/v4/includes/allocation-cells.njk` (registration, packaging data, approved people) and `app/views/v4/includes/allocation/` (certificates) |
+| Buttons, checkboxes and columns per tab | `app/views/v4/includes/allocation-cells.njk` (registration, packaging data, approved people) and `app/views/v4/certificates-of-compliance/includes/list-tabs.njk` and `list-table-cells.njk` (certificates) |
 
 Each section passes only what is its own: its rows, what counts as active
 work, its team (certificates' compliance schemes have their own four), its
