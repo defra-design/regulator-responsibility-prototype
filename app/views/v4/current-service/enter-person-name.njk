@@ -1,0 +1,39 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B9: Views/InviteNewApprovedPerson/EnterPersonName.cshtml.
+   A plain H1, then two labelled inputs. Route: routes/v4/current-service.js. #}
+{% set title = "What is the name of the nominated approved person?" %}
+{% set backHref = csBase + "/approved-person-list" %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/enter-person-name" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      <h1 class="govuk-heading-l">What is the name of the nominated approved person?</h1>
+      <div class="govuk-form-group">
+        {{ govukInput({
+          id: "lcs-first-name",
+          name: "lcs-first-name",
+          label: { text: "First name" },
+          classes: "govuk-!-width-two-thirds",
+          value: firstName,
+          spellcheck: false,
+          errorMessage: errors["lcs-first-name"] if errors else undefined
+        }) }}
+        {{ govukInput({
+          id: "lcs-last-name",
+          name: "lcs-last-name",
+          label: { text: "Last name" },
+          classes: "govuk-!-width-two-thirds",
+          value: lastName,
+          spellcheck: false,
+          errorMessage: errors["lcs-last-name"] if errors else undefined
+        }) }}
+      </div>
+      <button class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

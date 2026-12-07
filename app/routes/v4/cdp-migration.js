@@ -768,8 +768,9 @@ var apAllocation = allocationLayer.createAllocation({
   afterAssignTab: 'unassigned',
   seedUnassigned: 24,
   subNavParam: null,
-  allRows: function (req) { return loadRequests(req) },
-  rowsFor: function (req) { return loadRequests(req) }
+  // Page 1 holds new applications only (briefs/2026-12-07-approved-people-three-pages.md).
+  allRows: function (req) { return loadRequests(req, false, 'new') },
+  rowsFor: function (req) { return loadRequests(req, false, 'new') }
 })
 
 var findRegistrationByRef = registrations.findByRef
@@ -1241,7 +1242,10 @@ function demotedOrgIds (req) {
 
 // uncapped: every application, for the organisation page and the hold-back
 // rule, so an organisation's rows are never split by the list's cap.
-function loadRequests (req, uncapped) {
+// scope: 'new' (page 1, new approved person applications), 'change' (the
+// current service's page: changes of approved person and delegated people,
+// never capped) or 'all', the default (briefs/2026-12-07-approved-people-three-pages.md).
+function loadRequests (req, uncapped, scope) {
   var bag = req ? getApplicationOverrides(req) : {}
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
   var demoted = demotedOrgIds(req)
@@ -1261,7 +1265,9 @@ function loadRequests (req, uncapped) {
     var status = person.status
     // Removed after the decision: flagged in the status column (user, 3 Dec 2026).
     // Wording and grey tag from v3 producer-view/version-2 section-approved-persons.njk:30.
-    var removedAfter = status === 'Accepted' && removedIds.indexOf(person.id) !== -1
+    // Removed while still pending (current service, S5): no longer open work.
+    if (status === 'Pending' && removedIds.indexOf(person.id) !== -1) status = 'Removed'
+    var removedAfter = (status === 'Accepted' || status === 'Removed') && removedIds.indexOf(person.id) !== -1
     rows.push({
       id: person.id,
       organisation: record.orgName,
@@ -1300,6 +1306,10 @@ function loadRequests (req, uncapped) {
   // status, so accepting one does not pull another in. Counts rows (Q4).
   // New applications are few (about 120 a year), so every pending one is kept;
   // changes fill the rest, newest first.
+  if (scope === 'new' || scope === 'change') {
+    rows = rows.filter(function (r) { return (r.requestType === 'New') === (scope === 'new') })
+  }
+  if (scope === 'change') return rows
   var pending = rows.filter(function (r) { return (r.person.applicationStatus || 'Pending') === 'Pending' })
   var keep = pending.filter(function (r) { return r.check.isNew }).map(function (r) { return r.id })
   pending.filter(function (r) { return !r.check.isNew })
@@ -1877,7 +1887,7 @@ function basicUserQueues (req, csoc) {
     queue('certificates', 'CSoC', [group(DIRECT,
       csoc.getCaseworkerItems(req, userId, version).filter(function (c) { return c.type === 'direct-producer' }))]),
     queue('people', 'People applications', [group(null,
-      mine(apAllocation, loadRequests(req), 'applicationStatus', ['Pending']))])
+      mine(apAllocation, loadRequests(req, false, 'new'), 'applicationStatus', ['Pending']))])
   ]
 }
 
@@ -1946,6 +1956,45 @@ function registerCdpMigrationRoutes (router) {
     packagingFileFor: function (typeLabel) { return '/public/submission-files/packaging-data/' + (PACKAGING_EXAMPLE_FILES[typeLabel] || PACKAGING_EXAMPLE_FILES['Large producer']) }
   })
 
+  // Pages 2 and 3 of the first CDP release: the current service's approved
+  // people pages (briefs/2026-12-07-approved-people-three-pages.md). Their
+  // state is this file's, passed in (C8), so the three pages agree.
+  require('./current-service').registerCurrentServiceRoutes(router, {
+    version: version,
+    AP_SESSION: AP_SESSION,
+    ORG_SESSION: ORG_SESSION,
+    loadRequests: loadRequests,
+    apHeldBack: apHeldBack,
+    findOrganisation: findOrganisation,
+    searchOrganisations: searchOrganisations,
+    withLiveType: withLiveType,
+    addressLinesFor: addressLinesFor,
+    inRegulatorPool: inRegulatorPool,
+    recordForOrganisation: recordForOrganisation,
+    peopleFor: peopleFor,
+    recordApEvent: recordApEvent,
+    hasAcceptedApprovedPerson: hasAcceptedApprovedPerson,
+    demoteDelegates: demoteDelegates,
+    decide: function (req, personId, status, reason) { applyApplicationOverride(req, personId, status, reason) },
+    // Removed on the current service: off the organisation, any page 1
+    // allocation released (S5), and delegated people become basic users (Q5).
+    // A nomination made there is withdrawn instead.
+    removeApprovedPerson: function (req, orgId, person) {
+      if (person.id === 'nominee') {
+        var nominations = req.session.data[ORG_SESSION.NOMINATIONS] || {}
+        delete nominations[orgId]
+        req.session.data[ORG_SESSION.NOMINATIONS] = nominations
+        return
+      }
+      var removed = req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] || []
+      if (removed.indexOf(person.id) === -1) removed.push(person.id)
+      req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] = removed
+      recordApEvent(req, orgId, { event: 'removed', detail: person.name })
+      apAllocation.release(req, person.id)
+      demoteDelegates(req, orgId)
+    }
+  })
+
   // The admin lists remember ?view=future (the allocation panel, the future
   // option) in the session. Coming in through the regulator index is the
   // first-release journey, so it starts from the first-release view, unless
@@ -1992,7 +2041,7 @@ function registerCdpMigrationRoutes (router) {
       taskCounts: {
         registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),
         packaging: pending(withPackagingOverrides(loadPackagingData(), req), 'packagingStatus'),
-        people: pending(loadRequests(req), 'applicationStatus'),
+        people: pending(loadRequests(req, false, 'new'), 'applicationStatus'),
         certificates: certs.filter(function (c) {
           return c.reviewStatus === 'Pending' && c.submissionStatus !== 'Not submitted' && c.submissionStatus !== 'Late'
         }).length
@@ -2661,19 +2710,15 @@ function registerCdpMigrationRoutes (router) {
     organisation: function (r) { return String(r.organisation || '').toLowerCase() },
     organisationId: function (r) { return String(r.submissionId || '') },
     organisationType: function (r) { return String(r.check.organisationType || '').toLowerCase() },
-    dateSubmitted: function (r) { return r.applicationAt || '' },
-    applications: function (r) { return r.typeSortValue },
-    type: function (r) { return r.requestType || '' }
+    dateSubmitted: function (r) { return r.applicationAt || '' }
   }, ALLOCATION_SORT_COLUMNS)
 
   // One row per request, not per person. Newest first: regulators find a
   // request by when it arrived, not by type, so the list has no type filter.
   // The Type cell says instead whether a request holds one person or several.
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
-    var requests = apAllocation.stamp(req, loadRequests(req))
+    var requests = apAllocation.stamp(req, loadRequests(req, false, 'new'))
     var sort = newestFirst('applicationAt', 'organisation')
-
-    var searchTerm = String(req.query['reg-search'] || '').trim()
 
     // Shown once, straight after a transfer.
     var transferred = req.session.data[AP_SESSION.TRANSFER_SUCCESS] || null
@@ -2695,29 +2740,9 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/approved-persons/index', Object.assign(locals,
       serverTab(locals, req, AP_SORT_COLUMNS, function (r) { return r.organisation }), {
       transferred: transferred,
-      searchTerm: searchTerm,
-      searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
-      // A basic user's search finds the organisations of their own requests.
-      searchResults: organisationSearchResults(searchTerm).filter(function (org) {
-        if (allocationLayer.isAdmin(req)) return true
-        return ownSearch(req, requests).some(function (r) { return String(r.submissionId) === String(org.submissionId) })
-      }),
       version: version
     }))
   })
-
-  // The list's search finds every organisation, not only those with a request.
-  // Each result opens the one organisation page, which shows its people and
-  // open applications.
-  function organisationSearchResults (searchTerm) {
-    return searchOrganisations(searchTerm).map(function (org) {
-      return {
-        organisation: org.orgName,
-        submissionId: org.orgId,
-        href: orgUrlFor(org.orgId)
-      }
-    })
-  }
 
   // ------------------------------------------
   // Application details, and the accept / reject journeys
@@ -2760,7 +2785,8 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/approved-persons/application-details', function (req, res) {
     var request = findRequest(req.query.id, req)
     if (!request) return res.redirect(AP_LIST_URL)
-    res.redirect(orgUrlFor(request.submissionId))
+    // A new application is page 1's: back to its view of the organisation.
+    res.redirect(orgUrlFor(request.submissionId) + (request.requestType === 'New' ? '&view=new' : ''))
   })
 
   // Accept asks yes or no first, as every v4 accept and grant does
@@ -3439,10 +3465,17 @@ function registerCdpMigrationRoutes (router) {
     var noteError = !!req.session.data[AP_SESSION.NOTE_ERROR]
     delete req.session.data[AP_SESSION.NOTE_ERROR]
 
+    // Page 1's view (?view=new, briefs/2026-12-07-approved-people-three-pages.md
+    // S16): new applications only. A pending change or delegated person is the
+    // current service's work, and removing and nominating are there too.
+    var newOnly = req.query.view === 'new'
     var people = peopleFor(organisation.orgId, req)
     Object.keys(people).forEach(function (key) {
       people[key] = people[key].map(function (person) {
         return Object.assign({}, person, { application: applicationsById[person.id] || null })
+      }).filter(function (person) {
+        var row = requests.filter(function (r) { return r.id === person.id })[0]
+        return !newOnly || !row || row.requestType === 'New' || row.person.status !== 'Pending'
       })
     })
 
@@ -3469,6 +3502,7 @@ function registerCdpMigrationRoutes (router) {
         people: people,
         nomination: nomination,
         canNominate: !hasApprovedPerson && !nomination,
+        newOnly: newOnly,
         detailsBase: AP_DETAILS_BASE,
         removed: removed || null,
         nominatedName: nominatedName || null,
@@ -3479,7 +3513,7 @@ function registerCdpMigrationRoutes (router) {
         activityLabels: AP_ACTIVITY_LABELS,
         // Heading as the enrolment workflow's (allocation-workflows.js).
         wf: { activityHeading: 'Application history', idParam: 'id' },
-        addCommentUrl: MO_BASE + '/add-note',
+        addCommentUrl: MO_BASE + '/add-note' + (newOnly ? '?view=new' : ''),
         recordId: organisation.orgId,
         commentError: noteError
       }))
@@ -3494,13 +3528,13 @@ function registerCdpMigrationRoutes (router) {
     var text = String(req.body['comment-text'] || '').trim()
     if (!text) {
       req.session.data[AP_SESSION.NOTE_ERROR] = true
-      return res.redirect(orgUrlFor(orgId))
+      return res.redirect(orgUrlFor(orgId) + (req.query.view === 'new' ? '&view=new' : ''))
     }
     var user = req.session.data.currentUser || {}
     var bag = req.session.data[AP_SESSION.NOTES] || {}
     ;(bag[orgId] = bag[orgId] || []).push({ author: user.name || 'Unknown user', text: text, timestamp: new Date().toISOString() })
     req.session.data[AP_SESSION.NOTES] = bag
-    res.redirect(orgUrlFor(orgId) + '#case-notes')
+    res.redirect(orgUrlFor(orgId) + (req.query.view === 'new' ? '&view=new' : '') + '#case-notes')
   })
 
   // Confirm remove — the page that states what removing the approved person

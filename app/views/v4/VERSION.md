@@ -64,6 +64,7 @@ anything in the left column changes v4 only.
 | Routes for every section | `app/routes/v4/cdp-migration.js` |
 | Certificates and statements of compliance | `app/routes/v4/certificates-of-compliance.js` |
 | Allocation logic | `app/lib/v4/` (`allocation-layer`, `allocation-workflows`, `allocation-workload`, `allocation-list-view`) |
+| The current service's approved people pages, copied from live for the first CDP release (short-term: delete once the migration is done; `briefs/2026-12-07-approved-people-three-pages.md`) | `app/views/v4/current-service/`, `app/views/layouts/v4-current-service.njk`, `app/routes/v4/current-service.js`, `app/assets/sass/_live-service.scss` (scoped to `.app-live-service`, unbranded in `app/lib/branding.js`) |
 
 Shared with v3 on purpose, so both show the same organisations and the same
 decisions:

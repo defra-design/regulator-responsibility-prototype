@@ -1,0 +1,119 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 2, live A1: Views/Applications/Applications.cshtml, its filter partial
+   (Partials/_RegulatorApplicationFilters.cshtml) and list component
+   (Components/ApplicationsList/Default.cshtml). Mimics live, not the house
+   rules (briefs/2026-12-07-approved-people-three-pages.md, section 4).
+   Route: routes/v4/current-service.js. #}
+{% set title = "Environment Agency" %}
+{% set backHref = homeUrl %}
+{% set backText = "Back to home" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if banner and banner.kind == "rejected-approved" %}
+      {% set bannerHtml %}<p class="govuk-notification-banner__heading">You rejected {{ banner.name }} as an approved person. The organisation cannot submit data.</p>{% endset %}
+      {{ govukNotificationBanner({ type: "success", titleText: "Success", html: bannerHtml }) }}
+    {% elif banner and banner.kind == "transferred" %}
+      {% set bannerHtml %}<p class="govuk-notification-banner__heading">You’ve transferred {{ banner.organisation }} to the {{ banner.regulator }}</p>{% endset %}
+      {{ govukNotificationBanner({ type: "success", titleText: "Success", html: bannerHtml }) }}
+    {% endif %}
+  </div>
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-caption-xl">{{ regulatorName }}</h1>
+    <h2 class="govuk-heading-xl govuk-!-margin-bottom-8">Applications for approved and delegated people</h2>
+
+    <form method="post" action="{{ csBase }}/applications" novalidate>
+      <div class="epr-filter-panel">
+        <div class="govuk-width-container">
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+              <div class="epr-filter-panel-full">
+                <h2 class="govuk-heading-m epr-filter-panel-label govuk-!-margin-bottom-5">Filter options</h2>
+                <div class="govuk-form-group">
+                  <label class="govuk-label govuk-label--m" for="organisation-name">Organisation name</label>
+                  <input type="text" class="govuk-input govuk-!-width-full" id="organisation-name" name="lcs-filter-name" value="{{ filterName }}" spellcheck="false">
+                </div>
+                <div class="govuk-form-group">
+                  <fieldset class="govuk-fieldset">
+                    <legend>
+                      <span class="govuk-label govuk-label--m">Application type</span>
+                    </legend>
+                    <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+                      <div class="epr-filter-panel-checkbox-layout">
+                        <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                          <input class="govuk-checkboxes__input" id="is-approved-user-type-checked-check" name="lcs-filter-types" type="checkbox" value="approved"{% if approvedChecked %} checked{% endif %}>
+                          <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-approved-user-type-checked-check">Approved person</label>
+                        </div>
+                      </div>
+                      <div class="epr-filter-panel-checkbox-layout">
+                        <div class="govuk-checkboxes__item epr-filter-panel-checkbox">
+                          <input class="govuk-checkboxes__input" id="is-delegated-user-type-checked-check" name="lcs-filter-types" type="checkbox" value="delegated"{% if delegatedChecked %} checked{% endif %}>
+                          <label class="govuk-label govuk-checkboxes__label epr-filter-panel-checkboxes-label" for="is-delegated-user-type-checked-check">Delegated person</label>
+                        </div>
+                      </div>
+                      <div class="epr-filter-panel-checkbox-layout"></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="govuk-grid-row">
+                  <div class="govuk-grid-column-full">
+                    <button type="submit" class="govuk-button epr-filter-panel-control" data-module="govuk-button" name="lcs-filter-action" value="submit">Apply filters</button>
+                    <button type="submit" class="govuk-body govuk-link epr-filter-panel-control epr-link-no-visited-state" name="lcs-filter-action" value="clear">Clear filters</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    {# One form per row's View button, as live; inside the cell so the HTML is valid. #}
+    <table class="govuk-table responsive-table" aria-label="Organisation Application Listing">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header epr-width-thirty-percent">Organisation</th>
+          <th scope="col" class="govuk-table__header epr-width-thirty-percent">Application date</th>
+          <th scope="col" class="govuk-table__header epr-width-thirty-percent">Type</th>
+          <th scope="col" class="govuk-table__header epr-width-ten-percent">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for row in rows %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell vertical-middle-align">
+              <span class="responsive-table__heading" aria-hidden="true">Organisation</span>
+              <p class="govuk-body"><b>{{ row.orgName }}</b></p>
+            </td>
+            <td class="govuk-table__cell vertical-middle-align">
+              <span class="responsive-table__heading" aria-hidden="true">Application date</span>
+              <p class="govuk-body">{{ row.dateText }}</p>
+            </td>
+            <td class="govuk-table__cell vertical-middle-align">
+              <span class="responsive-table__heading" aria-hidden="true">Type</span>
+              <p class="govuk-body">
+                {% if row.hasApprovedPending %}Approved person<br>{% endif %}
+                {% if row.hasDelegatePending %}Delegated person<br>{% endif %}
+              </p>
+            </td>
+            <td class="govuk-table__cell vertical-middle-align">
+              <span class="responsive-table__heading" aria-hidden="true">Action</span>
+              <form method="post" action="{{ csBase }}/applications" novalidate>
+                <input type="hidden" name="lcs-view-org" value="{{ row.orgId }}">
+                <p class="govuk-body">
+                  <button type="submit" class="govuk-body govuk-link epr-link-no-visited-state">View</button>
+                </p>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if pagination %}
+      {{ govukPagination({ previous: pagination.previous, next: pagination.next, items: pagination.items, landmarkLabel: "results" }) }}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

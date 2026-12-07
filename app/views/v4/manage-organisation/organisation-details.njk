@@ -37,6 +37,9 @@
   canNominate   — show the nominate link
   detailsBase   — "/v4/approved-persons", for accept, reject and transfer
   nominatedName, acceptedPerson, rejectedPerson — one-time banner subjects
+  newOnly       — page 1's view (?view=new): no Remove, no nominating and no
+                  removed or nominated banner, as those are on the current
+                  service's pages (briefs/2026-12-07-approved-people-three-pages.md)
      removed       — the removed person's name, once, or null
      moBase        — "/v4/manage-organisation"
      backHref      — back to the results
@@ -86,7 +89,7 @@
         </div>
       </div>
     {% endif %}
-    {% if removed %}
+    {% if removed and not newOnly %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {% set removedBannerHtml %}
@@ -99,7 +102,7 @@
           }) }}
         </div>
       </div>
-    {% elif nominatedName %}
+    {% elif nominatedName and not newOnly %}
       {# Nominating without removing anyone. Wording carried verbatim from
          producer-view/version-2/includes/flash-banner.njk. #}
       <div class="govuk-grid-row">
@@ -259,7 +262,7 @@
       </ul>
     {% for tab in tabDefs %}
       <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
-        {% if tab.canRemove and nomination %}
+        {% if tab.canRemove and nomination and not newOnly %}
           {# Nominated this session: waiting for the nominee to apply. #}
           {{ govukSummaryList({
             card: { title: { text: nomination.name } },
@@ -269,7 +272,7 @@
             ]
           }) }}
         {% endif %}
-        {% if tab.canRemove and canNominate %}
+        {% if tab.canRemove and canNominate and not newOnly %}
           <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="{{ moBase }}/nominate?id={{ organisation.orgId }}">[Nominate a new approved person]</a></p>
         {% endif %}
         {% if tab.people.length %}
@@ -311,7 +314,7 @@
             <div class="govuk-summary-card" id="{{ person.id }}">
               <div class="govuk-summary-card__title-wrapper">
                 <h2 class="govuk-summary-card__title">{{ person.name }}</h2>
-                {% if tab.canRemove and (not app or app.status == "Accepted") %}
+                {% if tab.canRemove and not newOnly and (not app or app.status == "Accepted") %}
                   <div class="govuk-summary-card__actions">
                     <a class="govuk-link govuk-!-font-weight-regular" href="{{ moBase }}/confirm-remove?id={{ organisation.orgId }}&personId={{ person.id }}">Remove<span class="govuk-visually-hidden"> ({{ person.name }})</span></a>
                   </div>
@@ -370,7 +373,7 @@
               </div>
             </div>
           {% endfor %}
-        {% elif not (tab.canRemove and nomination) %}
+        {% elif not (tab.canRemove and nomination and not newOnly) %}
           <p class="govuk-body">{{ tab.empty }}</p>
         {% endif %}
       </div>

@@ -1,0 +1,165 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 2, live A2: Views/Applications/EnrolmentRequests.cshtml, with
+   Components/EnrolmentRequestDetails/Default.cshtml and the two
+   Partials/_EnrolmentRequest*User.cshtml cards. Each card is its own form, as
+   live. Route: routes/v4/current-service.js. #}
+{% set title = "Enrolment Requests" %}
+{% set backHref = csBase + "/applications" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if banner and banner.kind == "rejected-delegated" %}
+      {% set bannerHtml %}<p class="govuk-notification-banner__heading">You rejected {{ banner.name }} as a delegated person</p>{% endset %}
+      {{ govukNotificationBanner({ type: "success", titleText: "Success", html: bannerHtml }) }}
+    {% elif banner and banner.kind == "accepted" %}
+      {% set bannerHtml %}<p class="govuk-notification-banner__heading">{{ banner.name }} is now accepted as {{ banner.role }}</p>{% endset %}
+      {{ govukNotificationBanner({ type: "success", titleText: "Accepted", html: bannerHtml }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ organisation.orgName }}</h1>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Organisation type</h3>
+      <p class="govuk-body">{{ organisationType }}</p>
+    </div>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Registered address</h3>
+      {% for line in addressLines %}
+        <p class="govuk-body{% if not loop.last %} govuk-!-margin-bottom-0{% endif %}">{{ line }}</p>
+      {% endfor %}
+    </div>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Companies House number</h3>
+      {% if organisation.companyNumber %}
+        <p class="govuk-body">{{ organisation.companyNumber }}</p>
+        <a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" target="_default" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+      {% else %}
+        <p class="govuk-body">Not listed</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+  </div>
+</div>
+{% if not isComplianceScheme %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half govuk-!-text-align-left">
+      <span class="govuk-body"><b>Registered nation: </b>{{ registeredNation }}</span>
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right epr-text-align-left-override">
+      <a href="{{ csBase }}/transfer-application" class="govuk-link govuk-link--no-visited-state">Transfer to another environmental regulator</a>
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+    </div>
+  </div>
+{% endif %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div>
+      <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Applications</h2>
+      <div>
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-4">Approved person</h3>
+        {% if approved %}
+          {% set person = approved.person %}
+          <form method="post" action="{{ csBase }}/enrolment-requests" novalidate>
+            <input type="hidden" name="lcs-person-id" value="{{ approved.id }}">
+            <div class="govuk-summary-card">
+              <div class="govuk-summary-card__title-wrapper">
+                <h2 class="govuk-summary-card__title">{{ person.name }}</h2>
+                <ul class="govuk-summary-card__actions">
+                  <li class="govuk-summary-card__action">
+                    {% if person.status == "Accepted" %}<strong class="govuk-tag govuk-tag--green">Accepted</strong>{% endif %}
+                  </li>
+                </ul>
+              </div>
+              <div class="govuk-summary-card__content">
+                <dl class="govuk-summary-list">
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Company role</dt>
+                    <dd class="govuk-summary-list__value">{{ person.role }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Telephone</dt>
+                    <dd class="govuk-summary-list__value">{{ person.telephone }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Email</dt>
+                    <dd class="govuk-summary-list__value">{{ person.email }}</dd>
+                  </div>
+                </dl>
+                {% if not approvedAccepted %}
+                  <div class="govuk-inset-text">If you reject the approved person, the organisation will not be able to submit data.<br />It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.<br />Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.</div>
+                  <div class="govuk-button-group govuk-!-margin-top-2">
+                    <button class="govuk-button" data-module="govuk-button" name="lcs-journey" value="accept">Accept</button>
+                    <button class="govuk-button govuk-button--warning" data-module="govuk-button" name="lcs-journey" value="reject">Reject</button>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </form>
+        {% endif %}
+      </div>
+      {% if delegated.length %}
+        <div>
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-4">Delegated person</h3>
+          {% for row in delegated %}
+            {% set person = row.person %}
+            <form method="post" action="{{ csBase }}/enrolment-requests" novalidate>
+              <input type="hidden" name="lcs-person-id" value="{{ row.id }}">
+              <div class="govuk-summary-card">
+                <div class="govuk-summary-card__title-wrapper">
+                  <h2 class="govuk-summary-card__title">{{ person.name }}</h2>
+                  <ul class="govuk-summary-card__actions">
+                    <li class="govuk-summary-card__action">
+                      {% if person.status == "Accepted" %}<strong class="govuk-tag govuk-tag--green">Accepted</strong>{% endif %}
+                    </li>
+                  </ul>
+                </div>
+                <div class="govuk-summary-card__content">
+                  <dl class="govuk-summary-list">
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Telephone</dt>
+                      <dd class="govuk-summary-list__value">{{ person.telephone }}</dd>
+                    </div>
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Email</dt>
+                      <dd class="govuk-summary-list__value">{{ person.email }}</dd>
+                    </div>
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Employee of organisation</dt>
+                      <dd class="govuk-summary-list__value">{{ "Yes" if person.employeeOfOrganisation == "Yes" else "No" }}</dd>
+                    </div>
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Job title</dt>
+                      <dd class="govuk-summary-list__value">{{ person.role }}</dd>
+                    </div>
+                  </dl>
+                  {% if not approvedAccepted %}
+                    <div class="govuk-inset-text">You must accept or reject the approved person first.</div>
+                  {% elif person.status != "Accepted" %}
+                    <div class="govuk-button-group govuk-!-margin-top-2">
+                      <button class="govuk-button" data-module="govuk-button" name="lcs-journey" value="accept">Accept</button>
+                      <button class="govuk-button govuk-button--warning" data-module="govuk-button" name="lcs-journey" value="reject">Reject</button>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </form>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <a href="{{ csBase }}/applications" class="govuk-link govuk-link--no-visited-state">Go back to all applications</a>
+  </div>
+</div>
+{% endblock %}

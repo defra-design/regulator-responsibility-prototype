@@ -1,0 +1,27 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B4: Views/RemoveApprovedUser/Confirm.cshtml. Both sentences in
+   one warning block, as live. Continue is a GET to the next question.
+   Route: routes/v4/current-service.js. #}
+{% set title = "You have selected " + name + " to be removed from " + organisation.orgName + " account" %}
+{% set backHref = csBase + "/organisation" %}
+
+{% block content %}
+<form action="{{ csBase }}/nomination-decision" method="get">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 id="pageTitle" class="govuk-heading-l govuk-!-margin-bottom-8">You have selected {{ name }} to be removed from {{ organisation.orgName }} account</h1>
+      <div id="warningText" class="govuk-warning-text">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <span class="govuk-warning-text__text govuk-!-font-weight-regular">
+          <span class="govuk-visually-hidden">Warning</span>
+          The organisation will not be able to submit packaging data until it has a new approved person.
+          <br>
+          <br>
+          Any delegated persons linked to the organisation will receive an email telling them they are basic users and unable to submit data.
+        </span>
+      </div>
+      <button id="continueButton" class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

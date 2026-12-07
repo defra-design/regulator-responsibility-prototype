@@ -1,0 +1,53 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B2: Views/SearchManageApprovers/RegulatorSearchResult.cshtml,
+   Partials/_OrganisationSearchResultList.cshtml and
+   Partials/_NoOrganisationSearchResults.cshtml. Route: routes/v4/current-service.js. #}
+{% set title = "Results" if results.length else "No results found" %}
+{% set backHref = csBase + "/search" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if results.length %}
+      <h1 id="tableTitle" class="govuk-heading-xl govuk-!-margin-bottom-8">Results</h1>
+      <table id="organisationTable" class="govuk-table responsive-table" aria-label="Organisation Application Listing">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header epr-width-thirty-percent">Organisation</th>
+            <th scope="col" class="govuk-table__header epr-width-thirty-percent">Organisation ID</th>
+            <th scope="col" class="govuk-table__header epr-width-ten-percent">Companies House number</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for org in results %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell vertical-middle-align">
+                <span class="responsive-table__heading" aria-hidden="true">Organisation</span>
+                <p class="govuk-body">
+                  <a class="govuk-link" href="{{ csBase }}/organisation?organisationId={{ org.orgId | urlencode }}">{{ org.orgName }}</a>
+                  <br>
+                  {{ org.displayType }}
+                </p>
+              </td>
+              <td class="govuk-table__cell vertical-middle-align">
+                <span class="responsive-table__heading" aria-hidden="true">Organisation ID</span>
+                <p class="govuk-body">{{ org.orgId }}</p>
+              </td>
+              <td class="govuk-table__cell vertical-middle-align">
+                <span class="responsive-table__heading" aria-hidden="true">Companies House number</span>
+                <p class="govuk-body">{{ org.companyNumber }}</p>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if pagination %}
+        {{ govukPagination({ previous: pagination.previous, next: pagination.next, items: pagination.items, landmarkLabel: "results" }) }}
+      {% endif %}
+    {% else %}
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-8">No results found</h1>
+      <p id="noOrganisationSearchResult" class="govuk-body">Check the organisation name or ID is correct and try again.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

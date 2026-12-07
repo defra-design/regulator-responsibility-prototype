@@ -1,0 +1,51 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B8 and B12: the five confirmation pages
+   (Views/RemoveApprovedUser/RemovedConfirmation.cshtml,
+   EmailSentToNominatedApprovedPerson.cshtml, AccountPermissionsHaveChanged.cshtml;
+   Views/InviteNewApprovedPerson/EmailSentToNominatedApprovedPerson.cshtml,
+   AccountPermissionHaveChanged.cshtml). No title and no back link, as live.
+   Route: routes/v4/current-service.js. #}
+{% set title = "" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">
+        {% if variant == "removed" %}Approved person removed
+        {% elif variant == "member" or variant == "someone-new" %}Email sent to nominated approved person
+        {% else %}Account permissions have changed{% endif %}
+      </h1>
+    </div>
+    <p id="pageTitle" class="govuk-body">
+      {% if variant == "removed" %}You have selected {{ name }} to be removed from {{ organisation }} account
+      {% elif variant == "member" %}We've sent an email to {{ nominee }} asking them to apply to be an approved person for {{ organisation }}.
+      {% elif variant == "removed-member" %}You have removed {{ name }} from {{ organisation }}. We've sent an email to {{ nominee }} asking them to apply to be an approved person.
+      {% elif variant == "someone-new" %}We've sent an email to {{ nominee }} asking them to apply to be an approved user by creating an account.
+      {% else %}You have removed {{ name }} from {{ organisation }}. We've sent and email to {{ nominee }} asking them to apply to be an approved person by creating an account.{% endif %}
+    </p>
+    {% if variant == "removed" %}
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <div class="govuk-inset-text">
+        <p class="govuk-body">The organisation has not nominated a new approved person. They cannot submit packaging data.</p>
+        <p class="govuk-body">You need to ask the organisation to contact the service desk to nominate a new approved person.</p>
+      </div>
+    {% else %}
+      <h2 class="govuk-heading-m">What you need to do next</h2>
+      <div class="govuk-inset-text">
+        <p class="govuk-body">
+          {% if variant == "member" %}Once {{ nominee }} has made the application to change their account permissions to submit data, you will need to accept or reject the request.
+          {% elif variant == "removed-member" %}Once {{ nominee }} has made an application to change their account permissions to submit data, you will need to accept or reject the request.
+          {% else %}Once {{ nominee }} has created an account, you need to accept or reject it.{% endif %}
+        </p>
+        <p class="govuk-body">If {{ nominee }} does not apply to be an approved user, you will need to contact them.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div id="goToHomeLink" class="govuk-grid-column-full">
+    <a href="{{ homeUrl }}" class="govuk-body govuk-link govuk-link--no-visited-state">Go to home</a>
+  </div>
+</div>
+{% endblock %}

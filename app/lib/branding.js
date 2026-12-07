@@ -44,6 +44,9 @@ const BRANDED_PATHS = [
   ['/v3', 'defra-internal'],
   // v4, the CDP migration, carries the same chrome as v3.
   ['/v4', 'defra-internal'],
+  // ...except the current service's approved people pages, which copy live's
+  // own GOV.UK chrome and font for the first CDP release (briefs/2026-12-07-approved-people-three-pages.md).
+  ['/v4/current-service', null],
   // Scratch pages built from Figma before they have a home in a version.
   ['/test', 'defra-internal'],
 

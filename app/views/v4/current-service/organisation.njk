@@ -1,0 +1,171 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B3: Views/SearchManageApprovers/RegulatorCompanyDetail.cshtml
+   and Partials/ManageApprovedUser/*. Tabs built by hand, every panel rendered.
+   Tags are live's: title text on a yellow tag colour, wording in capitals.
+   Route: routes/v4/current-service.js. #}
+{% set title = "Organisation Details" %}
+{% set backHref = csBase + "/search-results" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-4">{{ org.orgName }}</h1>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Organisation ID</h3>
+      <p id="regulatorOrganisationId" class="govuk-body">{{ org.orgId }}</p>
+    </div>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Organisation type</h3>
+      <p id="regulatorOrganisationType" class="govuk-body">{{ org.displayType }}</p>
+    </div>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Registered address</h3>
+      {% for line in addressLines %}
+        <p class="govuk-body{% if not loop.last %} govuk-!-margin-bottom-0{% endif %}">{{ line }}</p>
+      {% endfor %}
+    </div>
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Companies House number</h3>
+      {% if org.companyNumber %}
+        <p id="regulatorCompanyHouseNumber" class="govuk-body govuk-!-margin-bottom-0">{{ org.companyNumber }}</p>
+        <a href="https://find-and-update.company-information.service.gov.uk/company/{{ org.companyNumber }}" target="_default" id="companyHouseLink" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>
+      {% else %}
+        <p id="noRegulatorCompanyHouseNumber" class="govuk-body">Not listed</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="govuk-tabs" data-module="govuk-tabs">
+  <h2 id="regulatorContents" class="govuk-tabs__title">Contents</h2>
+  <ul class="govuk-tabs__list">
+    <li class="govuk-tabs__list-item govuk-tabs__list-item--selected">
+      <a id="approvedPersonTab" class="govuk-tabs__tab" href="#approved-person">Approved person</a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a id="delegatedPersonTab" class="govuk-tabs__tab" href="#delegated-persons">Delegated persons</a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a id="adminUsersTab" class="govuk-tabs__tab" href="#admin-users">Admin users</a>
+    </li>
+    <li class="govuk-tabs__list-item">
+      <a id="basicUsersTab" class="govuk-tabs__tab" href="#basic-users">Basic users</a>
+    </li>
+  </ul>
+
+  <div class="govuk-tabs__panel" id="approved-person">
+    {% if approved.length %}
+      {% for user in approved %}
+        <div class="govuk-summary-card">
+          <div class="govuk-summary-card__title-wrapper">
+            <h2 class="govuk-summary-card__title">
+              <span class="govuk-summary-card__title"> {{ user.name }} </span>
+              {% if user.nominated %}<span class="govuk-summary-card__title govuk-tag--yellow">APPLICATION PENDING</span>{% endif %}
+              {% if user.pending %}<span class="govuk-summary-card__title govuk-tag--yellow">APPLICATION AWAITING APPROVAL</span>{% endif %}
+            </h2>
+            <ul class="govuk-summary-card__actions">
+              <li class="govuk-summary-card__action">
+                <p class="govuk-body">
+                  <a href="{{ csBase }}/confirm-remove?personId={{ user.id | urlencode }}" class="govuk-link govuk-link--no-visited-state">Remove</a>
+                </p>
+              </li>
+            </ul>
+          </div>
+          <div class="govuk-summary-card__content">
+            <dl class="govuk-summary-list">
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Company role</dt>
+                <dd class="govuk-summary-list__value">{{ user.role }}</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Telephone</dt>
+                <dd class="govuk-summary-list__value">{{ user.telephone }}</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Email</dt>
+                <dd class="govuk-summary-list__value">{{ user.email }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="govuk-warning-text">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <strong class="govuk-warning-text__text">
+          <span class="govuk-visually-hidden">Warning</span>
+          There is currently no approved person for this organisation
+        </strong>
+      </div>
+      <form class="govuk-!-display-inline-block" action="{{ csBase }}/approved-person-list" method="get">
+        <input type="hidden" name="start" value="nominate">
+        <button id="nominateNewApprovedPersonButton" class="govuk-button" data-module="govuk-button">Nominate new approved person</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="delegated-persons">
+    {% if delegated.length %}
+      {% for user in delegated %}
+        <div class="govuk-summary-card">
+          <div class="govuk-summary-card__title-wrapper">
+            <h2 class="govuk-summary-card__title">
+              <span class="govuk-summary-card__title"> {{ user.name }} </span>
+              {% if user.pending %}<span class="govuk-summary-card__title govuk-tag--yellow">APPLICATION AWAITING APPROVAL</span>{% endif %}
+            </h2>
+          </div>
+          <div class="govuk-summary-card__content">
+            <dl class="govuk-summary-list">
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Telephone</dt>
+                <dd class="govuk-summary-list__value">{{ user.telephone }}</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Email</dt>
+                <dd class="govuk-summary-list__value">{{ user.email }}</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Employee of organisation</dt>
+                <dd class="govuk-summary-list__value">{{ "Yes" if user.employeeOfOrganisation == "Yes" else "No" }}</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Job title</dt>
+                <dd class="govuk-summary-list__value">{{ user.role }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p id="noDelegatedPersons" class="govuk-body govuk-!-margin-5">There are no delegated persons for this organisation</p>
+    {% endif %}
+  </div>
+
+  {% for tab in [
+    { id: "admin-users", people: admin, empty: "There are no admin users for this organisation" },
+    { id: "basic-users", people: basic, empty: "There are no basic users for this organisation" }
+  ] %}
+    <div class="govuk-tabs__panel govuk-tabs__panel--hidden" id="{{ tab.id }}">
+      {% if tab.people.length %}
+        {% for user in tab.people %}
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">{{ user.name }}</h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <dl class="govuk-summary-list">
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">Email</dt>
+                  <dd class="govuk-summary-list__value">{{ user.email }}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="govuk-body govuk-!-margin-5">{{ tab.empty }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

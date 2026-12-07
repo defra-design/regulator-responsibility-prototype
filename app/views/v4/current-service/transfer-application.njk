@@ -1,0 +1,56 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 2, live A4: Views/Applications/TransferApplication.cshtml. Every
+   regulator but the organisation's own; each reveals its own reason box.
+   Route: routes/v4/current-service.js. #}
+{% set title = "Transfer " + organisation.orgName + "?" %}
+{% set backHref = csBase + "/enrolment-requests" %}
+
+{% block content %}
+{% set items = [] %}
+{% for regulator in regulators %}
+  {% set field = "lcs-transfer-notes-" + regulator.value %}
+  {% set reveal %}
+    {{ govukCharacterCount({
+      name: field,
+      id: field,
+      maxlength: 200,
+      rows: 5,
+      value: notes[regulator.value],
+      label: { text: "Tell us why you’re transferring this application" },
+      errorMessage: errors[field] if errors else undefined
+    }) }}
+  {% endset %}
+  {% set _ = items.push({
+    value: regulator.value,
+    text: regulator.label,
+    checked: chosen == regulator.value,
+    conditional: { html: reveal }
+  }) %}
+{% endfor %}
+
+<form method="post" action="{{ csBase }}/transfer-application" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      {{ govukRadios({
+        name: "lcs-agency",
+        idPrefix: "lcs-agency",
+        fieldset: { legend: { text: "Transfer " + organisation.orgName + "?", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+        hint: { text: "You can transfer this application to another agency if you need to." },
+        errorMessage: errors["lcs-agency"] if errors else undefined,
+        items: items
+      }) }}
+    </div>
+  </div>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div class="govuk-button-group">
+        <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
+        <a href="{{ csBase }}/enrolment-requests" class="govuk-link govuk-link--no-visited-state">Cancel</a>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B7a: Views/RemoveApprovedUser/NominateApprovedUserConfirmation.cshtml,
+   for an existing member or "No". Confirm sends it by POST.
+   Route: routes/v4/current-service.js. #}
+{% set title = "Check your answers before confirming nominated approved person" %}
+{% set backHref = csBase + ("/approved-person-list" if nominee else "/nomination-decision") %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/nominate-confirmation" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 id="pageTitle" class="govuk-fieldset__heading">Check your answers before confirming nominated approved person</h1>
+          </legend>
+          <dl class="govuk-summary-list">
+            {% if nominated %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Has a new approved person been nominated?</dt>
+                <dd class="govuk-summary-list__value">{{ "Yes" if nominated == "yes" else "No" }}</dd>
+                <dd class="govuk-summary-list__actions">
+                  <a class="govuk-link" href="{{ csBase }}/nomination-decision">Change</a>
+                </dd>
+              </div>
+            {% endif %}
+            {% if nominee %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Name</dt>
+                <dd class="govuk-summary-list__value">{{ nominee.name }} <br>{{ nominee.email }}</dd>
+                <dd class="govuk-summary-list__actions">
+                  <a class="govuk-link" href="{{ csBase }}/approved-person-list">Change</a>
+                </dd>
+              </div>
+            {% endif %}
+          </dl>
+        </fieldset>
+      </div>
+      <button id="confirmButton" class="govuk-button" data-module="govuk-button" type="submit">Confirm</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

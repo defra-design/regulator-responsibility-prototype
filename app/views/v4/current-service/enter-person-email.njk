@@ -1,0 +1,27 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B10: Views/InviteNewApprovedPerson/EnterPersonEmail.cshtml.
+   The input has no label and is described by the hint, as live (spec Q24).
+   Route: routes/v4/current-service.js. #}
+{% set title = "What is their email address?" %}
+{% set backHref = csBase + "/enter-person-name" %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/enter-person-email" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-2">What is their email address?</h1>
+      <div class="govuk-hint" id="email-hint">An email will be sent to them telling them how to apply to be a nominated person. You will need to accept or reject their application.</div>
+      <div class="govuk-form-group{% if errors %} govuk-form-group--error{% endif %}">
+        {% if errors %}
+          <p id="lcs-email-error" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ errors["lcs-email"].text }}</p>
+        {% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds{% if errors %} govuk-input--error{% endif %}" type="text" id="lcs-email" name="lcs-email" value="{{ email }}" spellcheck="false" autocomplete="email" aria-labelledby="email-hint" aria-describedby="email-hint{% if errors %} lcs-email-error{% endif %}">
+      </div>
+      <button id="continueButton" class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

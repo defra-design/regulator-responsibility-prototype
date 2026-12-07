@@ -1,0 +1,27 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B1: Views/SearchManageApprovers/RegulatorSearchPage.cshtml.
+   The input has no label and is described by the hint, as live (spec Q24).
+   Route: routes/v4/current-service.js. #}
+{% set title = "What is the name or ID of the organisation you want to manage?" %}
+{% set backHref = homeUrl %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/search" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-2">What is the name or ID of the organisation you want to manage?</h1>
+      <div class="govuk-hint" id="search-hint">For example, Acme Org Ltd or 123 456</div>
+      <div class="govuk-form-group{% if errors %} govuk-form-group--error{% endif %}">
+        {% if errors %}
+          <p id="lcs-search-term-error" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> {{ errors["lcs-search-term"].text }}</p>
+        {% endif %}
+        <input class="govuk-input govuk-!-width-two-thirds{% if errors %} govuk-input--error{% endif %}" type="text" id="lcs-search-term" name="lcs-search-term" value="{{ searchTerm }}" spellcheck="false" aria-labelledby="search-hint" aria-describedby="search-hint{% if errors %} lcs-search-term-error{% endif %}">
+      </div>
+      <button id="continueButton" class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

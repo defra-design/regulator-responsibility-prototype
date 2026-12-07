@@ -1,0 +1,28 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B5: Views/RemoveApprovedUser/NominationDecision.cshtml.
+   Route: routes/v4/current-service.js. #}
+{% set title = "Has the organisation nominated a new approved person?" %}
+{% set backHref = csBase + "/confirm-remove?personId=" + (removeId | urlencode) %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/nomination-decision" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      {{ govukRadios({
+        name: "lcs-nominated",
+        idPrefix: "lcs-nominated",
+        fieldset: { legend: { text: "Has the organisation nominated a new approved person?", classes: "govuk-fieldset__legend--l", isPageHeading: true } },
+        errorMessage: errors["lcs-nominated"] if errors else undefined,
+        items: [
+          { value: "yes", text: "Yes", checked: nominated == "yes" },
+          { value: "no", text: "No", checked: nominated == "no" }
+        ]
+      }) }}
+      <button id="continueButton" class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

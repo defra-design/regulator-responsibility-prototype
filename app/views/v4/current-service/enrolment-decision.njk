@@ -1,0 +1,32 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 2, live A3: Views/Applications/EnrolmentDecision.cshtml. The label is
+   the H1; the hint names the organisation's approved person (spec A3).
+   Route: routes/v4/current-service.js. #}
+{% set title = "Enrolment Rejection" %}
+{% set backHref = csBase + "/enrolment-requests" %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/enrolment-decision" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      {{ govukCharacterCount({
+        name: "lcs-comments",
+        id: "lcs-comments",
+        maxlength: 200,
+        rows: 5,
+        value: comments,
+        label: { text: "Why are you rejecting " + rejectedName + "?", classes: "govuk-label--l", isPageHeading: true },
+        hint: { text: "We use this information in an email to " + emailName },
+        errorMessage: errors["lcs-comments"] if errors else undefined
+      }) }}
+      <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
+      <p class="govuk-body">
+        <a href="{{ csBase }}/enrolment-requests" class="govuk-link govuk-link--no-visited-state">Cancel</a>
+      </p>
+    </div>
+  </div>
+</form>
+{% endblock %}

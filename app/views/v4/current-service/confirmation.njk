@@ -1,0 +1,48 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B11: Views/InviteNewApprovedPerson/Confirmation.cshtml, for
+   someone new. Sent by POST, not live's GET (question 10).
+   Route: routes/v4/current-service.js. #}
+{% set title = "Check the details of the nominated approved person before confirming" %}
+{% set backHref = csBase + "/enter-person-email" %}
+
+{% block content %}
+<form method="post" action="{{ csBase }}/confirmation" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 id="pageTitle" class="govuk-fieldset__heading">Check the details of the nominated approved person before confirming</h1>
+          </legend>
+          <dl class="govuk-summary-list">
+            {% if nominated %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Has a new approved person been nominated?</dt>
+                <dd class="govuk-summary-list__value">{{ "Yes" if nominated == "yes" else "No" }}</dd>
+                <dd class="govuk-summary-list__actions">
+                  <a class="govuk-link" href="{{ csBase }}/nomination-decision">Change</a>
+                </dd>
+              </div>
+            {% endif %}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Name</dt>
+              <dd class="govuk-summary-list__value">{{ person.name }}</dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="{{ csBase }}/enter-person-name">Change</a>
+              </dd>
+            </div>
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Email address</dt>
+              <dd class="govuk-summary-list__value">{{ person.email }}</dd>
+              <dd class="govuk-summary-list__actions">
+                <a class="govuk-link" href="{{ csBase }}/enter-person-email">Change</a>
+              </dd>
+            </div>
+          </dl>
+        </fieldset>
+      </div>
+      <button id="continueButton" class="govuk-button" data-module="govuk-button" type="submit">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

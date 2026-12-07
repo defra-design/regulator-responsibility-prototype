@@ -1,0 +1,31 @@
+{% extends "layouts/v4-current-service.njk" %}
+{# Page 3, live B6: Views/RemoveApprovedUser/ApprovedPersonListPage.cshtml.
+   Everyone on the account but the person being removed, then Someone new.
+   Route: routes/v4/current-service.js. #}
+{% set title = "Who has been nominated to apply as the new approved person?" %}
+
+{% block content %}
+{% set items = [] %}
+{% for member in members %}
+  {% set _ = items.push({ value: member.id, text: member.name, hint: { text: member.email }, checked: chosen == member.id }) %}
+{% endfor %}
+{% set _ = items.push({ value: "someone-new", text: "Someone new", checked: chosen == "someone-new" }) %}
+<form method="post" action="{{ csBase }}/approved-person-list" novalidate>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      {% if errorList %}
+        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {% endif %}
+      {{ govukRadios({
+        name: "lcs-nominee",
+        idPrefix: "lcs-nominee",
+        fieldset: { legend: { text: "Who has been nominated to apply as the new approved person?", classes: "govuk-fieldset__legend--xl", isPageHeading: true } },
+        hint: { text: "Select an existing member of this account, or someone new." },
+        errorMessage: errors["lcs-nominee"] if errors else undefined,
+        items: items
+      }) }}
+      <button class="govuk-button" data-module="govuk-button">Continue</button>
+    </div>
+  </div>
+</form>
+{% endblock %}

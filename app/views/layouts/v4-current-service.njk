@@ -1,0 +1,65 @@
+{% extends "layouts/main.html" %}
+{# The current service's chrome, for pages 2 and 3 of the first CDP release
+   (briefs/2026-12-07-approved-people-three-pages.md, C5): live's black
+   GOV.UK header, phase banner, language links, back link, browser title and
+   footer, copied from epr-regulator-service Views/Shared/_Layout.cshtml. Not
+   layouts/v4.njk: its `v4` class restyles tags, tables and checkboxes. These
+   pages are unbranded (lib/branding.js), so the font is GDS Transport.
+
+   A page sets:
+     title     the browser title's first part (live ViewData["Title"])
+     backHref  the back link, if the page has one
+     backText  its text, if not "Back" #}
+{% set bodyClasses = "app-live-service" %}
+
+{% block pageTitle %}{{ title }} - pEPR: Regulators’ Service - GOV.UK{% endblock %}
+
+{% block header %}
+  {% include version ~ "/current-service/includes/live-header.njk" %}
+{% endblock %}
+
+{% block container %}
+{% block main %}
+  <div class="govuk-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+        <div class="govuk-phase-banner">
+          <p class="govuk-phase-banner__content">
+            <strong class="govuk-tag govuk-phase-banner__content__tag">
+              beta
+            </strong>
+            <span class="govuk-phase-banner__text">
+              This is a new service – your <a class="govuk-link" rel="noreferrer noopener" target="_blank" href="#">feedback</a> will help us to improve it.
+            </span>
+          </p>
+        </div>
+        <ul class="language-toggle">
+          <li class="language-toggle__option">English</li>
+          <li class="language-toggle__option"><a href="#" class="govuk-link govuk-link--no-visited-state">Cymraeg</a></li>
+        </ul>
+        {% if backHref %}
+          <a href="{{ backHref }}" class="govuk-back-link">{{ backText or "Back" }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}
+{% endblock %}
+
+{% block footer %}
+  {# The prototype's own button, as on every v4 page. #}
+  <div class="govuk-width-container govuk-!-margin-bottom-6">
+    <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>
+  </div>
+  {% include version ~ "/current-service/includes/live-footer.njk" %}
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% include "includes/page-context-card.njk" %}
+{% endblock %}
