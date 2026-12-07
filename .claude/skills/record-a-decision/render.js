@@ -5,7 +5,13 @@
 //   out defaults to the .md path with .html; "-" prints the HTML instead.
 const fs = require('fs')
 const path = require('path')
-const { marked } = require('marked')
+// marked is loaded from the project the skill runs in: a plugin lives outside it.
+function loadMarked () {
+  try { return require('module').createRequire(path.join(process.cwd(), 'package.json'))('marked').marked } catch (e) {
+    console.error('Cannot find the marked package. Run this from the prototype folder, after: npm install --save-dev marked@15')
+    process.exit(1)
+  }
+}
 
 const STYLE = 'body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;line-height:1.5;color:#0b0c0c}h2{margin-top:48px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #b1b4b6;padding:10px;text-align:left;vertical-align:top}thead{background:#f3f2f1}blockquote{margin:20px 0;padding:0 20px;border-left:5px solid #b1b4b6}'
 
@@ -23,7 +29,7 @@ function problems (md) {
 function render (md) {
   const title = (md.match(/^# (.+)$/m) || [, 'Decision record'])[1]
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${STYLE}</style></head><body>${marked.parse(md)}</body></html>\n`
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'"><title>${esc(title)}</title><style>${STYLE}</style></head><body>${loadMarked().parse(md)}</body></html>\n`
 }
 
 module.exports = { render, problems }
@@ -37,6 +43,7 @@ if (require.main === module) {
   if (output === '-') process.stdout.write(html)
   else {
     const out = output || input.replace(/\.md$/, '.html')
+    if (path.resolve(out) === path.resolve(input)) { console.error('Output would overwrite the input: name the .html file'); process.exit(1) }
     fs.writeFileSync(out, html)
     console.error('Wrote ' + path.resolve(out))
   }

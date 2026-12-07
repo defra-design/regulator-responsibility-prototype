@@ -61,6 +61,13 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'record-a-decision',
+    // team-example.md stays here: it is this prototype's own record
+    skills: [
+      { name: 'record-a-decision', files: ['render.js', 'template.md', 'example.md'], dirs: ['test'] }
+    ]
+  },
+  {
     plugin: 'change-copy-everywhere',
     skills: [
       { name: 'change-copy-everywhere', files: ['find-copy.js'], dirs: ['test'] }
