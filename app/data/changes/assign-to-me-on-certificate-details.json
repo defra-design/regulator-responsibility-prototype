@@ -7,42 +7,9 @@
     "visual"
   ],
   "date": "2026-12-08",
-  "why": "Only the person a case is assigned to can accept or cancel it. To take an unassigned case, the admin user had to go back to the list. Then they had to find the case again and open it.\n\n**What changed**\n\n- The Assigned to row has an Assign to me link when nobody holds the case.\n- Assign to me assigns the case to the admin user and shows a Case assigned banner. The Accept and Cancel buttons become active.\n- The row has an Unassign link when someone holds the case. Unassign puts the case back to Unassigned.\n- Screen readers hear the organisation name and certificate or statement in each link.\n- The basic user does not see the row or the links.",
+  "why": "Only the person a case is assigned to can accept or cancel it. To take an unassigned case, the admin user had to go back to the list. Then they had to find the case again and open it.\n\n**What changed**\n\n- The Assigned to row has an Assign to me link when nobody holds the case.\n- Assign to me assigns the case to the admin user. A success banner says, for example, \"Offset Print & Packaging Ltd submission is assigned to you\". The Accept and Cancel buttons become active.\n- The row has an Unassign link when someone holds the case. Unassign puts the case back to Unassigned, and a success banner says the submission is unassigned.\n- Screen readers hear the organisation name and certificate or statement in each link.\n- The basic user does not see the row or the links.",
   "milestones": [
     "cdp-migration-option-2-1"
-  ],
-  "processDiagrams": [
-    {
-      "title": "Userflow: assign an unassigned case to yourself",
-      "description": "The admin user opens an unassigned certificate, assigns it to themselves, then can accept or cancel it.",
-      "screens": [
-        {
-          "label": "1. The admin user opens an unassigned case. The Assigned to row has an Assign to me link.",
-          "image": "changes/assign-to-me-on-certificate-details/after--step-1-unassigned-row.png",
-          "alt": "The Assigned to row says Unassigned, with an Assign to me link on the right."
-        },
-        {
-          "label": "2. At the bottom of the page there are no Accept or Cancel buttons yet.",
-          "image": "changes/assign-to-me-on-certificate-details/after--step-2-no-buttons.png",
-          "alt": "Inset text: This certificate is unassigned. Assign it to yourself from the Unassigned tab to action it."
-        },
-        {
-          "label": "3. They select Assign to me. The page shows a Case assigned banner.",
-          "image": "changes/assign-to-me-on-certificate-details/after--step-3-banner.png",
-          "alt": "A green banner: Case assigned. This case is now assigned to you."
-        },
-        {
-          "label": "4. The Assigned to row shows their name, with an Unassign link.",
-          "image": "changes/assign-to-me-on-certificate-details/after--step-4-assigned-row.png",
-          "alt": "The Assigned to row says Rachel Adams, with an Unassign link on the right."
-        },
-        {
-          "label": "5. The Accept and Cancel buttons are now active.",
-          "image": "changes/assign-to-me-on-certificate-details/after--step-5-buttons.png",
-          "alt": "Two buttons: Accept certificate and Cancel certificate."
-        }
-      ]
-    }
   ],
   "pages": [
     {

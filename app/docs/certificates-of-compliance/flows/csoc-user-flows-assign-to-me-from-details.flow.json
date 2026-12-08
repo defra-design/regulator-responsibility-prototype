@@ -1,0 +1,47 @@
+{
+  "title": "CSoC user flows: assign to me and unassign from the details page",
+  "description": "The admin user opens an unassigned certificate, assigns it to themselves, can then accept or cancel it, and unassigns it.",
+  "topic": "certificates-of-compliance",
+  "slug": "csoc-user-flows-assign-to-me-from-details",
+  "date": "2026-12-08",
+  "changes": [
+    "assign-to-me-on-certificate-details"
+  ],
+  "scenarios": [
+    {
+      "name": "Admin user assigns a case to themselves, then unassigns it",
+      "steps": [
+        {
+          "id": "unassigned",
+          "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101030",
+          "label": "Unassigned case",
+          "note": "No Accept or Cancel buttons",
+          "next": [
+            {
+              "click": "a[href*=\"assign-case-to-me\"]",
+              "label": "Assign to me"
+            }
+          ]
+        },
+        {
+          "id": "assigned",
+          "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101030",
+          "label": "Case assigned to you",
+          "note": "Accept and Cancel buttons are active",
+          "next": [
+            {
+              "click": "a[href*=\"unassign-case\"]",
+              "label": "Unassign"
+            }
+          ]
+        },
+        {
+          "id": "unassigned-again",
+          "url": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101030",
+          "label": "Case unassigned",
+          "note": "No Accept or Cancel buttons"
+        }
+      ]
+    }
+  ]
+}
