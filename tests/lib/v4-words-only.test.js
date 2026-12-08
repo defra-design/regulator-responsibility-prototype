@@ -101,6 +101,8 @@ function visibleText (src) {
 
 // String values in {{ }} and {% %}: macro params, {% set %}, output, joins.
 // Not: values compared with ==, keys looked up (words["a-b"]), include paths.
+// A {% set x %}…{% endset %} block keeps its body outside the node's fields.
+const fieldsOf = node => node.typename === 'Set' && node.body ? node.fields.concat('body') : (node.fields || [])
 const SKIP_PARENTS = new Set(['Compare', 'CompareOperand', 'LookupVal', 'In', 'Include', 'Import', 'FromImport', 'Extends', 'Is'])
 function literals (ast) {
   const out = []
@@ -124,7 +126,7 @@ function literals (ast) {
     }
     // a NodeList's children belong to its parent's field
     const list = node.typename === 'NodeList'
-    for (const f of node.fields || []) {
+    for (const f of fieldsOf(node)) {
       const c = node[f]
       if (Array.isArray(c)) c.forEach(x => visit(x, list ? parent : node, list ? field : f, key))
       else if (c && typeof c === 'object') visit(c, node, f, key)
@@ -227,7 +229,8 @@ describe('what counts as words', () => {
     ['{{ govukButton({ text: "Save" }) }}', ['text: "Save"']],
     ['{{ x | default("No data") }}', ['"No data"']],
     ['{% set noun = "submission" %}', ['"submission"']],
-    ['{{ "Error: " if err }}{{ title }}', ['"Error: "']]
+    ['{{ "Error: " if err }}{{ title }}', ['"Error: "']],
+    ['{% set hint %}{{ govukHint({ text: "Hidden words" }) }}{% endset %}', ['text: "Hidden words"']]
   ])('flags %s', (src, hits) => expect(templateWords(src)).toEqual(hits))
 
   test.each([
@@ -275,7 +278,7 @@ function gapProblems (src) {
     if (node.typename === 'Set' && node.targets.length === 1 && node.value) sets[node.targets[0].value] = node.value
     const isFill = n => n && n.typename === 'Filter' && n.name.value === 'fill'
     if (isFill(node) && !(isFill(parent) && parent.args.children[0] === node)) fills.push(node)
-    for (const f of node.fields || []) {
+    for (const f of fieldsOf(node)) {
       const c = node[f]
       if (Array.isArray(c)) c.forEach(x => visit(x, node.typename === 'NodeList' ? parent : node))
       else if (c && typeof c === 'object') visit(c, node)
