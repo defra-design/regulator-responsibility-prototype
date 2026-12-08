@@ -7,56 +7,106 @@
   Words on this page
 {% endblock %}
 
-{% macro wordsTable(file) %}
-  {{ govukTable({
-    caption: file.section or file.file,
-    captionClasses: "govuk-table__caption--m",
-    firstCellIsHeader: true,
-    head: [{ text: "Name" }, { text: "Words" }],
-    rows: file.rows
-  }) }}
-  <p class="govuk-body-s govuk-!-margin-bottom-9">{{ file.file }}</p>
+{# One table of words. Above it: the words file's path, the pages it is
+   used on (shared words only, in an inset so it reads apart from the
+   words) and, for any file other than the one the top button opens, its
+   own button. The section heading names the table, so the caption is
+   visually hidden. #}
+{# One label for every button that opens a words file #}
+{% set openLabel = "Open in Code editor" %}
+
+{% macro wordsSection(file, mainFile, showUsedOn, last, openLabel) %}
+  <section id="{{ file.id }}">
+    <span class="govuk-caption-m">{{ file.file }}</span>
+    <h3 class="govuk-heading-m">{{ file.section or file.file }}</h3>
+    {% if showUsedOn %}
+      <div class="govuk-inset-text govuk-!-margin-top-0">
+        <h4 class="govuk-heading-s govuk-!-margin-bottom-2">Used on pages</h4>
+        <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+          {% for page in file.usedOn %}
+            <li>{{ page }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if file.file != mainFile %}
+      {{ govukButton({ text: openLabel, href: file.editUrl, classes: "govuk-button--secondary" }) }}
+    {% endif %}
+    {{ govukTable({
+      caption: file.section or file.file,
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [{ text: "Name", classes: "govuk-!-width-one-third" }, { text: "Words" }],
+      rows: file.rows
+    }) }}
+  </section>
+  {% if not last %}
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+  {% endif %}
 {% endmacro %}
 
 {% block content %}
   <div class="govuk-grid-row">
-    <div class="govuk-grid-column-full">
+    <div class="govuk-grid-column-two-thirds">
       <span class="govuk-caption-l">{{ pagePath }}</span>
-      <h1 class="govuk-heading-l">Words on this page</h1>
+      <h1 class="govuk-heading-l" id="words-heading">Words on this page</h1>
 
       <p class="govuk-body">Change the words on this page. Data, such as organisation names, references and dates, is not shown as editable. It comes from the prototype's example data.</p>
       <p class="govuk-body">Text in curly brackets, such as {orgName}, marks where data goes. Do not change it.</p>
       <p class="govuk-body"><a class="govuk-link" href="{{ pageUrl }}" target="_blank" rel="noopener noreferrer">View {{ pageName }}</a></p>
 
       {% if editUrl %}
-        {{ govukButton({ text: "Open in Code editor", href: editUrl }) }}
+        {{ govukButton({ text: openLabel, href: editUrl }) }}
       {% endif %}
 
       {% if not hasWords %}
         <p class="govuk-body">This page does not have a words file yet.</p>
-      {% else %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Words used only on this page</h2>
-        <p class="govuk-hint">Changing these words changes this page only.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if hasWords %}
+    {# Side navigation, as on change records: sticky on desktop, one link
+       per table, in the order the tables appear. #}
+    <div class="govuk-grid-row change__layout govuk-!-margin-top-6">
+      <div class="govuk-grid-column-one-quarter">
+        <nav class="moj-side-navigation change__contents" aria-labelledby="words-heading">
+          {% if own.length %}
+            <p class="moj-side-navigation__title">Words used only on this page</p>
+            <ul class="moj-side-navigation__list">
+              {% for file in own %}
+                <li class="moj-side-navigation__item"><a href="#{{ file.id }}">{{ file.section or file.file }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if shared.length %}
+            <p class="moj-side-navigation__title">Shared words</p>
+            <ul class="moj-side-navigation__list">
+              {% for file in shared %}
+                <li class="moj-side-navigation__item"><a href="#{{ file.id }}">{{ file.section or file.file }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </nav>
+      </div>
+
+      <div class="govuk-grid-column-three-quarters">
+        <h2 class="govuk-heading-l">Words used only on this page</h2>
+        <p class="govuk-hint govuk-!-margin-bottom-6">Changing these words changes this page only.</p>
         {% for file in own %}
-          {{ wordsTable(file) }}
+          {{ wordsSection(file, mainFile, false, loop.last, openLabel) }}
         {% else %}
           <p class="govuk-body">This page has no words of its own.</p>
         {% endfor %}
 
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Shared words</h2>
-        <p class="govuk-hint">Changing these words changes every page that uses them.</p>
+        <h2 class="govuk-heading-l govuk-!-margin-top-9">Shared words</h2>
+        <p class="govuk-hint govuk-!-margin-bottom-6">Changing these words changes every page that uses them.</p>
         {% for file in shared %}
-          {{ wordsTable(file) }}
-          <h3 class="govuk-heading-s">Used on pages</h3>
-          <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-8">
-            {% for page in file.usedOn %}
-              <li>{{ page }}</li>
-            {% endfor %}
-          </ul>
+          {{ wordsSection(file, mainFile, true, loop.last, openLabel) }}
         {% else %}
           <p class="govuk-body">This page uses no shared words.</p>
         {% endfor %}
-      {% endif %}
+      </div>
     </div>
-  </div>
+  {% endif %}
 {% endblock %}

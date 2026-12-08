@@ -111,9 +111,17 @@ function model (target, view, html, used) {
     // A words file with no template beside it has an unknown reach: never "only this page"
     known: Boolean(usedOn[name]),
     usedOn: (usedOn[name] || [view]).map(p => '/' + p)
-  })), textOf(body ? body[0] : html)).flatMap(f => groups(pageContent.load(f.name)).map(g => ({ ...f, ...g })))
+  })), textOf(body ? body[0] : html)).flatMap(f => groups(pageContent.load(f.name)).map(g => ({
+    ...f,
+    ...g,
+    // The anchor the side navigation links to, one per table
+    id: (f.name + (g.key ? '-' + g.key : '')).replace(/[^a-z0-9]+/gi, '-'),
+    editUrl: editorUrl(path.join(VIEWS, f.file), 1)
+  })))
   const own = files.filter(f => f.known && f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
   return {
+    // The file the top button opens; a table from any other file gets its own link
+    mainFile: own.length ? own[0].file : null,
     pagePath: target.split('?')[0],
     pageUrl: target,
     pageName: h1 ? textOf(h1[1]) : target.split('?')[0],
