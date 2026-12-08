@@ -42,10 +42,10 @@
             }) }}
           {% endif %}
 
-          <h1 class="govuk-heading-l">Assign pending {{ _n }}s</h1>
+          <h1 class="govuk-heading-l">Assign {{ _n }}s</h1>
 
           <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="distribute-remaining-counter">
-            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} left to assign
+            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} to assign
           </p>
 
           {# A total that does not add up is an error on the whole group of
@@ -58,7 +58,7 @@
           {% endif %}
 
           {% set peopleSearchItems = "#distribute-people tbody tr" %}
-          {% set peopleSearchLabel = "Search by team member name" %}
+          {% set peopleSearchLabel = "Search by person's name" %}
           {% include "v4/includes/allocation/people-search.njk" %}
 
           <div class="moj-scrollable-pane" role="region" tabindex="0">
@@ -66,7 +66,7 @@
               <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set {{ _n }}s per team member</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th class="govuk-table__header" scope="col">Team member</th>
+                  <th class="govuk-table__header" scope="col">People</th>
                   <th class="govuk-table__header govuk-table__header--numeric" scope="col">Workload</th>
                   <th class="govuk-table__header govuk-table__header--numeric" scope="col">To assign</th>
                 </tr>
@@ -122,7 +122,7 @@
             var sum = 0;
             inputs.forEach(function(input) { sum += parseInt(input.value, 10) || 0; });
             var remaining = Math.max(0, total - sum);
-            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
+            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' to assign';
           }
           inputs.forEach(function(input) { input.addEventListener('input', update); });
           update();
