@@ -28,6 +28,4 @@ assignedToOthers:
   heading: Assigned to others
   buttonObject: submissions assigned to others
   empty: No submissions assigned to others.
-completedDescription: "These are completed submissions for the {year} relevant year."
-acceptedDescription: "These are accepted submissions for the {year} relevant year."
 ---

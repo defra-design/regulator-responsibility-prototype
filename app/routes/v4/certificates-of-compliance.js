@@ -1824,8 +1824,7 @@ function registerM3AllocationRoutes (router) {
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
-      base: BASE,
-      labels: { completedDescription: pageContent.fill(cancelledTabOn ? adminWords.acceptedDescription : adminWords.completedDescription, { year: COMPLIANCE_YEAR }) }
+      base: BASE
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
