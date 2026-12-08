@@ -1,0 +1,57 @@
+{#
+  The Accept and Cancel buttons at the bottom of the details page. Only the
+  person the case is assigned to sees them (holder.canDecide, user 2 Dec
+  2026); anyone else sees the holder message in their place. Cancel stays
+  after the deadline (team decision, 1 October 2026: csoc-states Q2, T7).
+  Words: the page's actions group.
+
+  Params
+    words           the page's words
+    who             the page's producer or complianceScheme gap words
+    cert            the certificate
+    isMonitoring    true before it is submitted (no buttons)
+    holder          who holds the case (allocation layer)
+    holderMessage   holder-message.njk, imported by the page with context
+                    (it reads the persona from the page)
+    journeyBase     the persona's root, for the accept and cancel pages
+    secondaryClass  optional class for Cancel (default secondary)
+#}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set words = params.words %}
+{% set who = params.who %}
+{% set cert = params.cert %}
+{% set isMonitoring = params.isMonitoring %}
+{% set holder = params.holder %}
+{% set journeyBase = params.journeyBase %}
+{% set secondaryClass = params.secondaryClass %}
+{% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
+{# Main by default; the allocation journeys set journeyBase to the persona root. #}
+{% set _base = journeyBase or "/v3/certificates-of-compliance/main" %}
+{# Only the person the certificate is assigned to can accept or cancel it
+   (holder.canDecide, user 2 Dec 2026). Anyone else sees a message. Pages
+   without allocation pass no holder and keep their buttons. #}
+{% if holder and not holder.canDecide %}
+  {{ params.holderMessage.inset(holder, who.document) }}
+{% elif not isMonitoring and cert.reviewStatus != 'Cancelled' %}
+  {% if cert.reviewStatus == 'Pending' %}
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: words.actions.accept | fill(who),
+        href: _base + "/accept-certificate?orgId=" + cert.orgId
+      }) }}
+      {{ govukButton({
+        text: words.actions.cancel | fill(who),
+        classes: secondaryClass,
+        href: _base + "/cancel-certificate?orgId=" + cert.orgId
+      }) }}
+    </div>
+  {% elif cert.reviewStatus == 'Accepted' %}
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: words.actions.cancel | fill(who),
+        classes: secondaryClass,
+        href: _base + "/cancel-certificate?orgId=" + cert.orgId
+      }) }}
+    </div>
+  {% endif %}
+{% endif %}

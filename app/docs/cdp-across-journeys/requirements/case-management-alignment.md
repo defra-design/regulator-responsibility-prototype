@@ -29,7 +29,7 @@ Decided by the designer on 26 November 2026, for future design work. The built v
 
 - **The overview says:** the first CSoC delivery has the states SUBMITTED → ACCEPTED | CANCELLED. Its registration example has `approved` and `rejected` as terminal states. ("How we're delivering it"; "How cases and tasks are configured".) `grounded`
 - **What we need:** a regulator can cancel an Accepted CSoC and a Granted registration. The regulations require this. `team-stated` (designer, 26 November 2026)
-- **In the prototype:** the Cancel action shows on an Accepted CSoC (`app/views/v4/certificates-of-compliance/includes/details-accept-and-cancel-buttons.njk`). Cancelled is a status for registration originals (`CLAUDE.md`, "Domain"). `grounded`
+- **In the prototype:** the Cancel action shows on an Accepted CSoC (`app/views/v4/certificates-of-compliance/macros/details-accept-and-cancel-buttons/template.njk`). Cancelled is a status for registration originals (`CLAUDE.md`, "Domain"). `grounded`
 - **Question:** can a case type allow a move out of an accepted or granted state? If a producer submits again after a cancellation, is that the same case or a new one?
 
 ### Q2. Can one case link to another, and take its assignee?

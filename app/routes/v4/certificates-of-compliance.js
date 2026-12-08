@@ -810,9 +810,9 @@ function addSubmissionLinks (items, events, cert, urls) {
 // so the wording can follow the document type: a scheme's statement, a
 // producer's certificate. "Assigned to <name>" is composed by the component.
 function activityLabelsFor (cert) {
-  // Both details pages show these, through the include they share.
-  var detailWords = pageContent.load('v4/certificates-of-compliance/includes/details-content')
-  var who = cert && cert.type === 'compliance-scheme' ? detailWords.activity.complianceScheme : detailWords.activity.producer
+  // The details page's words (one page for both personas).
+  var detailWords = pageContent.load('v4/certificates-of-compliance/certificate-details')
+  var who = cert && cert.type === 'compliance-scheme' ? detailWords.complianceScheme : detailWords.producer
   return {
     submitted: pageContent.fill(detailWords.activity.submitted, who),
     unassigned: detailWords.activity.unassigned,
@@ -1949,7 +1949,7 @@ function registerM3AllocationRoutes (router) {
     var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
     if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
-    res.render(version + ROUTE_ROOT + '/admin-user/certificate-details', {
+    res.render(version + ROUTE_ROOT + '/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
       cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor('admin-user'))) }),
@@ -2204,7 +2204,7 @@ function registerM3AllocationRoutes (router) {
     var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
     if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
-    res.render(version + ROUTE_ROOT + '/basic-user/certificate-details', {
+    res.render(version + ROUTE_ROOT + '/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
       cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor('basic-user'))) }),

@@ -83,21 +83,34 @@ function pageOrder (files, text) {
 
 const textOf = html => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 
+// A words file as its tables: the top level, then each group with its own
+// `section` line (one table per part of the page).
+const isGroup = v => v && typeof v === 'object' && v.section
+function groups (words) {
+  const top = Object.fromEntries(Object.entries(words).filter(([, v]) => !isGroup(v)))
+  return [
+    { section: words.section, rows: rows(top), pieces: pieces(top) },
+    ...Object.entries(words).filter(([, v]) => isGroup(v)).map(([k, v]) => {
+      const { section, ...rest } = v
+      return { section, rows: rows(rest, k + '.'), pieces: pieces(rest) }
+    })
+  ].filter(g => g.rows.length)
+}
+
 function model (target, view, html, used) {
   const usedOn = reach()
   const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)
   const body = /<main\b[\s\S]*<\/main>/i.exec(html)
+  // Files in page order; a file's own groups keep the order they are written in.
   const files = pageOrder(used.map(name => ({
     name,
-    section: pageContent.load(name).section,
     file: name + '.content.md',
     editUrl: EDIT_URL + name + '.content.md',
-    rows: rows(pageContent.load(name)),
     pieces: pieces(pageContent.load(name)),
     // A words file with no template beside it has an unknown reach: never "only this page"
     known: Boolean(usedOn[name]),
     usedOn: (usedOn[name] || [view]).map(p => '/' + p)
-  })), textOf(body ? body[0] : html))
+  })), textOf(body ? body[0] : html)).flatMap(f => groups(pageContent.load(f.name)).map(g => ({ ...f, ...g })))
   const own = files.filter(f => f.known && f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
   return {
     pagePath: target.split('?')[0],
@@ -131,4 +144,4 @@ function middleware (req, res, next) {
   next()
 }
 
-module.exports = { middleware, reach, rows, pieces, pageOrder }
+module.exports = { middleware, reach, rows, pieces, pageOrder, groups }

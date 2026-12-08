@@ -1,0 +1,22 @@
+{#
+  The Regulation 43 section on the details page, for a compliance scheme.
+  Words: the page's regulation43 group.
+
+  Params
+    words  the page's words
+    cert   the certificate
+#}
+{% set words = params.words %}
+{% set cert = params.cert %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">{{ words.regulation43.heading }}</h2>
+    {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
+      <p class="govuk-body"><span class="govuk-hint">{{ words.regulation43.noData }}</span></p>
+    {% elif cert.reg43Status == 'compliant' %}
+      <p class="govuk-body">{{ words.regulation43.compliant | fill({ orgName: cert.orgName or "" }) }}</p>
+    {% else %}
+      <p class="govuk-body">{{ words.regulation43.notCompliant | fill({ orgName: cert.orgName or "" }) }}</p>
+    {% endif %}
+  </div>
+</div>

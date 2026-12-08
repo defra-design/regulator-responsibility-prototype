@@ -57,7 +57,7 @@ anything in the left column changes v4 only.
 | Pages | `app/views/v4/` |
 | Layout and chrome includes | `app/views/layouts/v4.njk`, `app/views/v4/includes/` |
 | Shared allocation components (panel, messages, activity, assign and distribute screens) | `app/views/v4/includes/allocation/` |
-| Certificates and statements of compliance: includes and macros only those pages use, named after the page they serve (`details-…`, `list-…`, `cancelled-submission-…`) | `app/views/v4/certificates-of-compliance/includes/`, `app/views/v4/certificates-of-compliance/macros/` |
+| Certificates and statements of compliance: includes and macros only those pages use, named after the page they serve (`details-…`, `list-…`, `cancelled-submission-…`). The details page (`certificate-details.njk`, both personas) and the cancelled submission page list their sections as macros, and each page has one words file with a group per section | `app/views/v4/certificates-of-compliance/includes/`, `app/views/v4/certificates-of-compliance/macros/` |
 | Macros shared by more than one area | `app/views/v4/macros/` |
 | Styles | `app/assets/sass/_v4.scss`, scoped to `.v4` |
 | Router | `app/routes/v4/index.js` |

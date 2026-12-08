@@ -49,3 +49,44 @@ describe('fill', () => {
     expect(pageContent.fill('Cancel {document} - {orgName}', { document: 'certificate', orgName: undefined })).toBe('Cancel certificate - ')
   })
 })
+
+// A macro that takes the page's words (`{% set words = params.words %}`) is
+// checked against the words file of every page that imports it.
+describe('macros that take the page\'s words', () => {
+  const macros = files.filter(f => f.endsWith('template.njk') && /\{%-?\s*set\s+words\s*=\s*params\.words\s*%\}/.test(fs.readFileSync(f, 'utf8')))
+  const cases = macros.flatMap(t => {
+    const macroPath = path.relative(path.join(ROOT, 'app', 'views'), path.join(path.dirname(t), 'macro.njk'))
+    return files.filter(f => fs.readFileSync(f, 'utf8').includes('"' + macroPath + '"')).map(page => {
+      const load = /pageContent\("([^"]+)"\)/.exec(fs.readFileSync(page, 'utf8'))
+      return [path.relative(ROOT, t), path.relative(ROOT, page), load && load[1]]
+    })
+  })
+
+  test('every such macro is imported by a page with a words file', () => {
+    expect(cases.length).toBeGreaterThanOrEqual(macros.length)
+    expect(cases.filter(c => !c[2])).toEqual([])
+  })
+
+  test.each(cases)('%s: every key it asks for is in the words of %s', (template, page, name) => {
+    const words = pageContent.load(name)
+    const missing = keyRefs(fs.readFileSync(path.join(ROOT, template), 'utf8'), 'words').filter(keys => {
+      let v = words
+      for (const k of keys) {
+        if (typeof v !== 'object' || !(k in v)) return true
+        v = v[k]
+      }
+      return false
+    }).map(keys => keys.join('.'))
+    expect(missing).toEqual([])
+  })
+})
+
+describe('/content tables', () => {
+  const { groups } = require('../../app/lib/content-view')
+  test('each group with its own section is its own table', () => {
+    const t = groups({ section: 'Top', back: 'Back', banners: { section: 'Banners', title: 'Done' }, plain: { a: 'A' } })
+    expect(t.map(g => g.section)).toEqual(['Top', 'Banners'])
+    expect(t[0].rows.map(r => r[0].text)).toEqual(['back', 'plain.a'])
+    expect(t[1].rows).toEqual([[{ text: 'banners.title' }, { text: 'Done' }]])
+  })
+})

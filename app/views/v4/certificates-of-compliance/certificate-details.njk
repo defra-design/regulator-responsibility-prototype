@@ -1,0 +1,249 @@
+{# ============================================================
+   The certificate or statement details page, for the admin user and the
+   basic user (both routes render this one template; addresses unchanged).
+
+   The page, top to bottom: each part is a macro in ./macros/, called below
+   with everything it needs. All the words are in
+   certificate-details.content.md, one group per part.
+
+   Admin and basic differ in two places, both from a21.isAdmin (the persona
+   in the address): the back link keeps the admin user's tab, and the admin
+   user sees an Assigned to row while the case is open.
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+
+{% from "v4/certificates-of-compliance/macros/details-status-and-organisation/macro.njk" import detailsStatusAndOrganisation %}
+{% from "v4/certificates-of-compliance/macros/details-regulation-43/macro.njk" import detailsRegulation43 %}
+{% from "v4/certificates-of-compliance/macros/details-declaration/macro.njk" import detailsDeclaration %}
+{% from "v4/certificates-of-compliance/macros/details-recycling-obligations/macro.njk" import detailsRecyclingObligations %}
+{% from "v4/certificates-of-compliance/macros/details-submission-history/macro.njk" import detailsSubmissionHistory %}
+{% from "v4/certificates-of-compliance/macros/details-accept-and-cancel-buttons/macro.njk" import detailsAcceptAndCancelButtons %}
+{% from "v4/macros/coc-previous-years/macro.njk" import cocPreviousYears %}
+
+{% set words = pageContent("v4/certificates-of-compliance/certificate-details") %}
+{# Who submitted decides the words in the gaps: certificate or statement #}
+{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
+{% set isAdmin = a21 and a21.isAdmin %}
+
+{% block pageTitle %}
+  {{ words.errorPrefix if commentError }}{{ words.pageTitle | fill(who) | fill({ orgName: cert.orgName }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: words.back,
+    href: ("/" + version + "/certificates-of-compliance/admin-user/certificates?producer-type=" + cert.type + "&tab=" + activeTab) if isAdmin else ("/" + version + "/certificates-of-compliance/basic-user/certificates?producer-type=" + cert.type)
+  }) }}
+{% endblock %}
+
+{% block content %}
+{# With context, inside the block: it reads the persona (a21) from this page
+   and the GOV.UK macros the layout imports #}
+{% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {# A blank case note: the summary goes at the top of the page, as GOV.UK
+       does; activity.njk shows the message by the note field. #}
+    {% if commentError %}
+      {{ govukErrorSummary({
+        titleText: words.banners.errorSummaryTitle,
+        errorList: [
+          { text: words.banners.commentError, href: "#comment-text" }
+        ]
+      }) }}
+    {% endif %}
+
+    {# A decision that did not save (CS-07): nothing changed. [Placeholder] copy. #}
+    {% if saveFailed %}
+      {{ govukErrorSummary({
+        titleText: words.banners.errorSummaryTitle,
+        errorList: [{ text: words.banners.saveFailed }]
+      }) }}
+    {% endif %}
+
+    {# A decision refused because the case is not the user's #}
+    {% if holder and holder.decisionRefused %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ holderMessage.refusedBanner(holder) }}
+        </div>
+      </div>
+    {% endif %}
+    {% if assignSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set assignBannerHtml %}
+            <p class="govuk-body govuk-!-margin-bottom-0">{{ words.banners.assignBanner.body }}</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: assignBannerHtml,
+            titleText: words.banners.assignBanner.title,
+            titleHeadingLevel: 3,
+            type: "success"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    {# One-time banners after the accept or cancel action #}
+    {% if acceptSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set acceptBannerHtml %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ words.banners.acceptBanner.body | fill(who) }}</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: acceptBannerHtml,
+            titleText: words.banners.acceptBanner.title | fill(who),
+            titleHeadingLevel: 3,
+            classes: ""
+          }) }}
+        </div>
+      </div>
+    {% elif cancelSuccess %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {% set cancelBannerHtml %}
+          <p class="govuk-body">{{ words.banners.cancelBanner.body | fill(who) }}</p>
+          {% endset %}
+          {{ govukNotificationBanner({
+            html: cancelBannerHtml,
+            titleText: words.banners.cancelBanner.title | fill(who),
+            classes: "v4-notification-banner--grey"
+          }) }}
+        </div>
+      </div>
+    {% endif %}
+
+    {# Heading, caption and inset: a snapshot once submitted, live before #}
+    {{ wrcHeading({ text: cert.orgName, caption: words.heading.caption | fill(who) | fill({ year: cert.complianceYear or "" }) }) }}
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% if not isMonitoring %}
+          {% set snapshotInsetHtml %}
+          <p class="govuk-body">{{ words.heading.snapshotInset | fill(who) }}</p>
+          {% endset %}
+          {{ govukInsetText({
+            html: snapshotInsetHtml,
+            classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+          }) }}
+        {% else %}
+          {% set liveInsetHtml %}
+          <p class="govuk-body">{{ words.heading.liveInset | fill(who) }}</p>
+          {% endset %}
+          {{ govukInsetText({
+            html: liveInsetHtml,
+            classes: "govuk-!-margin-top-0 govuk-!-margin-bottom-6"
+          }) }}
+        {% endif %}
+      </div>
+    </div>
+
+    {{ detailsStatusAndOrganisation({
+      words: words,
+      cert: cert,
+      obligationStatus: obligationStatus,
+      isMonitoring: isMonitoring,
+      showAssignedTo: isAdmin
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {% if cert.type == 'compliance-scheme' %}
+      {{ detailsRegulation43({ words: words, cert: cert }) }}
+    {% endif %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    {{ detailsDeclaration({
+      words: words,
+      who: who,
+      cert: cert,
+      isMonitoring: isMonitoring,
+      obligationStatus: obligationStatus,
+      inGrid: true
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <h2 class="govuk-heading-m" id="recycling-obligations-heading">{{ words.recyclingObligations.heading }}</h2>
+    {{ detailsRecyclingObligations({ words: words, breakdown: breakdown }) }}
+
+    {# Current year: not on a cancelled submission (its history lives on the
+       current one), and not when the Activity section (flag
+       a21-previous-submissions) replaces it further down (user, 17 Nov 2026). #}
+    {% set _submissionHistoryOn = data['a21-previous-submissions'] == 'on' %}
+    {% if not _submissionHistoryOn and cert.reviewStatus != 'Cancelled' %}
+      <hr class="govuk-section-break govuk-section-break--l">
+
+      <h2 class="govuk-heading-m">{{ words.submissionHistory.heading }}</h2>
+      {{ detailsSubmissionHistory({ words: words, cert: cert }) }}
+    {% endif %}
+
+    <hr class="govuk-section-break govuk-section-break--l">
+
+    <h2 class="govuk-heading-m">{{ words.submissionHistory.previousYearsHeading }}</h2>
+    {{ cocPreviousYears({
+      certificates: previousCertificates,
+      orgId: cert.orgId,
+      certificateHref: (journeyBase + "/producer-certificate") if journeyBase else "/v3/certificates-of-compliance/main/producer-certificate",
+      isStatement: cert.type == "compliance-scheme"
+    }) }}
+
+    {# Activity: system events and case notes, each submission event linking
+       to the submission it was taken on. Flag a21-previous-submissions. #}
+    {% if _submissionHistoryOn %}
+      <hr class="govuk-section-break govuk-section-break--l">
+      {% set showViewColumn = true %}
+      {% set recordId = cert.orgId %}
+      {% include "v4/includes/allocation/activity.njk" %}
+    {% endif %}
+
+    {# Accept and Cancel, at the bottom so regulators read everything first.
+       The sticky-footer variant (stickyFooter) pins them instead. #}
+    {% if not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted') %}
+      {% if not stickyFooter %}
+        <hr class="govuk-section-break govuk-section-break--l">
+        {{ detailsAcceptAndCancelButtons({
+          words: words,
+          who: who,
+          cert: cert,
+          isMonitoring: isMonitoring,
+          holder: holder,
+          holderMessage: holderMessage,
+          journeyBase: journeyBase
+        }) }}
+      {% endif %}
+    {% endif %}
+
+    {# Prototype helper: a link to the email sent to the organisation #}
+    {% if cert.reviewStatus == 'Cancelled' %}
+      <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        <a href="{{ journeyBase + '/email-cancelled' if journeyBase else '/v3/certificates-of-compliance/main/email-cancelled' }}?orgId={{ cert.orgId }}" class="govuk-link">{{ words.actions.emailLink | fill({ orgName: cert.orgName or "" }) }}</a>
+      </p>
+    {% endif %}
+
+  </div>
+</div>
+
+{# Sticky-footer variant: the buttons pinned to the bottom of the window #}
+{% if stickyFooter and not isMonitoring and cert.reviewStatus != 'Cancelled' and(cert.reviewStatus == 'Pending' or cert.reviewStatus == 'Accepted') %}
+  <div class="v4-sticky-actions" role="region" aria-label="{{ words.actions.actionsLabel }}">
+    <div class="govuk-width-container">
+      {{ detailsAcceptAndCancelButtons({
+        words: words,
+        who: who,
+        cert: cert,
+        isMonitoring: isMonitoring,
+        holder: holder,
+        holderMessage: holderMessage,
+        journeyBase: journeyBase,
+        secondaryClass: "govuk-button--inverse"
+      }) }}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

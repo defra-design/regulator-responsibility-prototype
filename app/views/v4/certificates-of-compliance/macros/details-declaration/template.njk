@@ -1,0 +1,50 @@
+{#
+  The Declaration on the details page and the cancelled submission page: the
+  text the signer agreed to. Words: the page's declaration group.
+
+  Before it is submitted (details page) the section still shows, with
+  "No data": the declaration is expected later, it isn't inapplicable.
+
+  Params
+    words             the page's words
+    who               the page's producer or complianceScheme gap words
+    cert              the certificate
+    isMonitoring      true before it is submitted
+    obligationStatus  'met' or 'not-met' (only the hidden draft bullet uses it)
+    inGrid            true on the details page, which sets it in a two-thirds
+                      column and keeps a hidden draft bullet in the source
+#}
+{% set words = params.words %}
+{% set who = params.who %}
+{% set cert = params.cert %}
+{% set obligationStatus = params.obligationStatus %}
+{% if params.inGrid %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">{{ words.declaration.heading }}</h2>
+    {% if not params.isMonitoring %}
+      <p class="govuk-body">{{ words.declaration.signed | fill({ name: cert.signer.name or "" }) }}</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>{{ words.declaration.eligible | fill(who) | fill({ orgName: cert.orgName or "" }) }}</li>
+        <li>{{ words.declaration.accurate }}</li>
+        <li>{{ words.declaration.enforcement }}</li>
+        <!--  {% if obligationStatus == 'met' %}
+            <li>{{ cert.orgName }} has complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% else %}
+            <li>{{ cert.orgName }} has not complied with its recycling obligations under the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024</li>
+          {% endif %} -->
+      </ul>
+    {% else %}
+      <p class="govuk-body"><span class="govuk-hint">{{ words.declaration.noData }}</span></p>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2">{{ words.declaration.heading }}</h2>
+<p class="govuk-body">{{ words.declaration.signed | fill({ name: cert.signer.name or "" }) }}</p>
+<ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+  <li>{{ words.declaration.eligible | fill(who) | fill({ orgName: cert.orgName or "" }) }}</li>
+  <li>{{ words.declaration.accurate }}</li>
+  <li>{{ words.declaration.enforcement }}</li>
+</ul>
+{% endif %}
