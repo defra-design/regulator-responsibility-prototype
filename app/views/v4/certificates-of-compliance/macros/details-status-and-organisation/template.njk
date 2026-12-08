@@ -8,6 +8,8 @@
     obligationStatus  'met' or 'not-met'
     isMonitoring      true before it is submitted
     showAssignedTo    true for the admin user: an Assigned to row while open
+    assignToMeUrl     optional: an Assign to me link on that row when unassigned
+    unassignUrl       optional: an Unassign link on that row when assigned
 #}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {# The defra-internal-frontend tags: the layout imports them for pages, a macro imports its own #}
@@ -112,13 +114,27 @@
    Open cases only: once actioned, the Accepted by or Cancelled by row says who closed it. #}
 {% if showAssignedTo and not isMonitoring and cert.reviewStatus != 'Accepted' and cert.reviewStatus != 'Cancelled' %}
   {% set assignedToHtml %}{% if cert.allocatedToName %}{{ cert.allocatedToName }}{% else %}<span class="govuk-hint">{{ words.statusAndOrganisation.unassigned }}</span>{% endif %}{% endset %}
+  {# The link words are the list's own button words. Screen readers also hear
+     the organisation and certificate or statement, as the list's buttons do:
+     "Assign Acme Ltd certificate to me", "Unassign Acme Ltd certificate". #}
+  {% set _listWords = pageContent("v4/certificates-of-compliance/includes/list-content") %}
+  {% set _tabWords = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
+  {% set _document = (words.complianceScheme if cert.type == "compliance-scheme" else words.producer).document %}
+  {% set _assignAction = [] %}
+  {% if cert.allocatedToName and params.unassignUrl %}
+    {% set _assignAction = [{ href: params.unassignUrl, text: _listWords.unassign, visuallyHiddenText: cert.orgName + " " + _document }] %}
+  {% elif not cert.allocatedToName and params.assignToMeUrl %}
+    {% set _hidden = '<span class="govuk-visually-hidden"> ' + (cert.orgName | escape) + ' ' + _document + '</span>' %}
+    {% set _assignAction = [{ href: params.assignToMeUrl, html: _tabWords.assignToMeNamed | fill({ hidden: _hidden }) | safe }] %}
+  {% endif %}
   {% set statusRows = (statusRows.push({
     key: {
       text: words.statusAndOrganisation.statusRows.assignedTo
     },
     value: {
       html: assignedToHtml
-    }
+    },
+    actions: { items: _assignAction }
   }), statusRows) %}
 {% endif %}
 

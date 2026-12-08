@@ -86,6 +86,8 @@ var SESSION_KEYS = {
   COMMENTS: KEY_PREFIX + 'case-comments',
   UNASSIGN_EVENTS: KEY_PREFIX + 'unassign-events',
   ACCEPT_SUCCESS: KEY_PREFIX + 'accept-success',
+  // Assign to me from the details page: the Case assigned banner, once.
+  ASSIGN_SUCCESS: KEY_PREFIX + 'detail-assign-success',
   CANCEL_SUCCESS: KEY_PREFIX + 'cancel-success',
   // A decision that did not save (CS-07). Set by ?v4-save-fails=yes on any page.
   SAVE_FAILED: KEY_PREFIX + 'save-failed',
@@ -1948,6 +1950,8 @@ function registerM3AllocationRoutes (router) {
     if (cancelSuccess) delete req.session.data[SESSION_KEYS.CANCEL_SUCCESS]
     var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
     if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
+    var assignSuccess = req.session.data[SESSION_KEYS.ASSIGN_SUCCESS] === orgId
+    if (assignSuccess) delete req.session.data[SESSION_KEYS.ASSIGN_SUCCESS]
 
     res.render(version + ROUTE_ROOT + '/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
@@ -1959,6 +1963,10 @@ function registerM3AllocationRoutes (router) {
       acceptSuccess: acceptSuccess,
       cancelSuccess: cancelSuccess,
       saveFailed: saveFailed,
+      assignSuccess: assignSuccess,
+      // The Assign to me and Unassign links in the Assigned to row.
+      assignToMeUrl: '/' + version + ROUTE_ROOT + '/admin-user/assign-case-to-me?orgId=' + encodeURIComponent(orgId),
+      unassignUrl: '/' + version + ROUTE_ROOT + '/admin-user/unassign-case?orgId=' + encodeURIComponent(orgId),
       // Only the person it is assigned to can action it (user, 2 Dec 2026).
       holder: alloc.detailLocals(req, orgId),
       previousCertificates: buildPreviousCertificates(cert),
@@ -1992,6 +2000,27 @@ function registerM3AllocationRoutes (router) {
     addCommentForUser(req, orgId, text, currentUser)
     res.redirect(detailsUrl + '#case-notes')
   })
+
+  // ------------------------------------------
+  // GET /admin-user/assign-case-to-me and /admin-user/unassign-case
+  // ------------------------------------------
+  // The links in the details page's Assigned to row. Links, so a GET: fine
+  // in a prototype. Open cases only; a stale link changes nothing.
+  function detailAllocationRoute (path, change) {
+    router.get(ROUTE_ROOT + '/admin-user/' + path, function (req, res) {
+      applyPersonaForJourney(req, 'team-lead')
+      seedAllocationsIfEmpty(req)
+      var orgId = String(req.query.orgId || '')
+      var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
+      if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
+      if (alloc.isActive(cert)) change(req, orgId)
+      res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
+    })
+  }
+  detailAllocationRoute('assign-case-to-me', function (req, orgId) {
+    if (alloc.assignOne(req, orgId, (req.session.data.currentUser || {}).id)) req.session.data[SESSION_KEYS.ASSIGN_SUCCESS] = orgId
+  })
+  detailAllocationRoute('unassign-case', function (req, orgId) { alloc.unassignOne(req, orgId) })
 
   registerDecisionRoutes(router, 'admin-user', 'team-lead', SESSION_KEYS.ALLOCATIONS)
 

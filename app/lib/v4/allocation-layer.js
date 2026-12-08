@@ -972,6 +972,16 @@ function createAllocation (config) {
     return true
   }
 
+  // Back to the pool from outside the list, as the list's Unassign does.
+  function unassignOne (req, id) {
+    var bag = allocations(req)
+    if (!bag[id]) return false
+    bag[id] = ''
+    if (config.onAllocate) config.onAllocate(req, id, (req.session.data.currentUser || {}).name)
+    save(req, bag, [id])
+    return true
+  }
+
   // Who a case can go to from outside the list, as the list's assign screen
   // offers: the lane's team, then the signed-in admin user. Each carries how
   // many active cases they hold, for the picker's hint.
@@ -1021,6 +1031,7 @@ function createAllocation (config) {
     ownersByFamily: ownersByFamily,
     assignFamilies: assignFamilies,
     assignOne: assignOne,
+    unassignOne: unassignOne,
     assignees: assignees,
     isActive: isActive,
     tabFor: tabFor,
