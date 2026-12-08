@@ -15,14 +15,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/approved-persons/reject-application") %}
 
 {% block pageTitle %}
-  {% if errorList %}Error: {% endif %}Reject application - {{ organisation.orgName }} - GOV.UK
+  {{ words.errorPrefix if errorList }}{{ words.pageTitle | fill({ orgName: organisation.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/application-details?id=" + person.id %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -32,7 +33,7 @@
     <div class="govuk-grid-column-two-thirds">
 
       {% if errorList %}
-        {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+        {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
       {% endif %}
 
       <form class="form" method="post" action="reject-application" novalidate>
@@ -44,8 +45,8 @@
             id: "rejection-reason-other",
             maxlength: 200,
             rows: 5,
-            label: { text: "[Label]" },
-            hint: { text: "We use this information in an email to " ~ person.name },
+            label: { text: words.other.label },
+            hint: { text: words.other.hint | fill({ name: person.name }) },
             errorMessage: errors.other if errors and errors.other else undefined
           }) }}
         {% endset %}
@@ -54,14 +55,14 @@
         {% for r in reasons %}
           {% set _ = reasonItems.push({ value: r.value, text: r.text, checked: chosen == r.value }) %}
         {% endfor %}
-        {% set _ = reasonItems.push({ value: "other", text: "[Radio 9]", checked: chosen == "other", conditional: { html: otherHtml } }) %}
+        {% set _ = reasonItems.push({ value: "other", text: words.other.option, checked: chosen == "other", conditional: { html: otherHtml } }) %}
 
         {{ govukRadios({
           name: "rejection-reason",
           idPrefix: "rejection-reason",
           fieldset: {
             legend: {
-              text: "Why are you rejecting " ~ person.name ~ "'s application?",
+              text: words.legend | fill({ name: person.name }),
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -72,11 +73,11 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Reject application",
+            text: words.rejectButton,
             classes: "govuk-button--warning"
           }) }}
 
-          <a href="{{ detailsBase }}/application-details?id={{ person.id }}" class="govuk-link">Cancel</a>
+          <a href="{{ detailsBase }}/application-details?id={{ person.id }}" class="govuk-link">{{ words.cancel }}</a>
         </div>
 
       </form>

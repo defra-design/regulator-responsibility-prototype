@@ -42,6 +42,7 @@
    Extra inputs: unassignedTab, teamTab, mineTab, toActionTab, completedTab,
    a21, allocActionBase. #}
 
+{% set _words = pageContent("v4/approved-persons/includes/applications-tabs") -%}
 {% import "v4/includes/allocation/table-cells.njk" as alloc with context %}
 
 {% from "wrc/components/sorting-column-header/macro.njk" import wrcSortingColumnHeader %}
@@ -63,7 +64,7 @@
     {% if kind == 'completed' %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <p class="govuk-body">Showing applications from the last 12 months. Find historical applications on the <a class="govuk-link" href="/{{ version }}/manage-organisation/index">organisation details page</a>.</p>
+          {% set _noticeLinkHtml %}<a class="govuk-link" href="/{{ version }}/manage-organisation/index">{{ _words.completedNoticeLink }}</a>{% endset %}<p class="govuk-body">{{ _words.completedNotice | fill({ link: _noticeLinkHtml }) | safe }}</p>
         </div>
       </div>
     {% endif %}
@@ -71,7 +72,7 @@
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
       {{ alloc.errorOpen(kind, id) }}
-      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'applications') }}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, _words.buttonsNoun) }}
       {{ alloc.open(kind) }}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
       {# Sorted and paged by the route, 20 a page. Ties go A to Z by name. #}
@@ -80,10 +81,10 @@
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             {{ alloc.headLead(kind, id) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: "Organisation", sort: listSort, firstColumn: true }) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: "Organisation ID", sort: listSort }) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisationType", columnLabel: "Organisation type", sort: listSort }) }}
-            {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: _words.columns.orgName, sort: listSort, firstColumn: true }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: _words.columns.orgId, sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisationType", columnLabel: _words.columns.organisationType, sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: _words.columns.dateSubmitted, sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {{ alloc.headTrail(kind, null, kind != 'own' and kind != 'completed', listSort) }}
           </tr>
         </thead>
@@ -96,7 +97,7 @@
               <td class="govuk-table__cell">{{ app.submissionId }}</td>
               {# Tells a Companies House company (needs checking by hand when
                  it is pending) from one not on Companies House (user, 4 Dec 2026). #}
-              <td class="govuk-table__cell">{{ app.check.organisationType or "Not provided" }}</td>
+              <td class="govuk-table__cell">{{ app.check.organisationType or _words.notProvided }}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationAt }}">{{ app.applicationDate or '—' }}</td>
               {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, null, kind != 'own' and kind != 'completed') }}
             </tr>

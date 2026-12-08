@@ -1,4 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/approved-persons/index") %}
 
 {# Applications for approved and delegated people on the certificates and
    statements of compliance page template — search and status tabs. The
@@ -18,12 +19,12 @@
    (v4/current-service/), and so are removing and nominating. #}
 
 {% block pageTitle %}
-  [Heading] – pEPR – GOV.UK
+  {{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back to home" %}
+  {% set backLinkText = words.backToHome %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -36,7 +37,7 @@
       {# Straight after a transfer. Wording from the live service. #}
       {% if transferred %}
         {% set transferBannerHtml %}
-          <p class="govuk-notification-banner__heading">You’ve transferred {{ transferred.orgName }} to the {{ transferred.regulatorName }}</p>
+          <p class="govuk-notification-banner__heading">{{ words.banners.transferred | fill({ orgName: transferred.orgName, regulatorName: transferred.regulatorName }) }}</p>
         {% endset %}
         {{ govukNotificationBanner({
           type: "success",
@@ -44,12 +45,12 @@
         }) }}
       {% endif %}
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">[Heading]</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">{{ words.heading }}</h1>
 
       {% include "v4/includes/allocation/page-messages.njk" %}
 
       <div class="govuk-!-margin-top-9">
-      <h2 class="govuk-heading-l">Applications</h2>
+      <h2 class="govuk-heading-l">{{ words.tabsHeading }}</h2>
       {% include "v4/includes/allocation/panel-above-tabs.njk" %}
 
       <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>

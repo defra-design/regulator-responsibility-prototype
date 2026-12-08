@@ -15,14 +15,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/approved-persons/transfer-organisation") %}
 
 {% block pageTitle %}
-  {% if errorList %}Error: {% endif %}Transfer {{ organisation.orgName }} - GOV.UK
+  {{ words.errorPrefix if errorList }}{{ words.pageTitle | fill({ orgName: organisation.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/application-details?id=" + personId %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -33,7 +34,7 @@
 
       {% if errorList %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errorList
         }) }}
       {% endif %}
@@ -51,7 +52,7 @@
               rows: 5,
               value: reasons["transfer-reason-" + regulator.value] if reasons else "",
               label: {
-                text: "Tell us why you’re transferring this application"
+                text: words.reasonLabel
               },
               errorMessage: errors.reason if (errors and errors.reason and selectedRegulator == regulator.value) else false
             }) }}
@@ -69,23 +70,23 @@
           errorMessage: errors.regulator if (errors and errors.regulator) else false,
           fieldset: {
             legend: {
-              text: "Transfer " + organisation.orgName + "?",
+              text: words.legend | fill({ orgName: organisation.orgName }),
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           hint: {
-            text: "You can transfer this application to another agency if you need to."
+            text: words.hint
           },
           items: regulatorItems
         }) }}
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Continue"
+            text: words.continue
           }) }}
 
-          <a href="{{ detailsBase }}/application-details?id={{ personId }}" class="govuk-link">Cancel</a>
+          <a href="{{ detailsBase }}/application-details?id={{ personId }}" class="govuk-link">{{ words.cancel }}</a>
         </div>
 
       </form>

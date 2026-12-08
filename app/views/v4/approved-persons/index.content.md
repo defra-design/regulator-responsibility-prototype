@@ -1,0 +1,19 @@
+---
+# Words on the approved person applications list (index.njk), for the admin
+# user and the basic user. The tabs and their table are in
+# includes/applications-tabs.content.md.
+# Text in curly brackets marks where data goes. Do not change it:
+#   {orgName}        the organisation's name
+#   {regulatorName}  the regulator it was transferred to
+section: Page title, headings and back link
+pageTitle: "[Heading] – pEPR – GOV.UK"
+backToHome: Back to home
+heading: "[Heading]"
+# Above the tabs
+tabsHeading: Applications
+
+banners:
+  section: Banner after a transfer
+  # Once, after the regulator transfers an organisation
+  transferred: "You’ve transferred {orgName} to the {regulatorName}"
+---
