@@ -887,7 +887,7 @@ function createAllocation (config) {
       var total = Object.keys(counts).reduce(function (n, id) { return n + counts[id] }, 0)
       var fieldIds = Object.keys(fieldErrors)
       var groupError = null
-      if (!fieldIds.length && total < 1) groupError = 'Assign at least one ' + wf.copy.noun + ' to a basic user'
+      if (!fieldIds.length && total < 1) groupError = 'Assign one or more ' + wf.copy.noun + 's'
       else if (!fieldIds.length && total > pool.length) groupError = 'You can only assign ' + pool.length + ' ' + wf.copy.noun + (pool.length === 1 ? '' : 's') + ' total'
       if (fieldIds.length || groupError) {
         var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
