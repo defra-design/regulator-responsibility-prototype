@@ -3,7 +3,9 @@
    type. Used by Bulk assign (distribute-settings) and Assign to others
    (assign-to-basic-user). Nothing goes to the server: the input has no name,
    so it never posts, and Enter filters rather than submitting the form.
-   Search or Enter with nothing typed shows an inline error, cleared by typing.
+   Search or Enter with nothing typed shows an inline error and the error
+   summary above the H1 (added to the page's own summary if it has one),
+   cleared by typing.
 
    Hidden until its script runs, so without JavaScript the full A-Z list
    shows. A hidden person's count still posts, and a checked radio stays
@@ -14,6 +16,11 @@
                         item. Its name is its first label or cell.
      peopleSearchLabel  the search label, in the page's own word for people.
    ============================================================ #}
+{{ govukErrorSummary({
+  titleText: "There is a problem",
+  errorList: [{ text: "[Error message]", href: "#people-search-input" }],
+  attributes: { "data-people-search-summary": "", hidden: "" }
+}) }}
 <div class="v4-people-search govuk-!-margin-bottom-6" data-people-search="{{ peopleSearchItems }}" hidden>
   <div class="moj-search">
     {% set searchButtonType = "button" %}
@@ -55,6 +62,21 @@
     // GOV.UK puts the message between the label and the input; beforeInput
     // renders it inside the search's flex row, so lift it out above the row.
     input.parentNode.parentNode.insertBefore(error, input.parentNode)
+    // The summary goes above the H1. A page already showing one (a failed
+    // submit) gets the search's line added to it: one summary per page.
+    var summary = document.querySelector('[data-people-search-summary]')
+    var pageSummary = document.querySelector('.govuk-error-summary:not([data-people-search-summary])')
+    var summaryItem = summary.querySelector('.govuk-error-summary__list li')
+    if (pageSummary) {
+      summaryItem.hidden = true
+      pageSummary.querySelector('.govuk-error-summary__list').appendChild(summaryItem)
+      summary.parentNode.removeChild(summary)
+      summary = pageSummary
+    } else {
+      var h1 = document.querySelector('main h1')
+      h1.parentNode.insertBefore(summary, h1)
+    }
+    var title = document.title.replace(/^Error: /, '')
     var items = Array.prototype.slice.call(document.querySelectorAll(root.getAttribute('data-people-search')))
     if (!items.length) return
     // The govukInput macro writes name=""; with no name the input never posts.
@@ -82,10 +104,13 @@
       input.classList.toggle('govuk-input--error', on)
       if (on) input.setAttribute('aria-describedby', error.id)
       else input.removeAttribute('aria-describedby')
+      summaryItem.hidden = !on
+      if (summary !== pageSummary) summary.hidden = !on
+      document.title = (on || pageSummary ? 'Error: ' : '') + title
     }
     function search () {
       showError(!norm(input.value))
-      if (!error.hidden) input.focus()
+      if (!error.hidden) { summary.setAttribute('tabindex', '-1'); summary.focus() }
       filter()
     }
     input.addEventListener('input', function () { showError(false); filter() })
