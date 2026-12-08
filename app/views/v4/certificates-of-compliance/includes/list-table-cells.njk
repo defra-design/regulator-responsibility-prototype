@@ -154,9 +154,10 @@
           {% if _showSelectCol %}
             <td class="govuk-table__cell">
               {% if _rowSelectable %}
+                {# The row number keeps the id unique: an organisation can have two completed rows (WCAG 4.1.2) #}
                 <div class="govuk-checkboxes__item govuk-checkboxes--small">
-                  <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ row[wf.idField] }}-{{ tab.id }}" value="{{ row[wf.idField] }}">
-                  <label class="govuk-label govuk-checkboxes__label" for="select-{{ row[wf.idField] }}-{{ tab.id }}">
+                  <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ row[wf.idField] }}-{{ tab.id }}-{{ loop.index }}" value="{{ row[wf.idField] }}">
+                  <label class="govuk-label govuk-checkboxes__label" for="select-{{ row[wf.idField] }}-{{ tab.id }}-{{ loop.index }}">
                     <span class="govuk-visually-hidden">{{ _words.selectRow | fill({ name: row[wf.rowLabelField or 'orgName'] or "" }) }}</span>
                   </label>
                 </div>

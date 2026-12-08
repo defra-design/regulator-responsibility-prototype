@@ -12,7 +12,7 @@ section: Tab contents, selected submissions and download
 downloadCsv: Download list (CSV)
 error: "Error:"
 defaultNoun: submissions
-assignToMeNamed: "Assign{hidden} to me"
+assignToMeNamed: "Assign to me{hidden}"
 selected: "selected {object}"
 selectedMine: "selected {noun} assigned to you"
 ---

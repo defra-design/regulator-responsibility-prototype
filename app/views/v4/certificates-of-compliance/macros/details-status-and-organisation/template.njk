@@ -122,7 +122,7 @@
   {% set assignedToHtml %}{% if cert.allocatedToName %}{{ cert.allocatedToName }}{% else %}<span class="govuk-hint">{{ words.statusAndOrganisation.unassigned }}</span>{% endif %}{% endset %}
   {# The link words are the list's own button words. Screen readers also hear
      the organisation and certificate or statement, as the list's buttons do:
-     "Assign Acme Ltd certificate to me", "Unassign Acme Ltd certificate". #}
+     "Assign to me Acme Ltd certificate", "Unassign Acme Ltd certificate". #}
   {% set _listWords = pageContent("v4/certificates-of-compliance/includes/list-content") %}
   {% set _tabWords = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
   {% set _document = (commonWords.complianceScheme if cert.type == "compliance-scheme" else commonWords.producer).document %}

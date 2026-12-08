@@ -63,7 +63,8 @@
    so each button's accessible name says which rows it acts on, in visually
    hidden text after the visible verb — the pattern GOV.UK uses for repeated
    Change links. "Assign" reads "Assign selected pending submissions",
-   "Assign to me" reads "Assign selected pending submissions to me".
+   "Assign to me" reads "Assign to me selected pending submissions", so the
+   visible words stay one string in the name (WCAG 2.5.3).
    Any other label is left as it is. ----- #}
 {% macro namedButton (label, phrase) -%}
   {%- set _words = pageContent("v4/certificates-of-compliance/includes/list-tabs") -%}

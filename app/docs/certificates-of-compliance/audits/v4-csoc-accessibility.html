@@ -70,42 +70,18 @@
           <span class="govuk-caption-l">CSoC</span>
           <h1 class="govuk-heading-xl">v4 CSoC accessibility check</h1>
 
-          <p class="govuk-body">Reviewing and deciding a v4 certificate or statement does not meet WCAG 2.2 AA. Two failures are new since 20 November: on the Completed tab, a row&rsquo;s checkbox has no name when an organisation has two completed submissions; and the new Assign to me link on certificate details has hidden text between its visible words. Checked again on 8 December 2026, at <code>10e7a5d5</code>. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-csoc">v4 CSoC</a>.</p>
+          <p class="govuk-body">No WCAG 2.2 AA failures are open for reviewing and deciding a v4 certificate or statement. The 2 failures found on 8 December 2026, at <code>10e7a5d5</code>, were fixed the same day: duplicate checkbox ids on the Completed tab, and hidden text between the visible words of Assign to me. One risk is still open. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-csoc">v4 CSoC</a>.</p>
 
           <p class="govuk-body">
-            <strong class="status status--bad">Not met</strong>&nbsp;2
+            <strong class="status status--bad">Not met</strong>&nbsp;0
             <strong class="status status--warn">Risk</strong>&nbsp;1
             <strong class="status status--good">Met</strong>&nbsp;9
-            <strong class="status status--info">Resolved</strong>&nbsp;2
+            <strong class="status status--info">Resolved</strong>&nbsp;4
           </p>
 
           <section id="resolve">
             <h2 class="govuk-heading-l">To resolve</h2>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">To resolve</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">Item</th>
-                  <th scope="col" class="govuk-table__header">Status</th>
-                  <th scope="col" class="govuk-table__header">Fix</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row" id="a11y-10">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-10">A11Y-10</a></td>
-                  <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> The admin user&rsquo;s Completed tab: when an organisation has two completed submissions on one page, both checkboxes get the same id. The second checkbox has no accessible name, and the first is named twice (&ldquo;Select Beyondly Select Beyondly&rdquo;). Seen on compliance schemes page 1 (Beyondly, 454647) and direct producers page 3 (100105, 100167). axe returned it as incomplete (<code>duplicate-id-aria</code>, <code>form-field-multiple-labels</code>). New since 20 November: the Completed tab had no checkboxes then (they came with <code>879dca40</code>, 3 December).</td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Make the id unique per row, for example with the row&rsquo;s place in the loop, in both <code>id</code> and the label&rsquo;s <code>for</code>: <code>includes/list-table-cells.njk</code> lines 158&ndash;159. The shared <code>v4/includes/allocation/table-cells.njk</code> line 117 builds the id the same way.</td>
-                </tr>
-                <tr class="govuk-table__row" id="a11y-12">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-12">A11Y-12</a></td>
-                  <td class="govuk-table__cell"><strong>2.5.3 Label in Name (A).</strong> The new Assign to me link on certificate details shows &ldquo;Assign to me&rdquo;, but its name is &ldquo;Assign Greenyard Frozen UK Ltd certificate to me&rdquo;: the hidden text splits the visible words. The name contains the visible words but not as one string, which W3C gives as a failure (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F96">F96</a>, example 2). Someone using speech recognition who says &ldquo;click Assign to me&rdquo; may not reach it. The link is new since 20 November (<code>085eac79</code>). The list&rsquo;s &ldquo;Assign to me&rdquo; buttons, from the shared allocation code, had the same pattern then; that check left allocation out. axe&rsquo;s rule for this cannot see hidden text.</td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Put the hidden text after the visible words. That is a change to <code>assignToMeNamed</code> in <code>includes/list-tabs.content.md</code> line 15, which the details link reuses (<code>macros/details-status-and-organisation/template.njk</code> lines 132&ndash;134), so it needs the content designer. The list buttons build the same name in <code>includes/list-tabs.njk</code> (the <code>namedButton</code> macro).</td>
-                </tr>
-              </tbody>
-            </table>
+            <p class="govuk-body">Nothing to resolve.</p>
           </section>
 
           <section id="not-blocking">
@@ -145,6 +121,18 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-10">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-10">A11Y-10</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> The admin user&rsquo;s Completed tab: when an organisation has two completed submissions on one page, both checkboxes get the same id. The second checkbox has no accessible name, and the first is named twice (&ldquo;Select Beyondly Select Beyondly&rdquo;). Seen on compliance schemes page 1 (Beyondly, 454647) and direct producers page 3 (100105, 100167). axe returned it as incomplete (<code>duplicate-id-aria</code>, <code>form-field-multiple-labels</code>). New since 20 November: the Completed tab had no checkboxes then (they came with <code>879dca40</code>, 3 December).</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed on 8 December: each row&rsquo;s id and its label&rsquo;s <code>for</code> now end with the row&rsquo;s place in the list (<code>includes/list-table-cells.njk</code>). Re-tested: on the compliance schemes Completed tab, both Beyondly rows have their own id and label; no id repeats on either Completed page. The shared <code>v4/includes/allocation/table-cells.njk</code> still builds the id the old way, for the other v4 lists.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-12">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-12">A11Y-12</a></td>
+                  <td class="govuk-table__cell"><strong>2.5.3 Label in Name (A).</strong> The new Assign to me link on certificate details shows &ldquo;Assign to me&rdquo;, but its name is &ldquo;Assign Greenyard Frozen UK Ltd certificate to me&rdquo;: the hidden text splits the visible words. The name contains the visible words but not as one string, which W3C gives as a failure (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F96">F96</a>, example 2). Someone using speech recognition who says &ldquo;click Assign to me&rdquo; may not reach it. The link is new since 20 November (<code>085eac79</code>). The list&rsquo;s &ldquo;Assign to me&rdquo; buttons, from the shared allocation code, had the same pattern then; that check left allocation out. axe&rsquo;s rule for this cannot see hidden text.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed on 8 December: <code>assignToMeNamed</code> is now &ldquo;Assign to me{hidden}&rdquo;, so the hidden text comes after the visible words. The link&rsquo;s name is now &ldquo;Assign to me Offset Print &amp; Packaging Ltd certificate&rdquo;, and the list&rsquo;s buttons &ldquo;Assign to me selected unassigned submissions&rdquo;. The visible words did not change.</td>
+                </tr>
                 <tr class="govuk-table__row" id="a11y-01">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-01">A11Y-01</a></td>
                   <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> On the cancelled submission, the materials table&rsquo;s scroll area pointed to a heading that had no id, so a screen reader announced it with no name.</td>
