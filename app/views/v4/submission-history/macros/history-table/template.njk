@@ -13,15 +13,16 @@
 #}
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{%- set _words = pageContent("v4/submission-history/macros/history-table/template") %}
 
-{% set _head = [{ text: "Relevant year" }, { text: "Reference number" }] if params.showReference else [{ text: "Submission period" }] %}
+{% set _head = [{ text: _words.columns.relevantYear }, { text: _words.columns.referenceNumber }] if params.showReference else [{ text: _words.columns.submissionPeriod }] %}
 {% set _head = (_head.push(
-  { text: "Date submitted" },
-  { text: "Submission type" },
-  { text: "Submission status" }
+  { text: _words.columns.dateSubmitted },
+  { text: _words.columns.submissionType },
+  { text: _words.columns.submissionStatus }
 ), _head) %}
 {% set _head = (_head.push(
-  { html: '<span class="govuk-visually-hidden">Download</span>' }
+  { html: '<span class="govuk-visually-hidden">' + _words.columns.download + '</span>' }
 ), _head) %}
 
 {% if params.rows and params.rows.length > 0 %}
@@ -29,11 +30,11 @@
   {% for entry in params.rows %}
     {% set label = entry.ref if params.showReference else entry.period %}
     {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
-    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ entry.downloadHref or params.downloadHref }}" download>Download<span class="govuk-visually-hidden"> for {{ label }}</span></a>{% endset %}
+    {% set downloadHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ entry.downloadHref or params.downloadHref }}" download>{{ _words.download }}<span class="govuk-visually-hidden">{{ _words.downloadHidden | fill({ label: label }) }}</span></a>{% endset %}
     {% set row = [{ text: entry.year }, { text: entry.ref }] if params.showReference else [{ text: entry.period }] %}
     {% set row = (row.push(
       { text: entry.date },
-      { text: "Re-submission" if entry.resubmission else "First submission" },
+      { text: _words.submissionType.resubmission if entry.resubmission else _words.submissionType.first },
       { html: statusTagHtml }
     ), row) %}
     {% set row = (row.push({ html: downloadHtml }), row) %}
@@ -41,7 +42,7 @@
   {% endfor %}
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
-      caption: "Historical data submissions",
+      caption: _words.caption,
       captionClasses: "govuk-visually-hidden",
       firstCellIsHeader: true,
       head: _head,
@@ -49,5 +50,5 @@
     }) }}
   </div>
 {% else %}
-  <p class="govuk-body"><span class="app-empty-state">No data</span></p>
+  <p class="govuk-body"><span class="app-empty-state">{{ _words.noData }}</span></p>
 {% endif %}

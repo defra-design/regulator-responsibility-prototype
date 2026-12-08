@@ -14,26 +14,27 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/submission-history/historical-submissions") %}
 
 {% block pageTitle %}
-  Submission history - GOV.UK
+  {{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
-  {{ wrcHeading({ text: "Submission history", caption: submission.orgName }) }}
+  {{ wrcHeading({ text: words.heading, caption: submission.orgName }) }}
 
   {% set hidePowerBi = true %}
   {% include "v4/" + section + "/includes/organisation-summary.njk" %}
 
   <hr class="govuk-section-break govuk-section-break--l">
 
-  <h2 class="govuk-heading-m">Historical data submissions</h2>
+  <h2 class="govuk-heading-m">{{ words.tableHeading }}</h2>
   {% from "v4/submission-history/macros/history-table/macro.njk" import submissionHistory %}
   {{ submissionHistory({
     rows: history,
