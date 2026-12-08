@@ -38,6 +38,9 @@ banners:
   commentError: Enter a note
   # A decision that did not save
   saveFailed: "[Error message]"
+  # Once, after Assign to me or Unassign in the Assigned to row
+  assignBanner: "{orgName} submission is assigned to you"
+  unassignBanner: "{orgName} submission is unassigned"
   # Once, after the regulator accepts
   acceptBanner:
     title: "{Document} accepted"

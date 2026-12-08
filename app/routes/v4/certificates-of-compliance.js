@@ -86,8 +86,9 @@ var SESSION_KEYS = {
   COMMENTS: KEY_PREFIX + 'case-comments',
   UNASSIGN_EVENTS: KEY_PREFIX + 'unassign-events',
   ACCEPT_SUCCESS: KEY_PREFIX + 'accept-success',
-  // Assign to me from the details page: the Case assigned banner, once.
+  // Assign to me or Unassign from the details page: its banner, once.
   ASSIGN_SUCCESS: KEY_PREFIX + 'detail-assign-success',
+  UNASSIGN_SUCCESS: KEY_PREFIX + 'detail-unassign-success',
   CANCEL_SUCCESS: KEY_PREFIX + 'cancel-success',
   // A decision that did not save (CS-07). Set by ?v4-save-fails=yes on any page.
   SAVE_FAILED: KEY_PREFIX + 'save-failed',
@@ -1952,6 +1953,8 @@ function registerM3AllocationRoutes (router) {
     if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
     var assignSuccess = req.session.data[SESSION_KEYS.ASSIGN_SUCCESS] === orgId
     if (assignSuccess) delete req.session.data[SESSION_KEYS.ASSIGN_SUCCESS]
+    var unassignSuccess = req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS] === orgId
+    if (unassignSuccess) delete req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS]
 
     res.render(version + ROUTE_ROOT + '/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
@@ -1964,6 +1967,7 @@ function registerM3AllocationRoutes (router) {
       cancelSuccess: cancelSuccess,
       saveFailed: saveFailed,
       assignSuccess: assignSuccess,
+      unassignSuccess: unassignSuccess,
       // The Assign to me and Unassign links in the Assigned to row.
       assignToMeUrl: '/' + version + ROUTE_ROOT + '/admin-user/assign-case-to-me?orgId=' + encodeURIComponent(orgId),
       unassignUrl: '/' + version + ROUTE_ROOT + '/admin-user/unassign-case?orgId=' + encodeURIComponent(orgId),
@@ -2020,7 +2024,9 @@ function registerM3AllocationRoutes (router) {
   detailAllocationRoute('assign-case-to-me', function (req, orgId) {
     if (alloc.assignOne(req, orgId, (req.session.data.currentUser || {}).id)) req.session.data[SESSION_KEYS.ASSIGN_SUCCESS] = orgId
   })
-  detailAllocationRoute('unassign-case', function (req, orgId) { alloc.unassignOne(req, orgId) })
+  detailAllocationRoute('unassign-case', function (req, orgId) {
+    if (alloc.unassignOne(req, orgId)) req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS] = orgId
+  })
 
   registerDecisionRoutes(router, 'admin-user', 'team-lead', SESSION_KEYS.ALLOCATIONS)
 

@@ -71,13 +71,13 @@
         </div>
       </div>
     {% endif %}
-    {% if assignSuccess %}
+    {# Once, after Assign to me or Unassign in the Assigned to row #}
+    {% if assignSuccess or unassignSuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {# The list's own Assign to me banner: "1 submission assigned to you" #}
-          {% set _listMessages = pageContent("v4/includes/allocation/list-messages") %}
+          {% set _bannerText = (words.banners.assignBanner if assignSuccess else words.banners.unassignBanner) | fill({ orgName: cert.orgName }) %}
           {{ govukNotificationBanner({
-            html: '<p class="govuk-notification-banner__heading">' + (_listMessages.selfAssigned | fill({ count: 1, noun: "submission", s: "" })) + '</p>',
+            html: '<p class="govuk-notification-banner__heading">' + (_bannerText | escape) + '</p>',
             type: "success"
           }) }}
         </div>
