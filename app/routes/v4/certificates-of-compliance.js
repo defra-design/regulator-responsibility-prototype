@@ -241,7 +241,7 @@ function validTab (tab, cancelledTabOn) {
 
 // Feature flag (?a21-cancelled-tab=on, or the home page's feature flags):
 // Completed becomes Accepted, and cancellations get their own tab with main's
-// columns. So five tabs fit at 960, Assigned to me and Assigned to team merge
+// columns. So five tabs fit at 960, Assigned to me and Assigned to others merge
 // into one Assigned tab of two tables, Assigned to me then Assigned to others,
 // each sorted as the team tab always was (brief
 // 2026-11-12-v4-certificates-tabs-wrap). Tabs keep the ids 'team' and

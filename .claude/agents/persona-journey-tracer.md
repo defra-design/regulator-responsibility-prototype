@@ -111,7 +111,7 @@ v4 has two personas, defined in `PERSONAS` in `app/lib/v4/allocation-layer.js` a
 
 ### What each persona should see in v4
 
-- **Admin user**: every case in the nation's pool. Tabs from `adminTabs()` in `app/lib/v4/allocation-workflows.js`: Unassigned (Assign, Assign to me), Assigned to me and Assigned to team (Unassign only), Completed (read-only, Assigned to shows who decided). Only the admin user reaches the allocation routes (`register()` in `allocation-layer.js`). Open tabs are oldest first; Completed newest first.
+- **Admin user**: every case in the nation's pool. Tabs from `adminTabs()` in `app/lib/v4/allocation-workflows.js`: Unassigned (Assign, Assign to me), Assigned to me and Assigned to others (Unassign only), Completed (read-only, Assigned to shows who decided). Only the admin user reaches the allocation routes (`register()` in `allocation-layer.js`). Open tabs are oldest first; Completed newest first.
 - **Basic user**: only their own cases, as To action and Completed (`ownWorkTabs()`). Completed holds only what they decided. Search finds only their own cases. No allocation controls. They never assign work to themselves: by design, not a gap.
 - **Detail pages**: `detailLocals()` returns `canDecide: true` for anyone who can open the case (team decision, 22 Oct 2026), and every decision is recorded with who made it. A basic user deciding a case they do not hold is allowed, not a bug.
 - **Who holds what**: `byHolder()` in `allocation-layer.js`. A queried registration is still work, held by whoever queried it.

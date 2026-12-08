@@ -18,7 +18,7 @@ adminTabs:
     captionText: Assigned to you
     emptyText: "You have no {noun}s assigned to you."
   team:
-    label: Assigned to team
+    label: Assigned to others
     summaryText: "{noun}{n_s} assigned to the team"
     captionText: "{Noun}s assigned to the team"
     buttonObject: "{noun}s assigned to the team"
