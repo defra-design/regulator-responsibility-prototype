@@ -9,7 +9,7 @@ empty:
   assignFirstRelease: "Select a {noun} to assign"
   assignCaseworker: "Select a {noun} to assign to a basic user"
   unassign: "Select a {noun} to unassign"
-  assignToMe: "Select a {noun} to assign to you"
+  assignToMe: "Select a {noun} to assign"
 alreadyUnassigned:
   one: "This {noun} is already unassigned"
   many: "These {noun}s are already unassigned"
