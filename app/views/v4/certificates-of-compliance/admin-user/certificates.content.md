@@ -9,6 +9,7 @@ errorPrefix: "Error: "
 pageTitle: Certificates and statements of compliance — Admin user — pEPR – GOV.UK
 back: Back to home
 deadlineNotice: The submission deadline of 31 January 2027 has passed.
+# ── START feature flag: Re-introduce the cancelled tab for CSoC ──
 # Feature flag only: these words show only when "Re-introduce the cancelled
 # tab for CSoC" is ticked in the home page's feature flags (a21-cancelled-tab).
 cancelledTabFlag:
@@ -31,4 +32,5 @@ cancelledTabFlag:
     heading: Assigned to others
     buttonObject: submissions assigned to others
     empty: No submissions assigned to others.
+# ── END feature flag: Re-introduce the cancelled tab for CSoC ──
 ---
