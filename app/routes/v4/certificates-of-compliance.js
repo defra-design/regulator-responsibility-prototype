@@ -297,9 +297,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) { res.redirect(base + '/certificates'); return null }
     if (allowed && !allowed(cert)) { res.redirect(detailsUrl(orgId)); return null }
     // Only the person a certificate is assigned to can accept or cancel it,
-    // at every step (user, 2 Dec 2026). The details page says why.
+    // at every step (user, 2 Dec 2026). The details page says who can.
     if (allowed && holderOnly && !alloc.holds(req, orgId)) {
-      alloc.refuse(req, orgId)
       res.redirect(detailsUrl(orgId))
       return null
     }

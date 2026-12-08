@@ -224,10 +224,7 @@ function createAllocation (config) {
     // producer -> whoever last held it, so a re-submission goes back to them
     // after every one of its submissions has been decided (brief
     // 2026-12-02-action-only-assigned-cases, S31).
-    LAST_HOLDERS: prefix + 'last-holders',
-    // A decision refused because the case is not the user's: the details page
-    // says so once (S1, S2).
-    REFUSED: prefix + 'decision-refused'
+    LAST_HOLDERS: prefix + 'last-holders'
   }
 
   var subNavParam = config.subNavParam || null
@@ -446,11 +443,6 @@ function createAllocation (config) {
     return !!holder && holder === user.id
   }
 
-  // A decision route that is refused: the details page says why, once.
-  function refuse (req, id) {
-    req.session.data[keys.REFUSED] = String(id)
-  }
-
   // Give each producer in `owners` to its holder ('' releases it).
   function assignFamilies (req, owners) {
     var bag = allocations(req)
@@ -593,8 +585,6 @@ function createAllocation (config) {
   function detailLocals (req, id) {
     var user = req.session.data.currentUser || {}
     var assignee = allocations(req)[id] || null
-    var refused = req.session.data[keys.REFUSED] === String(id)
-    if (refused) delete req.session.data[keys.REFUSED]
     var isMine = !!assignee && assignee === user.id
     return {
       allocatedToName: assignee ? nameOf(assignee) : null,
@@ -602,8 +592,7 @@ function createAllocation (config) {
       // Anyone can open a case, but only the person it is assigned to can
       // action it (BA requirement, user 2 Dec 2026; replaces the 22 Oct 2026
       // decision that anyone could). Every decision route checks it too.
-      canDecide: isMine,
-      decisionRefused: refused
+      canDecide: isMine
     }
   }
 
@@ -1027,7 +1016,6 @@ function createAllocation (config) {
     detailLocals: detailLocals,
     holds: holds,
     release: release,
-    refuse: refuse,
     ownersByFamily: ownersByFamily,
     assignFamilies: assignFamilies,
     assignOne: assignOne,

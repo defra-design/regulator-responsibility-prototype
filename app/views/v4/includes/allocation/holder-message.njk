@@ -3,24 +3,16 @@
 
    Anyone can open a case, but only the person it is assigned to can action
    it (brief 2026-12-02-action-only-assigned-cases, user 2 Dec 2026). Anyone
-   else sees a message in place of the decision buttons, and a decision the
-   routes refused (a stale page, a typed address) is explained once at the
-   top of the page. The refused banner is still a placeholder (brief
-   section 4).
+   else sees a message in place of the decision buttons. A decision the
+   routes refuse (a stale page, a typed address) goes back to the details
+   page with no banner: the message says who can act (user, 8 Dec 2026).
 
    Import with context:
      {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
 
-   holder: { canDecide, allocatedToName, decisionRefused }, from the
+   holder: { canDecide, allocatedToName }, from the
    allocation layer's detailLocals.
    ============================================================ #}
-
-{% macro refusedBanner(holder) %}
-  {% set _words = pageContent("v4/includes/allocation/holder-message") %}
-  {% if holder and holder.decisionRefused %}
-    {{ govukNotificationBanner({ text: _words.refusedBanner }) }}
-  {% endif %}
-{% endmacro %}
 
 {# noun: the page's own word for the case (application, submission,
    certificate or statement). Wording from the user, polished by the content

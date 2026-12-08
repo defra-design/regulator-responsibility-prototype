@@ -48,15 +48,6 @@ test('only the person a case is assigned to can action it', () => {
   expect(alloc.detailLocals(req, 'B')).toMatchObject({ canDecide: false, allocatedToName: null })
 })
 
-test('a refused decision is reported once, on that case only', () => {
-  const { alloc, req } = setup()
-  req.session.data['a21-test-allocations'] = { A: 'someone' }
-  alloc.refuse(req, 'A')
-  expect(alloc.detailLocals(req, 'A-R1').decisionRefused).toBe(false)
-  expect(alloc.detailLocals(req, 'A').decisionRefused).toBe(true)
-  expect(alloc.detailLocals(req, 'A').decisionRefused).toBe(false)
-})
-
 test('a final decision leaves only that submission held by no one', () => {
   const { rows, alloc, req, bag } = setup()
   req.session.data['a21-test-allocations'] = { A: 'me', 'A-R1': 'me', B: '' }
