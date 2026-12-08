@@ -141,11 +141,18 @@ function middleware (req, res, next) {
   if (!req.path.startsWith(PREFIX + '/v4/')) return next()
   const target = req.originalUrl.slice(PREFIX.length)
   req.url = req.url.slice(PREFIX.length)
+  // Words the route reads before it renders (tab labels, column headings)
+  // count too, so the list starts with the request.
+  // shortcut: one list for the whole app, so two requests at once could mix
+  // their files; fine for one person running it locally, use AsyncLocalStorage
+  // if /content is ever served to many.
+  const used = []
+  pageContent.record(used)
+  // A redirect or an error never reaches the render below
+  res.on('close', () => pageContent.record(null))
   const render = res.render.bind(res)
   res.render = function (view, locals, callback) {
     if (typeof locals === 'function') { callback = locals; locals = {} }
-    const used = []
-    pageContent.record(used)
     render(view, locals || {}, function (err, html) {
       pageContent.record(null)
       if (err) return callback ? callback(err) : next(err)

@@ -27,6 +27,7 @@ function check (value, where, file) {
 }
 
 function load (name) {
+  if (log && !log.includes(name)) log.push(name)
   const file = fileFor(name)
   const mtime = fs.statSync(file).mtimeMs
   const hit = cache.get(file)
@@ -39,15 +40,14 @@ function load (name) {
   return words
 }
 
-// While the /content view renders a page it gives a list here, to learn
-// which words files the page used (macros cannot see the page's variables,
-// so the list is kept here). Rendering is synchronous, so renders never mix.
+// While the /content view shows a page it gives a list here, to learn which
+// words files the page used, read by its route or its templates (macros
+// cannot see the page's variables, so the list is kept here).
 let log = null
 const record = list => { log = list }
 
 // Nunjucks global
 function pageContent (name) {
-  if (log && !log.includes(name)) log.push(name)
   return load(name)
 }
 

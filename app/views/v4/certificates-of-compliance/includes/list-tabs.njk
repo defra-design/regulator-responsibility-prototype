@@ -10,6 +10,11 @@
    does both (sortAndPageTab in app/lib/v4/allocation-list-view.js), and
    sets tab.sort and tab.pagination.
 
+   The tab labels, summaries, captions and empty text come from the shared
+   tab words, pageContent("v4/includes/allocation/tabs-list"), which
+   allocation-workflows.js reads. The /content view follows that name to
+   list this list among the pages the shared words reach.
+
    Expects (set by the calling page, or passed by the route):
      wf                workflow config — idField, idParam, rowLabelField,
                        rowIdAttr

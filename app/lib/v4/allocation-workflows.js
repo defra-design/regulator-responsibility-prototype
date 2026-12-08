@@ -18,6 +18,10 @@
 // Exports: registration, certificates, packagingData, approvedPersons, get
 // ============================================
 
+// Tab, column and sub navigation words shown on the CSoC list come from words
+// files (app/lib/page-content.js); the other workflows' own words are still here.
+var pageContent = require('../page-content')
+
 // --------------------------------------------
 // Shared copy
 // --------------------------------------------
@@ -83,32 +87,26 @@ function assignedToColumn (opts) {
   }
 }
 
+// A tab's words (label, summaryText, captionText, emptyText, buttonObject)
+// from the shared tabs words file, with {noun} and {Noun} filled. Read on
+// each call, so an edit shows on the next page load.
+function tabWords (group, id, noun) {
+  var words = pageContent.load('v4/includes/allocation/tabs-list')[group][id]
+  if (!words) throw new Error('v4/includes/allocation/tabs-list.content.md: no words for ' + group + '.' + id)
+  var gaps = { noun: noun, Noun: noun.charAt(0).toUpperCase() + noun.slice(1) }
+  var out = {}
+  Object.keys(words).forEach(function (k) { out[k] = pageContent.fill(words[k], gaps) })
+  return out
+}
+
 // The two own-work tabs a basic user sees. Copy and labels are the same in
 // every workflow — "To action" and "Completed", the certificates journey's
 // labels, settled for every process on 13 October 2026. `noun` as adminTabs'.
 function ownWorkTabs (noun) {
   var n = noun || 'submission'
   return [
-    {
-      id: 'to-action',
-      label: 'To action',
-      dataKey: 'mineTab',
-      sortColumn: 'date',
-      sortDir: 'ascending',
-      summaryText: n + '{n_s} to action',
-      captionText: 'Active ' + n + 's',
-      emptyText: 'You have no ' + n + 's to action.'
-    },
-    {
-      id: 'completed',
-      label: 'Completed',
-      dataKey: 'mineCompletedTab',
-      sortColumn: 'date',
-      sortDir: 'descending',
-      summaryText: 'completed ' + n + '{n_s}',
-      captionText: 'Completed ' + n + 's',
-      emptyText: 'No completed ' + n + 's.'
-    }
+    Object.assign({ id: 'to-action', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending' }, tabWords('ownWorkTabs', 'to-action', n)),
+    Object.assign({ id: 'completed', dataKey: 'mineCompletedTab', sortColumn: 'date', sortDir: 'descending' }, tabWords('ownWorkTabs', 'completed', n))
   ]
 }
 
@@ -119,27 +117,33 @@ function ownWorkTabs (noun) {
 // or 'application'. `kind` says which actions the tab offers.
 function adminTabs (noun) {
   var n = noun || 'submission'
-  var N = n.charAt(0).toUpperCase() + n.slice(1)
   return [
-    { id: 'unassigned', kind: 'unassigned', label: 'Unassigned', dataKey: 'unassignedTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'unassigned ' + n + '{n_s}', captionText: 'Unassigned ' + n + 's', emptyText: 'No unassigned ' + n + 's.', noUnassign: true, downloadable: true },
-    { id: 'mine', kind: 'mine', label: 'Assigned to me', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending', summaryText: 'assigned to you', captionText: 'Assigned to you', emptyText: 'You have no ' + n + 's assigned to you.' },
+    Object.assign({ id: 'unassigned', kind: 'unassigned', dataKey: 'unassignedTab', sortColumn: 'date', sortDir: 'ascending', noUnassign: true, downloadable: true }, tabWords('adminTabs', 'unassigned', n)),
+    Object.assign({ id: 'mine', kind: 'mine', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending' }, tabWords('adminTabs', 'mine', n)),
     // Every row here is held, so it goes back to the pot before anyone else
     // can take it: Unassign is the only action.
-    { id: 'team', kind: 'team', label: 'Assigned to team', dataKey: 'teamTab', sortColumn: 'date', sortDir: 'ascending', summaryText: n + '{n_s} assigned to the team', captionText: N + 's assigned to the team', buttonObject: n + 's assigned to the team', emptyText: 'No ' + n + 's assigned to the team.', downloadable: true, unassignOnly: true },
+    Object.assign({ id: 'team', kind: 'team', dataKey: 'teamTab', sortColumn: 'date', sortDir: 'ascending', downloadable: true, unassignOnly: true }, tabWords('adminTabs', 'team', n)),
     // Decided work, tagged with its status, with whoever decided it. Held by
     // no one once decided, so Assign and Assign to me take a case to cancel
     // it (user, 2 Dec 2026).
-    { id: 'completed', kind: 'completed', label: 'Completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', summaryText: 'completed ' + n + '{n_s}', captionText: 'Completed ' + n + 's', emptyText: 'No completed ' + n + 's.', noUnassign: true, downloadable: true }
+    Object.assign({ id: 'completed', kind: 'completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', noUnassign: true, downloadable: true }, tabWords('adminTabs', 'completed', n))
   ]
 }
 
+// Words from the nav's words file, read on each use so an edit shows on the
+// next page load.
 var PRODUCER_TYPE_SUB_NAV = {
-  ariaLabel: 'Filter by producer type',
   param: 'producer-type',
-  items: [
-    { value: 'direct-producer', label: 'Direct producers' },
-    { value: 'compliance-scheme', label: 'Compliance schemes' }
-  ]
+  get ariaLabel () {
+    return pageContent.load('v4/certificates-of-compliance/includes/list-producer-type-nav').ariaLabel
+  },
+  get items () {
+    var navWords = pageContent.load('v4/certificates-of-compliance/includes/list-producer-type-nav')
+    return [
+      { value: 'direct-producer', label: navWords.items['direct-producer'] },
+      { value: 'compliance-scheme', label: navWords.items['compliance-scheme'] }
+    ]
+  }
 }
 
 // The registration lanes: lib/data/registrations.js, shared with CDP
@@ -272,13 +276,14 @@ var certificates = {
   // producers, Regulation 43 for schemes. The admin list allocates and
   // leaves those figures to the submission page.
   columnsFor: function (producerType, options) {
+    var cellWords = pageContent.load('v4/certificates-of-compliance/includes/list-table-cells')
     var showObligations = !!(options || {}).obligations
     var obligationColumns = showObligations && producerType !== 'compliance-scheme'
       ? [
         {
           key: 'obligations',
           kind: 'binary-tag',
-          label: 'Recycling obligations',
+          label: cellWords.columns.recyclingObligations,
           ariaSort: true,
           field: 'obligationStatus',
           equals: 'met',
@@ -289,7 +294,7 @@ var certificates = {
         {
           key: 'percentage',
           kind: 'percent',
-          label: 'Percentage met',
+          label: cellWords.columns.percentageMet,
           ariaSort: true,
           field: 'obligationPercent',
           sortValue: { fallback: { field: 'obligationPercent' } }
@@ -301,7 +306,7 @@ var certificates = {
         {
           key: 'reg43',
           kind: 'binary-tag',
-          label: 'Regulation 43',
+          label: cellWords.columns.regulation43,
           ariaSort: true,
           field: 'reg43Status',
           equals: 'compliant',
@@ -322,13 +327,13 @@ var certificates = {
       : obligationColumns
 
     return [
-      nameColumn({ hrefField: 'viewUrl' }),
-      { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' }
+      nameColumn({ label: cellWords.columns.organisationName, hrefField: 'viewUrl' }),
+      { key: 'orgId', kind: 'text', label: cellWords.columns.organisationId, field: 'orgId' }
     ].concat(middle).concat([
       {
         key: 'date',
         kind: 'date',
-        label: 'Date submitted',
+        label: cellWords.columns.dateSubmitted,
         ariaSort: true,
         dataType: 'date',
         // The Not submitted tab is entirely rows with no submission date.
@@ -348,11 +353,11 @@ var certificates = {
         }
       },
       // Named as in search (decision, 2 Nov 2026).
-      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed'], 'Submission status'),
+      statusColumn(['unassigned', 'team', 'mine', 'to-action', 'completed'], cellWords.columns.submissionStatus),
       // Completed keeps the column, headed for who decided it: open work is
       // assigned, accepted or cancelled work was actioned.
-      assignedToColumn({ omitTabs: ['unassigned', 'mine', 'to-action', 'completed'] }),
-      Object.assign(assignedToColumn(), { key: 'actioned-by', label: 'Actioned by', omitTabs: null, tabs: ['completed'] })
+      Object.assign(assignedToColumn({ omitTabs: ['unassigned', 'mine', 'to-action', 'completed'] }), { label: cellWords.columns.assignedTo }),
+      Object.assign(assignedToColumn(), { key: 'actioned-by', label: cellWords.columns.actionedBy, omitTabs: null, tabs: ['completed'] })
     ])
   },
 
@@ -360,31 +365,33 @@ var certificates = {
   // user's search, not the admin's, so each matches its own list (schemes:
   // Regulation 43 only, decision 2 Nov 2026).
   searchColumnsFor: function (producerType, options) {
+    var cellWords = pageContent.load('v4/certificates-of-compliance/includes/list-table-cells')
     var middle = !(options || {}).obligations ? [] : producerType === 'compliance-scheme'
       ? [
-        { key: 'reg43', kind: 'binary-tag', label: 'Regulation 43', field: 'reg43Status', equals: 'compliant', trueLabel: 'Compliant', falseLabel: 'Not compliant', emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] }, emptyText: 'No data' }
+        { key: 'reg43', kind: 'binary-tag', label: cellWords.columns.regulation43, field: 'reg43Status', equals: 'compliant', trueLabel: 'Compliant', falseLabel: 'Not compliant', emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] }, emptyText: 'No data' }
       ]
       : [
-        { key: 'obligations', kind: 'binary-tag', label: 'Recycling obligations', field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' },
-        { key: 'percentage', kind: 'percent', label: 'Percentage met', field: 'obligationPercent' }
+        { key: 'obligations', kind: 'binary-tag', label: cellWords.columns.recyclingObligations, field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' },
+        { key: 'percentage', kind: 'percent', label: cellWords.columns.percentageMet, field: 'obligationPercent' }
       ]
 
     // The same columns, in the same order, as main's search results.
     return [
-      { key: 'name', kind: 'link', label: 'Organisation name', field: 'orgName', hrefField: 'viewUrl' },
-      { key: 'orgId', kind: 'text', label: 'Organisation ID', field: 'orgId' },
-      { key: 'status', kind: 'tag', label: 'Submission status', field: 'displayStatus', classField: 'displayStatusClass' }
+      { key: 'name', kind: 'link', label: cellWords.columns.organisationName, field: 'orgName', hrefField: 'viewUrl' },
+      { key: 'orgId', kind: 'text', label: cellWords.columns.organisationId, field: 'orgId' },
+      { key: 'status', kind: 'tag', label: cellWords.columns.submissionStatus, field: 'displayStatus', classField: 'displayStatusClass' }
     ].concat(middle).concat([
       // When THIS submission arrived. A Not submitted one never did.
-      { key: 'submitted', kind: 'date', label: 'Date submitted', field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: 'No data', noDataText: 'No data' }
+      { key: 'submitted', kind: 'date', label: cellWords.columns.dateSubmitted, field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: 'No data', noDataText: 'No data' }
     ])
   },
 
   // The list is the pending work, split by who holds it, plus what is done.
-  // Not submitted is not work anyone holds, so it has no tab.
-  tabs: adminTabs('submission'),
+  // Not submitted is not work anyone holds, so it has no tab. Getters, so
+  // the tab words are read on each use.
+  get tabs () { return adminTabs('submission') },
 
-  ownWorkTabs: ownWorkTabs(),
+  get ownWorkTabs () { return ownWorkTabs() },
 
   headlineHeading: 'Pending submissions',
   // A certificate's figure is not a single status: it is read from the

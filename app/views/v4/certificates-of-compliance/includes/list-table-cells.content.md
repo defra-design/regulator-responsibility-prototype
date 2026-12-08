@@ -1,9 +1,9 @@
 ---
 # Words inside the allocation tables' cells and headers (list-table-cells.njk).
 # Used by the list tabs and the search results on every list that renders the
-# shared table. Words a workflow sets itself (column labels, empty text) live
-# in app/lib/v4/allocation-workflows.js; the words here are what a column
-# falls back to.
+# shared table. columns are the CSoC list's column headings, read by
+# app/lib/v4/allocation-workflows.js. A column's tag labels and empty text
+# are still set there; the words here are what a column falls back to.
 # {name} is the organisation or person on the row.
 section: Table cells and select boxes
 noData: No data
@@ -11,4 +11,14 @@ dash: "—"
 unassigned: Unassigned
 selectAll: Select all
 selectRow: "Select {name}"
+columns:
+  organisationName: Organisation name
+  organisationId: Organisation ID
+  recyclingObligations: Recycling obligations
+  percentageMet: Percentage met
+  regulation43: Regulation 43
+  dateSubmitted: Date submitted
+  submissionStatus: Submission status
+  assignedTo: Assigned to
+  actionedBy: Actioned by
 ---

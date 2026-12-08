@@ -90,3 +90,22 @@ describe('/content tables', () => {
     expect(t[1].rows).toEqual([[{ text: 'banners.title' }, { text: 'Done' }]])
   })
 })
+
+// Tab, column and sub navigation words that allocation-workflows.js reads by
+// a key chosen in code, which the key check above cannot see.
+describe('v4 allocation words read in JS', () => {
+  const wf = require('../../app/lib/v4/allocation-workflows')
+  const words = x => typeof x === 'string' && x.length > 0
+  test.each(['submission', 'application'])('every tab has its words (%s)', noun => {
+    for (const t of wf.adminTabs(noun).concat(wf.ownWorkTabs(noun))) {
+      expect([t.id, [t.label, t.summaryText, t.captionText, t.emptyText].every(words)]).toEqual([t.id, true])
+    }
+  })
+  test('every CSoC column and the producer type navigation have their words', () => {
+    const c = wf.certificates
+    const columns = ['direct-producer', 'compliance-scheme'].flatMap(p =>
+      [{}, { obligations: true }].flatMap(o => c.columnsFor(p, o).concat(c.searchColumnsFor(p, o))))
+    expect(columns.filter(col => !words(col.label)).map(col => col.key)).toEqual([])
+    expect(words(c.subNav.ariaLabel) && c.subNav.items.every(i => words(i.label))).toBe(true)
+  })
+})
