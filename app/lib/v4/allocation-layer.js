@@ -888,7 +888,7 @@ function createAllocation (config) {
       var fieldIds = Object.keys(fieldErrors)
       var groupError = null
       if (!fieldIds.length && total < 1) groupError = 'Assign one or more ' + wf.copy.noun + 's'
-      else if (!fieldIds.length && total > pool.length) groupError = 'You can only assign ' + pool.length + ' ' + wf.copy.noun + (pool.length === 1 ? '' : 's') + ' total'
+      else if (!fieldIds.length && total > pool.length) groupError = 'You have assigned ' + (total - pool.length) + ' too many ' + wf.copy.noun + 's'
       if (fieldIds.length || groupError) {
         var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
         if (groupError) summary.push({ text: groupError, href: '#count-' + members[0].id })
