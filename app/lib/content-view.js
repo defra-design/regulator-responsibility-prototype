@@ -111,19 +111,15 @@ function model (target, view, html, used) {
     // A words file with no template beside it has an unknown reach: never "only this page"
     known: Boolean(usedOn[name]),
     usedOn: (usedOn[name] || [view]).map(p => '/' + p)
-  })), textOf(body ? body[0] : html)).flatMap(f => {
-    const file = path.join(VIEWS, f.file)
-    const lines = fs.readFileSync(file, 'utf8').split('\n')
-    // The group's own line (`banners:`), or the top level's `section:` line
-    const lineOf = key => lines.findIndex(l => l.startsWith((key || 'section') + ':')) + 1 || 1
-    return groups(pageContent.load(f.name)).map(g => ({ ...f, ...g, editUrl: editorUrl(file, lineOf(g.key)) }))
-  })
+  })), textOf(body ? body[0] : html)).flatMap(f => groups(pageContent.load(f.name)).map(g => ({ ...f, ...g })))
   const own = files.filter(f => f.known && f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
   return {
     pagePath: target.split('?')[0],
     pageUrl: target,
     pageName: h1 ? textOf(h1[1]) : target.split('?')[0],
     hasWords: files.length > 0,
+    // One button opens the page's own words file, the first in page order
+    editUrl: own.length ? editorUrl(path.join(VIEWS, own[0].file), 1) : null,
     own,
     shared: files.filter(f => !own.includes(f))
   }
