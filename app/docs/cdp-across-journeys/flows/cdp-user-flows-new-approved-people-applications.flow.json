@@ -1,0 +1,920 @@
+{
+  "title": "CDP user flows: new approved people applications",
+  "description": "The first CDP release splits approved people into three pages: new approved person applications in the new service, and the current service's two pages for changes of approved person, delegated people, removing and nominating.",
+  "topic": "cdp-across-journeys",
+  "slug": "cdp-user-flows-new-approved-people-applications",
+  "date": "2026-12-08",
+  "tileWidth": 550,
+  "scenarios": [
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "Assign applications to the team",
+      "description": "Select applications in Unassigned, set how many each person gets, check and confirm.",
+      "steps": [
+        {
+          "id": "a-list",
+          "url": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+          "label": "Unassigned",
+          "setup": [
+            {
+              "check": "#select-app-9505-unassigned"
+            },
+            {
+              "check": "#select-app-9504-unassigned"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Assign selected unassigned applications\"s]",
+              "label": "Assign"
+            }
+          ],
+          "maxHeight": 1500
+        },
+        {
+          "id": "a-counts",
+          "url": "/v4/approved-persons/distribute-settings",
+          "label": "Set how many each person gets",
+          "setup": [
+            {
+              "fill": [
+                "#count-cs-cw-17",
+                "1"
+              ]
+            },
+            {
+              "fill": [
+                "#count-cs-cw-18",
+                "1"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "a-review",
+          "url": "/v4/approved-persons/distribute-review",
+          "label": "Check the split",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm\")",
+              "label": "Confirm"
+            }
+          ]
+        },
+        {
+          "id": "a-done",
+          "url": "/v4/approved-persons/index?tab=unassigned",
+          "label": "Back on Unassigned, with a banner",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "New approved person verified on Companies House: auto accepted",
+      "description": "Verified via the front end. The system accepts it, so it goes straight to Completed with no one assigned.",
+      "steps": [
+        {
+          "id": "e-list",
+          "url": "/v4/approved-persons/index?persona=admin-user&tab=completed&sort=status%5Bdesc%5D",
+          "label": "Completed, sorted by status",
+          "next": [
+            {
+              "click": "main table tr:has-text(\"Auto accepted\") a[href*=\"organisation-details\"]",
+              "label": "Organisation name"
+            }
+          ],
+          "maxHeight": 1500
+        },
+        {
+          "id": "e-org",
+          "label": "Auto accepted, verified on Companies House",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "New approved person on Companies House that couldn't be verified: take it and accept it",
+      "description": "Not verified, needs assessing. The Companies House check was down, so the details were entered by hand.",
+      "steps": [
+        {
+          "id": "k-list",
+          "url": "/v4/approved-persons/index?persona=admin-user&tab=unassigned&page=2",
+          "label": "Unassigned, page 2",
+          "setup": [
+            {
+              "check": "#select-app-9506-unassigned"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Assign selected unassigned applications to me\"s]",
+              "label": "Assign to me"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "k-assigned",
+          "label": "Assigned to you, with a banner",
+          "next": [
+            {
+              "click": "a.govuk-tabs__tab[href=\"?tab=mine\"]",
+              "label": "Assigned to me"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "k-mine",
+          "url": "/v4/approved-persons/index?tab=mine",
+          "label": "Assigned to me",
+          "next": [
+            {
+              "click": "main table a[href*=\"id=900186\"]",
+              "label": "Organisation name"
+            }
+          ]
+        },
+        {
+          "id": "k-org",
+          "label": "Organisation page: details entered by hand",
+          "next": [
+            {
+              "click": "main a[href*=\"accept-application?id=app-9506\"]",
+              "label": "Accept"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "k-accept",
+          "url": "/v4/approved-persons/accept-application?id=app-9506",
+          "label": "Confirm the decision",
+          "setup": [
+            {
+              "check": "#confirm-accept"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "k-done",
+          "label": "Accepted, with a banner",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "New approved person, not on Companies House: take it and reject it with a reason",
+      "description": "Not verified, needs assessing. A partnership's first approved person, rejected with one of the 8 fixed reasons.",
+      "steps": [
+        {
+          "id": "c-list",
+          "url": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+          "label": "Unassigned",
+          "setup": [
+            {
+              "check": "#select-app-9502-unassigned"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Assign selected unassigned applications to me\"s]",
+              "label": "Assign to me"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "c-assigned",
+          "label": "Assigned to you, with a banner",
+          "next": [
+            {
+              "click": "a.govuk-tabs__tab[href=\"?tab=mine\"]",
+              "label": "Assigned to me"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "c-mine",
+          "url": "/v4/approved-persons/index?tab=mine",
+          "label": "Assigned to me",
+          "next": [
+            {
+              "click": "main table a[href*=\"id=900182\"]",
+              "label": "Organisation name"
+            }
+          ]
+        },
+        {
+          "id": "c-org",
+          "label": "Organisation page: a partnership, no Companies House number",
+          "next": [
+            {
+              "click": "main a[href*=\"reject-application?id=app-9502\"]",
+              "label": "Reject"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "c-reject",
+          "url": "/v4/approved-persons/reject-application?id=app-9502",
+          "label": "Choose a reason",
+          "setup": [
+            {
+              "check": "#rejection-reason-6"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Reject application\")",
+              "label": "Reject application"
+            }
+          ],
+          "maxHeight": 1500
+        },
+        {
+          "id": "c-done",
+          "label": "Rejected, with a banner",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "Completed: check an auto accepted person who was removed later",
+      "description": "Removed after the system accepted them. The removal and its reason are in the history.",
+      "steps": [
+        {
+          "id": "g-list",
+          "url": "/v4/approved-persons/index?persona=admin-user&tab=completed&sort=status%5Bdesc%5D",
+          "label": "Completed, sorted by status",
+          "next": [
+            {
+              "click": "main table a[href*=\"id=900101\"]",
+              "label": "Organisation name"
+            }
+          ],
+          "maxHeight": 1500
+        },
+        {
+          "id": "g-org",
+          "label": "No approved person; removal in the history",
+          "maxHeight": 2200
+        }
+      ]
+    },
+    {
+      "group": "Page 2: current service, applications for approved and delegated people",
+      "name": "Accept an approved person, then their delegated person",
+      "description": "The delegated person can only be decided once the approved person is accepted.",
+      "steps": [
+        {
+          "id": "p2a-list",
+          "url": "/v4/current-service/applications",
+          "label": "Applications, filtered by organisation name",
+          "setup": [
+            {
+              "fill": [
+                "#organisation-name",
+                "ERP UK"
+              ]
+            },
+            {
+              "click": "main button[value=\"submit\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main table button:has-text(\"View\") >> nth=0",
+              "label": "View"
+            }
+          ]
+        },
+        {
+          "id": "p2a-details",
+          "label": "Enrolment requests: delegated person waits",
+          "next": [
+            {
+              "click": "main button[value=\"accept\"] >> nth=0",
+              "label": "Accept"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p2a-accepted",
+          "label": "Approved person accepted; delegated person can now be decided",
+          "next": [
+            {
+              "click": "main button[value=\"accept\"] >> nth=-1",
+              "label": "Accept"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p2a-done",
+          "label": "Delegated person accepted",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 2: current service, applications for approved and delegated people",
+      "name": "Reject an approved person with a reason",
+      "description": "The reason is free text, up to 200 characters. Rejecting an approved person returns to the list.",
+      "steps": [
+        {
+          "id": "p2b-list",
+          "url": "/v4/current-service/applications",
+          "label": "Applications, filtered by organisation name",
+          "setup": [
+            {
+              "fill": [
+                "#organisation-name",
+                "Premier Packaging"
+              ]
+            },
+            {
+              "click": "main button[value=\"submit\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main table button:has-text(\"View\") >> nth=0",
+              "label": "View"
+            }
+          ]
+        },
+        {
+          "id": "p2b-details",
+          "label": "Enrolment requests",
+          "next": [
+            {
+              "click": "main button[value=\"reject\"] >> nth=0",
+              "label": "Reject"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p2b-reason",
+          "label": "Why are you rejecting them?",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue, with no reason"
+            }
+          ]
+        },
+        {
+          "id": "p2b-error",
+          "label": "Error: no reason given",
+          "setup": [
+            {
+              "fill": [
+                "#lcs-comments",
+                "The applicant is not a director of the organisation."
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p2b-done",
+          "url": "/v4/current-service/applications",
+          "label": "Back on the list, with a banner",
+          "maxHeight": 1600
+        }
+      ]
+    },
+    {
+      "group": "Page 2: current service, applications for approved and delegated people",
+      "name": "Reject a delegated person with a reason",
+      "description": "Rejecting a delegated person returns to the enrolment requests page.",
+      "steps": [
+        {
+          "id": "p2c-list",
+          "url": "/v4/current-service/applications",
+          "label": "Applications, filtered by organisation name",
+          "setup": [
+            {
+              "fill": [
+                "#organisation-name",
+                "Valpak Retail"
+              ]
+            },
+            {
+              "click": "main button[value=\"submit\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main table button:has-text(\"View\") >> nth=0",
+              "label": "View"
+            }
+          ]
+        },
+        {
+          "id": "p2c-details",
+          "label": "Enrolment requests",
+          "next": [
+            {
+              "click": "main button[value=\"reject\"] >> nth=-1",
+              "label": "Reject"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p2c-reason",
+          "label": "Why are you rejecting them?",
+          "setup": [
+            {
+              "fill": [
+                "#lcs-comments",
+                "The applicant no longer works for the organisation."
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p2c-done",
+          "url": "/v4/current-service/enrolment-requests",
+          "label": "Back on enrolment requests, with a banner",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 2: current service, applications for approved and delegated people",
+      "name": "Transfer an organisation to another regulator",
+      "description": "Not offered for a compliance scheme. The organisation then leaves pages 2 and 3.",
+      "steps": [
+        {
+          "id": "p2d-list",
+          "url": "/v4/current-service/applications",
+          "label": "Applications, filtered by organisation name",
+          "setup": [
+            {
+              "fill": [
+                "#organisation-name",
+                "CRC INDUSTRIES"
+              ]
+            },
+            {
+              "click": "main button[value=\"submit\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main table button:has-text(\"View\") >> nth=0",
+              "label": "View"
+            }
+          ]
+        },
+        {
+          "id": "p2d-details",
+          "label": "Enrolment requests",
+          "next": [
+            {
+              "click": "main a[href$=\"/transfer-application\"]",
+              "label": "Transfer link"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p2d-transfer",
+          "url": "/v4/current-service/transfer-application",
+          "label": "Choose the regulator and give a reason",
+          "setup": [
+            {
+              "check": "#lcs-agency-2"
+            },
+            {
+              "fill": [
+                "main textarea:visible",
+                "The organisation is based in Scotland."
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p2d-done",
+          "url": "/v4/current-service/applications",
+          "label": "Back on the list, with a banner",
+          "maxHeight": 1600
+        }
+      ]
+    },
+    {
+      "group": "Page 3: current service, organisations and their approved person",
+      "name": "Search: errors and no results",
+      "steps": [
+        {
+          "id": "p3a-search",
+          "url": "/v4/current-service/search",
+          "label": "Search, with nothing entered",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3a-error",
+          "label": "Error: enter a search term",
+          "setup": [
+            {
+              "fill": [
+                "#lcs-search-term",
+                "zzqq"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3a-none",
+          "url": "/v4/current-service/search-results",
+          "label": "No results found"
+        }
+      ]
+    },
+    {
+      "group": "Page 3: current service, organisations and their approved person",
+      "name": "Search: find an organisation",
+      "description": "Search by name or organisation ID.",
+      "steps": [
+        {
+          "id": "p3f-search",
+          "url": "/v4/current-service/search",
+          "label": "Search",
+          "setup": [
+            {
+              "fill": [
+                "#lcs-search-term",
+                "Covestro"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3f-results",
+          "url": "/v4/current-service/search-results",
+          "label": "Results",
+          "next": [
+            {
+              "click": "main table a[href*=\"organisationId=100032\"]",
+              "label": "Organisation name"
+            }
+          ]
+        },
+        {
+          "id": "p3f-org",
+          "label": "Organisation details: accepted approved person",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 3: current service, organisations and their approved person",
+      "name": "Remove an approved person and nominate an existing member",
+      "steps": [
+        {
+          "id": "p3b-org",
+          "url": "/v4/current-service/organisation?organisationId=900110",
+          "label": "Organisation details",
+          "next": [
+            {
+              "click": "main a[href*=\"confirm-remove\"] >> nth=0",
+              "label": "Remove"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p3b-confirm",
+          "label": "Confirm the removal",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3b-decision",
+          "label": "Has the organisation nominated someone?",
+          "setup": [
+            {
+              "check": "#lcs-nominated"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3b-list",
+          "label": "Choose who was nominated",
+          "setup": [
+            {
+              "check": "#lcs-nominee"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3b-check",
+          "label": "Check the removal and nomination",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm\")",
+              "label": "Confirm"
+            }
+          ]
+        },
+        {
+          "id": "p3b-done",
+          "label": "Confirmation"
+        }
+      ]
+    },
+    {
+      "group": "Page 3: current service, organisations and their approved person",
+      "name": "Remove an approved person and nominate someone new",
+      "steps": [
+        {
+          "id": "p3c-org",
+          "url": "/v4/current-service/organisation?organisationId=100036",
+          "label": "Organisation details",
+          "next": [
+            {
+              "click": "main a[href*=\"confirm-remove\"] >> nth=0",
+              "label": "Remove"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p3c-confirm",
+          "label": "Confirm the removal",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3c-decision",
+          "label": "Has the organisation nominated someone?",
+          "setup": [
+            {
+              "check": "#lcs-nominated"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3c-list",
+          "label": "Choose someone new",
+          "setup": [
+            {
+              "check": "main input[name=\"lcs-nominee\"][value=\"someone-new\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3c-name",
+          "label": "Their name",
+          "setup": [
+            {
+              "fill": [
+                "input[name=\"lcs-first-name\"]",
+                "Sam"
+              ]
+            },
+            {
+              "fill": [
+                "input[name=\"lcs-last-name\"]",
+                "Example"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3c-email",
+          "label": "Their email address",
+          "setup": [
+            {
+              "fill": [
+                "#lcs-email",
+                "sam.example@example.com"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3c-check",
+          "label": "Check the details",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3c-done",
+          "label": "Confirmation"
+        }
+      ]
+    },
+    {
+      "group": "Page 3: current service, organisations and their approved person",
+      "name": "Remove an approved person with no nomination",
+      "description": "Delegated people become basic users.",
+      "steps": [
+        {
+          "id": "p3d-org",
+          "url": "/v4/current-service/organisation?organisationId=900181",
+          "label": "Organisation details: application awaiting approval",
+          "next": [
+            {
+              "click": "main a[href*=\"confirm-remove\"] >> nth=0",
+              "label": "Remove"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p3d-confirm",
+          "label": "Confirm the removal",
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3d-decision",
+          "label": "Has the organisation nominated someone?",
+          "setup": [
+            {
+              "check": "#lcs-nominated-2"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3d-check",
+          "label": "Check the removal",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm\")",
+              "label": "Confirm"
+            }
+          ]
+        },
+        {
+          "id": "p3d-done",
+          "label": "Confirmation"
+        }
+      ]
+    },
+    {
+      "group": "Page 3: current service, organisations and their approved person",
+      "name": "Nominate an approved person where there is none",
+      "steps": [
+        {
+          "id": "p3e-org",
+          "url": "/v4/current-service/organisation?organisationId=900101",
+          "label": "Organisation details: no approved person",
+          "next": [
+            {
+              "click": "#nominateNewApprovedPersonButton",
+              "label": "Nominate new approved person"
+            }
+          ],
+          "maxHeight": 1800
+        },
+        {
+          "id": "p3e-list",
+          "label": "Choose who was nominated",
+          "setup": [
+            {
+              "check": "#lcs-nominee"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "p3e-check",
+          "label": "Check the nomination",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm\")",
+              "label": "Confirm"
+            }
+          ]
+        },
+        {
+          "id": "p3e-done",
+          "label": "Confirmation"
+        }
+      ]
+    }
+  ]
+}
