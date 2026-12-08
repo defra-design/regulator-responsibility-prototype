@@ -8,14 +8,15 @@
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 {% set words = pageContent("v4/certificates-of-compliance/admin-user/certificates") %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 
 {% block pageTitle %}
-  {{ words.errorPrefix if assignError or searchError }}{{ words.pageTitle }}
+  {{ commonWords.errorPrefix if assignError or searchError }}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = words.back %}
+  {% set backLinkText = commonWords.backToHome %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -24,7 +25,7 @@
   {% set journeyBase = "/" + version + "/certificates-of-compliance/admin-user" %}
   {% set dataSourceId = "team-lead-search-data" %}
   {% set searchShowAssignedTo = true %}
-  {% set listNoticeText = words.deadlineNotice if deadlinePassed else "" %}
+  {% set listNoticeText = commonWords.deadlineNotice if deadlinePassed else "" %}
   {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/list-report-download.njk" %}
   {# First release (2 Nov 2026): the admin user assigns from the list itself.
      The allocation panel — To assign, Assigned, the Assign button and Team

@@ -10,23 +10,29 @@
     showAssignedTo    true for the admin user: an Assigned to row while open
     assignToMeUrl     optional: an Assign to me link on that row when unassigned
     unassignUrl       optional: an Unassign link on that row when assigned
+    cancelledSnapshot true on a cancelled submission (/cancelled-submission):
+                      its Cancelled by, date and reason rows show on their
+                      own, "No data" when it has no submission date, and the
+                      signer's row is labelled with their role
 #}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {# The defra-internal-frontend tags: the layout imports them for pages, a macro imports its own #}
 {% from "wrc/components/status-tag/macro.njk" import wrcStatusTag %}
 {% from "wrc/components/submission-status-tag/macro.njk" import wrcSubmissionStatusTag %}
 {% set words = params.words %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 {% set cert = params.cert %}
 {% set obligationStatus = params.obligationStatus %}
 {% set isMonitoring = params.isMonitoring %}
 {% set showAssignedTo = params.showAssignedTo %}
+{% set snapshot = params.cancelledSnapshot %}
 
 
 {# Build obligation status tag — shown for all producer types #}
 {% set obligationTagHtml %}
 {# Not submitted yet: the obligation is not known until the producer submits (CS-09). #}
 {% if isMonitoring %}
-  <span class="govuk-hint">{{ words.statusAndOrganisation.noData }}</span>
+  <span class="govuk-hint">{{ commonWords.noData }}</span>
 {% elif obligationStatus == 'met' or obligationStatus == 'not-met' %}
   {{ wrcStatusTag({ value: obligationStatus == 'met', trueText: words.statusAndOrganisation.statusTags.met, falseText: words.statusAndOrganisation.statusTags.notMet, fontSize: "" }) }}
 {% endif %}
@@ -35,8 +41,8 @@
 {# Build Regulation 43 requirements tag (compliance schemes only) #}
 {% if cert.type == 'compliance-scheme' %}
   {% set reg43TagHtml %}
-  {% if cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late' %}
-    <span class="govuk-hint">{{ words.statusAndOrganisation.noData }}</span>
+  {% if not snapshot and (cert.submissionStatus == 'Not submitted' or cert.submissionStatus == 'Late') %}
+    <span class="govuk-hint">{{ commonWords.noData }}</span>
   {% else %}
     {{ wrcStatusTag({ value: cert.reg43Status == 'compliant', trueText: words.statusAndOrganisation.statusTags.compliant, falseText: words.statusAndOrganisation.statusTags.notCompliant, fontSize: "" }) }}
   {% endif %}
@@ -62,7 +68,7 @@
   {% if cert.companyNumber %}
     {{ cert.companyNumber }}<br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ cert.companyNumber }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noopener noreferrer">{{ words.statusAndOrganisation.companiesHouseLink }}</a>
   {% else %}
-    <span class="app-empty-state">{{ words.statusAndOrganisation.noData }}</span>
+    <span class="app-empty-state">{{ commonWords.noData }}</span>
   {% endif %}
 {% endset %}
 
@@ -99,14 +105,14 @@
 }), statusRows) %}
 
 {% if not isMonitoring %}
-  {% set submittedText = words.statusAndOrganisation.dateAt | fill({ date: cert.submissionDate | displayDate, time: cert.submissionTime }) if cert.submissionTime else (cert.submissionDate | displayDate) %}
+  {% set submittedText = commonWords.dateAt | fill({ date: cert.submissionDate | displayDate, time: cert.submissionTime }) if cert.submissionTime else (cert.submissionDate | displayDate) %}
+  {# A cancelled submission can have no date of its own #}
+  {% set submittedValue = { text: submittedText } if (cert.submissionDate or not snapshot) else { html: '<span class="app-empty-state">' + commonWords.noData + '</span>' } %}
   {% set statusRows = (statusRows.push({
     key: {
       text: words.statusAndOrganisation.statusRows.submittedOn
     },
-    value: {
-      text: submittedText
-    }
+    value: submittedValue
   }), statusRows) %}
 {% endif %}
 
@@ -119,7 +125,7 @@
      "Assign Acme Ltd certificate to me", "Unassign Acme Ltd certificate". #}
   {% set _listWords = pageContent("v4/certificates-of-compliance/includes/list-content") %}
   {% set _tabWords = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
-  {% set _document = (words.complianceScheme if cert.type == "compliance-scheme" else words.producer).document %}
+  {% set _document = (commonWords.complianceScheme if cert.type == "compliance-scheme" else commonWords.producer).document %}
   {% set _assignAction = [] %}
   {% if cert.allocatedToName and params.unassignUrl %}
     {% set _assignAction = [{ href: params.unassignUrl, text: _listWords.unassign, visuallyHiddenText: cert.orgName + " " + _document }] %}
@@ -138,9 +144,10 @@
   }), statusRows) %}
 {% endif %}
 
-{% if not isMonitoring and cert.reviewedBy and cert.reviewStatus != 'Pending' %}
+{% if not isMonitoring and (cert.reviewedBy or snapshot) and cert.reviewStatus != 'Pending' %}
   {% set actionByLabel = words.statusAndOrganisation.statusRows.acceptedBy if cert.reviewStatus == 'Accepted' else words.statusAndOrganisation.statusRows.cancelledBy %}
   {% set actionDateLabel = words.statusAndOrganisation.statusRows.acceptedDate if cert.reviewStatus == 'Accepted' else words.statusAndOrganisation.statusRows.cancelledDate %}
+  {% if cert.reviewedBy %}
   {% set statusRows = (statusRows.push({
     key: {
       text: actionByLabel
@@ -149,14 +156,17 @@
       text: cert.reviewedBy
     }
   }), statusRows) %}
+  {% endif %}
+  {% if cert.reviewDate or not snapshot %}
   {% set statusRows = (statusRows.push({
     key: {
       text: actionDateLabel
     },
     value: {
-      text: words.statusAndOrganisation.dateAt | fill({ date: cert.reviewDate | displayDate, time: cert.actionTime }) if cert.actionTime else (cert.reviewDate | displayDate)
+      text: commonWords.dateAt | fill({ date: cert.reviewDate | displayDate, time: cert.actionTime }) if cert.actionTime else (cert.reviewDate | displayDate)
     }
   }), statusRows) %}
+  {% endif %}
   {% if cert.reviewStatus == 'Cancelled' and cert.cancelReason %}
     {% set statusRows = (statusRows.push({
       key: {
@@ -204,7 +214,7 @@
 {% if not isMonitoring %}
   {% set certRows = (certRows.push({
     key: {
-      text: words.statusAndOrganisation.organisationRows.nameOnAccount
+      text: cert.signer.personType if snapshot else words.statusAndOrganisation.organisationRows.nameOnAccount
     },
     value: {
       text: cert.signer.name

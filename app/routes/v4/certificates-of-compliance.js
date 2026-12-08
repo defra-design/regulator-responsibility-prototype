@@ -214,7 +214,8 @@ function cancelTemplateFor (reasonKey, cert) {
   if (!CANCEL_REASON_TEMPLATES[reasonKey]) return undefined
   var cancelWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate')
   var emailWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate-email-preview')
-  var who = cert.type === 'compliance-scheme' ? cancelWords.complianceScheme : cancelWords.producer
+  var commonWords = pageContent.load('v4/certificates-of-compliance/includes/common')
+  var who = cert.type === 'compliance-scheme' ? commonWords.complianceScheme : commonWords.producer
   return { label: pageContent.fill(cancelWords.options[reasonKey].label, who), note: emailWords.reasons[reasonKey].note, note2: emailWords.reasons[reasonKey].note2 }
 }
 
@@ -365,7 +366,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!CANCEL_REASON_TEMPLATES[reason]) {
       // Names the document as the page's legend does: a compliance scheme files a statement.
       var cancelWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate')
-      var cancelError = pageContent.fill(cancelWords.errors.required, cert.type === 'compliance-scheme' ? cancelWords.complianceScheme : cancelWords.producer)
+      var commonWords = pageContent.load('v4/certificates-of-compliance/includes/common')
+      var cancelError = pageContent.fill(cancelWords.errors.required, cert.type === 'compliance-scheme' ? commonWords.complianceScheme : commonWords.producer)
       return res.render(view + '/cancel-certificate', locals(cert, {
         errors: {
           summary: [{ text: cancelError, href: '#cancel-reason' }],
@@ -430,16 +432,16 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     res.render(view + '/producer-certificate', locals(cert, producerCertificateLocals(cert, entry, year)))
   })
 
-  // A cancelled submission, as it was when it was cancelled. v4's own copy of
-  // main's page (CSOC-02). ?cancellation=<n> picks which, oldest first; without
-  // it, the most recent. Nothing cancelled: back to details.
+  // A cancelled submission, as it was when it was cancelled (CSOC-02): the
+  // details page in its cancelled state. ?cancellation=<n> picks which, oldest
+  // first; without it, the most recent. Nothing cancelled: back to details.
   router.get(path + '/cancelled-submission', function (req, res) {
     applyPersonaForJourney(req, personaKey)
     var cert = certFor(req, res, req.query.orgId)
     if (!cert) return
     var data = cancelledSubmissionLocals(cert, req.query.cancellation, submissionUrlsFor(cert, base))
     if (!data) return res.redirect(detailsUrl(cert.orgId))
-    res.render(view + '/cancelled-submission', locals(data.cert, data))
+    res.render(view + '/certificate-details', locals(data.cert, Object.assign(data, { cancelledSnapshot: true })))
   })
 
   // The cancellation email sent to the producer. v4's own copy of main's page
@@ -823,7 +825,8 @@ function addSubmissionLinks (items, events, cert, urls) {
 function activityLabelsFor (cert) {
   // The details page's words (one page for both personas).
   var detailWords = pageContent.load('v4/certificates-of-compliance/certificate-details')
-  var who = cert && cert.type === 'compliance-scheme' ? detailWords.complianceScheme : detailWords.producer
+  var commonWords = pageContent.load('v4/certificates-of-compliance/includes/common')
+  var who = cert && cert.type === 'compliance-scheme' ? commonWords.complianceScheme : commonWords.producer
   return {
     submitted: pageContent.fill(detailWords.activity.submitted, who),
     unassigned: detailWords.activity.unassigned,

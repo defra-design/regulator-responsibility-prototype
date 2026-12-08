@@ -25,6 +25,9 @@
 
 {% import "v4/certificates-of-compliance/includes/list-table-cells.njk" as cells with context %}
 {% set _words = pageContent("v4/certificates-of-compliance/includes/list-search") %}
+{% set _commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
+{% set _cellWords = pageContent("v4/certificates-of-compliance/includes/list-table-cells") %}
+{% set _messageWords = pageContent("v4/includes/allocation/list-messages") %}
 
 {% set _clearHref = pagePath + "?tab=" + activeTab %}
 {% if subNavValue and wf.subNav %}
@@ -34,7 +37,7 @@
 {% set _searchErrorText = searchErrorText or wf.searchErrorText %}
 {% if searchError %}
   {{ govukErrorSummary({
-    titleText: _words.errorSummaryTitle,
+    titleText: _commonWords.errorSummaryTitle,
     errorList: [
       { text: _searchErrorText, href: "#" + dataSourceId + "-input" }
     ]
@@ -76,7 +79,7 @@
   <div data-results>
     {% if searchTerm and not searchError %}
       <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-        {{ _words.resultsFor | fill({ count: searchResults | length, s: (_words.plural if searchResults | length != 1 else ""), term: searchTerm | escape }) | safe }}
+        {{ _words.resultsFor | fill({ count: searchResults | length, s: (_messageWords.plural if searchResults | length != 1 else ""), term: searchTerm | escape }) | safe }}
         <a href="{{ _clearHref }}" class="govuk-link govuk-!-margin-left-2">{{ _words.clearSearch }}</a>
       </p>
       {% if searchResults | length > 0 %}
@@ -89,8 +92,8 @@
                   <th class="govuk-table__header" scope="col">{{ col.label }}</th>
                 {% endfor %}
                 {% if searchShowAssignedTo %}
-                  <th class="govuk-table__header" scope="col">{{ _words.columns.assignedTo }}</th>
-                  <th class="govuk-table__header" scope="col">{{ _words.columns.actionedBy }}</th>
+                  <th class="govuk-table__header" scope="col">{{ _cellWords.columns.assignedTo }}</th>
+                  <th class="govuk-table__header" scope="col">{{ _cellWords.columns.actionedBy }}</th>
                 {% endif %}
               </tr>
             </thead>
@@ -104,13 +107,13 @@
                        be unassigned; closed submissions read Not applicable. #}
                     <td class="govuk-table__cell">
                       {% if row.isActioned %}
-                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _commonWords.notApplicable }}</span>
                       {% elif row.assignedToName %}
                         {{ row.assignedToName }}
                       {% elif row.isLiveSubmission %}
-                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.unassigned }}</span>
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _cellWords.unassigned }}</span>
                       {% else %}
-                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _commonWords.notApplicable }}</span>
                       {% endif %}
                     </td>
                     {# Only an accepted or cancelled submission was actioned. #}
@@ -118,7 +121,7 @@
                       {% if row.isActioned and row.assignedToName %}
                         {{ row.assignedToName }}
                       {% else %}
-                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
+                        <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _commonWords.notApplicable }}</span>
                       {% endif %}
                     </td>
                   {% endif %}

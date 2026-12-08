@@ -7,14 +7,15 @@
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 {% set words = pageContent("v4/certificates-of-compliance/basic-user/certificates") %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 
 {% block pageTitle %}
-  {{ words.errorPrefix if searchError }}{{ words.pageTitle }}
+  {{ commonWords.errorPrefix if searchError }}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = words.back %}
+  {% set backLinkText = commonWords.backToHome %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -23,7 +24,7 @@
   {% set journeyBase = "/" + version + "/certificates-of-compliance/basic-user" %}
   {% set dataSourceId = "caseworker-search-data" %}
   {% set mineOnly = true %}
-  {% set listNoticeText = words.deadlineNotice if deadlinePassed else "" %}
+  {% set listNoticeText = commonWords.deadlineNotice if deadlinePassed else "" %}
   {% set aboveTabsInclude = "v4/certificates-of-compliance/includes/list-report-download.njk" %}
   {% include "v4/certificates-of-compliance/includes/list-content.njk" %}
 {% endblock %}

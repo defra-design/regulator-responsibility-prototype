@@ -28,6 +28,8 @@
    ============================================================ #}
 
 {% set _words = pageContent("v4/certificates-of-compliance/includes/list-content") %}
+{% set _panelWords = pageContent("v4/includes/allocation/panel") %}
+{% set _aboveTabsWords = pageContent("v4/includes/allocation/panel-above-tabs") %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
@@ -68,7 +70,7 @@
         {% include allocationPanelInclude %}
 
         <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
-        <h2 class="govuk-heading-m govuk-!-margin-bottom-4">{{ _words.allSubmissions }}</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-4">{{ _aboveTabsWords.allSubmissions }}</h2>
       {% endif %}
 
       {# ── Submissions tabs — multi-select assigns to a basic user.
@@ -77,7 +79,7 @@
       <form method="post" action="{{ journeyBase }}/assign-to-basic-user" novalidate>
         <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
         {% set multiSelect = true %}
-        {% set actionButtonText = _words.assign %}
+        {% set actionButtonText = _panelWords.assign %}
         {% set actionButtonSecondary = false %}
         {% set secondaryButtonText = _words.unassign %}
         {% set secondaryButtonFormAction = journeyBase + "/unassign" %}

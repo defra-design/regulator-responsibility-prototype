@@ -58,6 +58,8 @@
 #}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% set _words = pageContent("v4/certificates-of-compliance/macros/list-cancelled-table/template") %}
+{% set _commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
+{% set _tabWords = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
 {% set _statusWords = pageContent("v4/certificates-of-compliance/includes/status-tags") %}
 
 <div class="govuk-tabs__panel{% if params.activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
@@ -67,7 +69,7 @@
 
   {% if params.downloadHref %}
     <p class="govuk-body govuk-!-margin-bottom-4">
-      <a class="govuk-link" data-module="app-table-download" href="{{ params.downloadHref }}">{{ _words.downloadLink }}</a>
+      <a class="govuk-link" data-module="app-table-download" href="{{ params.downloadHref }}">{{ _tabWords.downloadCsv }}</a>
     </p>
   {% endif %}
 
@@ -111,18 +113,18 @@
             <td class="govuk-table__cell">{{ row.orgId }}</td>
             {# When this cancelled submission arrived. #}
             <td class="govuk-table__cell" data-sort-value="{{ row.submittedDateIso }}">
-              {% if row.submittedDate %}{{ row.submittedDate }}{% else %}<span class="app-empty-state">{{ _words.noData }}</span>{% endif %}
+              {% if row.submittedDate %}{{ row.submittedDate }}{% else %}<span class="app-empty-state">{{ _commonWords.noData }}</span>{% endif %}
             </td>
             {# Sorts on dateIso, not on the words. "14 January 2027" sorted as
                text puts April before January and 2027 among 2026. #}
             <td class="govuk-table__cell" data-sort-value="{{ row.dateIso }}">
-              {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">{{ _words.noData }}</span>{% endif %}
+              {% if row.date %}{{ row.date }}{% else %}<span class="app-empty-state">{{ _commonWords.noData }}</span>{% endif %}
             </td>
             <td class="govuk-table__cell" data-sort-value="{{ row.by }}">
-              {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">{{ _words.noData }}</span>{% endif %}
+              {% if row.by %}{{ row.by }}{% else %}<span class="app-empty-state">{{ _commonWords.noData }}</span>{% endif %}
             </td>
             <td class="govuk-table__cell" data-sort-value="{{ row.reason }}">
-              {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">{{ _words.noData }}</span>{% endif %}
+              {% if row.reason %}{{ row.reason }}{% else %}<span class="app-empty-state">{{ _commonWords.noData }}</span>{% endif %}
             </td>
             {# The re-submission's own tag, in the vocabulary every other list
                here uses — grey not submitted, blue pending, green accepted — so a

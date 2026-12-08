@@ -3,6 +3,10 @@
 # One page for the admin user and the basic user:
 #   /v4/certificates-of-compliance/admin-user/certificate-details?orgId=…
 #   /v4/certificates-of-compliance/basic-user/certificate-details?orgId=…
+# The same page shows a cancelled submission as it was when it was cancelled,
+# with fewer parts (no buttons, no Current year or Previous years):
+#   /v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=…
+#   /v4/certificates-of-compliance/basic-user/cancelled-submission?orgId=…
 # Drawn by certificate-details.njk. Each group below is one part of the
 # page, top to bottom. Change any words; keep the names before the colons.
 #
@@ -14,28 +18,21 @@
 #   {name}      the person who signed
 #   {year}      the compliance year
 #   {date}, {time}  a date and a time
+#
+# Also uses shared words, which are not repeated here:
+#   includes/common.content.md: "Error: ", "There is a problem", "No data",
+#     "Not applicable", "{date} at {time}", " (opens in new tab)", and the
+#     words in {document}, {Document} and {producer}
+#   v4/includes/allocation/activity.content.md: "Enter a note"
 section: Page title and back link
 # The browser tab
 pageTitle: "{orgName} – {Document} of compliance – GOV.UK"
-# Before the tab title when the page shows an error
-errorPrefix: "Error: "
+# The browser tab on a cancelled submission
+cancelledPageTitle: "Cancelled submission – {orgName} – GOV.UK"
 back: Back to all submissions
-# The words in {document}, {Document} and {producer}, by who submitted
-producer:
-  document: certificate
-  Document: Certificate
-  producer: producer
-complianceScheme:
-  document: statement
-  Document: Statement
-  producer: compliance scheme
 
 banners:
   section: Banners and errors
-  # At the top of the page, only after something happens
-  errorSummaryTitle: There is a problem
-  # A case note added with nothing in it
-  commentError: Enter a note
   # A decision that did not save
   saveFailed: "[Error message]"
   # Once, after Assign to me or Unassign in the Assigned to row
@@ -85,7 +82,6 @@ statusAndOrganisation:
     notCompliant: Not compliant
   # Assigned to, when no one has the case
   unassigned: Unassigned
-  dateAt: "{date} at {time}"
   # The second list
   organisationRows:
     organisationType: Organisation type
@@ -96,8 +92,6 @@ statusAndOrganisation:
     phoneNumber: Phone number
   # Under the company number
   companiesHouseLink: View on Companies House (opens in new tab)
-  # Where a value is not known yet
-  noData: No data
 
 regulation43:
   section: Regulation 43
@@ -105,8 +99,6 @@ regulation43:
   heading: Regulation 43
   compliant: "{orgName} declared they have complied with all other requirements in regulation 43."
   notCompliant: "{orgName} declared they have not complied with all other requirements in regulation 43."
-  # Before it is submitted
-  noData: No data
 
 declaration:
   section: Declaration
@@ -116,8 +108,6 @@ declaration:
   eligible: "they are an approved or delegated person who is eligible to submit this {document} of compliance on behalf of {orgName}"
   accurate: the information they submitted is accurate
   enforcement: they understand that they may face enforcement action if they submit false or misleading information
-  # Before it is submitted
-  noData: No data
 
 recyclingObligations:
   section: Recycling obligations tables
@@ -142,8 +132,6 @@ recyclingObligations:
     heading: Glass recycling obligation breakdown
     remelt: Glass remelt
     remaining: Remaining glass
-  # In place of the tables when there are no figures
-  noData: No data
 
 submissionHistory:
   section: Submission history table
@@ -156,16 +144,10 @@ submissionHistory:
     reason: Reason
     # Read out by screen readers only
     actions: Actions
-  dateAt: "{date} at {time}"
-  # A missing date or name
-  noData: No data
-  # Reason, for an acceptance
-  notApplicable: Not applicable
   # The link to an earlier cancelled submission; the words in
   # viewSubmissionFrom are read out by screen readers only
   viewSubmission: View submission
   viewSubmissionFrom: " from {date}"
-  opensInNewTab: " (opens in new tab)"
   # In place of the table when there is no history
   empty: No previous submissions
   # The heading above the Previous years table (the table's own words are

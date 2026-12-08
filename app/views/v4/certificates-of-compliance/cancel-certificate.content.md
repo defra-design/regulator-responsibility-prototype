@@ -1,11 +1,9 @@
 ---
 # Words on "Why are you cancelling …?" (cancel-certificate.njk).
 # Text in curly brackets, such as {orgName}, marks where data goes.
+# Also uses the shared words in includes/common.content.md: "Error: ", "There is a problem", Back, Continue, and the words in {document}, {Document} and {Producer}.
 section: Cancel reasons, button and error
 pageTitle: "Cancel {document} - {orgName} - GOV.UK"
-errorPrefix: "Error: "
-back: Back
-errorSummaryTitle: There is a problem
 legend: "Why are you cancelling {orgName}'s {document}?"
 hint: ""
 options:
@@ -21,21 +19,10 @@ options:
   producer-request:
     label: "{Producer} requested to cancel"
     hint: For example, to update information and resubmit
-button: Continue
 errors:
   required: "Select why you are cancelling this {document}"
-# The words in the gaps above, by who submitted: a producer files a
-# certificate, a compliance scheme files a statement
-producer:
-  document: certificate
-  Document: Certificate
-  producer: producer
-  Producer: Producer
-  notMet: as not met
-complianceScheme:
-  document: statement
-  Document: Statement
-  producer: compliance scheme
-  Producer: Compliance scheme
-  notMet: ""
+# The words in {notMet} above, by who submitted
+notMet:
+  producer: as not met
+  complianceScheme: ""
 ---

@@ -15,6 +15,7 @@
                       column and keeps a hidden draft bullet in the source
 #}
 {% set words = params.words %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 {% set who = params.who %}
 {% set cert = params.cert %}
 {% set obligationStatus = params.obligationStatus %}
@@ -35,7 +36,7 @@
           {% endif %} -->
       </ul>
     {% else %}
-      <p class="govuk-body"><span class="govuk-hint">{{ words.declaration.noData }}</span></p>
+      <p class="govuk-body"><span class="govuk-hint">{{ commonWords.noData }}</span></p>
     {% endif %}
   </div>
 </div>

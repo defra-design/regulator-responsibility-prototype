@@ -9,6 +9,7 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% set words = params.words %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 {% set cert = params.cert %}
 {% set _statusWords = pageContent("v4/certificates-of-compliance/includes/status-tags") %}
 {% if cert.submissionHistory and cert.submissionHistory.length > 0 %}
@@ -17,7 +18,7 @@
   {% for entry in cert.submissionHistory | reverse %}
     {% set statusTagHtml %}{{ govukTag({ text: _statusWords.submissionStatus[entry.status], classes: entry.statusClass }) }}{% endset %}
 
-    {% set dateText = (words.submissionHistory.dateAt | fill({ date: entry.date, time: entry.time }) if entry.time else entry.date) if entry.date else "" %}
+    {% set dateText = (commonWords.dateAt | fill({ date: entry.date, time: entry.time }) if entry.time else entry.date) if entry.date else "" %}
 
     {# One row per acceptance and cancellation. A cancellation links to the
        frozen snapshot of the submission it closed; an acceptance, and the
@@ -26,17 +27,17 @@
        this table is on, so the regulator never loses the page they came from. #}
     {% set viewLinkHtml %}
       {% if entry.viewUrl %}
-        <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">{{ words.submissionHistory.viewSubmission }}{% if dateText %}<span class="govuk-visually-hidden">{{ words.submissionHistory.viewSubmissionFrom | fill({ date: dateText }) }}</span>{% endif %}{{ words.submissionHistory.opensInNewTab }}</a>
+        <a href="{{ entry.viewUrl }}" class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener">{{ words.submissionHistory.viewSubmission }}{% if dateText %}<span class="govuk-visually-hidden">{{ words.submissionHistory.viewSubmissionFrom | fill({ date: dateText }) }}</span>{% endif %}{{ commonWords.opensInNewTab }}</a>
       {% endif %}
     {% endset %}
 
     {# An acceptance has no reason, so Reason shows Not applicable. A missing
        date or name shows No data. #}
     {% set historyRows = (historyRows.push([
-      { html: dateText if dateText else ('<span class="app-empty-state">' + words.submissionHistory.noData + '</span>') },
+      { html: dateText if dateText else ('<span class="app-empty-state">' + commonWords.noData + '</span>') },
       { html: statusTagHtml },
-      { html: (entry.by | escape) if entry.by else ('<span class="app-empty-state">' + words.submissionHistory.noData + '</span>') },
-      { html: (entry.reason | escape) if entry.reason else ('<span class="govuk-hint">' + words.submissionHistory.notApplicable + '</span>') },
+      { html: (entry.by | escape) if entry.by else ('<span class="app-empty-state">' + commonWords.noData + '</span>') },
+      { html: (entry.reason | escape) if entry.reason else ('<span class="govuk-hint">' + commonWords.notApplicable + '</span>') },
       { html: viewLinkHtml }
     ]), historyRows) %}
   {% endfor %}

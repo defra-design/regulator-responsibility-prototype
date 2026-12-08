@@ -68,9 +68,10 @@
 {% macro namedButton (label, phrase) -%}
   {%- set _words = pageContent("v4/certificates-of-compliance/includes/list-tabs") -%}
   {%- set _listWords = pageContent("v4/certificates-of-compliance/includes/list-content") -%}
+  {%- set _panelWords = pageContent("v4/includes/allocation/panel") -%}
   {%- set _hidden = '<span class="govuk-visually-hidden"> ' + phrase + '</span>' -%}
   {%- if label == _listWords.assignToMe -%}{{ _words.assignToMeNamed | fill({ hidden: _hidden }) | safe }}
-  {%- elif label == _listWords.assign or label == _listWords.unassign -%}{{ label }}{{ _hidden | safe }}
+  {%- elif label == _panelWords.assign or label == _listWords.unassign -%}{{ label }}{{ _hidden | safe }}
   {%- else -%}{{ label }}{%- endif -%}
 {%- endmacro %}
 
@@ -247,10 +248,11 @@
 
 {% from "wrc/components/tabs-list/macro.njk" import wrcTabsList %}
 {% set _words = pageContent("v4/certificates-of-compliance/includes/list-tabs") %}
+{% set _tabsListWords = pageContent("v4/includes/allocation/tabs-list") %}
 
 <div class="govuk-tabs">
 
-  <h2 class="govuk-tabs__title">{{ _words.contents }}</h2>
+  <h2 class="govuk-tabs__title">{{ _tabsListWords.contents }}</h2>
 
   {# Each tab links to its own page, keeping the sub-navigation's value and
      any search (tabSearchQuery, from the route). The

@@ -15,6 +15,7 @@
    would, so the reviewer can see recipient + subject at a glance.
    ============================================================ #}
 {% set words = pageContent("v4/certificates-of-compliance/cancel-certificate-email-preview") %}
+{% set emailWords = pageContent("v4/certificates-of-compliance/macros/cancel-email-preview/template") %}
 {% set subject = words.subject %}
 {% set recipient = cert.signer.email or cert.contact.email %}
 <!DOCTYPE html>
@@ -105,9 +106,9 @@
   <div class="email" role="article" aria-label="{{ words.ariaLabel }}">
 
     <div class="email__client-meta">
-      <p><strong>{{ words.meta.from }}</strong> {{ words.meta.fromName }} &lt;{{ words.meta.fromAddress }}&gt;</p>
-      <p><strong>{{ words.meta.to }}</strong> {{ recipient }}</p>
-      <p><strong>{{ words.meta.subject }}</strong> {{ subject }}</p>
+      <p><strong>{{ emailWords.from }}</strong> {{ emailWords.fromName }} &lt;{{ emailWords.fromAddress }}&gt;</p>
+      <p><strong>{{ emailWords.to }}</strong> {{ recipient }}</p>
+      <p><strong>{{ emailWords.subject }}</strong> {{ subject }}</p>
     </div>
 
     <div class="email__header">
@@ -134,7 +135,7 @@
     <div class="email__org">
       <span class="email__org-logo">
         <img src="/public/images/gov-crest.png" alt="" width="36">
-        <span>{{ words.department }}</span>
+        <span>{{ emailWords.department }}</span>
       </span>
     </div>
 
@@ -143,7 +144,7 @@
 
       <p>{{ reasonNote }}</p>
 
-      <h2>{{ words.whatToDo }}</h2>
+      <h2>{{ emailWords.whatToDo }}</h2>
       <p>{{ reasonNote2 }}</p>
 
       <h2>{{ words.needHelp }}</h2>

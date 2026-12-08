@@ -4,8 +4,9 @@
    the persona root, so the links stay inside that journey. Main sets nothing. #}
 {% set journeyBase = journeyBase or "/v3/certificates-of-compliance/main" %}
 {% set words = pageContent("v4/certificates-of-compliance/cancel-certificate-check") %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 {# Who submitted decides the word in the gap: certificate or statement #}
-{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
+{% set who = commonWords.complianceScheme if cert.type == "compliance-scheme" else commonWords.producer %}
 
 {% block pageTitle %}
   {{ words.pageTitle | fill({ orgName: cert.orgName }) }}
@@ -13,7 +14,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: words.back,
+    text: commonWords.back,
     href: journeyBase + "/cancel-certificate?orgId=" + orgId
   }) }}
 {% endblock %}

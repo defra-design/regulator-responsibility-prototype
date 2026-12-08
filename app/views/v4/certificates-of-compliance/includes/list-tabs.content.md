@@ -6,8 +6,9 @@
 # list-content.content.md; this file matches them to add the hidden text.
 # {hidden} is that hidden text, {noun} what the cases are called (plural),
 # {object} the tab's own name for them.
+# The "Contents" heading above the tabs is the shared tabs' word
+# (v4/includes/allocation/tabs-list.content.md).
 section: Tab contents, selected submissions and download
-contents: Contents
 downloadCsv: Download list (CSV)
 error: "Error:"
 defaultNoun: submissions

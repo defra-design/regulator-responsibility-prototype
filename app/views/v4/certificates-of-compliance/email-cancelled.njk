@@ -1,8 +1,10 @@
 {% extends "layouts/" + version + ".njk" %}
 {# v4's own copy of main's cancellation email page (CSOC-02). #}
 {% set words = pageContent("v4/certificates-of-compliance/email-cancelled") %}
+{% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
+{% set emailWords = pageContent("v4/certificates-of-compliance/macros/cancel-email-preview/template") %}
 {# Who submitted decides the word in the gap: certificate or statement #}
-{% set who = words.complianceScheme if cert.type == "compliance-scheme" else words.producer %}
+{% set who = commonWords.complianceScheme if cert.type == "compliance-scheme" else commonWords.producer %}
 {% from "v4/certificates-of-compliance/macros/cancel-email-preview/macro.njk" import emailPreview %}
 
 {% block pageTitle %}
@@ -11,7 +13,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: words.back,
+    text: commonWords.back,
     href: journeyBase + "/certificate-details?orgId=" + cert.orgId
   }) }}
 {% endblock %}
@@ -38,7 +40,7 @@
 
     <hr>
 
-    <h2 class="govuk-heading-s">{{ words.whatToDo }}</h2>
+    <h2 class="govuk-heading-s">{{ emailWords.whatToDo }}</h2>
 
     <p class="govuk-body">{{ words.review | fill(who) | fill({ deadline: deadlineHtml }) | safe }}</p>
 
