@@ -23,7 +23,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">Review what you are assigning</h1>
+      <h1 class="govuk-heading-l">Check what you are assigning</h1>
 
       {% set reviewRows = [] %}
       {% for item in reviewData %}
@@ -52,8 +52,8 @@
             caption: "Proposed bulk assignment",
             captionClasses: "govuk-visually-hidden",
             head: [
-              { text: "Team member" },
-              { text: "Being assigned", format: "numeric" },
+              { text: "People" },
+              { text: "To assign", format: "numeric" },
               { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
             ],
             rows: reviewRows
