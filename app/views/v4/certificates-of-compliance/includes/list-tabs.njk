@@ -124,7 +124,8 @@
       {% endif %}
     {% endif %}
     {% for _b in _blocks %}
-      {% set _bPhrase = (_words.selected | fill({ object: _b.buttonObject })) if tab.sections else _phrase %}
+      {# The Assigned to me table's buttons say what the Assigned to me tab's do #}
+      {% set _bPhrase = _phrase if not tab.sections else ((_words.selectedMine | fill({ noun: o.wf.caseNoun or _words.defaultNoun })) if _b.columnsFrom == 'mine' else (_words.selected | fill({ object: _b.buttonObject }))) %}
       {% if tab.sections %}
         <h2 class="govuk-heading-m{% if not loop.first %} govuk-!-margin-top-6{% endif %}">{{ _b.heading }}</h2>
       {% endif %}

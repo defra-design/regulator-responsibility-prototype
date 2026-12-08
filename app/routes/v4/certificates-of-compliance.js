@@ -248,12 +248,14 @@ function validTab (tab, cancelledTabOn) {
 // 'completed' so their columns and buttons are unchanged.
 // A function, not a constant, so the words are read when the page is built.
 function cancelledTabSpecs (words) {
+  var statusWords = pageContent.load('v4/certificates-of-compliance/includes/status-tags')
+  var panelWords = pageContent.load('v4/includes/allocation/panel')
   return WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
     if (t.id === 'team') {
-      return Object.assign({}, t, { label: words.assignedTab.label, summaryText: words.assignedTab.summaryText })
+      return Object.assign({}, t, { label: panelWords.assigned, summaryText: words.assignedTab.summaryText })
     }
     return t.id !== 'completed' ? t : Object.assign({}, t, {
-      label: words.acceptedTab.label,
+      label: statusWords.submissionStatus.Accepted,
       summaryText: words.acceptedTab.summaryText,
       captionText: words.acceptedTab.caption,
       emptyText: words.acceptedTab.empty
@@ -1801,6 +1803,7 @@ function registerM3AllocationRoutes (router) {
     var adminWords = pageContent.load('v4/certificates-of-compliance/admin-user/certificates')
     var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
     if (cancelledTabOn) {
+      var mineTabWords = WF.tabs.find(function (t) { return t.id === 'mine' })
       var teamTabWords = WF.tabs.find(function (t) { return t.id === 'team' })
       var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
       data.completedTab = { data: accepted, count: accepted.length }
@@ -1809,8 +1812,8 @@ function registerM3AllocationRoutes (router) {
         data: [],
         count: data.mineTab.count + data.teamTab.count,
         sections: [
-          { id: 'team-mine', heading: adminWords.cancelledTabFlag.assignedToMe.heading, columnsFrom: 'mine', buttonObject: adminWords.cancelledTabFlag.assignedToMe.buttonObject, emptyText: adminWords.cancelledTabFlag.assignedToMe.empty, data: data.mineTab.data },
-          // The normal design's Assigned to others tab words (tabs-list.content.md)
+          // The normal design's Assigned to me and Assigned to others tab words (tabs-list.content.md)
+          { id: 'team-mine', heading: mineTabWords.label, columnsFrom: 'mine', emptyText: mineTabWords.emptyText, data: data.mineTab.data },
           { id: 'team-others', heading: teamTabWords.label, buttonObject: teamTabWords.buttonObject, emptyText: teamTabWords.emptyText, data: data.teamTab.data }
         ]
       }

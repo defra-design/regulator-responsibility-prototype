@@ -12,21 +12,18 @@ deadlineNotice: The submission deadline of 31 January 2027 has passed.
 # ── START feature flag: Re-introduce the cancelled tab for CSoC ──
 # Feature flag only: these words show only when "Re-introduce the cancelled
 # tab for CSoC" is ticked in the home page's feature flags (a21-cancelled-tab).
+# Only the words the flag adds are here. The tab names come from other files:
+# Cancelled and Accepted from the status tags (includes/status-tags.content.md),
+# Assigned from the allocation panel (v4/includes/allocation/panel.content.md),
+# and the Assigned to me and Assigned to others tables from the normal tabs
+# (v4/includes/allocation/tabs-list.content.md).
 cancelledTabFlag:
   section: "Feature flag only: Re-introduce the cancelled tab for CSoC"
-  cancelledTab:
-    label: Cancelled
   assignedTab:
-    label: Assigned
     summaryText: "assigned submission{n_s}"
   acceptedTab:
-    label: Accepted
     summaryText: "accepted submission{n_s}"
     caption: Accepted submissions
     empty: No accepted submissions.
-  assignedToMe:
-    heading: Assigned to me
-    buttonObject: submissions assigned to you
-    empty: You have no submissions assigned to you.
 # ── END feature flag: Re-introduce the cancelled tab for CSoC ──
 ---
