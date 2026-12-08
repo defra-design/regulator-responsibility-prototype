@@ -60,7 +60,7 @@
   {{ govukErrorSummary({
     titleText: _words.errorSummaryTitle,
     errorList: [
-      { text: assignErrorText(assignError, wf.copy), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }
+      { text: assignErrorText(assignError, wf.copy, futureView), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }
     ]
   }) }}
 {% endif %}

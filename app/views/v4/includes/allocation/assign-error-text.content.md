@@ -5,6 +5,8 @@
 # {noun} is what a case is called, {suffix} is the list's own ending.
 section: Assign and unassign errors
 empty:
+  # First release: the admin user can assign to anyone, themselves included.
+  assignFirstRelease: "Select a {noun} to assign"
   assignCaseworker: "Select a {noun} to assign to a basic user"
   unassign: "Select a {noun} to unassign"
   assignToMe: "Select a {noun} to assign to you"

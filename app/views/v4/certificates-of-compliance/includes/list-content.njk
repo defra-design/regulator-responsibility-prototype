@@ -38,7 +38,7 @@
     {# The same message again, inline by the checkboxes on the open tab. #}
     {% if assignError %}
       {% from "v4/includes/allocation/assign-error-text.njk" import assignErrorText %}
-      {% set listAssignErrorText = assignErrorText(assignError, wf.copy) %}
+      {% set listAssignErrorText = assignErrorText(assignError, wf.copy, futureView) %}
     {% endif %}
 
     {{ wrcHeading({ text: listHeading, caption: listCaption }) }}

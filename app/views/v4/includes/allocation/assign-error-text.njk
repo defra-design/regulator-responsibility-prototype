@@ -7,13 +7,14 @@
    assignError   { action, problem, count, reason }
    copy          wf.copy, for alreadyAssignedSuffix and noun ("submission",
                  or "application" on approved people)
+   future        the page's futureView: the future iteration's wording
    ============================================================ #}
-{% macro assignErrorText (assignError, copy) -%}
+{% macro assignErrorText (assignError, copy, future) -%}
   {%- set _words = pageContent("v4/includes/allocation/assign-error-text") -%}
   {%- set _n = copy.noun or 'submission' -%}
   {%- set _gaps = { noun: _n, suffix: copy.alreadyAssignedSuffix } -%}
   {%- if assignError.problem == 'empty' -%}
-    {%- if assignError.action == 'assign-caseworker' -%}{{ _words.empty.assignCaseworker | fill(_gaps) }}
+    {%- if assignError.action == 'assign-caseworker' -%}{{ (_words.empty.assignCaseworker if future else _words.empty.assignFirstRelease) | fill(_gaps) }}
     {%- elif assignError.action == 'unassign' -%}{{ _words.empty.unassign | fill(_gaps) }}
     {%- else -%}{{ _words.empty.assignToMe | fill(_gaps) }}
     {%- endif -%}

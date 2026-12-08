@@ -57,7 +57,7 @@
   {% if allocError and tabId == activeTab and kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <div class="govuk-form-group govuk-form-group--error">
       <p class="govuk-error-message" id="{{ tabId }}-selection-error">
-        <span class="govuk-visually-hidden">Error:</span> {{ assignErrorText(allocError, allocWf.copy) }}
+        <span class="govuk-visually-hidden">Error:</span> {{ assignErrorText(allocError, allocWf.copy, futureView) }}
       </p>
   {% endif %}
 {% endmacro %}
