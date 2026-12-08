@@ -2,47 +2,48 @@
    Submission history page. Expects `submission` and `historyUrl`; set
    hidePowerBi to leave out the links. Flag a21-previous-submissions on:
    Submission history and Power BI rows; off: the Packaging data row. #}
+{% set _words = pageContent("v4/packaging-data/includes/organisation-summary") -%}
 {% set orgSummaryRows = [
                 {
                     key: {
-                        text: "Organisation type"
+                        text: _words.rows.organisationType
                     },
                     value: {
-                        text: submission.typeLabel or "Not provided"
+                        text: submission.typeLabel or _words.notProvided
                     }
                 },
                 {
                     key: {
-                        text: "Organisation ID"
+                        text: _words.rows.organisationId
                     },
                     value: {
-                        text: submission.orgId or "Not provided"
+                        text: submission.orgId or _words.notProvided
                     }
                 }
 ] %}
 {# Filtering submissions by area flag: set by the details route (brief 2026-11-19-allocation-by-region). #}
 {% if area %}
-  {% set _ = orgSummaryRows.push({ key: { text: "Area" }, value: { text: area } }) %}
+  {% set _ = orgSummaryRows.push({ key: { text: _words.areaFlag.area }, value: { text: area } }) %}
 {% endif %}
 {% if not hidePowerBi %}
   {% if data['a21-previous-submissions'] == 'on' %}
-    {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">View submission history (opens in new tab)</a>{% endset %}
+    {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">{{ _words.historyFlag.link }}</a>{% endset %}
     {% set _ = orgSummaryRows.push({
-      key: { text: "Submission history" },
+      key: { text: _words.historyFlag.rowName },
       value: { html: historyLinkHtml }
     }) %}
-    {% set powerBiLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="#" target="_blank" rel="noreferrer noopener">View (opens in new tab)</a>{% endset %}
+    {% set powerBiLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="#" target="_blank" rel="noreferrer noopener">{{ _words.historyFlag.powerBiLink }}</a>{% endset %}
     {% set _ = orgSummaryRows.push({
-      key: { text: "Power BI" },
+      key: { text: _words.historyFlag.powerBiRowName },
       value: { html: powerBiLinkHtml }
     }) %}
   {% else %}
     {% set _ = orgSummaryRows.push({
                     key: {
-                        text: "Packaging data"
+                        text: _words.rows.packagingData
                     },
                     value: {
-                        html: 'To view a summary of the packaging data and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                        html: _words.packagingData | fill({ link: '<a href="#" class="govuk-link govuk-link--no-visited-state">' + _words.packagingDataLink + '</a>' })
                     }
                 }) %}
   {% endif %}

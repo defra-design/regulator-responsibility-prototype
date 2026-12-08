@@ -11,14 +11,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/packaging-data/reject-submission") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Reject submission - {{ submission.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/submission-details?ref=" + ref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -29,16 +30,16 @@
 
       {% if errorList %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errorList
         }) }}
       {% endif %}
 
-      <h1 class="govuk-heading-l">Reject submission</h1>
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
       {# The live page names the person who submitted it, not the
          organisation, and says the reason is emailed to them. #}
-      <p class="govuk-body">We'll use this information in an email to {{ submission.submittedBy if submission.submittedBy else "the submitter" }} and add it to the submission details.</p>
+      <p class="govuk-body">{{ words.intro | fill({ submitter: (submission.submittedBy if submission.submittedBy else words.submitter) | escape }) | safe }}</p>
 
       <form class="form" method="post" action="reject-submission">
         <input type="hidden" name="ref" value="{{ ref }}">
@@ -48,7 +49,7 @@
           id: "rejection-reason",
           maxlength: 500,
           label: {
-            text: "Why are you rejecting this submission?",
+            text: words.label,
             classes: "govuk-label--m"
           },
           errorMessage: errors.rejectionReason if errors
@@ -58,18 +59,18 @@
           name: "require-resubmission",
           fieldset: {
             legend: {
-              text: "Do you require a resubmission?",
+              text: words.legend,
               classes: "govuk-fieldset__legend--m"
             }
           },
           items: [
             {
               value: "yes",
-              text: "Yes"
+              text: words.options.yes
             },
             {
               value: "no",
-              text: "No"
+              text: words.options.no
             }
           ],
           errorMessage: errors.requireResubmission if errors
@@ -77,10 +78,10 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Continue"
+            text: words.continue
           }) }}
 
-          <a class="govuk-link" href="{{ detailsBase }}/submission-details?ref={{ ref }}">Cancel</a>
+          <a class="govuk-link" href="{{ detailsBase }}/submission-details?ref={{ ref }}">{{ words.cancel }}</a>
         </div>
 
       </form>

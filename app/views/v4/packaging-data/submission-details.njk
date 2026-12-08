@@ -33,14 +33,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/packaging-data/submission-details") %}
 
 {% block pageTitle %}
-  {{ submission.orgName }} - Packaging data submission details - GOV.UK
+  {{ words.pageTitle | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = listUrl %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -55,17 +56,18 @@
   {% elif submission.date %}
     {{ submission.date }}
   {% else %}
-    Not provided
+    {{ words.submissionDetails.notProvided }}
   {% endif %}
 {% endset %}
 
 {% block content %}
 {# A blank case note: the summary goes at the top of the page, as on CSoC;
-   the activity component shows the message by the note field. #}
+   the activity component shows the message by the note field, and its
+   error words are the note field's own (activity.content.md). #}
 {% if commentError %}
-  {{ govukErrorSummary({
-    titleText: "There is a problem",
-    errorList: [{ text: "Enter a note", href: "#comment-text" }]
+  {% set _activityWords = pageContent("v4/includes/allocation/activity") %}{{ govukErrorSummary({
+    titleText: words.errorSummaryTitle,
+    errorList: [{ text: _activityWords.note.error, href: "#comment-text" }]
   }) }}
 {% endif %}
 <div class="govuk-grid-row">
@@ -77,14 +79,14 @@
         <div class="govuk-grid-column-two-thirds">
           {% set acceptBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s packaging submission has been accepted
+              {{ words.banners.accept.heading | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <p class="govuk-body">{{ words.banners.accept.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: acceptBannerHtml,
             type: "success",
-            titleText: "Submission has been accepted"
+            titleText: words.banners.accept.title
           }) }}
         </div>
       </div>
@@ -93,14 +95,14 @@
         <div class="govuk-grid-column-two-thirds">
           {% set rejectBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s packaging data submission has been rejected
+              {{ words.banners.reject.heading | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">An email has been sent to the organisation with the reason for rejection.</p>
+            <p class="govuk-body">{{ words.banners.reject.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: rejectBannerHtml,
             type: "information",
-            titleText: "Submission has been rejected"
+            titleText: words.banners.reject.title
           }) }}
         </div>
       </div>
@@ -111,13 +113,13 @@
         <div class="govuk-grid-column-two-thirds">
           {% set queryBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s packaging data submission has been queried
+              {{ words.banners.query.heading | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <p class="govuk-body">{{ words.banners.query.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: queryBannerHtml,
-            titleText: "Submission has been queried"
+            titleText: words.banners.query.title
           }) }}
         </div>
       </div>
@@ -125,7 +127,7 @@
 
     {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
 
-    {{ wrcHeading({ text: submission.orgName, caption: "Manage packaging data submissions" }) }}
+    {{ wrcHeading({ text: submission.orgName, caption: words.caption }) }}
 
     {% include "v4/packaging-data/includes/organisation-summary.njk" %}
 
@@ -133,12 +135,12 @@
        registration. #}
     {% set baseRows = [
       {
-        key: { text: "Submission type" },
-        value: { text: "Re-submission" if submission.isResubmission else "First submission" }
+        key: { text: words.submissionDetails.rows.submissionType },
+        value: { text: words.submissionDetails.submissionType.resubmission if submission.isResubmission else words.submissionDetails.submissionType.firstSubmission }
       },
       {
         key: {
-          text: "Submission status"
+          text: words.submissionDetails.rows.submissionStatus
         },
         value: {
           html: submissionStatusHtml | safe
@@ -146,7 +148,7 @@
       },
       {
         key: {
-          text: "Time and date of submission"
+          text: words.submissionDetails.rows.submitted
         },
         value: {
           html: submissionDateHtml
@@ -154,34 +156,34 @@
       },
       {
         key: {
-          text: "Submitted by"
+          text: words.submissionDetails.rows.submittedBy
         },
         value: {
-          html: submission.submittedBy if submission.submittedBy else "Not provided"
+          html: submission.submittedBy if submission.submittedBy else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Account role"
+          text: words.submissionDetails.rows.accountRole
         },
         value: {
-          html: submission.accountRole if submission.accountRole else "Not provided"
+          html: submission.accountRole if submission.accountRole else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Telephone"
+          text: words.submissionDetails.rows.telephone
         },
         value: {
-          text: submission.telephone if submission.telephone else "Not provided"
+          text: submission.telephone if submission.telephone else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Email"
+          text: words.submissionDetails.rows.email
         },
         value: {
-          text: submission.email if submission.email else "Not provided"
+          text: submission.email if submission.email else words.submissionDetails.notProvided
         }
       }
     ] %}
@@ -189,7 +191,7 @@
     {% if submission.packagingDataFile %}
       {% set _ = baseRows.push({
         key: {
-          text: "Packaging data"
+          text: words.submissionDetails.rows.packagingData
         },
         value: {
           html: submission.packagingDataFile
@@ -198,8 +200,8 @@
           items: [
             {
               href: downloadUrl,
-              text: "Download",
-              visuallyHiddenText: "packaging data file"
+              text: words.submissionDetails.download,
+              visuallyHiddenText: words.submissionDetails.downloadHidden
             }
           ]
         }
@@ -209,16 +211,16 @@
     {# Who accepted or rejected it, and when — held in session. #}
     {% if submission.actionedBy %}
       {% set _ = baseRows.push({
-        key: { text: submission.actionVerb + " by" },
+        key: { text: words.submissionDetails.rows.actionedBy | fill({ verb: submission.actionVerb }) },
         value: { text: submission.actionedBy }
       }) %}
       {% set _ = baseRows.push({
-        key: { text: submission.actionVerb + " date" },
+        key: { text: words.submissionDetails.rows.actionedDate | fill({ verb: submission.actionVerb }) },
         value: { text: submission.actionStamp }
       }) %}
       {% if submission.actionReason %}
         {% set _ = baseRows.push({
-          key: { text: "Reason for rejection" if submission.displayStatus == "Rejected" else "Reason for query" },
+          key: { text: words.submissionDetails.rows.reasonForRejection if submission.displayStatus == "Rejected" else words.submissionDetails.rows.reasonForQuery },
           value: { text: submission.actionReason }
         }) %}
       {% endif %}
@@ -226,8 +228,8 @@
          shows it on a rejected submission. #}
       {% if submission.displayStatus == "Rejected" and submission.resubmissionRequired %}
         {% set _ = baseRows.push({
-          key: { text: "Resubmission required" },
-          value: { text: "Yes" if submission.resubmissionRequired == "yes" else "No" }
+          key: { text: words.submissionDetails.rows.resubmissionRequired },
+          value: { text: words.submissionDetails.resubmissionRequired.yes if submission.resubmissionRequired == "yes" else words.submissionDetails.resubmissionRequired.no }
         }) %}
       {% endif %}
     {% endif %}
@@ -235,7 +237,7 @@
     {# As on certificate details: an h2 over a plain list, no summary card. #}
     <hr class="govuk-section-break govuk-section-break--l">
 
-    <h2 class="govuk-heading-m">{{ "Submission details - " + submission.SubmissionPeriod + " submission period" if submission.SubmissionPeriod else "Submission details" }}</h2>
+    <h2 class="govuk-heading-m">{{ words.submissionDetails.headingWithPeriod | fill({ period: submission.SubmissionPeriod }) if submission.SubmissionPeriod else words.submissionDetails.heading }}</h2>
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         {{ govukSummaryList({ rows: baseRows }) }}
@@ -272,8 +274,8 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {{ govukWarningText({
-            text: submission.orgName + " cannot resubmit until this submission has been actioned.",
-            iconFallbackText: "Warning"
+            text: words.actions.warning | fill({ orgName: submission.orgName }),
+            iconFallbackText: words.actions.warningIcon
           }) }}
         </div>
       </div>
@@ -281,20 +283,20 @@
       {% if allocation.canDecide %}
       <div class="govuk-button-group">
         {{ govukButton({
-          text: "Accept",
+          text: words.actions.accept,
           href: detailsBase + "/accept-submission?ref=" + submission.refNumber
         }) }}
 
         {# "Query", in the pattern of Accept and Reject; to confirm with the
            content designer. #}
         {{ govukButton({
-          text: "Query",
+          text: words.actions.query,
           classes: "govuk-button--secondary",
           href: detailsBase + "/query-submission?ref=" + submission.refNumber
         }) }}
 
         {{ govukButton({
-          text: "Reject",
+          text: words.actions.reject,
           classes: "govuk-button--warning",
           href: detailsBase + "/reject-submission?ref=" + submission.refNumber
         }) }}
@@ -304,13 +306,13 @@
     {% if not allocation.canDecide %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {{ holderMessage.inset(allocation, "submission") }}
+          {{ holderMessage.inset(allocation, words.actions.caseNoun) }}
         </div>
       </div>
     {% endif %}
 
     <p class="govuk-body">
-      <a href="{{ listUrl }}" class="govuk-link">Go back to all submissions</a>
+      <a href="{{ listUrl }}" class="govuk-link">{{ words.actions.backToList }}</a>
     </p>
   </div>
 </div>

@@ -1,4 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/packaging-data/index") %}
 
 {# Packaging data submissions on the certificates and statements of
    compliance page template — search, a producer-type sub-navigation and
@@ -12,12 +13,12 @@
    ported into this option yet. #}
 
 {% block pageTitle %}
-  {% if searchError %}Error: {% endif %}Manage packaging data submissions – pEPR – GOV.UK
+  {{ words.errorPrefix if searchError }}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back to home" %}
+  {% set backLinkText = words.backToHome %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -32,7 +33,7 @@
          route, so it shows once. #}
       {% if decision %}
         {% set decisionBannerHtml %}
-          <p class="govuk-notification-banner__heading">You have {{ decision.action }} {{ decision.orgName }}'s packaging data submission.</p>
+          <p class="govuk-notification-banner__heading">{{ words.banners.decision | fill({ action: decision.action | escape, orgName: decision.orgName | escape }) | safe }}</p>
         {% endset %}
         {{ govukNotificationBanner({
           html: decisionBannerHtml,
@@ -43,7 +44,7 @@
       {# No "last 6 months" line: the live service's cut-off and its wording
          were named by regulators as out of date and a pain, and this list
          holds every submission, so there is nothing older to send them to. #}
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-7">Manage packaging data submissions</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-7">{{ words.heading }}</h1>
 
       {% include "v4/includes/allocation/page-messages.njk" %}
 
@@ -52,7 +53,7 @@
       {# ============================================================ #}
       {% if searchError %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.search.errorSummaryTitle,
           errorList: [{ text: searchError, href: "#option-2-pd-search" }]
         }) }}
       {% endif %}
@@ -68,7 +69,7 @@
               hiddenFields: { tab: activeTab, "producer-type": producerType },
               id: "option-2-pd-search",
               name: "reg-search",
-              label: "Search by organisation name or ID",
+              label: words.search.label,
               searchTerm: searchTerm,
               errorMessage: { text: searchError } if searchError else undefined
             }) }}
@@ -80,8 +81,8 @@
         <div data-results>
           {% if searchTerm and not searchError %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-              {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
-              <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+              {{ words.search.resultsFor | fill({ count: searchResults | length, s: (words.search.plural if searchResults | length != 1 else ""), term: searchTerm | escape }) | safe }}
+              <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">{{ words.search.clearSearch }}</a>
             </p>
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
@@ -93,18 +94,18 @@
               {% import "v4/includes/allocation/table-cells.njk" as searchAlloc with context %}
               {% import "v4/packaging-data/includes/previous-submissions.njk" as prevSubs with context %}
               {% set searchHead = [
-                { text: "Organisation name" },
-                { text: "Organisation ID" },
-                { text: "Producer type" },
-                { text: "Date submitted" },
-                { text: "Submission period" }
+                { text: words.search.columns.orgName },
+                { text: words.search.columns.orgId },
+                { text: words.search.columns.producerType },
+                { text: words.search.columns.dateSubmitted },
+                { text: words.search.columns.submissionPeriod }
               ] %}
               {% if areaFilter %}
-                {% set _ = searchHead.push({ text: "Area" }) %}
+                {% set _ = searchHead.push({ text: words.areaFlag.area }) %}
               {% endif %}
-              {% set _ = searchHead.push({ text: "Submission status" }) %}
+              {% set _ = searchHead.push({ text: words.search.columns.submissionStatus }) %}
               {% if a21.isAdmin %}
-                {% set _ = searchHead.push({ text: "Assigned to" }) %}
+                {% set _ = searchHead.push({ text: words.search.columns.assignedTo }) %}
               {% endif %}
               {% set searchRows = [] %}
               {% for sub in searchResults %}
@@ -132,7 +133,7 @@
               {% if resubmissionTree %}
                 <div class="moj-scrollable-pane" role="region" tabindex="0">
                   <table class="govuk-table v4-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-                    <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
+                    <caption class="govuk-table__caption govuk-visually-hidden">{{ words.search.resultsCaption }}</caption>
                     <thead class="govuk-table__head">
                       <tr class="govuk-table__row">
                         {% for heading in searchHead %}<th scope="col" class="govuk-table__header">{{ heading.text }}</th>{% endfor %}
@@ -152,7 +153,7 @@
               {% else %}
               <div class="moj-scrollable-pane" role="region" tabindex="0">
                 {{ govukTable({
-                  caption: "Search results",
+                  caption: words.search.resultsCaption,
                   captionClasses: "govuk-visually-hidden",
                   classes: "v4-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
                   head: searchHead,
@@ -161,7 +162,7 @@
               </div>
               {% endif %}
             {% else %}
-              <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
+              <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.search.noResults }}</p>
             {% endif %}
           {% endif %}
         </div>
@@ -184,7 +185,7 @@
       {# The defra-internal-frontend package's sub navigation, imported in
          layouts/main.njk. #}
       {{ wrcSubnavigation({
-        ariaLabel: "Filter by producer type",
+        ariaLabel: words.producerTypeNav.ariaLabel,
         items: _pdSubNavItems
       }) }}
 
@@ -200,7 +201,7 @@
          registration, so option 2 had the two the wrong way round. #}
       {# The file follows the sort on screen, if the reader sorted the list. #}
       {{ govukButton({
-        text: "Download report (CSV)",
+        text: words.producerTypeNav.download,
         href: "/" + version + "/packaging-data/export-all?producer-type=" + producerType + (("&sort=" + (exportSort | urlencode)) if exportSort else ""),
         classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
       }) }}

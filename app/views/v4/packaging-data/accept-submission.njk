@@ -11,14 +11,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/packaging-data/accept-submission") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Accept submission - {{ submission.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/submission-details?ref=" + ref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -29,7 +30,7 @@
 
       {% if errorList %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errorList
         }) }}
       {% endif %}
@@ -41,7 +42,7 @@
           name: "confirm-accept",
           fieldset: {
             legend: {
-              text: "Are you sure you want to accept this submission?",
+              text: words.legend,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -49,18 +50,18 @@
           items: [
             {
               value: "yes",
-              text: "Yes"
+              text: words.options.yes
             },
             {
               value: "no",
-              text: "No"
+              text: words.options.no
             }
           ],
           errorMessage: errors.confirmAccept if errors
         }) }}
 
         {{ govukButton({
-          text: "Continue"
+          text: words.continue
         }) }}
 
       </form>

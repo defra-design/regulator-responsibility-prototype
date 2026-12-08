@@ -37,6 +37,7 @@
    Extra inputs: unassignedTab, teamTab, mineTab, toActionTab, completedTab,
    a21, allocActionBase. #}
 
+{% set _words = pageContent("v4/packaging-data/includes/submissions-tabs") -%}
 {% import "v4/includes/allocation/table-cells.njk" as alloc with context %}
 {# Feature toggle (?resubmissions=tree): previous submissions under each
    re-submission replace the Submission type column (brief
@@ -63,7 +64,7 @@
     {% if kind == 'completed' %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <p class="govuk-body">Showing submissions from the last 12 months.</p>
+          <p class="govuk-body">{{ _words.completedNotice }}</p>
         </div>
       </div>
     {% endif %}
@@ -71,7 +72,7 @@
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
       {{ alloc.errorOpen(kind, id) }}
-      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, _words.buttonsNoun) }}
       {{ alloc.open(kind) }}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
       {# Sorted and paged by the route, 20 a page. Ties go A to Z by name. #}
@@ -80,16 +81,16 @@
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             {{ alloc.headLead(kind, id) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: "Organisation name", sort: listSort, firstColumn: true }) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: "Organisation ID", sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: _words.columns.orgName, sort: listSort, firstColumn: true }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: _words.columns.orgId, sort: listSort }) }}
             {# Work tabs open oldest first, Completed newest first (the route). #}
-            {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
-            {{ wrcSortingColumnHeader({ columnName: "period", columnLabel: "Submission period", sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: _words.columns.dateSubmitted, sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
+            {{ wrcSortingColumnHeader({ columnName: "period", columnLabel: _words.columns.submissionPeriod, sort: listSort }) }}
             {# Filtering submissions by area flag (brief 2026-11-19-allocation-by-region). #}
             {% if areaFilter %}
-              {{ wrcSortingColumnHeader({ columnName: "area", columnLabel: "Area", sort: listSort }) }}
+              {{ wrcSortingColumnHeader({ columnName: "area", columnLabel: _words.areaFlag.area, sort: listSort }) }}
             {% endif %}
-            {{ alloc.headTrail(kind, none if resubmissionTree else "Submission type", false, listSort) }}
+            {{ alloc.headTrail(kind, none if resubmissionTree else _words.columns.submissionType, false, listSort) }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -104,7 +105,7 @@
               {% if areaFilter %}
                 <td class="govuk-table__cell">{{ sub.area or '—' }}</td>
               {% endif %}
-              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, none if resubmissionTree else ("Re-submission" if sub.isResubmission else "First submission")) }}
+              {{ alloc.rowTrail(kind, sub, sub.displayStatus, sub.displayStatusClass, none if resubmissionTree else (_words.submissionType.resubmission if sub.isResubmission else _words.submissionType.firstSubmission)) }}
             </tr>
             {% if resubmissionTree %}
               {{ prevSubs.rows({ row: sub, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 2, cells: ['date', 'SubmissionPeriod', 'area'] if areaFilter else ['date', 'SubmissionPeriod'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}
