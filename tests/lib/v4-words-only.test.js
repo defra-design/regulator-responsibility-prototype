@@ -256,3 +256,104 @@ describe('what counts as words', () => {
     expect(jsWords(src)).toEqual(['line 1: "Enter how many "', 'line 1: "s to assign"', 'line 2: "Regulation 43"'])
   })
 })
+
+// ---- {gaps} match what the code fills (question 8) --------------------------
+
+const pageContent = require('../../app/lib/page-content')
+// Gaps a later replace fills: {n_s} and {n} in tab summaries (scenario S2).
+const FILLED_LATER = new Set(['n_s', 'n'])
+
+// Each `words.a.b | fill(…)` in a template whose words and fill values the
+// template names: a {gap} in the words that the fill does not give would show
+// on the page as "{gap}". With one value and a fill written out in full
+// ({ orgName: … }), a value the words no longer have a gap for fails too.
+function gapProblems (src) {
+  const wordsVars = {}
+  for (const m of src.matchAll(/set\s+(\w+)\s*=\s*pageContent\("([^"]+)"\)/g)) wordsVars[m[1]] = pageContent.load(m[2])
+  const ast = nunjucks.parser.parse(src)
+  const sets = {}
+  const fills = []
+  ;(function visit (node, parent) {
+    if (!node || typeof node !== 'object') return
+    if (node.typename === 'Set' && node.targets.length === 1 && node.value) sets[node.targets[0].value] = node.value
+    const isFill = n => n && n.typename === 'Filter' && n.name.value === 'fill'
+    if (isFill(node) && !(isFill(parent) && parent.args.children[0] === node)) fills.push(node)
+    for (const f of node.fields || []) {
+      const c = node[f]
+      if (Array.isArray(c)) c.forEach(x => visit(x, node.typename === 'NodeList' ? parent : node))
+      else if (c && typeof c === 'object') visit(c, node)
+    }
+  })(ast, null)
+
+  // The words a node stands for, or null when the template does not say.
+  const resolve = node => {
+    if (!node) return null
+    if (node.typename === 'Group') return resolve(node.children[0])
+    if (node.typename === 'InlineIf') { const a = resolve(node.body); const b = resolve(node.else_); return a && b && a.concat(b) }
+    if (node.typename === 'Symbol') return sets[node.value] ? resolve(sets[node.value]) : null
+    if (node.typename !== 'LookupVal') return null
+    const keys = []
+    let n = node
+    for (; n.typename === 'LookupVal'; n = n.target) {
+      if (n.val.typename !== 'Literal') return null
+      keys.unshift(n.val.value)
+    }
+    if (n.typename !== 'Symbol' || !wordsVars[n.value]) return null
+    const v = keys.reduce((w, k) => (w && typeof w === 'object' ? w[k] : undefined), wordsVars[n.value])
+    return v === undefined ? null : [v]
+  }
+  const keysOf = arg => {
+    if (arg.typename === 'Dict') return arg.children.map(p => p.key.value)
+    const groups = resolve(arg)
+    if (!groups || !groups.every(g => typeof g === 'object')) return null
+    return Object.keys(groups[0]).filter(k => groups.every(g => k in g))
+  }
+
+  const problems = []
+  for (const outer of fills) {
+    const args = []
+    let target = outer
+    while (target.typename === 'Filter' && target.name.value === 'fill') {
+      args.push(target.args.children[1])
+      target = target.args.children[0]
+    }
+    const keySets = args.map(keysOf)
+    const values = resolve(target)
+    if (keySets.some(k => !k) || !values || !values.every(v => typeof v === 'string')) continue
+    const keys = new Set(keySets.flat())
+    for (const v of values) {
+      const gaps = [...v.matchAll(/\{(\w+)\}/g)].map(m => m[1]).filter(g => !FILLED_LATER.has(g))
+      for (const g of gaps) if (!keys.has(g)) problems.push(JSON.stringify(v) + ': nothing fills {' + g + '}')
+      // a [Placeholder] has no gaps until its words are written
+      if (values.length === 1 && args.every(a => a.typename === 'Dict') && !/^\[.*\]$/.test(v)) {
+        for (const k of keys) if (!gaps.includes(k)) problems.push(JSON.stringify(v) + ': has no {' + k + '} for the value the page fills')
+      }
+    }
+  }
+  return problems
+}
+
+describe('every {gap} in v4 words is filled', () => {
+  const templates = inScope.filter(f => f.endsWith('.njk') && /\|\s*fill\(/.test(fs.readFileSync(f, 'utf8')))
+  test.each(templates.map(rel))('%s', file => {
+    expect(gapProblems(fs.readFileSync(path.join(ROOT, file), 'utf8'))).toEqual([])
+  })
+
+  test('the check finds a gap nothing fills, and a fill with no gap', () => {
+    // pageTitle: "Confirm and send cancellation email - {orgName} - GOV.UK"
+    const src = '{% set words = pageContent("v4/certificates-of-compliance/cancel-certificate-check") %}'
+    expect(gapProblems(src + '{{ words.pageTitle | fill({ orgName: "A" }) }}')).toEqual([])
+    expect(gapProblems(src + '{{ words.pageTitle | fill({ name: "A" }) }}').length).toBe(2)
+  })
+})
+
+// ---- The package's words on v4 pages (scenario S10) -------------------------
+
+test('every word the defra-internal-frontend package asks for has its v4 words', () => {
+  const { t, WORDING } = require('../../app/lib/defra-internal-frontend')
+  const missing = []
+  pageContent.middleware({ path: '/v4/x' }, {}, () => {
+    for (const key of Object.keys(WORDING)) if (!t('en', key)) missing.push(key)
+  })
+  expect(missing).toEqual([])
+})
