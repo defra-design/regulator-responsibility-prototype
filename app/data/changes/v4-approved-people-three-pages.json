@@ -1,0 +1,47 @@
+{
+  "slug": "v4-approved-people-three-pages",
+  "title": "Split approved people into three pages for the first CDP release",
+  "type": "change",
+  "categories": ["logic", "visual"],
+  "date": "2026-12-08",
+  "why": "The service moves to the new platform one step at a time. In the first release, only new approved person applications use the new way of working. Changes of approved person, delegated people, removing and nominating stay on the current service. v4 showed all of them on one page.\n\n**What changed**\n\n- v4 home has three links, not one.\n- Page 1 lists new approved person applications only. It has no organisation search, and no Role or Application type column. Its organisation page has no Remove or Nominate.\n- Page 2 is a copy of the current service's \"Manage applications for approved and delegated people\". It lists pending changes of approved person and pending delegated people. Everyone sees every row. There is no allocation.\n- Page 3 is a copy of the current service's \"Manage organisations and their approved person\": search, remove and nominate.\n- Pages 2 and 3 use the current service's wording, header, footer and styles.\n- The three pages share decisions. A decision on one page shows on the other two.\n\n**Placeholder copy**\n\n- Page 1's heading is [Heading]. Its link on home is [Link text], with [Description]. Content design has not named page 1 yet.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["ACC-04", "ACC-05"],
+  "pages": [
+    { "label": "v4 home", "url": "/v4/regulator-index" },
+    { "label": "Page 1: new approved person applications", "url": "/v4/approved-persons/index?tab=unassigned" },
+    { "label": "Page 2: applications for approved and delegated people (current service)", "url": "/v4/current-service/applications" },
+    { "label": "Page 3: organisations and their approved person (current service)", "url": "/v4/current-service/search" },
+    { "label": "User flows for the three pages", "url": "/docs/cdp-across-journeys/flows/cdp-user-flows-new-approved-people-applications" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "v4 home: three links for approved people",
+      "before": "changes/v4-approved-people-three-pages/before--home-links.png",
+      "after": "changes/v4-approved-people-three-pages/after--home-links.png"
+    },
+    {
+      "label": "Page 1: new applications only, no search",
+      "before": "changes/v4-approved-people-three-pages/before--new-applications-list.png",
+      "after": "changes/v4-approved-people-three-pages/after--new-applications-list.png"
+    }
+  ],
+  "samples": [
+    {
+      "label": "Page 2: applications for approved and delegated people",
+      "image": "changes/v4-approved-people-three-pages/after--current-service-applications.png",
+      "fit": true,
+      "url": "/v4/current-service/applications",
+      "caption": "A new page. It copies the current service.",
+      "alt": "The page headed Applications for approved and delegated people, with Environment Agency above the heading. A grey Filter options panel has an Organisation name box, Application type checkboxes for Approved person and Delegated person, an Apply filters button and a Clear filters link. Below it, a table with the columns Organisation, Application date, Type and Action. Each row has a View link. The first rows are Premier Packaging Manufacturers Ltd, Approved person, and Valpak Retail, Delegated person, both 11 November 2026. Pagination runs to 6 pages."
+    },
+    {
+      "label": "Page 3: organisations and their approved person",
+      "image": "changes/v4-approved-people-three-pages/after--current-service-search.png",
+      "fit": true,
+      "url": "/v4/current-service/search",
+      "caption": "A new page. It copies the current service. Remove and nominate start here.",
+      "alt": "A question page headed What is the name or ID of the organisation you want to manage?, with the hint For example, Acme Org Ltd or 123 456, a text box and a Continue button."
+    }
+  ]
+}
