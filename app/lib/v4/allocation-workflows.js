@@ -255,13 +255,15 @@ var certificates = {
   idParam: 'orgId',
   rowLabelField: 'orgName',
   rowIdAttr: true,
-  listHeading: 'View certificates and statements of compliance',
-  listCaption: '2026 relevant year',
+  // The list's heading, caption and search words, read on each use so an edit
+  // shows on the next page load.
+  get listHeading () { return pageContent.load('v4/certificates-of-compliance/includes/list-content').heading },
+  get listCaption () { return pageContent.load('v4/certificates-of-compliance/includes/list-content').caption },
   defaultTab: 'pending',
   searchParam: 'mvp-coc-search',
-  searchLabel: 'Search by organisation name or ID',
-  searchErrorText: 'Enter an organisation name or ID',
-  searchNoResultsText: 'Check the spelling, or search for part of the organisation name or ID.',
+  get searchLabel () { return pageContent.load('v4/certificates-of-compliance/includes/list-search').searchLabel },
+  get searchErrorText () { return pageContent.load('v4/certificates-of-compliance/includes/list-search').searchError },
+  get searchNoResultsText () { return pageContent.load('v4/certificates-of-compliance/includes/list-search').noResults },
   searchTableCompact: true,
   subNav: PRODUCER_TYPE_SUB_NAV,
   copy: copy({
@@ -287,8 +289,8 @@ var certificates = {
           ariaSort: true,
           field: 'obligationStatus',
           equals: 'met',
-          trueLabel: 'Met',
-          falseLabel: 'Not met',
+          trueLabel: cellWords.tags.met,
+          falseLabel: cellWords.tags.notMet,
           sortValue: { binary: { field: 'obligationStatus', equals: 'met' } }
         },
         {
@@ -310,8 +312,8 @@ var certificates = {
           ariaSort: true,
           field: 'reg43Status',
           equals: 'compliant',
-          trueLabel: 'Compliant',
-          falseLabel: 'Not compliant',
+          trueLabel: cellWords.tags.compliant,
+          falseLabel: cellWords.tags.notCompliant,
           // A statement that was never submitted has not declared Regulation 43,
           // so there is nothing to be compliant or non-compliant about.
           emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] },
@@ -319,7 +321,7 @@ var certificates = {
           emptyWhenBlank: true,
           // Every row on Not submitted says No data, so nothing to sort there.
           noSortTabs: ['not-submitted'],
-          emptyText: 'No data',
+          emptyText: cellWords.noData,
           emptySortValue: '-1',
           sortValue: { binary: { field: 'reg43Status', equals: 'compliant' } }
         }
@@ -343,8 +345,8 @@ var certificates = {
         // A certificate not yet submitted will have a date, so No data, not
         // Not applicable (decision, 2 Nov 2026).
         emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] },
-        emptyText: 'No data',
-        noDataText: 'No data',
+        emptyText: cellWords.noData,
+        noDataText: cellWords.noData,
         sortValue: {
           always: ['dateSortKey'],
           whenActive: ['acceptedSortKey'],
@@ -368,10 +370,10 @@ var certificates = {
     var cellWords = pageContent.load('v4/certificates-of-compliance/includes/list-table-cells')
     var middle = !(options || {}).obligations ? [] : producerType === 'compliance-scheme'
       ? [
-        { key: 'reg43', kind: 'binary-tag', label: cellWords.columns.regulation43, field: 'reg43Status', equals: 'compliant', trueLabel: 'Compliant', falseLabel: 'Not compliant', emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] }, emptyText: 'No data' }
+        { key: 'reg43', kind: 'binary-tag', label: cellWords.columns.regulation43, field: 'reg43Status', equals: 'compliant', trueLabel: cellWords.tags.compliant, falseLabel: cellWords.tags.notCompliant, emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] }, emptyText: cellWords.noData }
       ]
       : [
-        { key: 'obligations', kind: 'binary-tag', label: cellWords.columns.recyclingObligations, field: 'obligationStatus', equals: 'met', trueLabel: 'Met', falseLabel: 'Not met' },
+        { key: 'obligations', kind: 'binary-tag', label: cellWords.columns.recyclingObligations, field: 'obligationStatus', equals: 'met', trueLabel: cellWords.tags.met, falseLabel: cellWords.tags.notMet },
         { key: 'percentage', kind: 'percent', label: cellWords.columns.percentageMet, field: 'obligationPercent' }
       ]
 
@@ -382,7 +384,7 @@ var certificates = {
       { key: 'status', kind: 'tag', label: cellWords.columns.submissionStatus, field: 'displayStatus', classField: 'displayStatusClass' }
     ].concat(middle).concat([
       // When THIS submission arrived. A Not submitted one never did.
-      { key: 'submitted', kind: 'date', label: cellWords.columns.dateSubmitted, field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: 'No data', noDataText: 'No data' }
+      { key: 'submitted', kind: 'date', label: cellWords.columns.dateSubmitted, field: 'displaySubmittedDate', emptyWhen: { field: 'displayStatus', in: ['Not submitted'] }, emptyText: cellWords.noData, noDataText: cellWords.noData }
     ])
   },
 

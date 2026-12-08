@@ -17,6 +17,8 @@ const router = govukPrototypeKit.requests.setupRouter();
 require('./lib/session-store-reaper');
 // /content/v4/… shows the words files a v4 page uses (app/lib/content-view.js)
 router.use(require('./lib/content-view').middleware);
+// Which version a request is for, so t() can read v4's words files
+router.use(require('./lib/page-content').middleware);
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');

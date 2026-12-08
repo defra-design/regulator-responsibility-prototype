@@ -16,6 +16,7 @@ table:
   accepted: Tonnage accepted
   outstanding: Tonnage outstanding
   status: Status
+  totals: Totals
 details:
   complianceScheme: Compliance scheme
   complianceSchemeOperator: Compliance scheme operator
@@ -46,6 +47,8 @@ obligations:
 glass:
   heading: Glass recycling obligation breakdown
   caption: Glass recycling obligation breakdown
+  remelt: Glass remelt
+  remaining: Remaining glass
 declaration:
   heading: Declaration
   intro: "By entering your name and submitting this {document} of compliance, you are verifying:"

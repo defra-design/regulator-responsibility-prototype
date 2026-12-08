@@ -4,9 +4,9 @@
 # years tables on the details pages.
 # Each name before the colon is the status the prototype works with: change
 # only the words after the colon.
-# The status tag at the top of a details page comes from the
-# defra-internal-frontend package, and its words are in
-# app/lib/defra-internal-frontend.js, which v3 also uses.
+# The status tag at the top of a details page, from the
+# defra-internal-frontend package, reads its words here too
+# (app/lib/defra-internal-frontend.js).
 submissionStatus:
   Pending: Pending
   Accepted: Accepted

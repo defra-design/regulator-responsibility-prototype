@@ -179,9 +179,8 @@ function buildProducerSearch (req) {
 // Cancel reason templates
 // ============================================
 //
-// Cancellation email content and its {{ cert.<path> }} tokens: one copy, in
-// lib/data/certificates.js, shared with main.
-var fillReasonTokens = require('../../lib/data/certificates').fillReasonTokens
+// The cancel reasons v4 offers. Their words are in v4's words files (see
+// cancelTemplateFor); main keeps its own in lib/data/certificates.js.
 var CANCEL_REASON_TEMPLATES = require('../../lib/data/certificates').CANCEL_REASON_TEMPLATES
 
 // ============================================
@@ -207,12 +206,16 @@ function canCancel (cert) {
   return isSubmitted(cert) && (cert.reviewStatus === 'Pending' || cert.reviewStatus === 'Accepted')
 }
 
-// A scheme's reasons read 'Compliance scheme …' on the radios, so the label
-// recorded and emailed says the same.
+// The reason's words: its label as on the cancel page's radios (a scheme's
+// read 'Compliance scheme …'), so the label recorded and emailed says the
+// same, and the email's two paragraphs. Keyed by the reason, which
+// CANCEL_REASON_TEMPLATES still lists; v3 keeps its own words there.
 function cancelTemplateFor (reasonKey, cert) {
-  var template = CANCEL_REASON_TEMPLATES[reasonKey]
-  if (!template || cert.type !== 'compliance-scheme') return template
-  return Object.assign({}, template, { label: template.label.replace(/^Producer /, 'Compliance scheme ') })
+  if (!CANCEL_REASON_TEMPLATES[reasonKey]) return undefined
+  var cancelWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate')
+  var emailWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate-email-preview')
+  var who = cert.type === 'compliance-scheme' ? cancelWords.complianceScheme : cancelWords.producer
+  return { label: pageContent.fill(cancelWords.options[reasonKey].label, who), note: emailWords.reasons[reasonKey].note, note2: emailWords.reasons[reasonKey].note2 }
 }
 
 // The reason chosen on the cancel page, held for that producer only, so one
@@ -311,8 +314,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     return locals(cert, {
       reasonKey: reasonKey,
       reasonLabel: template.label,
-      reasonNote: fillReasonTokens(template.note, cert),
-      reasonNote2: fillReasonTokens(template.note2, cert)
+      reasonNote: template.note,
+      reasonNote2: pageContent.fill(template.note2, { signerName: (cert.signer && cert.signer.name) || '' })
     })
   }
 
@@ -569,6 +572,9 @@ function producerCertificateLocals (cert, entry, year) {
   var isMet = entry.obligationStatus === 'Met'
   var breakdown = buildHistoricalBreakdown(cert, year, isMet)
 
+  var certWords = pageContent.load('v4/certificates-of-compliance/producer-certificate')
+  var materialWords = pageContent.load('v4/certificates-of-compliance/includes/materials')
+
   function row (label, obligation, awaiting, accepted) {
     var outstanding = Math.max(0, obligation - accepted)
     return { label: label, obligation: obligation, awaiting: awaiting, accepted: accepted, outstanding: outstanding, met: outstanding === 0 }
@@ -580,11 +586,11 @@ function producerCertificateLocals (cert, entry, year) {
       t.accepted += r.accepted
       t.outstanding += r.outstanding
       return t
-    }, { label: 'Totals', obligation: 0, awaiting: 0, accepted: 0, outstanding: 0 })
+    }, { label: certWords.table.totals, obligation: 0, awaiting: 0, accepted: 0, outstanding: 0 })
   }
 
   var materialRows = breakdown.map(function (m) {
-    return row(m.materialLabel, m.obligationTonnes || 0, m.awaitingTonnes || 0, m.acquiredTonnes || 0)
+    return row(materialWords.materials[m.materialKey], m.obligationTonnes || 0, m.awaitingTonnes || 0, m.acquiredTonnes || 0)
   })
   var materialTotals = totals(materialRows)
   materialTotals.met = materialTotals.outstanding === 0
@@ -594,8 +600,8 @@ function producerCertificateLocals (cert, entry, year) {
   var glassObligation = glass.obligationTonnes || 0
   var glassAwaiting = glass.awaitingTonnes || 0
   var glassAccepted = glass.acquiredTonnes || 0
-  var remelt = row('Glass remelt', Math.round(glassObligation * 0.75), Math.round(glassAwaiting * 0.75), Math.round(glassAccepted * 0.75))
-  var remaining = row('Remaining glass', glassObligation - remelt.obligation, glassAwaiting - remelt.awaiting, glassAccepted - remelt.accepted)
+  var remelt = row(certWords.glass.remelt, Math.round(glassObligation * 0.75), Math.round(glassAwaiting * 0.75), Math.round(glassAccepted * 0.75))
+  var remaining = row(certWords.glass.remaining, glassObligation - remelt.obligation, glassAwaiting - remelt.awaiting, glassAccepted - remelt.accepted)
   var glassRows = [remelt, remaining]
   var glassTotals = totals(glassRows)
   glassTotals.met = glassTotals.outstanding === 0

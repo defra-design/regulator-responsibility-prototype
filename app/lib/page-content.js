@@ -13,6 +13,7 @@
 const fs = require('fs')
 const path = require('path')
 const yaml = require('js-yaml')
+const { AsyncLocalStorage } = require('async_hooks')
 
 const VIEWS = path.join(__dirname, '..', 'views')
 const cache = new Map()
@@ -62,4 +63,12 @@ function fill (words, values) {
   })
 }
 
-module.exports = { load, pageContent, fill, fileFor, record }
+// What the current request is, for helpers that cannot see the page's
+// variables, such as t() inside the defra-internal-frontend macros.
+const request = new AsyncLocalStorage()
+function middleware (req, res, next) {
+  request.run({ v4: req.path.startsWith('/v4/') }, next)
+}
+const isV4 = () => Boolean((request.getStore() || {}).v4)
+
+module.exports = { load, pageContent, fill, fileFor, record, middleware, isV4 }
