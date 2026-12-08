@@ -1363,6 +1363,16 @@ router.get('/build-guides', function (req, res) {
 });
 
 /**
+ * Skills: the project's Claude skills, by theme (hand-kept).
+ *
+ * Route: GET /skills
+ * Template: views/tools/skills/index.njk
+ */
+router.get('/skills', function (req, res) {
+  res.render('tools/skills/index');
+});
+
+/**
  * Feature assessments: where each feature is up to before it goes to build.
  * Worked out on each request from app/docs/_assessments.json and git.
  *

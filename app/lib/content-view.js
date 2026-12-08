@@ -149,7 +149,7 @@ function middleware (req, res, next) {
     render(view, locals || {}, function (err, html) {
       pageContent.record(null)
       if (err) return callback ? callback(err) : next(err)
-      render('content-view', model(target, view.replace(/^\//, '').replace(/\.(njk|html)$/, ''), html, used), callback)
+      render('tools/content/view', model(target, view.replace(/^\//, '').replace(/\.(njk|html)$/, ''), html, used), callback)
     })
   }
   next()

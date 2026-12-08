@@ -105,7 +105,8 @@ No wording is added or changed. Files move with their wording character for char
 | `changes.njk`, `change.njk`, `change-theme.njk` | `tools/changes/index.njk`, `tools/changes/change.njk`, `tools/changes/theme.njk` |
 | `build-guides.njk` | `tools/build-guides/index.njk` |
 | `docs-index.njk`, `docs.njk` | `tools/docs/index.njk`, `tools/docs/page.njk` |
-| `content-view.njk` | Not moved: another session was working on `/content` during the build. Follow-up: `tools/content/view.njk` |
+| `content-view.njk` | `tools/content/view.njk` (follow-up commit, 8 Dec 2026) |
+| `skills.njk` | `tools/skills/index.njk`, with a `/skills` route so the URL stays (user, 8 Dec 2026) |
 
 - **References updated with them:** every `include`, `import`, `from`, `pageContent`, `res.render` and comment path in `app/`, `scripts/`, `tests/`; `app/docs/_assessments.json` and the scenarios JSON source strings; `app/views/v4/VERSION.md`; `CLAUDE-REFERENCE.md` and `CLAUDE-AGENTS.md` where they name a moved path. Done briefs, change records and `changelog.json` keep the paths they were written with.
 - **VERSION.md naming rules added:** plain words, not abbreviations; one-area files in that area's folder, two-area files in `v4/includes/` or `v4/macros/`; all allocation parts in `includes/allocation/`; `--suffix` only for a variant of a file that exists.
