@@ -1808,8 +1808,8 @@ function registerM3AllocationRoutes (router) {
         data: [],
         count: data.mineTab.count + data.teamTab.count,
         sections: [
-          { id: 'team-mine', heading: adminWords.assignedToMe.heading, columnsFrom: 'mine', buttonObject: adminWords.assignedToMe.buttonObject, emptyText: adminWords.assignedToMe.empty, data: data.mineTab.data },
-          { id: 'team-others', heading: adminWords.assignedToOthers.heading, buttonObject: adminWords.assignedToOthers.buttonObject, emptyText: adminWords.assignedToOthers.empty, data: data.teamTab.data }
+          { id: 'team-mine', heading: adminWords.cancelledTabFlag.assignedToMe.heading, columnsFrom: 'mine', buttonObject: adminWords.cancelledTabFlag.assignedToMe.buttonObject, emptyText: adminWords.cancelledTabFlag.assignedToMe.empty, data: data.mineTab.data },
+          { id: 'team-others', heading: adminWords.cancelledTabFlag.assignedToOthers.heading, buttonObject: adminWords.cancelledTabFlag.assignedToOthers.buttonObject, emptyText: adminWords.cancelledTabFlag.assignedToOthers.empty, data: data.teamTab.data }
         ]
       }
       // Same rows and columns as main's Cancelled tab: one per cancellation.
@@ -1820,7 +1820,7 @@ function registerM3AllocationRoutes (router) {
     }
 
     var listLocals = listView.buildListLocals(WF, data, {
-      tabSpecs: cancelledTabOn ? cancelledTabSpecs(adminWords) : null,
+      tabSpecs: cancelledTabOn ? cancelledTabSpecs(adminWords.cancelledTabFlag) : null,
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,

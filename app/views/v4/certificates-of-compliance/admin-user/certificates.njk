@@ -34,6 +34,6 @@
     {% set allocationPanelInclude = "v4/includes/allocation/panel.njk" %}
   {% endif %}
   {# Feature flag: the route sets cancellationsTab only when the Cancelled tab is on. #}
-  {% set extraTabs = [{ id: "cancelled", label: words.cancelledTab.label, count: cancellationsTab.count, include: "v4/certificates-of-compliance/includes/list-cancelled-tab.njk" }] if cancellationsTab else [] %}
+  {% set extraTabs = [{ id: "cancelled", label: words.cancelledTabFlag.cancelledTab.label, count: cancellationsTab.count, include: "v4/certificates-of-compliance/includes/list-cancelled-tab.njk" }] if cancellationsTab else [] %}
   {% include "v4/certificates-of-compliance/includes/list-content.njk" %}
 {% endblock %}
