@@ -38,9 +38,6 @@ banners:
   commentError: Enter a note
   # A decision that did not save
   saveFailed: "[Error message]"
-  assignBanner:
-    title: Case assigned
-    body: This case is now assigned to you.
   # Once, after the regulator accepts
   acceptBanner:
     title: "{Document} accepted"

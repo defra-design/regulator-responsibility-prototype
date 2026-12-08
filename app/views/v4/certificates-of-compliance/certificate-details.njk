@@ -74,13 +74,10 @@
     {% if assignSuccess %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {% set assignBannerHtml %}
-            <p class="govuk-body govuk-!-margin-bottom-0">{{ words.banners.assignBanner.body }}</p>
-          {% endset %}
+          {# The list's own Assign to me banner: "1 submission assigned to you" #}
+          {% set _listMessages = pageContent("v4/includes/allocation/list-messages") %}
           {{ govukNotificationBanner({
-            html: assignBannerHtml,
-            titleText: words.banners.assignBanner.title,
-            titleHeadingLevel: 3,
+            html: '<p class="govuk-notification-banner__heading">' + (_listMessages.selfAssigned | fill({ count: 1, noun: "submission", s: "" })) + '</p>',
             type: "success"
           }) }}
         </div>
