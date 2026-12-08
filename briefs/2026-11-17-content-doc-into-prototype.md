@@ -1,6 +1,6 @@
 ---
 title: Content doc into prototype
-status: building
+status: done
 started: 2026-11-17
 area: Prototype tooling (briefs, change-copy-everywhere, check-copy)
 ---
@@ -168,6 +168,7 @@ Option F, trial on v4 CSoC (7 Dec 2026). The option E plan that was here was bui
        - Words JS builds for the page in `allocation-workflows.js` (tabs, column headings, list heading, search words, producer type navigation) are marked. Words the CSoC route builds itself (the admin and basic user list tabs, activity labels) are not yet: another session is changing that file (`briefs/2026-12-08-one-home-per-word.md`).
        - Saving checks that Origin and Host are both localhost, on any port: `npm run dev` serves pages on 3000 through a proxy that rewrites Host to the app's own port.
        - shortcut: that proxy listens on the whole network and sends no forwarded headers, so every request through port 3000 reaches the app from this computer. Someone on the same network who writes the request by hand, with a localhost Origin, can save through port 3000 (tested, 8 Dec 2026); a browser on another computer or another website cannot. Port 2950 refuses them. They can change only an existing value in an existing v4 words file. Upgrade if the prototype runs on an untrusted network: bind the proxy to localhost.
+       - Accepted by the user, 8 Dec 2026 ("yes"): the goal is to edit locally, then commit and push to GitHub as usual; any change shows in `git diff` and the copy check before it is pushed.
        - The fields the panel posts are named `words-edit-…` and taken out of session data again, because the kit keeps every posted field.
        - shortcut: a comment written after a value on the same line is lost when that value is saved.
   8. **Move the rest of the v4 CSoC wording out of code** (each piece verbatim):
