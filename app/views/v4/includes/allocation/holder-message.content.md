@@ -5,8 +5,8 @@
 section: Messages about who can action the case
 refusedBanner: "[Notification banner text]"
 inset:
-  assignedToOther: "This {noun} is assigned to {name}. Only they can action it."
-  unassignedAdmin: "This {noun} is unassigned. Assign it to yourself from the Unassigned tab to action it."
+  assignedToOther: "[Placeholder text]"
+  unassignedAdmin: "[Placeholder text]"
   unassigned: "This {noun} is unassigned."
   basicUserPlaceholder: "[Inset text]"
 ---
