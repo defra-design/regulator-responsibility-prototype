@@ -130,7 +130,7 @@ Then branch:
   URL as the hub. Work out the workflows (bands) by following the links out
   of the root page. The sitemap reuses this skill's `capture-flow.js` for its
   screenshot view. Reference build:
-  `/docs/certificates-of-compliance/audits/allocation-sitemap-csoc`.
+  `/docs/certificates-of-compliance/flows/allocation-sitemap-csoc`.
 <!-- /repo-only -->
 - **All user flows**, where no sitemap skill is installed → one flow with a
   `group` per workflow (see manifest rules), each workflow's paths as its

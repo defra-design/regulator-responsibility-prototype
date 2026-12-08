@@ -827,7 +827,7 @@ const DOCS_SECTIONS = [
       { title: 'Across journeys', docs: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'v4-allocation-refinement', 'case-management-alignment'] },
       { title: 'Registration', docs: ['cdp-option-2-1-registration-side-by-side'] },
       { title: 'Packaging data', docs: ['cdp-option-2-1-packaging-data-side-by-side'] },
-      { title: 'Approved and delegated people', docs: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options'] },
+      { title: 'Approved and delegated people', docs: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options', 'approved-people-process-map', 'cdp-user-flows-new-approved-people-applications', 'approved-people-sitemap'] },
       { title: 'CSoC', docs: ['current-service-certificates-requirements'] }
     ]
   },
@@ -857,7 +857,7 @@ const DOCS_SECTIONS = [
     // Docs no group names are listed after the groups, with no heading.
     groups: [
       { title: 'Milestone 1', prefix: 'M1', docs: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'csoc-states', 'csoc-scenarios', 'csoc-scenarios-and-gaps', 'mvp-screen-sitemap', 'current-year-history', 'atos_ur_doc', 'COC_TRACKER_TEMPLATE'] },
-      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'csoc-prototype-gaps-v4', 'v4-csoc-accessibility', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
+      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'csoc-prototype-gaps-v4', 'v4-csoc-accessibility', 'v4-csoc-error-and-empty-states', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
       { title: 'Milestone 3 - Lead and caseworker roles', prefix: 'M3', docs: ['allocation-design-options-admin-user-panel', 'case-notes-timeline-design-options', { doc: 'allocation-roles-and-requirements', hash: 'releases' }, { doc: 'allocation-sitemap-csoc', hash: 'basic-user' }, { doc: 'allocation-user-flows-csoc', hash: 'group-basic-user-future-release' }] }
     ]
   },
@@ -907,7 +907,9 @@ const DOCS_RENAMED = {
   'v4-csoc-allocation-scenarios-and-gaps': 'allocation-prototype-gaps-csoc',
   'v4-allocation-lists-build-readiness': 'allocation-build-readiness-registration-packaging-approved-people',
   'v4-allocation-lists-scenarios-and-gaps': 'allocation-prototype-gaps-registration-packaging-approved-people',
-  'allocation-panel-design-options': 'allocation-design-options-admin-user-panel'
+  'allocation-panel-design-options': 'allocation-design-options-admin-user-panel',
+  // Replaced by the user flows for the three CDP approved people pages on 8 Dec 2026
+  'approved-people-user-flows': 'cdp-user-flows-new-approved-people-applications'
 };
 
 // doc filename -> section slug, for docs a section claims by name.
@@ -990,6 +992,8 @@ function buildDocEntry (topicSlug, typeSlug, file) {
     title: title,
     description: description,
     format: isHtml ? 'html' : 'md',
+    // The type folder the doc sits in, shown as its tag on /docs
+    type: typeSlug,
     href: '/docs/' + topicSlug + '/' + typeSlug + '/' + base,
     date: date,
     archived: typeSlug === 'archive',

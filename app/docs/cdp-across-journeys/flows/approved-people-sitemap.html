@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>[Heading]</title>
+  <meta name="description" content="[One-line summary]">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-12-08">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .sm-bleed { width: 100vw; margin-left: calc(50% - 50vw); padding: 0 30px; box-sizing: border-box; }
+    .sm-scroll { overflow-x: auto; border: 1px solid #b1b4b6; background: #ffffff; margin-bottom: 10px; }
+    .sm-scroll svg { display: block; }
+    .sm-band { font: 700 19px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
+    .sm-title { font: 700 15px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
+    .sm-title--inv { fill: #ffffff; }
+    .sm-title--good { fill: #005a30; }
+    .sm-sub { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #505a5f; }
+    .sm-sub--inv { fill: #ffffff; }
+    .sm-elabel { font: 400 12.5px "GDS Transport", arial, sans-serif; fill: #0b0c0c; }
+    .sm-link:hover rect:first-of-type, .sm-link:focus rect:first-of-type { stroke: #0b0c0c; stroke-width: 3; }
+    .sm-link--tile:hover rect, .sm-link--tile:focus rect { stroke: #0b0c0c; stroke-width: 3; }
+    .sm-link--tile:hover text:first-of-type, .sm-link--tile:focus text:first-of-type { text-decoration: underline; }
+    .sm-link:focus { outline: none; }
+    .sm-scroll a, .sm-scroll a text { text-decoration: none !important; }
+    .sm-link:focus rect:first-of-type { fill: #ffdd00; }
+    .sm-link--tile:focus rect { fill: none; }
+
+    .sm-controls { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 40px; margin-bottom: 10px; }
+    .sm-controls .govuk-form-group { margin-bottom: 0; }
+    .sm-legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 16px; }
+    .sm-legend li { display: flex; align-items: center; gap: 8px; }
+    .sm-key { display: inline-block; width: 34px; height: 20px; box-sizing: border-box; background: #fff; }
+    .sm-key--hub { border: 3px solid #1d70b8; }
+    .sm-key--page { border: 1.5px solid #0b0c0c; }
+    .sm-key--decision { border: 1.5px solid #0b0c0c; border-left: 6px solid #f47738; }
+    .sm-key--outcome { border: 1.5px solid #00703c; background: #cce2d8; border-radius: 10px; }
+    .sm-key--external { border: 1.5px dashed #505a5f; }
+
+    table.govuk-table { font-size: 16px; }
+    table.govuk-table td, table.govuk-table th { vertical-align: top; }
+    .doc-scroll { overflow-x: auto; }
+
+    @media print {
+      body > header, body > footer, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .sm-controls .govuk-form-group, .sm-download, .sm-mural { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">All notes and thinking</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">[Heading]</h1>
+      <p class="govuk-body-l">39 [Body]</p>
+      <p class="govuk-body"><a class="govuk-link" href="/docs/cdp-across-journeys/flows/cdp-user-flows-new-approved-people-applications">User flows, screen by screen</a></p>
+
+      <section id="map" class="sm-bleed" data-sm-section="">
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">The map</h2>
+        <div class="sm-controls">
+          <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset">
+              <legend class="govuk-fieldset__legend govuk-fieldset__legend--s govuk-!-margin-bottom-1">Show pages as</legend>
+              <div class="govuk-radios govuk-radios--inline govuk-radios--small" data-module="govuk-radios">
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-diagram" name="sm-view" type="radio" value="diagram" checked>
+                  <label class="govuk-label govuk-radios__label" for="sm-view-diagram">Boxes</label>
+                </div>
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="sm-view-shots" name="sm-view" type="radio" value="shots">
+                  <label class="govuk-label govuk-radios__label" for="sm-view-shots">Prototype screenshots</label>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+          <ul class="sm-legend">
+            <li><span class="sm-key sm-key--hub"></span>Where a task starts</li>
+            <li><span class="sm-key sm-key--page"></span>Page or state</li>
+            <li><span class="sm-key sm-key--decision"></span>Question or check</li>
+          </ul>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-download" data-sm-download data-filename="approved-people-sitemap">Download as PNG</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-mural>Copy to Mural</button>
+          <button type="button" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0 sm-mural" data-sm-figjam>Copy to FigJam</button>
+        </div>
+        <div class="sm-scroll" id="sm-map-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="3880" height="1434" viewBox="0 0 3880 1434" role="img" aria-labelledby="sm-title-diagram"><title id="sm-title-diagram">[Accessible name of the map]</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
+<rect x="376" y="20" width="3494" height="482" rx="6" fill="#f3f2f1"/>
+<text x="394" y="52" class="sm-band">Page 1: new approved person applications</text>
+<rect x="376" y="532" width="3494" height="370" rx="6" fill="#f3f2f1"/>
+<text x="394" y="564" class="sm-band">Page 2: current service – applications for approved and delegated people</text>
+<rect x="376" y="932" width="3494" height="482" rx="6" fill="#f3f2f1"/>
+<text x="394" y="964" class="sm-band">Page 3: current service – organisations and their approved person</text>
+<path d="M230,717 C315,717 315,118 398,118" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,717 C315,717 315,630 398,630" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M230,717 C315,717 315,1030 398,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,118 C656,118 656,118 758,118" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,118 C1016,118 1016,118 1118,118" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,118 C1376,118 1376,118 1478,118" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,118 C656,118 656,230 758,230" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,230 C1016,230 1016,230 1118,230" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,230 C1376,230 1376,230 1478,230" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1680,230 C1736,230 1736,230 1838,230" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,230 C1376,230 1376,342 1478,342" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1680,342 C1736,342 1736,342 1838,342" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,118 C656,118 656,454 758,454" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,454 C1016,454 1016,454 1118,454" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,630 C656,630 656,630 758,630" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,630 C1016,630 1016,630 1118,630" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,630 C1376,630 1376,630 1478,630" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,630 C1016,630 1016,742 1118,742" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,742 C1376,742 1376,742 1478,742" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,630 C1016,630 1016,854 1118,854" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,854 C1376,854 1376,854 1478,854" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,1030 C656,1030 656,1030 758,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M960,1030 C1016,1030 1016,1030 1118,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,1030 C1376,1030 1376,1030 1478,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1680,1030 C1736,1030 1736,1030 1838,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2040,1030 C2096,1030 2096,1030 2198,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2400,1030 C2456,1030 2456,1030 2558,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2760,1030 C2816,1030 2816,1030 2918,1030" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600,1030 C656,1030 656,1142 758,1142" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2040,1030 C2096,1030 2096,1142 2198,1142" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2400,1142 C2456,1142 2456,1142 2558,1142" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2760,1142 C2816,1142 2816,1142 2918,1142" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M3120,1142 C3176,1142 3176,1142 3278,1142" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M3480,1142 C3536,1142 3536,1142 3638,1142" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2040,1030 C2096,1030 2096,1254 2198,1254" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2400,1254 C2456,1254 2456,1254 2558,1254" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1320,1030 C1376,1030 1376,1366 1478,1366" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1680,1366 C1736,1366 1736,1366 1838,1366" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2040,1366 C2096,1366 2096,1366 2198,1366" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<a href="/v4/regulator-index" class="sm-link"><title>pEPR: Regulators&#x27; Service</title><rect x="30" y="677" width="200" height="80" rx="4" fill="#1d70b8" stroke="#1d70b8" stroke-width="2"/><text x="48" y="713" class="sm-title sm-title--inv">pEPR: Regulators&#x27;</text><text x="48" y="730" class="sm-title sm-title--inv">Service</text></a>
+<a href="/v4/approved-persons/index?tab=unassigned" class="sm-link"><title>Unassigned</title><rect x="400" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#1d70b8" stroke-width="3"/><text x="418" y="122.5" class="sm-title">Unassigned</text></a>
+<a href="/v4/approved-persons/distribute-settings" class="sm-link"><title>Set how many each person gets</title><rect x="760" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="114" class="sm-title">Set how many each</text><text x="778" y="131" class="sm-title">person gets</text></a>
+<a href="/v4/approved-persons/distribute-review" class="sm-link"><title>Check the split</title><rect x="1120" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1120" y="78" width="6" height="80" fill="#f47738"/><text x="1138" y="122.5" class="sm-title">Check the split</text></a>
+<a href="/v4/approved-persons/index?tab=unassigned" class="sm-link"><title>Back on Unassigned, with a banner</title><rect x="1480" y="78" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="114" class="sm-title">Back on Unassigned,</text><text x="1498" y="131" class="sm-title">with a banner</text></a>
+<a href="/v4/approved-persons/index?tab=mine" class="sm-link"><title>Assigned to me</title><rect x="760" y="190" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="234.5" class="sm-title">Assigned to me</text></a>
+<rect x="1120" y="190" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="217.5" class="sm-title">Organisation page:</text><text x="1138" y="234.5" class="sm-title">details entered by</text><text x="1138" y="251.5" class="sm-title">hand</text>
+<a href="/v4/approved-persons/accept-application?id=app-9506" class="sm-link"><title>Confirm the decision</title><rect x="1480" y="190" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1480" y="190" width="6" height="80" fill="#f47738"/><text x="1498" y="234.5" class="sm-title">Confirm the decision</text></a>
+<rect x="1840" y="190" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1858" y="226" class="sm-title">Accepted, with a</text><text x="1858" y="243" class="sm-title">banner</text>
+<a href="/v4/approved-persons/reject-application?id=app-9502" class="sm-link"><title>Choose a reason</title><rect x="1480" y="302" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1480" y="302" width="6" height="80" fill="#f47738"/><text x="1498" y="346.5" class="sm-title">Choose a reason</text></a>
+<rect x="1840" y="302" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1858" y="338" class="sm-title">Rejected, with a</text><text x="1858" y="355" class="sm-title">banner</text>
+<a href="/v4/approved-persons/index?tab=completed&amp;sort=status%5Bdesc%5D" class="sm-link"><title>Completed, sorted by status</title><rect x="760" y="414" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="450" class="sm-title">Completed, sorted by</text><text x="778" y="467" class="sm-title">status</text></a>
+<rect x="1120" y="414" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="441.5" class="sm-title">Auto accepted,</text><text x="1138" y="458.5" class="sm-title">verified on</text><text x="1138" y="475.5" class="sm-title">Companies House</text>
+<a href="/v4/current-service/applications" class="sm-link"><title>Applications, filtered by organisation name</title><rect x="400" y="590" width="200" height="80" rx="4" fill="#ffffff" stroke="#1d70b8" stroke-width="3"/><text x="418" y="617.5" class="sm-title">Applications,</text><text x="418" y="634.5" class="sm-title">filtered by</text><text x="418" y="651.5" class="sm-title">organisation name</text></a>
+<rect x="760" y="590" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="634.5" class="sm-title">Enrolment requests</text>
+<rect x="1120" y="590" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="609" class="sm-title">Approved person</text><text x="1138" y="626" class="sm-title">accepted. Delegated</text><text x="1138" y="643" class="sm-title">person can now be</text><text x="1138" y="660" class="sm-title">decided.</text>
+<rect x="1480" y="590" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="626" class="sm-title">Delegated person</text><text x="1498" y="643" class="sm-title">accepted</text>
+<rect x="1120" y="702" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1120" y="702" width="6" height="80" fill="#f47738"/><text x="1138" y="738" class="sm-title">Why are you</text><text x="1138" y="755" class="sm-title">rejecting them?</text>
+<a href="/v4/current-service/applications" class="sm-link"><title>Back on the list, with a banner</title><rect x="1480" y="702" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="738" class="sm-title">Back on the list,</text><text x="1498" y="755" class="sm-title">with a banner</text></a>
+<a href="/v4/current-service/transfer-application" class="sm-link"><title>Choose the regulator and give a reason</title><rect x="1120" y="814" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1120" y="814" width="6" height="80" fill="#f47738"/><text x="1138" y="850" class="sm-title">Choose the regulator</text><text x="1138" y="867" class="sm-title">and give a reason</text></a>
+<a href="/v4/current-service/applications" class="sm-link"><title>Back on the list, with a banner</title><rect x="1480" y="814" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="850" class="sm-title">Back on the list,</text><text x="1498" y="867" class="sm-title">with a banner</text></a>
+<a href="/v4/current-service/search" class="sm-link"><title>Search</title><rect x="400" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#1d70b8" stroke-width="3"/><text x="418" y="1034.5" class="sm-title">Search</text></a>
+<a href="/v4/current-service/search-results" class="sm-link"><title>Results</title><rect x="760" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="1034.5" class="sm-title">Results</text></a>
+<a href="/v4/current-service/organisation?organisationId=900110" class="sm-link"><title>Organisation details</title><rect x="1120" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1138" y="1034.5" class="sm-title">Organisation details</text></a>
+<rect x="1480" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1480" y="990" width="6" height="80" fill="#f47738"/><text x="1498" y="1034.5" class="sm-title">Confirm the removal</text>
+<rect x="1840" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1840" y="990" width="6" height="80" fill="#f47738"/><text x="1858" y="1026" class="sm-title">Has the organisation</text><text x="1858" y="1043" class="sm-title">nominated someone?</text>
+<rect x="2200" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2218" y="1026" class="sm-title">Choose who was</text><text x="2218" y="1043" class="sm-title">nominated</text>
+<rect x="2560" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="2560" y="990" width="6" height="80" fill="#f47738"/><text x="2578" y="1026" class="sm-title">Check the removal</text><text x="2578" y="1043" class="sm-title">and nomination</text>
+<rect x="2920" y="990" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2938" y="1034.5" class="sm-title">Confirmation</text>
+<a href="/v4/current-service/search-results" class="sm-link"><title>No results found</title><rect x="760" y="1102" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="778" y="1146.5" class="sm-title">No results found</text></a>
+<rect x="2200" y="1102" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2218" y="1146.5" class="sm-title">Choose someone new</text>
+<rect x="2560" y="1102" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2578" y="1146.5" class="sm-title">Their name</text>
+<rect x="2920" y="1102" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2938" y="1146.5" class="sm-title">Their email address</text>
+<rect x="3280" y="1102" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="3280" y="1102" width="6" height="80" fill="#f47738"/><text x="3298" y="1146.5" class="sm-title">Check the details</text>
+<rect x="3640" y="1102" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="3658" y="1146.5" class="sm-title">Confirmation</text>
+<rect x="2200" y="1214" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="2200" y="1214" width="6" height="80" fill="#f47738"/><text x="2218" y="1258.5" class="sm-title">Check the removal</text>
+<rect x="2560" y="1214" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2578" y="1258.5" class="sm-title">Confirmation</text>
+<rect x="1480" y="1326" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="1498" y="1362" class="sm-title">Choose who was</text><text x="1498" y="1379" class="sm-title">nominated</text>
+<rect x="1840" y="1326" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1840" y="1326" width="6" height="80" fill="#f47738"/><text x="1858" y="1370.5" class="sm-title">Check the nomination</text>
+<rect x="2200" y="1326" width="200" height="80" rx="4" fill="#ffffff" stroke="#0b0c0c" stroke-width="1.5"/><text x="2218" y="1370.5" class="sm-title">Confirmation</text>
+<rect x="653.8" y="107" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="122" class="sm-elabel" text-anchor="middle">Assign</text>
+<rect x="1007.4" y="107" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="122" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1370.6" y="107" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="122" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="659.2" y="219" width="88.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="703.6" y="234" class="sm-elabel" text-anchor="middle">Assign to me</text>
+<rect x="978.6" y="219" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="234" class="sm-elabel" text-anchor="middle">Organisation name</text>
+<rect x="1373.8" y="219" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="234" class="sm-elabel" text-anchor="middle">Accept</text>
+<rect x="1727.4" y="219" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1759" y="234" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1417.6" y="331" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1442.8" y="346" class="sm-elabel" text-anchor="middle">Reject</text>
+<rect x="1695.4" y="331" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1759" y="346" class="sm-elabel" text-anchor="middle">Reject application</text>
+<rect x="678.4" y="443" width="69.6" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="713.2" y="458" class="sm-elabel" text-anchor="middle">Completed</text>
+<rect x="978.6" y="443" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="458" class="sm-elabel" text-anchor="middle">Organisation name</text>
+<rect x="660.2" y="619" width="37.6" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="634" class="sm-elabel" text-anchor="middle">View</text>
+<rect x="1013.8" y="619" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="634" class="sm-elabel" text-anchor="middle">Accept</text>
+<rect x="1373.8" y="619" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="634" class="sm-elabel" text-anchor="middle">Accept</text>
+<rect x="1057.6" y="731" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1082.8" y="746" class="sm-elabel" text-anchor="middle">Reject</text>
+<rect x="1367.4" y="731" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="746" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1012.8" y="843" width="95.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1060.4" y="858" class="sm-elabel" text-anchor="middle">Transfer link</text>
+<rect x="1367.4" y="843" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="858" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="647.4" y="1019" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="679" y="1034" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="978.6" y="1019" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1039" y="1034" class="sm-elabel" text-anchor="middle">Organisation name</text>
+<rect x="1373.8" y="1019" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1399" y="1034" class="sm-elabel" text-anchor="middle">Remove</text>
+<rect x="1727.4" y="1019" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1759" y="1034" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2087.4" y="1019" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2119" y="1034" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2447.4" y="1019" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2479" y="1034" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2810.6" y="1019" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2839" y="1034" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="684.8" y="1131" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="716.4" y="1146" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2124.8" y="1131" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2156.4" y="1146" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2447.4" y="1131" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2479" y="1146" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2807.4" y="1131" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2839" y="1146" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="3167.4" y="1131" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="3199" y="1146" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="3527.4" y="1131" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="3559" y="1146" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2124.8" y="1243" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2156.4" y="1258" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2450.6" y="1243" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2479" y="1258" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="1276.8" y="1355" width="191.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1372.4" y="1370" class="sm-elabel" text-anchor="middle">Nominate new approved person</text>
+<rect x="1727.4" y="1355" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1759" y="1370" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2090.6" y="1355" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2119" y="1370" class="sm-elabel" text-anchor="middle">Confirm</text>
+</svg>
+        </div>
+        <script type="application/json" data-mural-model="diagram">{"title":"[Heading]","viewLabel":"Boxes","tiles":false,"left":30,"top":20,"bands":[{"title":"Page 1: new approved person applications","x":394,"y":30},{"title":"Page 2: current service – applications for approved and delegated people","x":394,"y":542},{"title":"Page 3: current service – organisations and their approved person","x":394,"y":942}],"nodes":[{"uid":"hub","type":"index","title":"pEPR: Regulators' Service","sub":"","labelY":677,"img":false,"note":"","x":30,"y":677,"w":200,"h":80},{"uid":"0:p1-list","type":"hub","title":"Unassigned","sub":"","labelY":78,"img":false,"note":"","x":400,"y":78,"w":200,"h":80},{"uid":"0:p1-counts","type":"page","title":"Set how many each person gets","sub":"","labelY":78,"img":false,"note":"","x":760,"y":78,"w":200,"h":80},{"uid":"0:p1-review","type":"decision","title":"Check the split","sub":"","labelY":78,"img":false,"note":"","x":1120,"y":78,"w":200,"h":80},{"uid":"0:p1-split-done","type":"page","title":"Back on Unassigned, with a banner","sub":"","labelY":78,"img":false,"note":"","x":1480,"y":78,"w":200,"h":80},{"uid":"0:p1-mine","type":"page","title":"Assigned to me","sub":"","labelY":190,"img":false,"note":"","x":760,"y":190,"w":200,"h":80},{"uid":"0:p1-org","type":"page","title":"Organisation page: details entered by hand","sub":"","labelY":190,"img":false,"note":"","x":1120,"y":190,"w":200,"h":80},{"uid":"0:p1-accept","type":"decision","title":"Confirm the decision","sub":"","labelY":190,"img":false,"note":"","x":1480,"y":190,"w":200,"h":80},{"uid":"0:p1-accepted","type":"page","title":"Accepted, with a banner","sub":"","labelY":190,"img":false,"note":"","x":1840,"y":190,"w":200,"h":80},{"uid":"0:p1-reject","type":"decision","title":"Choose a reason","sub":"","labelY":302,"img":false,"note":"","x":1480,"y":302,"w":200,"h":80},{"uid":"0:p1-rejected","type":"page","title":"Rejected, with a banner","sub":"","labelY":302,"img":false,"note":"","x":1840,"y":302,"w":200,"h":80},{"uid":"0:p1-completed","type":"page","title":"Completed, sorted by status","sub":"","labelY":414,"img":false,"note":"","x":760,"y":414,"w":200,"h":80},{"uid":"0:p1-auto","type":"page","title":"Auto accepted, verified on Companies House","sub":"","labelY":414,"img":false,"note":"","x":1120,"y":414,"w":200,"h":80},{"uid":"1:p2-list","type":"hub","title":"Applications, filtered by organisation name","sub":"","labelY":590,"img":false,"note":"","x":400,"y":590,"w":200,"h":80},{"uid":"1:p2-details","type":"page","title":"Enrolment requests","sub":"","labelY":590,"img":false,"note":"","x":760,"y":590,"w":200,"h":80},{"uid":"1:p2-ap-accepted","type":"page","title":"Approved person accepted. Delegated person can now be decided.","sub":"","labelY":590,"img":false,"note":"","x":1120,"y":590,"w":200,"h":80},{"uid":"1:p2-dp-accepted","type":"page","title":"Delegated person accepted","sub":"","labelY":590,"img":false,"note":"","x":1480,"y":590,"w":200,"h":80},{"uid":"1:p2-reason","type":"decision","title":"Why are you rejecting them?","sub":"","labelY":702,"img":false,"note":"","x":1120,"y":702,"w":200,"h":80},{"uid":"1:p2-rejected","type":"page","title":"Back on the list, with a banner","sub":"","labelY":702,"img":false,"note":"","x":1480,"y":702,"w":200,"h":80},{"uid":"1:p2-transfer","type":"decision","title":"Choose the regulator and give a reason","sub":"","labelY":814,"img":false,"note":"","x":1120,"y":814,"w":200,"h":80},{"uid":"1:p2-transferred","type":"page","title":"Back on the list, with a banner","sub":"","labelY":814,"img":false,"note":"","x":1480,"y":814,"w":200,"h":80},{"uid":"2:p3-search","type":"hub","title":"Search","sub":"","labelY":990,"img":false,"note":"","x":400,"y":990,"w":200,"h":80},{"uid":"2:p3-results","type":"page","title":"Results","sub":"","labelY":990,"img":false,"note":"","x":760,"y":990,"w":200,"h":80},{"uid":"2:p3-org","type":"page","title":"Organisation details","sub":"","labelY":990,"img":false,"note":"","x":1120,"y":990,"w":200,"h":80},{"uid":"2:p3-confirm","type":"decision","title":"Confirm the removal","sub":"","labelY":990,"img":false,"note":"","x":1480,"y":990,"w":200,"h":80},{"uid":"2:p3-decision","type":"decision","title":"Has the organisation nominated someone?","sub":"","labelY":990,"img":false,"note":"","x":1840,"y":990,"w":200,"h":80},{"uid":"2:p3-member","type":"page","title":"Choose who was nominated","sub":"","labelY":990,"img":false,"note":"","x":2200,"y":990,"w":200,"h":80},{"uid":"2:p3-member-check","type":"decision","title":"Check the removal and nomination","sub":"","labelY":990,"img":false,"note":"","x":2560,"y":990,"w":200,"h":80},{"uid":"2:p3-member-done","type":"page","title":"Confirmation","sub":"","labelY":990,"img":false,"note":"","x":2920,"y":990,"w":200,"h":80},{"uid":"2:p3-none","type":"page","title":"No results found","sub":"","labelY":1102,"img":false,"note":"","x":760,"y":1102,"w":200,"h":80},{"uid":"2:p3-new","type":"page","title":"Choose someone new","sub":"","labelY":1102,"img":false,"note":"","x":2200,"y":1102,"w":200,"h":80},{"uid":"2:p3-name","type":"page","title":"Their name","sub":"","labelY":1102,"img":false,"note":"","x":2560,"y":1102,"w":200,"h":80},{"uid":"2:p3-email","type":"page","title":"Their email address","sub":"","labelY":1102,"img":false,"note":"","x":2920,"y":1102,"w":200,"h":80},{"uid":"2:p3-new-check","type":"decision","title":"Check the details","sub":"","labelY":1102,"img":false,"note":"","x":3280,"y":1102,"w":200,"h":80},{"uid":"2:p3-new-done","type":"page","title":"Confirmation","sub":"","labelY":1102,"img":false,"note":"","x":3640,"y":1102,"w":200,"h":80},{"uid":"2:p3-removal-check","type":"decision","title":"Check the removal","sub":"","labelY":1214,"img":false,"note":"","x":2200,"y":1214,"w":200,"h":80},{"uid":"2:p3-removal-done","type":"page","title":"Confirmation","sub":"","labelY":1214,"img":false,"note":"","x":2560,"y":1214,"w":200,"h":80},{"uid":"2:p3-nominate","type":"page","title":"Choose who was nominated","sub":"","labelY":1326,"img":false,"note":"","x":1480,"y":1326,"w":200,"h":80},{"uid":"2:p3-nominate-check","type":"decision","title":"Check the nomination","sub":"","labelY":1326,"img":false,"note":"","x":1840,"y":1326,"w":200,"h":80},{"uid":"2:p3-nominate-done","type":"page","title":"Confirmation","sub":"","labelY":1326,"img":false,"note":"","x":2200,"y":1326,"w":200,"h":80}],"arrows":[{"from":"hub","to":"0:p1-list","label":"","dashed":false,"points":[{"x":400,"y":118},{"x":315,"y":118},{"x":315,"y":717},{"x":230,"y":717}]},{"from":"0:p1-list","to":"0:p1-counts","label":"Assign","dashed":false,"points":[{"x":760,"y":118},{"x":680,"y":118},{"x":680,"y":118},{"x":600,"y":118}]},{"from":"0:p1-counts","to":"0:p1-review","label":"Continue","dashed":false,"points":[{"x":1120,"y":118},{"x":1040,"y":118},{"x":1040,"y":118},{"x":960,"y":118}]},{"from":"0:p1-review","to":"0:p1-split-done","label":"Confirm","dashed":false,"points":[{"x":1480,"y":118},{"x":1400,"y":118},{"x":1400,"y":118},{"x":1320,"y":118}]},{"from":"0:p1-list","to":"0:p1-mine","label":"Assign to me","dashed":false,"points":[{"x":760,"y":230},{"x":680,"y":230},{"x":680,"y":118},{"x":600,"y":118}]},{"from":"0:p1-mine","to":"0:p1-org","label":"Organisation name","dashed":false,"points":[{"x":1120,"y":230},{"x":1040,"y":230},{"x":1040,"y":230},{"x":960,"y":230}]},{"from":"0:p1-org","to":"0:p1-accept","label":"Accept","dashed":false,"points":[{"x":1480,"y":230},{"x":1400,"y":230},{"x":1400,"y":230},{"x":1320,"y":230}]},{"from":"0:p1-accept","to":"0:p1-accepted","label":"Continue","dashed":false,"points":[{"x":1840,"y":230},{"x":1760,"y":230},{"x":1760,"y":230},{"x":1680,"y":230}]},{"from":"0:p1-org","to":"0:p1-reject","label":"Reject","dashed":false,"points":[{"x":1480,"y":342},{"x":1400,"y":342},{"x":1400,"y":230},{"x":1320,"y":230}]},{"from":"0:p1-reject","to":"0:p1-rejected","label":"Reject application","dashed":false,"points":[{"x":1840,"y":342},{"x":1760,"y":342},{"x":1760,"y":342},{"x":1680,"y":342}]},{"from":"0:p1-list","to":"0:p1-completed","label":"Completed","dashed":false,"points":[{"x":760,"y":454},{"x":680,"y":454},{"x":680,"y":118},{"x":600,"y":118}]},{"from":"0:p1-completed","to":"0:p1-auto","label":"Organisation name","dashed":false,"points":[{"x":1120,"y":454},{"x":1040,"y":454},{"x":1040,"y":454},{"x":960,"y":454}]},{"from":"hub","to":"1:p2-list","label":"","dashed":false,"points":[{"x":400,"y":630},{"x":315,"y":630},{"x":315,"y":717},{"x":230,"y":717}]},{"from":"1:p2-list","to":"1:p2-details","label":"View","dashed":false,"points":[{"x":760,"y":630},{"x":680,"y":630},{"x":680,"y":630},{"x":600,"y":630}]},{"from":"1:p2-details","to":"1:p2-ap-accepted","label":"Accept","dashed":false,"points":[{"x":1120,"y":630},{"x":1040,"y":630},{"x":1040,"y":630},{"x":960,"y":630}]},{"from":"1:p2-ap-accepted","to":"1:p2-dp-accepted","label":"Accept","dashed":false,"points":[{"x":1480,"y":630},{"x":1400,"y":630},{"x":1400,"y":630},{"x":1320,"y":630}]},{"from":"1:p2-details","to":"1:p2-reason","label":"Reject","dashed":false,"points":[{"x":1120,"y":742},{"x":1040,"y":742},{"x":1040,"y":630},{"x":960,"y":630}]},{"from":"1:p2-reason","to":"1:p2-rejected","label":"Continue","dashed":false,"points":[{"x":1480,"y":742},{"x":1400,"y":742},{"x":1400,"y":742},{"x":1320,"y":742}]},{"from":"1:p2-details","to":"1:p2-transfer","label":"Transfer link","dashed":false,"points":[{"x":1120,"y":854},{"x":1040,"y":854},{"x":1040,"y":630},{"x":960,"y":630}]},{"from":"1:p2-transfer","to":"1:p2-transferred","label":"Continue","dashed":false,"points":[{"x":1480,"y":854},{"x":1400,"y":854},{"x":1400,"y":854},{"x":1320,"y":854}]},{"from":"hub","to":"2:p3-search","label":"","dashed":false,"points":[{"x":400,"y":1030},{"x":315,"y":1030},{"x":315,"y":717},{"x":230,"y":717}]},{"from":"2:p3-search","to":"2:p3-results","label":"Continue","dashed":false,"points":[{"x":760,"y":1030},{"x":680,"y":1030},{"x":680,"y":1030},{"x":600,"y":1030}]},{"from":"2:p3-results","to":"2:p3-org","label":"Organisation name","dashed":false,"points":[{"x":1120,"y":1030},{"x":1040,"y":1030},{"x":1040,"y":1030},{"x":960,"y":1030}]},{"from":"2:p3-org","to":"2:p3-confirm","label":"Remove","dashed":false,"points":[{"x":1480,"y":1030},{"x":1400,"y":1030},{"x":1400,"y":1030},{"x":1320,"y":1030}]},{"from":"2:p3-confirm","to":"2:p3-decision","label":"Continue","dashed":false,"points":[{"x":1840,"y":1030},{"x":1760,"y":1030},{"x":1760,"y":1030},{"x":1680,"y":1030}]},{"from":"2:p3-decision","to":"2:p3-member","label":"Continue","dashed":false,"points":[{"x":2200,"y":1030},{"x":2120,"y":1030},{"x":2120,"y":1030},{"x":2040,"y":1030}]},{"from":"2:p3-member","to":"2:p3-member-check","label":"Continue","dashed":false,"points":[{"x":2560,"y":1030},{"x":2480,"y":1030},{"x":2480,"y":1030},{"x":2400,"y":1030}]},{"from":"2:p3-member-check","to":"2:p3-member-done","label":"Confirm","dashed":false,"points":[{"x":2920,"y":1030},{"x":2840,"y":1030},{"x":2840,"y":1030},{"x":2760,"y":1030}]},{"from":"2:p3-search","to":"2:p3-none","label":"Continue","dashed":false,"points":[{"x":760,"y":1142},{"x":680,"y":1142},{"x":680,"y":1030},{"x":600,"y":1030}]},{"from":"2:p3-decision","to":"2:p3-new","label":"Continue","dashed":false,"points":[{"x":2200,"y":1142},{"x":2120,"y":1142},{"x":2120,"y":1030},{"x":2040,"y":1030}]},{"from":"2:p3-new","to":"2:p3-name","label":"Continue","dashed":false,"points":[{"x":2560,"y":1142},{"x":2480,"y":1142},{"x":2480,"y":1142},{"x":2400,"y":1142}]},{"from":"2:p3-name","to":"2:p3-email","label":"Continue","dashed":false,"points":[{"x":2920,"y":1142},{"x":2840,"y":1142},{"x":2840,"y":1142},{"x":2760,"y":1142}]},{"from":"2:p3-email","to":"2:p3-new-check","label":"Continue","dashed":false,"points":[{"x":3280,"y":1142},{"x":3200,"y":1142},{"x":3200,"y":1142},{"x":3120,"y":1142}]},{"from":"2:p3-new-check","to":"2:p3-new-done","label":"Continue","dashed":false,"points":[{"x":3640,"y":1142},{"x":3560,"y":1142},{"x":3560,"y":1142},{"x":3480,"y":1142}]},{"from":"2:p3-decision","to":"2:p3-removal-check","label":"Continue","dashed":false,"points":[{"x":2200,"y":1254},{"x":2120,"y":1254},{"x":2120,"y":1030},{"x":2040,"y":1030}]},{"from":"2:p3-removal-check","to":"2:p3-removal-done","label":"Confirm","dashed":false,"points":[{"x":2560,"y":1254},{"x":2480,"y":1254},{"x":2480,"y":1254},{"x":2400,"y":1254}]},{"from":"2:p3-org","to":"2:p3-nominate","label":"Nominate new approved person","dashed":false,"points":[{"x":1480,"y":1366},{"x":1400,"y":1366},{"x":1400,"y":1030},{"x":1320,"y":1030}]},{"from":"2:p3-nominate","to":"2:p3-nominate-check","label":"Continue","dashed":false,"points":[{"x":1840,"y":1366},{"x":1760,"y":1366},{"x":1760,"y":1366},{"x":1680,"y":1366}]},{"from":"2:p3-nominate-check","to":"2:p3-nominate-done","label":"Confirm","dashed":false,"points":[{"x":2200,"y":1366},{"x":2120,"y":1366},{"x":2120,"y":1366},{"x":2040,"y":1366}]}]}</script>
+        <div class="sm-scroll" id="sm-map-shots" hidden>
+<svg xmlns="http://www.w3.org/2000/svg" width="4450" height="3565" viewBox="0 0 4450 3565" role="img" aria-labelledby="sm-title-shots"><title id="sm-title-shots">[Accessible name of the map], shown as screenshots</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d70b8"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity="1"/></linearGradient></defs>
+<rect x="436" y="20" width="4004" height="1258" rx="6" fill="#f3f2f1"/>
+<text x="454" y="52" class="sm-band">Page 1: new approved person applications</text>
+<rect x="436" y="1308" width="4004" height="949" rx="6" fill="#f3f2f1"/>
+<text x="454" y="1340" class="sm-band">Page 2: current service – applications for approved and delegated people</text>
+<rect x="436" y="2287" width="4004" height="1258" rx="6" fill="#f3f2f1"/>
+<text x="454" y="2319" class="sm-band">Page 3: current service – organisations and their approved person</text>
+<path d="M290,1782.5 C375,1782.5 375,210.5 458,210.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1782.5 C375,1782.5 375,1498.5 458,1498.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M290,1782.5 C375,1782.5 375,2477.5 458,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,210.5 C776,210.5 776,210.5 868,210.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,210.5 C1186,210.5 1186,210.5 1278,210.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,210.5 C1596,210.5 1596,210.5 1688,210.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,210.5 C776,210.5 776,519.5 868,519.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,519.5 C1186,519.5 1186,519.5 1278,519.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,519.5 C1596,519.5 1596,519.5 1688,519.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1950,519.5 C2006,519.5 2006,519.5 2098,519.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,519.5 C1596,519.5 1596,828.5 1688,828.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1950,828.5 C2006,828.5 2006,828.5 2098,828.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,210.5 C776,210.5 776,1137.5 868,1137.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,1137.5 C1186,1137.5 1186,1137.5 1278,1137.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,1498.5 C776,1498.5 776,1498.5 868,1498.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,1498.5 C1186,1498.5 1186,1498.5 1278,1498.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,1498.5 C1596,1498.5 1596,1498.5 1688,1498.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,1498.5 C1186,1498.5 1186,1807.5 1278,1807.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,1807.5 C1596,1807.5 1596,1807.5 1688,1807.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,1498.5 C1186,1498.5 1186,2116.5 1278,2116.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,2116.5 C1596,2116.5 1596,2116.5 1688,2116.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,2477.5 C776,2477.5 776,2477.5 868,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1130,2477.5 C1186,2477.5 1186,2477.5 1278,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,2477.5 C1596,2477.5 1596,2477.5 1688,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1950,2477.5 C2006,2477.5 2006,2477.5 2098,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2360,2477.5 C2416,2477.5 2416,2477.5 2508,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2770,2477.5 C2826,2477.5 2826,2477.5 2918,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M3180,2477.5 C3236,2477.5 3236,2477.5 3328,2477.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M720,2477.5 C776,2477.5 776,2786.5 868,2786.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2360,2477.5 C2416,2477.5 2416,2786.5 2508,2786.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2770,2786.5 C2826,2786.5 2826,2786.5 2918,2786.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M3180,2786.5 C3236,2786.5 3236,2786.5 3328,2786.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M3590,2786.5 C3646,2786.5 3646,2786.5 3738,2786.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M4000,2786.5 C4056,2786.5 4056,2786.5 4148,2786.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2360,2477.5 C2416,2477.5 2416,3095.5 2508,3095.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2770,3095.5 C2826,3095.5 2826,3095.5 2918,3095.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1540,2477.5 C1596,2477.5 1596,3404.5 1688,3404.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M1950,3404.5 C2006,3404.5 2006,3404.5 2098,3404.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M2360,3404.5 C2416,3404.5 2416,3404.5 2508,3404.5" fill="none" stroke="#1d70b8" stroke-width="2" marker-end="url(#ah)"/>
+<a href="/v4/regulator-index" class="sm-link sm-link--tile"><title>pEPR: Regulators&#x27; Service</title><text x="30" y="1666" class="sm-title">pEPR: Regulators&#x27; Service</text><image x="30" y="1676" width="260" height="203" preserveAspectRatio="none" data-node="hub" href="/public/images/docs/approved-people-sitemap/19a534aedc17eb09.png"/><rect x="30" y="1851" width="260" height="28" fill="url(#fade)"/><rect x="30" y="1676" width="260" height="203" fill="none" stroke="#1d70b8" stroke-width="3"/></a>
+<a href="/v4/approved-persons/index?tab=unassigned" class="sm-link sm-link--tile"><title>Unassigned</title><text x="460" y="94" class="sm-title">Unassigned</text><image x="460" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-list" href="/public/images/docs/approved-people-sitemap/162082cb2492b885.png"/><rect x="460" y="279" width="260" height="28" fill="url(#fade)"/><rect x="460" y="104" width="260" height="203" fill="none" stroke="#1d70b8" stroke-width="3"/></a>
+<a href="/v4/approved-persons/distribute-settings" class="sm-link sm-link--tile"><title>Set how many each person gets</title><text x="870" y="94" class="sm-title">Set how many each person gets</text><image x="870" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-counts" href="/public/images/docs/approved-people-sitemap/e11ee581270e3b76.png"/><rect x="870" y="279" width="260" height="28" fill="url(#fade)"/><rect x="870" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<a href="/v4/approved-persons/distribute-review" class="sm-link sm-link--tile"><title>Check the split</title><text x="1280" y="94" class="sm-title">Check the split</text><image x="1280" y="104" width="260" height="190" preserveAspectRatio="none" data-node="0:p1-review" href="/public/images/docs/approved-people-sitemap/e38e8cb15291734a.png"/><rect x="1280" y="104" width="260" height="190" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1280" y="104" width="6" height="190" fill="#f47738"/></a>
+<a href="/v4/approved-persons/index?tab=unassigned" class="sm-link sm-link--tile"><title>Back on Unassigned, with a banner</title><text x="1690" y="94" class="sm-title">Back on Unassigned, with a banner</text><image x="1690" y="104" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-split-done" href="/public/images/docs/approved-people-sitemap/3d203d9c30609659.png"/><rect x="1690" y="279" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="104" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<a href="/v4/approved-persons/index?tab=mine" class="sm-link sm-link--tile"><title>Assigned to me</title><text x="870" y="403" class="sm-title">Assigned to me</text><image x="870" y="413" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-mine" href="/public/images/docs/approved-people-sitemap/7ae0446fc5c758af.png"/><rect x="870" y="588" width="260" height="28" fill="url(#fade)"/><rect x="870" y="413" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="1280" y="403" class="sm-title">Organisation page: details entered by hand</text><image x="1280" y="413" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-org" href="/public/images/docs/approved-people-sitemap/d601a58505704a64.png"/><rect x="1280" y="588" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="413" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/approved-persons/accept-application?id=app-9506" class="sm-link sm-link--tile"><title>Confirm the decision</title><text x="1690" y="403" class="sm-title">Confirm the decision</text><image x="1690" y="413" width="260" height="187" preserveAspectRatio="none" data-node="0:p1-accept" href="/public/images/docs/approved-people-sitemap/3b58f606e2f1be0e.png"/><rect x="1690" y="413" width="260" height="187" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1690" y="413" width="6" height="187" fill="#f47738"/></a>
+<text x="2100" y="403" class="sm-title">Accepted, with a banner</text><image x="2100" y="413" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-accepted" href="/public/images/docs/approved-people-sitemap/5c968ae6aeabbbf8.png"/><rect x="2100" y="588" width="260" height="28" fill="url(#fade)"/><rect x="2100" y="413" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/approved-persons/reject-application?id=app-9502" class="sm-link sm-link--tile"><title>Choose a reason</title><text x="1690" y="712" class="sm-title">Choose a reason</text><image x="1690" y="722" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-reject" href="/public/images/docs/approved-people-sitemap/2349e6b01ecc0c8a.png"/><rect x="1690" y="897" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="722" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1690" y="722" width="6" height="203" fill="#f47738"/></a>
+<text x="2100" y="712" class="sm-title">Rejected, with a banner</text><image x="2100" y="722" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-rejected" href="/public/images/docs/approved-people-sitemap/079ce37babd7a03b.png"/><rect x="2100" y="897" width="260" height="28" fill="url(#fade)"/><rect x="2100" y="722" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/approved-persons/index?tab=completed&amp;sort=status%5Bdesc%5D" class="sm-link sm-link--tile"><title>Completed, sorted by status</title><text x="870" y="1021" class="sm-title">Completed, sorted by status</text><image x="870" y="1031" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-completed" href="/public/images/docs/approved-people-sitemap/ef4d876d824ff576.png"/><rect x="870" y="1206" width="260" height="28" fill="url(#fade)"/><rect x="870" y="1031" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="1280" y="1021" class="sm-title">Auto accepted, verified on Companies House</text><image x="1280" y="1031" width="260" height="203" preserveAspectRatio="none" data-node="0:p1-auto" href="/public/images/docs/approved-people-sitemap/522bd87cdb7a9c9e.png"/><rect x="1280" y="1206" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="1031" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/current-service/applications" class="sm-link sm-link--tile"><title>Applications, filtered by organisation name</title><text x="460" y="1382" class="sm-title">Applications, filtered by organisation name</text><image x="460" y="1392" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-list" href="/public/images/docs/approved-people-sitemap/814866de525139d4.png"/><rect x="460" y="1567" width="260" height="28" fill="url(#fade)"/><rect x="460" y="1392" width="260" height="203" fill="none" stroke="#1d70b8" stroke-width="3"/></a>
+<text x="870" y="1382" class="sm-title">Enrolment requests</text><image x="870" y="1392" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-details" href="/public/images/docs/approved-people-sitemap/0685d5cdaa1611b4.png"/><rect x="870" y="1567" width="260" height="28" fill="url(#fade)"/><rect x="870" y="1392" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="1280" y="1382" class="sm-title">Approved person accepted. Delegated person can now be decided.</text><image x="1280" y="1392" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-ap-accepted" href="/public/images/docs/approved-people-sitemap/5dbe974159918ae8.png"/><rect x="1280" y="1567" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="1392" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="1690" y="1382" class="sm-title">Delegated person accepted</text><image x="1690" y="1392" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-dp-accepted" href="/public/images/docs/approved-people-sitemap/c610a963b9d091f9.png"/><rect x="1690" y="1567" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="1392" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="1280" y="1691" class="sm-title">Why are you rejecting them?</text><image x="1280" y="1701" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-reason" href="/public/images/docs/approved-people-sitemap/6716420030f2d4ee.png"/><rect x="1280" y="1876" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="1701" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1280" y="1701" width="6" height="203" fill="#f47738"/>
+<a href="/v4/current-service/applications" class="sm-link sm-link--tile"><title>Back on the list, with a banner</title><text x="1690" y="1691" class="sm-title">Back on the list, with a banner</text><image x="1690" y="1701" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-rejected" href="/public/images/docs/approved-people-sitemap/d6d7085893eced84.png"/><rect x="1690" y="1876" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="1701" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<a href="/v4/current-service/transfer-application" class="sm-link sm-link--tile"><title>Choose the regulator and give a reason</title><text x="1280" y="2000" class="sm-title">Choose the regulator and give a reason</text><image x="1280" y="2010" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-transfer" href="/public/images/docs/approved-people-sitemap/bd088ac2b2a654bc.png"/><rect x="1280" y="2185" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="2010" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1280" y="2010" width="6" height="203" fill="#f47738"/></a>
+<a href="/v4/current-service/applications" class="sm-link sm-link--tile"><title>Back on the list, with a banner</title><text x="1690" y="2000" class="sm-title">Back on the list, with a banner</text><image x="1690" y="2010" width="260" height="203" preserveAspectRatio="none" data-node="1:p2-transferred" href="/public/images/docs/approved-people-sitemap/9f0f53544904dfe4.png"/><rect x="1690" y="2185" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="2010" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<a href="/v4/current-service/search" class="sm-link sm-link--tile"><title>Search</title><text x="460" y="2361" class="sm-title">Search</text><image x="460" y="2371" width="260" height="188" preserveAspectRatio="none" data-node="2:p3-search" href="/public/images/docs/approved-people-sitemap/e8633a51e77f82cf.png"/><rect x="460" y="2371" width="260" height="188" fill="none" stroke="#1d70b8" stroke-width="3"/></a>
+<a href="/v4/current-service/search-results" class="sm-link sm-link--tile"><title>Results</title><text x="870" y="2361" class="sm-title">Results</text><image x="870" y="2371" width="260" height="192" preserveAspectRatio="none" data-node="2:p3-results" href="/public/images/docs/approved-people-sitemap/89906a3127af0082.png"/><rect x="870" y="2371" width="260" height="192" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<a href="/v4/current-service/organisation?organisationId=900110" class="sm-link sm-link--tile"><title>Organisation details</title><text x="1280" y="2361" class="sm-title">Organisation details</text><image x="1280" y="2371" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-org" href="/public/images/docs/approved-people-sitemap/25426aa559976116.png"/><rect x="1280" y="2546" width="260" height="28" fill="url(#fade)"/><rect x="1280" y="2371" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="1690" y="2361" class="sm-title">Confirm the removal</text><image x="1690" y="2371" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-confirm" href="/public/images/docs/approved-people-sitemap/ea78b0c9ef1321a1.png"/><rect x="1690" y="2546" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="2371" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="1690" y="2371" width="6" height="203" fill="#f47738"/>
+<text x="2100" y="2361" class="sm-title">Has the organisation nominated someone?</text><image x="2100" y="2371" width="260" height="184" preserveAspectRatio="none" data-node="2:p3-decision" href="/public/images/docs/approved-people-sitemap/d0e1831c39be0936.png"/><rect x="2100" y="2371" width="260" height="184" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="2100" y="2371" width="6" height="184" fill="#f47738"/>
+<text x="2510" y="2361" class="sm-title">Choose who was nominated</text><image x="2510" y="2371" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-member" href="/public/images/docs/approved-people-sitemap/bb2b095c70ed26a5.png"/><rect x="2510" y="2546" width="260" height="28" fill="url(#fade)"/><rect x="2510" y="2371" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="2920" y="2361" class="sm-title">Check the removal and nomination</text><image x="2920" y="2371" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-member-check" href="/public/images/docs/approved-people-sitemap/863be0d618aec608.png"/><rect x="2920" y="2546" width="260" height="28" fill="url(#fade)"/><rect x="2920" y="2371" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="2920" y="2371" width="6" height="203" fill="#f47738"/>
+<text x="3330" y="2361" class="sm-title">Confirmation</text><image x="3330" y="2371" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-member-done" href="/public/images/docs/approved-people-sitemap/c111f4d8434e4b61.png"/><rect x="3330" y="2546" width="260" height="28" fill="url(#fade)"/><rect x="3330" y="2371" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<a href="/v4/current-service/search-results" class="sm-link sm-link--tile"><title>No results found</title><text x="870" y="2670" class="sm-title">No results found</text><image x="870" y="2680" width="260" height="183" preserveAspectRatio="none" data-node="2:p3-none" href="/public/images/docs/approved-people-sitemap/17f9c07eefb061e4.png"/><rect x="870" y="2680" width="260" height="183" fill="none" stroke="#0b0c0c" stroke-width="1.5"/></a>
+<text x="2510" y="2670" class="sm-title">Choose someone new</text><image x="2510" y="2680" width="260" height="193" preserveAspectRatio="none" data-node="2:p3-new" href="/public/images/docs/approved-people-sitemap/21c7d69aad4ef19f.png"/><rect x="2510" y="2680" width="260" height="193" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="2920" y="2670" class="sm-title">Their name</text><image x="2920" y="2680" width="260" height="202" preserveAspectRatio="none" data-node="2:p3-name" href="/public/images/docs/approved-people-sitemap/38deb0422e856713.png"/><rect x="2920" y="2680" width="260" height="202" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="3330" y="2670" class="sm-title">Their email address</text><image x="3330" y="2680" width="260" height="185" preserveAspectRatio="none" data-node="2:p3-email" href="/public/images/docs/approved-people-sitemap/dedd6078857cccdb.png"/><rect x="3330" y="2680" width="260" height="185" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="3740" y="2670" class="sm-title">Check the details</text><image x="3740" y="2680" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-new-check" href="/public/images/docs/approved-people-sitemap/eee087c27a3d5be0.png"/><rect x="3740" y="2855" width="260" height="28" fill="url(#fade)"/><rect x="3740" y="2680" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="3740" y="2680" width="6" height="203" fill="#f47738"/>
+<text x="4150" y="2670" class="sm-title">Confirmation</text><image x="4150" y="2680" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-new-done" href="/public/images/docs/approved-people-sitemap/dc0dc06e845d14cb.png"/><rect x="4150" y="2855" width="260" height="28" fill="url(#fade)"/><rect x="4150" y="2680" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="2510" y="2979" class="sm-title">Check the removal</text><image x="2510" y="2989" width="260" height="193" preserveAspectRatio="none" data-node="2:p3-removal-check" href="/public/images/docs/approved-people-sitemap/fcf349e4abc340d1.png"/><rect x="2510" y="2989" width="260" height="193" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="2510" y="2989" width="6" height="193" fill="#f47738"/>
+<text x="2920" y="2979" class="sm-title">Confirmation</text><image x="2920" y="2989" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-removal-done" href="/public/images/docs/approved-people-sitemap/b881dd9f71a646ca.png"/><rect x="2920" y="3164" width="260" height="28" fill="url(#fade)"/><rect x="2920" y="2989" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="1690" y="3288" class="sm-title">Choose who was nominated</text><image x="1690" y="3298" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-nominate" href="/public/images/docs/approved-people-sitemap/a8e7d5b08d6e05fb.png"/><rect x="1690" y="3473" width="260" height="28" fill="url(#fade)"/><rect x="1690" y="3298" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<text x="2100" y="3288" class="sm-title">Check the nomination</text><image x="2100" y="3298" width="260" height="193" preserveAspectRatio="none" data-node="2:p3-nominate-check" href="/public/images/docs/approved-people-sitemap/237f69b07eddb31b.png"/><rect x="2100" y="3298" width="260" height="193" fill="none" stroke="#0b0c0c" stroke-width="1.5"/><rect x="2100" y="3298" width="6" height="193" fill="#f47738"/>
+<text x="2510" y="3288" class="sm-title">Confirmation</text><image x="2510" y="3298" width="260" height="203" preserveAspectRatio="none" data-node="2:p3-nominate-done" href="/public/images/docs/approved-people-sitemap/e097da280b476666.png"/><rect x="2510" y="3473" width="260" height="28" fill="url(#fade)"/><rect x="2510" y="3298" width="260" height="203" fill="none" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="768.8" y="199.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="214.5" class="sm-elabel" text-anchor="middle">Assign</text>
+<rect x="1172.4" y="199.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="214.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1585.6" y="199.5" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="214.5" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="769.2" y="508.5" width="88.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="813.6" y="523.5" class="sm-elabel" text-anchor="middle">Assign to me</text>
+<rect x="1143.6" y="508.5" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="523.5" class="sm-elabel" text-anchor="middle">Organisation name</text>
+<rect x="1588.8" y="508.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="523.5" class="sm-elabel" text-anchor="middle">Accept</text>
+<rect x="1992.4" y="508.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2024" y="523.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1627.6" y="817.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1652.8" y="832.5" class="sm-elabel" text-anchor="middle">Reject</text>
+<rect x="1960.4" y="817.5" width="127.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2024" y="832.5" class="sm-elabel" text-anchor="middle">Reject application</text>
+<rect x="788.4" y="1126.5" width="69.6" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="823.2" y="1141.5" class="sm-elabel" text-anchor="middle">Completed</text>
+<rect x="1143.6" y="1126.5" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="1141.5" class="sm-elabel" text-anchor="middle">Organisation name</text>
+<rect x="775.2" y="1487.5" width="37.6" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="1502.5" class="sm-elabel" text-anchor="middle">View</text>
+<rect x="1178.8" y="1487.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="1502.5" class="sm-elabel" text-anchor="middle">Accept</text>
+<rect x="1588.8" y="1487.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="1502.5" class="sm-elabel" text-anchor="middle">Accept</text>
+<rect x="1217.6" y="1796.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1242.8" y="1811.5" class="sm-elabel" text-anchor="middle">Reject</text>
+<rect x="1582.4" y="1796.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="1811.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1172.8" y="2105.5" width="95.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1220.4" y="2120.5" class="sm-elabel" text-anchor="middle">Transfer link</text>
+<rect x="1582.4" y="2105.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="2120.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="762.4" y="2466.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="794" y="2481.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="1143.6" y="2466.5" width="120.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1204" y="2481.5" class="sm-elabel" text-anchor="middle">Organisation name</text>
+<rect x="1588.8" y="2466.5" width="50.4" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1614" y="2481.5" class="sm-elabel" text-anchor="middle">Remove</text>
+<rect x="1992.4" y="2466.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2024" y="2481.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2402.4" y="2466.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2434" y="2481.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2812.4" y="2466.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2844" y="2481.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="3225.6" y="2466.5" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="3254" y="2481.5" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="794.8" y="2775.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="826.4" y="2790.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2434.8" y="2775.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2466.4" y="2790.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2812.4" y="2775.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2844" y="2790.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="3222.4" y="2775.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="3254" y="2790.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="3632.4" y="2775.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="3664" y="2790.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="4042.4" y="2775.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="4074" y="2790.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2434.8" y="3084.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2466.4" y="3099.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2815.6" y="3084.5" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2844" y="3099.5" class="sm-elabel" text-anchor="middle">Confirm</text>
+<rect x="1486.8" y="3393.5" width="191.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="1582.4" y="3408.5" class="sm-elabel" text-anchor="middle">Nominate new approved person</text>
+<rect x="1992.4" y="3393.5" width="63.2" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2024" y="3408.5" class="sm-elabel" text-anchor="middle">Continue</text>
+<rect x="2405.6" y="3393.5" width="56.8" height="20" rx="3" fill="#ffffff" stroke="#b1b4b6"/><text x="2434" y="3408.5" class="sm-elabel" text-anchor="middle">Confirm</text>
+</svg>
+        </div>
+        <script type="application/json" data-mural-model="shots">{"title":"[Heading]","viewLabel":"Prototype screenshots","tiles":true,"left":30,"top":20,"bands":[{"title":"Page 1: new approved person applications","x":454,"y":30},{"title":"Page 2: current service – applications for approved and delegated people","x":454,"y":1318},{"title":"Page 3: current service – organisations and their approved person","x":454,"y":2297}],"nodes":[{"uid":"hub","type":"index","title":"pEPR: Regulators' Service","sub":"","labelY":1650,"img":true,"note":"","x":30,"y":1676,"w":260,"h":203},{"uid":"0:p1-list","type":"hub","title":"Unassigned","sub":"","labelY":78,"img":true,"note":"","x":460,"y":104,"w":260,"h":203},{"uid":"0:p1-counts","type":"page","title":"Set how many each person gets","sub":"","labelY":78,"img":true,"note":"","x":870,"y":104,"w":260,"h":203},{"uid":"0:p1-review","type":"decision","title":"Check the split","sub":"","labelY":78,"img":true,"note":"","x":1280,"y":104,"w":260,"h":190},{"uid":"0:p1-split-done","type":"page","title":"Back on Unassigned, with a banner","sub":"","labelY":78,"img":true,"note":"","x":1690,"y":104,"w":260,"h":203},{"uid":"0:p1-mine","type":"page","title":"Assigned to me","sub":"","labelY":387,"img":true,"note":"","x":870,"y":413,"w":260,"h":203},{"uid":"0:p1-org","type":"page","title":"Organisation page: details entered by hand","sub":"","labelY":387,"img":true,"note":"","x":1280,"y":413,"w":260,"h":203},{"uid":"0:p1-accept","type":"decision","title":"Confirm the decision","sub":"","labelY":387,"img":true,"note":"","x":1690,"y":413,"w":260,"h":187},{"uid":"0:p1-accepted","type":"page","title":"Accepted, with a banner","sub":"","labelY":387,"img":true,"note":"","x":2100,"y":413,"w":260,"h":203},{"uid":"0:p1-reject","type":"decision","title":"Choose a reason","sub":"","labelY":696,"img":true,"note":"","x":1690,"y":722,"w":260,"h":203},{"uid":"0:p1-rejected","type":"page","title":"Rejected, with a banner","sub":"","labelY":696,"img":true,"note":"","x":2100,"y":722,"w":260,"h":203},{"uid":"0:p1-completed","type":"page","title":"Completed, sorted by status","sub":"","labelY":1005,"img":true,"note":"","x":870,"y":1031,"w":260,"h":203},{"uid":"0:p1-auto","type":"page","title":"Auto accepted, verified on Companies House","sub":"","labelY":1005,"img":true,"note":"","x":1280,"y":1031,"w":260,"h":203},{"uid":"1:p2-list","type":"hub","title":"Applications, filtered by organisation name","sub":"","labelY":1366,"img":true,"note":"","x":460,"y":1392,"w":260,"h":203},{"uid":"1:p2-details","type":"page","title":"Enrolment requests","sub":"","labelY":1366,"img":true,"note":"","x":870,"y":1392,"w":260,"h":203},{"uid":"1:p2-ap-accepted","type":"page","title":"Approved person accepted. Delegated person can now be decided.","sub":"","labelY":1366,"img":true,"note":"","x":1280,"y":1392,"w":260,"h":203},{"uid":"1:p2-dp-accepted","type":"page","title":"Delegated person accepted","sub":"","labelY":1366,"img":true,"note":"","x":1690,"y":1392,"w":260,"h":203},{"uid":"1:p2-reason","type":"decision","title":"Why are you rejecting them?","sub":"","labelY":1675,"img":true,"note":"","x":1280,"y":1701,"w":260,"h":203},{"uid":"1:p2-rejected","type":"page","title":"Back on the list, with a banner","sub":"","labelY":1675,"img":true,"note":"","x":1690,"y":1701,"w":260,"h":203},{"uid":"1:p2-transfer","type":"decision","title":"Choose the regulator and give a reason","sub":"","labelY":1984,"img":true,"note":"","x":1280,"y":2010,"w":260,"h":203},{"uid":"1:p2-transferred","type":"page","title":"Back on the list, with a banner","sub":"","labelY":1984,"img":true,"note":"","x":1690,"y":2010,"w":260,"h":203},{"uid":"2:p3-search","type":"hub","title":"Search","sub":"","labelY":2345,"img":true,"note":"","x":460,"y":2371,"w":260,"h":188},{"uid":"2:p3-results","type":"page","title":"Results","sub":"","labelY":2345,"img":true,"note":"","x":870,"y":2371,"w":260,"h":192},{"uid":"2:p3-org","type":"page","title":"Organisation details","sub":"","labelY":2345,"img":true,"note":"","x":1280,"y":2371,"w":260,"h":203},{"uid":"2:p3-confirm","type":"decision","title":"Confirm the removal","sub":"","labelY":2345,"img":true,"note":"","x":1690,"y":2371,"w":260,"h":203},{"uid":"2:p3-decision","type":"decision","title":"Has the organisation nominated someone?","sub":"","labelY":2345,"img":true,"note":"","x":2100,"y":2371,"w":260,"h":184},{"uid":"2:p3-member","type":"page","title":"Choose who was nominated","sub":"","labelY":2345,"img":true,"note":"","x":2510,"y":2371,"w":260,"h":203},{"uid":"2:p3-member-check","type":"decision","title":"Check the removal and nomination","sub":"","labelY":2345,"img":true,"note":"","x":2920,"y":2371,"w":260,"h":203},{"uid":"2:p3-member-done","type":"page","title":"Confirmation","sub":"","labelY":2345,"img":true,"note":"","x":3330,"y":2371,"w":260,"h":203},{"uid":"2:p3-none","type":"page","title":"No results found","sub":"","labelY":2654,"img":true,"note":"","x":870,"y":2680,"w":260,"h":183},{"uid":"2:p3-new","type":"page","title":"Choose someone new","sub":"","labelY":2654,"img":true,"note":"","x":2510,"y":2680,"w":260,"h":193},{"uid":"2:p3-name","type":"page","title":"Their name","sub":"","labelY":2654,"img":true,"note":"","x":2920,"y":2680,"w":260,"h":202},{"uid":"2:p3-email","type":"page","title":"Their email address","sub":"","labelY":2654,"img":true,"note":"","x":3330,"y":2680,"w":260,"h":185},{"uid":"2:p3-new-check","type":"decision","title":"Check the details","sub":"","labelY":2654,"img":true,"note":"","x":3740,"y":2680,"w":260,"h":203},{"uid":"2:p3-new-done","type":"page","title":"Confirmation","sub":"","labelY":2654,"img":true,"note":"","x":4150,"y":2680,"w":260,"h":203},{"uid":"2:p3-removal-check","type":"decision","title":"Check the removal","sub":"","labelY":2963,"img":true,"note":"","x":2510,"y":2989,"w":260,"h":193},{"uid":"2:p3-removal-done","type":"page","title":"Confirmation","sub":"","labelY":2963,"img":true,"note":"","x":2920,"y":2989,"w":260,"h":203},{"uid":"2:p3-nominate","type":"page","title":"Choose who was nominated","sub":"","labelY":3272,"img":true,"note":"","x":1690,"y":3298,"w":260,"h":203},{"uid":"2:p3-nominate-check","type":"decision","title":"Check the nomination","sub":"","labelY":3272,"img":true,"note":"","x":2100,"y":3298,"w":260,"h":193},{"uid":"2:p3-nominate-done","type":"page","title":"Confirmation","sub":"","labelY":3272,"img":true,"note":"","x":2510,"y":3298,"w":260,"h":203}],"arrows":[{"from":"hub","to":"0:p1-list","label":"","dashed":false,"points":[{"x":460,"y":205.5},{"x":375,"y":205.5},{"x":375,"y":1777.5},{"x":290,"y":1777.5}]},{"from":"0:p1-list","to":"0:p1-counts","label":"Assign","dashed":false,"points":[{"x":870,"y":205.5},{"x":795,"y":205.5},{"x":795,"y":205.5},{"x":720,"y":205.5}]},{"from":"0:p1-counts","to":"0:p1-review","label":"Continue","dashed":false,"points":[{"x":1280,"y":199},{"x":1205,"y":199},{"x":1205,"y":205.5},{"x":1130,"y":205.5}]},{"from":"0:p1-review","to":"0:p1-split-done","label":"Confirm","dashed":false,"points":[{"x":1690,"y":205.5},{"x":1615,"y":205.5},{"x":1615,"y":199},{"x":1540,"y":199}]},{"from":"0:p1-list","to":"0:p1-mine","label":"Assign to me","dashed":false,"points":[{"x":870,"y":514.5},{"x":795,"y":514.5},{"x":795,"y":205.5},{"x":720,"y":205.5}]},{"from":"0:p1-mine","to":"0:p1-org","label":"Organisation name","dashed":false,"points":[{"x":1280,"y":514.5},{"x":1205,"y":514.5},{"x":1205,"y":514.5},{"x":1130,"y":514.5}]},{"from":"0:p1-org","to":"0:p1-accept","label":"Accept","dashed":false,"points":[{"x":1690,"y":506.5},{"x":1615,"y":506.5},{"x":1615,"y":514.5},{"x":1540,"y":514.5}]},{"from":"0:p1-accept","to":"0:p1-accepted","label":"Continue","dashed":false,"points":[{"x":2100,"y":514.5},{"x":2025,"y":514.5},{"x":2025,"y":506.5},{"x":1950,"y":506.5}]},{"from":"0:p1-org","to":"0:p1-reject","label":"Reject","dashed":false,"points":[{"x":1690,"y":823.5},{"x":1615,"y":823.5},{"x":1615,"y":514.5},{"x":1540,"y":514.5}]},{"from":"0:p1-reject","to":"0:p1-rejected","label":"Reject application","dashed":false,"points":[{"x":2100,"y":823.5},{"x":2025,"y":823.5},{"x":2025,"y":823.5},{"x":1950,"y":823.5}]},{"from":"0:p1-list","to":"0:p1-completed","label":"Completed","dashed":false,"points":[{"x":870,"y":1132.5},{"x":795,"y":1132.5},{"x":795,"y":205.5},{"x":720,"y":205.5}]},{"from":"0:p1-completed","to":"0:p1-auto","label":"Organisation name","dashed":false,"points":[{"x":1280,"y":1132.5},{"x":1205,"y":1132.5},{"x":1205,"y":1132.5},{"x":1130,"y":1132.5}]},{"from":"hub","to":"1:p2-list","label":"","dashed":false,"points":[{"x":460,"y":1493.5},{"x":375,"y":1493.5},{"x":375,"y":1777.5},{"x":290,"y":1777.5}]},{"from":"1:p2-list","to":"1:p2-details","label":"View","dashed":false,"points":[{"x":870,"y":1493.5},{"x":795,"y":1493.5},{"x":795,"y":1493.5},{"x":720,"y":1493.5}]},{"from":"1:p2-details","to":"1:p2-ap-accepted","label":"Accept","dashed":false,"points":[{"x":1280,"y":1493.5},{"x":1205,"y":1493.5},{"x":1205,"y":1493.5},{"x":1130,"y":1493.5}]},{"from":"1:p2-ap-accepted","to":"1:p2-dp-accepted","label":"Accept","dashed":false,"points":[{"x":1690,"y":1493.5},{"x":1615,"y":1493.5},{"x":1615,"y":1493.5},{"x":1540,"y":1493.5}]},{"from":"1:p2-details","to":"1:p2-reason","label":"Reject","dashed":false,"points":[{"x":1280,"y":1802.5},{"x":1205,"y":1802.5},{"x":1205,"y":1493.5},{"x":1130,"y":1493.5}]},{"from":"1:p2-reason","to":"1:p2-rejected","label":"Continue","dashed":false,"points":[{"x":1690,"y":1802.5},{"x":1615,"y":1802.5},{"x":1615,"y":1802.5},{"x":1540,"y":1802.5}]},{"from":"1:p2-details","to":"1:p2-transfer","label":"Transfer link","dashed":false,"points":[{"x":1280,"y":2111.5},{"x":1205,"y":2111.5},{"x":1205,"y":1493.5},{"x":1130,"y":1493.5}]},{"from":"1:p2-transfer","to":"1:p2-transferred","label":"Continue","dashed":false,"points":[{"x":1690,"y":2111.5},{"x":1615,"y":2111.5},{"x":1615,"y":2111.5},{"x":1540,"y":2111.5}]},{"from":"hub","to":"2:p3-search","label":"","dashed":false,"points":[{"x":460,"y":2465},{"x":375,"y":2465},{"x":375,"y":1777.5},{"x":290,"y":1777.5}]},{"from":"2:p3-search","to":"2:p3-results","label":"Continue","dashed":false,"points":[{"x":870,"y":2467},{"x":795,"y":2467},{"x":795,"y":2465},{"x":720,"y":2465}]},{"from":"2:p3-results","to":"2:p3-org","label":"Organisation name","dashed":false,"points":[{"x":1280,"y":2472.5},{"x":1205,"y":2472.5},{"x":1205,"y":2467},{"x":1130,"y":2467}]},{"from":"2:p3-org","to":"2:p3-confirm","label":"Remove","dashed":false,"points":[{"x":1690,"y":2472.5},{"x":1615,"y":2472.5},{"x":1615,"y":2472.5},{"x":1540,"y":2472.5}]},{"from":"2:p3-confirm","to":"2:p3-decision","label":"Continue","dashed":false,"points":[{"x":2100,"y":2463},{"x":2025,"y":2463},{"x":2025,"y":2472.5},{"x":1950,"y":2472.5}]},{"from":"2:p3-decision","to":"2:p3-member","label":"Continue","dashed":false,"points":[{"x":2510,"y":2472.5},{"x":2435,"y":2472.5},{"x":2435,"y":2463},{"x":2360,"y":2463}]},{"from":"2:p3-member","to":"2:p3-member-check","label":"Continue","dashed":false,"points":[{"x":2920,"y":2472.5},{"x":2845,"y":2472.5},{"x":2845,"y":2472.5},{"x":2770,"y":2472.5}]},{"from":"2:p3-member-check","to":"2:p3-member-done","label":"Confirm","dashed":false,"points":[{"x":3330,"y":2472.5},{"x":3255,"y":2472.5},{"x":3255,"y":2472.5},{"x":3180,"y":2472.5}]},{"from":"2:p3-search","to":"2:p3-none","label":"Continue","dashed":false,"points":[{"x":870,"y":2771.5},{"x":795,"y":2771.5},{"x":795,"y":2465},{"x":720,"y":2465}]},{"from":"2:p3-decision","to":"2:p3-new","label":"Continue","dashed":false,"points":[{"x":2510,"y":2776.5},{"x":2435,"y":2776.5},{"x":2435,"y":2463},{"x":2360,"y":2463}]},{"from":"2:p3-new","to":"2:p3-name","label":"Continue","dashed":false,"points":[{"x":2920,"y":2781},{"x":2845,"y":2781},{"x":2845,"y":2776.5},{"x":2770,"y":2776.5}]},{"from":"2:p3-name","to":"2:p3-email","label":"Continue","dashed":false,"points":[{"x":3330,"y":2772.5},{"x":3255,"y":2772.5},{"x":3255,"y":2781},{"x":3180,"y":2781}]},{"from":"2:p3-email","to":"2:p3-new-check","label":"Continue","dashed":false,"points":[{"x":3740,"y":2781.5},{"x":3665,"y":2781.5},{"x":3665,"y":2772.5},{"x":3590,"y":2772.5}]},{"from":"2:p3-new-check","to":"2:p3-new-done","label":"Continue","dashed":false,"points":[{"x":4150,"y":2781.5},{"x":4075,"y":2781.5},{"x":4075,"y":2781.5},{"x":4000,"y":2781.5}]},{"from":"2:p3-decision","to":"2:p3-removal-check","label":"Continue","dashed":false,"points":[{"x":2510,"y":3085.5},{"x":2435,"y":3085.5},{"x":2435,"y":2463},{"x":2360,"y":2463}]},{"from":"2:p3-removal-check","to":"2:p3-removal-done","label":"Confirm","dashed":false,"points":[{"x":2920,"y":3090.5},{"x":2845,"y":3090.5},{"x":2845,"y":3085.5},{"x":2770,"y":3085.5}]},{"from":"2:p3-org","to":"2:p3-nominate","label":"Nominate new approved person","dashed":false,"points":[{"x":1690,"y":3399.5},{"x":1615,"y":3399.5},{"x":1615,"y":2472.5},{"x":1540,"y":2472.5}]},{"from":"2:p3-nominate","to":"2:p3-nominate-check","label":"Continue","dashed":false,"points":[{"x":2100,"y":3394.5},{"x":2025,"y":3394.5},{"x":2025,"y":3399.5},{"x":1950,"y":3399.5}]},{"from":"2:p3-nominate-check","to":"2:p3-nominate-done","label":"Confirm","dashed":false,"points":[{"x":2510,"y":3399.5},{"x":2435,"y":3399.5},{"x":2435,"y":3394.5},{"x":2360,"y":3394.5}]}]}</script>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+/*
+ * doc-export-client.js — the browser side of "Download as PNG" and
+ * "Copy to Mural", shared by the diagram skills.
+ * Each builder inlines this file into the page it writes (the docs are
+ * self-contained), so a fix here reaches a doc the next time it is built.
+ *
+ * Exposes window.DocExport:
+ *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
+ *   mural.text / shape / photo / arrow — one Mural widget each
+ *   mural.inArea(widgets, now)   — wrap them all in one Mural area
+ *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
+ *   mural.decodeImage / cropAndScale / toDataUri
+ *   mural.wireButton(btn, buildHtml, plainText)
+ */
+(function () {
+  // ---- Download as PNG ----
+  // Serialise with explicit scaled pixel dimensions so every browser
+  // rasterises the SVG (and the screenshots inside it) at full resolution.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
+  var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+  var MAX_AREA = 100e6 // and very large areas, depending on the browser
+
+  function downloadSvgAsPng (svgEl, opts) {
+    var w = svgEl.viewBox.baseVal.width
+    var h = svgEl.viewBox.baseVal.height
+    var scale = Math.min(opts.maxScale || 2, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+    var cw = Math.round(w * scale)
+    var ch = Math.round(h * scale)
+    var clone = svgEl.cloneNode(true)
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    clone.setAttribute('width', cw)
+    clone.setAttribute('height', ch)
+    if (opts.css) {
+      var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+      style.textContent = opts.css
+      clone.insertBefore(style, clone.firstChild)
+    }
+    var img = new Image()
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
+      var canvas = document.createElement('canvas')
+      canvas.width = cw
+      canvas.height = ch
+      var ctx = canvas.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, cw, ch)
+      ctx.drawImage(img, 0, 0, cw, ch)
+      canvas.toBlob(function (blob) {
+        var a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = opts.filename
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+      }, 'image/png')
+    })
+  }
+
+  // ---- Copy to Mural ----
+  // Writes Mural's own clipboard format (reverse-engineered 9 Jul 2026 by
+  // copying a mixed selection out of Mural and inspecting the clipboard):
+  // text/html containing <murally hiddenContent="mly://<base64 widget JSON>">.
+  // Verified by pasting a synthesized payload into a live board: text
+  // widgets arrive editable, arrows arrive bound to their widgets via
+  // startRefId/endRefId, and PhotoWidgets render from data-URI photoURLs.
+  // The arrowHEAD renders at the START end, so startRefId = the target.
+  // Mural does not crop a PhotoWidget: send the image already cut to the
+  // frame's shape, or it is squashed to fit.
+  //
+  // Provenance a real Mural copy carries. Empty strings paste fine; a
+  // project sets its own with the `mural` setting, and a page can swap them
+  // with setIds(). (They are not secrets: muralId and canvasLink appear in
+  // every board URL.)
+  var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
+  var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
+  var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+
+  function setIds (ids) {
+    if ('owner' in ids) MURAL_OWNER = ids.owner
+    if ('muralId' in ids) MURAL_SOURCE_ID = ids.muralId
+    if ('canvasLink' in ids) MURAL_SOURCE_LINK = ids.canvasLink
+  }
+
+  function baseProps (now) {
+    return {
+      appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null
+    }
+  }
+
+  function esc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+
+  function widget (type, o, props) {
+    return {
+      height: o.h, id: o.id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+      stackingOrder: o.order, type: type, width: o.w, x: o.x, y: o.y, properties: props
+    }
+  }
+
+  // A text box. lines: [{ text, bold }], one <div> each. textType must be
+  // 'stickyNote' — only a live paste proves another value works.
+  function text (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
+    props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = '<html v="1">' + o.lines.map(function (l) {
+      return '<div>' + (l.bold ? '<b><span>' + esc(l.text) + '</span></b>' : '<span>' + esc(l.text) + '</span>') + '</div>'
+    }).join('') + '</html>'
+    props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
+    props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
+    return widget('murally.widget.TextWidget', o, props)
+  }
+
+  // An empty rectangle outline, as copied from a board (30 Sep 2026). Unlike
+  // an empty text box, Mural keeps the height it is given.
+  function shape (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = 'center'; props.fontSize = 24; props.color = ''
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = ''; props.htmlText = '<html v="1"><div><br></div></html>'
+    props.background = o.bg || 'rgba(255,255,255,0)'
+    props.shapeType = 'rectangle'; props.strokeSize = o.thick; props.strokeColor = o.border
+    props.strokeStyle = 'solid'; props.verticalAlign = 'middle'
+    return widget('murally.widget.ShapeWidget', o, props)
+  }
+
+  // A screenshot. image: { uri, w, h } — already cut to the frame's shape.
+  function photo (o) {
+    var props = baseProps(o.now)
+    props.aspectRatio = o.w / o.h
+    props.border = true; props.contentPrivate = false; props.footer = ''
+    props.link = null; props.mask = null
+    props.naturalHeight = o.image.h; props.naturalWidth = o.image.w
+    props.photoURL = o.image.uri
+    props.privateImage = false; props.scanning = false; props.showCaption = true
+    props.tags = []; props.thumbURL = ''
+    return widget('murally.widget.PhotoWidget', o, props)
+  }
+
+  // An arrow bound to two widgets. points: board px, TARGET end first, as
+  // Mural draws it. The caller lays out the orthogonal elbows. Solid
+  // arrowhead on the target, solid circle on the source; tip counts the tips.
+  // An unfixed bound arrow is re-routed by Mural around the widgets it joins;
+  // fixed keeps the elbows given, so it draws over them and stays bound
+  // (live paste test, 30 Sep 2026).
+  function arrow (o) {
+    var xs = o.points.map(function (p) { return p.x })
+    var ys = o.points.map(function (p) { return p.y })
+    var bx = Math.min.apply(null, xs); var by = Math.min.apply(null, ys)
+    var props = baseProps(o.now)
+    props.title = o.label || ''
+    props.arrowType = 2
+    props.startRefId = o.toId
+    props.endRefId = o.fromId
+    props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+    props.tip = 2
+    props.points = o.points.map(function (p) { return { x: p.x - bx, y: p.y - by } })
+    props.stackable = true
+    props.strategy = { fixed: !!o.fixed, type: 'orthogonal' }
+    props.strokeColor = o.color
+    props.strokeStyle = o.dashed ? 'dashed' : 'solid'
+    props.strokeWidth = 3
+    return widget('murally.widget.arrow', {
+      id: o.id, order: o.order, x: bx, y: by,
+      w: Math.max(1, Math.max.apply(null, xs) - bx), h: Math.max(1, Math.max.apply(null, ys) - by)
+    }, props)
+  }
+
+  // Put every widget inside one Mural area (a ClusterWidget), styled as a
+  // user set one up by hand: light grey, black border. Copied from a real
+  // area (28 Sep 2026): children carry parentId = the area's id. That copy
+  // had the area at 0,0, so it can't show whether children are placed on
+  // the board or relative to the area — the area goes at 0,0 here too, which
+  // makes both readings the same.
+  var AREA_PAD = 120
+
+  function inArea (widgets, now) {
+    var minX = Infinity; var minY = Infinity; var maxX = -Infinity; var maxY = -Infinity
+    widgets.forEach(function (w) {
+      minX = Math.min(minX, w.x); minY = Math.min(minY, w.y)
+      maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height)
+    })
+    var id = 'area-' + now
+    var dx = AREA_PAD - minX; var dy = AREA_PAD - minY
+    widgets.forEach(function (w) {
+      w.x += dx; w.y += dy
+      w.properties.parentId = id
+    })
+    var props = baseProps(now)
+    props.strokeColor = '#000000'; props.strokeWidth = 3; props.strokeStyle = 'solid'
+    props.background = '#f7f7f7'
+    props.showTitle = false; props.titleFontSize = 36; props.layout = 'free'; props.group = false
+    return [widget('murally.widget.ClusterWidget', {
+      id: id, order: 0, x: 0, y: 0, w: maxX - minX + AREA_PAD * 2, h: maxY - minY + AREA_PAD * 2
+    }, props)].concat(widgets)
+  }
+
+  function clipboardHtml (widgets) {
+    var payload = {
+      canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
+      muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
+    }
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+    return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
+  }
+
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
+  // Decoding several 2560px-wide retina screenshots at once can fail with
+  // EncodingError under memory pressure — decode with a retry, and callers
+  // process images one at a time rather than in parallel.
+  function decodeImage (href, attempt) {
+    var img = new Image()
+    img.src = href
+    return img.decode().then(function () { return img }).catch(function (err) {
+      if (attempt >= 2) throw err
+      return new Promise(function (resolve) { setTimeout(resolve, 400) })
+        .then(function () { return decodeImage(href, (attempt || 0) + 1) })
+    })
+  }
+
+  // Cut a screenshot to the frame's shape (from the top, as the SVG clip
+  // does) and downscale it to maxW for payload size.
+  function cropAndScale (href, frameW, frameH, maxW) {
+    return decodeImage(href, 0).then(function (img) {
+      var srcW = img.naturalWidth
+      var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
+      if (srcW <= maxW && srcH >= img.naturalHeight) {
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
+      }
+      var w = Math.min(srcW, maxW)
+      var h = Math.round(srcH * (w / srcW))
+      var c = document.createElement('canvas')
+      c.width = w; c.height = h
+      var ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(img, 0, 0, srcW, srcH, 0, 0, w, h)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0 // release canvas memory before the next image
+      return { uri: uri, w: w, h: h }
+    })
+  }
+
+  // buildHtml() returns a promise of the clipboard HTML (cache it there).
+  function wireButton (btn, buildHtml, plainText) {
+    var original = btn.textContent
+    btn.addEventListener('click', function () {
+      btn.textContent = 'Preparing…'
+      buildHtml().then(function (html) {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plainText], { type: 'text/plain' })
+        })])
+      }).then(function () {
+        btn.textContent = 'Copied — paste into Mural'
+        setTimeout(function () { btn.textContent = original }, 4000)
+      }).catch(function (err) {
+        btn.textContent = 'Copy failed — click again'
+        console.error('Copy to Mural failed:', err)
+        setTimeout(function () { btn.textContent = original }, 4000)
+      })
+    })
+  }
+
+  window.DocExport = {
+    downloadSvgAsPng: downloadSvgAsPng,
+    mural: {
+      setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
+    }
+  }
+})()
+
+/*
+ * figjam-client.js — "Copy to FigJam", shared by the diagram skills.
+ * Builders inline it after doc-export-client.js; Node loads it for tests and
+ * for make-figjam-template.js.
+ *
+ * FigJam's clipboard is text/html carrying Figma's own scene format
+ * ("fig-kiwi": a kiwi-encoded message, github.com/evanw/kiwi). Proved by
+ * pasting test copies into FigJam (4 Dec 2026):
+ *   - a copy made outside Figma pastes, with the data deflate-compressed
+ *   - a screenshot pastes when its PNG travels in the copy (Image.dataBlob)
+ *   - text shows only with its layout data removed AND its name changed to
+ *     match (autoRename off); sizes are not recomputed, so set them here
+ *   - connectors stay joined to the nodes they name, labelled and coloured
+ * Nodes are cloned from a real FigJam copy (TEMPLATE below, made by
+ * make-figjam-template.js), changing only what these tests proved.
+ *
+ * Exposes DocExport.figjam (browser) or module.exports (Node):
+ *   scene()  -> { image, text, rect, connector, html() }
+ *   wireButton(btn, buildHtml, plainText)
+ *   kiwi: decodeSchema, encode, decode; readArchive, writeArchive
+ */
+;(function (root) {
+  var TYPES = ['bool', 'byte', 'int', 'uint', 'float', 'string', 'int64', 'uint64']
+  var KINDS = ['ENUM', 'STRUCT', 'MESSAGE']
+  var F32 = new Float32Array(1)
+  var I32 = new Int32Array(F32.buffer)
+  var NODE = typeof window === 'undefined'
+
+  // ---- kiwi: read ----
+  function Reader (bytes) { this.b = bytes; this.i = 0 }
+  Reader.prototype.byte = function () { return this.b[this.i++] }
+  Reader.prototype.uint = function () {
+    var v = 0; var s = 0; var c
+    do {
+      if (this.i >= this.b.length) throw new Error('Read past the end')
+      c = this.b[this.i++]; v |= (c & 127) << s; s += 7
+    } while ((c & 128) && s < 35)
+    return v >>> 0
+  }
+  Reader.prototype.int = function () { var v = this.uint(); return v & 1 ? ~(v >>> 1) : v >>> 1 }
+  Reader.prototype.float = function () {
+    var b = this.b; var i = this.i
+    if (b[i] === 0) { this.i++; return 0 }
+    var bits = b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24
+    this.i += 4
+    I32[0] = bits << 23 | bits >>> 9
+    return F32[0]
+  }
+  Reader.prototype.string = function () {
+    var s = this.i
+    while (this.i < this.b.length && this.b[this.i] !== 0) this.i++
+    if (this.i >= this.b.length) throw new Error('Unterminated string')
+    return new TextDecoder().decode(this.b.subarray(s, this.i++))
+  }
+  Reader.prototype.bytes = function () { var n = this.uint(); var r = this.b.slice(this.i, this.i + n); this.i += n; return r }
+  Reader.prototype.uint64 = function () {
+    var v = BigInt(0); var s = BigInt(0); var c
+    for (var k = 0; k < 9; k++) {
+      c = this.b[this.i++]
+      if (k === 8) { v |= BigInt(c) << s; break }
+      v |= BigInt(c & 127) << s; s += BigInt(7)
+      if (!(c & 128)) break
+    }
+    return v
+  }
+  Reader.prototype.int64 = function () { var v = this.uint64(); return v & BigInt(1) ? ~(v >> BigInt(1)) : v >> BigInt(1) }
+
+  // ---- kiwi: write ----
+  function Writer () { this.b = new Uint8Array(1024); this.n = 0 }
+  Writer.prototype.grow = function (k) {
+    if (this.n + k > this.b.length) { var b = new Uint8Array(Math.max(this.b.length * 2, this.n + k)); b.set(this.b); this.b = b }
+  }
+  Writer.prototype.byte = function (v) { this.grow(1); this.b[this.n++] = v }
+  Writer.prototype.uint = function (v) {
+    if (v < 0 || v > 4294967295) throw new Error('Outside uint range: ' + v)
+    do { var c = v & 127; v >>>= 7; this.byte(v ? c | 128 : c) } while (v)
+  }
+  Writer.prototype.int = function (v) { this.uint((v << 1 ^ v >> 31) >>> 0) }
+  Writer.prototype.float = function (v) {
+    F32[0] = v
+    var bits = I32[0]
+    bits = bits >>> 23 | bits << 9
+    if ((bits & 255) === 0) { this.byte(0); return }
+    this.grow(4)
+    this.b[this.n++] = bits; this.b[this.n++] = bits >> 8; this.b[this.n++] = bits >> 16; this.b[this.n++] = bits >> 24
+  }
+  Writer.prototype.raw = function (bytes) { this.grow(bytes.length); this.b.set(bytes, this.n); this.n += bytes.length }
+  Writer.prototype.string = function (v) { this.raw(new TextEncoder().encode(v)); this.byte(0) }
+  Writer.prototype.bytes = function (v) { this.uint(v.length); this.raw(v) }
+  Writer.prototype.uint64 = function (v) {
+    v = BigInt(v)
+    var mask = BigInt(127)
+    for (var i = 0; v > mask && i < 8; i++) { this.byte(Number(v & mask) | 128); v >>= BigInt(7) }
+    this.byte(Number(v))
+  }
+  Writer.prototype.int64 = function (v) { v = BigInt(v); this.uint64(v < 0 ? ~(v << BigInt(1)) : v << BigInt(1)) }
+  Writer.prototype.done = function () { return this.b.slice(0, this.n) }
+
+  // ---- kiwi: schema, encode, decode ----
+  function decodeSchema (bytes) {
+    var r = new Reader(bytes)
+    var defs = []
+    for (var i = 0, n = r.uint(); i < n; i++) {
+      var d = { name: r.string(), kind: KINDS[r.byte()], fields: [] }
+      for (var j = 0, m = r.uint(); j < m; j++) {
+        d.fields.push({ name: r.string(), type: r.int(), isArray: !!(r.byte() & 1), value: r.uint() })
+      }
+      defs.push(d)
+    }
+    // No prototype, so a definition named __proto__ can't change one
+    var byName = Object.create(null)
+    defs.forEach(function (d) {
+      byName[d.name] = d
+      d.byName = Object.create(null); d.byValue = Object.create(null)
+      d.fields.forEach(function (f) {
+        if (d.kind !== 'ENUM') f.type = f.type < 0 ? TYPES[~f.type] : defs[f.type].name
+        d.byName[f.name] = f; d.byValue[f.value] = f
+      })
+    })
+    return byName
+  }
+
+  function encodeValue (S, w, type, v) {
+    if (type === 'bool') return w.byte(v ? 1 : 0)
+    if (TYPES.indexOf(type) !== -1) return w[type](v)
+    var d = S[type]
+    if (d.kind === 'ENUM') {
+      if (!d.byName[v]) throw new Error('Invalid value ' + v + ' for enum ' + type)
+      return w.uint(d.byName[v].value)
+    }
+    encodeDef(S, w, d, v)
+  }
+  function encodeField (S, w, f, v) {
+    if (!f.isArray) return encodeValue(S, w, f.type, v)
+    if (f.type === 'byte') return w.bytes(v)
+    w.uint(v.length)
+    for (var i = 0; i < v.length; i++) encodeValue(S, w, f.type, v[i])
+  }
+  function encodeDef (S, w, d, v) {
+    d.fields.forEach(function (f) {
+      var x = v[f.name]
+      if (d.kind === 'STRUCT') {
+        if (x == null) throw new Error('Missing required field ' + d.name + '.' + f.name)
+        return encodeField(S, w, f, x)
+      }
+      if (x == null) return
+      w.uint(f.value)
+      encodeField(S, w, f, x)
+    })
+    if (d.kind === 'MESSAGE') w.uint(0)
+  }
+  function encode (S, type, v) { var w = new Writer(); encodeDef(S, w, S[type], v); return w.done() }
+
+  function decodeValue (S, r, type) {
+    if (type === 'bool') return !!r.byte()
+    if (TYPES.indexOf(type) !== -1) return r[type]()
+    var d = S[type]
+    if (d.kind === 'ENUM') return d.byValue[r.uint()].name
+    return decodeDef(S, r, d)
+  }
+  function decodeField (S, r, f) {
+    if (!f.isArray) return decodeValue(S, r, f.type)
+    if (f.type === 'byte') return r.bytes()
+    var out = []
+    for (var i = 0, n = r.uint(); i < n; i++) out.push(decodeValue(S, r, f.type))
+    return out
+  }
+  function decodeDef (S, r, d) {
+    var o = Object.create(null)
+    if (d.kind === 'STRUCT') { d.fields.forEach(function (f) { o[f.name] = decodeField(S, r, f) }); return o }
+    for (;;) {
+      var tag = r.uint()
+      if (tag === 0) return o
+      var f = d.byValue[tag]
+      if (!f) throw new Error('Unknown field ' + tag + ' in ' + d.name)
+      o[f.name] = decodeField(S, r, f)
+    }
+  }
+  function decode (S, type, bytes) { return decodeDef(S, new Reader(bytes), S[type]) }
+
+  // ---- compression and base64, browser or Node ----
+  function viaStream (Stream, bytes) {
+    return new Response(new Blob([bytes]).stream().pipeThrough(new Stream('deflate-raw'))).arrayBuffer().then(function (b) { return new Uint8Array(b) })
+  }
+  function deflate (bytes) { return NODE ? Promise.resolve(new Uint8Array(require('zlib').deflateRawSync(bytes))) : viaStream(CompressionStream, bytes) }
+  function inflate (bytes) { return NODE ? Promise.resolve(new Uint8Array(require('zlib').inflateRawSync(bytes))) : viaStream(DecompressionStream, bytes) }
+  function toB64 (bytes) {
+    if (NODE) return Buffer.from(bytes).toString('base64')
+    var s = ''
+    for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000))
+    return btoa(s)
+  }
+  function fromB64 (s) {
+    if (NODE) return new Uint8Array(Buffer.from(s, 'base64'))
+    var bin = atob(s); var out = new Uint8Array(bin.length)
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+    return out
+  }
+  function sha1 (bytes) {
+    var subtle = (NODE ? require('crypto').webcrypto : root.crypto).subtle
+    return subtle.digest('SHA-1', bytes).then(function (b) { return new Uint8Array(b) })
+  }
+
+  // ---- the archive: "fig-kiwi", version, then the schema and the message,
+  // each as a length and deflated bytes ----
+  function readArchive (bytes) {
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    var chunks = []; var o = 12
+    while (o < bytes.length) { var n = dv.getUint32(o, true); chunks.push(bytes.subarray(o + 4, o + 4 + n)); o += 4 + n }
+    return { version: dv.getUint32(8, true), chunks: chunks }
+  }
+  function writeArchive (version, chunks) {
+    var w = new Writer()
+    w.raw(new TextEncoder().encode('fig-kiwi'))
+    var head = new Uint8Array(4); new DataView(head.buffer).setUint32(0, version, true); w.raw(head)
+    chunks.forEach(function (c) { var l = new Uint8Array(4); new DataView(l.buffer).setUint32(0, c.length, true); w.raw(l); w.raw(c) })
+    return w.done()
+  }
+
+  // JSON can't hold bytes or 64-bit numbers: { $b: base64 } and { $n: '123' }
+  function toJson (v) {
+    return JSON.stringify(v, function (k, x) {
+      if (x instanceof Uint8Array) return { $b: toB64(x) }
+      if (typeof x === 'bigint') return { $n: String(x) }
+      return x
+    })
+  }
+  function fromJson (s) {
+    return JSON.parse(s, function (k, x) {
+      if (x && typeof x === 'object' && typeof x.$b === 'string') return fromB64(x.$b)
+      if (x && typeof x === 'object' && typeof x.$n === 'string') return BigInt(x.$n)
+      return x
+    })
+  }
+
+  // ---- the template, made from a real FigJam copy ----
+  // TEMPLATE-START
+  // Made 2026-12-04 by make-figjam-template.js, format version 106
+  var TEMPLATE = {"version":106,"schema":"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","message":{"type":"NODE_CHANGES","sessionID":0,"ackID":0,"pasteIsPartiallyOutsideEnclosingFrame":false,"pastePageId":{"sessionID":0,"localID":1},"isCut":false,"pasteEditorType":"WHITEBOARD","publishedAssetGuids":[],"pasteAssetType":"UNKNOWN","nodeChangeOrder":"GUID"},"nodes":{"document":{"guid":{"sessionID":0,"localID":0},"phase":"CREATED","type":"DOCUMENT","name":"Document","visible":true,"opacity":1,"transform":{"m00":1,"m01":0,"m02":0,"m10":0,"m11":1,"m12":0}},"canvas":{"guid":{"sessionID":0,"localID":1},"phase":"CREATED","parentIndex":{"guid":{"sessionID":0,"localID":0},"position":"!"},"type":"CANVAS","name":"Page 1","visible":true,"opacity":1,"transform":{"m00":1,"m01":0,"m02":0,"m10":0,"m11":1,"m12":0},"backgroundOpacity":1,"backgroundEnabled":true},"internalCanvas":{"guid":{"sessionID":20000002,"localID":2},"phase":"CREATED","parentIndex":{"guid":{"sessionID":0,"localID":0},"position":"\""},"type":"CANVAS","name":"Internal Only Canvas","visible":false,"opacity":1,"transform":{"m00":1,"m01":0,"m02":0,"m10":0,"m11":1,"m12":0},"backgroundOpacity":1,"backgroundEnabled":true,"internalOnly":true},"image":{"phase":"CREATED","type":"ROUNDED_RECTANGLE","name":"","visible":true,"opacity":1,"size":{"x":377,"y":362},"transform":{"m00":1,"m01":0,"m02":-352,"m10":0,"m11":1,"m12":-190},"cornerRadius":4,"strokeWeight":8,"strokeAlign":"OUTSIDE","strokeJoin":"MITER","fillPaints":[],"strokePaints":[{"type":"SOLID","color":{"r":1,"g":1,"b":1,"a":1},"opacity":1,"visible":true,"blendMode":"NORMAL","authoredColor":{"space":"DEFAULT","c0":1,"c1":1,"c2":1,"c3":1}}],"effects":[{"type":"DROP_SHADOW","offset":{"x":0,"y":2},"radius":6,"visible":true,"blendMode":"NORMAL","spread":0,"showShadowBehindNode":true,"color":{"r":0,"g":0,"b":0,"a":0.10000000149011612},"authoredColor":{"space":"DEFAULT","c0":0,"c1":0,"c2":0,"c3":0.10000000149011612}},{"type":"DROP_SHADOW","offset":{"x":0,"y":0},"radius":2,"visible":true,"blendMode":"NORMAL","spread":0,"showShadowBehindNode":true,"color":{"r":0,"g":0,"b":0,"a":0.07999999821186066},"authoredColor":{"space":"DEFAULT","c0":0,"c1":0,"c2":0,"c3":0.07999999821186066}},{"type":"DROP_SHADOW","offset":{"x":0,"y":0},"radius":0,"visible":true,"blendMode":"NORMAL","spread":1,"showShadowBehindNode":true,"color":{"r":0,"g":0,"b":0,"a":0.20000000298023224},"authoredColor":{"space":"DEFAULT","c0":0,"c1":0,"c2":0,"c3":0.20000000298023224}}],"rectangleTopLeftCornerRadius":4,"rectangleTopRightCornerRadius":4,"rectangleBottomLeftCornerRadius":4,"rectangleBottomRightCornerRadius":4,"proportionsConstrained":true,"borderTopWeight":8,"borderBottomWeight":8,"borderLeftWeight":8,"borderRightWeight":8},"text":{"phase":"CREATED","type":"TEXT","name":"","fontSize":16,"textAlignVertical":"TOP","lineHeight":{"value":1.5,"units":"RAW"},"fontName":{"family":"Inter","style":"Medium","postscript":""},"textData":{"characters":"","lines":[{"lineType":"PLAIN","styleId":0,"indentationLevel":0,"sourceDirectionality":"AUTO","listStartOffset":0,"isFirstLineOfList":false}]},"fontVariantCommonLigatures":true,"fontVariantContextualLigatures":true,"letterSpacing":{"value":-1.100000023841858,"units":"PERCENT"},"fontVersion":"","textUserLayoutVersion":5,"textExplicitLayoutVersion":1,"hyperlink":{},"fontVariations":[],"textBidiVersion":1,"emojiImageSet":"NOTO","visible":true,"opacity":1,"size":{"x":33,"y":24},"transform":{"m00":1,"m01":0,"m02":112,"m10":0,"m11":1,"m12":-160},"strokeWeight":1,"strokeAlign":"OUTSIDE","strokeJoin":"MITER","fillPaints":[{"type":"SOLID","color":{"r":0.11764705926179886,"g":0.11764705926179886,"b":0.11764705926179886,"a":1},"opacity":1,"visible":true,"blendMode":"NORMAL","authoredColor":{"space":"DEFAULT","c0":0.11764705926179886,"c1":0.11764705926179886,"c2":0.11764705926179886,"c3":1}}],"textDecorationSkipInk":true,"autoRename":true,"textTracking":-0.010999999940395355,"textAutoResize":"WIDTH_AND_HEIGHT"},"connector":{"phase":"CREATED","type":"CONNECTOR","name":"","visible":true,"opacity":1,"size":{"x":111.5,"y":76},"transform":{"m00":1,"m01":0,"m02":1064,"m10":0,"m11":1,"m12":-148},"rectangleCornerRadiiIndependent":false,"connectorStart":{"endpointNodeID":{"sessionID":2,"localID":11},"position":{"x":0,"y":0},"magnet":"RIGHT","relativePosition":{"x":0,"y":0}},"connectorEnd":{"endpointNodeID":{"sessionID":2,"localID":26},"position":{"x":0,"y":72},"magnet":"LEFT","relativePosition":{"x":0,"y":0}},"connectorLineStyle":"ELBOWED","connectorStartCap":"ROUND","connectorEndCap":"ARROW_LINES","connectorType":"MANUAL","connectorVersion":1,"derivedImmutableFrameData":{"overrides":[{"guidPath":{"guids":[{"sessionID":40000000,"localID":0}]},"size":{"x":111.5,"y":76},"transform":{"m00":1,"m01":0,"m02":0,"m10":0,"m11":1,"m12":0},"fillGeometry":[],"strokeGeometry":[{"windingRule":"NONZERO","commandsBlob":7,"styleID":0}],"vectorData":{"vectorNetworkBlob":6,"normalizedSize":{"x":111.5,"y":76},"styleOverrideTable":[{"styleID":1,"strokeCap":"ROUND"},{"styleID":2,"strokeCap":"ARROW_LINES"}]}},{"guidPath":{"guids":[{"sessionID":40000000,"localID":1}]},"derivedTextData":{"layoutSize":{"x":0,"y":0},"truncationStartIndex":-1,"truncatedHeight":-1},"size":{"x":0,"y":0},"transform":{"m00":1,"m01":0,"m02":0,"m10":0,"m11":1,"m12":0},"strokeGeometry":[]},{"guidPath":{"guids":[{"sessionID":40000000,"localID":2}]},"size":{"x":100,"y":100},"transform":{"m00":1,"m01":0,"m02":-1064,"m10":0,"m11":1,"m12":148},"fillGeometry":[{"windingRule":"NONZERO","commandsBlob":8,"styleID":0}],"strokeGeometry":[]}],"version":1},"nodeGenerationData":{"overrides":[{"guidPath":{"guids":[{"sessionID":40000000,"localID":0}]},"dashPattern":[],"cornerRadius":24,"strokeWeight":4,"strokeCap":"ROUND","strokePaints":[{"type":"SOLID","color":{"r":0.4588235318660736,"g":0.4588235318660736,"b":0.4588235318660736,"a":1},"opacity":1,"visible":true,"blendMode":"NORMAL","authoredColor":{"space":"DEFAULT","c0":0.4588235318660736,"c1":0.4588235318660736,"c2":0.4588235318660736,"c3":1}}]}],"useFineGrainedSyncing":false,"diffOnlyRemovals":[]},"autoRename":true,"frameMaskDisabled":true}},"imagePaint":{"type":"IMAGE","opacity":1,"visible":true,"blendMode":"NORMAL","transform":{"m00":1,"m01":0,"m02":0,"m10":0,"m11":1,"m12":0},"animationFrame":0,"imageScaleMode":"STRETCH","imageShouldColorManage":true,"rotation":0,"scale":0.5,"originalImageWidth":754,"originalImageHeight":724,"altText":""},"connectorLabel":{"styleIdForFill":{"guid":{"sessionID":4294967295,"localID":4294967295}},"styleIdForStrokeFill":{"guid":{"sessionID":4294967295,"localID":4294967295}},"styleIdForText":{"guid":{"sessionID":4294967295,"localID":4294967295}},"guidPath":{"guids":[{"sessionID":40000000,"localID":1}]},"fontSize":16,"paragraphIndent":0,"paragraphSpacing":0,"textAlignHorizontal":"CENTER","textAlignVertical":"TOP","textCase":"ORIGINAL","textDecoration":"NONE","lineHeight":{"value":1.5,"units":"RAW"},"fontName":{"family":"Inter","style":"Medium","postscript":""},"textData":{"characters":"","lines":[{"lineType":"PLAIN","styleId":0,"indentationLevel":0,"sourceDirectionality":"AUTO","listStartOffset":0,"isFirstLineOfList":false}]},"fontVariantCommonLigatures":true,"fontVariantContextualLigatures":true,"fontVariantDiscretionaryLigatures":false,"fontVariantHistoricalLigatures":false,"fontVariantOrdinal":false,"fontVariantSlashedZero":false,"fontVariantNumericFigure":"NORMAL","fontVariantNumericSpacing":"NORMAL","fontVariantNumericFraction":"NORMAL","fontVariantCaps":"NORMAL","fontVariantPosition":"NORMAL","letterSpacing":{"value":-1.100000023841858,"units":"PERCENT"},"fontVersion":"","leadingTrim":"NONE","hangingPunctuation":false,"hangingList":false,"textUserLayoutVersion":5,"hyperlink":{},"fontVariations":[],"textBidiVersion":1,"emojiImageSet":"NOTO","opacity":1,"dashPattern":[],"cornerRadius":0,"strokeWeight":1,"strokeAlign":"OUTSIDE","strokeCap":"NONE","strokeJoin":"MITER","fillPaints":[{"type":"SOLID","color":{"r":0,"g":0,"b":0,"a":1},"opacity":0.800000011920929,"visible":true,"blendMode":"NORMAL","authoredColor":{"space":"DEFAULT","c0":0,"c1":0,"c2":0,"c3":0.800000011920929}}],"strokePaints":[],"effects":[],"textDecorationSkipInk":true,"rectangleTopLeftCornerRadius":0,"rectangleTopRightCornerRadius":0,"rectangleBottomLeftCornerRadius":0,"rectangleBottomRightCornerRadius":0,"rectangleCornerRadiiIndependent":false,"textTracking":-0.010999999940395355,"detachOpticalSizeFromFontSize":false,"listSpacing":0},"blobs":[{"$b":"AAEYXTQ9AAAiPwIYXTQ9jC46PwIYXRs/jC46PwIYXRs/AAAiPwKji8I+AAAiPwKji8I+AAAAAAKji4o+AAAAAAKji4o+AAAiPwIYXTQ9AAAiPwA="},{"$b":"AAG66Jw+GF00vAPSRWc+GF00vOmiKz4AAMA8Ay+64D2ji249AACgPQAA+D0DAABAPS+6PD4AAEA9ddGJPgMAAEA9L7q0PgAAoD1edNU+Ay+64D2MLvY+jC4qPtJFBD8DGF1kPl10DT9GF5k+XXQNPwMvurA+XXQNP7voxj6jiwk/A0YX3T7pogU/L7ruPqOL+j4DjC4AP3XR6T7SRQU/RhfPPgMYXQo/o4u0PhhdCj+ji44+AhhdCj+ji3Y+Arvo2j2ji3Y+Arvo2j0AAKQ+Al503z4AAKQ+A1503z5ddLk+L7rWPgAAyj4DAADOPi+62j6MLr4+GF3kPgOji64+AADuPl10mT4AAO4+A6OLgj4AAO4+u+hiPi+64j4DRhdBPumi1z6jiy4+6aLFPgMYXRw+ddGzPhhdHD666J4+AhhdHD6MLn4+AxhdHD6MLkY+AAAwPrroHj4DAABEPtJF7z3pomc+ddHFPQPpooU+RhedPV10nT5GF509A7vorD5GF5096aK5PqOLrj0DGF3GPi+6wD3pos8+GF3kPQO76Ng+AAAEPnXR3T6MLh4+AumiCD/pogs+A6OLBT8YXbw9Rhf7PgAAcD0D0kXrPl500TzSRdM+L7roOwNddLs+GF00vLronD4YXTS8AA=="},{"$b":"AAG66B4+6aILPwJGF40+o4uqPgLSRcs+6aILPwIYXQM/6aILPwLpoq8+6aKLPgIvugM/AAAAAAIAAMw+AAAAAAJGF40+L7pQPgIvuhw+AAAAAAJ10RU9AAAAAALSRVM+6aKLPgKjix496aILPwK66B4+6aILPwA="},{"$b":"AAG76KY+6aILPwK76KY+6aLrPgJ10eU86aLrPgJ10eU86aILPwK76KY+6aILPwABRhfdPUYXLT8C0kVbPkYXLT8C0kVbPgAAJD4D0kVbPhhdBD4vumQ+L7roPQOMLm4+XXTJPUYXfT510b09A4wuhj676LI9RhePPrvosj0D6aKVPrvosj2ji5o+o4u2PQNddJ8+jC66PYwuoj4YXbw9AgAArD7poos7A9JFpz6MLjo6o4uePowuOrsDddGVPkYX3bsvuog+L7rouwOji2Y+AAAAvF10QT4AAAA8AxhdHD4AAMA8XXQFPnXRZT0DRhfdPXXRtT1GF909XXQNPgJGF909RhctPwA="},{"$b":"AQAAAAAGAMBABAAAAABA7CtANOwrQAAAAAAAAMBAAAAAAAIAAIVDAAAAAAQnqIZDAAAAAAAAiEM07CtAAACIQwAAwEACAACIQwAACkMEAACIQ09QDUMoqIZDAAAQQwAAhUMAABBDAgwAwEAAABBDBEzsK0AAABBDAAAAAE9QDUMAAAAAAAAKQwIAAAAABgDAQAA="},{"$b":"AQAAwEAAAAAAAgAAwEAAAABAAgAAhUMAAABAAgAAhUMAAAAAAgAAhUMAAADAAgAAwEAAAADAAgAAwEAAAAAAAAEAAIhDAADAQAIAAIdDAADAQAIAAIdDAAAKQwIAAIhDAAAKQwIAAIlDAAAKQwIAAIlDAADAQAIAAIhDAADAQAABAACFQwAAEEMCAACFQwAADkMCDADAQAAADkMCDADAQAAAEEMCDADAQAAAEkMCAACFQwAAEkMCAACFQwAAEEMAAQAAAAAAAApDAgAAAEAAAApDAgAAAEAGAMBAAgAAAAAGAMBAAgAAAMAGAMBAAgAAAMAAAApDAgAAAAAAAApDAAEMAMBAAAAQQwIMAMBAAAAOQwSGnXJAAAAOQwAAAECKNQxDAAAAQAAACkMCAAAAAAAACkMCAAAAwAAACkMEAAAAwBRrDkMjdso/AAASQwwAwEAAABJDAgwAwEAAABBDAAEAAIhDAAAKQwIAAIdDAAAKQwQAAIdDijUMQ8UahkMAAA5DAACFQwAADkMCAACFQwAAEEMCAACFQwAAEkMEijWHQwAAEkMAAIlDFGsOQwAAiUMAAApDAgAAiEMAAApDAAEAAIVDAAAAAAIAAIVDAAAAQATFGoZDAAAAQAAAh0ODnXJAAACHQwAAwEACAACIQwAAwEACAACJQwAAwEAEAACJQ8x1yj+KNYdDAAAAwAAAhUMAAADAAgAAhUMAAAAAAAEAAMBAAAAAAAIAAMBAAAAAwATWdco/AAAAwAAAAMABdso/AAAAwAYAwEACAAAAAAYAwEACAAAAQAYAwEAEAAAAQH+dckB9nXJAAAAAQAAAwEAAAABAAgAAwEAAAAAAAA=="},{"$b":"BAAAAAMAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAYEIAAAAAAAAAAAAAYEIAAJhCAgAAAAAA30IAAJhCAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAwAAAAAAAAAAAAAA"},{"$b":"AQAAAAAAAADABIlijb8AAADAAAAAwIlijb8AAADAAAAAAAQAAADAiWKNP4lijb8AAABAAAAAAAAAAEACAAAAAAAAAAACAAAAAAAAAMAAARTU4UIU1JpCBPlj40IuRJlC+WPjQtK7lkIU1OFC7CuVQgJiX8hCdG53QgR8z8ZCqU50QiBHxEKpTnRCOrfCQnRud0IEVCfBQj+OekJUJ8FC+J5/Qjq3wkJiX4FCAthX2UIAAJhCAjq3wkKeoK5CBFQnwUKEMLBCVCfBQuC4skI6t8JCxki0QgQgR8RCrNi1QnzPxkKs2LVCYl/IQsZItEICFNThQhTUmkIAAQAAAAAAAAAAAgAAAAAAAABAAgAAAEIAAABAAgAAAEIAAAAAAgAAAEIAAADAAgAAAAAAAADAAgAAAAAAAAAAAAEAAGBCAADAQQIAAFhCAADAQQIAAFhCAABQQgIAAGBCAABQQgIAAGhCAABQQgIAAGhCAADAQQIAAGBCAADAQQABAACgQgAAmEICAACgQgAAnEICAADfQgAAnEICAADfQgAAmEICAADfQgAAlEICAACgQgAAlEICAACgQgAAmEIAAQAAYEIAAFBCAgAAWEIAAFBCBAAAWEIEuIRC/EeDQgAAnEIAAKBCAACcQgIAAKBCAACYQgIAAKBCAACUQgQRs4dCAACUQgAAaELwTIBCAABoQgAAUEICAABgQgAAUEIAAQAAAEIAAAAAAgAAAEIAAABABN+ZMEIAAABAAABYQoSYPUEAAFhCAADAQQIAAGBCAADAQQIAAGhCAADAQQQAAGhC4j8aQQhwOUIAAADAAAAAQgAAAMACAAAAQgAAAAAA"},{"$b":"AQAAAAAAAMBABAAAAAA17CtANewrQAAAAAAAAMBAAAAAAAIAALxCAAAAAASeoMJCAAAAAAAAyEI17CtAAADIQgAAwEACAADIQgAAvEIEAADIQp6gwkKeoMJCAADIQgAAvEIAAMhCAgAAwEAAAMhCBDXsK0AAAMhCAAAAAJ6gwkIAAAAAAAC8QgIAAAAAAADAQAA="}]}
+  // TEMPLATE-END
+  var T = null
+  var schemaReady = null
+  function template () {
+    if (!T) T = fromJson(JSON.stringify(TEMPLATE))
+    if (!schemaReady) schemaReady = inflate(fromB64(T.schema)).then(decodeSchema)
+    return schemaReady
+  }
+  function clone (o) { return fromJson(toJson(o)) }
+
+  function hexToColor (hex) {
+    var n = parseInt(hex.slice(1), 16)
+    return { r: (n >> 16 & 255) / 255, g: (n >> 8 & 255) / 255, b: (n & 255) / 255, a: 1 }
+  }
+  function solid (hex) {
+    var c = hexToColor(hex)
+    return { type: 'SOLID', color: c, opacity: 1, visible: true, blendMode: 'NORMAL', authoredColor: { space: 'DEFAULT', c0: c.r, c1: c.g, c2: c.b, c3: 1 } }
+  }
+  // Ordering among siblings: fractional-index strings, in sequence.
+  function position (i) { return String.fromCharCode(34 + Math.floor(i / 90), 34 + i % 90) }
+  // Text is laid out by FigJam but not re-sized: estimate the height.
+  function textHeight (text, size, w) {
+    var lines = 0
+    String(text).split('\n').forEach(function (p) { lines += Math.max(1, Math.ceil(p.length * size * 0.56 / w)) })
+    return Math.ceil(lines * size * 1.5)
+  }
+  var T1 = JSON.stringify([{ sessionID: 40000000, localID: 1 }])
+  function isTextOverride (o) { return JSON.stringify(o.guidPath.guids) === T1 }
+
+  function scene () {
+    var nodes = []
+    var images = []
+    var nextId = 100
+    function add (node, x, y, w, h) {
+      var guid = { sessionID: 2, localID: nextId++ }
+      node.guid = guid
+      node.phase = 'CREATED'
+      node.parentIndex = { guid: { sessionID: 0, localID: 1 }, position: position(nodes.length) }
+      node.transform = { m00: 1, m01: 0, m02: x, m10: 0, m11: 1, m12: y }
+      node.size = { x: w, y: h }
+      nodes.push(node)
+      return guid
+    }
+    function noCorners (n) {
+      ;['cornerRadius', 'rectangleTopLeftCornerRadius', 'rectangleTopRightCornerRadius', 'rectangleBottomLeftCornerRadius', 'rectangleBottomRightCornerRadius']
+        .forEach(function (k) { if (k in n) n[k] = 0 })
+    }
+    return {
+      // A screenshot: o.png is the PNG's bytes, o.pxW/o.pxH its pixel size.
+      image: function (o) {
+        var n = clone(T.nodes.image)
+        noCorners(n)
+        n.name = o.name || 'Screen'
+        n.strokePaints = []
+        var paint = clone(T.imagePaint)
+        paint.originalImageWidth = o.pxW; paint.originalImageHeight = o.pxH
+        n.fillPaints = [paint]
+        images.push({ paint: paint, png: o.png })
+        return add(n, o.x, o.y, o.w, o.h)
+      },
+      // A box with no text: o.fill and o.stroke are #rrggbb or none.
+      rect: function (o) {
+        var n = clone(T.nodes.image)
+        noCorners(n)
+        n.name = o.name || 'Box'
+        n.fillPaints = o.fill ? [solid(o.fill)] : []
+        n.strokePaints = o.stroke ? [solid(o.stroke)] : []
+        n.strokeWeight = o.thick || 2
+        n.strokeAlign = 'INSIDE'
+        n.effects = []
+        return add(n, o.x, o.y, o.w, o.h)
+      },
+      // Text, o.w wide; FigJam shows it only when the name matches it.
+      text: function (o) {
+        var n = clone(T.nodes.text)
+        delete n.derivedTextData
+        var chars = String(o.text)
+        n.textData.characters = chars
+        n.textData.lines = chars.split('\n').map(function () { return clone(T.nodes.text.textData.lines[0]) })
+        n.name = chars.slice(0, 200)
+        n.autoRename = false
+        n.fontSize = o.size || 16
+        n.fontName = { family: 'Inter', style: o.bold ? 'Bold' : 'Medium', postscript: '' }
+        n.textAutoResize = 'HEIGHT'
+        if (o.align) n.textAlignHorizontal = o.align
+        if (o.color) n.fillPaints = [solid(o.color)]
+        return add(n, o.x, o.y, o.w, o.h || textHeight(chars, n.fontSize, o.w))
+      },
+      // A connector joined to two nodes; sides are TOP, RIGHT, BOTTOM or LEFT.
+      connector: function (o) {
+        var n = clone(T.nodes.connector)
+        n.name = 'Connector line'
+        n.connectorStart = { endpointNodeID: o.from, position: { x: 0, y: 0 }, magnet: o.fromSide || 'RIGHT', relativePosition: { x: 0, y: 0 } }
+        n.connectorEnd = { endpointNodeID: o.to, position: { x: 0, y: 0 }, magnet: o.toSide || 'LEFT', relativePosition: { x: 0, y: 0 } }
+        var line = n.nodeGenerationData.overrides[0]
+        line.strokePaints = [solid(o.color || '#1d70b8')]
+        line.dashPattern = o.dashed ? [10, 10] : []
+        if (o.label) {
+          var label = clone(T.connectorLabel)
+          label.textData.characters = String(o.label)
+          n.nodeGenerationData.overrides.push(label)
+        }
+        n.derivedImmutableFrameData.overrides.forEach(function (d) { if (isTextOverride(d)) delete d.derivedTextData })
+        return add(n, 0, 0, 1, 1)
+      },
+      // The clipboard HTML for everything added, as FigJam writes it.
+      html: function () {
+        return template().then(function (S) {
+          return Promise.all(images.map(function (im) { return sha1(im.png) })).then(function (hashes) {
+            var blobs = T.blobs.map(function (b) { return { bytes: b } })
+            images.forEach(function (im, i) {
+              var ref = { hash: hashes[i], name: 'Screen', dataBlob: blobs.length }
+              im.paint.image = ref
+              im.paint.imageThumbnail = ref
+              blobs.push({ bytes: im.png })
+            })
+            var message = clone(T.message)
+            var pasteID = Math.floor(Math.random() * 1e9)
+            message.pasteID = pasteID
+            message.pasteFileKey = ''
+            message.clipboardSelectionRegions = [{
+              parent: { sessionID: 0, localID: 1 },
+              nodes: nodes.map(function (n) { return n.guid }),
+              pasteIsPartiallyOutsideEnclosingFrame: false,
+              focusType: 'NONE'
+            }]
+            message.nodeChanges = [T.nodes.document, T.nodes.canvas].concat(nodes, [T.nodes.internalCanvas])
+            message.blobs = blobs
+            return deflate(encode(S, 'Message', message)).then(function (data) {
+              var fig = toB64(writeArchive(T.version, [fromB64(T.schema), data]))
+              var meta = toB64(new TextEncoder().encode(JSON.stringify({
+                fileKey: '', pasteID: pasteID, dataType: 'scene', editorType: 'figjam', environment: 'www.figma.com', imageHashes: {}
+              })))
+              // The markers are split so this inlined script never holds one whole
+              var open = '<!-' + '-'; var close = '-' + '->'
+              return '<meta charset="utf-8"><span data-metadata="' + open + '(figmeta)' + meta + '(/figmeta)' + close + '"></span>' +
+                '<span data-buffer="' + open + '(figma)' + fig + '(/figma)' + close + '"></span>'
+            })
+          })
+        })
+      }
+    }
+  }
+
+  // The PNG bytes of a data URI (the Mural helpers return data URIs).
+  function pngBytes (uri) { return fromB64(uri.slice(uri.indexOf(',') + 1)) }
+
+  // Written through the page's copy event: navigator.clipboard.write escapes
+  // the comment markers FigJam looks for. The copy event needs a recent
+  // click, so preparing starts when the pointer reaches the button, and a
+  // copy that takes too long to prepare asks for a second click.
+  // buildHtml() returns a promise of the clipboard HTML; cache it there, so
+  // the same promise comes back until the content changes.
+  function wireButton (btn, buildHtml, plainText) {
+    var original = btn.textContent
+    var ready = new WeakMap()
+    function prepare () {
+      var p = buildHtml()
+      p.then(function (html) { ready.set(p, html) }, function () {})
+      return p
+    }
+    function copyNow (html) {
+      var ok = false
+      function onCopy (e) {
+        e.clipboardData.setData('text/html', html)
+        e.clipboardData.setData('text/plain', plainText)
+        e.preventDefault()
+        ok = true
+      }
+      document.addEventListener('copy', onCopy)
+      try { document.execCommand('copy') } finally { document.removeEventListener('copy', onCopy) }
+      return ok
+    }
+    function say (text, reset) {
+      btn.textContent = text
+      if (reset) setTimeout(function () { btn.textContent = original }, 4000)
+    }
+    btn.addEventListener('pointerenter', prepare)
+    btn.addEventListener('focus', prepare)
+    btn.addEventListener('click', function () {
+      var p = prepare()
+      if (ready.has(p)) return copyNow(ready.get(p)) ? say('Copied — paste into FigJam', true) : say('Copy failed — click again', true)
+      say('Preparing…')
+      p.then(function (html) {
+        if (copyNow(html)) say('Copied — paste into FigJam', true)
+        else say('Ready — click again to copy')
+      }).catch(function (err) {
+        say('Copy failed — click again', true)
+        console.error('Copy to FigJam failed:', err)
+      })
+    })
+  }
+
+  var api = {
+    scene: function () { template(); return scene() },
+    pngBytes: pngBytes,
+    textHeight: textHeight,
+    wireButton: wireButton,
+    kiwi: { decodeSchema: decodeSchema, encode: encode, decode: decode, readArchive: readArchive, writeArchive: writeArchive, inflate: inflate, deflate: deflate, toJson: toJson, fromJson: fromJson, toB64: toB64, fromB64: fromB64 }
+  }
+  if (NODE) module.exports = api
+  else { root.DocExport = root.DocExport || {}; root.DocExport.figjam = api }
+})(typeof window === 'undefined' ? globalThis : window)
+
+  </script>
+  <script>
+    // One set of controls per map; a plain sitemap has one, with no prefix
+    [''].forEach(function (P) {
+      var root = document.querySelector('[data-sm-section="' + P + '"]')
+      var views = ['diagram', 'shots']
+      var radios = root.querySelectorAll('input[type="radio"]')
+      function show (view) {
+        views.forEach(function (v) { document.getElementById('sm-map-' + P + v).hidden = v !== view })
+        try { localStorage.setItem('sm-view-approved-people-sitemap' + P, view) } catch (e) {}
+      }
+      var saved = null
+      try { saved = localStorage.getItem('sm-view-approved-people-sitemap' + P) } catch (e) {}
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].addEventListener('change', function () { show(this.value) })
+        if (saved && radios[i].value === saved) { radios[i].checked = true; show(saved) }
+      }
+
+      function viewShowing () {
+        return views.filter(function (v) { return !document.getElementById('sm-map-' + P + v).hidden })[0] || views[0]
+      }
+
+      // Download as PNG: the view that is showing. Tiles are embedded at 2x,
+      // so a larger scale adds nothing.
+      var SVG_CSS = ".sm-band { font: 700 19px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; } .sm-title { font: 700 15px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; } .sm-title--inv { fill: #ffffff; } .sm-title--good { fill: #005a30; } .sm-sub { font: 400 12.5px \"GDS Transport\", arial, sans-serif; fill: #505a5f; } .sm-sub--inv { fill: #ffffff; } .sm-elabel { font: 400 12.5px \"GDS Transport\", arial, sans-serif; fill: #0b0c0c; }"
+      var btn = root.querySelector('[data-sm-download]')
+      btn.addEventListener('click', function () {
+        var view = viewShowing()
+        DocExport.downloadSvgAsPng(document.querySelector('#sm-map-' + P + view + ' svg'), {
+          filename: btn.getAttribute('data-filename') + '-' + view + '.png', maxScale: 2, css: SVG_CSS
+        })
+      })
+
+      // Copy to Mural: the view that is showing. The clipboard format and each
+      // widget's proven properties live in doc-export-client.js;
+      // this lays out the map.
+      var M = DocExport.mural
+      var MURAL_SCALE = 2 // SVG CSS px -> Mural board px; tiles are embedded at 2x
+      var MURAL_BOX = {
+        index: { bg: 'rgba(29,112,184,1)', border: '#1d70b8', thick: 2 },
+        hub: { bg: 'rgba(255,255,255,1)', border: '#1d70b8', thick: 6 },
+        page: { bg: 'rgba(255,255,255,1)', border: '#0b0c0c', thick: 2 },
+        decision: { bg: 'rgba(255,255,255,1)', border: '#f47738', thick: 4 },
+        outcome: { bg: 'rgba(204,226,216,1)', border: '#00703c', thick: 2 },
+        external: { bg: 'rgba(255,255,255,1)', border: '#505a5f', thick: 2 }
+      }
+      var muralCache = {}
+
+      function buildMuralPayload (view) {
+        if (muralCache[view]) return Promise.resolve(muralCache[view])
+        var model = JSON.parse(document.querySelector('script[data-mural-model="' + P + view + '"]').textContent)
+        var S = MURAL_SCALE
+        var now = Date.now()
+        var widgets = []
+        var ids = {}
+        var order = 100
+        function textWidget (id, x, y, w, h, lines, o) {
+          widgets.push(M.text({
+            id: id, now: now, order: order++, x: x, y: y, w: w, h: h, lines: lines,
+            size: o.size, align: o.align, bg: o.bg, border: o.border, thick: o.thick
+          }))
+        }
+
+        // One image at a time, to keep memory flat
+        return model.nodes.reduce(function (chain, n) {
+          return chain.then(function (sizes) {
+            if (!n.img) { sizes.push(null); return sizes }
+            var href = document.querySelector('#sm-map-' + P + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return Promise.all([M.decodeImage(href, 0), M.toDataUri(href)]).then(function (r) {
+              sizes.push({ uri: r[1], w: r[0].naturalWidth, h: r[0].naturalHeight })
+              return sizes
+            })
+          })
+        }, Promise.resolve([])).then(function (sizes) {
+          // Map title, then the view, above everything
+          textWidget('h-' + now, model.left * S, model.top * S - 260, 2400, 200,
+            [{ text: model.title, bold: true }, { text: model.viewLabel }], { size: 64 })
+          model.bands.forEach(function (b, i) {
+            textWidget('b' + i + '-' + now, b.x * S, b.y * S, 1600, 70, [{ text: b.title, bold: true }], { size: 40 })
+          })
+
+          model.nodes.forEach(function (n, i) {
+            var id = 'n' + i + '-' + now
+            ids[n.uid] = id
+            var x = n.x * S; var y = n.y * S; var w = n.w * S; var h = n.h * S
+            if (!model.tiles) {
+              var box = MURAL_BOX[n.type] || MURAL_BOX.page
+              var lines = [{ text: n.title, bold: true }]
+              if (n.sub) lines.push({ text: n.sub })
+              textWidget(id, x, y, w, h, lines, { size: 24, bg: box.bg, border: box.border, thick: box.thick, align: n.type === 'outcome' ? 'center' : 'left' })
+              return
+            }
+            textWidget('l' + i + '-' + now, x, n.labelY * S, w, (n.y - n.labelY) * S, [{ text: n.title, bold: true }], { size: 26 })
+            if (sizes[i]) {
+              widgets.push(M.photo({ id: id, now: now, order: order++, x: x, y: y, w: w, h: h, image: sizes[i] }))
+            } else {
+              textWidget(id, x, y, w, h, [{ text: n.note }], { size: 24, align: 'center', bg: 'rgba(243,242,241,1)', border: '#b1b4b6', thick: 2 })
+            }
+            if (n.sub) textWidget('s' + i + '-' + now, x, y + h + 8, w, 64, [{ text: n.sub }], { size: 20 })
+          })
+
+          model.arrows.forEach(function (a, i) {
+            widgets.push(M.arrow({
+              id: 'a' + i + '-' + now, now: now, order: 1000 + i,
+              points: a.points.map(function (p) { return { x: p.x * S, y: p.y * S } }),
+              fromId: ids[a.from], toId: ids[a.to], label: a.label, dashed: a.dashed,
+              color: a.dashed ? '#505a5f' : '#1d70b8'
+            }))
+          })
+
+          muralCache[view] = M.clipboardHtml(M.inArea(widgets, now))
+          return muralCache[view]
+        })
+      }
+
+      M.wireButton(root.querySelector('[data-sm-mural]'), function () { return buildMuralPayload(viewShowing()) }, 'Sitemap — paste into Mural')
+
+      // Copy to FigJam: the view that is showing, laid out as Copy to Mural
+      // does, at the map's own size. The format lives in figjam-client.js.
+      var FJ = DocExport.figjam
+      var figjamCache = {}
+      // The side of a box a route's end point sits on
+      function sideOf (n, p) {
+        var d = { LEFT: Math.abs(p.x - n.x), RIGHT: Math.abs(p.x - n.x - n.w), TOP: Math.abs(p.y - n.y), BOTTOM: Math.abs(p.y - n.y - n.h) }
+        return Object.keys(d).sort(function (a, b) { return d[a] - d[b] })[0]
+      }
+
+      function buildFigjamPayload (view) {
+        if (figjamCache[view]) return figjamCache[view]
+        var model = JSON.parse(document.querySelector('script[data-mural-model="' + P + view + '"]').textContent)
+        var scene = FJ.scene()
+        var ids = {}
+        var byUid = {}
+        figjamCache[view] = model.nodes.reduce(function (chain, n) {
+          return chain.then(function (imgs) {
+            if (!n.img) { imgs.push(null); return imgs }
+            var href = document.querySelector('#sm-map-' + P + view + ' image[data-node="' + n.uid + '"]').getAttribute('href')
+            return Promise.all([M.decodeImage(href, 0), M.toDataUri(href)]).then(function (r) {
+              imgs.push({ uri: r[1], w: r[0].naturalWidth, h: r[0].naturalHeight })
+              return imgs
+            })
+          })
+        }, Promise.resolve([])).then(function (imgs) {
+          var head = model.title + '\n' + model.viewLabel
+          scene.text({ x: model.left, y: model.top - 40 - FJ.textHeight(head, 32, 1200), w: 1200, text: head, size: 32, bold: true })
+          model.bands.forEach(function (b) { scene.text({ x: b.x, y: b.y, w: 800, text: b.title, size: 20, bold: true }) })
+          model.nodes.forEach(function (n, i) {
+            byUid[n.uid] = n
+            if (!model.tiles) {
+              var box = MURAL_BOX[n.type] || MURAL_BOX.page
+              ids[n.uid] = scene.rect({ x: n.x, y: n.y, w: n.w, h: n.h, fill: box.bg === 'rgba(29,112,184,1)' ? '#1d70b8' : box.bg === 'rgba(204,226,216,1)' ? '#cce2d8' : '#ffffff', stroke: box.border, thick: box.thick })
+              var text = n.title + (n.sub ? '\n' + n.sub : '')
+              scene.text({ x: n.x + 10, y: n.y + 8, w: n.w - 20, text: text, size: 12, bold: true, color: n.type === 'index' ? '#ffffff' : '#0b0c0c', align: n.type === 'outcome' ? 'CENTER' : 'LEFT' })
+              return
+            }
+            scene.text({ x: n.x, y: n.labelY, w: n.w, text: n.title, size: 13, bold: true })
+            ids[n.uid] = imgs[i]
+              ? scene.image({ x: n.x, y: n.y, w: n.w, h: n.h, pxW: imgs[i].w, pxH: imgs[i].h, png: FJ.pngBytes(imgs[i].uri) })
+              : scene.rect({ x: n.x, y: n.y, w: n.w, h: n.h, fill: '#f3f2f1', stroke: '#b1b4b6', thick: 2 })
+            if (!imgs[i] && n.note) scene.text({ x: n.x + 10, y: n.y + n.h / 2 - 12, w: n.w - 20, text: n.note, size: 12, align: 'CENTER' })
+            if (n.sub) scene.text({ x: n.x, y: n.y + n.h + 4, w: n.w, text: n.sub, size: 10 })
+          })
+          model.arrows.forEach(function (a) {
+            var pts = a.points
+            scene.connector({
+              from: ids[a.from], to: ids[a.to], label: a.label, dashed: a.dashed, color: a.dashed ? '#505a5f' : '#1d70b8',
+              // points run from the end back to the start
+              fromSide: sideOf(byUid[a.from], pts[pts.length - 1]), toSide: sideOf(byUid[a.to], pts[0])
+            })
+          })
+          return scene.html()
+        })
+        figjamCache[view].catch(function () { delete figjamCache[view] })
+        return figjamCache[view]
+      }
+
+      FJ.wireButton(root.querySelector('[data-sm-figjam]'), function () { return buildFigjamPayload(viewShowing()) }, 'Sitemap — paste into FigJam')
+    })
+  </script>
+</body>
+</html>

@@ -23,7 +23,7 @@
 | Edge and error cases | <strong class="status status--warn">Needs a decision</strong> | 155 scenarios: 126 work, 29 gaps. None high, 7 medium | [Prototype gaps](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#gaps) |
 | Data states | <strong class="status status--warn">Needs a decision</strong> | Every status, holder and producer type checked. 6 have no example record | [Data states](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#j-data-states) |
 | Wording | <strong class="status status--warn">Needs a decision</strong> | Bulk assign uses different words from the list: Q23 | [Content](/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc#j-content) |
-| Pictures for the session | <strong class="status status--good">Met</strong> | Every page, captured 13 November 2026 | [Sitemap](/docs/certificates-of-compliance/audits/allocation-sitemap-csoc) · [User flows](/docs/certificates-of-compliance/flows/allocation-user-flows-csoc) |
+| Pictures for the session | <strong class="status status--good">Met</strong> | Every page, captured 13 November 2026 | [Sitemap](/docs/certificates-of-compliance/flows/allocation-sitemap-csoc) · [User flows](/docs/certificates-of-compliance/flows/allocation-user-flows-csoc) |
 | Accessibility | <strong class="status status--neutral">Not tested</strong> | Last tested 2 November 2026, before the list changed | Archived check |
 | Research with regulators | <strong class="status status--bad">Missing</strong> | Not tested with users yet: Q14 | — |
 | Live data, sign-in, volumes, success measure | <strong class="status status--bad">Missing</strong> | The prototype cannot show these: Q16 to Q19 | — |

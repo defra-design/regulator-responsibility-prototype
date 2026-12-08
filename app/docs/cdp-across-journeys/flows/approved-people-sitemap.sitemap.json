@@ -1,0 +1,576 @@
+{
+  "title": "[Heading]",
+  "description": "[One-line summary]",
+  "topic": "cdp-across-journeys",
+  "slug": "approved-people-sitemap",
+  "date": "2026-12-08",
+  "intro": "{pageCount} [Body]",
+  "links": [
+    {
+      "text": "User flows, screen by screen",
+      "href": "/docs/cdp-across-journeys/flows/cdp-user-flows-new-approved-people-applications"
+    }
+  ],
+  "mapLabel": "[Accessible name of the map]",
+  "views": [
+    {
+      "id": "diagram",
+      "label": "Boxes"
+    },
+    {
+      "id": "shots",
+      "label": "Prototype screenshots",
+      "labelSuffix": ", shown as screenshots"
+    }
+  ],
+  "defaultView": "diagram",
+  "legend": {
+    "hub": "Where a task starts",
+    "page": "Page or state",
+    "decision": "Question or check"
+  },
+  "captures": [
+    "cdp-user-flows-new-approved-people-applications.flow.json",
+    "approved-people-sitemap-extra.flow.json"
+  ],
+  "hub": {
+    "id": "home",
+    "title": "pEPR: Regulators' Service",
+    "url": "/v4/regulator-index",
+    "shot": "Home|v4 home|home"
+  },
+  "bands": [
+    {
+      "id": "page-1",
+      "title": "Page 1: new approved person applications",
+      "nodes": [
+        {
+          "id": "p1-list",
+          "type": "hub",
+          "col": 0,
+          "row": 0,
+          "title": "Unassigned",
+          "url": "/v4/approved-persons/index?tab=unassigned",
+          "shot": "Page 1: new approved person applications|Assign applications to the team|a-list"
+        },
+        {
+          "id": "p1-counts",
+          "type": "page",
+          "col": 1,
+          "row": 0,
+          "title": "Set how many each person gets",
+          "url": "/v4/approved-persons/distribute-settings",
+          "shot": "Page 1: new approved person applications|Assign applications to the team|a-counts"
+        },
+        {
+          "id": "p1-review",
+          "type": "decision",
+          "col": 2,
+          "row": 0,
+          "title": "Check the split",
+          "url": "/v4/approved-persons/distribute-review",
+          "shot": "Page 1: new approved person applications|Assign applications to the team|a-review"
+        },
+        {
+          "id": "p1-split-done",
+          "type": "page",
+          "col": 3,
+          "row": 0,
+          "title": "Back on Unassigned, with a banner",
+          "url": "/v4/approved-persons/index?tab=unassigned",
+          "shot": "Page 1: new approved person applications|Assign applications to the team|a-done"
+        },
+        {
+          "id": "p1-mine",
+          "type": "page",
+          "col": 1,
+          "row": 1,
+          "title": "Assigned to me",
+          "url": "/v4/approved-persons/index?tab=mine",
+          "shot": "Page 1: new approved person applications|New approved person on Companies House that couldn't be verified: take it and accept it|k-mine"
+        },
+        {
+          "id": "p1-org",
+          "type": "page",
+          "col": 2,
+          "row": 1,
+          "title": "Organisation page: details entered by hand",
+          "shot": "Page 1: new approved person applications|New approved person on Companies House that couldn't be verified: take it and accept it|k-org"
+        },
+        {
+          "id": "p1-accept",
+          "type": "decision",
+          "col": 3,
+          "row": 1,
+          "title": "Confirm the decision",
+          "url": "/v4/approved-persons/accept-application?id=app-9506",
+          "shot": "Page 1: new approved person applications|New approved person on Companies House that couldn't be verified: take it and accept it|k-accept"
+        },
+        {
+          "id": "p1-accepted",
+          "type": "page",
+          "col": 4,
+          "row": 1,
+          "title": "Accepted, with a banner",
+          "shot": "Page 1: new approved person applications|New approved person on Companies House that couldn't be verified: take it and accept it|k-done"
+        },
+        {
+          "id": "p1-reject",
+          "type": "decision",
+          "col": 3,
+          "row": 2,
+          "title": "Choose a reason",
+          "url": "/v4/approved-persons/reject-application?id=app-9502",
+          "shot": "Page 1: new approved person applications|New approved person, not on Companies House: take it and reject it with a reason|c-reject"
+        },
+        {
+          "id": "p1-rejected",
+          "type": "page",
+          "col": 4,
+          "row": 2,
+          "title": "Rejected, with a banner",
+          "shot": "Page 1: new approved person applications|New approved person, not on Companies House: take it and reject it with a reason|c-done"
+        },
+        {
+          "id": "p1-completed",
+          "type": "page",
+          "col": 1,
+          "row": 3,
+          "title": "Completed, sorted by status",
+          "url": "/v4/approved-persons/index?tab=completed&sort=status%5Bdesc%5D",
+          "shot": "Page 1: new approved person applications|New approved person verified on Companies House: auto accepted|e-list"
+        },
+        {
+          "id": "p1-auto",
+          "type": "page",
+          "col": 2,
+          "row": 3,
+          "title": "Auto accepted, verified on Companies House",
+          "shot": "Page 1: new approved person applications|New approved person verified on Companies House: auto accepted|e-org"
+        }
+      ],
+      "edges": [
+        {
+          "from": "p1-list",
+          "to": "p1-counts",
+          "label": "Assign"
+        },
+        {
+          "from": "p1-counts",
+          "to": "p1-review",
+          "label": "Continue"
+        },
+        {
+          "from": "p1-review",
+          "to": "p1-split-done",
+          "label": "Confirm"
+        },
+        {
+          "from": "p1-list",
+          "to": "p1-mine",
+          "label": "Assign to me"
+        },
+        {
+          "from": "p1-mine",
+          "to": "p1-org",
+          "label": "Organisation name"
+        },
+        {
+          "from": "p1-org",
+          "to": "p1-accept",
+          "label": "Accept"
+        },
+        {
+          "from": "p1-accept",
+          "to": "p1-accepted",
+          "label": "Continue"
+        },
+        {
+          "from": "p1-org",
+          "to": "p1-reject",
+          "label": "Reject"
+        },
+        {
+          "from": "p1-reject",
+          "to": "p1-rejected",
+          "label": "Reject application"
+        },
+        {
+          "from": "p1-list",
+          "to": "p1-completed",
+          "label": "Completed"
+        },
+        {
+          "from": "p1-completed",
+          "to": "p1-auto",
+          "label": "Organisation name"
+        }
+      ]
+    },
+    {
+      "id": "page-2",
+      "title": "Page 2: current service – applications for approved and delegated people",
+      "nodes": [
+        {
+          "id": "p2-list",
+          "type": "hub",
+          "col": 0,
+          "row": 0,
+          "title": "Applications, filtered by organisation name",
+          "url": "/v4/current-service/applications",
+          "shot": "Page 2: current service – applications for approved and delegated people|Accept a change of approved person, then their delegated person|p2a-list"
+        },
+        {
+          "id": "p2-details",
+          "type": "page",
+          "col": 1,
+          "row": 0,
+          "title": "Enrolment requests",
+          "shot": "Page 2: current service – applications for approved and delegated people|Reject an approved person with a reason|p2b-details"
+        },
+        {
+          "id": "p2-ap-accepted",
+          "type": "page",
+          "col": 2,
+          "row": 0,
+          "title": "Approved person accepted. Delegated person can now be decided.",
+          "shot": "Page 2: current service – applications for approved and delegated people|Accept a change of approved person, then their delegated person|p2a-accepted"
+        },
+        {
+          "id": "p2-dp-accepted",
+          "type": "page",
+          "col": 3,
+          "row": 0,
+          "title": "Delegated person accepted",
+          "shot": "Page 2: current service – applications for approved and delegated people|Accept a change of approved person, then their delegated person|p2a-done"
+        },
+        {
+          "id": "p2-reason",
+          "type": "decision",
+          "col": 2,
+          "row": 1,
+          "title": "Why are you rejecting them?",
+          "shot": "Page 2: current service – applications for approved and delegated people|Reject an approved person with a reason|p2b-reason"
+        },
+        {
+          "id": "p2-rejected",
+          "type": "page",
+          "col": 3,
+          "row": 1,
+          "title": "Back on the list, with a banner",
+          "url": "/v4/current-service/applications",
+          "shot": "Page 2: current service – applications for approved and delegated people|Reject an approved person with a reason|p2b-done"
+        },
+        {
+          "id": "p2-transfer",
+          "type": "decision",
+          "col": 2,
+          "row": 2,
+          "title": "Choose the regulator and give a reason",
+          "url": "/v4/current-service/transfer-application",
+          "shot": "Page 2: current service – applications for approved and delegated people|Transfer an organisation to another regulator|p2d-transfer"
+        },
+        {
+          "id": "p2-transferred",
+          "type": "page",
+          "col": 3,
+          "row": 2,
+          "title": "Back on the list, with a banner",
+          "url": "/v4/current-service/applications",
+          "shot": "Page 2: current service – applications for approved and delegated people|Transfer an organisation to another regulator|p2d-done"
+        }
+      ],
+      "edges": [
+        {
+          "from": "p2-list",
+          "to": "p2-details",
+          "label": "View"
+        },
+        {
+          "from": "p2-details",
+          "to": "p2-ap-accepted",
+          "label": "Accept"
+        },
+        {
+          "from": "p2-ap-accepted",
+          "to": "p2-dp-accepted",
+          "label": "Accept"
+        },
+        {
+          "from": "p2-details",
+          "to": "p2-reason",
+          "label": "Reject"
+        },
+        {
+          "from": "p2-reason",
+          "to": "p2-rejected",
+          "label": "Continue"
+        },
+        {
+          "from": "p2-details",
+          "to": "p2-transfer",
+          "label": "Transfer link"
+        },
+        {
+          "from": "p2-transfer",
+          "to": "p2-transferred",
+          "label": "Continue"
+        }
+      ]
+    },
+    {
+      "id": "page-3",
+      "title": "Page 3: current service – organisations and their approved person",
+      "nodes": [
+        {
+          "id": "p3-search",
+          "type": "hub",
+          "col": 0,
+          "row": 0,
+          "title": "Search",
+          "url": "/v4/current-service/search",
+          "shot": "Page 3: current service – organisations and their approved person|Search: find an organisation|p3f-search"
+        },
+        {
+          "id": "p3-results",
+          "type": "page",
+          "col": 1,
+          "row": 0,
+          "title": "Results",
+          "url": "/v4/current-service/search-results",
+          "shot": "Page 3: current service – organisations and their approved person|Search: find an organisation|p3f-results"
+        },
+        {
+          "id": "p3-org",
+          "type": "page",
+          "col": 2,
+          "row": 0,
+          "title": "Organisation details",
+          "url": "/v4/current-service/organisation?organisationId=900110",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate an existing member|p3b-org"
+        },
+        {
+          "id": "p3-confirm",
+          "type": "decision",
+          "col": 3,
+          "row": 0,
+          "title": "Confirm the removal",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate an existing member|p3b-confirm"
+        },
+        {
+          "id": "p3-decision",
+          "type": "decision",
+          "col": 4,
+          "row": 0,
+          "title": "Has the organisation nominated someone?",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate an existing member|p3b-decision"
+        },
+        {
+          "id": "p3-member",
+          "type": "page",
+          "col": 5,
+          "row": 0,
+          "title": "Choose who was nominated",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate an existing member|p3b-list"
+        },
+        {
+          "id": "p3-member-check",
+          "type": "decision",
+          "col": 6,
+          "row": 0,
+          "title": "Check the removal and nomination",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate an existing member|p3b-check"
+        },
+        {
+          "id": "p3-member-done",
+          "type": "page",
+          "col": 7,
+          "row": 0,
+          "title": "Confirmation",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate an existing member|p3b-done"
+        },
+        {
+          "id": "p3-none",
+          "type": "page",
+          "col": 1,
+          "row": 1,
+          "title": "No results found",
+          "url": "/v4/current-service/search-results",
+          "shot": "Page 3: current service – organisations and their approved person|Search: errors and no results|p3a-none"
+        },
+        {
+          "id": "p3-new",
+          "type": "page",
+          "col": 5,
+          "row": 1,
+          "title": "Choose someone new",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate someone new|p3c-list"
+        },
+        {
+          "id": "p3-name",
+          "type": "page",
+          "col": 6,
+          "row": 1,
+          "title": "Their name",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate someone new|p3c-name"
+        },
+        {
+          "id": "p3-email",
+          "type": "page",
+          "col": 7,
+          "row": 1,
+          "title": "Their email address",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate someone new|p3c-email"
+        },
+        {
+          "id": "p3-new-check",
+          "type": "decision",
+          "col": 8,
+          "row": 1,
+          "title": "Check the details",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate someone new|p3c-check"
+        },
+        {
+          "id": "p3-new-done",
+          "type": "page",
+          "col": 9,
+          "row": 1,
+          "title": "Confirmation",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person and nominate someone new|p3c-done"
+        },
+        {
+          "id": "p3-removal-check",
+          "type": "decision",
+          "col": 5,
+          "row": 2,
+          "title": "Check the removal",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person with no nomination|p3d-check"
+        },
+        {
+          "id": "p3-removal-done",
+          "type": "page",
+          "col": 6,
+          "row": 2,
+          "title": "Confirmation",
+          "shot": "Page 3: current service – organisations and their approved person|Remove an approved person with no nomination|p3d-done"
+        },
+        {
+          "id": "p3-nominate",
+          "type": "page",
+          "col": 3,
+          "row": 3,
+          "title": "Choose who was nominated",
+          "shot": "Page 3: current service – organisations and their approved person|Nominate an approved person where there is none|p3e-list"
+        },
+        {
+          "id": "p3-nominate-check",
+          "type": "decision",
+          "col": 4,
+          "row": 3,
+          "title": "Check the nomination",
+          "shot": "Page 3: current service – organisations and their approved person|Nominate an approved person where there is none|p3e-check"
+        },
+        {
+          "id": "p3-nominate-done",
+          "type": "page",
+          "col": 5,
+          "row": 3,
+          "title": "Confirmation",
+          "shot": "Page 3: current service – organisations and their approved person|Nominate an approved person where there is none|p3e-done"
+        }
+      ],
+      "edges": [
+        {
+          "from": "p3-search",
+          "to": "p3-results",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-results",
+          "to": "p3-org",
+          "label": "Organisation name"
+        },
+        {
+          "from": "p3-org",
+          "to": "p3-confirm",
+          "label": "Remove"
+        },
+        {
+          "from": "p3-confirm",
+          "to": "p3-decision",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-decision",
+          "to": "p3-member",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-member",
+          "to": "p3-member-check",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-member-check",
+          "to": "p3-member-done",
+          "label": "Confirm"
+        },
+        {
+          "from": "p3-search",
+          "to": "p3-none",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-decision",
+          "to": "p3-new",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-new",
+          "to": "p3-name",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-name",
+          "to": "p3-email",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-email",
+          "to": "p3-new-check",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-new-check",
+          "to": "p3-new-done",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-decision",
+          "to": "p3-removal-check",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-removal-check",
+          "to": "p3-removal-done",
+          "label": "Confirm"
+        },
+        {
+          "from": "p3-org",
+          "to": "p3-nominate",
+          "label": "Nominate new approved person"
+        },
+        {
+          "from": "p3-nominate",
+          "to": "p3-nominate-check",
+          "label": "Continue"
+        },
+        {
+          "from": "p3-nominate-check",
+          "to": "p3-nominate-done",
+          "label": "Confirm"
+        }
+      ]
+    }
+  ]
+}

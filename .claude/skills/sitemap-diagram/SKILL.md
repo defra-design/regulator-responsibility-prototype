@@ -28,8 +28,8 @@ skills: it uses that skill's screen capture, settings and page header. Below,
 `<skill>/../userflow-diagram`.
 
 <!-- repo-only -->
-Reference build: `/docs/certificates-of-compliance/audits/allocation-sitemap-csoc`. Its model,
-`app/docs/certificates-of-compliance/audits/allocation-sitemap-csoc.sitemap.json`, is the worked
+Reference build: `/docs/certificates-of-compliance/flows/allocation-sitemap-csoc`. Its model,
+`app/docs/certificates-of-compliance/flows/allocation-sitemap-csoc.sitemap.json`, is the worked
 example. Copy its shape.
 <!-- /repo-only -->
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
  * Regenerate the CoC MVP (main/) screen sitemap screenshots used by:
- *   /docs/certificates-of-compliance/audits/mvp-screen-sitemap
+ *   /docs/certificates-of-compliance/flows/mvp-screen-sitemap
  *
  * The MVP is the single-reviewer core review journey in
  * app/views/v3/certificates-of-compliance/main/ (no allocation). This captures
