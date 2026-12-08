@@ -14,7 +14,7 @@
 {% extends "layouts/" + version + ".njk" %}
 
 {% block pageTitle %}
-  {% if errors %}Error: {% endif %}Bulk assign {{ noun or "submission" }}s – pEPR case management – GOV.UK
+  {% if errors %}Error: {% endif %}Assign {{ noun or "submission" }}s – pEPR case management – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -63,7 +63,7 @@
 
           <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table" id="distribute-people">
-              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Set {{ _n }}s per team member</caption>
+              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Assign {{ _n }}s</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th class="govuk-table__header" scope="col">People</th>
