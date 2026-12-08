@@ -91,10 +91,12 @@ function assignedToColumn (opts) {
 
 // A tab's words (label, summaryText, captionText, emptyText, buttonObject)
 // from the shared tabs words file, with {noun} and {Noun} filled. Read on
-// each call, so an edit shows on the next page load.
+// each call, so an edit shows on the next page load. No group: a tab both
+// personas share (Completed).
 function tabWords (group, id, noun) {
-  var words = pageContent.pageContent('v4/includes/allocation/tabs-list')[group][id]
-  if (!words) throw new Error('v4/includes/allocation/tabs-list.content.md: no words for ' + group + '.' + id)
+  var file = pageContent.pageContent('v4/includes/allocation/tabs-list')
+  var words = (group ? file[group] : file)[id]
+  if (!words) throw new Error('v4/includes/allocation/tabs-list.content.md: no words for ' + (group ? group + '.' : '') + id)
   var gaps = { noun: noun, Noun: noun.charAt(0).toUpperCase() + noun.slice(1) }
   var out = {}
   Object.keys(words).forEach(function (k) { out[k] = pageContent.fill(words[k], gaps) })
@@ -108,7 +110,7 @@ function ownWorkTabs (noun) {
   var n = noun || 'submission'
   return [
     Object.assign({ id: 'to-action', dataKey: 'mineTab', sortColumn: 'date', sortDir: 'ascending' }, tabWords('ownWorkTabs', 'to-action', n)),
-    Object.assign({ id: 'completed', dataKey: 'mineCompletedTab', sortColumn: 'date', sortDir: 'descending' }, tabWords('ownWorkTabs', 'completed', n))
+    Object.assign({ id: 'completed', dataKey: 'mineCompletedTab', sortColumn: 'date', sortDir: 'descending' }, tabWords(null, 'completed', n))
   ]
 }
 
@@ -128,7 +130,7 @@ function adminTabs (noun) {
     // Decided work, tagged with its status, with whoever decided it. Held by
     // no one once decided, so Assign and Assign to me take a case to cancel
     // it (user, 2 Dec 2026).
-    Object.assign({ id: 'completed', kind: 'completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', noUnassign: true, downloadable: true }, tabWords('adminTabs', 'completed', n))
+    Object.assign({ id: 'completed', kind: 'completed', dataKey: 'completedTab', sortColumn: 'date', sortDir: 'descending', noUnassign: true, downloadable: true }, tabWords(null, 'completed', n))
   ]
 }
 

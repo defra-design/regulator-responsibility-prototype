@@ -1,6 +1,6 @@
 ---
 title: One home for each word in the v4 words files
-status: building
+status: done
 started: 2026-12-08
 area: v4 words files (app/views/v4/**/*.content.md): CSoC pages and the shared allocation includes
 ---
@@ -158,7 +158,7 @@ No wording is added, changed or removed: words move between files, character for
 
 **Changes from the plan (8 Dec 2026):**
 - `list-table-cells.content.md` keeps its own "No data" and "Unassigned", and `v4/includes/allocation/list-messages.content.md` keeps its own "There is a problem". These are shared tables and messages that every v4 list uses, not only CSoC, so the same rule applies as for `activity.content.md`. `allocation-workflows.js` also reads the table's "No data".
-- **Still to do: the Completed tab.** One `completed` group read by both personas' tabs needs a change to `tabWords()` in `app/lib/v4/allocation-workflows.js`. Another session is editing that same line (moving JS reads to `pageContent()` for edit mode). It waits until that session commits.
+- The Completed tab was done after the first commit, once the other session had committed its change to `tabWords()`. `tabs-list.content.md` now has one top-level `completed` group, and `tabWords(null, 'completed', noun)` reads it for both personas.
 - Fixed during the build: the cancel page's "{notMet}" was filled on the wrong reason's hint.
 
 **Results:**
@@ -176,6 +176,7 @@ No wording is added, changed or removed: words move between files, character for
     - search error and search results
 - Browser tab titles: the cancelled page still shows "Cancelled submission – {orgName} – GOV.UK"; details still shows "{orgName} – Certificate of compliance – GOV.UK".
 - `/content`: the cancelled page lists `certificate-details.content.md` and `includes/common.content.md`; details and accept list the shared file.
-- Duplicate scan: 81 → 46. What is left: the producer certificate, the same words in different elements, the shared allocation files above, the Completed tab, and words added since by other work ("[Placeholder text]", "Select a {noun} to assign").
+- Duplicate scan: 81 → 46. What is left: the producer certificate, the same words in different elements, the shared allocation files above, and words added since by other work ("[Placeholder text]", "Select a {noun} to assign").
+- Completed tab (second commit): `npm test` 25 suites and 419 tests pass. The tab words built by `adminTabs()` and `ownWorkTabs()` for "submission", "application" and "approved person" are the same from the last commit and from the working tree (JSON diff, no differences). The Completed tab loads for both personas on CSoC, registration, packaging data and approved people, with its caption ("Completed submissions" or "Completed applications").
 - Snapshot compare: 1,062 pages, 2 changed. Both are basic user `/cancelled-submission?orgId=100105` pages (cancellation 0 and 1), and both are the same once whitespace is ignored. One page is no longer reached: `/v4/certificates-of-compliance/cancelled-submission`. That was the deleted template, which the kit served with no data. The crawler starts from every template, and nothing links to it.
-- Commit:
+- Commits: `1ba69f1d` (cancelled state and shared file), then the Completed tab.
