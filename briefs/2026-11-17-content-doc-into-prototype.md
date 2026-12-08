@@ -103,6 +103,17 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | `/content/<page path>` | Empty state | This page uses no shared words. | Claude, written (user asked, 7 Dec 2026) |
 | `/content/<page path>` | Page with no words file yet | This page does not have a words file yet. | content-designer, 7 Dec 2026; user chose it |
 
+**Round 2 wording (plan items 7 and 8, waiting for agreement).** The edit controls need wording; none exists yet, so each is a placeholder until the user gives it.
+
+| Page | Element | Wording | Source |
+|---|---|---|---|
+| Any v4 page, on your own computer | Switch to turn editing on and off | [Button label] | Placeholder |
+| Editing panel | Heading | [Heading] | Placeholder |
+| Editing panel | Which file and how many pages the words are on | [Body] | Placeholder |
+| Editing panel | Save and cancel | [Button label] | Placeholder |
+| Editing panel | Error: the words could not be saved | [Error message] | Placeholder |
+| Every v4 CSoC page | Wording still in code (item 8) | Moved verbatim into words files; no wording added, changed or removed | Each piece's current file |
+
 **Wording to remove**
 
 | Page | Wording (exact) |
@@ -124,6 +135,40 @@ Option F, trial on v4 CSoC (7 Dec 2026). The option E plan that was here was bui
   6. **Shared v4 status labels:** one words file for the CSoC status tag labels, keyed by the status value the logic already uses. Built 8 Dec 2026 (user asked): the submission status tags (Pending, Accepted, Cancelled, Not submitted, Submitted) go to `v4/certificates-of-compliance/includes/status-tags.content.md`, in the CSoC folder because registration's statuses are a different vocabulary. The status value stays as it is in the data and the route, which sort and branch on it; only the tag looks up its words. Four templates read it: the list and search cells, the Cancelled tab table (its own `cancelledTag` word moves here), and the details pages' submission history and previous years tables.
   7. **`/content` view, new:** one route and one template. `/content/<page path>` renders the page, records which words files it used, and shows them in the two groups with the wording in section 4.
   8. **Checks:** a test that every key a template or route asks for exists in its words file; `scripts/check-copy.js` reads `.content.md` files, and wording that moves between a template or JS file and a words file counts as moved, not added or removed.
+  9. **Readable titles** on every words file in `/content`: "Producer type sub-navigation" done 8 Dec 2026 (user gave it, commit 7f631403). Three files have no title yet: `status-tags`, `tabs-list`, `panel-above-tabs`. [Heading] for each until the user gives one.
+
+  **Round 2, 8 Dec 2026. Waiting for the user to agree.** The user found `/content` hard to use: hard to find the file for a given piece of text, and some wording missing (8 Dec 2026). Chosen (user, 8 Dec 2026): edit the words on the page itself, and move every remaining piece of v4 CSoC wording out of code.
+
+  7. **Edit the words on the page itself (v4, own computer only):**
+     - A switch on every v4 page turns edit mode on for your session.
+     - In edit mode, `pageContent` tags each value with invisible markers (zero-width characters), which survive escaping, `fill` and macros. A small script finds them and outlines each piece of wording, and removes markers from attributes (aria-label, title, value), so forms still post plain values.
+     - Click a piece and a panel shows its words as written, `{gaps}` included, with the file and the pages it is used on. Save writes only that value's line(s) in the `.content.md` file, keeping comments. The file is re-read to confirm it parses and holds the new value; otherwise it is put back and an error shows. Then the page reloads.
+     - Safety: the save route answers only when the request comes from localhost and the Origin header matches, and never when `NODE_ENV` is production (Heroku). It writes only to an existing `.content.md` under `app/views`, and only to a key that is already there.
+     - Off by default: with edit mode off, pages are byte for byte the same as now.
+     - Shortcut, as with `/content`: one edit-mode flag for the whole app during a request. Fine locally.
+  8. **Move the rest of the v4 CSoC wording out of code** (each piece verbatim):
+     - **CSoC list:** caption ("2026 relevant year"), search label, heading and workload wording from `allocation-workflows.js` (CSoC only; the other lists keep theirs).
+     - **Library words for v4:** status row tags, pagination ("Previous", "Next" and the aria labels). These come from `app/lib/defra-internal-frontend.js` `t()`, shared with v3. For a `/v4` page, `t()` reads a v4 words file. v3 keeps the JS words unchanged. This also ends the two homes for the status words.
+     - **Cancel reasons and material names on v4 CSoC pages:** these come from `app/lib` files v3 uses. v4 gets its own words keyed by the existing code (`aluminium`, the reason key), looked up in the template or route. The data and v3 stay the same.
+     - **Met, Not met, Compliant, Not compliant and No data:** one shared CSoC words file; the page words files that repeat them point to it.
+     - Then re-run the on-screen check: no wording on a v4 CSoC page is missing from its `/content` page, other than data.
+  - **Scenarios to walk for 7:**
+    - edit a page-only word
+    - edit a shared word (the panel says it is used on more pages)
+    - a `{gap}` value (the panel shows `{orgName}`, not the name)
+    - a multi-line value
+    - words inside an aria-label or button
+    - a tab label built in JS
+    - a value that would break the YAML (quotes, colon)
+    - two saves in a row
+    - edit mode off (pages unchanged)
+    - the Heroku build (no switch, save refused)
+  - **How we check 7 and 8:**
+    - snapshot with edit mode off: 0 pages changed for item 7; 0 for item 8
+    - render every v4 page in edit mode: no errors
+    - save round trip test
+    - test that save is refused from a non-local origin
+
 - **Must not change:** what any page shows (wording, layout, data); v3, including `app/lib/coc-report.js` and other `app/lib` files v3 uses, whose wording stays where it is; routes' logic, `app/lib/data/`, `app/lib/state/`; v4 chrome (`layouts/v4.njk`, header, footer), which is shared by every v4 page and is left for later.
 - **How we check it:**
   - `npm test` passes, with the new missing-key test
@@ -155,7 +200,7 @@ Option F, v4 CSoC trial, 7 Dec 2026:
   - Not moved (still in JS): the other workflows' own wording (list headings, search wording, workload wording, their column headings), the CSoC list heading and caption, search wording, workload wording, `mineUnassignLabel`, column tag labels (Met, Not met, Compliant, Not compliant) and empty text (No data), and the registration lanes navigation.
   - Shortcut: `/content` keeps one list of files for the whole app while a request runs, so two `/content` requests at once could mix their files. Fine locally; noted in `app/lib/content-view.js`.
 - Plan item 6, 8 Dec 2026:
-  - `npm test`: 24 suites, 365 tests pass, including a new test that every submission status the data can produce has its words. Deleting `Submitted` fails it.
+  - `npm test`: 24 suites, 365 tests pass, including a new test that each of the five submission statuses (a fixed list, from the three functions that set them) has its words. Deleting `Submitted` fails it.
   - Snapshot compare (`before-status-tags` → `after-status-tags`): 1,062 pages, 0 changed.
   - Marker check: with "ZZ " before every label, all five labels showed with the marker across the snapshot, and the flagged Cancelled tab (`?a21-cancelled-tab=on`, not reached by the snapshot) showed it on all 10 rows. The only bare status tags left are the status row at the top of the details, accept, cancel and cancelled submission pages, which the `defra-internal-frontend` package draws with words from `app/lib/defra-internal-frontend.js`. That file is shared with v3, so it stays.
   - `/content`: the CSoC lists and details page list `status-tags.content.md` under Shared content.
