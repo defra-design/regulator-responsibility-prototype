@@ -74,7 +74,7 @@ area: v4 manage organisation (/v4/manage-organisation/), approved people, produc
   - The journey starts on `confirm-remove` (organisation 900185, person app-9505) or on `manage-organisation/nominate` (nobody holds the role). An existing member skips name and email and goes straight to `check-answers` (`app/routes/v4/cdp-migration.js`, `select-new-ap` POST).
   - Nomination answers live in session (`a21org-*` keys). Decisions use `person.decision` (by, date, time, reason) as in `VERSION.md`.
   - Companies House check results for new applications: `app/data/v4-companies-house-checks.json`.
-  - No producer-side pages or nomination email exist in the prototype today. v4 has an email preview macro: `app/views/v4/certificates-of-compliance/includes/email-preview.njk`.
+  - No producer-side pages or nomination email exist in the prototype today. v4 has an email preview macro: `app/views/v4/certificates-of-compliance/macros/cancel-email-preview/macro.njk`.
 - **Decisions already made:**
   - This brief replaces the 3 Dec 2026 rule that a change of approved person is always reviewed by a person and the V1 change process stays as it is (`briefs/2026-12-03-approved-people-companies-house-verification.md`). A change nominated with a recorded check is auto-accepted (user, 7 Dec 2026: "Yes, it replaces it").
   - How it shows (user, 7 Dec 2026, verbatim): "Auto accepted, but name caseworker as they sent the nomination".

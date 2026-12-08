@@ -1,9 +1,7 @@
 {# ============================================================
-   Allocation list page — shared body for every v3 workflow and persona.
-
-   Certificates of compliance, registration, packaging data and approved
-   persons all render this. What changes between them is the workflow config
-   and the rows the route loaded — not the page.
+   The v4 CSoC list page body, for both personas
+   (admin-user/certificates.njk and basic-user/certificates.njk). Only v4 CSoC
+   uses it: the other v4 lists have their own, in v4/includes/.
 
    Two shapes, chosen by `mineOnly`:
      admin user   search, sub-nav, allocation panel, status tabs with
@@ -14,7 +12,7 @@
 
    Expects (set by the calling page before including):
      wf                     workflow config
-     journeyBase            persona root, e.g. "/v3/caseworking/manage-registration/allocation/admin-user"
+     journeyBase            persona root, e.g. "/v4/certificates-of-compliance/admin-user"
      dataSourceId           unique scope for the search input
      mineOnly               render the basic user shape
      showDistributeButton   render the bulk Assign button on the panel

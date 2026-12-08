@@ -1,11 +1,7 @@
 {# ============================================================
-   Allocation-aware submissions tabs — shared across every v3 workflow.
-
-   ONE table component for certificates of compliance, registration,
-   packaging data and approved persons. The component knows nothing about any
-   of them: it iterates the `listTabs` and per-tab `columns` the route built
-   through app/lib/allocation-list-view.js. The markup therefore cannot drift
-   between workflows, and a new workflow is a config entry, not a new template.
+   The v4 CSoC list's status tabs and tables (included by list-content.njk).
+   Only v4 CSoC uses it. It iterates the `listTabs` and per-tab `columns` the
+   route built through app/lib/v4/allocation-list-view.js.
 
    The defra-internal-frontend package's tabs, sorting and pagination
    (brief 2026-11-23, step 3). Each tab is a link to its own page, so only

@@ -1,12 +1,11 @@
-{# Email preview wrapper macro
+{# Email preview frame, the emailPreview macro (macro.njk).
    Usage:
    {% call emailPreview({ to: "email@example.com", subject: "Subject line" }) %}
      <p class="govuk-body">Email body content here</p>
    {% endcall %}
 #}
 
-{% macro emailPreview(params) %}
-{% set _words = pageContent("v4/certificates-of-compliance/includes/cancel-email-preview") %}
+{% set _words = pageContent("v4/certificates-of-compliance/macros/cancel-email-preview/template") %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -54,4 +53,3 @@
 
   </div>
 </div>
-{% endmacro %}

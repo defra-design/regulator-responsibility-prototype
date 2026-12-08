@@ -1,5 +1,5 @@
 ---
-# Words in the email preview frame (cancel-email-preview.njk): the department name and
+# Words in the email preview frame (macros/cancel-email-preview/template.njk): the department name and
 # the From, To and Subject lines shown above an email's body.
 section: Email from, to and subject
 department: Department for Environment, Food & Rural Affairs
