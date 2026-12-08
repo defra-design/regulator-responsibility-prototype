@@ -3,6 +3,7 @@
    type. Used by Bulk assign (distribute-settings) and Assign to others
    (assign-to-basic-user). Nothing goes to the server: the input has no name,
    so it never posts, and Enter filters rather than submitting the form.
+   Search or Enter with nothing typed shows an inline error, cleared by typing.
 
    Hidden until its script runs, so without JavaScript the full A-Z list
    shows. A hidden person's count still posts, and a checked radio stays
@@ -20,7 +21,11 @@
     {% set _peopleSearchButton %}{% include "v4/includes/search-button.njk" %}{% endset %}
     {{ govukInput({
       inputWrapper: { classes: "moj-search__input-wrapper" },
-      formGroup: { afterInput: { html: _peopleSearchButton }, classes: "govuk-!-margin-bottom-0" },
+      formGroup: {
+        beforeInput: { html: '<p class="govuk-error-message" id="people-search-input-error" data-people-search-error hidden><span class="govuk-visually-hidden">Error:</span> [Error message]</p>' },
+        afterInput: { html: _peopleSearchButton },
+        classes: "govuk-!-margin-bottom-0"
+      },
       id: "people-search-input",
       type: "search",
       classes: "moj-search__input",
@@ -45,6 +50,11 @@
     if (!root) return
     var input = root.querySelector('#people-search-input')
     var empty = root.querySelector('[data-people-search-empty]')
+    var error = root.querySelector('[data-people-search-error]')
+    var group = root.querySelector('.govuk-form-group')
+    // GOV.UK puts the message between the label and the input; beforeInput
+    // renders it inside the search's flex row, so lift it out above the row.
+    input.parentNode.parentNode.insertBefore(error, input.parentNode)
     var items = Array.prototype.slice.call(document.querySelectorAll(root.getAttribute('data-people-search')))
     if (!items.length) return
     // The govukInput macro writes name=""; with no name the input never posts.
@@ -65,10 +75,23 @@
       })
       empty.hidden = shown > 0
     }
-    input.addEventListener('input', filter)
+    // Search with nothing typed: the GOV.UK inline error, until they type.
+    function showError (on) {
+      error.hidden = !on
+      group.classList.toggle('govuk-form-group--error', on)
+      input.classList.toggle('govuk-input--error', on)
+      if (on) input.setAttribute('aria-describedby', error.id)
+      else input.removeAttribute('aria-describedby')
+    }
+    function search () {
+      showError(!norm(input.value))
+      if (!error.hidden) input.focus()
+      filter()
+    }
+    input.addEventListener('input', function () { showError(false); filter() })
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); filter() }
+      if (e.key === 'Enter') { e.preventDefault(); search() }
     })
-    root.querySelector('[data-people-search-button]').addEventListener('click', filter)
+    root.querySelector('[data-people-search-button]').addEventListener('click', search)
   })
 </script>
