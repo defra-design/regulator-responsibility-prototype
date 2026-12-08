@@ -1,6 +1,6 @@
 ---
 title: All v4 words in words files
-status: agreed
+status: building
 started: 2026-12-08
 area: v4, all of app/views/v4 except explorations/ and current-service/, and the v4 routes and lib (app/routes/v4/, app/lib/v4/)
 ---
@@ -10,7 +10,7 @@ area: v4, all of app/views/v4 except explorations/ and current-service/, and the
 
 # All v4 words in words files
 
-Starts only after the CSoC proof of concept is complete (user, 8 Dec 2026): `briefs/2026-11-17-content-doc-into-prototype.md` (building) and `briefs/2026-12-08-one-home-per-word.md` (done). Agreed by the user, 8 Dec 2026.
+Starts only after the CSoC proof of concept is complete (user, 8 Dec 2026): `briefs/2026-11-17-content-doc-into-prototype.md` and `briefs/2026-12-08-one-home-per-word.md`, both done. Agreed by the user, 8 Dec 2026. Build started 8 Dec 2026.
 
 ## 1. Context and goal
 
@@ -194,3 +194,7 @@ No wording is added, changed or removed. Every word moves from a template or JS 
 ## 6. Verification
 
 Filled in during the Verify step.
+
+- **Before snapshot (8 Dec 2026):** `before-all-v4-words`, 1,061 pages. `/v4/submission-history/historical-submissions` was already a 500 when opened with no query (`template not found: v4/undefined/includes/organisation-summary.njk`), before any change.
+- **States the crawl does not reach** (POST errors and banners, flags on, both personas, plurals): each area commit compares them against a true before, the commit before it served from a git worktree on a second port, as the CSoC proof of concept did.
+- **Commit 1, the test:** `tests/lib/v4-words-only.test.js`. Files off `NOT_YET_MOVED` must have no words. Each entry on the list must still have words, so an entry left behind fails. Fixtures pin what is and is not words. At the start, 32 entries are on the list. The CSoC files the proof of concept moved come out clean, except the email preview's GOV.UK logo text, the producer certificate's operator name and address, and the `"submission"` fallbacks in two allocation includes. Those stay on the list to be decided with their area.

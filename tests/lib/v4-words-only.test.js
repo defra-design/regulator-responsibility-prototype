@@ -1,0 +1,258 @@
+// Every word v4 shows lives in a words file (`<template>.content.md`), so a
+// content designer always knows where to go. This fails when a v4 template has
+// words written straight into it, or v4 JS has a string of two or more words.
+// Brief: briefs/2026-12-08-all-v4-words-in-words-files.md (option B).
+const fs = require('fs')
+const path = require('path')
+const nunjucks = require('nunjucks')
+
+const ROOT = path.join(__dirname, '..', '..')
+const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])
+const rel = f => path.relative(ROOT, f)
+
+// Old and redundant, left out (user, 8 Dec 2026).
+const OUT_OF_SCOPE = /^app\/(views\/v4\/(explorations|current-service)\/|routes\/v4\/(explorations\/|current-service\.js$))/
+// Prototype-only words stay where they are (user, 8 Dec 2026, question 2).
+const PROTOTYPE_ONLY = {
+  'app/views/v4/includes/changelog-modal.njk': 'the changelog modal: prototype-only words'
+}
+// Words the test accepts anywhere, each with its reason.
+const ALLOWED = {
+  '"s"': 'the plural ending that fills {n_s} (scenario S2)'
+}
+
+// Still to move. Each area's commit takes its entries off; done when empty.
+// A folder entry covers every file under it.
+const NOT_YET_MOVED = [
+  'app/views/v4/registration/',
+  'app/views/v4/packaging-data/',
+  'app/views/v4/approved-persons/',
+  'app/views/v4/manage-organisation/',
+  'app/views/v4/manage-account/',
+  'app/views/v4/submission-history/',
+  'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk',
+  'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk',
+  'app/views/v4/certificates-of-compliance/producer-certificate.njk',
+  'app/views/v4/includes/allocation/assign-count.njk',
+  'app/views/v4/includes/allocation/assign-error-text.njk',
+  'app/views/v4/includes/allocation/assign-to-basic-user.njk',
+  'app/views/v4/includes/allocation/distribute-review.njk',
+  'app/views/v4/includes/allocation/distribute-settings.njk',
+  'app/views/v4/includes/allocation/list-messages.njk',
+  'app/views/v4/includes/allocation/people-search.njk',
+  'app/views/v4/includes/allocation/table-cells.njk',
+  'app/views/v4/includes/area-filter.njk',
+  'app/views/v4/includes/before-content.njk',
+  'app/views/v4/includes/footer.njk',
+  'app/views/v4/includes/search-button.njk',
+  'app/views/v4/regulator-index.njk',
+  'app/views/layouts/v4.njk',
+  'app/routes/v4/cdp-migration.js',
+  'app/routes/v4/certificates-of-compliance.js',
+  'app/routes/v4/index.js',
+  'app/lib/v4/allocation-layer.js',
+  'app/lib/v4/allocation-workflows.js',
+  'app/lib/v4/packaging-submissions.js',
+  'app/lib/v4/regulator-nation.js',
+  'app/lib/v4/search-term.js',
+  'app/lib/v4/submission-history.js'
+]
+
+// ---- What counts as words -------------------------------------------------
+
+const MARK = '\u0001'
+// Keys whose value is never words: classes, links, names, ids, form values, settings.
+const NOT_WORDS_KEYS = new Set(['classes', 'href', 'name', 'id', 'idPrefix', 'value', 'type', 'attributes', 'for', 'src', 'action', 'method', 'autocomplete', 'inputmode', 'pattern', 'role', 'format', 'size', 'key', 'module', 'icon', 'colour', 'color', 'sort', 'width', 'tag', 'element', 'behaviour', 'preventDoubleClick', 'spellcheck', 'rows', 'variant', 'url', 'path', 'include', 'macro', 'slot', 'state', 'status', 'view', 'tab', 'lane', 'mode', 'field', 'filter', 'workflow', 'returnUrl', 'backLink', 'actionUrl', 'formAction', 'cells', 'defaultDirection', 'idParam', 'checked'])
+const notWordsKey = k => NOT_WORDS_KEYS.has(k) || /(Classes|Href|Url|Id|Name|Key|Value|Attributes)$/.test(k)
+const WORDS_KEY = /text|html|label|hint|caption|legend|title|heading|message|summary|placeholder|prefix|suffix/i
+// A path or format handed to a function or filter: pageContent("v4/…"), date("D MMMM YYYY").
+const NOT_WORDS_ARGS = new Set(['pageContent', 'date', 'replace', 'split', 'startsWith', 'endsWith', 'indexOf', 'includes'])
+// Ids the templates pass about: tab, filter and sort names, flag values.
+const ID_TOKENS = new Set(['mine', 'unassigned', 'unallocated', 'team', 'completed', 'own', 'met', 'none', 'all', 'true', 'false', 'ascending', 'descending', 'button', 'zzz'])
+// Attributes a person reads or hears (value only on an input button).
+const SPOKEN_ATTRS = /\b(aria-label|alt|title|placeholder|value)\s*=\s*("([^"]*)"|'([^']*)')/gi
+
+const hasLetters = s => /[A-Za-z]/.test(s.replace(/<[^>]*>?|^[^<]*>/g, ' ').replace(/&[a-z]+;|&#\d+;/gi, ''))
+// No spaces and a path, link, class, field name or id: never words on its own.
+// A plain lower-case word ("submission") is words: it ends up in a sentence.
+const isToken = s => { const t = s.trim(); return !/\s/.test(t) && !/^[A-Z]/.test(t) && (/[^a-z]/.test(t) || ID_TOKENS.has(t)) }
+
+// Text between tags, and spoken attribute values.
+function visibleText (src) {
+  const out = []
+  const s = src
+    .replace(/\{#[\s\S]*?#\}/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}/g, MARK)
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]*>/g, tag => {
+      const button = /^<input\b[^>]*\btype\s*=\s*["'](submit|button|reset)["']/i.test(tag)
+      for (const m of tag.matchAll(SPOKEN_ATTRS)) {
+        if (m[1].toLowerCase() === 'value' && !button) continue
+        const v = (m[3] !== undefined ? m[3] : m[4]).split(MARK).join(' ')
+        if (hasLetters(v)) out.push(m[1] + '="' + v.trim() + '"')
+      }
+      return ' '
+    })
+  for (const line of s.split('\n')) {
+    const t = line.split(MARK).join(' ').replace(/\s+/g, ' ').trim()
+    if (hasLetters(t)) out.push(t)
+  }
+  return out
+}
+
+// String values in {{ }} and {% %}: macro params, {% set %}, output, joins.
+// Not: values compared with ==, keys looked up (words["a-b"]), include paths.
+const SKIP_PARENTS = new Set(['Compare', 'CompareOperand', 'LookupVal', 'In', 'Include', 'Import', 'FromImport', 'Extends', 'Is'])
+function literals (ast) {
+  const out = []
+  ;(function visit (node, parent, field, key) {
+    if (!node || typeof node !== 'object') return
+    if (node.typename === 'Literal') {
+      const v = node.value
+      if (typeof v !== 'string' || !hasLetters(v)) return
+      if (parent && SKIP_PARENTS.has(parent.typename)) return
+      if (parent && parent.typename === 'Pair' && field === 'key') return
+      if (key && notWordsKey(key)) return
+      if (parent && /^(FunCall|Filter)$/.test(parent.typename) && field === 'args' && NOT_WORDS_ARGS.has(parent.name && parent.name.value)) return
+      if (isToken(v) && !(key && WORDS_KEY.test(key))) return
+      out.push((key ? key + ': ' : '') + JSON.stringify(v))
+      return
+    }
+    if (node.typename === 'Pair') {
+      visit(node.key, node, 'key')
+      visit(node.value, node, 'value', typeof node.key.value === 'string' ? node.key.value : key)
+      return
+    }
+    // a NodeList's children belong to its parent's field
+    const list = node.typename === 'NodeList'
+    for (const f of node.fields || []) {
+      const c = node[f]
+      if (Array.isArray(c)) c.forEach(x => visit(x, list ? parent : node, list ? field : f, key))
+      else if (c && typeof c === 'object') visit(c, node, f, key)
+    }
+  })(ast, null, null, null)
+  return out
+}
+
+const templateWords = src => visibleText(src).concat(literals(nunjucks.parser.parse(src)))
+
+// JS: every string of two or more words outside comments. A string compared
+// with == or used as a case is a data value (a status), not words on a page.
+const twoWords = s => /[A-Za-z]/.test(s) && /\S[^\S\n]+\S/.test(s.trim())
+function jsWords (src) {
+  const out = []
+  let i = 0
+  let prev = '' // the code just before the string
+  while (i < src.length) {
+    const c = src[i]
+    if (c === '/' && src[i + 1] === '/') { while (i < src.length && src[i] !== '\n') i++; continue }
+    if (c === '/' && src[i + 1] === '*') { i = src.indexOf('*/', i + 2); i = i < 0 ? src.length : i + 2; continue }
+    if (c === '/' && /([=(,:;!&|?{}[]|return)$/.test(prev.trimEnd() || '(')) { // a regex literal
+      let inClass = false
+      for (i++; i < src.length && (src[i] !== '/' || inClass); i++) {
+        if (src[i] === '\\') i++
+        else if (src[i] === '[') inClass = true
+        else if (src[i] === ']') inClass = false
+      }
+      for (i++; /[a-z]/.test(src[i] || ''); i++);
+      prev = 'x'
+      continue
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      const start = i
+      let s = ''
+      for (i++; i < src.length && src[i] !== c; i++) {
+        if (src[i] === '\\') { s += src[++i]; continue }
+        if (c === '`' && src[i] === '$' && src[i + 1] === '{') {
+          let depth = 1
+          for (i += 2; i < src.length && depth; i++) depth += src[i] === '{' ? 1 : src[i] === '}' ? -1 : 0
+          i--
+          s += ' ' + MARK + ' '
+          continue
+        }
+        s += src[i]
+      }
+      i++
+      const before = prev.trimEnd()
+      const after = src.slice(i, i + 6).trimStart()
+      const compared = /(===|!==|==|!=|\bcase)$/.test(before) || /^(===|!==|==|!=)/.test(after)
+      const isKey = /^:/.test(after) && /[{,]$/.test(before)
+      if (!compared && !isKey && !/require\($/.test(before) && twoWords(s.split(MARK).join(' ').replace(/<[^>]*>/g, ' '))) {
+        out.push('line ' + src.slice(0, start).split('\n').length + ': ' + JSON.stringify(s))
+      }
+      prev = 'x'
+      continue
+    }
+    prev = (prev + c).slice(-12)
+    i++
+  }
+  return out
+}
+
+const wordsIn = file => {
+  const src = fs.readFileSync(file, 'utf8')
+  const hits = file.endsWith('.njk') ? templateWords(src) : jsWords(src)
+  return hits.filter(h => !ALLOWED[h])
+}
+
+// ---- The checks -----------------------------------------------------------
+
+const inScope = [
+  ...walk(path.join(ROOT, 'app/views/v4')).filter(f => f.endsWith('.njk')),
+  path.join(ROOT, 'app/views/layouts/v4.njk'),
+  ...walk(path.join(ROOT, 'app/routes/v4')).filter(f => f.endsWith('.js')),
+  ...walk(path.join(ROOT, 'app/lib/v4')).filter(f => f.endsWith('.js'))
+].filter(f => !OUT_OF_SCOPE.test(rel(f)) && !PROTOTYPE_ONLY[rel(f)])
+
+const notYetMoved = f => NOT_YET_MOVED.some(entry => rel(f) === entry || (entry.endsWith('/') && rel(f).startsWith(entry)))
+
+describe('v4 words live in words files', () => {
+  test.each(inScope.filter(f => !notYetMoved(f)).map(rel))('%s has no words of its own', file => {
+    expect(wordsIn(path.join(ROOT, file))).toEqual([])
+  })
+
+  // An entry left on the list after its words moved would hide new words.
+  test.each(NOT_YET_MOVED)('%s still has words to move (take it off NOT_YET_MOVED when not)', entry => {
+    const files = inScope.filter(f => rel(f) === entry || (entry.endsWith('/') && rel(f).startsWith(entry)))
+    expect(files.length).toBeGreaterThan(0)
+    expect(files.some(f => wordsIn(f).length > 0)).toBe(true)
+  })
+})
+
+describe('what counts as words', () => {
+  test.each([
+    ['<p>Save your changes</p>', ['Save your changes']],
+    ['<a aria-label="Close the panel" href="/x"></a>', ['aria-label="Close the panel"']],
+    ['<input type="submit" value="Continue">', ['value="Continue"']],
+    ['{% set backLinkText = "Back to home" %}', ['"Back to home"']],
+    ['{{ govukButton({ text: "Save" }) }}', ['text: "Save"']],
+    ['{{ x | default("No data") }}', ['"No data"']],
+    ['{% set noun = "submission" %}', ['"submission"']],
+    ['{{ "Error: " if err }}{{ title }}', ['"Error: "']]
+  ])('flags %s', (src, hits) => expect(templateWords(src)).toEqual(hits))
+
+  test.each([
+    '{% set words = pageContent("v4/registration/index") %}{{ words.heading }}',
+    '{{ govukButton({ text: words.save, classes: "govuk-button--secondary", href: "/v4/a?b=c" }) }}',
+    '{% if status == "Not submitted" %}{% endif %}{{ words.status["Not submitted"] }}',
+    '{% include "v4/includes/footer.njk" %}{% set tab = "mine" %}{{ x | date("D MMMM YYYY") }}',
+    '<input type="hidden" name="org-id" value="Acme">{# A comment #}<!-- a comment -->',
+    '{{ wrcTable({ cells: "date", defaultDirection: "desc" }) }}'
+  ])('does not flag %s', src => expect(templateWords(src)).toEqual([]))
+
+  test('JS: flags strings of two or more words, not data values or code', () => {
+    const src = [
+      "var a = 'Enter how many ' + noun + 's to assign'",
+      'var b = `Regulation 43`',
+      "if (s === 'Not submitted') {}",
+      "switch (s) { case 'Not met': break }",
+      "var c = { 'Not met': 1 }",
+      "var d = require('../a b')",
+      '// a comment with words',
+      "var e = /a b/.test(x) ? 'one' : 'two'"
+    ].join('\n')
+    expect(jsWords(src)).toEqual(['line 1: "Enter how many "', 'line 1: "s to assign"', 'line 2: "Regulation 43"'])
+  })
+})
