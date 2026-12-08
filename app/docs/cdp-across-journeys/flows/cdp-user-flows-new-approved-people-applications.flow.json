@@ -1,6 +1,6 @@
 {
   "title": "CDP user flows: new approved people applications",
-  "description": "The first CDP release splits approved people into three pages: new approved person applications in the new service, and the current service's two pages for changes of approved person, delegated people, removing and nominating.",
+  "description": "The first CDP release has three pages for approved people. Page 1 covers new applications in the new service. Pages 2 and 3 cover the current service.",
   "topic": "cdp-across-journeys",
   "slug": "cdp-user-flows-new-approved-people-applications",
   "date": "2026-12-08",
@@ -79,7 +79,7 @@
     {
       "group": "Page 1: new approved person applications",
       "name": "New approved person verified on Companies House: auto accepted",
-      "description": "Verified via the front end. The system accepts it, so it goes straight to Completed with no one assigned.",
+      "description": "Verified on Companies House. The system accepts it, so it goes straight to Completed with no one assigned.",
       "steps": [
         {
           "id": "e-list",
@@ -282,8 +282,8 @@
       ]
     },
     {
-      "group": "Page 2: current service, applications for approved and delegated people",
-      "name": "Accept an approved person, then their delegated person",
+      "group": "Page 2: current service – applications for approved and delegated people",
+      "name": "Accept a change of approved person, then their delegated person",
       "description": "The delegated person can only be decided once the approved person is accepted.",
       "steps": [
         {
@@ -321,7 +321,7 @@
         },
         {
           "id": "p2a-accepted",
-          "label": "Approved person accepted; delegated person can now be decided",
+          "label": "Approved person accepted. Delegated person can now be decided.",
           "next": [
             {
               "click": "main button[value=\"accept\"] >> nth=-1",
@@ -338,7 +338,7 @@
       ]
     },
     {
-      "group": "Page 2: current service, applications for approved and delegated people",
+      "group": "Page 2: current service – applications for approved and delegated people",
       "name": "Reject an approved person with a reason",
       "description": "The reason is free text, up to 200 characters. Rejecting an approved person returns to the list.",
       "steps": [
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "group": "Page 2: current service, applications for approved and delegated people",
+      "group": "Page 2: current service – applications for approved and delegated people",
       "name": "Reject a delegated person with a reason",
       "description": "Rejecting a delegated person returns to the enrolment requests page.",
       "steps": [
@@ -476,9 +476,9 @@
       ]
     },
     {
-      "group": "Page 2: current service, applications for approved and delegated people",
+      "group": "Page 2: current service – applications for approved and delegated people",
       "name": "Transfer an organisation to another regulator",
-      "description": "Not offered for a compliance scheme. The organisation then leaves pages 2 and 3.",
+      "description": "Not offered for a compliance scheme. The organisation then no longer appears on pages 2 or 3.",
       "steps": [
         {
           "id": "p2d-list",
@@ -544,7 +544,7 @@
       ]
     },
     {
-      "group": "Page 3: current service, organisations and their approved person",
+      "group": "Page 3: current service – organisations and their approved person",
       "name": "Search: errors and no results",
       "steps": [
         {
@@ -584,7 +584,7 @@
       ]
     },
     {
-      "group": "Page 3: current service, organisations and their approved person",
+      "group": "Page 3: current service – organisations and their approved person",
       "name": "Search: find an organisation",
       "description": "Search by name or organisation ID.",
       "steps": [
@@ -626,7 +626,7 @@
       ]
     },
     {
-      "group": "Page 3: current service, organisations and their approved person",
+      "group": "Page 3: current service – organisations and their approved person",
       "name": "Remove an approved person and nominate an existing member",
       "steps": [
         {
@@ -698,7 +698,7 @@
       ]
     },
     {
-      "group": "Page 3: current service, organisations and their approved person",
+      "group": "Page 3: current service – organisations and their approved person",
       "name": "Remove an approved person and nominate someone new",
       "steps": [
         {
@@ -812,7 +812,7 @@
       ]
     },
     {
-      "group": "Page 3: current service, organisations and their approved person",
+      "group": "Page 3: current service – organisations and their approved person",
       "name": "Remove an approved person with no nomination",
       "description": "Delegated people become basic users.",
       "steps": [
@@ -870,7 +870,7 @@
       ]
     },
     {
-      "group": "Page 3: current service, organisations and their approved person",
+      "group": "Page 3: current service – organisations and their approved person",
       "name": "Nominate an approved person where there is none",
       "steps": [
         {
