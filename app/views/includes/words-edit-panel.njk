@@ -1,13 +1,16 @@
 {#
   The panel for editing a piece of wording on the page (app/lib/words-edit.js,
-  public/javascripts/words-edit.js). Shown only in edit mode, on this
-  computer. The script fills in the file, the pages, the key and the words.
+  public/javascripts/words-edit.js). Shown only in edit mode, locally. The
+  script fills in the file, the other pages, the key and the words.
 #}
 <div class="app-words-edit-panel" id="app-words-edit-panel" role="dialog" aria-labelledby="app-words-edit-heading" hidden>
   <h2 class="govuk-heading-m" id="app-words-edit-heading" tabindex="-1">Edit these words</h2>
-  <p class="govuk-body">These words come from the file below and appear on the pages listed. Changing them changes every one of those pages. The page fills in any gaps in curly brackets, such as {orgName}, with data.</p>
+  <h3 class="govuk-heading-s">Words file</h3>
   <p class="govuk-body"><code data-words-file></code></p>
-  <ul class="govuk-list govuk-list--bullet govuk-!-font-size-16" data-words-pages></ul>
+  <div data-words-others>
+    <h3 class="govuk-heading-s">Other pages that will change</h3>
+    <ul class="govuk-list govuk-list--bullet govuk-!-font-size-16" data-words-pages></ul>
+  </div>
   <form data-words-form novalidate>
     <div class="govuk-form-group" data-words-group>
       <label class="govuk-label govuk-label--s" for="app-words-edit-words" data-words-key></label>

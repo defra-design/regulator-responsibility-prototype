@@ -100,7 +100,10 @@
     panel.querySelector('[data-words-key]').textContent = current.keys.join('.')
     var list = panel.querySelector('[data-words-pages]')
     list.innerHTML = ''
-    current.usedOn.forEach(function (page) {
+    // Other pages only: this page is the one being edited
+    var others = current.usedOn.filter(function (page) { return page !== window.location.pathname })
+    panel.querySelector('[data-words-others]').hidden = !others.length
+    others.forEach(function (page) {
       var li = document.createElement('li')
       li.textContent = page
       list.appendChild(li)

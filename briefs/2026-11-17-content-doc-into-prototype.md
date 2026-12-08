@@ -107,9 +107,12 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 
 | Page | Element | Wording | Source |
 |---|---|---|---|
-| Any v4 page, on your own computer | Switch to turn editing on and off | Edit words on this page | content designer (content-designer agent, user asked 8 Dec 2026: "use the content designer to populate the feature placeholders") |
+| Any v4 page, on your own computer | Switch to turn editing on and off | Edit content markdown | User, in chat 8 Dec 2026 ("Edit words on this page - Edit content markdown"). Replaces the content designer's "Edit words on this page" |
+| Any v4 CSoC page | Footer link to the words view | Content markfown | User, in chat 8 Dec 2026 ("Words on this page - Content markfown"), verbatim. Replaces "Words on this page" in the footer only; the `/content` page's H1 and title keep "Words on this page" |
 | Editing panel | Heading | Edit these words | content designer (content-designer agent, user asked 8 Dec 2026: "use the content designer to populate the feature placeholders") |
-| Editing panel | Which file and how many pages the words are on | These words come from the file below and appear on the pages listed. Changing them changes every one of those pages. The page fills in any gaps in curly brackets, such as {orgName}, with data. | content designer (content-designer agent, user asked 8 Dec 2026: "use the content designer to populate the feature placeholders") |
+| Editing panel | Removed: which file and how many pages the words are on | These words come from the file below and appear on the pages listed. Changing them changes every one of those pages. The page fills in any gaps in curly brackets, such as {orgName}, with data. | User asked to remove it, 8 Dec 2026 |
+| Editing panel | Title above the words file's path | Words file | content designer (content-designer agent, user asked 8 Dec 2026 for "a url of the include with a title") |
+| Editing panel | Title above the list of other pages using the words (this page left out; hidden when there are none) | Other pages that will change | content designer (content-designer agent), from the user's "a title saying other pages that will change", 8 Dec 2026 |
 | Editing panel | Save | Save and reload page | content designer (content-designer agent, user asked 8 Dec 2026: "use the content designer to populate the feature placeholders") |
 | Editing panel | Cancel | Cancel | content designer (content-designer agent, user asked 8 Dec 2026: "use the content designer to populate the feature placeholders") |
 | Editing panel | Error: the words could not be saved | These words were not saved. The file could not be written, or the key no longer exists. Try again, or edit the file instead. | content designer (content-designer agent, user asked 8 Dec 2026: "use the content designer to populate the feature placeholders") |

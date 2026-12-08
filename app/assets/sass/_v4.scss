@@ -2513,8 +2513,16 @@ body:has(.v4-sticky-actions) {
     border-left: 5px solid govuk-functional-colour(text);
     background-color: govuk-colour("white");
 
-    &[hidden] {
+    &[hidden],
+    // GOV.UK's error message sets display, which would beat the hidden attribute
+    [hidden] {
       display: none;
+    }
+
+    // Long file paths and page paths wrap anywhere, not off the side
+    code,
+    li {
+      overflow-wrap: anywhere;
     }
   }
 }

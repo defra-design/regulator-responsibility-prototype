@@ -158,7 +158,7 @@ function finish (html, reach) {
 function middleware (req, res, next) {
   if (!allowed() || req.method !== 'GET' || !req.path.startsWith('/v4/')) return next()
   const on = Boolean(req.session && req.session.data && req.session.data[SESSION_KEY] === 'on')
-  // The switch, in the v4 footer beside "Words on this page"
+  // The switch, in the v4 footer beside the link to the words view
   res.locals.wordsEdit = { on, returnTo: req.originalUrl }
   // Not on /content, which shows the words files, not the page
   if (!on || req.originalUrl.startsWith('/content/')) return next()
