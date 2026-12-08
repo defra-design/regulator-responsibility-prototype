@@ -28,9 +28,5 @@ cancelledTabFlag:
     heading: Assigned to me
     buttonObject: submissions assigned to you
     empty: You have no submissions assigned to you.
-  assignedToOthers:
-    heading: Assigned to others
-    buttonObject: submissions assigned to others
-    empty: No submissions assigned to others.
 # ── END feature flag: Re-introduce the cancelled tab for CSoC ──
 ---

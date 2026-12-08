@@ -1801,6 +1801,7 @@ function registerM3AllocationRoutes (router) {
     var adminWords = pageContent.load('v4/certificates-of-compliance/admin-user/certificates')
     var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
     if (cancelledTabOn) {
+      var teamTabWords = WF.tabs.find(function (t) { return t.id === 'team' })
       var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
       data.completedTab = { data: accepted, count: accepted.length }
       // The Assigned tab's two tables, each with its own rows, buttons and sort.
@@ -1809,7 +1810,8 @@ function registerM3AllocationRoutes (router) {
         count: data.mineTab.count + data.teamTab.count,
         sections: [
           { id: 'team-mine', heading: adminWords.cancelledTabFlag.assignedToMe.heading, columnsFrom: 'mine', buttonObject: adminWords.cancelledTabFlag.assignedToMe.buttonObject, emptyText: adminWords.cancelledTabFlag.assignedToMe.empty, data: data.mineTab.data },
-          { id: 'team-others', heading: adminWords.cancelledTabFlag.assignedToOthers.heading, buttonObject: adminWords.cancelledTabFlag.assignedToOthers.buttonObject, emptyText: adminWords.cancelledTabFlag.assignedToOthers.empty, data: data.teamTab.data }
+          // The normal design's Assigned to others tab words (tabs-list.content.md)
+          { id: 'team-others', heading: teamTabWords.label, buttonObject: teamTabWords.buttonObject, emptyText: teamTabWords.emptyText, data: data.teamTab.data }
         ]
       }
       // Same rows and columns as main's Cancelled tab: one per cancellation.
