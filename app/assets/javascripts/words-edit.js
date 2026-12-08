@@ -145,7 +145,7 @@
     fetch('/words-edit/save', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ name: current.name, keys: JSON.stringify(current.keys), words: textarea.value })
+      body: new URLSearchParams({ 'words-edit-name': current.name, 'words-edit-keys': JSON.stringify(current.keys), 'words-edit-words': textarea.value })
     }).then(function (res) {
       if (res.ok) return window.location.reload()
       return res.json().then(function (body) { console.warn('Words not saved:', body.error) }).catch(function () {}).then(function () { showError(true) })

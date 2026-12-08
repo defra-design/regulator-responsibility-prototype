@@ -13,7 +13,7 @@
  * exactly as before apart from that one value.
  *
  * Never on Heroku: the routes are not registered there, and saving also needs
- * a request from this computer, from a page this prototype served.
+ * a request that says it comes from a page this prototype served on localhost.
  */
 const fs = require('fs')
 const path = require('path')
@@ -110,9 +110,13 @@ function save (name, keys, value) {
   fs.renameSync(tmp, file)
 }
 
-// Only from this computer, and only from a page served on this computer (not
-// another website). The port can differ: npm run dev serves pages on 3000
-// through a proxy that changes the Host to the app's own port.
+// Only from a page served on localhost (not another website). The port can
+// differ: npm run dev serves pages on 3000 through a proxy that changes the
+// Host to the app's own port.
+// shortcut: the proxy on 3000 listens on the whole network and sends no
+// forwarded headers, so someone on the same network who writes the request by
+// hand (with a localhost Origin) can save; a browser cannot. Upgrade if the
+// prototype is run on an untrusted network: bind the proxy to localhost.
 const LOCALHOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/
 function isLocal (req) {
   const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
@@ -147,7 +151,8 @@ function finish (html, reach) {
   }
   // So words holding "</script>" cannot end the script early
   const data = JSON.stringify(words).replace(/</g, '\\u003c')
-  return html.replace('</body>', '<script type="application/json" id="app-words-edit-data">' + data + '</script></body>')
+  // A function, so "$&" in someone's words is not read as a pattern
+  return html.replace('</body>', () => '<script type="application/json" id="app-words-edit-data">' + data + '</script></body>')
 }
 
 function middleware (req, res, next) {
@@ -172,15 +177,21 @@ function middleware (req, res, next) {
 
 function routes (router) {
   if (!allowed()) return
+  // The kit keeps every posted field in session data, so each one is named
+  // for this tool and taken out again.
+  const FIELDS = ['words-edit-return-to', 'words-edit-name', 'words-edit-keys', 'words-edit-words']
+  const forget = req => FIELDS.forEach(f => delete req.session.data[f])
   router.post('/words-edit/switch', function (req, res) {
     req.session.data[SESSION_KEY] = req.session.data[SESSION_KEY] === 'on' ? 'off' : 'on'
-    const back = req.body.returnTo
+    const back = req.body['words-edit-return-to']
+    forget(req)
     res.redirect(typeof back === 'string' && /^\/v4\//.test(back) ? back : '/v4/')
   })
   router.post('/words-edit/save', function (req, res) {
+    forget(req)
     if (!isLocal(req)) return res.status(403).json({ error: 'Only from this computer' })
     try {
-      save(String(req.body.name || ''), JSON.parse(req.body.keys || 'null'), String(req.body.words || '').replace(/\r\n/g, '\n'))
+      save(String(req.body['words-edit-name'] || ''), JSON.parse(req.body['words-edit-keys'] || 'null'), String(req.body['words-edit-words'] || '').replace(/\r\n/g, '\n'))
     } catch (e) {
       return res.status(422).json({ error: e.message })
     }
