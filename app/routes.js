@@ -19,6 +19,9 @@ require('./lib/session-store-reaper');
 router.use(require('./lib/content-view').middleware);
 // Which version a request is for, so t() can read v4's words files
 router.use(require('./lib/page-content').middleware);
+// Edit the words on a v4 page itself, on this computer only (app/lib/words-edit.js)
+router.use(require('./lib/words-edit').middleware);
+require('./lib/words-edit').routes(router);
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');

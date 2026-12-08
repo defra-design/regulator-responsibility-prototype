@@ -1,0 +1,22 @@
+{#
+  The panel for editing a piece of wording on the page (app/lib/words-edit.js,
+  public/javascripts/words-edit.js). Shown only in edit mode, on this
+  computer. The script fills in the file, the pages, the key and the words.
+#}
+<div class="app-words-edit-panel" id="app-words-edit-panel" role="dialog" aria-labelledby="app-words-edit-heading" hidden>
+  <h2 class="govuk-heading-m" id="app-words-edit-heading" tabindex="-1">[Heading]</h2>
+  <p class="govuk-body">[Body]</p>
+  <p class="govuk-body"><code data-words-file></code></p>
+  <ul class="govuk-list govuk-list--bullet govuk-!-font-size-16" data-words-pages></ul>
+  <form data-words-form novalidate>
+    <div class="govuk-form-group" data-words-group>
+      <label class="govuk-label govuk-label--s" for="app-words-edit-words" data-words-key></label>
+      <p class="govuk-error-message" id="app-words-edit-error" hidden><span class="govuk-visually-hidden">Error:</span> [Error message]</p>
+      <textarea class="govuk-textarea" id="app-words-edit-words" name="words" rows="5"></textarea>
+    </div>
+    <div class="govuk-button-group">
+      <button type="submit" class="govuk-button" data-module="govuk-button">[Button label]</button>
+      <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" data-words-cancel>[Button label]</button>
+    </div>
+  </form>
+</div>

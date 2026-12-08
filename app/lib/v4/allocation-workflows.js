@@ -20,6 +20,8 @@
 
 // Tab, column and sub navigation words shown on the CSoC list come from words
 // files (app/lib/page-content.js); the other workflows' own words are still here.
+// They are read with pageContent(), as a template reads them, so edit mode can
+// outline them on the page: every one here is shown, never stored or compared.
 var pageContent = require('../page-content')
 
 // --------------------------------------------
@@ -91,7 +93,7 @@ function assignedToColumn (opts) {
 // from the shared tabs words file, with {noun} and {Noun} filled. Read on
 // each call, so an edit shows on the next page load.
 function tabWords (group, id, noun) {
-  var words = pageContent.load('v4/includes/allocation/tabs-list')[group][id]
+  var words = pageContent.pageContent('v4/includes/allocation/tabs-list')[group][id]
   if (!words) throw new Error('v4/includes/allocation/tabs-list.content.md: no words for ' + group + '.' + id)
   var gaps = { noun: noun, Noun: noun.charAt(0).toUpperCase() + noun.slice(1) }
   var out = {}
@@ -135,10 +137,10 @@ function adminTabs (noun) {
 var PRODUCER_TYPE_SUB_NAV = {
   param: 'producer-type',
   get ariaLabel () {
-    return pageContent.load('v4/certificates-of-compliance/includes/list-producer-type-nav').ariaLabel
+    return pageContent.pageContent('v4/certificates-of-compliance/includes/list-producer-type-nav').ariaLabel
   },
   get items () {
-    var navWords = pageContent.load('v4/certificates-of-compliance/includes/list-producer-type-nav')
+    var navWords = pageContent.pageContent('v4/certificates-of-compliance/includes/list-producer-type-nav')
     return [
       { value: 'direct-producer', label: navWords.items['direct-producer'] },
       { value: 'compliance-scheme', label: navWords.items['compliance-scheme'] }
@@ -257,13 +259,13 @@ var certificates = {
   rowIdAttr: true,
   // The list's heading, caption and search words, read on each use so an edit
   // shows on the next page load.
-  get listHeading () { return pageContent.load('v4/certificates-of-compliance/includes/list-content').heading },
-  get listCaption () { return pageContent.load('v4/certificates-of-compliance/includes/list-content').caption },
+  get listHeading () { return pageContent.pageContent('v4/certificates-of-compliance/includes/list-content').heading },
+  get listCaption () { return pageContent.pageContent('v4/certificates-of-compliance/includes/list-content').caption },
   defaultTab: 'pending',
   searchParam: 'mvp-coc-search',
-  get searchLabel () { return pageContent.load('v4/certificates-of-compliance/includes/list-search').searchLabel },
-  get searchErrorText () { return pageContent.load('v4/certificates-of-compliance/includes/list-search').searchError },
-  get searchNoResultsText () { return pageContent.load('v4/certificates-of-compliance/includes/list-search').noResults },
+  get searchLabel () { return pageContent.pageContent('v4/certificates-of-compliance/includes/list-search').searchLabel },
+  get searchErrorText () { return pageContent.pageContent('v4/certificates-of-compliance/includes/list-search').searchError },
+  get searchNoResultsText () { return pageContent.pageContent('v4/certificates-of-compliance/includes/list-search').noResults },
   searchTableCompact: true,
   subNav: PRODUCER_TYPE_SUB_NAV,
   copy: copy({
@@ -278,7 +280,7 @@ var certificates = {
   // producers, Regulation 43 for schemes. The admin list allocates and
   // leaves those figures to the submission page.
   columnsFor: function (producerType, options) {
-    var cellWords = pageContent.load('v4/certificates-of-compliance/includes/list-table-cells')
+    var cellWords = pageContent.pageContent('v4/certificates-of-compliance/includes/list-table-cells')
     var showObligations = !!(options || {}).obligations
     var obligationColumns = showObligations && producerType !== 'compliance-scheme'
       ? [
@@ -367,7 +369,7 @@ var certificates = {
   // user's search, not the admin's, so each matches its own list (schemes:
   // Regulation 43 only, decision 2 Nov 2026).
   searchColumnsFor: function (producerType, options) {
-    var cellWords = pageContent.load('v4/certificates-of-compliance/includes/list-table-cells')
+    var cellWords = pageContent.pageContent('v4/certificates-of-compliance/includes/list-table-cells')
     var middle = !(options || {}).obligations ? [] : producerType === 'compliance-scheme'
       ? [
         { key: 'reg43', kind: 'binary-tag', label: cellWords.columns.regulation43, field: 'reg43Status', equals: 'compliant', trueLabel: cellWords.tags.compliant, falseLabel: cellWords.tags.notCompliant, emptyWhen: { field: 'submissionStatus', in: ['Not submitted', 'Late'] }, emptyText: cellWords.noData }

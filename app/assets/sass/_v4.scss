@@ -2482,3 +2482,39 @@ body:has(.v4-sticky-actions) {
     background: govuk-colour("green") url("/plugin-assets/%40ministryofjustice%2Ffrontend/moj/assets/images/icon-progress-tick.svg") no-repeat center / 12px 10px;
   }
 }
+
+// Edit the words on the page itself, on this computer only
+// (app/lib/words-edit.js): each piece of wording outlined, and the panel.
+.v4 {
+  .app-words-edit {
+    outline: 2px dashed govuk-functional-colour(focus);
+    outline-offset: 1px;
+    cursor: text;
+
+    &:hover,
+    &:focus {
+      outline: 3px solid govuk-functional-colour(focus-text);
+      background-color: govuk-functional-colour(focus);
+      color: govuk-functional-colour(focus-text);
+    }
+  }
+
+  .app-words-edit-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    padding: govuk-spacing(4);
+    overflow-y: auto;
+    border-left: 5px solid govuk-functional-colour(text);
+    background-color: govuk-colour("white");
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

@@ -47,9 +47,38 @@ function load (name) {
 let log = null
 const record = list => { log = list }
 
-// Nunjucks global
+// Edit mode (app/lib/words-edit.js): each value a page shows is wrapped in
+// invisible characters that name its file and key, so the page can outline
+// it. START, the id in binary (ZERO and ONE), SEP, the words, END. They
+// survive escaping, fill and macros; the cached words are never marked.
+const START = '\u2063'
+const SEP = '\u2062'
+const END = '\u2064'
+const ZERO = '\u200B'
+const ONE = '\u200C'
+const ids = new Map()
+const places = []
+function idFor (name, keys) {
+  const k = name + '\u0000' + keys.join('\u0000')
+  if (!ids.has(k)) ids.set(k, places.push({ name, keys }) - 1)
+  return ids.get(k)
+}
+// An empty or blank value stays as it is: a marked "" would be truthy.
+function marked (words, name, keys = []) {
+  if (typeof words === 'object') {
+    return Object.fromEntries(Object.entries(words).map(([k, v]) => [k, marked(v, name, keys.concat(k))]))
+  }
+  if (!words.trim()) return words
+  const bits = idFor(name, keys).toString(2).replace(/0/g, ZERO).replace(/1/g, ONE)
+  return START + bits + SEP + words + END
+}
+const placeOf = id => places[id]
+
+// Nunjucks global, and JS that shows words on the page (tab labels, column
+// headings): marked in edit mode. JS that stores or compares words uses load().
 function pageContent (name) {
-  return load(name)
+  const store = request.getStore()
+  return store && store.editing ? marked(load(name), name) : load(name)
 }
 
 // "Why are you cancelling {orgName}'s {document}?" with the gaps filled.
@@ -66,9 +95,11 @@ function fill (words, values) {
 // What the current request is, for helpers that cannot see the page's
 // variables, such as t() inside the defra-internal-frontend macros.
 const request = new AsyncLocalStorage()
+// words-edit.js sets `editing` on the same store.
 function middleware (req, res, next) {
-  request.run({ v4: req.path.startsWith('/v4/') }, next)
+  request.run({ v4: req.path.startsWith('/v4/'), editing: false }, next)
 }
 const isV4 = () => Boolean((request.getStore() || {}).v4)
+const store = () => request.getStore()
 
-module.exports = { load, pageContent, fill, fileFor, record, middleware, isV4 }
+module.exports = { load, pageContent, fill, fileFor, record, middleware, isV4, store, placeOf, MARKS: { START, SEP, END, ZERO, ONE } }

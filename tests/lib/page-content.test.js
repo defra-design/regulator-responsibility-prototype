@@ -10,9 +10,9 @@ const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)])
 const files = walk(path.join(ROOT, 'app')).filter(f => /\.(njk|js)$/.test(f) && !f.includes('node_modules') && !f.endsWith('page-content.js'))
 
-// `{% set words = pageContent("name") %}` in a template, `var xWords = pageContent.load('name')`
+// `{% set words = pageContent("name") %}` in a template, `var xWords = pageContent.load('name')` (or pageContent.pageContent, which edit mode marks)
 // in JS: one variable per words file in a file (`_words` in includes, so they never clash with the page's).
-const LOAD = /\{%-?\s*set\s+(\w+)\s*=\s*pageContent\("([^"]+)"\)|var\s+(\w+)\s*=\s*pageContent\.load\('([^']+)'\)/g
+const LOAD = /\{%-?\s*set\s+(\w+)\s*=\s*pageContent\("([^"]+)"\)|var\s+(\w+)\s*=\s*pageContent\.(?:load|pageContent)\('([^']+)'\)/g
 // words.a.b or words.a["b-c"]; stops at the first part chosen by data (words.a[key]).
 const keyRefs = (src, name) => [...src.matchAll(new RegExp('\\b' + name + '((?:\\.[A-Za-z_]\\w*|\\["[^"]+"\\])+)', 'g'))]
   .map(m => [...m[1].matchAll(/\.([A-Za-z_]\w*)|\["([^"]+)"\]/g)].map(p => p[1] || p[2]))
