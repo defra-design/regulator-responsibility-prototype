@@ -116,7 +116,7 @@
   function start () {
     // Two scopes, because a docs page is built two ways: `.app-doc` is the body
     // class the hand-authored .html artefacts carry, `.docs-content` is the
-    // wrapper views/docs.njk puts the rendered Markdown in. Scoped rather than
+    // wrapper views/tools/docs/page.njk puts the rendered Markdown in. Scoped rather than
     // page-wide so this never reaches a code sample inside the prototype.
     document.querySelectorAll('.app-doc pre, .docs-content pre').forEach(enhance)
   }

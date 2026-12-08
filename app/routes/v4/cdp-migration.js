@@ -2399,7 +2399,7 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/registration/historical-submissions', function (req, res) {
     var c = registrationCase(req)
     if (!c) return res.redirect(REG_LIST_URL)
-    res.render(VIEW + '/historical-submissions', {
+    res.render(VIEW + '/submission-history/historical-submissions', {
       submission: c.submission,
       section: 'registration',
       backLinkHref: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, c.submission.refNumber),
@@ -3211,7 +3211,7 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/packaging-data/historical-submissions', function (req, res) {
     var c = packagingCase(req)
     if (!c) return res.redirect(PD_LIST_URL)
-    res.render(VIEW + '/historical-submissions', {
+    res.render(VIEW + '/submission-history/historical-submissions', {
       submission: c.submission,
       section: 'packaging-data',
       backLinkHref: pdDetailsUrlFor(c.submission.refNumber),

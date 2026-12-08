@@ -1162,7 +1162,7 @@ router.get('/docs', function (req, res) {
       const slug = DOCS_SECTIONS.some(function (s) { return s.slug === q; }) ? q : DOCS_TOPIC_ALIASES[q];
       return res.redirect('/docs' + (slug ? '#' + slug : ''));
     }
-    res.render('docs-index', Object.assign(buildDocsIndex(), { assessmentChildren: assessmentChildren() }));
+    res.render('tools/docs/index', Object.assign(buildDocsIndex(), { assessmentChildren: assessmentChildren() }));
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });
@@ -1211,7 +1211,7 @@ router.get('/docs/:topic/:type/:file', function (req, res) {
     const html = sanitiseHtml(doc.html);
     const titleMatch = markdown.match(/^#\s+(.+)$/m);
     const title = titleMatch ? titleMatch[1] : humaniseSlug(file);
-    return res.render('docs', {
+    return res.render('tools/docs/page', {
       title: title,
       content: html,
       // A rail only on a doc long enough to need one (_template.html's rule).
@@ -1301,7 +1301,7 @@ router.get('/docs/briefs/:file', function (req, res, next) {
   if (!SAFE_DOC_SEGMENT.test(file) || file[0] === '_' || !fs.existsSync(mdPath)) return next();
   const markdown = fs.readFileSync(mdPath, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
   const titleMatch = markdown.match(/^#\s+(.+)$/m);
-  return res.render('docs', {
+  return res.render('tools/docs/page', {
     title: titleMatch ? titleMatch[1] : humaniseSlug(file),
     content: sanitiseHtml(docsMarkdown.render(markdown).html),
     backLink: '/docs#briefs',
@@ -1339,16 +1339,16 @@ router.get('/docs/:filename', function (req, res) {
  * bug: what is wrong, production and the prototype side by side, the fix.
  *
  * Routes: GET /bugs, GET /bugs/:slug
- * Templates: views/bugs.njk, views/bug.njk
+ * Templates: views/tools/bugs/index.njk, views/tools/bugs/bug.njk
  */
 router.get('/bugs', function (req, res) {
-  res.render('bugs', { bugs: findBugs() });
+  res.render('tools/bugs/index', { bugs: findBugs() });
 });
 
 router.get('/bugs/:slug', function (req, res, next) {
   var bug = findBugBySlug(req.params.slug);
   if (!bug) return next();
-  res.render('bug', { bug: bug });
+  res.render('tools/bugs/bug', { bug: bug });
 });
 
 /**
@@ -1356,10 +1356,10 @@ router.get('/bugs/:slug', function (req, res, next) {
  * docs-library HTML file named <feature>-build-guide.html.
  *
  * Route: GET /build-guides
- * Template: views/build-guides.njk
+ * Template: views/tools/build-guides/index.njk
  */
 router.get('/build-guides', function (req, res) {
-  res.render('build-guides', { guides: findBuildGuides() });
+  res.render('tools/build-guides/index', { guides: findBuildGuides() });
 });
 
 /**
@@ -1367,16 +1367,16 @@ router.get('/build-guides', function (req, res) {
  * Worked out on each request from app/docs/_assessments.json and git.
  *
  * Route: GET /assessments, GET /assessments/:feature
- * Templates: views/assessments.njk, views/assessment.njk
+ * Templates: views/tools/assessments/index.njk, views/tools/assessments/feature.njk
  */
 router.get('/assessments', function (req, res) {
-  res.render('assessments', { features: findAssessments() });
+  res.render('tools/assessments/index', { features: findAssessments() });
 });
 
 router.get('/assessments/:feature', function (req, res, next) {
   const feature = findAssessments().find(function (f) { return f.slug === req.params.feature; });
   if (!feature) return next();
-  res.render('assessment', { feature: feature });
+  res.render('tools/assessments/feature', { feature: feature });
 });
 
 /**
@@ -1387,7 +1387,7 @@ router.get('/assessments/:feature', function (req, res, next) {
  * app/data/changelog.json by scripts/generate-changelog.js.
  *
  * Route: GET /changes  (optionally ?milestone=<id>)
- * Template: views/changes.njk
+ * Template: views/tools/changes/index.njk
  */
 router.get('/changes', function (req, res) {
   var milestones = getMilestones();
@@ -1451,7 +1451,7 @@ router.get('/changes', function (req, res) {
   // single milestone filter.
   var themes = selected ? [] : getThemes();
 
-  res.render('changes', {
+  res.render('tools/changes/index', {
     changes: changes,
     themes: themes,
     milestones: milestones,
@@ -1468,7 +1468,7 @@ router.get('/changes', function (req, res) {
  * Two path segments, so it never collides with /changes/:slug.
  *
  * Route: GET /changes/theme/:slug
- * Template: views/change-theme.njk
+ * Template: views/tools/changes/theme.njk
  */
 router.get('/changes/theme/:slug', function (req, res, next) {
   var theme = findThemeBySlug(req.params.slug);
@@ -1477,7 +1477,7 @@ router.get('/changes/theme/:slug', function (req, res, next) {
   var milestoneTitles = {};
   getMilestones().forEach(function (m) { milestoneTitles[m.id] = m.title; });
 
-  res.render('change-theme', {
+  res.render('tools/changes/theme', {
     theme: theme,
     milestoneTitles: milestoneTitles
   });
@@ -1490,7 +1490,7 @@ router.get('/changes/theme/:slug', function (req, res, next) {
  * commit. The listing only links rows that have one.
  *
  * Route: GET /changes/:slug
- * Template: views/change.njk
+ * Template: views/tools/changes/change.njk
  */
 // Change records that became build guides. The record is deleted; its address
 // still works.
@@ -1509,7 +1509,7 @@ router.get('/changes/:slug', function (req, res, next) {
   var milestoneTitles = {};
   getMilestones().forEach(function (m) { milestoneTitles[m.id] = m.title; });
 
-  res.render('change', {
+  res.render('tools/changes/change', {
     change: change,
     milestoneTitles: milestoneTitles
   });

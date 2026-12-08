@@ -36,7 +36,7 @@
 {% from "govuk/components/table/macro.njk" import govukTable %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
-{% set _words = pageContent("v4/macros/coc-previous-years/template") %}
+{% set _words = pageContent("v4/certificates-of-compliance/macros/details-previous-years/template") %}
 {% set _noDateHtml = params.noDateHtml or ('<span class="app-empty-state">' + _words.notApplicable + '</span>') %}
 {% set _emptyHtml = params.emptyHtml or ('<p class="govuk-body"><span class="app-empty-state">' + _words.noData + '</span></p>') %}
 {% set _docType = _words.docTypes.statement.lower if params.isStatement else _words.docTypes.certificate.lower %}

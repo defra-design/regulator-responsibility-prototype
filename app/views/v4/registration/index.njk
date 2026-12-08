@@ -42,7 +42,7 @@
         </div>
       </div>
 
-      {% include "v4/includes/allocation-messages.njk" %}
+      {% include "v4/includes/allocation/page-messages.njk" %}
 
       {# ============================================================ #}
       {# Search                                                        #}
@@ -83,7 +83,7 @@
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
                  no array filters, so .push() is the way. #}
-              {% import "v4/includes/allocation-cells.njk" as searchAlloc with context %}
+              {% import "v4/includes/allocation/table-cells.njk" as searchAlloc with context %}
               {% import "v4/registration/includes/previous-submissions.njk" as prevSubs with context %}
               {% set searchHead = [
                 { text: "Organisation name" },
@@ -201,7 +201,7 @@
         ]
       }) }}
 
-      {% include "v4/includes/allocation-panel.njk" %}
+      {% include "v4/includes/allocation/panel-above-tabs.njk" %}
 
       <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>
         <input type="hidden" name="producer-type" value="{{ producerType }}">

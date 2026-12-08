@@ -3,7 +3,7 @@
 /**
  * DOCS CHROME — the Defra header and footer for self-contained HTML artefacts.
  *
- * Most docs under app/docs/ are Markdown and render through views/docs.njk, so
+ * Most docs under app/docs/ are Markdown and render through views/tools/docs/page.njk, so
  * they get the layout's chrome for free. The rest are hand-authored `.html`
  * artefacts served raw, with no layout to inherit from — flow maps, journey
  * maps, design-option comparisons, audits.

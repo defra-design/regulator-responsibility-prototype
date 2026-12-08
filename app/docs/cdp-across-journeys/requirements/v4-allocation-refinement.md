@@ -230,7 +230,7 @@ Meets: CWM-04 ("done by the right caseworkers with the relevant experience") · 
 
 | Condition | What happens | What the user sees |
 |---|---|---|
-| The holder leaves the team | Prototype today: the cases stay held, and re-submissions still go to them | Assigned to team, with "Unassigned" in the Assigned to column (`allocation-cells.njk:117-119`). Open, see Q5 |
+| The holder leaves the team | Prototype today: the cases stay held, and re-submissions still go to them | Assigned to team, with "Unassigned" in the Assigned to column (`allocation/table-cells.njk:117-119`). Open, see Q5 |
 | The producer registers again next year | Prototype today: the new registration goes to this year's holder, because a producer's submissions are linked across years | Open, see Q7 |
 | January to June packaging data was assigned to someone else by hand, then the registration is reassigned | Prototype today: the packaging data moves to the registration's new holder without being unassigned first, which breaks S2 R3 | — |
 

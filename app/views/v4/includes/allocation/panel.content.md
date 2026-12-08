@@ -1,6 +1,6 @@
 ---
 # Words on the allocation panel above the tabs
-# (allocation-panel--allocation-first.njk): the two headline figures, the
+# (panel.njk): the two headline figures, the
 # Assign button and the team workload table. The headline heading and the
 # workload columns and caption come from the workflow's own settings in
 # app/lib/v4/allocation-workflows.js.

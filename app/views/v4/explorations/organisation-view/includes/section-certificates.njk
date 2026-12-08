@@ -1,8 +1,8 @@
 {# The current year's certificate or statement, then earlier years, in the
    one previous years table every CSoC details page uses. #}
-{% from "v4/macros/coc-previous-years/macro.njk" import cocPreviousYears %}
+{% from "v4/certificates-of-compliance/macros/details-previous-years/macro.njk" import detailsPreviousYears %}
 {% if certificate %}
-  {{ cocPreviousYears({
+  {{ detailsPreviousYears({
     certificates: certificateRows,
     caption: "[Table caption]",
     orgId: certificate.orgId,

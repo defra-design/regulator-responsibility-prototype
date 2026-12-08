@@ -170,7 +170,7 @@ submissionHistory:
   # In place of the table when there is no history
   empty: No previous submissions
   # The heading above the Previous years table (the table's own words are
-  # in v4/macros/coc-previous-years/template.content.md)
+  # in v4/certificates-of-compliance/macros/details-previous-years/template.content.md)
   previousYearsHeading: Previous years
 
 activity:

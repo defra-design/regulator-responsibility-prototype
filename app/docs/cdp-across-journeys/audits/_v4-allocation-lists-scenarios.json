@@ -59,7 +59,7 @@
    "preconditions": "Admin user",
    "steps": "Open the Unassigned tab",
    "expected": "Only Pending (and, on registration, Queried) rows with no holder. Columns end Submission status, with no Assigned to column (3 Nov 2026). Buttons: Assign, Assign to me. No Unassign.",
-   "source": "app/lib/v4/allocation-layer.js:397; app/views/v4/includes/allocation-cells.njk:34 buttons",
+   "source": "app/lib/v4/allocation-layer.js:397; app/views/v4/includes/allocation/table-cells.njk:34 buttons",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
    "lenses": [
@@ -78,7 +78,7 @@
    "preconditions": "Admin user",
    "steps": "Open the Assigned to team tab",
    "expected": "Pending or Queried rows held by someone other than the admin user, with the holder named. Unassign is the only button.",
-   "source": "app/lib/v4/allocation-layer.js:398; app/views/v4/includes/allocation-cells.njk:34",
+   "source": "app/lib/v4/allocation-layer.js:398; app/views/v4/includes/allocation/table-cells.njk:34",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
    "lenses": [
@@ -97,7 +97,7 @@
    "preconditions": "Admin user has taken a case with Assign to me",
    "steps": "Open Assigned to me",
    "expected": "Their own Pending or Queried rows with a Submission status column and no Assigned to column. Unassign only. Decided cases are not here.",
-   "source": "app/lib/v4/allocation-layer.js:399; app/views/v4/includes/allocation-cells.njk:67 headTrail",
+   "source": "app/lib/v4/allocation-layer.js:399; app/views/v4/includes/allocation/table-cells.njk:67 headTrail",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=mine",
    "lenses": [
@@ -154,7 +154,7 @@
    "preconditions": "Admin user",
    "steps": "Open each tab",
    "expected": "Submission status is a column on all four tabs, as on certificates.",
-   "source": "app/views/v4/includes/allocation-cells.njk:67 headTrail; commit 4cf87372 (decision, 2 Nov 2026)",
+   "source": "app/views/v4/includes/allocation/table-cells.njk:67 headTrail; commit 4cf87372 (decision, 2 Nov 2026)",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
    "lenses": [
@@ -172,7 +172,7 @@
    "preconditions": "Admin user",
    "steps": "Compare the tab label, the summary and the rows; open a long tab",
    "expected": "The three numbers agree. More than 50 rows paginate.",
-   "source": "app/views/v4/includes/allocation-cells.njk; app/assets/javascripts/application.js PaginatedSortableTable (data-paginate-rows=\"50\")",
+   "source": "app/views/v4/includes/allocation/table-cells.njk; app/assets/javascripts/application.js PaginatedSortableTable (data-paginate-rows=\"50\")",
    "sourceKind": "grounded",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
    "lenses": [
@@ -960,7 +960,7 @@
    "preconditions": "Admin user",
    "steps": "Search registration and packaging data",
    "expected": "Results carry an Assigned to column and no Assign or Unassign, as on certificates.",
-   "source": "app/views/v4/registration/index.njk search table; app/views/v4/includes/allocation-cells.njk:109 searchAssigned; certificates decision 2 Nov 2026",
+   "source": "app/views/v4/registration/index.njk search table; app/views/v4/includes/allocation/table-cells.njk:109 searchAssigned; certificates decision 2 Nov 2026",
    "sourceKind": "team-decision",
    "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=Limited",
    "lenses": [

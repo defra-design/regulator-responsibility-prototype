@@ -19,7 +19,7 @@
 {% from "v4/certificates-of-compliance/macros/details-recycling-obligations/macro.njk" import detailsRecyclingObligations %}
 {% from "v4/certificates-of-compliance/macros/details-submission-history/macro.njk" import detailsSubmissionHistory %}
 {% from "v4/certificates-of-compliance/macros/details-accept-and-cancel-buttons/macro.njk" import detailsAcceptAndCancelButtons %}
-{% from "v4/macros/coc-previous-years/macro.njk" import cocPreviousYears %}
+{% from "v4/certificates-of-compliance/macros/details-previous-years/macro.njk" import detailsPreviousYears %}
 
 {% set words = pageContent("v4/certificates-of-compliance/certificate-details") %}
 {# Who submitted decides the words in the gaps: certificate or statement #}
@@ -186,7 +186,7 @@
     <hr class="govuk-section-break govuk-section-break--l">
 
     <h2 class="govuk-heading-m">{{ words.submissionHistory.previousYearsHeading }}</h2>
-    {{ cocPreviousYears({
+    {{ detailsPreviousYears({
       certificates: previousCertificates,
       orgId: cert.orgId,
       certificateHref: (journeyBase + "/producer-certificate") if journeyBase else "/v3/certificates-of-compliance/main/producer-certificate",

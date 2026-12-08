@@ -58,13 +58,27 @@ anything in the left column changes v4 only.
 | Layout and chrome includes | `app/views/layouts/v4.njk`, `app/views/v4/includes/` |
 | Shared allocation components (panel, messages, activity, assign and distribute screens) | `app/views/v4/includes/allocation/` |
 | Certificates and statements of compliance: includes and macros only those pages use, named after the page they serve (`details-…`, `list-…`, `cancelled-submission-…`). The details page (`certificate-details.njk`, both personas) and the cancelled submission page list their sections as macros, and each page has one words file with a group per section | `app/views/v4/certificates-of-compliance/includes/`, `app/views/v4/certificates-of-compliance/macros/` |
-| Macros shared by more than one area | `app/views/v4/macros/` |
+| Submission history page, used by registration and packaging data, with its table macro | `app/views/v4/submission-history/` |
+| Includes or macros shared by more than one area | `app/views/v4/includes/`, `app/views/v4/macros/` (none yet) |
 | Styles | `app/assets/sass/_v4.scss`, scoped to `.v4` |
 | Router | `app/routes/v4/index.js` |
 | Routes for every section | `app/routes/v4/cdp-migration.js` |
 | Certificates and statements of compliance | `app/routes/v4/certificates-of-compliance.js` |
 | Allocation logic | `app/lib/v4/` (`allocation-layer`, `allocation-workflows`, `allocation-workload`, `allocation-list-view`) |
 | The current service's approved people pages, copied from live for the first CDP release (short-term: delete once the migration is done; `briefs/2026-12-07-approved-people-three-pages.md`) | `app/views/v4/current-service/`, `app/views/layouts/v4-current-service.njk`, `app/routes/v4/current-service.js`, `app/assets/sass/_live-service.scss` (scoped to `.app-live-service`, unbranded in `app/lib/branding.js`) |
+
+**Naming and folders (8 Dec 2026).** So anyone can find a file from its name
+(`briefs/2026-12-08-tidy-v4-and-tools-file-names.md`):
+
+- Plain words, not abbreviations: `certificates-of-compliance` or
+  `details-…`, never `coc`. Names tied to a URL (`approved-persons`,
+  `new-ap-*`) stay until a redirect is agreed.
+- A file one area uses lives in that area's `includes/` or `macros/`. A file
+  two or more areas use lives in `v4/includes/` or `v4/macros/`. A page two
+  areas render gets its own folder, like `submission-history/`.
+- Every allocation part lives in `includes/allocation/`.
+- A `--suffix` name is only for a variant of a file that exists.
+- A words file keeps its template's name: `panel.njk`, `panel.content.md`.
 
 Shared with v3 on purpose, so both show the same organisations and the same
 decisions:
@@ -187,8 +201,8 @@ page's feature flags), registration and packaging data details show a
 `/v4/registration/historical-submissions` or
 `/v4/packaging-data/historical-submissions` (same `ref`, and `size` for
 registration) in a new tab: the organisation summary without its Power BI
-row, then the submission's other submissions in `v4/macros/submission-history`.
-The page template is `historical-submissions.njk`; each section's summary is
+row, then the submission's other submissions in `v4/submission-history/macros/history-table`.
+The page template is `submission-history/historical-submissions.njk`; each section's summary is
 its `includes/organisation-summary.njk`, shared with the details page; the
 routes share `registrationCase` and `packagingCase` with the details routes.
 The section that sat on the details pages is gone. Brief:
@@ -241,7 +255,7 @@ place:
 | The admin user's tabs: order, labels, summary, caption and empty text | `adminTabs()` in `app/lib/v4/allocation-workflows.js` (the basic user's: `ownWorkTabs()`) |
 | Who holds what (Unassigned, Assigned to me, Assigned to team) | `byHolder()` in `app/lib/v4/allocation-layer.js` |
 | Assign, Assign to me, Unassign, assign by count, bulk assign and their errors | `register()` in `app/lib/v4/allocation-layer.js` |
-| Buttons, checkboxes and columns per tab | `app/views/v4/includes/allocation-cells.njk` (registration, packaging data, approved people) and `app/views/v4/certificates-of-compliance/includes/list-tabs.njk` and `list-table-cells.njk` (certificates) |
+| Buttons, checkboxes and columns per tab | `app/views/v4/includes/allocation/table-cells.njk` (registration, packaging data, approved people) and `app/views/v4/certificates-of-compliance/includes/list-tabs.njk` and `list-table-cells.njk` (certificates) |
 
 Each section passes only what is its own: its rows, what counts as active
 work, its team (certificates' compliance schemes have their own four), its

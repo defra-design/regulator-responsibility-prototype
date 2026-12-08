@@ -45,7 +45,7 @@
          holds every submission, so there is nothing older to send them to. #}
       <h1 class="govuk-heading-xl govuk-!-margin-bottom-7">Manage packaging data submissions</h1>
 
-      {% include "v4/includes/allocation-messages.njk" %}
+      {% include "v4/includes/allocation/page-messages.njk" %}
 
       {# ============================================================ #}
       {# Search                                                        #}
@@ -90,7 +90,7 @@
                  reference number, which is registration's only: the name
                  opens the submission, and the admin user sees who holds it.
                  No allocation actions, as on certificates. #}
-              {% import "v4/includes/allocation-cells.njk" as searchAlloc with context %}
+              {% import "v4/includes/allocation/table-cells.njk" as searchAlloc with context %}
               {% import "v4/packaging-data/includes/previous-submissions.njk" as prevSubs with context %}
               {% set searchHead = [
                 { text: "Organisation name" },
@@ -188,7 +188,7 @@
         items: _pdSubNavItems
       }) }}
 
-      {% include "v4/includes/allocation-panel.njk" %}
+      {% include "v4/includes/allocation/panel-above-tabs.njk" %}
 
       <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>
         <input type="hidden" name="producer-type" value="{{ producerType }}">

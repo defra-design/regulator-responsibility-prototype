@@ -34,7 +34,7 @@
   <hr class="govuk-section-break govuk-section-break--l">
 
   <h2 class="govuk-heading-m">Historical data submissions</h2>
-  {% from "v4/macros/submission-history/macro.njk" import submissionHistory %}
+  {% from "v4/submission-history/macros/history-table/macro.njk" import submissionHistory %}
   {{ submissionHistory({
     rows: history,
     showReference: section == "registration",

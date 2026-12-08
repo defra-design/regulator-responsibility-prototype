@@ -14,9 +14,9 @@
    headlineHeading, distributeHref, assignCountBase, showDistributeButton,
    subNavValue
    ============================================================ #}
-{% set _words = pageContent("v4/includes/allocation-panel") %}
+{% set _words = pageContent("v4/includes/allocation/panel-above-tabs") %}
 {% if a21.isAdmin and futureView %}
-  {% include "v4/includes/allocation/allocation-panel--allocation-first.njk" %}
+  {% include "v4/includes/allocation/panel.njk" %}
 
   <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
   <h2 class="govuk-heading-m govuk-!-margin-bottom-4">{{ _words.allSubmissions }}</h2>
