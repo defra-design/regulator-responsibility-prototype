@@ -46,14 +46,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/organisation-details") %}
 
 {% block pageTitle %}
-  {{ organisation.orgName }} – pEPR: Regulators' Service – GOV.UK
+  {{ words.pageTitle | fill({ orgName: organisation.orgName | escape }) | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -78,7 +79,7 @@
     {% if commentError %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Enter a note", href: "#comment-text" }] }) }}
+          {% set _activityWords = pageContent("v4/includes/allocation/activity") %}{{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: [{ text: _activityWords.note.error, href: "#comment-text" }] }) }}
         </div>
       </div>
     {% endif %}
@@ -86,8 +87,8 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {% set removedBannerHtml %}
-            <h3 class="govuk-notification-banner__heading">{{ removed }} has been removed.</h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <h3 class="govuk-notification-banner__heading">{{ words.banners.removed.heading | fill({ name: removed }) }}</h3>
+            <p class="govuk-body">{{ words.banners.removed.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             type: "success",
@@ -101,8 +102,8 @@
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
           {% set nominatedBannerHtml %}
-            <p class="govuk-notification-banner__heading">{{ nominatedName }} has been nominated as the approved person.</p>
-            <p class="govuk-body">The nomination is awaiting verification.</p>
+            <p class="govuk-notification-banner__heading">{{ words.banners.nominated.heading | fill({ name: nominatedName }) }}</p>
+            <p class="govuk-body">{{ words.banners.nominated.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             type: "success",
@@ -115,32 +116,32 @@
          approved-persons/application-details.njk. #}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {% set personType = "an approved person" if acceptedPerson.type == "Approved person" else "a delegated person" %}
+          {% set personType = words.banners.personType.approved if acceptedPerson.type == "Approved person" else words.banners.personType.delegated %}
           {% set acceptBannerHtml %}
-            <p class="govuk-notification-banner__heading">{{ acceptedPerson.name }} is now {{ personType }}</p>
-            <p class="govuk-body">The person has been notified by email.</p>
+            <p class="govuk-notification-banner__heading">{{ words.banners.accepted.heading | fill({ name: acceptedPerson.name, personType: personType }) }}</p>
+            <p class="govuk-body">{{ words.banners.accepted.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             type: "success",
             html: acceptBannerHtml,
-            titleText: "Application has been accepted"
+            titleText: words.banners.accepted.title
           }) }}
         </div>
       </div>
     {% elif rejectedPerson %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {% set personTypeText = "an approved person" if rejectedPerson.type == "Approved person" else "a delegated person" %}
+          {% set personTypeText = words.banners.personType.approved if rejectedPerson.type == "Approved person" else words.banners.personType.delegated %}
           {% set rejectBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ rejectedPerson.name }} has been rejected as {{ personTypeText }} for {{ organisation.orgName }}
+              {{ words.banners.rejected.heading | fill({ name: rejectedPerson.name, personType: personTypeText, orgName: organisation.orgName }) }}
             </h3>
-            <p class="govuk-body">The organisation cannot submit data. An email has been sent to the applicant with the reason for rejection.</p>
+            <p class="govuk-body">{{ words.banners.rejected.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: rejectBannerHtml,
             type: "information",
-            titleText: "Application has been rejected"
+            titleText: words.banners.rejected.title
           }) }}
         </div>
       </div>
@@ -154,14 +155,14 @@
       {% if addressLines.length %}
         {% for line in addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
       {% else %}
-        Not provided
+        {{ words.notProvided }}
       {% endif %}
     {% endset %}
 
     {% set companiesHouseHtml %}
-      {{ organisation.companyNumber or "Not available" }}
+      {{ organisation.companyNumber or words.notAvailable }}
       {% if organisation.companyNumber %}
-        <br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" class="govuk-link govuk-!-font-size-16">View on Companies House register</a>
+        <br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" class="govuk-link govuk-!-font-size-16">{{ words.summary.companiesHouseLink }}</a>
       {% endif %}
     {% endset %}
 
@@ -169,9 +170,9 @@
        application details page. Transfer moves an organisation's
        applications, so it shows only when there are some. #}
     {% set nationHtml %}
-      {{ registeredNation or "Not provided" }}
+      {{ registeredNation or words.notProvided }}
       {% if transferId %}
-        <br><a href="{{ detailsBase }}/transfer-organisation?id={{ transferId }}" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">Transfer to another environmental regulator</a>
+        <br><a href="{{ detailsBase }}/transfer-organisation?id={{ transferId }}" class="govuk-link govuk-link--no-visited-state govuk-!-font-size-16">{{ words.summary.transferLink }}</a>
       {% endif %}
     {% endset %}
 
@@ -188,23 +189,23 @@
         {{ govukSummaryList({
           rows: [
             {
-              key: { text: "Organisation ID" },
+              key: { text: words.summary.rows.orgId },
               value: { text: organisation.orgId }
             },
             {
-              key: { text: "Organisation type" },
+              key: { text: words.summary.rows.organisationType },
               value: { text: organisationType or organisation.displayType }
             },
             {
-              key: { text: "Registered address" },
+              key: { text: words.summary.rows.registeredAddress },
               value: { html: addressHtml }
             },
             {
-              key: { text: "Companies House number" },
+              key: { text: words.summary.rows.companyNumber },
               value: { html: companiesHouseHtml }
             } if showCompaniesHouse else false,
             {
-              key: { text: "Registered nation" },
+              key: { text: words.summary.rows.registeredNation },
               value: { html: nationHtml }
             }
           ]
@@ -217,10 +218,10 @@
     {# One definition per tab. Only the approved person can be removed, and
        only the approved person tab offers nominating. #}
     {% set tabDefs = [
-      { id: "approved-person", label: "Approved person", people: people.approved, empty: "No approved person found.", canRemove: true },
-      { id: "delegated-persons", label: "Delegated persons", people: people.delegated, empty: "No delegated persons.", canRemove: false },
-      { id: "admin-users", label: "Admin users", people: people.admin, empty: "No admin users.", canRemove: false },
-      { id: "basic-users", label: "Basic users", people: people.basic, empty: "No basic users.", canRemove: false }
+      { id: "approved-person", label: words.tabs.approved.label, people: people.approved, empty: words.tabs.approved.empty, canRemove: true },
+      { id: "delegated-persons", label: words.tabs.delegated.label, people: people.delegated, empty: words.tabs.delegated.empty, canRemove: false },
+      { id: "admin-users", label: words.tabs.admin.label, people: people.admin, empty: words.tabs.admin.empty, canRemove: false },
+      { id: "basic-users", label: words.tabs.basic.label, people: people.basic, empty: words.tabs.basic.empty, canRemove: false }
     ] %}
 
     {# Tabs written out rather than govukTabs, whose labels cannot hold HTML:
@@ -228,7 +229,7 @@
        an MoJ notification badge, so it shows from whichever tab is open.
        Every panel is rendered, inactive ones hidden, as govukTabs does. #}
     <div class="govuk-tabs" data-module="govuk-tabs">
-      <h2 class="govuk-tabs__title">Contents</h2>
+      <h2 class="govuk-tabs__title">{{ words.tabs.title }}</h2>
       <ul class="govuk-tabs__list">
         {% for tab in tabDefs %}
           {# A set inside a for loop does not reach outside it: push instead. #}
@@ -246,7 +247,7 @@
               {%- if pendingCount -%}
                 <span class="moj-notification-badge">
                   <span aria-hidden="true">{{ pendingCount }}</span>
-                  <span class="govuk-visually-hidden">({{ pendingCount }} application{{ "s" if pendingCount != 1 }} waiting for a decision)</span>
+                  <span class="govuk-visually-hidden">{{ words.tabs.pendingBadge | fill({ count: pendingCount, s: (words.tabs.plural if pendingCount != 1 else "") }) }}</span>
                 </span>
               {%- endif -%}
             </a>
@@ -260,13 +261,13 @@
           {{ govukSummaryList({
             card: { title: { text: nomination.name } },
             rows: [
-              { key: { text: "Status" }, value: { html: '<strong class="govuk-tag">Pending</strong>' } },
-              { key: { text: "Email" }, value: { text: nomination.email or "Not provided" } }
+              { key: { text: words.person.rows.status }, value: { html: '<strong class="govuk-tag">' + words.nomination.pending + '</strong>' } },
+              { key: { text: words.person.rows.email }, value: { text: nomination.email or words.notProvided } }
             ]
           }) }}
         {% endif %}
         {% if tab.canRemove and canNominate and not newOnly %}
-          <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="{{ moBase }}/nominate?id={{ organisation.orgId }}">[Nominate a new approved person]</a></p>
+          <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="{{ moBase }}/nominate?id={{ organisation.orgId }}">{{ words.nomination.link }}</a></p>
         {% endif %}
         {% if tab.people.length %}
           {% for person in tab.people %}
@@ -277,26 +278,26 @@
                organisation type is in the summary above. #}
             {% if app %}
               {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
-              {% set statusText = "Auto accepted" if autoApproved else app.status %}
+              {% set statusText = words.person.autoAccepted if autoApproved else app.status %}
               {# Why it was auto approved, on a new line (user, 4 Dec 2026). #}
-              {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Verified on Companies House<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
-              {% set _ = personRows.push({ key: { text: "Status" }, value: { html: statusHtml } }) %}
+              {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.verified }}<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.status }, value: { html: statusHtml } }) %}
             {% endif %}
-            {% set _ = personRows.push({ key: { text: "Company role" }, value: { text: person.role or "Not provided" } }) %}
+            {% set _ = personRows.push({ key: { text: words.person.rows.companyRole }, value: { text: person.role or words.notProvided } }) %}
             {# A delegated person can be a consultant: the live service's enrolment
                request card says whether they are an employee
                (epr-regulator-service _EnrolmentRequestDelegatedUser.cshtml). #}
             {% if person.type == "Delegated person" %}
-              {% set _ = personRows.push({ key: { text: "Employee of organisation" }, value: { text: person.employeeOfOrganisation or "Not provided" } }) %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.employeeOfOrganisation }, value: { text: person.employeeOfOrganisation or words.notProvided } }) %}
             {% endif %}
-            {% set _ = personRows.push({ key: { text: "Telephone" }, value: { text: person.telephone or "Not provided" } }) %}
-            {% set _ = personRows.push({ key: { text: "Email" }, value: { text: person.email or "Not provided" } }) %}
+            {% set _ = personRows.push({ key: { text: words.person.rows.telephone }, value: { text: person.telephone or words.notProvided } }) %}
+            {% set _ = personRows.push({ key: { text: words.person.rows.email }, value: { text: person.email or words.notProvided } }) %}
             {# Who accepted or rejected it, and when — held in session. #}
             {% if app and app.actionedBy %}
-              {% set _ = personRows.push({ key: { text: app.status + " by" }, value: { text: app.actionedBy } }) %}
-              {% set _ = personRows.push({ key: { text: app.status + " date" }, value: { text: app.actionStamp } }) %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.actionedBy | fill({ verb: app.status }) }, value: { text: app.actionedBy } }) %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.actionedDate | fill({ verb: app.status }) }, value: { text: app.actionStamp } }) %}
               {% if app.actionReason %}
-                {% set _ = personRows.push({ key: { text: "Reason for rejection" }, value: { text: app.actionReason } }) %}
+                {% set _ = personRows.push({ key: { text: words.person.rows.rejectionReason }, value: { text: app.actionReason } }) %}
               {% endif %}
             {% endif %}
 
@@ -309,7 +310,7 @@
                 <h2 class="govuk-summary-card__title">{{ person.name }}</h2>
                 {% if tab.canRemove and not newOnly and (not app or app.status == "Accepted") %}
                   <div class="govuk-summary-card__actions">
-                    <a class="govuk-link govuk-!-font-weight-regular" href="{{ moBase }}/confirm-remove?id={{ organisation.orgId }}&personId={{ person.id }}">Remove<span class="govuk-visually-hidden"> ({{ person.name }})</span></a>
+                    <a class="govuk-link govuk-!-font-weight-regular" href="{{ moBase }}/confirm-remove?id={{ organisation.orgId }}&personId={{ person.id }}">{{ words.person.remove }}<span class="govuk-visually-hidden"> ({{ person.name }})</span></a>
                   </div>
                 {% endif %}
               </div>
@@ -323,7 +324,7 @@
                     <div class="govuk-grid-row">
                       <div class="govuk-grid-column-two-thirds">
                         {{ govukInsetText({
-                          text: "You must accept or reject the approved person first."
+                          text: words.person.heldBack
                         }) }}
                       </div>
                     </div>
@@ -332,7 +333,7 @@
                       <div class="govuk-grid-row">
                         <div class="govuk-grid-column-two-thirds">
                           {{ govukInsetText({
-                            html: "<p class=\"govuk-body\">If you reject the approved person, the organisation will not be able to submit data.</p><p class=\"govuk-body\">It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.</p><p class=\"govuk-body\">Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.</p>",
+                            html: "<p class=\"govuk-body\">" + words.person.rejectWarning.cannotSubmit + "</p><p class=\"govuk-body\">" + words.person.rejectWarning.deletion + "</p><p class=\"govuk-body\">" + words.person.rejectWarning.checkFirst + "</p>",
                             classes: "govuk-!-margin-bottom-0"
                           }) }}
                         </div>
@@ -344,18 +345,18 @@
                     {% if not app.canDecide %}
                       <div class="govuk-grid-row govuk-!-margin-top-6">
                         <div class="govuk-grid-column-two-thirds">
-                          {{ holderMessage.inset(app.holder, "application") }}
+                          {{ holderMessage.inset(app.holder, words.person.holderNoun) }}
                         </div>
                       </div>
                     {% endif %}
                     {% if app.canDecide %}
                         <div class="govuk-button-group govuk-!-margin-top-6 govuk-!-margin-bottom-0">
                           {{ govukButton({
-                            html: 'Accept<span class="govuk-visually-hidden"> ' + person.name + '</span>',
+                            html: words.person.accept + '<span class="govuk-visually-hidden"> ' + person.name + '</span>',
                             href: detailsBase + "/accept-application?id=" + person.id
                           }) }}
                           {{ govukButton({
-                            html: 'Reject<span class="govuk-visually-hidden"> ' + person.name + '</span>',
+                            html: words.person.reject + '<span class="govuk-visually-hidden"> ' + person.name + '</span>',
                             classes: "govuk-button--warning",
                             href: detailsBase + "/reject-application?id=" + person.id
                           }) }}

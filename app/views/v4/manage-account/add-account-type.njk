@@ -10,14 +10,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-account/add-account-type") %}
 
 {% block pageTitle %}
-  Which type of account user do you want them to be? – pEPR – GOV.UK
+  {{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = "/" + version + "/manage-account/add-team-member" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -32,7 +33,7 @@
           name: "a21acc-user-type",
           fieldset: {
             legend: {
-              text: "Which type of account user do you want them to be?",
+              text: words.legend,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -40,14 +41,14 @@
           items: [
             {
               value: "basic",
-              text: "Basic user",
+              text: words.options.basic,
               checked: checked("a21acc-user-type", "basic")
             },
             {
               value: "admin",
-              text: "Admin user",
+              text: words.options.admin,
               hint: {
-                text: "Admin users can add and remove team members"
+                text: words.options.adminHint
               },
               checked: checked("a21acc-user-type", "admin")
             }
@@ -55,7 +56,7 @@
         }) }}
 
         {{ govukButton({
-          text: "Continue"
+          text: words.continue
         }) }}
 
       </form>

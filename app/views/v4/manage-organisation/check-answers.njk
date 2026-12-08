@@ -18,14 +18,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/check-answers") %}
 
 {% block pageTitle %}
-  Check the details of the nominated approved person before confirming – pEPR: Regulators' Service – GOV.UK
+  {{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -34,10 +35,10 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">Check the details of the nominated approved person before confirming</h1>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
     {% set nominatedText %}
-      {% if data['a21org-nominated-new-ap'] === 'yes' %}Yes{% else %}No{% endif %}
+      {% if data['a21org-nominated-new-ap'] === 'yes' %}{{ words.answers.yes }}{% else %}{{ words.answers.no }}{% endif %}
     {% endset %}
 
     {% set nameText %}
@@ -51,7 +52,7 @@
       rows: [
         {
           key: {
-            text: "Has a new approved person been nominated?"
+            text: words.rows.nominated.key
           },
           value: {
             text: nominatedText | trim
@@ -60,15 +61,15 @@
             items: [
               {
                 href: moBase + "/nominated-new-ap?a21org-change=true",
-                text: "Change",
-                visuallyHiddenText: "whether a new approved person has been nominated"
+                text: words.change,
+                visuallyHiddenText: words.rows.nominated.changeHidden
               }
             ]
           }
         } if not nominateOnly else false,
         {
           key: {
-            text: "Name"
+            text: words.rows.name.key
           },
           value: {
             text: nameText | trim
@@ -77,15 +78,15 @@
             items: [
               {
                 href: moBase + "/new-ap-name?a21org-change=true",
-                text: "Change",
-                visuallyHiddenText: "name"
+                text: words.change,
+                visuallyHiddenText: words.rows.name.changeHidden
               }
             ]
           }
         },
         {
           key: {
-            text: "Email address"
+            text: words.rows.email.key
           },
           value: {
             text: data['a21org-new-ap-email']
@@ -94,8 +95,8 @@
             items: [
               {
                 href: moBase + "/new-ap-email?a21org-change=true",
-                text: "Change",
-                visuallyHiddenText: "email address"
+                text: words.change,
+                visuallyHiddenText: words.rows.email.changeHidden
               }
             ]
           }
@@ -106,7 +107,7 @@
     <form method="post" action="{{ moBase }}/check-answers">
 
       {{ govukButton({
-        text: "Continue"
+        text: words.continue
       }) }}
 
     </form>

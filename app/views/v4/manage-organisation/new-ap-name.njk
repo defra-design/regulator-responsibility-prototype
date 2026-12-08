@@ -12,14 +12,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/new-ap-name") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errorSummary }}What is the name of the nominated approved person? – pEPR: Regulators' Service – GOV.UK
+  {{ words.errorPrefix if errorSummary }}{{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -30,7 +31,7 @@
 
     {% if errorSummary %}
       {{ govukErrorSummary({
-        titleText: "There is a problem",
+        titleText: words.errorSummaryTitle,
         errorList: errorSummary
       }) }}
     {% endif %}
@@ -39,7 +40,7 @@
 
       {% call govukFieldset({
         legend: {
-          text: "What is the name of the nominated approved person?",
+          text: words.legend,
           isPageHeading: true,
           classes: "govuk-fieldset__legend--l"
         }
@@ -47,7 +48,7 @@
 
         {{ govukInput({
           label: {
-            text: "First name"
+            text: words.firstName
           },
           id: "a21org-new-ap-first-name",
           name: "a21org-new-ap-first-name",
@@ -59,7 +60,7 @@
 
         {{ govukInput({
           label: {
-            text: "Last name"
+            text: words.lastName
           },
           id: "a21org-new-ap-last-name",
           name: "a21org-new-ap-last-name",
@@ -72,7 +73,7 @@
       {% endcall %}
 
       {{ govukButton({
-        text: "Continue"
+        text: words.continue
       }) }}
 
     </form>

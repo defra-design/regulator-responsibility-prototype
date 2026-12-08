@@ -19,14 +19,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/confirm-remove") %}
 
 {% block pageTitle %}
-  {% if errorList %}Error: {% endif %}You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account – pEPR: Regulators' Service – GOV.UK
+  {{ words.errorPrefix if errorList }}{{ words.pageTitle | fill({ name: person.name | escape, orgName: organisation.orgName | escape }) | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -36,16 +37,16 @@
   <div class="govuk-grid-column-two-thirds">
 
     {% if errorList %}
-      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+      {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
     {% endif %}
-    <h1 class="govuk-heading-l">You have selected {{ person.name }} to be removed from {{ organisation.orgName }} account</h1>
+    <h1 class="govuk-heading-l">{{ words.heading | fill({ name: person.name, orgName: organisation.orgName }) }}</h1>
 
     {{ govukWarningText({
-      text: "The organisation will not be able to submit packaging data until it has a new approved person.",
-      iconFallbackText: "Warning"
+      text: words.warning.text,
+      iconFallbackText: words.warning.iconFallback
     }) }}
 
-    <p class="govuk-body">Any delegated persons linked to the organisation will receive an email telling them they are basic users and unable to submit data.</p>
+    <p class="govuk-body">{{ words.delegatedPersons }}</p>
 
     {# No query string on the action: the POST handler reads neither parameter,
        and the organisation and person were both put in session by the GET that
@@ -55,14 +56,14 @@
         {{ govukTextarea({
           name: "remove-reason",
           id: "remove-reason",
-          label: { text: "[Label]", classes: "govuk-label--s" },
-          hint: { text: "[Hint]" },
+          label: { text: words.reason.label, classes: "govuk-label--s" },
+          hint: { text: words.reason.hint },
           errorMessage: errors.reason if errors and errors.reason else undefined
         }) }}
       {% endif %}
 
       {{ govukButton({
-        text: "Continue"
+        text: words.continue
       }) }}
 
     </form>

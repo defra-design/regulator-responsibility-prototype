@@ -10,14 +10,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-account/add-team-member") %}
 
 {% block pageTitle %}
-  What is their email address? – pEPR – GOV.UK
+  {{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = "/" + version + "/manage-account/index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -30,12 +31,12 @@
 
         {{ govukInput({
           label: {
-            text: "What is their email address?",
+            text: words.label,
             isPageHeading: true,
             classes: "govuk-label--l"
           },
           hint: {
-            text: "We ask for this so we can invite them to join your team."
+            text: words.hint
           },
           id: "a21acc-email",
           name: "a21acc-email",
@@ -46,7 +47,7 @@
         }) }}
 
         {{ govukButton({
-          text: "Continue"
+          text: words.continue
         }) }}
 
       </form>

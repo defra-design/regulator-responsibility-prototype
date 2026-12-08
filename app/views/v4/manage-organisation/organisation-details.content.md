@@ -1,0 +1,134 @@
+---
+# THE ORGANISATION PAGE
+# One page for the admin user and the basic user, opened from the search
+# results and from the approved person applications list:
+#   /v4/manage-organisation/organisation-details?id=…
+# Drawn by organisation-details.njk. Each group below is one part of the
+# page, top to bottom. Change any words; keep the names before the colons.
+#
+# Text in curly brackets marks where data goes. Do not change it:
+#   {orgName}     the organisation's name
+#   {name}        the person's name
+#   {personType}  "an approved person" or "a delegated person", from
+#                 banners.personType
+#   {count}       how many applications are waiting in a tab
+#   {s}           "s" when that is not 1, from tabs.plural
+#   {verb}        what was done to the application: Accepted or Rejected
+#
+# Also uses words from other files, which are not repeated here:
+#   v4/includes/allocation/activity.content.md: "Enter a note", and the
+#     Application history section
+#   v4/includes/allocation/holder-message.content.md: the message when
+#     someone else holds the application
+section: Page title, back link, error title and missing values
+# The browser tab
+pageTitle: "{orgName} – pEPR: Regulators' Service – GOV.UK"
+back: Back
+# The title of the error box when a blank note is added
+errorSummaryTitle: There is a problem
+# Any row, when the value is missing
+notProvided: Not provided
+# The Companies House number row, when there is none
+notAvailable: Not available
+
+banners:
+  section: Banners after a change
+  # Once, after the approved person is removed
+  removed:
+    heading: "{name} has been removed."
+    body: The organisation has been notified by email.
+  # Once, after nominating a new approved person without removing anyone
+  nominated:
+    heading: "{name} has been nominated as the approved person."
+    body: The nomination is awaiting verification.
+  # Once, after the regulator accepts an application
+  accepted:
+    title: Application has been accepted
+    heading: "{name} is now {personType}"
+    body: The person has been notified by email.
+  # Once, after the regulator rejects an application
+  rejected:
+    title: Application has been rejected
+    heading: "{name} has been rejected as {personType} for {orgName}"
+    body: The organisation cannot submit data. An email has been sent to the applicant with the reason for rejection.
+  # Fills {personType} in the accepted and rejected headings
+  personType:
+    approved: an approved person
+    delegated: a delegated person
+
+summary:
+  section: Organisation summary
+  # The row names, top to bottom
+  rows:
+    orgId: Organisation ID
+    organisationType: Organisation type
+    registeredAddress: Registered address
+    companyNumber: Companies House number
+    registeredNation: Registered nation
+  # Under the Companies House number
+  companiesHouseLink: View on Companies House register
+  # Under the registered nation, when the organisation has applications
+  transferLink: Transfer to another environmental regulator
+
+tabs:
+  section: Tabs
+  # Hidden above the tabs: only screen readers hear it
+  title: Contents
+  # Each tab's name, and the words in it when it has no one
+  approved:
+    label: Approved person
+    empty: No approved person found.
+  delegated:
+    label: Delegated persons
+    empty: No delegated persons.
+  admin:
+    label: Admin users
+    empty: No admin users.
+  basic:
+    label: Basic users
+    empty: No basic users.
+  # Hidden after a tab's name when applications are waiting
+  pendingBadge: "({count} application{s} waiting for a decision)"
+  plural: s
+
+nomination:
+  section: Approved person tab, nominating
+  # The status tag on a person nominated this session
+  pending: Pending
+  # Shown when nobody holds or is applying for the approved person role
+  link: "[Nominate a new approved person]"
+
+person:
+  section: Each person's card
+  # The link beside an approved person's name, followed by their name as
+  # hidden text
+  remove: Remove
+  # The row names, top to bottom
+  rows:
+    status: Status
+    companyRole: Company role
+    # Only for a delegated person
+    employeeOfOrganisation: Employee of organisation
+    telephone: Telephone
+    email: Email
+    # Once decided, the rows that say who did it and when
+    actionedBy: "{verb} by"
+    actionedDate: "{verb} date"
+    rejectionReason: Reason for rejection
+  # The status, when the application was approved automatically, and the
+  # line under it
+  autoAccepted: Auto accepted
+  verified: Verified on Companies House
+  # On a delegated person waiting for the approved person to be decided
+  heldBack: You must accept or reject the approved person first.
+  # On a pending approved person, above the buttons
+  rejectWarning:
+    cannotSubmit: If you reject the approved person, the organisation will not be able to submit data.
+    deletion: It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.
+    checkFirst: Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.
+  # The word for the case in the message when someone else holds it
+  holderNoun: application
+  # The buttons, each followed by the person's name as hidden text
+  accept: Accept
+  reject: Reject
+---

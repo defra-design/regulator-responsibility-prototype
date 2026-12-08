@@ -14,14 +14,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-account/remove-team-member") %}
 
 {% block pageTitle %}
-  Remove {{ member.name }} from your team – pEPR – GOV.UK
+  {{ words.pageTitle | fill({ name: member.name }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = "/" + version + "/manage-account/index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -30,17 +31,17 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">Remove {{ member.name }} from your team</h1>
+      <h1 class="govuk-heading-l">{{ words.heading | fill({ name: member.name }) }}</h1>
 
-      <p class="govuk-body">If you remove {{ member.name }} from your team, they cannot access your organisation's account.</p>
+      <p class="govuk-body">{{ words.paragraphs.cannotAccess | fill({ name: member.name | escape }) | safe }}</p>
 
-      <p class="govuk-body">If you need them to work on the account in the future, you must invite them again</p>
+      <p class="govuk-body">{{ words.paragraphs.inviteAgain }}</p>
 
       <form class="form" method="post" action="remove-team-member">
         <input type="hidden" name="id" value="{{ member.id }}">
 
         {{ govukButton({
-          text: "Remove",
+          text: words.remove,
           classes: "govuk-button--warning"
         }) }}
 

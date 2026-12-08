@@ -25,8 +25,6 @@ const ALLOWED = {
 // Still to move. Each area's commit takes its entries off; done when empty.
 // A folder entry covers every file under it.
 const NOT_YET_MOVED = [
-  'app/views/v4/manage-organisation/',
-  'app/views/v4/manage-account/',
   'app/views/v4/submission-history/',
   'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk',
   'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk',

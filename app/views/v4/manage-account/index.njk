@@ -30,14 +30,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-account/index") %}
 
 {% block pageTitle %}
-  Manage account details – pEPR – GOV.UK
+  {{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back to home" %}
+  {% set backLinkText = words.backToHome %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -52,8 +53,8 @@
       {# Banners are read and cleared by the route, so each shows once. #}
       {% if inviteSentEmail %}
         {% set inviteBannerHtml %}
-          <p class="govuk-notification-banner__heading">You sent an invitation to {{ inviteSentEmail }}</p>
-          <p class="govuk-body">The organisation has been notified by email.</p>
+          <p class="govuk-notification-banner__heading">{{ words.banners.inviteSent.heading | fill({ email: inviteSentEmail }) }}</p>
+          <p class="govuk-body">{{ words.banners.inviteSent.body }}</p>
         {% endset %}
         {{ govukNotificationBanner({
           html: inviteBannerHtml,
@@ -69,7 +70,7 @@
          to an external organisation, and this is the regulator's own team. #}
       {% if removedName %}
         {% set removedBannerHtml %}
-          <h3 class="govuk-notification-banner__heading">{{ removedName }} has been removed.</h3>
+          <h3 class="govuk-notification-banner__heading">{{ words.banners.removed | fill({ name: removedName }) }}</h3>
         {% endset %}
         {{ govukNotificationBanner({
           html: removedBannerHtml,
@@ -77,10 +78,10 @@
         }) }}
       {% endif %}
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage account details</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ words.heading }}</h1>
 
       <p class="govuk-body govuk-!-margin-bottom-7">
-        <a href="{{ sectionPath }}/add-team-member" class="govuk-link govuk-link--no-visited-state">Add team member</a>
+        <a href="{{ sectionPath }}/add-team-member" class="govuk-link govuk-link--no-visited-state">{{ words.addTeamMember }}</a>
       </p>
 
       {# ============================================================ #}
@@ -105,7 +106,7 @@
         {% set invitationEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ invitation.email }}</span>{% endset %}
         {% set invitationStatusHtml %}
           {{ govukTag({
-            text: "Pending",
+            text: words.invitations.pending,
             classes: "govuk-tag--yellow govuk-!-font-size-16"
           }) }}
         {% endset %}
@@ -129,19 +130,19 @@
       {% if invitationRows.length %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
-            caption: "Pending invitations",
+            caption: words.invitations.caption,
             captionClasses: "govuk-table__caption--m",
             classes: "v4-compact-table govuk-!-margin-bottom-9",
             firstCellIsHeader: true,
             head: [
               {
-                text: "Email address"
+                text: words.invitations.columns.email
               },
               {
-                text: "User type"
+                text: words.invitations.columns.userType
               },
               {
-                text: "Status"
+                text: words.invitations.columns.status
               }
             ],
             rows: invitationRows
@@ -162,7 +163,7 @@
            would otherwise render at the default 19px. #}
         {% set memberNameHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.name }}</span>{% endset %}
         {% set memberEmailHtml %}<span class="govuk-!-font-size-16" spellcheck="false">{{ member.email }}</span>{% endset %}
-        {% set memberActionHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ sectionPath }}/remove-team-member?id={{ member.id }}">Remove<span class="govuk-visually-hidden"> {{ member.name }}</span></a>{% endset %}
+        {% set memberActionHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ sectionPath }}/remove-team-member?id={{ member.id }}">{{ words.members.remove }}<span class="govuk-visually-hidden"> {{ member.name }}</span></a>{% endset %}
         {% set memberRows = (memberRows.push([
           { html: memberNameHtml },
           { html: memberEmailHtml },
@@ -178,22 +179,22 @@
       {% if memberRows.length %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
-            caption: "Your team",
+            caption: words.members.caption,
             captionClasses: "govuk-table__caption--m",
             classes: "v4-compact-table",
             firstCellIsHeader: true,
             head: [
               {
-                text: "Team members"
+                text: words.members.columns.name
               },
               {
-                text: "Email address"
+                text: words.members.columns.email
               },
               {
-                text: "User type"
+                text: words.members.columns.userType
               },
               {
-                text: "Action"
+                text: words.members.columns.action
               }
             ],
             rows: memberRows
@@ -204,7 +205,7 @@
       {# v1's empty state, carried verbatim. Only reachable once every
          member has been removed and no invitation is outstanding. #}
       {% if not invitationRows.length and not memberRows.length %}
-        <p class="govuk-body">No team members have been invited yet.</p>
+        <p class="govuk-body">{{ words.members.empty }}</p>
       {% endif %}
 
     </div>

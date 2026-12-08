@@ -16,14 +16,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/index") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errorSummary }}What is the name or ID of the organisation you want to manage? – pEPR: Regulators' Service – GOV.UK
+  {{ words.errorPrefix if errorSummary }}{{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -34,7 +35,7 @@
 
     {% if errorSummary %}
       {{ govukErrorSummary({
-        titleText: "There is a problem",
+        titleText: words.errorSummaryTitle,
         errorList: errorSummary
       }) }}
     {% endif %}
@@ -43,12 +44,12 @@
 
       {{ govukInput({
         label: {
-          text: "What is the name or ID of the organisation you want to manage?",
+          text: words.label,
           isPageHeading: true,
           classes: "govuk-label--l"
         },
         hint: {
-          text: "For example, Acme Org Ltd or 123 456"
+          text: words.hint
         },
         id: "a21org-search",
         name: "a21org-search",
@@ -58,7 +59,7 @@
       }) }}
 
       {{ govukButton({
-        text: "Continue"
+        text: words.continue
       }) }}
 
     </form>

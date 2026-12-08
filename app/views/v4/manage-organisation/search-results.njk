@@ -14,14 +14,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/search-results") %}
 
 {% block pageTitle %}
-  Results – pEPR: Regulators' Service – GOV.UK
+  {{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -30,7 +31,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    <h1 class="govuk-heading-l">Results</h1>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
     {% if results.length > 0 %}
 
@@ -42,7 +43,7 @@
         {% set tableRows = (tableRows.push([
           { html: orgLink },
           { text: result.orgId },
-          { text: result.companyNumber or "Not available" }
+          { text: result.companyNumber or words.notAvailable }
         ]), tableRows) %}
       {% endfor %}
 
@@ -51,19 +52,19 @@
          content designer fills it in. #}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
         {{ govukTable({
-          caption: "[Table caption]",
+          caption: words.table.caption,
           captionClasses: "govuk-visually-hidden",
           head: [
-            { text: "Organisation" },
-            { text: "Organisation ID" },
-            { text: "Companies House number" }
+            { text: words.table.columns.organisation },
+            { text: words.table.columns.orgId },
+            { text: words.table.columns.companyNumber }
           ],
           rows: tableRows
         }) }}
       </div>
 
     {% else %}
-      <p class="govuk-body">No results found.</p>
+      <p class="govuk-body">{{ words.noResults }}</p>
     {% endif %}
 
   </div>

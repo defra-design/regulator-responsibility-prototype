@@ -15,14 +15,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/select-new-ap") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errorSummary }}Who has been nominated to apply as the new approved person? – pEPR: Regulators' Service – GOV.UK
+  {{ words.errorPrefix if errorSummary }}{{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -33,7 +34,7 @@
 
     {% if errorSummary %}
       {{ govukErrorSummary({
-        titleText: "There is a problem",
+        titleText: words.errorSummaryTitle,
         errorList: errorSummary
       }) }}
     {% endif %}
@@ -45,20 +46,20 @@
         id: "a21org-new-ap-selection",
         fieldset: {
           legend: {
-            text: "Who has been nominated to apply as the new approved person?",
+            text: words.legend,
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          text: "Select an existing member of this account, or someone new."
+          text: words.hint
         },
         errorMessage: errors['a21org-new-ap-selection'] if errors,
         items: radioItems
       }) }}
 
       {{ govukButton({
-        text: "Continue"
+        text: words.continue
       }) }}
 
     </form>

@@ -12,14 +12,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/new-ap-email") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errorSummary }}What is their email address? – pEPR: Regulators' Service – GOV.UK
+  {{ words.errorPrefix if errorSummary }}{{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = backHref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -30,7 +31,7 @@
 
     {% if errorSummary %}
       {{ govukErrorSummary({
-        titleText: "There is a problem",
+        titleText: words.errorSummaryTitle,
         errorList: errorSummary
       }) }}
     {% endif %}
@@ -39,12 +40,12 @@
 
       {{ govukInput({
         label: {
-          text: "What is their email address?",
+          text: words.label,
           isPageHeading: true,
           classes: "govuk-label--l"
         },
         hint: {
-          text: "An email will be sent to them telling them how to apply to be a nominated person. You will need to accept or reject their application."
+          text: words.hint
         },
         id: "a21org-new-ap-email",
         name: "a21org-new-ap-email",
@@ -56,7 +57,7 @@
       }) }}
 
       {{ govukButton({
-        text: "Continue"
+        text: words.continue
       }) }}
 
     </form>
