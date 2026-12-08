@@ -1,4 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/registration/index") %}
 
 {# Option 2's registration list, word for word, with allocation added:
    the action messages under the standing paragraph, the admin user's
@@ -8,7 +9,7 @@
    See registration/includes/submissions-tabs.njk for the tabs. #}
 
 {% block pageTitle %}
-  {% if searchError %}Error: {% endif %}Manage registration submissions – pEPR – GOV.UK
+  {{ words.errorPrefix if searchError }}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
@@ -16,7 +17,7 @@
      one row. Calling govukBackLink directly, as this page used to, drops the
      language selector — the regulator index has always had it. #}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back to home" %}
+  {% set backLinkText = words.backToHome %}
   {% set backLinkHref = "/" + version + "/regulator-index" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -26,7 +27,7 @@
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
 
-      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Manage registration submissions</h1>
+      <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ words.heading }}</h1>
 
       {# The current service says up front that the list is partial — current
          pending plus the latest actioned — and where the rest lives. Without it
@@ -38,7 +39,7 @@
          down to the search panel is unchanged. #}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <p class="govuk-body govuk-!-margin-bottom-7">This list shows the current pending submissions and the latest actioned submissions. To view older submissions <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.</p>
+          {% set _introLinkHtml %}<a href="#" class="govuk-link govuk-link--no-visited-state">{{ words.introLink }}</a>{% endset %}<p class="govuk-body govuk-!-margin-bottom-7">{{ words.intro | fill({ link: _introLinkHtml }) | safe }}</p>
         </div>
       </div>
 
@@ -49,7 +50,7 @@
       {# ============================================================ #}
       {% if searchError %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.search.errorSummaryTitle,
           errorList: [{ text: searchError, href: "#option-2-reg-search" }]
         }) }}
       {% endif %}
@@ -65,7 +66,7 @@
               hiddenFields: { tab: activeTab, "producer-type": producerType },
               id: "option-2-reg-search",
               name: "reg-search",
-              label: "Search by organisation name, ID or reference number",
+              label: words.search.label,
               searchTerm: searchTerm,
               errorMessage: { text: searchError } if searchError else undefined
             }) }}
@@ -77,8 +78,8 @@
         <div data-results>
           {% if searchTerm and not searchError %}
             <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-              {{ searchResults | length }} result{{ "s" if searchResults | length != 1 }} for "<strong>{{ searchTerm }}</strong>".
-              <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">Clear search</a>
+              {{ words.search.resultsFor | fill({ count: searchResults | length, s: (words.search.plural if searchResults | length != 1 else ""), term: searchTerm | escape }) | safe }}
+              <a href="{{ pagePath }}?tab={{ activeTab }}&producer-type={{ producerType }}" class="govuk-link govuk-!-margin-left-2">{{ words.search.clearSearch }}</a>
             </p>
             {% if searchResults | length > 0 %}
               {# Rows are built first, then handed to govukTable — Nunjucks has
@@ -86,20 +87,20 @@
               {% import "v4/includes/allocation/table-cells.njk" as searchAlloc with context %}
               {% import "v4/registration/includes/previous-submissions.njk" as prevSubs with context %}
               {% set searchHead = [
-                { text: "Organisation name" },
-                { text: "Organisation ID" },
-                { text: "Reference number" },
-                { text: "Producer type" }
+                { text: words.search.columns.orgName },
+                { text: words.search.columns.orgId },
+                { text: words.search.columns.reference },
+                { text: words.search.columns.producerType }
               ] %}
               {% if areaFilter %}
-                {% set _ = searchHead.push({ text: "Area" }) %}
+                {% set _ = searchHead.push({ text: words.areaFlag.area }) %}
               {% endif %}
               {% if not resubmissionTree %}
-                {% set _ = searchHead.push({ text: "Submission type" }) %}
+                {% set _ = searchHead.push({ text: words.search.columns.submissionType }) %}
               {% endif %}
-              {% set _ = searchHead.push({ text: "Submission status" }) %}
+              {% set _ = searchHead.push({ text: words.search.columns.submissionStatus }) %}
               {% if a21.isAdmin %}
-                {% set _ = searchHead.push({ text: "Assigned to" }) %}
+                {% set _ = searchHead.push({ text: words.search.columns.assignedTo }) %}
               {% endif %}
               {% set searchRows = [] %}
               {% for reg in searchResults %}
@@ -117,7 +118,7 @@
                   {% set _ = searchRow.push({ text: reg.area or '—' }) %}
                 {% endif %}
                 {% if not resubmissionTree %}
-                  {% set _ = searchRow.push({ text: "Re-submission" if reg.isResubmission else "First submission" }) %}
+                  {% set _ = searchRow.push({ text: words.search.submissionType.resubmission if reg.isResubmission else words.search.submissionType.firstSubmission }) %}
                 {% endif %}
                 {% set _ = searchRow.push({ html: regStatusHtml }) %}
                 {% if a21.isAdmin %}
@@ -134,7 +135,7 @@
               {% if resubmissionTree %}
                 <div class="moj-scrollable-pane" role="region" tabindex="0">
                   <table class="govuk-table v4-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-                    <caption class="govuk-table__caption govuk-visually-hidden">Search results</caption>
+                    <caption class="govuk-table__caption govuk-visually-hidden">{{ words.search.resultsCaption }}</caption>
                     <thead class="govuk-table__head">
                       <tr class="govuk-table__row">
                         {% for heading in searchHead %}<th scope="col" class="govuk-table__header">{{ heading.text }}</th>{% endfor %}
@@ -154,7 +155,7 @@
               {% else %}
               <div class="moj-scrollable-pane" role="region" tabindex="0">
                 {{ govukTable({
-                  caption: "Search results",
+                  caption: words.search.resultsCaption,
                   captionClasses: "govuk-visually-hidden",
                   classes: "v4-compact-table govuk-!-margin-top-3 govuk-!-margin-bottom-0",
                   head: searchHead,
@@ -163,7 +164,7 @@
               </div>
               {% endif %}
             {% else %}
-              <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Check the spelling, or search for part of the organisation name or ID.</p>
+              <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.search.noResults }}</p>
             {% endif %}
           {% endif %}
         </div>
@@ -176,25 +177,25 @@
       {# The defra-internal-frontend package's sub navigation, imported in
          layouts/main.njk. #}
       {{ wrcSubnavigation({
-        ariaLabel: "Filter by producer type",
+        ariaLabel: words.producerTypeNav.ariaLabel,
         items: [
           {
-            text: "Direct producers: Large",
+            text: words.producerTypeNav.large,
             href: "?producer-type=large-producer&tab=" + activeTab + _searchSuffix,
             current: producerType == 'large-producer'
           },
           {
-            text: "Direct producers: Small",
+            text: words.producerTypeNav.small,
             href: "?producer-type=small-producer&tab=" + activeTab + _searchSuffix,
             current: producerType == 'small-producer'
           },
           {
-            text: "Compliance schemes: Large",
+            text: words.producerTypeNav.schemeLarge,
             href: "?producer-type=compliance-scheme-large&tab=" + activeTab + _searchSuffix,
             current: producerType == 'compliance-scheme-large'
           },
           {
-            text: "Compliance schemes: Small",
+            text: words.producerTypeNav.schemeSmall,
             href: "?producer-type=compliance-scheme-small&tab=" + activeTab + _searchSuffix,
             current: producerType == 'compliance-scheme-small'
           }
@@ -216,7 +217,7 @@
          format it actually serves. Mirrors the certificates list. #}
       {# The file follows the sort on screen, if the reader sorted the list. #}
       {{ govukButton({
-        text: "Download report (CSV)",
+        text: words.producerTypeNav.download,
         href: "/" + version + "/registration/export-all?producer-type=" + producerType + (("&sort=" + (exportSort | urlencode)) if exportSort else ""),
         classes: "govuk-button--secondary govuk-!-margin-top-6 govuk-!-margin-bottom-6"
       }) }}

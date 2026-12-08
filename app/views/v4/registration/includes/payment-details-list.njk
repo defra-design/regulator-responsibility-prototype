@@ -15,6 +15,7 @@
    Expects: submission (feeBreakdown amounts formatted by the route)
    ============================================================ #}
 
+{% set _words = pageContent("v4/registration/includes/payment-details-list") -%}
 {% if submission.feeBreakdown %}
   {% set fees = submission.feeBreakdown %}
   {% set feeRows = [] %}
@@ -33,13 +34,13 @@
   {# The sub-total amount stays at normal weight; only the total outstanding
      is bold, as on the live service. #}
   {% set _ = feeRows.push([
-    { text: "Sub-total", classes: "govuk-!-font-weight-bold" },
+    { text: _words.subTotal, classes: "govuk-!-font-weight-bold" },
     { text: "" },
     { text: "" },
     { text: "£" + (fees.formattedSubTotal or fees.subTotal), format: "numeric" }
   ]) %}
   {% set _ = feeRows.push([
-    { text: "Total outstanding", classes: "govuk-!-font-weight-bold" },
+    { text: _words.totalOutstanding, classes: "govuk-!-font-weight-bold" },
     { text: "" },
     { text: "" },
     { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>", format: "numeric" }
@@ -47,13 +48,13 @@
 
   <div class="moj-scrollable-pane" role="region" tabindex="0">
     {{ govukTable({
-      caption: "Payment details",
+      caption: _words.caption,
       captionClasses: "govuk-visually-hidden",
       head: [
-        { text: "Items" },
-        { text: "Description" },
-        { text: "Units" },
-        { text: "Amount", format: "numeric" }
+        { text: _words.columns.items },
+        { text: _words.columns.description },
+        { text: _words.columns.units },
+        { text: _words.columns.amount, format: "numeric" }
       ],
       rows: feeRows
     }) }}
@@ -74,15 +75,15 @@
     {% endif %}
   {% endset %}
   {% set _ = paymentRows.push({
-    key: { text: "Application fee" },
+    key: { text: _words.applicationFee },
     value: { html: applicationFeeHtml }
   }) %}
   {% set _ = paymentRows.push({
-    key: { text: "Sub-total" },
+    key: { text: _words.subTotal },
     value: { html: "<strong>£" + (fees.formattedSubTotal or fees.subTotal) + "</strong>" }
   }) %}
   {% set _ = paymentRows.push({
-    key: { text: "Total outstanding" },
+    key: { text: _words.totalOutstanding },
     value: { html: "<strong>£" + (fees.formattedTotalOutstanding or fees.totalOutstanding) + "</strong>" }
   }) %}
 
@@ -101,10 +102,10 @@
     name: "offline-payment",
     classes: "govuk-input--width-10",
     label: {
-      text: "Offline payment details"
+      text: _words.offlinePayment.label
     },
     hint: {
-      text: "Include details of any offline payments, for example, £600.00 or £193.54. Adjustments can also be added, including for negative amounts.",
+      text: _words.offlinePayment.hint,
       classes: "govuk-!-width-two-thirds"
     },
     prefix: {
@@ -114,6 +115,6 @@
     spellcheck: false
   }) }}
   {{ govukButton({
-    text: "Submit offline payment"
+    text: _words.offlinePayment.button
   }) }}
 </form>

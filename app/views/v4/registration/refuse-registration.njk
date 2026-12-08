@@ -14,14 +14,15 @@
 
 {% extends "layouts/" + version + ".njk" %}
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+{% set words = pageContent("v4/registration/refuse-registration") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}{{ "Reject re-submission" if submission.isResubmission else "Refuse registration" }} - {{ submission.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ (words.pageTitle.resubmission if submission.isResubmission else words.pageTitle.original) | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/registration-details?ref=" + ref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -32,7 +33,7 @@
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -43,14 +44,14 @@
         {# Rejecting a re-submission leaves the original standing, so the
            hint about re-submitting and paying again is for originals only. #}
         {% set refuseHint = undefined if submission.isResubmission else {
-          html: "If you refuse this submission, the organisation will need to re-submit their application and pay any associated fee."
+          html: words.hint
         } %}
         {{ govukCharacterCount({
           name: "refuse-reason",
           id: "refuse-reason",
           maxlength: 500,
           label: {
-            text: "Why are you rejecting this re-submission?" if submission.isResubmission else "Why are you refusing this registration submission?",
+            text: words.label.resubmission if submission.isResubmission else words.label.original,
             classes: "govuk-label--l",
             isPageHeading: true
           },
@@ -60,10 +61,10 @@
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Continue"
+            text: words.continue
           }) }}
 
-          <a class="govuk-link" href="{{ detailsBase }}/registration-details?ref={{ ref }}">Cancel</a>
+          <a class="govuk-link" href="{{ detailsBase }}/registration-details?ref={{ ref }}">{{ words.cancel }}</a>
         </div>
 
       </form>

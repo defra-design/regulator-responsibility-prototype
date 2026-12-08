@@ -11,14 +11,15 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/registration/grant-registration") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}{{ "Accept re-submission" if submission.isResubmission else "Grant registration" }} - {{ submission.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ (words.pageTitle.resubmission if submission.isResubmission else words.pageTitle.original) | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/registration-details?ref=" + ref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -29,7 +30,7 @@
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -41,19 +42,19 @@
           name: "confirm-grant",
           fieldset: {
             legend: {
-              text: "Are you sure you want to accept this re-submission?" if submission.isResubmission else "Are you sure you want to grant this registration?",
+              text: words.legend.resubmission if submission.isResubmission else words.legend.original,
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
           },
           errorMessage: errors.confirmGrant if errors,
           items: [
-            { value: "yes", text: "Yes" },
-            { value: "no", text: "No" }
+            { value: "yes", text: words.options.yes },
+            { value: "no", text: words.options.no }
           ]
         }) }}
 
-        {{ govukButton({ text: "Continue" }) }}
+        {{ govukButton({ text: words.continue }) }}
       </form>
     </div>
   </div>

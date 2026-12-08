@@ -33,6 +33,7 @@
      listPagination   { currentPage, totalPages, baseUrl } for the page links
    ============================================================ #}
 
+{% set _words = pageContent("v4/registration/includes/submissions-tabs") -%}
 {% import "v4/includes/allocation/table-cells.njk" as alloc with context %}
 {# Feature toggle (?resubmissions=tree): previous submissions under each
    re-submission replace the Submission type and Re-submission status columns
@@ -59,14 +60,14 @@
     {% if kind == 'completed' %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          <p class="govuk-body">Showing submissions from the last 12 months. Find historical submissions on the <a class="govuk-link" href="/{{ version }}/manage-organisation/index">organisation details page</a>.</p>
+          {% set _noticeLinkHtml %}<a class="govuk-link" href="/{{ version }}/manage-organisation/index">{{ _words.completedNoticeLink }}</a>{% endset %}<p class="govuk-body">{{ _words.completedNotice | fill({ link: _noticeLinkHtml }) | safe }}</p>
         </div>
       </div>
     {% endif %}
 
     {% if tab.data and tab.data.length > 0 %}
       {{ alloc.errorOpen(kind, id) }}
-      {{ alloc.buttons(kind, id, allocActionBase, captionText, 'submissions') }}
+      {{ alloc.buttons(kind, id, allocActionBase, captionText, _words.buttonsNoun) }}
       {{ alloc.open(kind) }}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
@@ -76,28 +77,28 @@
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             {{ alloc.headLead(kind, id) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: "Organisation name", sort: listSort, firstColumn: true }) }}
-            {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: "Organisation ID", sort: listSort }) }}
-            {{ wrcSortingColumnHeader({ columnName: "reference", columnLabel: "Reference number", sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: _words.columns.orgName, sort: listSort, firstColumn: true }) }}
+            {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: _words.columns.orgId, sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "reference", columnLabel: _words.columns.reference, sort: listSort }) }}
             {# Work tabs open oldest first, Completed newest first (the route). #}
-            {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: "Date submitted", sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
+            {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: _words.columns.dateSubmitted, sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {# The registration year the submission is FOR, which is not the year
                it arrived in: a producer registers by 1 October for the year after,
                and a late one registers for a year already under way. Sorting on
                Date submitted therefore interleaves the years rather than
                separating them, which is why the column is here and not implied.
                Not format: "numeric" — a year is a label, not a quantity. #}
-            {{ wrcSortingColumnHeader({ columnName: "year", columnLabel: "Relevant year", sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "year", columnLabel: _words.columns.relevantYear, sort: listSort }) }}
             {# Filtering submissions by area flag (brief 2026-11-19-allocation-by-region). #}
             {% if areaFilter %}
-              {{ wrcSortingColumnHeader({ columnName: "area", columnLabel: "Area", sort: listSort }) }}
+              {{ wrcSortingColumnHeader({ columnName: "area", columnLabel: _words.areaFlag.area, sort: listSort }) }}
             {% endif %}
             {# A refusal or cancellation leaves the producer owing a new
                registration, so Completed tracks whether that has arrived yet. #}
             {% if id == 'completed' and not resubmissionTree %}
-              {{ wrcSortingColumnHeader({ columnName: "resubmissionStatus", columnLabel: "Re-submission status", sort: listSort }) }}
+              {{ wrcSortingColumnHeader({ columnName: "resubmissionStatus", columnLabel: _words.columns.resubmissionStatus, sort: listSort }) }}
             {% endif %}
-            {{ alloc.headTrail(kind, none if resubmissionTree else "Submission type", false, listSort) }}
+            {{ alloc.headTrail(kind, none if resubmissionTree else _words.columns.submissionType, false, listSort) }}
           </tr>
         </thead>
         <tbody class="govuk-table__body">
@@ -122,7 +123,7 @@
                   {% endif %}
                 </td>
               {% endif %}
-              {{ alloc.rowTrail(kind, reg, reg.displayStatus, reg.displayStatusClass, none if resubmissionTree else ("Re-submission" if reg.isResubmission else "First submission")) }}
+              {{ alloc.rowTrail(kind, reg, reg.displayStatus, reg.displayStatusClass, none if resubmissionTree else (_words.submissionType.resubmission if reg.isResubmission else _words.submissionType.firstSubmission)) }}
             </tr>
             {% if resubmissionTree %}
               {{ prevSubs.rows({ row: reg, parentId: treeId, lead: kind in ['unassigned', 'team', 'mine'], span: 3, cells: ['date', 'year', 'area'] if areaFilter else ['date', 'year'], statusSpan: 1 if kind in ['unassigned', 'mine', 'own'] else 2 }) }}

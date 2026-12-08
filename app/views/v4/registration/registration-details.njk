@@ -25,35 +25,37 @@
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/registration/registration-details") %}
 
 {% block pageTitle %}
-  {{ submission.orgName }} - Registration submission details - GOV.UK
+  {{ words.pageTitle | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = listUrl %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% set submissionDateHtml %}
   {% if submission.time and submission.date %}
-    {{ submission.time }} on {{ submission.date }}
+    {{ words.submissionDetails.submittedAt | fill({ time: submission.time, date: submission.date }) }}
   {% elif submission.date %}
     {{ submission.date }}
   {% else %}
-    Not provided
+    {{ words.submissionDetails.notProvided }}
   {% endif %}
 {% endset %}
 
 {% block content %}
 {# A blank case note: the summary goes at the top of the page, as on CSoC;
-   the activity component shows the message by the note field. #}
+   the activity component shows the message by the note field, and its
+   error words are the note field's own (activity.content.md). #}
 {% if commentError %}
-  {{ govukErrorSummary({
-    titleText: "There is a problem",
-    errorList: [{ text: "Enter a note", href: "#comment-text" }]
+  {% set _activityWords = pageContent("v4/includes/allocation/activity") %}{{ govukErrorSummary({
+    titleText: words.errorSummaryTitle,
+    errorList: [{ text: _activityWords.note.error, href: "#comment-text" }]
   }) }}
 {% endif %}
 
@@ -75,14 +77,14 @@
         <div class="govuk-grid-column-two-thirds">
           {% set grantBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {% if submission.isResubmission %}{{ submission.orgName }}'s re-submission has been accepted{% else %}{{ submission.orgName }}'s submission has been granted{% endif %}
+              {{ (words.banners.grant.resubmissionHeading if submission.isResubmission else words.banners.grant.heading) | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <p class="govuk-body">{{ words.banners.grant.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: grantBannerHtml,
             type: "success",
-            titleText: "Re-submission has been accepted" if submission.isResubmission else "Submission has been granted"
+            titleText: words.banners.grant.resubmissionTitle if submission.isResubmission else words.banners.grant.title
           }) }}
         </div>
       </div>
@@ -91,14 +93,14 @@
         <div class="govuk-grid-column-two-thirds">
           {% set refuseBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {% if submission.isResubmission %}{{ submission.orgName }}'s re-submission has been rejected{% else %}{{ submission.orgName }}'s registrationsubmission has been refused{% endif %}
+              {{ (words.banners.refuse.resubmissionHeading if submission.isResubmission else words.banners.refuse.heading) | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <p class="govuk-body">{{ words.banners.refuse.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: refuseBannerHtml,
             type: "error",
-            titleText: "Re-submission has been rejected" if submission.isResubmission else "Submission has been refused"
+            titleText: words.banners.refuse.resubmissionTitle if submission.isResubmission else words.banners.refuse.title
           }) }}
         </div>
       </div>
@@ -107,13 +109,13 @@
         <div class="govuk-grid-column-two-thirds">
           {% set cancelBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s registration has been cancelled
+              {{ words.banners.cancel.heading | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <p class="govuk-body">{{ words.banners.cancel.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: cancelBannerHtml,
-            titleText: "Registration has been cancelled"
+            titleText: words.banners.cancel.title
           }) }}
         </div>
       </div>
@@ -122,13 +124,13 @@
         <div class="govuk-grid-column-two-thirds">
           {% set queryBannerHtml %}
             <h3 class="govuk-notification-banner__heading">
-              {{ submission.orgName }}'s submission has been queried
+              {{ words.banners.query.heading | fill({ orgName: submission.orgName | escape }) | safe }}
             </h3>
-            <p class="govuk-body">The organisation has been notified by email.</p>
+            <p class="govuk-body">{{ words.banners.query.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: queryBannerHtml,
-            titleText: "Submission has been queried"
+            titleText: words.banners.query.title
           }) }}
         </div>
       </div>
@@ -136,14 +138,14 @@
 
     {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
 
-    {{ wrcHeading({ text: submission.orgName, caption: "Manage registration submissions" }) }}
+    {{ wrcHeading({ text: submission.orgName, caption: words.caption }) }}
 
     {% include "v4/registration/includes/organisation-summary.njk" %}
 
     {% set baseRows = [
       {
         key: {
-          text: "Submitted"
+          text: words.submissionDetails.rows.submitted
         },
         value: {
           html: submissionDateHtml
@@ -151,50 +153,50 @@
       },
       {
         key: {
-          text: "Submitted on time"
+          text: words.submissionDetails.rows.submittedOnTime
         },
         value: {
-          html: "Yes"
+          html: words.submissionDetails.submittedOnTime
         }
       },
       {
         key: {
-          text: "Submitted by"
+          text: words.submissionDetails.rows.submittedBy
         },
         value: {
-          html: submission.submittedBy if submission.submittedBy else "Not provided"
+          html: submission.submittedBy if submission.submittedBy else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Account role"
+          text: words.submissionDetails.rows.accountRole
         },
         value: {
-          html: submission.accountRole if submission.accountRole else "Not provided"
+          html: submission.accountRole if submission.accountRole else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Telephone"
+          text: words.submissionDetails.rows.telephone
         },
         value: {
-          html: submission.telephone if submission.telephone else "Not provided"
+          html: submission.telephone if submission.telephone else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Email"
+          text: words.submissionDetails.rows.email
         },
         value: {
-          text: submission.email if submission.email else "Not provided"
+          text: submission.email if submission.email else words.submissionDetails.notProvided
         }
       },
       {
         key: {
-          text: "Declared by"
+          text: words.submissionDetails.rows.declaredBy
         },
         value: {
-          html: submission.submittedBy if submission.submittedBy else "Not provided"
+          html: submission.submittedBy if submission.submittedBy else words.submissionDetails.notProvided
         }
       }
     ] %}
@@ -203,16 +205,16 @@
     {% set _acted = submission %}
     {% if _acted.actionedBy %}
       {% set _ = baseRows.push({
-        key: { text: _acted.actionVerb + " by" },
+        key: { text: words.submissionDetails.rows.actionedBy | fill({ verb: _acted.actionVerb }) },
         value: { text: _acted.actionedBy }
       }) %}
       {% set _ = baseRows.push({
-        key: { text: _acted.actionVerb + " date" },
+        key: { text: words.submissionDetails.rows.actionedDate | fill({ verb: _acted.actionVerb }) },
         value: { text: _acted.actionStamp }
       }) %}
       {% if _acted.actionReason %}
         {% set _ = baseRows.push({
-          key: { text: "Reason" },
+          key: { text: words.submissionDetails.rows.reason },
           value: { text: _acted.actionReason }
         }) %}
       {% endif %}
@@ -222,7 +224,7 @@
       {% if downloadUrl %}
         {% set _ = baseRows.push({
           key: {
-            text: "Organisation details"
+            text: words.submissionDetails.rows.organisationDetails
           },
           value: {
             html: submission.organisationDetailsFile
@@ -231,8 +233,8 @@
             items: [
               {
                 href: downloadUrl,
-                text: "Download",
-                visuallyHiddenText: "organisation details file"
+                text: words.submissionDetails.download,
+                visuallyHiddenText: words.submissionDetails.downloadHidden
               }
             ]
           }
@@ -240,7 +242,7 @@
       {% else %}
         {% set _ = baseRows.push({
           key: {
-            text: "Organisation details"
+            text: words.submissionDetails.rows.organisationDetails
           },
           value: {
             html: submission.organisationDetailsFile
@@ -254,11 +256,11 @@
        still granted and valid. The re-submission is in the history. #}
     {% set summaryRows = [
       {
-        key: { text: "Submission type" },
-        value: { text: "Re-submission" if submission.isResubmission else "First submission" }
+        key: { text: words.submissionDetails.rows.submissionType },
+        value: { text: words.submissionDetails.submissionType.resubmission if submission.isResubmission else words.submissionDetails.submissionType.firstSubmission }
       },
       {
-        key: { text: "Submission status" },
+        key: { text: words.submissionDetails.rows.submissionStatus },
         value: { html: submissionStatusHtml | safe }
       }
     ] %}
@@ -268,16 +270,16 @@
     {# Feature flag a21-previous-submissions, off by default: a link to the
        Submission history page, in a new tab. #}
     {% if data['a21-previous-submissions'] == 'on' %}
-      {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">View submission history (opens in new tab)</a>{% endset %}
+      {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">{{ words.historyFlag.link }}</a>{% endset %}
       {% set _ = summaryRows.push({
-        key: { text: "Submission history" },
+        key: { text: words.historyFlag.rowName },
         value: { html: historyLinkHtml }
       }) %}
     {% endif %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
-    <h2 class="govuk-heading-m">Submission details</h2>
+    <h2 class="govuk-heading-m">{{ words.submissionDetails.heading }}</h2>
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         {{ govukSummaryList({ rows: summaryRows }) }}
@@ -290,15 +292,15 @@
        width, like the certificate's recycling obligations table. #}
     <hr class="govuk-section-break govuk-section-break--l">
 
-    <h2 class="govuk-heading-m">Payment details</h2>
+    <h2 class="govuk-heading-m">{{ words.sections.paymentDetails }}</h2>
     {% include "v4/registration/includes/payment-details-list.njk" %}
 
     <hr class="govuk-section-break govuk-section-break--l">
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        <h2 class="govuk-heading-m">Producer comments</h2>
-        <p class="govuk-body">We have provided the latest financial reports as requested. Let us know if you need any further information.'</p>
+        <h2 class="govuk-heading-m">{{ words.sections.producerComments }}</h2>
+        <p class="govuk-body">{{ words.sections.producerComment | safe }}</p>
       </div>
     </div>
 
@@ -306,8 +308,8 @@
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        <h2 class="govuk-heading-m">Regulator comments</h2>
-        <p class="govuk-body">Reviewed the provided documents and financial reports. All requirements appear to be met, but awaiting confirmation of compliance scheme membership. Please update with the latest supporting evidence if available.</p>
+        <h2 class="govuk-heading-m">{{ words.sections.regulatorComments }}</h2>
+        <p class="govuk-body">{{ words.sections.regulatorComment }}</p>
       </div>
     </div>
 
@@ -332,7 +334,7 @@
     {% if not allocation.canDecide %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {{ holderMessage.inset(allocation, "submission") }}
+          {{ holderMessage.inset(allocation, words.actions.caseNoun) }}
         </div>
       </div>
     {% endif %}
@@ -342,7 +344,7 @@
          or refused. #}
       {% if decidable %}
         {{ govukButton({
-          text: "Accept re-submission" if submission.isResubmission else "Grant registration",
+          text: words.actions.accept if submission.isResubmission else words.actions.grant,
           href: detailsBase + "/grant-registration?ref=" + submission.refNumber
         }) }}
       {% endif %}
@@ -351,7 +353,7 @@
          a granted registration can only be cancelled. #}
       {% if decidable %}
         {{ govukButton({
-          text: "Query registration",
+          text: words.actions.query,
           classes: "govuk-button--secondary",
           href: detailsBase + "/query-registration?ref=" + submission.refNumber
         }) }}
@@ -359,7 +361,7 @@
 
       {% if decidable %}
         {{ govukButton({
-          text: "Reject re-submission" if submission.isResubmission else "Refuse registration",
+          text: words.actions.reject if submission.isResubmission else words.actions.refuse,
           classes: "govuk-button--warning",
           href: detailsBase + "/refuse-registration?ref=" + submission.refNumber
         }) }}
@@ -368,7 +370,7 @@
       {# Only a granted original can be cancelled, as on the live service. #}
       {% if cancellable %}
         {{ govukButton({
-          text: "Cancel registration",
+          text: words.actions.cancel,
           classes: "govuk-button--secondary",
           href: detailsBase + "/cancel-registration?ref=" + submission.refNumber
         }) }}
@@ -377,7 +379,7 @@
     {% endif %}
 
     <p class="govuk-body">
-      <a href="{{ listUrl }}" class="govuk-link">Go back to all submissions</a>
+      <a href="{{ listUrl }}" class="govuk-link">{{ words.actions.backToList }}</a>
     </p>
   </div>
 </div>

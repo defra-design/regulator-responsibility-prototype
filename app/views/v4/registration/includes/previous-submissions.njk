@@ -24,17 +24,19 @@
    ============================================================ #}
 
 {% macro marker(row) %}
+  {%- set _words = pageContent("v4/registration/includes/previous-submissions") %}
   {%- if row.previousSubmissions -%}
-    <span class="app-resubmission-marker">Re-submission</span>
-    <span class="app-resubmission-tree-label" aria-hidden="true">Previous submissions</span>
+    <span class="app-resubmission-marker">{{ _words.marker.resubmission }}</span>
+    <span class="app-resubmission-tree-label" aria-hidden="true">{{ _words.marker.previousSubmissions }}</span>
   {%- endif -%}
 {% endmacro %}
 
 {% macro rows(params) %}
+  {%- set _words = pageContent("v4/registration/includes/previous-submissions") %}
   {%- for prev in params.row.previousSubmissions %}
     <tr class="govuk-table__row app-tree-child{% if loop.last %} app-tree-child--last{% endif %}" data-tree-parent="{{ params.parentId }}" data-tree-order="{{ loop.index }}">
       {% set span = params.span + (1 if params.lead else 0) %}
-      <th scope="row" class="govuk-table__header app-tree-child__head{% if params.lead %} app-tree-child__head--lead{% endif %}"{% if span > 1 %} colspan="{{ span }}"{% endif %}><a class="govuk-link govuk-link--no-visited-state" href="{{ prev.href }}"><span class="govuk-visually-hidden">Previous submissions, {{ params.row.orgName }}: </span>View submission<span class="govuk-visually-hidden"> from {{ prev.date }}</span></a></th>
+      <th scope="row" class="govuk-table__header app-tree-child__head{% if params.lead %} app-tree-child__head--lead{% endif %}"{% if span > 1 %} colspan="{{ span }}"{% endif %}><a class="govuk-link govuk-link--no-visited-state" href="{{ prev.href }}"><span class="govuk-visually-hidden">{{ _words.rows.hiddenBefore | fill({ orgName: params.row.orgName }) }}</span>{{ _words.rows.view }}<span class="govuk-visually-hidden">{{ _words.rows.hiddenAfter | fill({ date: prev.date }) }}</span></a></th>
       {% for field in params.cells %}<td class="govuk-table__cell">{{ prev[field] or '—' }}</td>{% endfor %}
       <td class="govuk-table__cell"{% if params.statusSpan > 1 %} colspan="{{ params.statusSpan }}"{% endif %}>{{ govukTag({ text: prev.displayStatus, classes: "govuk-tag--grey app-tree-child__tag" }) }}</td>
     </tr>

@@ -13,14 +13,15 @@
 
 {% extends "layouts/" + version + ".njk" %}
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+{% set words = pageContent("v4/registration/cancel-registration") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Why are you cancelling this registration? - {{ submission.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/registration-details?ref=" + ref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -31,7 +32,7 @@
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -39,13 +40,13 @@
       <form class="form" method="post" action="cancel-registration">
         <input type="hidden" name="ref" value="{{ ref }}">
 
-        <span class="govuk-caption-l">Manage registration submissions</span>
+        <span class="govuk-caption-l">{{ words.caption }}</span>
         {{ govukCharacterCount({
           name: "cancel-reason",
           id: "cancel-reason",
           maxlength: 400,
           label: {
-            text: "Why are you cancelling this registration?",
+            text: words.label,
             classes: "govuk-label--l",
             isPageHeading: true
           },
@@ -53,12 +54,12 @@
         }) }}
 
         {{ govukButton({
-          text: "Save and continue",
+          text: words.button,
           classes: "govuk-button--secondary"
         }) }}
 
         <p class="govuk-body">
-          <a href="{{ listUrl }}" class="govuk-link">Go back to all submissions</a>
+          <a href="{{ listUrl }}" class="govuk-link">{{ words.backToList }}</a>
         </p>
       </form>
 

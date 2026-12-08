@@ -16,14 +16,15 @@
 
 {% extends "layouts/" + version + ".njk" %}
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+{% set words = pageContent("v4/registration/query-registration") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Query registration - {{ submission.orgName }} - GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill({ orgName: submission.orgName }) }}
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkText = "Back" %}
+  {% set backLinkText = words.back %}
   {% set backLinkHref = detailsBase + "/registration-details?ref=" + ref %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -34,7 +35,7 @@
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -47,22 +48,22 @@
           id: "query-reason",
           maxlength: 500,
           label: {
-            text: "Why are you querying this registration submission?",
+            text: words.label,
             classes: "govuk-label--l",
             isPageHeading: true
           },
           hint: {
-            html: "[Hint — what the organisation is told when a registration is queried]"
+            html: words.hint
           },
           errorMessage: errors.queryReason if errors
         }) }}
 
         <div class="govuk-button-group">
           {{ govukButton({
-            text: "Continue"
+            text: words.continue
           }) }}
 
-          <a class="govuk-link" href="{{ detailsBase }}/registration-details?ref={{ ref }}">Cancel</a>
+          <a class="govuk-link" href="{{ detailsBase }}/registration-details?ref={{ ref }}">{{ words.cancel }}</a>
         </div>
 
       </form>

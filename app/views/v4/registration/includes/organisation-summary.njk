@@ -1,59 +1,60 @@
 {# The organisation summary under the H1, on registration details and its
    Submission history page. Expects `submission`; set hidePowerBi to leave
    out the Power BI row. #}
+{% set _words = pageContent("v4/registration/includes/organisation-summary") -%}
 {% set orgSummaryRows = [
                 {
                     key: {
-                        text: "Registration type"
+                        text: _words.rows.registrationType
                     },
                     value: {
-                        text: submission.typeLabel or "Not provided"
+                        text: submission.typeLabel or _words.notProvided
                     }
                 },
                 {
                     key: {
-                        text: "Organisation ID"
+                        text: _words.rows.organisationId
                     },
                     value: {
-                        text: submission.orgId or "Not provided"
+                        text: submission.orgId or _words.notProvided
                     }
                 },
                 {
                     key: {
-                        text: "Application reference"
+                        text: _words.rows.applicationReference
                     },
                     value: {
-                        text: (submission.refNumber | displayRef) or "Not provided"
+                        text: (submission.refNumber | displayRef) or _words.notProvided
                     }
                 },
                 {
                     key: {
-                        text: "Registered address"
+                        text: _words.rows.registeredAddress
                     },
                     value: {
-                        html: submission.registeredAddress if submission.registeredAddress else "Not provided"
+                        html: submission.registeredAddress if submission.registeredAddress else _words.notProvided
                     }
                 },
                 {
                     key: {
-                        text: "Companies House number"
+                        text: _words.rows.companiesHouseNumber
                     },
                     value: {
-                        html: (submission.companiesHouseNumber if submission.companiesHouseNumber else "Not listed") + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">View on Companies House register</a>' if submission.companiesHouseNumber else '')
+                        html: (submission.companiesHouseNumber if submission.companiesHouseNumber else _words.notListed) + ('<br><a href="https://find-and-update.company-information.service.gov.uk/company/' + submission.companiesHouseNumber + '" class="govuk-link govuk-link--no-visited-state">' + _words.companiesHouseLink + '</a>' if submission.companiesHouseNumber else '')
                     }
                 }
 ] %}
 {# Filtering submissions by area flag: set by the details route (brief 2026-11-19-allocation-by-region). #}
 {% if area %}
-  {% set _ = orgSummaryRows.push({ key: { text: "Area" }, value: { text: area } }) %}
+  {% set _ = orgSummaryRows.push({ key: { text: _words.areaFlag.area }, value: { text: area } }) %}
 {% endif %}
 {% if not hidePowerBi %}
   {% set _ = orgSummaryRows.push({
                     key: {
-                        text: "Power BI"
+                        text: _words.rows.powerBi
                     },
                     value: {
-                        html: 'To view a summary of the organisation, brand and partner details and any previous submissions, <a href="#" class="govuk-link govuk-link--no-visited-state">log in to Power BI</a>.'
+                        html: _words.powerBi | fill({ link: '<a href="#" class="govuk-link govuk-link--no-visited-state">' + _words.powerBiLink + '</a>' })
                     }
                 }) %}
 {% endif %}
