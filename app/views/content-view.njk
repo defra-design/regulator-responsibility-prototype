@@ -8,17 +8,15 @@
 {% endblock %}
 
 {% macro wordsTable(file) %}
-  <div class="moj-scrollable-pane" role="region" tabindex="0">
-    {{ govukTable({
-      caption: file.section or file.file,
-      captionClasses: "govuk-table__caption--s",
-      firstCellIsHeader: true,
-      head: [{ text: "Name" }, { text: "Words" }],
-      rows: file.rows
-    }) }}
-  </div>
+  {{ govukTable({
+    caption: file.section or file.file,
+    captionClasses: "govuk-table__caption--s",
+    firstCellIsHeader: true,
+    head: [{ text: "Name" }, { text: "Words" }],
+    rows: file.rows
+  }) }}
   <p class="govuk-body-s govuk-!-margin-bottom-1">{{ file.file }}</p>
-  <p class="govuk-body"><a class="govuk-link" href="{{ file.editUrl }}">Edit on GitHub<span class="govuk-visually-hidden"> {{ file.file }}</span></a></p>
+  <p class="govuk-body"><a class="govuk-link" href="{{ file.editUrl }}">Open in Code editor<span class="govuk-visually-hidden"> {{ file.file }}</span></a></p>
 {% endmacro %}
 
 {% block content %}

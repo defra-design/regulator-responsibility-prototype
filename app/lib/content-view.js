@@ -12,7 +12,9 @@ const path = require('path')
 const pageContent = require('./page-content')
 
 const VIEWS = path.join(__dirname, '..', 'views')
-const EDIT_URL = 'https://github.com/defra-design/regulator-responsibility-prototype/edit/main/app/views/'
+// Opens the words file in VS Code at the table's first line. Uses this
+// computer's path, so it works where the prototype runs locally.
+const editorUrl = (file, line) => 'vscode://file' + file + ':' + line
 const PREFIX = '/content'
 
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
@@ -89,10 +91,10 @@ const isGroup = v => v && typeof v === 'object' && v.section
 function groups (words) {
   const top = Object.fromEntries(Object.entries(words).filter(([, v]) => !isGroup(v)))
   return [
-    { section: words.section, rows: rows(top), pieces: pieces(top) },
+    { key: null, section: words.section, rows: rows(top), pieces: pieces(top) },
     ...Object.entries(words).filter(([, v]) => isGroup(v)).map(([k, v]) => {
       const { section, ...rest } = v
-      return { section, rows: rows(rest, k + '.'), pieces: pieces(rest) }
+      return { key: k, section, rows: rows(rest, k + '.'), pieces: pieces(rest) }
     })
   ].filter(g => g.rows.length)
 }
@@ -105,12 +107,17 @@ function model (target, view, html, used) {
   const files = pageOrder(used.map(name => ({
     name,
     file: name + '.content.md',
-    editUrl: EDIT_URL + name + '.content.md',
     pieces: pieces(pageContent.load(name)),
     // A words file with no template beside it has an unknown reach: never "only this page"
     known: Boolean(usedOn[name]),
     usedOn: (usedOn[name] || [view]).map(p => '/' + p)
-  })), textOf(body ? body[0] : html)).flatMap(f => groups(pageContent.load(f.name)).map(g => ({ ...f, ...g })))
+  })), textOf(body ? body[0] : html)).flatMap(f => {
+    const file = path.join(VIEWS, f.file)
+    const lines = fs.readFileSync(file, 'utf8').split('\n')
+    // The group's own line (`banners:`), or the top level's `section:` line
+    const lineOf = key => lines.findIndex(l => l.startsWith((key || 'section') + ':')) + 1 || 1
+    return groups(pageContent.load(f.name)).map(g => ({ ...f, ...g, editUrl: editorUrl(file, lineOf(g.key)) }))
+  })
   const own = files.filter(f => f.known && f.usedOn.length === 1 && f.usedOn[0] === '/' + view)
   return {
     pagePath: target.split('?')[0],
