@@ -87,7 +87,7 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | Shared tab words, CSoC column headings and the CSoC producer type navigation (plan item 5, option C) | Pieces of moved wording the copy check cannot trace (split by the `{noun}` gaps, or a heading written more times in JS than in the words file). Each is unchanged on the page: snapshot compare and config dump, 8 Dec 2026 | assigned to the team · s assigned to the team · Percentage met · Regulation 43 | `app/lib/v4/allocation-workflows.js`, moved verbatim |
 | CSoC submission status tags (plan item 6) | Status values the tags showed straight from the data, now looked up in the words file. Each is unchanged on the page: snapshot compare, 8 Dec 2026 | Not submitted: Not submitted · Submitted | `app/lib/data/certificates.js` and `app/lib/coc-utils.js` values, moved verbatim |
 | `/content/<page path>` | Caption | The page path (data) | Not copy |
-| `/content/<page path>` | H1 and page title | Words on this page | Claude, written (user asked, 7 Dec 2026) |
+| `/content/<page path>` | H1 and page title | Content on this page | User, in chat 8 Dec 2026 ("yes - Content on this page"). Replaces "Words on this page" (Claude, written, user asked 7 Dec 2026) |
 | `/content/<page path>` | Body | Change the words on this page. Data, such as organisation names, references and dates, is not shown as editable. It comes from the prototype's example data. | content-designer, 7 Dec 2026; user chose it |
 | `/content/<page path>` | Body | Text in curly brackets, such as {orgName}, marks where data goes. Do not change it. | content-designer, 7 Dec 2026; user chose it |
 | `/content/<page path>` | Link (`{page name}` is the page's H1, data) | View {page name} | content-designer, 7 Dec 2026; user chose it |
@@ -108,7 +108,12 @@ From the workflow's checks against this repo (17 Nov 2026). Not yet run through 
 | Page | Element | Wording | Source |
 |---|---|---|---|
 | Any v4 page, on your own computer | Switch to turn editing on and off | Edit content markdown | User, in chat 8 Dec 2026 ("Edit words on this page - Edit content markdown"). Replaces the content designer's "Edit words on this page" |
-| Any v4 CSoC page | Footer link to the words view | Content markfown | User, in chat 8 Dec 2026 ("Words on this page - Content markfown"), verbatim. Replaces "Words on this page" in the footer only; the `/content` page's H1 and title keep "Words on this page" |
+| Any v4 CSoC page | Footer link to the words view | Content markdown | User, in chat 8 Dec 2026 ("Content markdown"), correcting "Content markfown". Replaces "Words on this page" |
+| `/content` view | Title of `status-tags.content.md` | Submission status tags | Claude, written (user asked 8 Dec 2026: "you write i can tweak") |
+| `/content` view | Title of `tabs-list.content.md` | Allocation tabs | Claude, written (user asked 8 Dec 2026: "you write i can tweak") |
+| `/content` view | Title of `panel-above-tabs.content.md` | Heading above the tabs | Claude, written (user asked 8 Dec 2026: "you write i can tweak") |
+| `/content` view | Title of `materials.content.md` | Material names | Claude, written (user asked 8 Dec 2026: "you write i can tweak") |
+| `/content` view | Title of `v4/includes/defra-internal-frontend.content.md` | Search, page links and language switcher | Claude, written (user asked 8 Dec 2026: "you write i can tweak") |
 | Editing panel | Heading | Edit content | User, in chat 8 Dec 2026 ("Edit these words to Edit content"). Replaces the content designer's "Edit these words" |
 | Editing panel | Removed: which file and how many pages the words are on | These words come from the file below and appear on the pages listed. Changing them changes every one of those pages. The page fills in any gaps in curly brackets, such as {orgName}, with data. | User asked to remove it, 8 Dec 2026 |
 | Editing panel | Title above the words file's path | Markdown file | User, in chat 8 Dec 2026 ("Words file - Markdown file"). Replaces the content designer's "Words file" |
@@ -145,7 +150,7 @@ Option F, trial on v4 CSoC (7 Dec 2026). The option E plan that was here was bui
   6. **Shared v4 status labels:** one words file for the CSoC status tag labels, keyed by the status value the logic already uses. Built 8 Dec 2026 (user asked): the submission status tags (Pending, Accepted, Cancelled, Not submitted, Submitted) go to `v4/certificates-of-compliance/includes/status-tags.content.md`, in the CSoC folder because registration's statuses are a different vocabulary. The status value stays as it is in the data and the route, which sort and branch on it; only the tag looks up its words. Four templates read it: the list and search cells, the Cancelled tab table (its own `cancelledTag` word moves here), and the details pages' submission history and previous years tables.
   7. **`/content` view, new:** one route and one template. `/content/<page path>` renders the page, records which words files it used, and shows them in the two groups with the wording in section 4.
   8. **Checks:** a test that every key a template or route asks for exists in its words file; `scripts/check-copy.js` reads `.content.md` files, and wording that moves between a template or JS file and a words file counts as moved, not added or removed.
-  9. **Readable titles** on every words file in `/content`: "Producer type sub-navigation" done 8 Dec 2026 (user gave it, commit 7f631403). Five files have no title yet: `status-tags`, `tabs-list`, `panel-above-tabs`, and from round 2 `materials` and `v4/includes/defra-internal-frontend`. [Heading] for each until the user gives one.
+  9. **Readable titles** on every words file in `/content`: "Producer type sub-navigation" done 8 Dec 2026 (user gave it, commit 7f631403). The other five (`status-tags`, `tabs-list`, `panel-above-tabs`, `materials`, `v4/includes/defra-internal-frontend`): done 8 Dec 2026, written by Claude at the user's request ("you write i can tweak"), for the user to tweak.
 
   **Round 2, 8 Dec 2026. Waiting for the user to agree.** The user found `/content` hard to use: hard to find the file for a given piece of text, and some wording missing (8 Dec 2026). Chosen (user, 8 Dec 2026): edit the words on the page itself, and move every remaining piece of v4 CSoC wording out of code.
 
@@ -157,7 +162,7 @@ Option F, trial on v4 CSoC (7 Dec 2026). The option E plan that was here was bui
      - Off by default: with edit mode off, pages are byte for byte the same as now.
      - Shortcut, as with `/content`: one edit-mode flag for the whole app during a request. Fine locally.
      - **Built 8 Dec 2026**, after item 8. As planned, with these differences:
-       - The switch sits in the v4 footer beside "Words on this page" (CSoC pages), and on any v4 page while edit mode is on. It is a button with `aria-pressed` for its state, so it needs only one label. The footer is outside `<main>`, so the snapshot does not see it.
+       - The switch sits in the v4 footer beside the "Content markdown" link (CSoC pages), and on any v4 page while edit mode is on. It is a button with `aria-pressed` for its state, so it needs only one label. The footer is outside `<main>`, so the snapshot does not see it.
        - The edit-mode flag is per request (`AsyncLocalStorage`), not app-wide.
        - Marks are taken out of attributes, `<title>`, `<script>`, `<style>`, `<textarea>`, `<option>` and comments on the server, so words in an aria-label, title or option cannot be edited on the page: use `/content`.
        - Words JS builds for the page in `allocation-workflows.js` (tabs, column headings, list heading, search words, producer type navigation) are marked. Words the CSoC route builds itself (the admin and basic user list tabs, activity labels) are not yet: another session is changing that file (`briefs/2026-12-08-one-home-per-word.md`).

@@ -6,6 +6,7 @@
 # completed is the Completed tab, which both of them have.
 # {noun} is what a case is called (submission or application), {Noun} the
 # same with a capital letter. {n_s} adds an s when the count is not 1.
+section: Allocation tabs
 contents: Contents
 completed:
   label: Completed

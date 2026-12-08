@@ -1,5 +1,5 @@
 /**
- * Edit the words on the page itself (v4, on your own computer only).
+ * Edit the words on the page itself (v4, local only, never on Heroku).
  *
  * A switch in the v4 footer turns edit mode on for your session. Then every
  * value a v4 page reads from a words file comes marked (page-content.js).

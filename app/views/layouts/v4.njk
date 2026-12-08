@@ -43,7 +43,7 @@
   {# The prototype's own buttons, moved here from the old phase banner. #}
   <div class="govuk-width-container govuk-!-margin-bottom-6">
     <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>{{ _pageContextTrigger | safe }}
-    {%- if wordsUrl %} <a class="govuk-link govuk-!-margin-left-2" href="{{ wordsUrl }}">Content markfown</a>{% endif %}
+    {%- if wordsUrl %} <a class="govuk-link govuk-!-margin-left-2" href="{{ wordsUrl }}">Content markdown</a>{% endif %}
     {#- Edit the words on the page itself: local only, never on Heroku (app/lib/words-edit.js) #}
     {%- if wordsEdit and (wordsUrl or wordsEdit.on) %}
     <form method="post" action="/words-edit/switch" class="govuk-!-display-inline">

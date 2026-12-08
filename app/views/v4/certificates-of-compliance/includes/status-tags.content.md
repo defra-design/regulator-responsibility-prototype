@@ -7,6 +7,7 @@
 # The status tag at the top of a details page, from the
 # defra-internal-frontend package, reads its words here too
 # (app/lib/defra-internal-frontend.js).
+section: Submission status tags
 submissionStatus:
   Pending: Pending
   Accepted: Accepted

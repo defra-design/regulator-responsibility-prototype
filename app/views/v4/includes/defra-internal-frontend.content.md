@@ -6,6 +6,7 @@
 # The submission status tags are in
 # v4/certificates-of-compliance/includes/status-tags.content.md.
 # {page} is the page number.
+section: Search, page links and language switcher
 common:
   search: Search
   languageSwitcher:
