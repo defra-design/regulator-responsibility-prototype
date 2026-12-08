@@ -58,6 +58,7 @@
 #}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% set _words = pageContent("v4/certificates-of-compliance/macros/list-cancelled-table/template") %}
+{% set _statusWords = pageContent("v4/certificates-of-compliance/includes/status-tags") %}
 
 <div class="govuk-tabs__panel{% if params.activeTab != 'cancelled' %} govuk-tabs__panel--hidden{% endif %}" id="cancelled">
   <p class="govuk-body-l govuk-!-margin-bottom-4">
@@ -138,10 +139,10 @@
                which carry nothing to act on. #}
             <td class="govuk-table__cell" data-sort-value="{% if not row.isLatestCancellation %}4{% elif row.replacedByStatus == 'Not submitted' %}1{% elif row.replacedByStatus == 'Pending' %}2{% else %}3{% endif %}">
               {% if row.isLatestCancellation %}
-                {{ govukTag({ text: row.replacedByStatus, classes: row.replacedByClass + " govuk-!-font-size-16" }) }}
+                {{ govukTag({ text: _statusWords.submissionStatus[row.replacedByStatus], classes: row.replacedByClass + " govuk-!-font-size-16" }) }}
               {% else %}
                 {# The submission that replaced this one was itself cancelled. #}
-                {{ govukTag({ text: _words.cancelledTag, classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
+                {{ govukTag({ text: _statusWords.submissionStatus.Cancelled, classes: "govuk-tag--yellow govuk-!-font-size-16" }) }}
               {% endif %}
             </td>
           </tr>

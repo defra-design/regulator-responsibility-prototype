@@ -37,6 +37,7 @@
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {% set _words = pageContent("v4/certificates-of-compliance/macros/details-previous-years/template") %}
+{% set _statusWords = pageContent("v4/certificates-of-compliance/includes/status-tags") %}
 {% set _noDateHtml = params.noDateHtml or ('<span class="app-empty-state">' + _words.notApplicable + '</span>') %}
 {% set _emptyHtml = params.emptyHtml or ('<p class="govuk-body"><span class="app-empty-state">' + _words.noData + '</span></p>') %}
 {% set _docType = _words.docTypes.statement.lower if params.isStatement else _words.docTypes.certificate.lower %}
@@ -46,7 +47,7 @@
 
   {% set previousRows = [] %}
   {% for entry in params.certificates %}
-    {% set submissionTagHtml %}{{ govukTag({ text: entry.submissionStatus, classes: entry.submissionStatusClass }) }}{% endset %}
+    {% set submissionTagHtml %}{{ govukTag({ text: _statusWords.submissionStatus[entry.submissionStatus], classes: entry.submissionStatusClass }) }}{% endset %}
     {% set obligationTagHtml %}{{ govukTag({ text: entry.obligationStatus, classes: entry.obligationStatusClass }) }}{% endset %}
 
     {% set row = [

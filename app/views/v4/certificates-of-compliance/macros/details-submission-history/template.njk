@@ -10,11 +10,12 @@
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% set words = params.words %}
 {% set cert = params.cert %}
+{% set _statusWords = pageContent("v4/certificates-of-compliance/includes/status-tags") %}
 {% if cert.submissionHistory and cert.submissionHistory.length > 0 %}
 
   {% set historyRows = [] %}
   {% for entry in cert.submissionHistory | reverse %}
-    {% set statusTagHtml %}{{ govukTag({ text: entry.status, classes: entry.statusClass }) }}{% endset %}
+    {% set statusTagHtml %}{{ govukTag({ text: _statusWords.submissionStatus[entry.status], classes: entry.statusClass }) }}{% endset %}
 
     {% set dateText = (words.submissionHistory.dateAt | fill({ date: entry.date, time: entry.time }) if entry.time else entry.date) if entry.date else "" %}
 

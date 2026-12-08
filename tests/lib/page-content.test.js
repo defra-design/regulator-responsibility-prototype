@@ -109,3 +109,13 @@ describe('v4 allocation words read in JS', () => {
     expect(words(c.subNav.ariaLabel) && c.subNav.items.every(i => words(i.label))).toBe(true)
   })
 })
+
+// The tags look their words up by the status value, which the key test above cannot see.
+// Values: deriveDisplayStatus in app/routes/v4/certificates-of-compliance.js,
+// buildCurrentYearSubmissions in app/lib/coc-utils.js, buildPreviousCertificates in app/lib/data/certificates.js.
+describe('v4 CSoC submission status tags', () => {
+  test.each(['Pending', 'Accepted', 'Cancelled', 'Not submitted', 'Submitted'])('%s has its words', status => {
+    const label = pageContent.load('v4/certificates-of-compliance/includes/status-tags').submissionStatus[status]
+    expect(typeof label === 'string' && label.length > 0).toBe(true)
+  })
+})

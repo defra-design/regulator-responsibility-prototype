@@ -16,5 +16,4 @@ columns:
   reason: Reason
   resubmissionStatus: Re-submission status
 noData: No data
-cancelledTag: Cancelled
 ---
