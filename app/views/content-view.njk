@@ -10,12 +10,12 @@
 {% macro wordsTable(file) %}
   {{ govukTable({
     caption: file.section or file.file,
-    captionClasses: "govuk-table__caption--s",
+    captionClasses: "govuk-table__caption--m",
     firstCellIsHeader: true,
     head: [{ text: "Name" }, { text: "Words" }],
     rows: file.rows
   }) }}
-  <p class="govuk-body-s">{{ file.file }}</p>
+  <p class="govuk-body-s govuk-!-margin-bottom-9">{{ file.file }}</p>
 {% endmacro %}
 
 {% block content %}
@@ -26,7 +26,7 @@
 
       <p class="govuk-body">Change the words on this page. Data, such as organisation names, references and dates, is not shown as editable. It comes from the prototype's example data.</p>
       <p class="govuk-body">Text in curly brackets, such as {orgName}, marks where data goes. Do not change it.</p>
-      <p class="govuk-body"><a class="govuk-link" href="{{ pageUrl }}">View {{ pageName }}</a></p>
+      <p class="govuk-body"><a class="govuk-link" href="{{ pageUrl }}" target="_blank" rel="noopener noreferrer">View {{ pageName }}</a></p>
 
       {% if editUrl %}
         {{ govukButton({ text: "Open in Code editor", href: editUrl }) }}
