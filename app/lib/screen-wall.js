@@ -320,6 +320,8 @@ function routes (router) {
   // The wall's templates are not pages of their own, anywhere
   router.get(/^\/tools\/screen-wall(\/|$)/, (req, res) => res.sendStatus(404))
   if (!allowed()) return
+  // Pages link to the wall only where it is served (the home page's CSoC links)
+  router.use((req, res, next) => { res.locals.screenWall = true; next() })
 
   router.get('/screen-wall/:area', async (req, res, next) => {
     try {

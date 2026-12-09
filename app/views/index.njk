@@ -407,6 +407,9 @@
           }
         ] %}
 
+        {# The screen wall is served only locally (app/lib/screen-wall.js) #}
+        {% if screenWall %}{% set _ = cdpOptions[0].contexts[0].links.push({ text: "Screen wall", href: "/screen-wall/v4-csoc" }) %}{% endif %}
+
         {# Option 2.1's `context` was the certificates of compliance tab's
            Iteration 2 card, which now keeps only its exploration links. #}
 
