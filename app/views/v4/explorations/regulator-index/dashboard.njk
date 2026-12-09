@@ -99,7 +99,7 @@
                   </td>
                   <td class="govuk-table__cell" data-sort-value="{{ i.status }}">{{ govukTag({ text: i.status, classes: (i.statusClass or '') + ' govuk-!-font-size-16' }) }}</td>
                 {% else %}
-                  {% set href = ("/" + version + "/registration/registration-details?ref=" + (i.refNumber | urlencode) + (("&size=" + i.size) if i.size else "")) if kind == "registration" else ("/" + version + "/packaging-data/submission-details?ref=" + (i.refNumber | urlencode)) %}
+                  {% set href = (a21.areas.registration + "/registration-details?ref=" + (i.refNumber | urlencode) + (("&size=" + i.size) if i.size else "")) if kind == "registration" else (a21.areas["packaging-data"] + "/submission-details?ref=" + (i.refNumber | urlencode)) %}
                   <td class="govuk-table__cell" data-sort-value="{{ i.orgName | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="{{ href }}">{{ i.orgName }}</a></td>
                   <td class="govuk-table__cell">{{ i.orgId }}</td>
                   {% if kind == "registration" %}

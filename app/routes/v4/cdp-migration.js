@@ -1968,6 +1968,9 @@ function basicUserQueues (req, csoc) {
 function registerCdpMigrationRoutes (router) {
   // Every page in the folder runs as the admin user or the basic user.
   router.use(allocationLayer.personaMiddleware('/' + version))
+  // Registration, packaging data and approved people's exploration addresses,
+  // served from the first release routes below
+  router.use(require('../../lib/v4/exploration-areas').explorationAreas(version))
 
   // Certificates and statements of compliance: 2.1's own instance of the CSoC
   // allocation journey — the same code and templates, under this folder's URLs,

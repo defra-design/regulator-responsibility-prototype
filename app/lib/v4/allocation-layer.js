@@ -136,6 +136,11 @@ function personaMiddleware (urlBase) {
     // exploration (briefs/2026-12-09-v4-csoc-all-users.md).
     var inPath = req.path.match(/\/certificates-of-compliance\/(all-users|admin-user|basic-user)(\/|$)/)
     if (inPath) data[PERSONA_KEY] = inPath[1]
+    // So do registration, packaging data and approved people: first release
+    // (and approved people's details in manage-organisation) is all-users, the
+    // exploration names its role (briefs/2026-12-09-v4-reg-packaging-all-users.md)
+    var area = req.path.match(/^\/(?:explorations\/(?:registration|packaging-data|approved-persons)\/(admin-user|basic-user)|registration|packaging-data|approved-persons|manage-organisation)(\/|$)/)
+    if (area) data[PERSONA_KEY] = area[1] || 'all-users'
     // No choice yet: first release (user, 9 Dec 2026)
     if (!PERSONAS[data[PERSONA_KEY]]) data[PERSONA_KEY] = 'all-users'
     var persona = data[PERSONA_KEY]
@@ -155,6 +160,11 @@ function personaMiddleware (urlBase) {
       isAdmin: persona !== 'basic-user',
       // The persona's CSoC folder: first release, or the role split exploration
       csocBase: urlBase + (persona === 'all-users' ? '' : '/explorations') + '/certificates-of-compliance/' + persona,
+      // Registration, packaging data and approved people, the same way
+      areas: ['registration', 'packaging-data', 'approved-persons'].reduce(function (out, area) {
+        out[area] = urlBase + (persona === 'all-users' ? '/' + area : '/explorations/' + area + '/' + persona)
+        return out
+      }, {}),
       base: urlBase
     }
     next()

@@ -105,7 +105,7 @@ persona's journey. Still v3: the footer's
 
 ## Who you are
 
-The whole folder runs as one of two people, held in the session. Add
+The whole folder runs as one of two people, held in the session, except where the path sets the persona (CSoC, registration, packaging data and approved people, below). Add
 `?persona=admin-user` or `?persona=basic-user` to any page to switch. Without
 it, the last choice stands, and all-users (first release) is the default.
 
@@ -281,6 +281,24 @@ templates in `certificates-of-compliance/`; only the basic user's list sits in
 `explorations/certificates-of-compliance/basic-user/`. Old `/admin-user/`
 addresses redirect to `/all-users/`, old `/basic-user/` ones to the
 exploration (briefs/2026-12-09-v4-csoc-all-users.md).
+
+Registration, packaging data and approved people work the same way, at their
+own addresses (briefs/2026-12-09-v4-reg-packaging-all-users.md):
+
+| Persona | Lists |
+|---------|-------|
+| All users (first release) | `/v4/registration/index`, `/v4/packaging-data/index`, `/v4/approved-persons/index` |
+| Admin user, basic user (exploration) | `/v4/explorations/{registration,packaging-data,approved-persons}/{admin-user,basic-user}/index` |
+
+The first release addresses, and approved people's details in
+`manage-organisation/`, always run as all-users. The exploration has no
+routes or templates of its own: `app/lib/v4/exploration-areas.js` serves its
+addresses from the first release routes, and rewrites the first release links
+in the redirects and HTML it sends back to the same exploration. So a route
+says `/v4/registration/…` while the exploration page links to
+`/v4/explorations/registration/basic-user/…`. Approved people's details stay
+on `manage-organisation/`, as all-users. `?persona=admin-user` or
+`?persona=basic-user` on a first release GET redirects to the exploration.
 
 ## Approved and delegated people: one link
 
