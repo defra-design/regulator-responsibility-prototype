@@ -1,0 +1,107 @@
+{
+  "_about": "The screen wall's card table for v4 CSoC (app/lib/screen-wall.js, briefs/2026-12-08-screen-wall.md). One row per regulator page: its template, the personas that see it and the query that sets it up. Every row is shown for a certificate (direct-producer) and a statement (compliance-scheme). {type} is the producer type, {pending} and {cancelled} that type's sample record, {orgId} the card's record. errors: each error key the page can show and the query that shows it. states: other states, each named by the words key it shows, as cards of their own, for the personas that can see them. Query keys starting _wall set up the card on its throwaway session only (wallState in app/routes/v4/certificates-of-compliance.js); the rest are the session keys and query the pages already read.",
+  "area": "v4/certificates-of-compliance",
+  "urlBase": "/v4/certificates-of-compliance",
+  "types": ["direct-producer", "compliance-scheme"],
+  "samples": {
+    "pending": { "direct-producer": "100032", "compliance-scheme": "242526" },
+    "cancelled": { "direct-producer": "100245", "compliance-scheme": "394041" }
+  },
+  "off": {
+    "cancel-certificate-email-preview": "Not a regulator screen (user, 8 Dec 2026)",
+    "email-cancelled": "Not a regulator screen (user, 8 Dec 2026)",
+    "producer-certificate": "Not a regulator screen (user, 8 Dec 2026)"
+  },
+  "notErrors": [
+    "v4/certificates-of-compliance/includes/list-tabs#error",
+    "v4/includes/allocation/assign-error-text#noun"
+  ],
+  "pages": [
+    {
+      "template": "admin-user/certificates",
+      "personas": ["admin-user"],
+      "path": "/{persona}/certificates",
+      "query": { "producer-type": "{type}" },
+      "errors": {
+        "v4/certificates-of-compliance/includes/list-search#searchError": { "mvp-coc-search": "" },
+        "v4/includes/allocation/assign-error-text#empty.assignFirstRelease": { "a21-csoc-assign-error": { "action": "assign-caseworker", "problem": "empty" } },
+        "v4/includes/allocation/assign-error-text#empty.assignCaseworker": { "view": "future", "a21-csoc-assign-error": { "action": "assign-caseworker", "problem": "empty" } },
+        "v4/includes/allocation/assign-error-text#empty.unassign": { "a21-csoc-assign-error": { "action": "unassign", "problem": "empty" } },
+        "v4/includes/allocation/assign-error-text#empty.assignToMe": { "a21-csoc-assign-error": { "action": "assign-me", "problem": "empty" } },
+        "v4/includes/allocation/assign-error-text#alreadyUnassigned.one": { "a21-csoc-assign-error": { "action": "unassign", "problem": "already-unassigned", "count": "1" } },
+        "v4/includes/allocation/assign-error-text#alreadyUnassigned.many": { "a21-csoc-assign-error": { "action": "unassign", "problem": "already-unassigned", "count": "2" } },
+        "v4/includes/allocation/assign-error-text#alreadyAssigned.one": { "a21-csoc-assign-error": { "action": "assign-caseworker", "problem": "already-assigned", "count": "1" } },
+        "v4/includes/allocation/assign-error-text#alreadyAssigned.many": { "a21-csoc-assign-error": { "action": "assign-caseworker", "problem": "already-assigned", "count": "2" } },
+        "v4/includes/allocation/assign-error-text#alreadyAssignedToYou.one": { "a21-csoc-assign-error": { "action": "assign-me", "problem": "already-assigned", "reason": "self", "count": "1" } },
+        "v4/includes/allocation/assign-error-text#alreadyAssignedToYou.many": { "a21-csoc-assign-error": { "action": "assign-me", "problem": "already-assigned", "reason": "self", "count": "2" } },
+        "v4/includes/allocation/assign-error-text#mustUnassign": { "a21-csoc-assign-error": { "action": "assign-me", "problem": "already-assigned", "count": "1" } }
+      }
+    },
+    {
+      "template": "basic-user/certificates",
+      "personas": ["basic-user"],
+      "path": "/{persona}/certificates",
+      "query": { "producer-type": "{type}" },
+      "errors": {
+        "v4/certificates-of-compliance/includes/list-search#searchError": { "mvp-coc-search": "" }
+      }
+    },
+    {
+      "template": "certificate-details",
+      "personas": ["admin-user", "basic-user"],
+      "path": "/{persona}/certificate-details",
+      "query": { "orgId": "{pending}", "_wallHold": "1" },
+      "errors": {
+        "v4/certificates-of-compliance/certificate-details#banners.saveFailed": { "a21-csoc-save-failed": "{orgId}" },
+        "v4/includes/allocation/activity#note.error": { "a21-previous-submissions": "on", "a21-csoc-comment-error": "true" }
+      },
+      "states": {
+        "v4/certificates-of-compliance/certificate-details#banners.acceptBanner": { "personas": ["admin-user", "basic-user"], "query": { "_wallDecision": "accept" } },
+        "v4/certificates-of-compliance/certificate-details#banners.cancelBanner": { "personas": ["admin-user", "basic-user"], "query": { "_wallDecision": "cancel" } },
+        "v4/certificates-of-compliance/certificate-details#banners.assignBanner": { "personas": ["admin-user"], "query": { "a21-csoc-detail-assign-success": "{orgId}" } },
+        "v4/certificates-of-compliance/certificate-details#banners.unassignBanner": { "personas": ["admin-user"], "query": { "_wallHold": "", "a21-csoc-detail-unassign-success": "{orgId}" } }
+      }
+    },
+    {
+      "template": "accept-certificate",
+      "personas": ["admin-user", "basic-user"],
+      "path": "/{persona}/accept-certificate",
+      "query": { "orgId": "{pending}", "_wallHold": "1" },
+      "errors": {
+        "v4/certificates-of-compliance/accept-certificate#errors.required": { "_wallError": "1" }
+      }
+    },
+    {
+      "template": "cancel-certificate",
+      "personas": ["admin-user", "basic-user"],
+      "path": "/{persona}/cancel-certificate",
+      "query": { "orgId": "{pending}", "_wallHold": "1" },
+      "errors": {
+        "v4/certificates-of-compliance/cancel-certificate#errors.required": { "_wallError": "1" }
+      }
+    },
+    {
+      "template": "cancel-certificate-check",
+      "personas": ["admin-user", "basic-user"],
+      "path": "/{persona}/cancel-certificate-check",
+      "query": { "orgId": "{pending}", "_wallHold": "1", "a21-csoc-cancel-reason": { "orgId": "{pending}", "reason": "incorrect-signer" } }
+    },
+    {
+      "id": "cancelled-submission",
+      "template": "certificate-details",
+      "personas": ["admin-user", "basic-user"],
+      "path": "/{persona}/cancelled-submission",
+      "query": { "orgId": "{cancelled}" }
+    }
+  ],
+  "flow": [
+    ["admin-user/certificates", "certificate-details"],
+    ["basic-user/certificates", "certificate-details"],
+    ["certificate-details", "accept-certificate"],
+    ["certificate-details", "cancel-certificate"],
+    ["cancel-certificate", "cancel-certificate-check"],
+    ["accept-certificate", "certificate-details"],
+    ["cancel-certificate-check", "certificate-details"],
+    ["certificate-details", "cancelled-submission"]
+  ]
+}

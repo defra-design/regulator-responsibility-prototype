@@ -15,6 +15,9 @@
 const govukPrototypeKit = require("govuk-prototype-kit");
 const router = govukPrototypeKit.requests.setupRouter();
 require('./lib/session-store-reaper');
+// A screen wall card runs on a throwaway session, never saved (app/lib/screen-wall.js)
+router.use(require('./lib/screen-wall').sandbox);
+require('./lib/screen-wall').routes(router);
 // /content/v4/… shows the words files a v4 page uses (app/lib/content-view.js)
 router.use(require('./lib/content-view').middleware);
 // Which version a request is for, so t() can read v4's words files

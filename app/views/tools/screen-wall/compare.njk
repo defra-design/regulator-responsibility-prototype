@@ -1,0 +1,47 @@
+{% extends "layouts/main.njk" %}
+
+{# One page's words side by side: its own words file and each variant
+   (<name>~<copy>.content.md), each rendered live on a throwaway session.
+   Copied from the NRF prototype's app/views/tools/compare.html; opened from
+   a screen wall card's "Compare side by side" (app/lib/screen-wall.js). #}
+
+{% set bodyClasses = "app-screen-wall" %}
+
+{% block pageTitle %}{{ page.id }}{% endblock %}
+
+{% block content %}
+<div class="tools-wrap">
+  {{ govukBackLink({ text: "Screen wall", href: wallUrl }) }}
+  <h1 class="govuk-heading-l">{{ page.id }}</h1>
+
+  {% if copies | length < 2 %}
+  <p class="govuk-body compare-hint">[Placeholder text]</p>
+  {% endif %}
+
+  <div class="compare-controls">
+    <fieldset>
+      <legend>Width</legend>
+      <label><input type="radio" name="compare-width" value="1000" checked> Desktop</label>
+      <label><input type="radio" name="compare-width" value="375"> Mobile</label>
+    </fieldset>
+    {% if errorQuery %}
+    <label><input type="checkbox" id="compare-error"> Show error state</label>
+    {% endif %}
+  </div>
+
+  <div class="compare-grid" id="compare-grid" data-width="1000">
+    {% for copy in copies %}
+    <div class="compare-column{% if copy.copy %} compare-column--variant{% endif %}">
+      <div class="compare-column__head">
+        <span class="compare-column__label">{{ copy.file }}</span>
+        <span class="compare-column__file"><a class="govuk-link" href="{{ copy.url }}" data-compare-open="{{ copy.url }}"{% if errorQuery %} data-error-src="{{ errorQuery }}{{ '&_copy=' + copy.copy if copy.copy }}"{% endif %} target="_blank" rel="noopener">Open in new tab</a></span>
+      </div>
+      <div class="compare-column__frame">
+        <iframe data-src="{{ copy.url }}"{% if errorQuery %} data-error-src="{{ errorQuery }}{{ '&_copy=' + copy.copy if copy.copy }}"{% endif %} src="{{ copy.url }}" title="{{ copy.file }}" tabindex="-1"></iframe>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<script src="/public/javascripts/tools/screen-wall.js"></script>
+{% endblock %}

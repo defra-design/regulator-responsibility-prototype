@@ -1,0 +1,135 @@
+{% extends "layouts/main.njk" %}
+
+{# The screen wall (app/lib/screen-wall.js, briefs/2026-12-08-screen-wall.md).
+   Copied from the NRF prototype's app/views/tools/journey.html: the flow
+   diagram, then one row per page, each card a live page in an iframe with a
+   menu. Each card runs on a throwaway session (?_wall), so it never changes
+   the viewer's session. Wording is section 4 of the brief; everything else
+   shown is data: page paths, persona, producer type, record and words keys. #}
+
+{% set bodyClasses = "app-screen-wall" %}
+
+{% block pageTitle %}[Heading]{% endblock %}
+
+{% set optionsIcon %}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>{% endset %}
+{% set linkIcon %}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>{% endset %}
+
+{% block content %}
+<div class="tools-wrap">
+  <h1 class="govuk-heading-l">[Heading]</h1>
+  <p class="govuk-body">[Body]</p>
+
+  {% if problems | length or lostMarks | length or failedCount %}
+  <ul class="govuk-list govuk-list--bullet">
+    {% if failedCount %}<li>[Placeholder text] {{ failedCount }}</li>{% endif %}
+    {% for p in problems %}<li>[Placeholder text] <code>{{ p.detail }}</code></li>{% endfor %}
+    {% for tpl in lostMarks %}<li>[Placeholder text] <code>{{ tpl }}</code></li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <p class="tools-legend">[Body]</p>
+  <div class="tools-controls">
+    <label for="flow-scale">Zoom</label>
+    <input type="range" id="flow-scale" min="0.1" max="1" step="0.05" value="1">
+    <span id="flow-scale-value">100%</span>
+  </div>
+  <div class="flow-diagram" id="flow-diagram"></div>
+  <script type="application/json" id="flow-data">{{ graphJson | safe }}</script>
+
+  <div class="tools-controls">
+    <label for="wall-scale">Zoom</label>
+    <input type="range" id="wall-scale" min="0.2" max="1" step="0.05" value="0.4">
+    <span id="wall-scale-value">40%</span>
+  </div>
+  <div class="screen-wall" id="screen-wall">
+    <div class="screen-wall__inner">
+    {% for row in rows %}
+    <div class="wall-level">
+      <p class="wall-level__label">{{ row.template }}</p>
+      <div class="wall-level__cards">
+      {% for card in row.cards %}
+      {% set mark = row.mark %}
+      <div class="wall-card{% if not loop.first %} wall-card--branch{% endif %}{% if card.copy %} wall-card--copy{% endif %}{% if mark %} wall-card--handoff{% if mark.changed %} wall-card--handoff-changed{% endif %}{% endif %}" id="screen-{{ card.anchor }}" data-path="{{ card.path }}">
+        <div class="wall-card__head">
+          <span class="wall-card__title">
+            <span class="wall-card__id">{{ card.id }}</span>
+            {# Split across lines so the copy check reads each fragment as the brief has it #}
+            <span class="wall-card__type">· {{ card.type }}
+              {%- if card.copy %} (copy:
+              {{- " " + card.copy }}){% endif %}</span>
+            {%- if mark %}
+            <span class="wall-card__handoff">{{ govukTag({ text: "Changed since handoff" if mark.changed else "Ready for dev", classes: "govuk-tag--yellow" if mark.changed else "govuk-tag--turquoise" }) }}</span>
+            {%- endif %}
+          </span>
+          <details class="wall-card__menu">
+            <summary class="wall-card__menu-button" title="Options"><span class="govuk-visually-hidden">Options for {{ card.id }}</span>{{ optionsIcon | safe }}</summary>
+            <div class="wall-card__panel">
+              {% set errorStates = [] %}
+              {% for e in card.errors %}{% if e.query %}{% set _ = errorStates.push(e) %}{% endif %}{% endfor %}
+              {% if card.errors | length %}
+              <fieldset class="wall-card__views">
+                <legend>Show</legend>
+                <label><input type="radio" name="view-{{ card.anchor }}" value="live" checked data-url="{{ card.url }}" data-copy="{{ origin }}{{ card.url }}" data-label=""> Latest</label>
+                {% if errorStates | length %}
+                {% set first = errorStates[0] %}
+                <label title="{{ first.message }}"><input type="radio" name="view-{{ card.anchor }}" value="error" data-url="{{ first.query }}" data-copy="{{ origin }}{{ first.query }}" data-label="{{ first.key }}"> Error state</label>
+                {% endif %}
+                {% if card.errors | length > 1 or errorStates | length == 0 %}
+                <select class="wall-card__error-pick" aria-label="Which error to show for {{ card.id }}">
+                  {% for e in card.errors %}
+                  <option value="{{ e.key }}"{% if not e.query %} disabled{% else %} data-url="{{ e.query }}" data-copy="{{ origin }}{{ e.query }}" data-label="{{ e.key }}"{% endif %}>{{ e.key }} · {{ e.message }}</option>
+                  {% endfor %}
+                </select>
+                {% endif %}
+              </fieldset>
+              {% elif card.noWords %}
+              <p class="wall-card__mark-text">[Placeholder text]</p>
+              {% endif %}
+              <p class="wall-card__actions">
+                <a class="govuk-link wall-card__open" href="{{ card.url }}" target="_blank" rel="noopener">Open in new tab</a>
+                <button type="button" class="wall-card__copy wall-card__copy--text" data-copy-url="{{ origin }}{{ card.url }}" data-feedback="" title="Copy link" aria-label="Copy link to {{ card.id }}">{{ linkIcon | safe }} Copy link</button>
+                {% if row.copies | length %}<a class="govuk-link wall-card__compare" href="{{ card.compareUrl }}">Compare side by side</a>{% endif %}
+              </p>
+              {% if not card.copy %}
+              <div class="wall-card__mark" data-mark-url="{{ markUrl }}?page={{ row.template | urlencode }}">
+                <p class="wall-card__mark-title">Ready for dev</p>
+                {% if mark %}<p class="wall-card__mark-text">Handed over on
+                  {{- " " + mark.on }}.</p>{% endif %}
+                <p class="wall-card__mark-row">
+                  {% if not mark %}
+                  <button type="button" class="wall-card__mark-button" data-mark-action="mark">Mark ready for dev</button>
+                  {% elif mark.changed %}
+                  <button type="button" class="wall-card__mark-button" data-mark-action="mark">Hand over again</button>
+                  {% endif %}
+                </p>
+                <p class="wall-card__mark-status" aria-live="polite"></p>
+              </div>
+              {% endif %}
+              <p class="wall-card__file" title="{{ card.file }}">{{ card.file }}</p>
+            </div>
+          </details>
+        </div>
+        <div class="wall-card__frame">
+          {% if card.problem %}
+          <p class="wall-card__external">[Placeholder text]<code>{{ card.problem.detail }}</code></p>
+          {% else %}
+          <iframe src="{{ card.url }}" loading="lazy" title="{{ card.id }} · {{ card.type }}" tabindex="-1"></iframe>
+          <a class="wall-card__shield" href="{{ card.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+          <span class="wall-card__showing" hidden></span>
+          <p class="wall-card__loading">[Placeholder text]</p>
+          <p class="wall-card__external wall-card__landed" hidden>[Placeholder text]<code></code></p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js"></script>
+<script src="/public/javascripts/tools/flow-diagram.js"></script>
+<script src="/public/javascripts/tools/screen-wall.js"></script>
+{% endblock %}

@@ -320,11 +320,37 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     })
   }
 
+  // The error a form shows when posted with nothing chosen. A screen wall
+  // card shows it by GET (wallError), on its throwaway session only.
+  function acceptErrors () {
+    var acceptWords = pageContent.load('v4/certificates-of-compliance/accept-certificate')
+    var errText = acceptWords.errors.required
+    return {
+      errors: {
+        summary: [{ text: errText, href: '#confirm-accept' }],
+        confirmAccept: { text: errText }
+      }
+    }
+  }
+
+  // Names the document as the page's legend does: a compliance scheme files a statement.
+  function cancelErrors (cert) {
+    var cancelWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate')
+    var commonWords = pageContent.load('v4/certificates-of-compliance/includes/common')
+    var cancelError = pageContent.fill(cancelWords.errors.required, cert.type === 'compliance-scheme' ? commonWords.complianceScheme : commonWords.producer)
+    return {
+      errors: {
+        summary: [{ text: cancelError, href: '#cancel-reason' }],
+        cancelReason: { text: cancelError }
+      }
+    }
+  }
+
   router.get(path + '/accept-certificate', function (req, res) {
     applyPersonaForJourney(req, personaKey)
     var cert = certFor(req, res, req.query.orgId, canAccept)
     if (!cert) return
-    res.render(view + '/accept-certificate', locals(cert))
+    res.render(view + '/accept-certificate', locals(cert, wallError(req) ? acceptErrors() : null))
   })
 
   router.post(path + '/accept-certificate', function (req, res) {
@@ -333,14 +359,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var choice = req.body['confirm-accept']
     if (choice !== 'yes' && choice !== 'no') {
-      var acceptWords = pageContent.load('v4/certificates-of-compliance/accept-certificate')
-      var errText = acceptWords.errors.required
-      return res.render(view + '/accept-certificate', locals(cert, {
-        errors: {
-          summary: [{ text: errText, href: '#confirm-accept' }],
-          confirmAccept: { text: errText }
-        }
-      }))
+      return res.render(view + '/accept-certificate', locals(cert, acceptErrors()))
     }
     if (choice !== 'yes') return res.redirect(detailsUrl(orgId))
     if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
@@ -355,7 +374,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     applyPersonaForJourney(req, personaKey)
     var cert = certFor(req, res, req.query.orgId, canCancel)
     if (!cert) return
-    res.render(view + '/cancel-certificate', locals(cert))
+    res.render(view + '/cancel-certificate', locals(cert, wallError(req) ? cancelErrors(cert) : null))
   })
 
   router.post(path + '/cancel-certificate', function (req, res) {
@@ -364,16 +383,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var reason = req.body['cancel-reason']
     if (!CANCEL_REASON_TEMPLATES[reason]) {
-      // Names the document as the page's legend does: a compliance scheme files a statement.
-      var cancelWords = pageContent.load('v4/certificates-of-compliance/cancel-certificate')
-      var commonWords = pageContent.load('v4/certificates-of-compliance/includes/common')
-      var cancelError = pageContent.fill(cancelWords.errors.required, cert.type === 'compliance-scheme' ? commonWords.complianceScheme : commonWords.producer)
-      return res.render(view + '/cancel-certificate', locals(cert, {
-        errors: {
-          summary: [{ text: cancelError, href: '#cancel-reason' }],
-          cancelReason: { text: cancelError }
-        }
-      }))
+      return res.render(view + '/cancel-certificate', locals(cert, cancelErrors(cert)))
     }
     req.session.data[SESSION_KEYS.CANCEL_REASON] = { orgId: orgId, reason: reason }
     res.redirect(base + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
@@ -632,6 +642,44 @@ function producerCertificateLocals (cert, entry, year) {
 // itself still persists with the caseworker who cancelled it — that is derived
 // from its own record (reviewedBy), not the live allocation, so releasing the
 // allocation does not lose it. Each journey passes its own allocation bag.
+// ============================================
+// HELPER: Screen wall card state (app/lib/screen-wall.js)
+// ============================================
+//
+// A screen wall card sets up its record with this journey's own helpers, on
+// its throwaway session. req.wallCard is set only by the wall's sandbox, so
+// these query flags do nothing to a real session.
+//   _wallHold=1                 the persona holds the record
+//   _wallDecision=accept|cancel the decision is made, with its banner
+//   _wallError=1                the accept or cancel form shows its error
+function wallError (req) {
+  return Boolean(req.wallCard && req.query._wallError)
+}
+
+function wallState (req) {
+  var orgId = req.wallCard && req.query.orgId ? String(req.query.orgId) : null
+  if (!orgId) return
+  if (req.query._wallHold) {
+    seedAllocationsIfEmpty(req)
+    if (!alloc.holds(req, orgId)) {
+      alloc.unassignOne(req, orgId)
+      alloc.assignOne(req, orgId, (req.session.data.currentUser || {}).id)
+    }
+  }
+  var decision = req.query._wallDecision
+  if (decision === 'accept') {
+    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
+    alloc.release(req, orgId)
+    req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
+  } else if (decision === 'cancel') {
+    var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
+    if (!cert) return
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(Object.keys(CANCEL_REASON_TEMPLATES)[0], cert))
+    returnCancelledCaseToPot(req, SESSION_KEYS.ALLOCATIONS, orgId)
+    req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
+  }
+}
+
 function returnCancelledCaseToPot (req, allocationKey, orgId) {
   if (!orgId) return
   var allocations = req.session.data[allocationKey] || {}
@@ -3215,6 +3263,7 @@ function buildCsocReport (req, res, next) {
 }
 
 function register (router) {
+  router.use(ROUTE_ROOT, function (req, res, next) { wallState(req); next() })
   router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
   // The shared allocation routes: assign, unassign, assign to me and assign
   // by count under the admin user's path, bulk assign under the journey's.
