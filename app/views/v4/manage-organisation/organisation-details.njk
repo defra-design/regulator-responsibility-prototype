@@ -223,13 +223,16 @@
     <hr class="govuk-section-break govuk-section-break--l">
 
     {# One definition per tab. Only the approved person can be removed, and
-       only the approved person tab offers nominating. #}
+       only the approved person tab offers nominating. Page 1's view
+       (?view=new) shows only the approved and delegated tabs (user, 9 Dec 2026). #}
     {% set tabDefs = [
       { id: "approved-person", label: words.tabs.approved.label, people: people.approved, empty: words.tabs.approved.empty, canRemove: true },
-      { id: "delegated-persons", label: words.tabs.delegated.label, people: people.delegated, empty: words.tabs.delegated.empty, canRemove: false },
-      { id: "admin-users", label: words.tabs.admin.label, people: people.admin, empty: words.tabs.admin.empty, canRemove: false },
-      { id: "basic-users", label: words.tabs.basic.label, people: people.basic, empty: words.tabs.basic.empty, canRemove: false }
+      { id: "delegated-persons", label: words.tabs.delegated.label, people: people.delegated, empty: words.tabs.delegated.empty, canRemove: false }
     ] %}
+    {% if not newOnly %}
+      {% set _ = tabDefs.push({ id: "admin-users", label: words.tabs.admin.label, people: people.admin, empty: words.tabs.admin.empty, canRemove: false }) %}
+      {% set _ = tabDefs.push({ id: "basic-users", label: words.tabs.basic.label, people: people.basic, empty: words.tabs.basic.empty, canRemove: false }) %}
+    {% endif %}
 
     {# Tabs written out rather than govukTabs, whose labels cannot hold HTML:
        a tab with an application waiting to be accepted or rejected carries
