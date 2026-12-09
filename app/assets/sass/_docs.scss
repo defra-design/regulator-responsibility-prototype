@@ -290,6 +290,11 @@
 // Jumping to a section is a movement, not a cut: a contents link that teleports
 // you leaves no sense of how far you travelled or which way. Scoped with :has()
 // so it is the documentation that scrolls this way, not the prototype.
+// The /docs index at 1280 pixels: header, content and footer together.
+.app-docs-index .govuk-width-container {
+  @include govuk-width-container(1280px);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html:has(> body.app-doc) {
     scroll-behavior: smooth;
