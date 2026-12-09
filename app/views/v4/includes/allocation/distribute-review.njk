@@ -7,12 +7,16 @@
             shortfall — how many of the counts set can no longer be met,
             because others assigned those submissions meanwhile
             settingsHref, formAction
+            confirmError — Confirm found the shortfall: shown as an error
+            plan — the plan as JSON, carried by the form
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
 {% set words = pageContent("v4/includes/allocation/distribute-review") %}
+{# The error summary's title and the title's prefix are step 1's words. #}
+{% set settingsWords = pageContent("v4/includes/allocation/distribute-settings") %}
 
 {% block pageTitle %}
-  {{ words.pageTitle }}
+  {% if confirmError %}{{ settingsWords.errorPrefix }}{% endif %}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
@@ -23,6 +27,17 @@
   {% set _n = noun or words.noun %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
+      {% if shortfall %}
+        {% set shortfallHtml = (words.shortfall.many if shortfall != 1 else words.shortfall.one) | fill({ count: shortfall, noun: _n, total: totalToAssign, link: '<a class="govuk-link" href="' + settingsHref + '">' + words.shortfall.link + '</a>' }) %}
+      {% endif %}
+
+      {% if confirmError %}
+        {{ govukErrorSummary({
+          titleText: settingsWords.errorSummaryTitle,
+          errorList: [{ html: shortfallHtml }]
+        }) }}
+      {% endif %}
 
       <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
@@ -41,10 +56,8 @@
       {% endfor %}
 
       {# Shown before Confirm, so the counts can be changed. #}
-      {% if shortfall %}
-        {{ govukWarningText({
-          html: (words.shortfall.many if shortfall != 1 else words.shortfall.one) | fill({ count: shortfall, noun: _n, total: totalToAssign, link: '<a class="govuk-link" href="' + settingsHref + '">' + words.shortfall.link + '</a>' })
-        }) }}
+      {% if shortfall and not confirmError %}
+        {{ govukWarningText({ html: shortfallHtml }) }}
       {% endif %}
 
       {% if reviewRows.length > 0 %}
@@ -62,6 +75,7 @@
         </div>
 
         <form action="{{ formAction }}" method="post">
+          <input type="hidden" name="_plan" value="{{ plan }}">
           {{ govukButton({ text: words.confirm }) }}
         </form>
       {% elif not shortfall %}

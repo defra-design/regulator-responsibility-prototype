@@ -44,8 +44,8 @@ function latestDateFor (orgId, held) {
   }, null)
 }
 
-function stamp (req, storeKey, orgId) {
-  var currentUser = req.session.data['currentUser'] || {}
+// The moment a decision on this producer is dated by.
+function clock (req, storeKey, orgId) {
   var now = new Date()
   var latest = latestDateFor(orgId, (req.session.data[storeKey] || {})[orgId])
   if (latest && latest >= now) {
@@ -53,6 +53,15 @@ function stamp (req, storeKey, orgId) {
     latest.setHours(now.getHours(), now.getMinutes(), now.getSeconds())
     now = latest
   }
+  return now
+}
+
+// notBefore (ms), optional: a journey whose timeline holds events this store
+// does not (v4's assignments) passes its latest, so the decision sorts after them.
+function stamp (req, storeKey, orgId, notBefore) {
+  var currentUser = req.session.data['currentUser'] || {}
+  var now = clock(req, storeKey, orgId)
+  if (notBefore && notBefore > now.getTime()) now = new Date(notBefore)
   return {
     iso: now.toISOString(),
     date: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
@@ -71,8 +80,8 @@ function write (req, storeKey, orgId, decision, historyEntry) {
   return store[orgId]
 }
 
-function accept (req, storeKey, orgId) {
-  var s = stamp(req, storeKey, orgId)
+function accept (req, storeKey, orgId, notBefore) {
+  var s = stamp(req, storeKey, orgId, notBefore)
   var existing = (req.session.data[storeKey] || {})[orgId] || {}
   return write(req, storeKey, orgId, {
     reviewStatus: 'Accepted',
@@ -84,11 +93,11 @@ function accept (req, storeKey, orgId) {
 }
 
 // template is { label, note }; pass one in, or a reasonKey to look one up.
-function cancel (req, storeKey, orgId, reasonKeyOrTemplate) {
+function cancel (req, storeKey, orgId, reasonKeyOrTemplate, notBefore) {
   var template = typeof reasonKeyOrTemplate === 'object' && reasonKeyOrTemplate
     ? reasonKeyOrTemplate
     : (CANCEL_REASON_TEMPLATES[reasonKeyOrTemplate] || { label: 'Other', note: '' })
-  var s = stamp(req, storeKey, orgId)
+  var s = stamp(req, storeKey, orgId, notBefore)
   var held = write(req, storeKey, orgId, {
     reviewStatus: 'Cancelled',
     reviewedBy: s.by,
@@ -118,5 +127,6 @@ module.exports = {
   registerAllocationBags: registerAllocationBags,
   accept: accept,
   cancel: cancel,
+  clock: clock,
   releaseAllocations: releaseAllocations
 }

@@ -11,7 +11,7 @@
   "summary": [
    "Whether allocation on the v4 <a class=\"govuk-link\" href=\"/v4/certificates-of-compliance/admin-user/certificates?persona=admin-user&amp;producer-type=direct-producer&amp;tab=unassigned\">certificates list</a> is ready for development, for the first release. In the first release everyone has the same role. The basic user list and the allocation panel are a future release: their scenarios are listed last, under Future release. Reviewing and deciding a certificate is covered by the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">CSoC prototype gaps</a>.",
    "<strong>1. Requirements.</strong> All 14 requirements (CA-01 to CA-14) are met for certificates. See the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a>. The submission history and case notes (CA-14) show only with the Submission history feature flag on, which has been off by default since 13 November.",
-   "<strong>2. Empty, error and edge cases.</strong> 155 scenarios: 126 work and 29 are gaps. None is high severity. 7 are medium: a case decided or taken while the list is open (CSA-S-019, CSA-S-084, CSA-S-168), certificates not yet submitted that someone holds (CSA-S-045, CSA-S-124), accepted cases counted in Workload (CSA-S-166), and what changes after 31 January (CSA-S-171).",
+   "<strong>2. Empty, error and edge cases.</strong> 155 scenarios: 128 work and 27 are gaps. None is high severity. 7 are medium: a case decided or taken while the list is open (CSA-S-019, CSA-S-084, CSA-S-168), certificates not yet submitted that someone holds (CSA-S-045, CSA-S-124), accepted cases counted in Workload (CSA-S-166), and what changes after 31 January (CSA-S-171).",
    "<strong>3. Data states.</strong> Every status (Pending, Accepted, Cancelled, Not submitted) is checked for each holder (nobody, me, someone else) and each producer type, under Data states. 6 combinations have no example record yet, and the empty Completed tab cannot be shown.",
    "<strong>4. For the team conversation.</strong> The <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/csoc-admin-list-refinement\">refinement pack</a> holds the open questions and who can answer them. The <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/flows/allocation-sitemap-csoc\">sitemap</a> and <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/flows/allocation-user-flows-csoc\">user flows</a> show every page, captured on 13 November 2026. Wording on bulk assign differs from the list (under Content): that is for the content designer.",
    "Not re-checked: accessibility was last tested on 2 November 2026, before the list changed to 20 rows a page, green Accepted tags and Actioned by. The Cancelled tab and page width feature flags are out of scope until the team decides on them."
@@ -751,17 +751,22 @@
    "lenses": [
     "rules"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
-   "observed": "Activity lists, newest first: 'Accepted certificate by Rachel Adams' (16 December 2026 at 4:20pm), 'Assigned to James Cooper by Rachel Adams' (13 November 2026 at 4:22pm), 'Unassigned by Rachel Adams' (4:21pm), 'Assigned to Rachel Adams by Rachel Adams' (4:20pm). Every event has a date, time and name. The assignments carry today's date, which is before the certificate's 'Submitted on 15 December 2026', while the decision carries a date the day after submission. Shown only with the Submission history feature flag on (off by default since 13 November).",
-   "gap": {
+   "observed": "With the Submission history feature flag on: assigned COVESTRO (100032) to Rachel Adams, unassigned it, assigned it again, then accepted it. Activity, newest first: 'Accepted certificate by Rachel Adams' (16 December 2026 at 9:19pm), 'Assigned to Rachel Adams by Rachel Adams' (9:18pm), 'Unassigned by Rachel Adams' (9:17pm), 'Assigned to Rachel Adams by Rachel Adams' (9:16pm). Every event is after 'Submitted on 15 December 2026', in the order it was done.",
+   "requirementId": "CA-14",
+   "resolvedGap": {
     "type": "contradicts-rule",
     "severity": "low",
     "gap": "The activity record mixes two calendars: assignments are dated today (13 November 2026), before the certificate was even submitted (15 December 2026), while the decision is dated the day after submission. A reader cannot trust the order of events.",
     "source": "Allocation: roles and requirements (20 November 2026), CA-14 (date and time of every event)",
     "suggestedFix": "Give every event in the prototype one consistent date, after the submission date, so the record reads in a believable order."
    },
-   "requirementId": "CA-14"
+   "gap": null,
+   "fixed": {
+    "date": "2026-12-09",
+    "how": "Assignments, unassignments, case notes and decisions take their date from one clock: the day after the latest date on the certificate's record, at the time of day now, and always after the last event already on the timeline. So every event is dated after the submission and in the order it was done."
+   }
   },
   {
    "id": "CSA-S-077",
@@ -1239,10 +1244,10 @@
     "journeys",
     "rules"
    ],
-   "result": "gap",
+   "result": "pass",
    "checkedUrl": "/v4/certificates-of-compliance/distribute-review",
-   "observed": "Someone else took COVESTRO (100032) with Assign to me after the review was shown. Confirm assigned nothing and returned to the review with the warning \"1 submission has been assigned to someone else since you set the numbers, so 1 will be assigned. Change the numbers if you need to.\" and James Cooper 1. Confirm again: \"1 submission assigned\"; Goedhuis Waddesdon with James Cooper, COVESTRO stays with its taker. But if the same admin opens the list in another tab while the review is open, Confirm then assigns nothing and shows no message: it lands on Assigned to team with no banner and both rows still unassigned.",
-   "gap": {
+   "observed": "Opened the list in another tab while the review was open, then pressed Confirm: '2 submissions assigned', both with James Cooper. Opened the list in another tab, took 101030 with Assign to me, then pressed Confirm: the review came back with the title 'Error: Review bulk assignment', an error summary 'There is a problem' and '1 submission has been assigned to someone else since you set the numbers, so 1 will be assigned. Change the numbers if you need to.' Confirm again: '1 submission assigned'. Confirm once more from the same page: back to the list, nothing more assigned.",
+   "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "low",
     "gap": "Opening the list in another tab while a bulk assign review is open quietly cancels the bulk assign. Pressing Confirm afterwards assigns nothing and says nothing.",
@@ -1250,18 +1255,12 @@
     "suggestedFix": "Decide whether a review left open should still go ahead, or tell the admin it was abandoned and nothing was assigned.",
     "question": "Q15: what happens if a bulk assign is interrupted part-way (session timeout, another tab)?"
    },
-   "resolvedGap": {
-    "type": "contradicts-rule",
-    "severity": "medium",
-    "gap": "Bulk assign Confirm overwrites cases assigned since the review was built, taking them from another person without an unassign.",
-    "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html 'An assigned case must be unassigned before it can be assigned to someone else'",
-    "suggestedFix": "On Confirm, re-check each proposed case is still unassigned; drop or report any that are not."
-   },
    "fixed": {
-    "date": "2026-10-21",
-    "how": "The review page now checks the counts against the pool as it is now. A case taken since the counts were set is swapped for the next unassigned one. If none are left, the review page says how many were already assigned to someone else and how many will be assigned, with a link to change the numbers, before Confirm. If cases are taken after the review page is shown, Confirm goes back to the review with the new numbers. Team decision: bulk assign is about how many, not which cases."
+    "date": "2026-12-09",
+    "how": "The review form carries its plan, so Confirm still goes ahead after the list is opened in another tab. If cases were assigned to someone else before Confirm, the review comes back with an error summary saying how many, with a link to change the numbers. A Confirm pressed again on an assign that is already done goes back to the list. Earlier (21 October 2026): The review page now checks the counts against the pool as it is now. A case taken since the counts were set is swapped for the next unassigned one. If none are left, the review page says how many were already assigned to someone else and how many will be assigned, with a link to change the numbers, before Confirm. If cases are taken after the review page is shown, Confirm goes back to the review with the new numbers. Team decision: bulk assign is about how many, not which cases."
    },
-   "requirementId": "CA-08"
+   "requirementId": "CA-08",
+   "gap": null
   },
   {
    "id": "CSA-S-040",

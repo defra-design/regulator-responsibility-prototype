@@ -677,7 +677,10 @@ function createAllocation (config) {
       PROPOSED: keys.BULK + '-proposed',
       LANE: keys.BULK + '-lane',
       SHOWN: keys.BULK + '-shown-shortfall',
-      ERRORS: keys.ERROR + '-distribute'
+      ERRORS: keys.ERROR + '-distribute',
+      // Set when Confirm found cases assigned elsewhere: the review shows it
+      // as an error. Cleared by the review page that shows it.
+      CONFIRM_ERROR: keys.ERROR + '-distribute-confirm'
     }
 
     function enter (req) { if (config.enter) config.enter(req) }
@@ -965,12 +968,23 @@ function createAllocation (config) {
       var members = assignable(req, value)
       var reconciled = reconcile(req, value, members)
       req.session.data[bulkKeys.SHOWN] = reconciled.shortfall
+      var confirmError = !!req.session.data[bulkKeys.CONFIRM_ERROR] && reconciled.shortfall > 0
+      delete req.session.data[bulkKeys.CONFIRM_ERROR]
       var reviewData = members.map(function (m) { return { name: m.name, casesToAssign: reconciled.perMember[m.id] || 0 } })
       res.render('v4/includes/allocation/distribute-review.njk', {
         wf: wf,
         reviewData: reviewData,
         totalToAssign: reviewData.reduce(function (n, r) { return n + r.casesToAssign }, 0),
         shortfall: reconciled.shortfall,
+        confirmError: confirmError,
+        // The plan travels with the form, so Confirm still works if the list
+        // was opened in another tab meanwhile (which clears it from the session).
+        plan: JSON.stringify({
+          proposed: req.session.data[bulkKeys.PROPOSED] || {},
+          lane: value,
+          pending: req.session.data[keys.PENDING_ASSIGN] || null,
+          shown: reconciled.shortfall
+        }),
         producerType: value,
         settingsHref: settingsUrl(value),
         noun: wf.copy.noun,
@@ -981,16 +995,38 @@ function createAllocation (config) {
 
     router.post(dBase + '/distribute-review', function (req, res) {
       enter(req)
+      // The list, opened in another tab, cleared the plan from the session:
+      // take it back from the form, unless it was confirmed already (Back,
+      // then Confirm again): every case in the plan is held, some by the
+      // person the plan gave them to.
+      if (!Object.keys(req.session.data[bulkKeys.PROPOSED] || {}).length) {
+        var carried = null
+        try { carried = JSON.parse(req.body._plan || 'null') } catch (e) {}
+        var held = allocations(req)
+        var carriedIds = Object.keys((carried && carried.proposed) || {})
+        var confirmed = carriedIds.every(function (id) { return held[id] }) && carriedIds.some(function (id) { return held[id] === carried.proposed[id] })
+        if (!carriedIds.length || confirmed) {
+          return backToList(req, res, lane(carried && carried.lane), ((carried && carried.pending) || {}).tab === 'completed' ? 'completed' : (config.afterAssignTab || 'team'))
+        }
+        req.session.data[bulkKeys.PROPOSED] = carried.proposed
+        // The counts are the plan's own, so a changed form cannot ask for more.
+        var tally = {}
+        carriedIds.forEach(function (id) { tally[carried.proposed[id]] = (tally[carried.proposed[id]] || 0) + 1 })
+        req.session.data[bulkKeys.COUNTS] = tally
+        req.session.data[bulkKeys.LANE] = carried.lane
+        if (carried.pending) req.session.data[keys.PENDING_ASSIGN] = carried.pending
+        // The shortfall the review showed, which Confirm accepts.
+        req.session.data[bulkKeys.SHOWN] = carried.shown || 0
+      }
       var value = lane(req.session.data[bulkKeys.LANE])
-      var proposed = req.session.data[bulkKeys.PROPOSED] || {}
       var target = (req.session.data[keys.PENDING_ASSIGN] || {}).tab === 'completed' ? 'completed' : (config.afterAssignTab || 'team')
-      // Confirmed already (Back, then Confirm again): nothing left to assign.
-      if (!Object.keys(proposed).length) return backToList(req, res, value, target)
       // Someone may have taken cases since the review page was shown. If that
-      // leaves a shortfall the user has not seen, go back to the review.
+      // leaves a shortfall the user has not seen, go back to the review and
+      // say so in an error summary.
       var members = assignable(req, value)
       var reconciled = reconcile(req, value, members)
       if (reconciled.shortfall > 0 && reconciled.shortfall !== req.session.data[bulkKeys.SHOWN]) {
+        req.session.data[bulkKeys.CONFIRM_ERROR] = true
         return res.redirect(dUrl + '/distribute-review')
       }
       var bag = allocations(req)

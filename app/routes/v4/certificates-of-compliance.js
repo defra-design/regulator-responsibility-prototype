@@ -374,7 +374,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     }
     if (choice !== 'yes') return res.redirect(detailsUrl(orgId))
     if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
-    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
+    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, _nextEventMs(req, orgId))
     // A final decision: the certificate is held by no one from now on.
     if (holderOnly) alloc.release(req, orgId)
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
@@ -430,7 +430,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
       return res.redirect(base + '/cancel-certificate?orgId=' + encodeURIComponent(orgId))
     }
     if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
-    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(reasonKey, cert))
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(reasonKey, cert), _nextEventMs(req, orgId))
     // The re-submission the producer now owes is fresh, unassigned work, so it
     // returns to the pot rather than staying with whoever cancelled it. The
     // cancelled submission stays on their own table.
@@ -679,13 +679,13 @@ function wallState (req) {
   }
   var decision = req.query._wallDecision
   if (decision === 'accept') {
-    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId)
+    certificateState.accept(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, _nextEventMs(req, orgId))
     alloc.release(req, orgId)
     req.session.data[SESSION_KEYS.ACCEPT_SUCCESS] = orgId
   } else if (decision === 'cancel') {
     var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
     if (!cert) return
-    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(Object.keys(CANCEL_REASON_TEMPLATES)[0], cert))
+    certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(Object.keys(CANCEL_REASON_TEMPLATES)[0], cert), _nextEventMs(req, orgId))
     returnCancelledCaseToPot(req, SESSION_KEYS.ALLOCATIONS, orgId)
     req.session.data[SESSION_KEYS.CANCEL_SUCCESS] = orgId
   }
@@ -721,11 +721,9 @@ function addCommentForUser (req, orgId, text, currentUser) {
   if (!trimmed || !orgId) return false
   var bag = req.session.data[SESSION_KEYS.COMMENTS] || {}
   if (!bag[orgId]) bag[orgId] = []
-  // Stamp the note just after the most recent activity on the case so it sorts
-  // to the top of the newest-first timeline. The prototype's wall clock can sit
-  // before the case's seeded events, so a plain "now" would drop to the bottom;
-  // this keeps the new note at the top and the dates in order.
-  var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
+  // Stamped as the next moment on the case, so it sorts to the top of the
+  // newest-first timeline and the dates stay in order.
+  var stampMs = _nextEventMs(req, orgId)
   // Kept in the session, so read raw (load).
   var activityWords = pageContent.load('v4/includes/allocation/activity')
   bag[orgId].push({
@@ -792,7 +790,19 @@ function _latestActivityMs (req, orgId) {
   ;(bag[orgId] || []).forEach(function (c) { bump(new Date(c.timestamp).getTime() || 0) })
   var ub = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   ;(ub[orgId] || []).forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
+  // Decisions taken in this session.
+  var held = (req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})[orgId] || {}
+  ;(held.historyEntries || []).forEach(function (e) { bump(_activitySortTime(e.date, e.time)) })
   return max
+}
+
+// The next moment on a case's timeline. The data sits later in the cycle than
+// the real clock, so "now" would come before the submission: take the moment
+// a decision would be dated (the day after the latest date on the record), and
+// after everything already on the timeline. Assignments, notes and decisions
+// all use it, so they read in the order they were done.
+function _nextEventMs (req, orgId) {
+  return Math.max(certificateState.clock(req, SESSION_KEYS.STATUS_OVERRIDES, orgId).getTime(), _latestActivityMs(req, orgId) + 60000)
 }
 
 // A moment as UK date and 24-hour time ("3 November 2026", "10:15"), whatever
@@ -806,12 +816,12 @@ function _ukDateTime (d) {
 }
 
 // Record an assign (toName given) or unassign event on the case timeline.
-// Stamped just after the most recent activity (so it lands at the top of the
+// Stamped as the next moment on the case (so it lands at the top of the
 // newest-first timeline, the same way notes are) and stored per orgId in the
 // session.
 function recordAllocationEvent (req, orgId, byName, toName) {
   if (!orgId) return
-  var at = _ukDateTime(new Date(Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)))
+  var at = _ukDateTime(new Date(_nextEventMs(req, orgId)))
   var bag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   if (!bag[orgId]) bag[orgId] = []
   // Kept in the session, so read raw (load).
