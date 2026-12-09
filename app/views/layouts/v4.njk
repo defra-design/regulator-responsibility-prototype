@@ -46,6 +46,9 @@
 
 {% block footer%}
   {# The prototype's own buttons, moved here from the old phase banner. #}
+  {# One sticky block, so the links stay on top of the footer when the page is
+     shorter than the window (_v4.scss .v4-footer-wrap). #}
+  <div class="v4-footer-wrap">
   <div class="govuk-width-container govuk-!-margin-bottom-6">
     <button type="button" class="govuk-phase-banner__text-link" id="changelog-modal-trigger" aria-controls="changelog-modal" style="display: none;">View page changes</button>{{ _pageContextTrigger | safe }}
     {%- if wordsUrl %} <a class="govuk-link govuk-!-margin-left-2" href="{{ wordsUrl }}">Content markdown</a>{% endif %}
@@ -58,6 +61,7 @@
     {%- endif %}
   </div>
   {% if brand %}{{ super() }}{% else %}{% include version ~ "/includes/footer.njk" %}{% endif %}
+  </div>
 {% endblock %}
 
 {% block bodyEnd %}

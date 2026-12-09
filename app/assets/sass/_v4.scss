@@ -1,6 +1,18 @@
 // v4 — the CDP migration. Started as a copy of _v3.scss, scoped to .v4 so v4
 // can change its styles without touching v3. Class names use the .v4-* prefix.
 .v4 {
+  // The prototype links and the footer stick to the bottom of a short page
+  // together. Does the package's footer rule (body:has(> .defra-internal-footer)),
+  // which stops matching once the footer is wrapped.
+  &:has(> .v4-footer-wrap) {
+    min-height: 100vh;
+  }
+
+  > .v4-footer-wrap {
+    position: sticky;
+    top: 100vh;
+  }
+
   // Regulator index header (regulator-index page only)
   // Persistent underline on the Sign out link (header links only
   // underline on hover by default).
