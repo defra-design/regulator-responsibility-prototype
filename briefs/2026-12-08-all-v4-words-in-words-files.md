@@ -338,4 +338,4 @@ Filled in during the Verify step.
   - Whole `<body>` and `<title>` against HEAD (0c89f46a) from a worktree: every snapshot-index page (1,066) and the 7 docs sections; every v4 page as all users, admin user and basic user, with flags off and every flag on; v3 pages for 4 teams × 2 roles. 0 differences from this change: the known Submission history 500 (stack path only), and `/docs` listing a brief another session added. 246 v4 pages and 761 v3 pages show the Defra footer.
   - Edit mode: 1,608 v4 loads in edit mode against normal mode, with marks, scripts, the edit switch and the edit panel taken out: 0 different. All 7 footer words carry marks, and every `mailto:` link is unmarked.
   - Per request (S31): `footer.hours` changed, shown on a v4 page on reload with no restart while v3 kept its words, and put back byte for byte.
-  - Final: `NOT_YET_MOVED` is empty. See below for `npm test` and the copy check.
+  - Final: `NOT_YET_MOVED` is empty; `npm test` (28 suites, 720 tests) and the copy check pass on the closing commit.
