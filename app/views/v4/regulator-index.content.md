@@ -11,13 +11,12 @@ links:
   manageAccount:
     link: Manage your account
     description: Add or remove team members from your account
-  # Placeholders until content design names this page
   approvedPersons:
-    link: "[Link text]"
-    description: "[Description]"
+    link: View new approved person applications
+    description: View, accept or reject new approved person applications
   applications:
-    link: Manage applications for approved and delegated people
-    description: View, accept or reject applications for approved and delegated persons
+    link: Manage delegated person and change of approved person applications
+    description: View, accept or reject delegated person and change of approved person applications
   organisations:
     link: Manage organisations and their approved person
     description: Remove or invite approved persons
