@@ -1907,6 +1907,8 @@ function registerCdpMigrationRoutes (router) {
     // Accept and cancel decisions are main's, shared (decided 16 Oct 2026).
     statusOverridesKey: 'mvp-coc-status-overrides',
     onPersona: function (req, key) {
+      // The first release's all-users persona is the admin user: keep it.
+      if (key === 'team-lead' && req.session.data['a21-persona'] === 'all-users') return
       req.session.data['a21-persona'] = key === 'team-lead' ? 'admin-user' : 'basic-user'
     },
     routeFilter: function (path) {

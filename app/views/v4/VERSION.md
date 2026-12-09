@@ -15,10 +15,11 @@ v3 stays as it is. It is the source of truth for certificates of compliance
 Changes to Option 2 are no longer ported here, and changes here are not
 ported back.
 
-**Entry points:** `/v4/regulator-index?persona=admin-user&view=first-release` and
+**Entry points:** `/v4/regulator-index?persona=all-users&view=first-release` and
 `?persona=basic-user`. The Option 2.1 card at
 `/?tab=caseworking&section=cdp-migration` splits them by release (3 Nov
-2026): the first release delivers the admin user only; a future iteration
+2026): the first release gives everyone the same functionality, as the
+`all-users` persona (the admin user's person and rights, 9 Dec 2026); a future iteration
 adds the basic user, and its admin user link opens with `?view=future`. `/v4` redirects to the regulator
 index.
 

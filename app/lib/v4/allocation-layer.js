@@ -23,7 +23,9 @@
 // v3's allocation explorations render.
 //
 // Persona: every v4 page runs as one of two people, held in the session
-// and switched with ?persona=admin-user or ?persona=basic-user on any page.
+// and switched with ?persona=all-users, ?persona=admin-user or
+// ?persona=basic-user on any page. all-users is the first release's name for
+// the admin user.
 // They are the same two people v3's registration, packaging data and enrolment
 // allocation explorations use.
 //
@@ -69,6 +71,12 @@ var PERSONAS = {
   }
 }
 
+// First release: everyone has the same functionality (user, 3 Nov 2026), so
+// its persona is "all-users", to tell it apart from the future iteration's
+// admin user and basic user (user, 9 Dec 2026). It is the admin user's person
+// and rights; the CSoC pages keep /admin-user/ in their path.
+PERSONAS['all-users'] = PERSONAS['admin-user']
+
 function basicUsers () {
   return V4_BASIC_USERS
 }
@@ -111,7 +119,7 @@ function personaMiddleware (urlBase) {
     // The certificates pages carry the persona in their path, as the CSoC
     // allocation journey does, so the path decides there.
     var inPath = req.path.match(/\/(admin-user|basic-user)(\/|$)/)
-    if (inPath) data[PERSONA_KEY] = inPath[1]
+    if (inPath && !(inPath[1] === 'admin-user' && data[PERSONA_KEY] === 'all-users')) data[PERSONA_KEY] = inPath[1]
     if (!PERSONAS[data[PERSONA_KEY]]) data[PERSONA_KEY] = 'admin-user'
     var persona = data[PERSONA_KEY]
     var user = PERSONAS[persona]
@@ -127,7 +135,9 @@ function personaMiddleware (urlBase) {
     res.locals.accountNavigation = navigation.buildAccountNavigation(data.currentUser)
     res.locals.a21 = {
       persona: persona,
-      isAdmin: persona === 'admin-user',
+      isAdmin: persona !== 'basic-user',
+      // The persona as the CSoC page paths spell it
+      pathPersona: persona === 'all-users' ? 'admin-user' : persona,
       base: urlBase
     }
     next()
