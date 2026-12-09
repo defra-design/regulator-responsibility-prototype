@@ -1,6 +1,14 @@
 // v4 — the CDP migration. Started as a copy of _v3.scss, scoped to .v4 so v4
 // can change its styles without touching v3. Class names use the .v4-* prefix.
 .v4 {
+  // Success banner frame in Defra green, as live shows its banners. Only the
+  // frame: the success colour itself also colours links in the banner, which
+  // would fail contrast at #00a33b.
+  // shortcut: uses govuk-frontend's private variable, recheck when moving off 6.6.
+  .govuk-notification-banner--success {
+    --_govuk-notification-banner-colour: #00a33b;
+  }
+
   // Regulator index header (regulator-index page only)
   // Persistent underline on the Sign out link (header links only
   // underline on hover by default).
