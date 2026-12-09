@@ -240,23 +240,32 @@
 
         {% for pair in change.beforeAfter %}
           <h3 class="govuk-heading-s govuk-!-margin-bottom-2">{{ pair.label }}</h3>
-          {# Stacked, each in its own card, not side by side: halved, a
-             screenshot's text is too small to read. #}
-          {% if change.wide %}<div class="govuk-grid-row"><div class="govuk-grid-column-one-half">{% endif %}
-          <div class="change__compare-card govuk-!-margin-bottom-3">
+          {# Stacked, each in its own card, unless the record is wide: halved
+             on a normal page, a screenshot's text is too small to read. #}
+          {% set _before %}
             <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Before</p>
             <a href="/public/images/{{ pair.before }}" target="_blank" rel="noreferrer noopener">
               <img src="/public/images/{{ pair.before }}" alt="{{ pair.label }} before the change" class="change__screenshot">
             </a>
-          </div>
-          {% if change.wide %}</div><div class="govuk-grid-column-one-half">{% endif %}
-          <div class="change__compare-card">
+          {% endset %}
+          {% set _after %}
             <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">After</p>
             <a href="/public/images/{{ pair.after }}" target="_blank" rel="noreferrer noopener">
               <img src="/public/images/{{ pair.after }}" alt="{{ pair.label }} after the change" class="change__screenshot">
             </a>
-          </div>
-          {% if change.wide %}</div></div>{% endif %}
+          {% endset %}
+          {% if change.wide %}
+            {# Side by side: one card holds the pair, so it reads as one comparison. #}
+            <div class="change__compare-card">
+              <div class="govuk-grid-row">
+                <div class="govuk-grid-column-one-half">{{ _before | safe }}</div>
+                <div class="govuk-grid-column-one-half">{{ _after | safe }}</div>
+              </div>
+            </div>
+          {% else %}
+            <div class="change__compare-card govuk-!-margin-bottom-3">{{ _before | safe }}</div>
+            <div class="change__compare-card">{{ _after | safe }}</div>
+          {% endif %}
         {% endfor %}
       {% endif %}
 
