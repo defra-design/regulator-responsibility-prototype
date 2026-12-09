@@ -10,6 +10,8 @@ section: All submissions heading and bulk action buttons
 # app/lib/v4/allocation-workflows.js.
 heading: View certificates and statements of compliance
 caption: 2026 relevant year
+# Also the Unassign button on the Assigned to me tab, read by
+# app/lib/v4/allocation-workflows.js and allocation-layer.js.
 unassign: Unassign
 assignToMe: Assign to me
 ---

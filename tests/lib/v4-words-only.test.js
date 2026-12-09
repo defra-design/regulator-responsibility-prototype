@@ -21,11 +21,33 @@ const PROTOTYPE_ONLY = {
 const ALLOWED = {
   '"s"': 'the plural ending that fills {n_s} (scenario S2)'
 }
-// Words the test accepts in one file only, each with its reason.
+// Words the test accepts in one file only, each with its reason. A JS string
+// is written without its line number, so a line added above it does not
+// matter.
 const LOGO = 'the GOV.UK logo label, part of the logo (user, 8 Dec 2026)'
+const MOCK_PERSON = "a mock person's name, data (user, 9 Dec 2026)"
+const DEV_ERROR = 'a developer error, which stays in the code (user, 9 Dec 2026)'
+const STATUS_VALUE = 'a status value held in the data and matched, not words (user, 9 Dec 2026)'
+const RECORD_EXAMPLE = 'an example query reason that belongs to the record (user, 9 Dec 2026; brief question 4)'
+const NATION_VALUE = 'a nation value worked out from the data and matched, not a label (user, 9 Dec 2026)'
+const PERIOD_VALUE = 'a submission period value, matched against the data and built into one, not a label (user, 9 Dec 2026)'
 const ALLOWED_IN = {
   'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
-  'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO }
+  'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
+  'app/lib/v4/allocation-layer.js': { '"Rachel Adams"': MOCK_PERSON, '"Sarah Sheridan"': MOCK_PERSON },
+  'app/lib/v4/allocation-workflows.js': {
+    '"v4/includes/allocation/workflow-settings.content.md: no tab words for "': DEV_ERROR,
+    '"v4/includes/allocation/tabs-list.content.md: no words for "': DEV_ERROR,
+    '"Not submitted"': STATUS_VALUE
+  },
+  'app/lib/v4/packaging-submissions.js': {
+    '"Plastic household packaging is 40% lower than last period with no change in sales. Check the plastic tonnage and re-submit."': RECORD_EXAMPLE,
+    '"Glass is reported under the wrong packaging type. Move it to primary packaging and re-submit."': RECORD_EXAMPLE,
+    '"Glass is now in primary packaging but the total has doubled. Check for a duplicate row and re-submit."': RECORD_EXAMPLE,
+    '"The member list has 12 more members than the scheme registered. Confirm the members and re-submit."': RECORD_EXAMPLE
+  },
+  'app/lib/v4/regulator-nation.js': { '"Northern Ireland"': NATION_VALUE },
+  'app/lib/v4/submission-history.js': { '"January to June"': PERIOD_VALUE, '"July to December"': PERIOD_VALUE, '"January to June "': PERIOD_VALUE }
 }
 
 // Still to move. Each area's commit takes its entries off; done when empty.
@@ -34,13 +56,7 @@ const NOT_YET_MOVED = [
   'app/views/layouts/v4.njk',
   'app/routes/v4/cdp-migration.js',
   'app/routes/v4/certificates-of-compliance.js',
-  'app/routes/v4/index.js',
-  'app/lib/v4/allocation-layer.js',
-  'app/lib/v4/allocation-workflows.js',
-  'app/lib/v4/packaging-submissions.js',
-  'app/lib/v4/regulator-nation.js',
-  'app/lib/v4/search-term.js',
-  'app/lib/v4/submission-history.js'
+  'app/routes/v4/index.js'
 ]
 
 // ---- What counts as words -------------------------------------------------
@@ -179,11 +195,13 @@ function jsWords (src) {
   return out
 }
 
+// A JS hit without its "line N: ", to match ALLOWED_IN.
+const unlined = h => h.replace(/^line \d+: /, '')
 const wordsIn = file => {
   const src = fs.readFileSync(file, 'utf8')
   const hits = file.endsWith('.njk') ? templateWords(src) : jsWords(src)
   const inFile = ALLOWED_IN[rel(file)] || {}
-  return hits.filter(h => !ALLOWED[h] && !inFile[h])
+  return hits.filter(h => !ALLOWED[h] && !inFile[unlined(h)])
 }
 
 // ---- The checks -----------------------------------------------------------
@@ -245,6 +263,10 @@ describe('what counts as words', () => {
       "var e = /a b/.test(x) ? 'one' : 'two'"
     ].join('\n')
     expect(jsWords(src)).toEqual(['line 1: "Enter how many "', 'line 1: "s to assign"', 'line 2: "Regulation 43"'])
+  })
+
+  test('JS: a per-file exception matches a string on any line', () => {
+    expect(jsWords("\n\nvar a = 'Regulation 43'").map(unlined)).toEqual(['"Regulation 43"'])
   })
 })
 

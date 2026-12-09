@@ -46,28 +46,31 @@ var teamConfig = require('../../data/team-config.json')
 var V4_BASIC_USERS = require('../../data/v4-basic-users.json').members
 var workloadLib = require('./allocation-workload')
 var navigation = require('../navigation')
+// Words come from words files, read when used, so an edit shows on the next
+// page load. Words kept in the session or in a case's history are read with
+// load(), so they carry no edit marks; words a page shows straight away with
+// pageContent().
+var pageContent = require('../page-content')
 
 var TEAM = 'compliance-schemes'
 var PERSONA_KEY = 'a21-persona'
 
+// Their role and team words are in v4/includes/personas.content.md, added
+// when the persona signs in (personaMiddleware).
 var PERSONAS = {
   'admin-user': {
     id: 'cs-tl-01',
     name: 'Rachel Adams',
     userName: 'Rachel Adams',
     role: 'team-lead',
-    team: TEAM,
-    teamLabel: 'Environment Agency',
-    roleLabel: 'Admin user'
+    team: TEAM
   },
   'basic-user': {
     id: 'cs-cw-01',
     name: 'Sarah Sheridan',
     userName: 'Sarah Sheridan',
     role: 'caseworker',
-    team: TEAM,
-    teamLabel: 'Environment Agency',
-    roleLabel: 'Basic user'
+    team: TEAM
   }
 }
 
@@ -90,6 +93,18 @@ function everyone () {
 // decides who the seed hands work to, so it is never sorted in place.
 function pickerOrder (people, you) {
   return [you].concat(people.slice().sort(function (a, b) { return a.name.localeCompare(b.name) }))
+}
+
+// A persona's teamLabel and roleLabel. all-users is the admin user.
+function personaLabels (persona) {
+  var words = pageContent.lookup('v4/includes/personas', 'personas', persona === 'all-users' ? 'admin-user' : persona, pageContent.load)
+  return { teamLabel: words.teamLabel, roleLabel: words.roleLabel }
+}
+
+// "Rachel Adams (you)": the signed-in admin user in the people pickers.
+function youName (user) {
+  var settingsWords = pageContent.load('v4/includes/allocation/distribute-settings')
+  return pageContent.fill(settingsWords.you, { name: user.name || settingsWords.unknownUser })
 }
 
 function nameFor (id) {
@@ -127,7 +142,7 @@ function personaMiddleware (urlBase) {
     // The router's fallback user has no userName, so the account menu would
     // show its default name: replace it with the persona too.
     if (!current || current.id !== user.id || current.role !== user.role || !current.userName) {
-      data.currentUser = Object.assign({}, user)
+      data.currentUser = Object.assign({}, user, personaLabels(persona))
     }
     res.locals.currentUser = data.currentUser
     // The account menu was built before this ran, from whoever was signed in
@@ -259,9 +274,18 @@ function createAllocation (config) {
       assignBannerSuffix: '',
       alreadyAssignedSuffix: '.',
       selfAssignBannerLink: false,
-      mineUnassignLabel: 'Unassign',
-      // What a case is called: 'submission', or 'application' on approved people.
-      noun: config.noun || 'submission'
+      // Read only by the CSoC list's tabs (list-tabs.njk), which match it
+      // to the list's Unassign button: the same words.
+      get mineUnassignLabel () {
+        var listWords = pageContent.pageContent('v4/certificates-of-compliance/includes/list-content')
+        return listWords.unassign
+      },
+      // What a case is called: 'submission', or 'application' on approved
+      // people. Read raw (load), as templates capitalise it.
+      get noun () {
+        var tabsWords = pageContent.load('v4/includes/allocation/tabs-list')
+        return config.noun || tabsWords.noun
+      }
     }
   }
 
@@ -654,7 +678,7 @@ function createAllocation (config) {
     // share themselves.
     function assignable (req, value) {
       var user = req.session.data.currentUser || {}
-      return pickerOrder(teamFor(req, value), { name: (user.name || 'Unknown user') + ' (you)', id: user.id })
+      return pickerOrder(teamFor(req, value), { name: youName(user), id: user.id })
     }
 
     function settingsUrl (value) {
@@ -797,11 +821,12 @@ function createAllocation (config) {
       var raw = String(req.body['assign-count'] || '').trim()
       var count = parseInt(raw, 10)
       var error = null
-      if (raw === '' || isNaN(count)) error = 'Enter how many ' + wf.copy.noun + 's to assign'
-      else if (count < 1) error = 'Enter a number of 1 or more'
+      var countWords = pageContent.pageContent('v4/includes/allocation/assign-count')
+      var gaps = { noun: wf.copy.noun, count: locals.poolCount }
+      if (raw === '' || isNaN(count)) error = pageContent.fill(countWords.errors.empty, gaps)
+      else if (count < 1) error = countWords.errors.tooFew
       else if (count > locals.poolCount) {
-        error = 'There ' + (locals.poolCount === 1 ? 'is' : 'are') + ' only ' + locals.poolCount +
-          ' pending ' + wf.copy.noun + (locals.poolCount === 1 ? '' : 's') + ' to allocate'
+        error = pageContent.fill(locals.poolCount === 1 ? countWords.errors.tooMany.one : countWords.errors.tooMany.many, gaps)
       }
       if (error) {
         locals.errors = { summary: [{ text: error, href: '#assign-count' }], count: { text: error } }
@@ -887,20 +912,23 @@ function createAllocation (config) {
       var counts = {}
       var values = {}
       var fieldErrors = {}
+      // The errors wait in the session for the page after the redirect.
+      var settingsWords = pageContent.load('v4/includes/allocation/distribute-settings')
+      var noun = wf.copy.noun
       // Each count blank (0) or a whole number, at least one in total, and no
       // more than the pool holds.
       members.forEach(function (m) {
         var raw = String(req.body['count-' + m.id] || '').trim()
         values[m.id] = raw
-        if (raw !== '' && !/^\d+$/.test(raw)) fieldErrors[m.id] = 'Enter a whole number of 0 or more for ' + m.name
+        if (raw !== '' && !/^\d+$/.test(raw)) fieldErrors[m.id] = pageContent.fill(settingsWords.errors.notWholeNumber, { name: m.name })
         else counts[m.id] = parseInt(raw, 10) || 0
       })
       var pool = bulkPool(req, laneRows(req, value))
       var total = Object.keys(counts).reduce(function (n, id) { return n + counts[id] }, 0)
       var fieldIds = Object.keys(fieldErrors)
       var groupError = null
-      if (!fieldIds.length && total < 1) groupError = 'Assign one or more ' + wf.copy.noun + 's'
-      else if (!fieldIds.length && total > pool.length) groupError = 'You have assigned ' + (total - pool.length) + ' too many ' + wf.copy.noun + 's'
+      if (!fieldIds.length && total < 1) groupError = pageContent.fill(settingsWords.errors.none, { noun: noun })
+      else if (!fieldIds.length && total > pool.length) groupError = pageContent.fill(settingsWords.errors.tooMany, { noun: noun, count: total - pool.length })
       if (fieldIds.length || groupError) {
         var summary = fieldIds.map(function (id) { return { text: fieldErrors[id], href: '#count-' + id } })
         if (groupError) summary.push({ text: groupError, href: '#count-' + members[0].id })
@@ -1001,7 +1029,7 @@ function createAllocation (config) {
     var user = req.session.data.currentUser || {}
     var bag = allocations(req)
     var active = config.allRows(req).filter(isActive)
-    return pickerOrder(teamFor(req, laneValue), { name: (user.name || 'Unknown user') + ' (you)', id: user.id }).map(function (m) {
+    return pickerOrder(teamFor(req, laneValue), { name: youName(user), id: user.id }).map(function (m) {
       return { id: m.id, name: m.name, awaitingReview: active.filter(function (r) { return bag[r[config.idField]] === m.id }).length }
     })
   }
@@ -1028,7 +1056,7 @@ function createAllocation (config) {
   return {
     wf: wf,
     // What a case is called on the list: 'submission' or 'application'.
-    noun: config.noun || 'submission',
+    get noun () { return wf.copy.noun },
     // Admin tabs a list leaves out, by id.
     adminOmitTabs: config.adminOmitTabs || [],
     keys: keys,

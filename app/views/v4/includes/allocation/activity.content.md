@@ -27,4 +27,12 @@ table:
   description: Description
   actions: Actions
 empty: No data
+# The bold lead for each event in the approved people history, on the
+# organisation details page. Read by app/lib/v4/allocation-workflows.js
+approvedPeopleEvents:
+  section: Approved people history events
+  submitted: Application submitted
+  unassigned: Unassigned
+  accepted: Accepted application
+  rejected: Rejected application
 ---

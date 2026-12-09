@@ -8,6 +8,8 @@
 # same with a capital letter. {n_s} adds an s when the count is not 1.
 section: Allocation tabs
 contents: Contents
+# What a case is called when the list does not say
+noun: submission
 completed:
   label: Completed
   summaryText: "completed {noun}{n_s}"

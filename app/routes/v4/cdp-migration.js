@@ -1207,12 +1207,14 @@ var CH_CHECK_TAGS = {
   review: { text: 'Unverified', classes: 'govuk-tag--orange', sortValue: '2' }
 }
 // History: the approved people workflow's labels, then the events this brief
-// adds, as placeholders.
-var AP_ACTIVITY_LABELS = Object.assign({}, allocationWorkflows.approvedPersons.activityLabels, {
-  autoApproved: '[Body]',
-  removed: '[Body]',
-  notified: '[Body]'
-})
+// adds, as placeholders. A function, so the words are read on each use.
+function apActivityLabels () {
+  return Object.assign({}, allocationWorkflows.approvedPersonsActivityLabels(), {
+    autoApproved: '[Body]',
+    removed: '[Body]',
+    notified: '[Body]'
+  })
+}
 
 // The check result for one application: a new approved person's from the
 // data, otherwise "needs review" (changes and delegated people, always).
@@ -3512,7 +3514,7 @@ function registerCdpMigrationRoutes (router) {
         rejectedPerson: rejectedId ? applicationsById[rejectedId] || null : null,
         // Application history and case notes, as certificates have (S23).
         activity: apHistoryFor(req, organisation.orgId),
-        activityLabels: AP_ACTIVITY_LABELS,
+        activityLabels: apActivityLabels(),
         // Heading as the enrolment workflow's (allocation-workflows.js).
         wf: { activityHeading: 'Application history', idParam: 'id' },
         addCommentUrl: MO_BASE + '/add-note' + (newOnly ? '?view=new' : ''),
