@@ -54,10 +54,10 @@ banners:
     body: The person has been notified by email.
   # Once, after the regulator rejects an application
   rejected:
-    title: Application has been rejected
-    heading: "{name} has been rejected as {personType} for {orgName}"
-    body: The organisation cannot submit data. An email has been sent to the applicant with the reason for rejection.
-  # Fills {personType} in the accepted and rejected headings
+    title: "[Title]"
+    heading: "[Heading]"
+    body: "[Body]"
+  # Fills {personType} in the accepted heading
   personType:
     approved: an approved person
     delegated: a delegated person

@@ -9,7 +9,8 @@
      person        — the person applying
      organisation  — the record they sit on
      reasons       — [{ value, text }], the fixed reasons
-     chosen        — the radio to keep checked after an error
+     chosen        — the radio to keep checked after an error, or from the check page
+     otherText     — the Other words, kept from the check page
      errors, errorList — from the POST
      detailsBase   — "/v4/approved-persons"
    ============================================================ #}
@@ -45,6 +46,7 @@
             id: "rejection-reason-other",
             maxlength: 200,
             rows: 5,
+            value: otherText,
             label: { text: words.other.label },
             hint: { text: words.other.hint | fill({ name: person.name }) },
             errorMessage: errors.other if errors and errors.other else undefined
@@ -72,9 +74,10 @@
         }) }}
 
         <div class="govuk-button-group">
+          {# Continue: the reason is checked on the next page before anything
+             is decided (brief 2026-12-09-reject-application-check-answers). #}
           {{ govukButton({
-            text: words.rejectButton,
-            classes: "govuk-button--warning"
+            text: words.continue
           }) }}
 
           <a href="{{ detailsBase }}/application-details?id={{ person.id }}" class="govuk-link">{{ words.cancel }}</a>

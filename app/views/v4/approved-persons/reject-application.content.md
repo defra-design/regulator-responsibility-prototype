@@ -29,7 +29,8 @@ other:
   # The box that shows when the last option is chosen
   label: "[Label]"
   hint: "We use this information in an email to {name}"
-rejectButton: Reject application
+# Goes on to the check page
+continue: Continue
 # The link beside the button, back to the details page
 cancel: Cancel
 # When the page is sent with no reason, or with Other and no words. Read by

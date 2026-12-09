@@ -1131,7 +1131,10 @@ var AP_SESSION = {
   HISTORY: 'a21a-ap-history',
   NOTES: 'a21a-ap-notes',
   NOTE_ERROR: 'a21a-ap-note-error',
-  REMOVE_REASON: 'a21a-remove-reason'
+  REMOVE_REASON: 'a21a-remove-reason',
+  // The reason chosen on the reject page, per application, until it is
+  // confirmed on the check page (brief 2026-12-09-reject-application-check-answers, Q2).
+  REJECT_REASONS: 'a21a-reject-reasons'
 }
 
 // The regulators an application can be transferred to, from the signed-in
@@ -2932,8 +2935,31 @@ function registerCdpMigrationRoutes (router) {
     if (!person) return res.redirect(AP_LIST_URL)
     if (heldBack(person.id, req) || cannotDecide(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
 
-    renderReject(res, person, record)
+    // From the check page (Change or Back) the choice is kept; opened afresh,
+    // the page starts empty (S8, S13).
+    var store = rejectReasons(req)
+    var stored = store[person.id]
+    if (!req.query.change) delete store[person.id]
+    renderReject(res, person, record, req.query.change && stored ? { chosen: stored.choice, otherText: stored.other } : null)
   })
+
+  function rejectReasons (req) {
+    req.session.data[AP_SESSION.REJECT_REASONS] = req.session.data[AP_SESSION.REJECT_REASONS] || {}
+    return req.session.data[AP_SESSION.REJECT_REASONS]
+  }
+
+  // The stored reason's text, read from the fixed list (never from the form),
+  // or the regulator's own words for Other. Null when it is not valid (S11).
+  function storedReasonText (stored, read) {
+    if (!stored) return null
+    if (stored.choice === 'other') return stored.other || null
+    var fixed = rejectionReasons(read).filter(function (r) { return r.value === stored.choice })[0]
+    return fixed ? fixed.text : null
+  }
+
+  function rejectUrlFor (personId, change) {
+    return AP_DETAILS_BASE + '/reject-application?id=' + encodeURIComponent(personId) + (change ? '&change=true' : '')
+  }
 
   function renderReject (res, person, record, extra) {
     res.render(VIEW + '/approved-persons/reject-application', Object.assign({
@@ -2976,7 +3002,56 @@ function registerCdpMigrationRoutes (router) {
       })
     }
 
-    applyApplicationOverride(req, personId, 'Rejected', fixed ? fixed.text : otherText)
+    // Continue: nothing is decided yet. The reason waits for the check page.
+    rejectReasons(req)[personId] = { choice: choice, other: choice === 'other' ? otherText : '' }
+    res.redirect(AP_DETAILS_BASE + '/reject-application-check?id=' + encodeURIComponent(personId))
+  })
+
+  // Check the reason before rejecting, as the CSoC cancel journey does
+  // (brief 2026-12-09-reject-application-check-answers). The same guards as
+  // the reason page; no stored reason sends the regulator back to choose one (S6, S7).
+  router.get(BASE + '/approved-persons/reject-application-check', function (req, res) {
+    var record = findApplicationRecord(req.query.id)
+    if (!record) return res.redirect(AP_LIST_URL)
+    var person = findPerson(record, req.query.id)
+    if (!person) return res.redirect(AP_LIST_URL)
+    if (heldBack(person.id, req) || cannotDecide(person.id, req)) return res.redirect(apDetailsUrlFor(person.id))
+
+    var reasonText = storedReasonText(rejectReasons(req)[person.id])
+    if (!reasonText) return res.redirect(rejectUrlFor(person.id))
+
+    res.render(VIEW + '/approved-persons/reject-application-check', {
+      person: person,
+      organisation: record,
+      reasonText: reasonText,
+      changeHref: rejectUrlFor(person.id, true),
+      cancelHref: apDetailsUrlFor(person.id),
+      version: version
+    })
+  })
+
+  // Confirm: the decision itself, unchanged from the old reject POST.
+  router.post(BASE + '/approved-persons/reject-application-confirm', function (req, res) {
+    var personId = req.body.id
+    var record = findApplicationRecord(personId)
+    if (!record) return res.redirect(AP_LIST_URL)
+    var person = findPerson(record, personId)
+    if (!person) return res.redirect(AP_LIST_URL)
+
+    // No stored reason: already confirmed (Back, double click), so open the
+    // organisation page without a refusal message (gotcha 1).
+    var store = rejectReasons(req)
+    if (!store[personId]) return res.redirect(apDetailsUrlFor(personId))
+    if (heldBack(personId, req) || cannotDecide(personId, req)) {
+      delete store[personId]
+      return res.redirect(apDetailsUrlFor(personId))
+    }
+    // The reason is kept with the decision, so read raw (load).
+    var reasonText = storedReasonText(store[personId], pageContent.load)
+    if (!reasonText) return res.redirect(rejectUrlFor(personId))
+    delete store[personId]
+
+    applyApplicationOverride(req, personId, 'Rejected', reasonText)
     recordApEvent(req, record.orgId, { event: 'notified', detail: person.name })
     // Rejecting the approved person leaves the organisation with none unless
     // an accepted one stays (a rejected change): only then do the delegated
