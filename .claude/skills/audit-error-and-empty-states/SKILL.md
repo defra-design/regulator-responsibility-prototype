@@ -85,14 +85,18 @@ node <skill>/capture.js <skill>/states/<slug>.js app/assets/images/docs/<slug>-e
 
 It opens a fresh 1280×900 session for each state. It outlines the state in pink
 (`5px solid #d53880`, offset 6px), scrolls it to the middle of the window,
-and saves `<id>.png`. A state that fails gets one more go in a fresh session.
+and saves `<id>.png`. An error state outlines both the error summary and the
+inline error by the field (`errorLocs`). When the inline error is below the
+window, it adds a second window-height shot under the first, starting where the
+first ends, so nothing shows twice. A grey band marks page that was left out. A state that fails gets one more go in a fresh session.
 `_results.json` keeps each state's address and words. Delete that file
 before you commit.
 
 Fix a state that still fails and run it again by id. A state you cannot reach
 with the mock data goes in "In the code, not reached", with the reason.
 
-Read every screenshot. The outlined state must be in view. Then run
+Read every screenshot. Every outlined part must be in view: for an error, the
+summary and the message by the field. Then run
 `pngquant --force --ext .png --quality 70-95` on the new images.
 
 ## 5. Write the page
@@ -102,11 +106,13 @@ replace the content. The rules:
 
 - H1, then straight into the first table. There is no Summary, "What stands out",
   "In production, not in v4" or "How this was made" section.
-- Sections in this order: Error states (one sub-table per area), Who can act,
+- Sections in this order: Error states (one sub-table per area), Allocation,
   Empty states, In the code, not reached. Leave out a section with no rows,
   and its side navigation link.
 - Each table sits in `<div class="moj-scrollable-pane" role="region" tabindex="0">`
-  with a caption like `Forms and decisions: 7 error states`.
+  with a caption like `Forms and decisions: 7 error states`, class
+  `govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4`, so
+  section headings stay bigger than table captions.
 - Columns: **Page** (the page's name in plain words, never its address),
   **When it happens** (one short sentence, for example "Assign with nothing
   ticked."), **Screenshot**. No "What it says" or "Shown as" column. Add a
