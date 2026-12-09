@@ -10,15 +10,15 @@
     "idPrefix": "V4C-",
     "summary": [
       "Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation prototype gaps for CSoC</a>.",
-      "<strong>Scenarios.</strong> 63 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 60, 56 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).",
+      "<strong>Scenarios.</strong> 72 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 69, 63 work and 6 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Four are low: the signer's label (V4C-S-013), and no record shows empty materials (V4C-S-019), an empty Completed tab (V4C-S-070) or an empty flagged Accepted tab (V4C-S-071).",
       "<strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check."
     ],
     "method": [
       "Started from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/csoc-scenarios-and-gaps\">v3 main scenarios</a>, because v4 CSoC follows main's decisions, and kept the ones about reviewing and deciding.",
       "Added the decisions in the <a class=\"govuk-link\" href=\"#good-to-know\">CSoC needs and gaps register</a> (CS-07, CS-09, CS-10, CS-12, CS-13) and v4's own search.",
-      "Tested each one in the running prototype with a fresh session, as the admin user unless it says basic user."
+      "Tested each one in the running prototype with a fresh session, in the first release, which gives every regulator the admin user's functionality, unless it says basic user. Basic user scenarios were tested in the basic user exploration."
     ],
-    "footnote": "Checked against the prototype on 8 December 2026.",
+    "footnote": "Checked against the prototype on 9 December 2026.",
     "chrome": {
       "slot": "<!-- docs-chrome -->",
       "phaseTag": "Notes and thinking",
@@ -37,12 +37,12 @@
       "expected": "Each finds COVESTRO UK LIMITED (100032), in one results table with its status, date submitted and who holds it. Name search ignores case.",
       "source": "v3 main scenario CSOC-S-003; v4 search panel (allocation search)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=covestro",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=covestro",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=covestro",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=covestro",
       "observed": "ID, lower-case name and part ID each list COVESTRO UK LIMITED, with Submission status, Date submitted, Assigned to and Actioned by."
     },
     {
@@ -50,14 +50,14 @@
       "journey": "Search",
       "situation": "Search with no results",
       "expected": "Says 0 results for the term, with a Clear search link and a hint to check the spelling. No table.",
-      "source": "v3 main scenario CSOC-S-006",
+      "source": "v3 main scenario CSOC-S-006; v4 CSoC error and empty states (Empty states: search results)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=zzzz",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=zzzz",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=zzzz",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=zzzz",
       "observed": "Shows \"0 results for \"zzzz\"\", Clear search and \"Check the spelling, or search for part of the organisation name or ID.\" No results table."
     },
     {
@@ -67,12 +67,12 @@
       "expected": "The term is trimmed and still finds 100032. HTML is shown as text, never rendered.",
       "source": "v3 main scenarios CSOC-S-008, CSOC-S-009",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=%20%20100032%20%20",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=%20%20100032%20%20",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=%20%20100032%20%20",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=%20%20100032%20%20",
       "observed": "Spaces are trimmed and 100032 is found. \"<b>x</b>\" shows as text in \"0 results for\"."
     },
     {
@@ -80,14 +80,14 @@
       "journey": "Search",
       "situation": "Empty search",
       "expected": "An error asks for an organisation name or ID; nothing else changes.",
-      "source": "v4 workflow config searchErrorText \"Enter an organisation name or ID\"",
+      "source": "v4 workflow config searchErrorText \"Enter an organisation name or ID\"; v4 CSoC error and empty states (Forms and decisions); Error states audit (Certificates and statements of compliance)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=",
       "observed": "Error summary and inline error \"Enter an organisation name or ID\"; the page title starts \"Error:\", then the open tab: \"Error: Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\".",
       "proves": [
         "CS-27"
@@ -103,12 +103,12 @@
       "expected": "Searching Aston lists the current Pending submission and each cancelled one, each with its own status, newest first.",
       "source": "v3 main scenario CSOC-S-005; CLAUDE.md \"every submission is its own row\"",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=Aston",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=Aston",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=Aston",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=Aston",
       "observed": "Aston & Fincher Limited (100105) has 3 rows: Pending, then Cancelled (28 November 2026), then Cancelled (27 October 2026), newest first."
     },
     {
@@ -118,12 +118,12 @@
       "expected": "A producer regulated by another nation is not found, and opening its details by address returns to the list.",
       "source": "Team decision 3 November 2026 (memory: every v4 pool is the signed-in regulator's nation); RPD pain point PP-10",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900000",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=900000",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900000",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=900000",
       "observed": "Organisation 900000 (outside the nation) opens the list instead of details, and searching for it gives 0 results.",
       "proves": [
         "CS-24"
@@ -138,30 +138,30 @@
       "journey": "Search",
       "situation": "Search for an organisation that has not submitted",
       "expected": "Not found: a case exists only once something is submitted. A producer cancelled before is found by its cancelled submission only, with no Not submitted row.",
-      "source": "User, 20 November 2026 (brief: v4 has no \"Not submitted\"); built in 5b1cd02e; register CS-15",
+      "source": "User, 20 November 2026 (brief: v4 has no \"Not submitted\"); built in 5b1cd02e; register CS-15; v4 CSoC error and empty states (In the code, not reached: details with no submission)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100049",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=100049",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100049",
-      "observed": "100049 gives 0 results. 105300 gives 1 result, its Cancelled submission. Limited gives 227 results, none Not submitted."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=100049",
+      "observed": "100049 gives 0 results. 105300 gives 1 result, its Cancelled submission. Limited gives 227 results, none Not submitted. So the details page's No data for a certificate with no submission (submission date, declaration and Regulation 43) cannot show: not a gap."
     },
     {
       "id": "V4C-S-061",
       "journey": "Search",
       "situation": "Search shows who actioned a completed submission",
       "expected": "Search results have an Actioned by column beside Assigned to. An accepted or cancelled submission names who actioned it under Actioned by; an open one keeps its holder under Assigned to. The empty cell reads Not applicable in both columns.",
-      "source": "User, 7 December 2026: \"Actioned by\" column, \"Not applicable\" in both",
+      "source": "User, 7 December 2026: \"Actioned by\" column, \"Not applicable\" in both; v4 CSoC error and empty states (Empty states: search results)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100167",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=100167",
       "lenses": [
         "rules",
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100167",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=100167",
       "observed": "HERO UK FOODS LIMITED: Pending row Unassigned, Actioned by Not applicable; its two Cancelled rows Not applicable, Actioned by Emily Chen and Mark Anderson. An accepted one (105226) names Mark Anderson. A certificate accepted or cancelled in the session names Rachel Adams. The basic user's search has neither column."
     },
     {
@@ -171,28 +171,28 @@
       "expected": "The title starts with the open tab and, from page 2, the page number, for example \"Unassigned (page 2 of 13) – Certificates and statements of compliance — pEPR – GOV.UK\". Page 1 has no page number. In the first release the admin user's title does not say \"Admin user\"; the future view still does. Both lists.",
       "source": "User, 9 December 2026: title pattern with the tab and page number, and no \"Admin user\" in the first release (commit 9158d808); WCAG 2.4.2 Page titled",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&page=2",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?producer-type=direct-producer&tab=unassigned&page=2",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&page=2",
-      "observed": "Admin user: \"Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\", \"Unassigned (page 2 of 13) – …\", \"Assigned to me – …\", \"Assigned to others (page 2 of 3) – …\", \"Completed – …\", and Unassigned on Compliance schemes. With view=future: \"Unassigned – Certificates and statements of compliance — Admin user — pEPR – GOV.UK\" and \"Unassigned (page 2 of 13) – … — Admin user — …\". Basic user: \"To action – Certificates and statements of compliance — Basic user — pEPR – GOV.UK\" and \"Completed – …\"; neither has a page 2. An empty search adds \"Error: \" in front. The flagged Cancelled tab was not checked."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=direct-producer&tab=unassigned&page=2",
+      "observed": "First release: \"Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\", \"Unassigned (page 2 of 13) – …\", \"Assigned to me – …\", \"Assigned to others (page 2 of 3) – …\", \"Completed (page 2 of 3) – …\", and Unassigned on Compliance schemes; none says \"Admin user\". The future view still does: \"Unassigned – Certificates and statements of compliance — Admin user — pEPR – GOV.UK\". Basic user exploration: \"To action – Certificates and statements of compliance — Basic user — pEPR – GOV.UK\" and \"Completed – …\"; neither has a page 2. An empty search adds \"Error: \" in front. The flagged Cancelled tab: \"Cancelled – …\"."
     },
     {
       "id": "V4C-S-007",
       "journey": "Certificate details",
       "situation": "Pending, met, no decisions yet: the full details page",
       "expected": "Caption \"2026 certificate of compliance\". Says the information was correct at submission. Status Met, Pending, Assigned to, Submitted on, company details, declaration, materials with glass breakdown, Current year \"No previous submissions\", Previous years. Accept and Cancel show only to the person it is assigned to; anyone else sees a message in their place.",
-      "source": "v3 main scenario CSOC-S-033; register CS-10 (Assigned to row)",
+      "source": "v3 main scenario CSOC-S-033; register CS-10 (Assigned to row); v4 CSoC error and empty states (Allocation: Who works on a submission)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
-      "observed": "Every part listed is on the page, with Assigned to: Unassigned and an Assign to me link. Before it is assigned, a message shows where the buttons go (still placeholder text). After Assign to me, Accept certificate and Cancel certificate show.",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
+      "observed": "Every part listed is on the page, with Assigned to: Unassigned and an Assign to me link. Before it is assigned, a message shows where the buttons go (still placeholder text). After Assign to me, Accept certificate and Cancel certificate show. On a Pending certificate held by someone else (Brokk UK Limited, Deborah Ashworth) the same placeholder message shows and there are no buttons; a statement held by someone else (Smart Comply (EA), Hannah Lee) shows it too.",
       "proves": [
         "CS-33"
       ],
@@ -213,12 +213,12 @@
       "expected": "Overall Not met; only the short material is Not met, with its outstanding tonnage.",
       "source": "v3 main scenario CSOC-S-034; domain rule: overall Met means every material Met",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101095",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=101095",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101095",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=101095",
       "observed": "Overall Not met; only Steel is Not met, with 15 tonnes outstanding, and the Totals row says Not met."
     },
     {
@@ -228,12 +228,12 @@
       "expected": "Every material is Met with nothing outstanding.",
       "source": "CLAUDE.md domain rule; v3 main scenario CSOC-S-035",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100455",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100455",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100455",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100455",
       "observed": "Overall Met and every material Met with nothing outstanding. The only Not met on the page is a previous year."
     },
     {
@@ -243,13 +243,13 @@
       "expected": "Accepted, with Accepted by and Accepted date; Accept is gone. Cancel shows only to the person who holds it, so a decided certificate can be taken to cancel it.",
       "source": "v3 main scenario CSOC-S-036",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105226",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=105226",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105226",
-      "observed": "Accepted, by Mark Anderson, with the date. No buttons and a message (still placeholder text) until the admin user takes it from the Completed tab; then only Cancel certificate shows."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=105226",
+      "observed": "Accepted, by Mark Anderson, with the date. No Assigned to row, as on every decided case. No buttons and a message (still placeholder text) until it is taken with Assign to me from the Completed tab; then only Cancel certificate shows."
     },
     {
       "id": "V4C-S-011",
@@ -258,12 +258,12 @@
       "expected": "Accepted and Not met together: accepted means received and reviewed, not compliant.",
       "source": "v3 main scenario CSOC-S-037",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105449",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=105449",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105449",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=105449",
       "observed": "Shows Accepted and Not met together."
     },
     {
@@ -273,12 +273,12 @@
       "expected": "Cancelled, with Cancelled by, date and reason. No Accept or Cancel.",
       "source": "v3 main scenario CSOC-S-038",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=105300",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=105300",
       "observed": "Cancelled, with Cancelled by, Cancelled date and Reason for cancellation. No buttons and no message."
     },
     {
@@ -288,12 +288,12 @@
       "expected": "Accepting is allowed with no warning. The details page and the cancelled submission name the signer the same way.",
       "source": "v3 main scenario CSOC-S-039 (a gap there); memory: delegated person signs (csoc-signing-deadline-decisions)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=105300",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=105300",
       "lenses": [
         "rules"
       ],
       "result": "gap",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=105300",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=105300",
       "observed": "Still differs: details labels the signer \"Name on account\"; the cancelled submission, now the details page in a cancelled state (user, 8 December 2026), labels the same row with the signer's role, \"Approved person\" on the 3 records checked. That change kept the two labels as they were and records no decision on which is right. Accepting a delegated signer's certificate was not re-tested.",
       "gap": {
         "type": "rule-unclear",
@@ -311,12 +311,12 @@
       "expected": "Regulation 43 Not compliant and recycling Not met, consistently.",
       "source": "v3 main scenario CSOC-S-040; Regulation 43",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900013",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=900013",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=900013",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=900013",
       "observed": "Statement: Regulation 43 Not compliant, Recycling obligations Not met, Pending."
     },
     {
@@ -355,14 +355,14 @@
       "journey": "Certificate details",
       "situation": "Previous years shows the last 3 compliance years",
       "expected": "Each year with its date, status and obligations, and a link to a submitted year's certificate that opens in a new tab. A year not submitted says \"Not applicable\" for its date.",
-      "source": "Register CS-35; v3 main scenarios CSOC-S-042, CSOC-S-043",
+      "source": "Register CS-35; v3 main scenarios CSOC-S-042, CSOC-S-043; v4 CSoC error and empty states (Empty states: Previous years)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "observed": "2025 Not submitted (Not applicable), 2024 and 2023 Submitted with View certificate links that say they open in a new tab.",
       "proves": [
         "CS-35"
@@ -377,29 +377,29 @@
       "journey": "Certificate details",
       "situation": "Missing company number",
       "expected": "Says \"No data\", with no Companies House link.",
-      "source": "v3 main scenario CSOC-S-047",
+      "source": "v3 main scenario CSOC-S-047; v4 CSoC error and empty states (Empty states: organisation)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=105300",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=105300",
-      "observed": "Company number \"No data\", no Companies House link."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=105300",
+      "observed": "Company number \"No data\", no Companies House link. The same for Under Armour Europe B.V. (106635)."
     },
     {
       "id": "V4C-S-019",
       "journey": "Certificate details",
       "situation": "Empty materials and empty previous years",
       "expected": "Each heading stays, with \"No data\" and no table.",
-      "source": "v3 main scenario CSOC-S-044",
+      "source": "v3 main scenario CSOC-S-044; v4 CSoC error and empty states (In the code, not reached: Previous years)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032&showEmpty=materials",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032&showEmpty=materials",
       "lenses": [
         "edges"
       ],
       "result": "gap",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032&showEmpty=materials",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032&showEmpty=materials",
       "observed": "v4 still has no way to show the empty state, and none of the 375 submitted certificates in the nation has empty materials or empty previous years.",
       "gap": {
         "type": "no-example-data",
@@ -416,12 +416,12 @@
       "expected": "The name wraps in the heading and the list without overflowing.",
       "source": "v3 main scenario CSOC-S-032",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=102796",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=102796",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=102796",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=102796",
       "observed": "No horizontal scroll; the heading wraps."
     },
     {
@@ -431,12 +431,12 @@
       "expected": "The admin user's details page has an Assigned to row: a name, or Unassigned.",
       "source": "Register CS-10 (fixed 18 Nov 2026); requirements log ALC-Q06",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101095",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=101095",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=101095",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=101095",
       "observed": "101095: Assigned to Rachel Adams, with an Unassign link; 100032: Assigned to Unassigned, with an Assign to me link."
     },
     {
@@ -444,16 +444,16 @@
       "journey": "Certificate details",
       "situation": "A decision for a case the user no longer holds, for example unassigned while they were deciding it",
       "expected": "The decision is refused and saves nothing. The user returns to details with an error summary shown once, focused and announced, and \"Error:\" at the start of the page title. It is gone on reload.",
-      "source": "User, 9 December 2026: kept for a case unassigned while someone is working on it (ALC-R07), and shown as an error, not a banner, because something they expected to work has failed",
+      "source": "User, 9 December 2026: kept for a case unassigned while someone is working on it (ALC-R07), and shown as an error, not a banner, because something they expected to work has failed; v4 CSoC error and empty states (Allocation: Who works on a submission)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "in-flight"
       ],
       "preconditions": "The admin user holds the certificate (Assign to me) and opens Accept or Cancel; in a second browser tab, Unassign on its details page before they continue.",
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100036",
-      "observed": "Since 9 Dec 2026 an error summary, not a banner. Tamar Packaging (100036): opening the accept address unassigned returns to details with one error summary, \"There is a problem\" and \"[Placeholder text]\", focused on load; title \"Error: Tamar Packaging Limited – Certificate of compliance – GOV.UK\"; gone on reload; no axe violations in main. Earlier the same day, as a banner: COVESTRO (100032) Yes then Continue on Accept after it was unassigned in another tab returned to details, still Pending and Unassigned, nothing saved; the same for Confirm and send on cancel, and it did not show on another case. Only shortfall: the wording is still \"[Placeholder text]\". Reassigning to someone else was not tried; the route makes the same holder check (read in the code)."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100036",
+      "observed": "Re-checked 9 Dec 2026 in the first release. COVESTRO (100032): Yes then Continue on Accept after it was unassigned in another tab returns to details with one error summary, \"There is a problem\" and \"[Placeholder text]\", focused; title \"Error: COVESTRO UK LIMITED – Certificate of compliance – GOV.UK\"; still Pending and Unassigned; gone on reload. Tamar Packaging (100036): Confirm and send after it was unassigned in another tab does the same; still Pending, no banner. Held by someone else (Brokk UK Limited, Deborah Ashworth): the typed accept and cancel addresses, and sending accept and the cancel reason straight to the prototype, are each refused the same way, so no cancellation could reach Confirm and send; nothing saved: still Pending, still Deborah Ashworth's, no Current year row, and search shows it Pending. An unassigned case sent the same way is refused too. Only shortfall: the wording is still \"[Placeholder text]\"."
     },
     {
       "id": "V4C-S-022",
@@ -462,12 +462,12 @@
       "expected": "Back on details with a \"Certificate accepted\" banner. Accepted, with Accepted by the current user and the date. Current year gains an Accepted row.",
       "source": "v3 main scenario CSOC-S-050",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "observed": "After Assign to me, Accept goes back to details with \"Certificate accepted\": Accepted, Accepted by Rachel Adams and the date, and Current year has an Accepted row. The certificate is then held by no one.",
       "proves": [
         "CS-37"
@@ -488,12 +488,12 @@
       "expected": "The banner shows on the first load only; after a refresh it is gone and the status stays Accepted.",
       "source": "v3 main scenario CSOC-S-051",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "observed": "After a refresh: no banner, still Accepted."
     },
     {
@@ -503,12 +503,12 @@
       "expected": "Accepted the same way; obligations stay Not met.",
       "source": "v3 main scenario CSOC-S-052",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=101095",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=101095",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=101095",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=101095",
       "observed": "101095 is already held by the admin user, so Accept shows. Accepted with the \"Certificate accepted\" banner; Not met stays."
     },
     {
@@ -518,12 +518,12 @@
       "expected": "\"Statement accepted\" banner, and every label says statement.",
       "source": "v3 main scenario CSOC-S-053",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=900011",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=900011",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=900011",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=900011",
       "observed": "Packcare was held by James Cooper, so the admin user unassigned it and used Assign to me first. Then: \"Are you sure you want to accept this statement for Packcare?\" with Yes, No, Continue; banner \"Statement accepted\"."
     },
     {
@@ -533,12 +533,12 @@
       "expected": "Back on details, still Pending, no banner.",
       "source": "v3 main scenario CSOC-S-056",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "observed": "Still Pending, no banner."
     },
     {
@@ -546,14 +546,14 @@
       "journey": "Accept",
       "situation": "Continue with nothing selected",
       "expected": "The same page with an error summary and an inline \"Select yes or no\" linked to the radios.",
-      "source": "v3 main scenario CSOC-S-057; GOV.UK error pattern",
+      "source": "v3 main scenario CSOC-S-057; GOV.UK error pattern; v4 CSoC error and empty states (Forms and decisions); Error states audit (Certificates and statements of compliance)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "observed": "Error summary and inline \"Select yes or no\", linked to the radios; title \"Error: Accept certificate - COVESTRO UK LIMITED - GOV.UK\"."
     },
     {
@@ -563,12 +563,12 @@
       "expected": "Refused: a cancelled certificate goes to details, which offers no Accept. One not submitted has no case, so it goes to the list.",
       "source": "v3 main scenario CSOC-S-058",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100049",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100049",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100049",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100049",
       "observed": "Cancelled (105300) redirects to details with no buttons and no refused error. Not submitted (100049) redirects to the list."
     },
     {
@@ -578,12 +578,12 @@
       "expected": "One acceptance only.",
       "source": "v3 main scenario CSOC-S-059",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "lenses": [
         "in-flight"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032",
       "observed": "Resending the stale accept form from a second tab returns to details with no banner and no refused error; Current year shows 1 Accepted row."
     },
     {
@@ -591,15 +591,15 @@
       "journey": "Accept",
       "situation": "Saving the decision fails",
       "expected": "Back on details with an error summary saying it did not save; nothing changes.",
-      "source": "Register CS-07 (fixed 18 Nov 2026: ?v4-save-fails=yes)",
+      "source": "Register CS-07 (fixed 18 Nov 2026: ?v4-save-fails=yes); v4 CSoC error and empty states (Forms and decisions: the decision does not save)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032&v4-save-fails=yes",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032&v4-save-fails=yes",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032&v4-save-fails=yes",
-      "observed": "Error summary shown (its message is still [Error message] placeholder copy, CS-07); status still Pending."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032&v4-save-fails=yes",
+      "observed": "Error summary shown (its message is still [Error message] placeholder copy, CS-07); status still Pending. The summary is focused and gone on reload, but the page title does not start with \"Error:\" (re-checked 9 Dec 2026)."
     },
     {
       "id": "V4C-S-031",
@@ -608,12 +608,12 @@
       "expected": "\"Certificate cancelled\" banner once. Cancelled, with by, date and reason. No buttons. Nothing else shows for the producer until they send a new certificate.",
       "source": "v3 main scenario CSOC-S-061; memory: re-submission returns to Unassigned",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=100036",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=100036",
       "observed": "Banner once, Cancelled by Rachel Adams with the date and reason, no buttons. Search lists only the Cancelled row, actioned by Rachel Adams.",
       "proves": [
         "CS-38"
@@ -630,12 +630,12 @@
       "expected": "The chosen reason shows on the check page and in the email preview.",
       "source": "v3 main scenarios CSOC-S-062, CSOC-S-069",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate-check?orgId=100036",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate-check?orgId=100036",
       "observed": "4 reasons; each reaches the check page, and the email preview differs for each (4 different emails)."
     },
     {
@@ -645,12 +645,12 @@
       "expected": "Statement wording throughout, and a \"Statement cancelled\" banner.",
       "source": "v3 main scenario CSOC-S-064",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=900013",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=900013",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=900013",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=900013",
       "observed": "Question \"Why are you cancelling Smart Comply (EA)'s statement?\"; banner \"Statement cancelled\". Statement wording throughout."
     },
     {
@@ -658,15 +658,15 @@
       "journey": "Cancel",
       "situation": "Continue with no reason chosen",
       "expected": "Error summary and an inline error; the check page cannot be reached.",
-      "source": "v3 main scenario CSOC-S-066",
+      "source": "v3 main scenario CSOC-S-066; v4 CSoC error and empty states (Forms and decisions: certificate and statement); Error states audit (Certificates and statements of compliance)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=100036",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036",
-      "observed": "Error summary and inline error \"Select why you are cancelling this certificate\"; opening the check page without a reason goes back to the reason page."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=100036",
+      "observed": "Error summary and inline error \"Select why you are cancelling this certificate\"; opening the check page without a reason goes back to the reason page. For a statement (Smart Comply (EA)): \"Select why you are cancelling this statement\", title \"Error: Cancel statement - Smart Comply (EA) - GOV.UK\"."
     },
     {
       "id": "V4C-S-035",
@@ -675,12 +675,12 @@
       "expected": "Sends the user back to choose a reason.",
       "source": "v3 main scenario CSOC-S-070",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100045",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate-check?orgId=100045",
       "lenses": [
         "in-flight"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100045",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate-check?orgId=100045",
       "observed": "With no reason, and with a reason chosen for another organisation, both go back to the reason page for 100045."
     },
     {
@@ -690,12 +690,12 @@
       "expected": "No second cancellation and no second email.",
       "source": "v3 main scenario CSOC-S-071",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate-check?orgId=100036",
       "lenses": [
         "in-flight"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate-check?orgId=100036",
       "observed": "Resending the stale check page from a second tab returns to details: still Cancelled, no banner and no refused error, and search shows one Cancelled row."
     },
     {
@@ -705,12 +705,12 @@
       "expected": "Refused: a cancelled certificate goes to details. One not submitted has no case, so it goes to the list.",
       "source": "v3 main scenario CSOC-S-072",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105300",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=105300",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105300",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=105300",
       "observed": "Cancelled (105300) redirects to details, with no refused error. Not submitted (100049) redirects to the list."
     },
     {
@@ -720,12 +720,12 @@
       "expected": "Allowed: Cancelled with reason.",
       "source": "v3 main scenario CSOC-S-073; reject and cancel are the same action",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105226",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=105226",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105226",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=105226",
       "observed": "After the admin user takes it from the Completed tab, Cancel works: Cancelled with banner and reason."
     },
     {
@@ -735,12 +735,12 @@
       "expected": "Both decisions are kept, newest first; only the cancel banner shows.",
       "source": "v3 main scenario CSOC-S-074",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "in-flight"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "observed": "Cancelled after accepting, with only the cancel banner. Accepting leaves it held by no one, so it was taken again from the Completed tab to cancel it. A cancelled certificate shows no Current year, so the acceptance does not show until the producer sends a new certificate; HERO UK FOODS LIMITED shows that state, with Accepted between its two Cancelled rows."
     },
     {
@@ -750,12 +750,12 @@
       "expected": "Gives the reason, its note, and says to resubmit before 31 January of the year after the compliance year.",
       "source": "v3 main scenario CSOC-S-075; register CS-13 (v4 copy)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/email-cancelled?orgId=105300",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/email-cancelled?orgId=105300",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/email-cancelled?orgId=105300",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/email-cancelled?orgId=105300",
       "observed": "Reason \"Recycling obligations changed\", the note, and \"before the deadline of 31 January 2027\"."
     },
     {
@@ -765,12 +765,12 @@
       "expected": "No \"has been cancelled\" email for a certificate that was not cancelled.",
       "source": "v3 main scenario CSOC-S-119",
       "sourceKind": "inferred",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/email-cancelled?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/email-cancelled?orgId=100032",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/email-cancelled?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/email-cancelled?orgId=100032",
       "observed": "Still renders \"has been cancelled\" for 100032, which is Pending, but no page links to it.",
       "notAGap": "Only a typed address reaches it: no page links to the email of a certificate that was not cancelled."
     },
@@ -779,14 +779,14 @@
       "journey": "Cancel",
       "situation": "Saving the cancellation fails",
       "expected": "Back on details with an error summary; nothing is cancelled and no email is sent.",
-      "source": "Register CS-07 (fixed 18 Nov 2026)",
+      "source": "Register CS-07 (fixed 18 Nov 2026); v4 CSoC error and empty states (Forms and decisions: the decision does not save)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036&v4-save-fails=yes",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=100036&v4-save-fails=yes",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=100036&v4-save-fails=yes",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancel-certificate?orgId=100036&v4-save-fails=yes",
       "observed": "Through the page: Confirm and send returns to details with an error summary (its message is still [Error message] placeholder copy, CS-07); still Pending, no banner."
     },
     {
@@ -796,12 +796,12 @@
       "expected": "Each shows its own Cancelled by, date and reason.",
       "source": "v3 main scenario CSOC-S-076; register CS-13 (v4 copy)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100167&cancellation=1",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100167&cancellation=1",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100167&cancellation=1",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100167&cancellation=1",
       "observed": "The first: Mark Anderson, 10 November 2026 at 15:10, \"Submitted early with time to purchase PRNs\". The second: Emily Chen, 8 January 2027 at 14:20, \"Obligations have changed\"."
     },
     {
@@ -811,12 +811,12 @@
       "expected": "The signer, materials and obligations are as they were when cancelled, as its inset says.",
       "source": "v3 main scenario CSOC-S-077 (a gap there)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100245&cancellation=0",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100245&cancellation=0",
       "lenses": [
         "rules"
       ],
       "result": "gap",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100245&cancellation=0",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100245&cancellation=0",
       "observed": "Still built from the current record: the cancelled submission is now the details page in a cancelled state, and it changes only the status, who cancelled it, when, why, the submission date and the history. For HERO UK FOODS LIMITED, the first cancelled submission and today's certificate show the same totals (6,355 obligation, 86 awaiting, 6,141 accepted, 214 outstanding, Not met) and the same signer, Daniel Scott, while the page says the information was correct at the time of submission. The data holds no figures per submission, and no team decision settles it.",
       "gap": {
         "type": "rule-unclear",
@@ -834,12 +834,12 @@
       "expected": "The cancelled submission, the email and a previous year's certificate link back within v4, never to v3 main.",
       "source": "Register CS-13 (decided 18 Nov 2026, built in 640859cb)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=105300",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=105300",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=105300",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=105300",
       "observed": "No link on the three pages goes to v3. The cancelled submission and the email have back links within v4; the previous year's certificate has no back link."
     },
     {
@@ -849,12 +849,12 @@
       "expected": "Redirects to certificate details.",
       "source": "v3 main scenario CSOC-S-080",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100032",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100032",
       "observed": "Redirects to details."
     },
     {
@@ -864,12 +864,12 @@
       "expected": "Shows the latest cancellation, with no error.",
       "source": "v3 main scenario CSOC-S-081",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100167&cancellation=5",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100167&cancellation=5",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancelled-submission?orgId=100167&cancellation=5",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/cancelled-submission?orgId=100167&cancellation=5",
       "observed": "Both show the latest cancellation (8 January 2027), with no error."
     },
     {
@@ -894,12 +894,12 @@
       "expected": "Pending with the re-submission's date. Current year lists the earlier cancellation with a link.",
       "source": "v3 main scenario CSOC-S-084",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100172",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100172",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100172",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100172",
       "observed": "Pending, submitted 17 December 2026; Current year lists the earlier cancellation with a View submission link."
     },
     {
@@ -909,12 +909,12 @@
       "expected": "Current year, newest first: Accepted above each Cancelled row.",
       "source": "v3 main scenario CSOC-S-055; requirement 17",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100105",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100105",
       "observed": "Aston & Fincher was held by Chloe Morgan, so the admin user unassigned it and used Assign to me first. After Accept: Current year lists Accepted (Rachel Adams) above the two Cancelled rows, newest first."
     },
     {
@@ -922,14 +922,14 @@
       "journey": "Current year",
       "situation": "No decisions yet",
       "expected": "Current year says \"No previous submissions\" with no table.",
-      "source": "v3 main scenario CSOC-S-092",
+      "source": "v3 main scenario CSOC-S-092; v4 CSoC error and empty states (Empty states: Current year)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "observed": "\"No previous submissions\"."
     },
     {
@@ -937,15 +937,15 @@
       "journey": "Current year",
       "situation": "Cancelled, accepted, then cancelled again",
       "expected": "Every decision, newest first, each cancellation linking to its own snapshot in v4.",
-      "source": "v3 main scenario CSOC-S-094",
+      "source": "v3 main scenario CSOC-S-094; v4 CSoC error and empty states (Empty states: Current year, an acceptance has no reason)",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100167",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100167",
       "lenses": [
         "state-x-page"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100167",
-      "observed": "Cancelled, Accepted, Cancelled, newest first; 2 View submission links, both to cancelled submissions in the admin user's v4 pages.",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100167",
+      "observed": "Cancelled, Accepted, Cancelled, newest first; 2 View submission links, both to cancelled submissions in the first release's v4 pages. The acceptance row's Reason says Not applicable, as on an acceptance made in the session.",
       "proves": [
         "CS-34"
       ],
@@ -1008,15 +1008,15 @@
       "journey": "Basic user",
       "situation": "A basic user opens and decides a certificate",
       "expected": "The basic user's details page offers Accept and Cancel on a Pending certificate assigned to them, and the decision works the same way. A certificate not assigned to them is read only.",
-      "source": "Team decision 22 October 2026: anyone who can open a submission can decide it",
+      "source": "Team decision 22 October 2026: anyone who can open a submission can decide it; v4 CSoC error and empty states (Allocation: Who works on a submission, basic user)",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
+      "exampleUrl": "/v4/explorations/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
       "lenses": [
         "journeys"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
-      "observed": "Adare SEC Limited (assigned to Sarah Sheridan) offers Accept and Cancel; accepting shows \"Certificate accepted\", Accepted by Sarah Sheridan. COVESTRO (unassigned) shows \"This certificate is unassigned.\" and no buttons; its typed accept address returns to details with the refused error summary, focused (its wording is still placeholder text), and the banner is gone on reload."
+      "checkedUrl": "http://localhost:3000/v4/explorations/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
+      "observed": "Tested in the basic user exploration. Adare SEC Limited (assigned to Sarah Sheridan) offers Accept and Cancel; accepting shows \"Certificate accepted\", Accepted by Sarah Sheridan. COVESTRO (unassigned) shows \"This certificate is unassigned.\" and placeholder text, with no buttons; a compliance scheme says \"This statement is unassigned.\" Its typed accept address returns to details with the refused error summary, focused (its wording is still placeholder text), gone on reload."
     },
     {
       "id": "V4C-S-056",
@@ -1025,12 +1025,12 @@
       "expected": "Only the admin user's page shows who holds it.",
       "source": "Register CS-10 resolution",
       "sourceKind": "team-decision",
-      "exampleUrl": "/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/explorations/certificates-of-compliance/basic-user/certificate-details?orgId=100032",
       "lenses": [
         "rules"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/explorations/certificates-of-compliance/basic-user/certificate-details?orgId=100032",
       "observed": "No Assigned to row, on an unassigned certificate or on one of her own."
     },
     {
@@ -1040,13 +1040,13 @@
       "expected": "Redirects to the list, with no error.",
       "source": "v3 main scenarios CSOC-S-116, CSOC-S-117",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=999999",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=999999",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=999999",
-      "observed": "All seven admin pages and the basic user's details page land on the list."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=999999",
+      "observed": "All seven first release pages land on the list, with an unknown ID and with no ID; so does the basic user's details page in the exploration."
     },
     {
       "id": "V4C-S-058",
@@ -1055,12 +1055,12 @@
       "expected": "A year that is not a number, or has no certificate, returns to details.",
       "source": "v3 main scenario CSOC-S-120",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/producer-certificate?orgId=100032&year=abc",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/producer-certificate?orgId=100032&year=abc",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/producer-certificate?orgId=100032&year=abc",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/producer-certificate?orgId=100032&year=abc",
       "observed": "A year that is not a number, and 2025 (not submitted), both return to details. 2024 opens its certificate."
     },
     {
@@ -1070,13 +1070,169 @@
       "expected": "At 320px wide the details page reflows with no sideways page scroll; wide tables scroll in their own area.",
       "source": "WCAG 1.4.10 Reflow",
       "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "lenses": [
         "edges"
       ],
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032",
       "observed": "No sideways scroll at 320px on a pending and an accepted certificate."
+    },
+    {
+      "id": "V4C-S-064",
+      "journey": "Search",
+      "situation": "Search with 1 or 2 characters",
+      "expected": "An error asks for at least 3 characters; nothing else changes. Spaces round the term do not count.",
+      "source": "v4 CSoC error and empty states (Forms and decisions); Error states audit (Certificates and statements of compliance)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?tab=unassigned&producer-type=direct-producer&mvp-coc-search=ab",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?tab=unassigned&producer-type=direct-producer&mvp-coc-search=ab",
+      "observed": "Error summary and inline error \"Enter at least 3 characters\" for \"ab\" and for \" a \"; the page title starts \"Error:\", then the open tab. Three characters search as normal."
+    },
+    {
+      "id": "V4C-S-065",
+      "journey": "Certificate details",
+      "situation": "Add note with the box empty (feature flag \"Previous submissions on details\")",
+      "preconditions": "The feature flag \"Previous submissions on details\" is on.",
+      "expected": "An error summary and an inline error ask for a note; nothing is added. The error is gone on reload.",
+      "source": "v4 CSoC error and empty states (Forms and decisions: feature flag only, not in production); Error states audit (Certificates and statements of compliance)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032&a21-previous-submissions=on",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032&a21-previous-submissions=on",
+      "observed": "With the flag on, Add note with the box empty shows an error summary and inline \"Enter a note\"; title \"Error: COVESTRO UK LIMITED – Certificate of compliance – GOV.UK\"; gone on reload. With the flag off there is no Add note."
+    },
+    {
+      "id": "V4C-S-066",
+      "journey": "Certificate details",
+      "situation": "No case notes yet (feature flag \"Previous submissions on details\")",
+      "preconditions": "The feature flag \"Previous submissions on details\" is on.",
+      "expected": "Submission history keeps its heading and Add a note, and says \"No data\" where the notes go.",
+      "source": "v4 CSoC error and empty states (Empty states: Submission history)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=106635&a21-previous-submissions=on",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=106635&a21-previous-submissions=on",
+      "observed": "Under Armour Europe B.V. (106635) with the flag on: Submission history, Add a note, then \"No data\". With the flag off the section does not show."
+    },
+    {
+      "id": "V4C-S-067",
+      "journey": "Lists",
+      "situation": "The Unassigned, Assigned to me and Assigned to others tabs with nothing in them",
+      "expected": "Each tab says it has nothing in it, with no rows.",
+      "source": "v4 CSoC error and empty states (Empty states: list tabs)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=mine",
+      "lenses": [
+        "edges",
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=mine",
+      "observed": "Compliance schemes, fresh session: Assigned to me has 0 and says \"You have no submissions assigned to you.\" After Assign to me on all 4 unassigned, Unassigned says \"No unassigned submissions.\" After Unassign on all 9 held by others, Assigned to others says \"No submissions assigned to the team.\""
+    },
+    {
+      "id": "V4C-S-068",
+      "journey": "Basic user",
+      "situation": "The basic user's To action tab with nothing in it",
+      "expected": "The tab says they have nothing to action, with no rows.",
+      "source": "v4 CSoC error and empty states (Empty states: To action tab, basic user)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/explorations/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme&tab=to-action",
+      "lenses": [
+        "edges",
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/explorations/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme&tab=to-action",
+      "observed": "Tested in the basic user exploration. After every compliance scheme held by others was unassigned in the same session, To action says \"You have no submissions to action.\" A fresh session shows To action (5)."
+    },
+    {
+      "id": "V4C-S-069",
+      "journey": "Basic user",
+      "situation": "The basic user searches with the box empty or with 1 or 2 characters, or adds an empty note",
+      "expected": "The same errors as the first release, each as an error summary and an inline error.",
+      "source": "Error states audit (Certificates and statements of compliance: basic user list and details)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/explorations/certificates-of-compliance/basic-user/certificates?tab=mine&producer-type=direct-producer&mvp-coc-search=ab",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/explorations/certificates-of-compliance/basic-user/certificates?tab=mine&producer-type=direct-producer&mvp-coc-search=ab",
+      "observed": "Tested in the basic user exploration: \"Enter an organisation name or ID\" and \"Enter at least 3 characters\", each as an error summary and inline, title \"Error: To action – Certificates and statements of compliance — Basic user — pEPR – GOV.UK\". With the \"Previous submissions on details\" flag on, Add note with the box empty shows \"Enter a note\" the same way."
+    },
+    {
+      "id": "V4C-S-070",
+      "journey": "Lists",
+      "situation": "The Completed tab with nothing in it, for example before any decision in the compliance year",
+      "expected": "The tab says there are no completed submissions, with no rows.",
+      "source": "v4 CSoC error and empty states (In the code, not reached: Completed tab)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=completed",
+      "lenses": [
+        "edges",
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=completed",
+      "observed": "Direct producers have 56 completed and compliance schemes 7, so the empty message, \"No completed submissions.\", never shows.",
+      "gap": {
+        "type": "no-example-data",
+        "severity": "low",
+        "gap": "No example has an empty Completed tab, so nobody can check what it looks like.",
+        "suggestedFix": "Add an example with no decided submissions, or a way to open the empty tab.",
+        "source": "v4 CSoC error and empty states (In the code, not reached)"
+      }
+    },
+    {
+      "id": "V4C-S-071",
+      "journey": "Lists",
+      "situation": "The Accepted tab with nothing in it (feature flag \"Re-introduce the cancelled tab for CSoC\")",
+      "preconditions": "The feature flag \"Re-introduce the cancelled tab for CSoC\" is on.",
+      "expected": "The tab says there are no accepted submissions, with no rows.",
+      "source": "v4 CSoC error and empty states (In the code, not reached: Accepted tab)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=completed&a21-cancelled-tab=on",
+      "lenses": [
+        "edges",
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=completed&a21-cancelled-tab=on",
+      "observed": "With the flag on, Completed becomes Accepted (compliance schemes 4) beside Cancelled. Both producer types have accepted submissions, so \"No accepted submissions.\" never shows.",
+      "gap": {
+        "type": "no-example-data",
+        "severity": "low",
+        "gap": "No example has an empty Accepted tab, so nobody can check what it looks like.",
+        "suggestedFix": "Add an example with no accepted submissions, or a way to open the empty tab.",
+        "source": "v4 CSoC error and empty states (In the code, not reached)"
+      }
+    },
+    {
+      "id": "V4C-S-072",
+      "journey": "Lists",
+      "situation": "A list cell with nothing to show: a missing date or holder, a cancelled row's missing details, or a closed submission on a work tab",
+      "expected": "A missing value says \"No data\", or \"Not applicable\" where there will never be one.",
+      "source": "v4 CSoC error and empty states (In the code, not reached: list cells); memory: empty state styling (\"No data\" if a value will come, else \"Not applicable\")",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?producer-type=direct-producer&tab=unassigned",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=direct-producer&tab=unassigned",
+      "observed": "No row on any tab of either producer type, or on the flagged Cancelled tab, shows \"No data\" or \"Not applicable\". Not a real situation: every submission has a submitted date, an open one says Unassigned when no one holds it, a cancelled one has who, when and why, and a closed one moves to Completed, which has no Assigned to column. Search results do show Not applicable (V4C-S-061)."
     }
   ]
 }
