@@ -215,6 +215,7 @@ async function model (area, origin) {
         const urlFor = (extra, at = cardPath) => at + '?' + toQuery(Object.assign({}, page.query, extra, { [FLAG]: '1' }), gaps)
         const base = {
           id,
+          producerType: type,
           type: persona + ' · ' + type + (orgId ? ' · ' + orgId : ''),
           path: cardPath,
           url: urlFor({}),
@@ -293,6 +294,8 @@ async function model (area, origin) {
       anchor: first.anchor + '-' + copy,
       file: first.file.replace(/\.content\.md$/, '~' + copy + '.content.md')
     })))
+    // One line of cards per producer type: compliance schemes under direct producers
+    row.lines = t.types.map(type => row.cards.filter(c => c.producerType === type)).filter(line => line.length)
   }
 
   // Pages in the area with no row and not left off on purpose (S25)

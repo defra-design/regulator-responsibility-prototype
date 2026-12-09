@@ -46,8 +46,9 @@
     {% for row in rows %}
     <div class="wall-level">
       <p class="wall-level__label">{{ row.template }}</p>
+      {% for line in row.lines %}
       <div class="wall-level__cards">
-      {% for card in row.cards %}
+      {% for card in line %}
       {% set mark = row.mark %}
       <div class="wall-card{% if not loop.first %} wall-card--branch{% endif %}{% if card.copy %} wall-card--copy{% endif %}{% if mark %} wall-card--handoff{% if mark.changed %} wall-card--handoff-changed{% endif %}{% endif %}" id="screen-{{ card.anchor }}" data-path="{{ card.path }}">
         <div class="wall-card__head">
@@ -123,6 +124,7 @@
       </div>
       {% endfor %}
       </div>
+      {% endfor %}
     </div>
     {% endfor %}
     </div>
