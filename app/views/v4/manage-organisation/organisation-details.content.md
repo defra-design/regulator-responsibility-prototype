@@ -30,6 +30,9 @@ errorSummaryTitle: There is a problem
 notProvided: Not provided
 # The Companies House number row, when there is none
 notAvailable: Not available
+# The Companies House number row on the new applications view, for an
+# organisation that is not a Companies House company
+notApplicable: Not applicable
 # The heading of the history section, in place of activity.content.md's.
 # Read by app/routes/v4/cdp-migration.js
 activityHeading: Application history
@@ -49,9 +52,9 @@ banners:
     body: The nomination is awaiting verification.
   # Once, after the regulator accepts an application
   accepted:
-    title: Application has been accepted
-    heading: "{name} is now {personType}"
-    body: The person has been notified by email.
+    title: "[Title]"
+    heading: "[Heading]"
+    body: "[Body]"
   # Once, after the regulator rejects an application
   rejected:
     title: "[Title]"

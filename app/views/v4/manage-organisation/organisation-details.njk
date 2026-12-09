@@ -170,9 +170,15 @@
       {% endif %}
     {% endset %}
 
+    {# The new applications view shows the row for every organisation: not a
+       Companies House company → Not applicable (user, 9 Dec 2026). #}
     {% set companiesHouseHtml %}
+      {% if not showCompaniesHouse %}
+        <span class="app-empty-state">{{ words.notApplicable }}</span>
+      {% else %}
       {{ organisation.companyNumber or words.notAvailable }}
-      {% if organisation.companyNumber %}
+      {% endif %}
+      {% if showCompaniesHouse and organisation.companyNumber %}
         <br><a href="https://find-and-update.company-information.service.gov.uk/company/{{ organisation.companyNumber }}" class="govuk-link govuk-!-font-size-16">{{ words.summary.companiesHouseLink }}</a>
       {% endif %}
     {% endset %}
@@ -243,7 +249,7 @@
             {
               key: { text: words.summary.rows.companyNumber },
               value: { html: companiesHouseHtml }
-            } if showCompaniesHouse else false,
+            } if (showCompaniesHouse or newOnly) else false,
             {
               key: { text: words.summary.rows.registeredNation },
               value: { html: nationHtml }
