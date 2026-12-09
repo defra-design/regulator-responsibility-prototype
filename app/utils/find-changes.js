@@ -131,6 +131,7 @@ function toChange (entry, milestoneIds, record) {
     summary: '',
     hideSections: [],
     docLayout: false,
+    wide: false,
     pagesHeading: '',
     comparison: null,
     date: entry ? entry.date : '',
@@ -168,6 +169,7 @@ function toChange (entry, milestoneIds, record) {
     summary: record.summary || '',
     hideSections: record.hideSections || [],
     docLayout: !!record.docLayout,
+    wide: !!record.wide,
     pagesHeading: record.pagesHeading || '',
     comparison: record.comparison || null,
     // Both dates come from the commits, which is when the work actually landed.

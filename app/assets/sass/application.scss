@@ -392,6 +392,17 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
   }
 }
 
+// A change record with `wide: true`: 1440px, as the docs pages, so a before
+// and after pair fits side by side. Same padding rule as `.app-doc`.
+.app-change-wide .govuk-width-container {
+  max-width: 1440px;
+
+  @include govuk-media-query($from: 1020px) {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+}
+
 // Production-against-prototype comparison: one card per change, the two
 // labelled screenshots stacked inside it.
 .change__compare-card {

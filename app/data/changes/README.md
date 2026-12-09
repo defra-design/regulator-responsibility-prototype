@@ -57,6 +57,7 @@ process.
 | `summary` | Optional. One or two sentences under the title saying what the feature is, for a reader who has not seen it. |
 | `comparison` | Optional. `{ title, description, groups: [{ title, note, items: [{ label, url, image, alt }] }] }`: one group per change under the why, each a two-column table of labelled screenshots, e.g. production now against the prototype. A group with only a `note` says why there is no picture. |
 | `pagesHeading` | Optional. Replaces the "Where it changed" heading, e.g. "Scenarios" when `pages` lists one example per scenario. |
+| `wide` | Optional `true`. A wider page (1440px), with each before and after pair side by side in place of stacked. |
 | `docLayout` | Optional `true`. Lays the page out like a docs page: wider, with the contents list outside a narrower reading column that holds the title. |
 | `hideSections` | Optional. Leaves sections off this record's page: any of `userflow` (the link under the summary stays), `where-it-changed`, `before-and-after`, `milestones`, `commits`, `technical-detail`. The data stays, so the milestone cards still pick the record up. |
 | `whyHeading` | Optional. Replaces the "Why" heading, e.g. "What needs to change in production" when the record hands a change over to build. |
