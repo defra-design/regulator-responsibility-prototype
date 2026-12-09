@@ -110,6 +110,17 @@ describe('v4 allocation words read in JS', () => {
   })
 })
 
+describe('lookup: the words for a data value', () => {
+  const tags = 'v4/certificates-of-compliance/includes/status-tags'
+  test('gives the words a value has', () => {
+    expect(pageContent.lookup(tags, 'submissionStatus', 'Pending', pageContent.load)).toBe(pageContent.load(tags).submissionStatus.Pending)
+  })
+  test('fails loudly, naming the file and the value, for a value the file does not list', () => {
+    expect(() => pageContent.lookup(tags, 'submissionStatus', 'Withdrawn', pageContent.load)).toThrow(/status-tags\.content\.md: submissionStatus has no words for "Withdrawn"/)
+    expect(() => pageContent.lookup(tags, 'noSuchGroup', 'Pending', pageContent.load)).toThrow(/noSuchGroup has no words for "Pending"/)
+  })
+})
+
 // The tags look their words up by the status value, which the key test above cannot see.
 // Values: deriveDisplayStatus in app/routes/v4/certificates-of-compliance.js,
 // buildCurrentYearSubmissions in app/lib/coc-utils.js, buildPreviousCertificates in app/lib/data/certificates.js.

@@ -194,6 +194,9 @@ No wording is added, changed or removed. Every word moves from a template or JS 
   - Example text that belongs to a record in `app/data/`.
 - **Assumptions to check at build:**
   - The `macro.njk` wrappers hold no words. **Assumption**
+  - In the v4 persona objects, role and team labels ("Admin user", "Basic user", "Caseworker", "Coordinator", "Environment Agency", "Devolved nations regulator") move into words files. People's names stay in the JS as mock data (user, 9 Dec 2026).
+  - The v4 CSoC Excel export's column headings and fixed values ("Compliant", "Not compliant", "Met", "Not met") stay in the route. The export is a file, not a page; the test lists it as an exception (user, 9 Dec 2026).
+  - "Unknown user", the fallback when a person's id is not found, moves into the words file of the page or include that shows it. Developer errors stay in the code (user, 9 Dec 2026).
   - `app/views/v4/regulator-index.njk` is the service's own landing page, not a prototype-only page, so its words move into `regulator-index.content.md`, placeholders included (user, 9 Dec 2026).
 - **How we check it:**
   - `npm test` passes after every commit. On the last commit `NOT_YET_MOVED` is empty.
@@ -280,3 +283,8 @@ Filled in during the Verify step.
   - Its words move into `regulator-index.content.md`, the `[Link text]` and `[Description]` placeholders included (user, 9 Dec 2026). The two values with a `'` print with `| safe`, as before.
   - `/v4/regulator-index` with no persona, and as all users, admin user and basic user: the whole HTML is byte for byte the same as before. `/content/v4/regulator-index` lists the new file.
   - Every v4 template is now off `NOT_YET_MOVED`, apart from `layouts/v4.njk`, which moves with the chrome.
+- **Plan item 3, the lookup by data value, 9 Dec 2026:**
+  - `lookup(name, group, value)` in `app/lib/page-content.js`, and a `lookup()` function for templates in `app/filters.js`. It gives the words for a data value, such as a status, and fails loudly, naming the file, the group and the value, when the file does not list it. Words that are compared or written to a file pass `load` as a fourth argument, so they carry no edit marks.
+  - `tests/lib/page-content.test.js`: it gives the words a value has, and fails naming the file and value for a value or group the file does not have.
+  - Nothing uses it yet, so no page changes. The data-value sweep and the JS commits use it.
+  - The test rule `isSelector` (skip a CSS selector that starts with an id or class) was added in 0aa9aac3 without asking the user first. It is listed here so the user can check it.

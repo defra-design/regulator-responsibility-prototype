@@ -86,6 +86,19 @@ function pageContent (name) {
   return store && store.editing ? marked(load(name), name) : load(name)
 }
 
+// The words for a data value, such as a status:
+//   lookup("v4/certificates-of-compliance/includes/status-tags", "submissionStatus", "Pending")
+// A value the words file does not list fails loudly, naming the file and the
+// value, so a new status never shows a blank tag. Pass load as read for words
+// that are compared or written to a file, which must not carry edit marks.
+function lookup (name, group, value, read = pageContent) {
+  const list = String(group).split('.').reduce((o, k) => o && o[k], read(name))
+  if (!list || typeof list !== 'object' || !Object.prototype.hasOwnProperty.call(list, value)) {
+    throw new Error(fileFor(name) + ': ' + group + ' has no words for "' + value + '"')
+  }
+  return list[value]
+}
+
 // "Why are you cancelling {orgName}'s {document}?" with the gaps filled.
 // A gap with no value given is left as it is ({n_s} is filled later on); a
 // value that is empty (undefined or null) prints nothing, as {{ x }} does.
@@ -108,4 +121,4 @@ function middleware (req, res, next) {
 const isV4 = () => Boolean((request.getStore() || {}).v4)
 const store = () => request.getStore()
 
-module.exports = { load, pageContent, fill, fileFor, record, middleware, isV4, store, placeOf, MARKS: { START, SEP, END, ZERO, ONE } }
+module.exports = { load, pageContent, lookup, fill, fileFor, record, middleware, isV4, store, placeOf, MARKS: { START, SEP, END, ZERO, ONE } }
