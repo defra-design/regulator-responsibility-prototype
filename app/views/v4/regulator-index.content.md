@@ -15,8 +15,8 @@ links:
     link: View new approved person applications
     description: View, accept or reject new approved person applications
   applications:
-    link: Manage new delegated person and change of approved and delegated person applications
-    description: View, accept or reject delegated person and change of approved person applications
+    link: Manage applications for approved and delegated people
+    description: View, accept or reject new delegated person and change of approved and delegated person applications
   organisations:
     link: Manage organisations and their approved person
     description: Remove or invite approved persons
