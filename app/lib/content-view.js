@@ -135,9 +135,9 @@ function model (target, view, html, used) {
 
 // Middleware: /content/v4/… renders the page at /v4/…, then shows its words.
 function middleware (req, res, next) {
-  // The "Words on this page" link in the v4 footer: CSoC pages only, and not
+  // The "Content markdown" link in the v4 footer: every v4 page, but not
   // after a POST, whose page /content could not show (it renders by GET)
-  if (req.method === 'GET' && req.path.startsWith('/v4/certificates-of-compliance/')) res.locals.wordsUrl = PREFIX + req.originalUrl
+  if (req.method === 'GET' && req.path.startsWith('/v4/')) res.locals.wordsUrl = PREFIX + req.originalUrl
   if (!req.path.startsWith(PREFIX + '/v4/')) return next()
   const target = req.originalUrl.slice(PREFIX.length)
   req.url = req.url.slice(PREFIX.length)
