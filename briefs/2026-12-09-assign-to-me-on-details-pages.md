@@ -177,7 +177,7 @@ Run on 9 Dec 2026.
 - Snapshot compare (`before-assign-to-me-details` against `after-assign-to-me-details`): 1066 pages, 34 changed.
   - 11 registration details and 11 packaging data details pages changed. The only change on each is the added Assigned to row; decided cases did not change.
   - 12 CSoC `assign-case-to-me` pages changed in whitespace only. CSoC certificate details did not change.
-  - The 112 new pages are the new links, which the crawl now follows. Each crawl request has a fresh session, so they changed no state.
+  - 112 new pages. 44 are the new assign and unassign links. The other 68 are decision pages and list tabs, which the crawl now reaches because a page opened through an assign link shows the decision buttons. Each crawl request has a fresh session, so no page changed another.
   - The crawl does not reach approved people `?view=new`, so it was checked directly.
 - Scenarios walked with a cookie session in the running prototype:
   - S1, S2 and S18: a held or already unassigned case does not change, and no banner shows. The banner shows once, then clears.
@@ -194,9 +194,8 @@ Run on 9 Dec 2026.
   - S14: an unknown id returns to the list.
   - S15: `ref` and `size` stay in the address.
   - S16: approved people returns to `?view=new`.
-  - S19: the lists use the same allocation as before.
+  - S19: after Assign to me on a packaging case, it is on the Assigned to me tab and no longer on Unassigned, and the back link goes to `tab=mine`.
   - S20: no activity is recorded, as on the lists.
-  - Not walked separately: whether the list tab counts move.
 - Row position: straight after Submission status on registration and packaging data. The plan did not name one.
 - Approved people's Assign to me now uses CSoC's words, "Assign to me{hidden}". Screen readers hear the organisation's name after the link; before, they heard it in the middle.
 - Commit: this one.
