@@ -18,13 +18,14 @@
      errors            on the re-render after an empty submit
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/includes/allocation/assign-to-basic-user") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Assign to basic user — Admin user — pEPR – GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({ text: "Back", href: cancelHref }) }}
+  {{ govukBackLink({ text: words.back, href: cancelHref }) }}
 {% endblock %}
 
 {% block content %}
@@ -33,7 +34,7 @@
 
       {% if errors %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: words.errorSummaryTitle,
           errorList: errors.summary
         }) }}
       {% endif %}
@@ -44,8 +45,8 @@
 
         {% set radioItems = [] %}
         {% for m in members %}
-          {% set _caseLabel = "submission" if m.awaitingReview == 1 else "submissions" %}
-          {% set _hintText = m.awaitingReview + " " + _caseLabel  %}
+          {% set _s = words.plural if m.awaitingReview != 1 else "" %}
+          {% set _hintText = words.caseCount | fill({ count: m.awaitingReview, s: _s }) %}
           {% if m.region %}{% set _hintText = m.region + "  ·  " + _hintText %}{% endif %}
           {% set radioItems = (radioItems.push({
             value: m.id,
@@ -55,7 +56,7 @@
         {% endfor %}
 
         {% set peopleSearchItems = "#assign-to-people .govuk-radios__item" %}
-        {% set peopleSearchLabel = "Search by basic user name" %}
+        {% set peopleSearchLabel = words.searchLabel %}
         {% include "v4/includes/allocation/people-search.njk" %}
 
         <div id="assign-to-people">
@@ -63,7 +64,7 @@
           name: "assign-to",
           fieldset: {
             legend: {
-              text: "Who do you want to assign " + (("these " + selectedCount + " submissions") if selectedCount != 1 else "this submission") + " to?",
+              text: (words.legend.many if selectedCount != 1 else words.legend.one) | fill({ count: selectedCount }),
               isPageHeading: true,
               classes: "govuk-fieldset__legend--l"
             }
@@ -76,17 +77,17 @@
         <details class="govuk-details govuk-!-margin-bottom-6">
           <summary class="govuk-details__summary">
             <span class="govuk-details__summary-text">
-              View the {{ selectedCount }} submission{{ "s" if selectedCount != 1 else "" }} you're assigning
+              {{ words.viewSelected | fill({ count: selectedCount | escape, s: (words.plural if selectedCount != 1 else "") }) | safe }}
             </span>
           </summary>
           <div class="govuk-details__text">
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table v4-compact-table govuk-!-margin-bottom-0">
-                <caption class="govuk-table__caption govuk-visually-hidden">Selected submissions</caption>
+                <caption class="govuk-table__caption govuk-visually-hidden">{{ words.selected.caption }}</caption>
                 <thead class="govuk-table__head">
                   <tr class="govuk-table__row">
-                    <th class="govuk-table__header" scope="col">{{ wf.nameLabel or "Organisation name" }}</th>
-                    <th class="govuk-table__header" scope="col">{{ wf.idLabel or "Organisation ID" }}</th>
+                    <th class="govuk-table__header" scope="col">{{ wf.nameLabel or words.selected.name }}</th>
+                    <th class="govuk-table__header" scope="col">{{ wf.idLabel or words.selected.id }}</th>
                   </tr>
                 </thead>
                 <tbody class="govuk-table__body">
@@ -103,15 +104,15 @@
         </details>
 
         <div class="govuk-button-group">
-          {{ govukButton({ text: "Confirm" }) }}
-          <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+          {{ govukButton({ text: words.confirm }) }}
+          <a class="govuk-link" href="{{ cancelHref }}">{{ words.cancel }}</a>
         </div>
 
       {% else %}
 
-        <h1 class="govuk-heading-l">Assign to basic user</h1>
-        <p class="govuk-body">There are no basic users available. Add a basic user or contact your service administrator.</p>
-        <p class="govuk-body"><a class="govuk-link" href="{{ cancelHref }}">Return to submissions</a></p>
+        <h1 class="govuk-heading-l">{{ words.noBasicUsers.heading }}</h1>
+        <p class="govuk-body">{{ words.noBasicUsers.body }}</p>
+        <p class="govuk-body"><a class="govuk-link" href="{{ cancelHref }}">{{ words.noBasicUsers.link }}</a></p>
 
       {% endif %}
       </form>

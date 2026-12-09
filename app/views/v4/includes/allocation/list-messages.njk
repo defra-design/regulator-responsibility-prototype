@@ -16,8 +16,8 @@
    ============================================================ #}
 
 {# ── Success banner ───────────────────────────── #}
-{% set _n = wf.copy.noun or "submission" %}
 {% set _words = pageContent("v4/includes/allocation/list-messages") %}
+{% set _n = wf.copy.noun or _words.noun %}
 {% if successBanner %}
   {% set _gaps = { count: successBanner.count, noun: _n, s: (_words.plural if successBanner.count != 1 else ""), memberName: successBanner.memberName, suffix: wf.copy.assignBannerSuffix } %}
   {% if successBanner.type == 'distribute' %}

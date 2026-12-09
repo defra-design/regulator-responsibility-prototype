@@ -35,15 +35,15 @@
    the phrase is built from the tab's caption ("Pending submissions"); on
    "Assigned to me" it is fixed, with the section's noun ("submissions" or
    "applications"). #}
-{% macro buttons(kind, tabId, actionBase, captionText, noun) %}
-  {% set _hidden = '<span class="govuk-visually-hidden"> selected ' + ((noun or 'submissions') + ' assigned to you' if kind == 'mine' else (captionText | lower)) + '</span>' %}
+{% macro buttons(kind, tabId, actionBase, captionText, noun) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
+  {% set _hidden = '<span class="govuk-visually-hidden">' + (_words.buttons.hidden | fill({ rows: ((_words.buttons.mine | fill({ nouns: noun or _words.buttons.nouns })) if kind == 'mine' else (captionText | lower)) })) + '</span>' %}
   {% if kind == 'unassigned' or kind == 'completed' %}
     <div class="govuk-button-group govuk-!-margin-bottom-4">
-      {{ govukButton({ html: "Assign" + _hidden, name: "tab", value: tabId }) }}
-      {{ govukButton({ html: "Assign" + _hidden + " to me", name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/assign-to-me" } }) }}
+      {{ govukButton({ html: _words.buttons.assign | fill({ hidden: _hidden }), name: "tab", value: tabId }) }}
+      {{ govukButton({ html: _words.buttons.assignToMe | fill({ hidden: _hidden }), name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/assign-to-me" } }) }}
     </div>
   {% elif kind == 'team' or kind == 'mine' %}
-    {{ govukButton({ html: "Unassign" + _hidden, name: "tab", value: tabId, classes: "govuk-!-margin-bottom-4 govuk-button--secondary", attributes: { formaction: actionBase + "/unassign" } }) }}
+    {{ govukButton({ html: _words.buttons.unassign | fill({ hidden: _hidden }), name: "tab", value: tabId, classes: "govuk-!-margin-bottom-4 govuk-button--secondary", attributes: { formaction: actionBase + "/unassign" } }) }}
   {% endif %}
 {% endmacro %}
 
@@ -53,11 +53,11 @@
    checkboxes, inside an error group, as on certificates. The error summary
    above the heading links to the select-all. Reads allocError, allocWf and
    activeTab from the page. #}
-{% macro errorOpen(kind, tabId) %}
+{% macro errorOpen(kind, tabId) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
   {% if allocError and tabId == activeTab and kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <div class="govuk-form-group govuk-form-group--error">
       <p class="govuk-error-message" id="{{ tabId }}-selection-error">
-        <span class="govuk-visually-hidden">Error:</span> {{ assignErrorText(allocError, allocWf.copy, futureView) }}
+        <span class="govuk-visually-hidden">{{ _words.errorHidden }}</span> {{ assignErrorText(allocError, allocWf.copy, futureView) }}
       </p>
   {% endif %}
 {% endmacro %}
@@ -68,13 +68,13 @@
 {% macro close(kind) %}{% if kind in ['unassigned', 'team', 'mine', 'completed'] %}</div>{% endif %}{% endmacro %}
 
 {# Leading header cells. #}
-{% macro headLead(kind, tabId) %}
+{% macro headLead(kind, tabId) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
   {% if kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <th class="govuk-table__header" scope="col" id="select-{{ tabId }}-select-all" style="width: 40px;">
       <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
         <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tabId }}">
         <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tabId }}">
-          <span class="govuk-visually-hidden">Select all</span>
+          <span class="govuk-visually-hidden">{{ _words.selectAll }}</span>
         </label>
       </div>
     </th>
@@ -89,9 +89,9 @@
    whether each row is new or a re-submission (or a change), just before
    Status or Assigned to. noStatus leaves out the status column, for a list
    whose open rows can only be one status. #}
-{% macro headTrail(kind, typeLabel, noStatus, sort) %}
-  {% set _statusLabel = (((allocWf.copy.noun if allocWf and allocWf.copy else "") or "submission") | capitalize) ~ " status" %}
-  {% set _assignedLabel = "Actioned by" if kind == 'completed' else "Assigned to" %}
+{% macro headTrail(kind, typeLabel, noStatus, sort) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
+  {% set _statusLabel = _words.columns.status | fill({ Noun: ((allocWf.copy.noun if allocWf and allocWf.copy else "") or _words.columns.noun) | capitalize }) %}
+  {% set _assignedLabel = _words.columns.actionedBy if kind == 'completed' else _words.columns.assignedTo %}
   {% if sort %}
     {% if typeLabel %}{{ wrcSortingColumnHeader({ columnName: "type", columnLabel: typeLabel, sort: sort }) }}{% endif %}
     {% if not noStatus %}{{ wrcSortingColumnHeader({ columnName: "status", columnLabel: _statusLabel, sort: sort }) }}{% endif %}
@@ -110,13 +110,13 @@
 {% endmacro %}
 
 {# Leading row cells. #}
-{% macro rowLead(kind, tabId, id, label) %}
+{% macro rowLead(kind, tabId, id, label) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
   {% if kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <td class="govuk-table__cell">
       <div class="govuk-checkboxes__item govuk-checkboxes--small">
         <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ id }}-{{ tabId }}" value="{{ id }}">
         <label class="govuk-label govuk-checkboxes__label" for="select-{{ id }}-{{ tabId }}">
-          <span class="govuk-visually-hidden">Select {{ label }}</span>
+          <span class="govuk-visually-hidden">{{ _words.select | fill({ label: label }) }}</span>
         </label>
       </div>
     </td>
@@ -125,7 +125,7 @@
 
 {# Trailing row cells. typeText fills headTrail's typeLabel column; noStatus
    as headTrail's. #}
-{% macro rowTrail(kind, row, status, statusClass, typeText, noStatus) %}
+{% macro rowTrail(kind, row, status, statusClass, typeText, noStatus) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
   {% if typeText %}
     <td class="govuk-table__cell">{{ typeText }}</td>
   {% endif %}
@@ -137,21 +137,21 @@
   {% if kind not in ['unassigned', 'mine', 'own'] %}
     <td class="govuk-table__cell" data-sort-value="{{ ('1-' + row.allocatedToName) if row.allocatedToName else '0' }}">
       {#- A decision no person made (an auto-approval) has no holder. #}
-      {%- if row.actionedByNotApplicable %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+      {%- if row.actionedByNotApplicable %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
       {%- elif row.allocatedToName %}{{ row.allocatedToName }}
-      {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>{% endif %}
+      {%- else %}<span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.unassigned }}</span>{% endif %}
     </td>
   {% endif %}
 {% endmacro %}
 
 {# Search results, admin user only, as on CSoC: who holds each result, with
    no allocation actions. A cancelled registration is a record, not work. #}
-{% macro searchAssigned(row) %}
+{% macro searchAssigned(row) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
   {% if row.registrationStatus == 'Cancelled' %}
-    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Not applicable</span>
+    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
   {% elif row.allocatedToName %}
     {{ row.allocatedToName }}
   {% else %}
-    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">Unassigned</span>
+    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.unassigned }}</span>
   {% endif %}
 {% endmacro %}

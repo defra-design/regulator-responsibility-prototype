@@ -9,21 +9,22 @@
             settingsHref, formAction
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/includes/allocation/distribute-review") %}
 
 {% block pageTitle %}
-  Review bulk assignment – pEPR case management – GOV.UK
+  {{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({ text: "Back", href: settingsHref }) }}
+  {{ govukBackLink({ text: words.back, href: settingsHref }) }}
 {% endblock %}
 
 {% block content %}
-  {% set _n = noun or "submission" %}
+  {% set _n = noun or words.noun %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-      <h1 class="govuk-heading-l">Check what you are assigning</h1>
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
       {% set reviewRows = [] %}
       {% for item in reviewData %}
@@ -32,7 +33,7 @@
             { text: item.name },
             { text: item.casesToAssign, format: "numeric" },
             {
-              html: '<a class="govuk-link govuk-link--no-visited-state" href="' + settingsHref + '">Change<span class="govuk-visually-hidden"> ' + _n + 's to be assigned to ' + item.name + '</span></a>',
+              html: '<a class="govuk-link govuk-link--no-visited-state" href="' + settingsHref + '">' + (words.change | fill({ noun: _n, name: item.name })) + '</a>',
               classes: "govuk-!-text-align-right"
             }
           ]), reviewRows) %}
@@ -42,34 +43,34 @@
       {# Shown before Confirm, so the counts can be changed. #}
       {% if shortfall %}
         {{ govukWarningText({
-          html: shortfall + ' ' + _n + ('s have' if shortfall != 1 else ' has') + ' been assigned to someone else since you set the numbers, so ' + totalToAssign + ' will be assigned. <a class="govuk-link" href="' + settingsHref + '">Change the numbers</a> if you need to.'
+          html: (words.shortfall.many if shortfall != 1 else words.shortfall.one) | fill({ count: shortfall, noun: _n, total: totalToAssign, link: '<a class="govuk-link" href="' + settingsHref + '">' + words.shortfall.link + '</a>' })
         }) }}
       {% endif %}
 
       {% if reviewRows.length > 0 %}
         <div class="moj-scrollable-pane" role="region" tabindex="0">
           {{ govukTable({
-            caption: "Proposed bulk assignment",
+            caption: words.table.caption,
             captionClasses: "govuk-visually-hidden",
             head: [
-              { text: "People" },
-              { text: "To assign", format: "numeric" },
-              { html: '<span class="govuk-visually-hidden">Actions</span>', classes: "govuk-!-text-align-right" }
+              { text: words.table.people },
+              { text: words.table.toAssign, format: "numeric" },
+              { html: '<span class="govuk-visually-hidden">' + words.table.actions + '</span>', classes: "govuk-!-text-align-right" }
             ],
             rows: reviewRows
           }) }}
         </div>
 
         <form action="{{ formAction }}" method="post">
-          {{ govukButton({ text: "Confirm" }) }}
+          {{ govukButton({ text: words.confirm }) }}
         </form>
       {% elif not shortfall %}
         {# Only reachable on a journey whose settings step does not validate
            the counts; the certificates journey never lands here. #}
-        <h2 class="govuk-heading-m">Nothing to assign yet</h2>
-        <p class="govuk-body">You haven't set a case count for any basic user. Go back and choose how many cases each person should review.</p>
+        <h2 class="govuk-heading-m">{{ words.nothingToAssign.heading }}</h2>
+        <p class="govuk-body">{{ words.nothingToAssign.body | safe }}</p>
         <p class="govuk-body">
-          <a class="govuk-link" href="{{ settingsHref }}">Back to set case counts</a>
+          <a class="govuk-link" href="{{ settingsHref }}">{{ words.nothingToAssign.link }}</a>
         </p>
       {% endif %}
 

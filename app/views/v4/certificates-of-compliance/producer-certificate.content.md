@@ -27,6 +27,12 @@ details:
   dateOfSubmission: Date of submission
   regulator: Regulator
   regulatorName: Environment Agency
+# Example details, the same on every certificate and statement
+example:
+  # The compliance scheme operator, on a statement only
+  operator: Hanley Analytics South West Ltd
+  # The address. Holds the <br> tag that starts a new line
+  address: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP"
 compliance:
   heading: Compliance status
   compliant: Compliant with regulation 43 requirements

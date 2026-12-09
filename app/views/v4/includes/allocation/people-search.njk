@@ -15,10 +15,10 @@
      peopleSearchItems  CSS selector for one person: a table row or a radio
                         item. Its name is its first label or cell.
      peopleSearchLabel  the search label, in the page's own word for people.
-   ============================================================ #}
+   ============================================================ #}{% set _words = pageContent("v4/includes/allocation/people-search") %}
 {{ govukErrorSummary({
-  titleText: "There is a problem",
-  errorList: [{ text: "[Error message]", href: "#people-search-input" }],
+  titleText: _words.errorSummaryTitle,
+  errorList: [{ text: _words.errorMessage, href: "#people-search-input" }],
   attributes: { "data-people-search-summary": "", hidden: "" }
 }) }}
 <div class="v4-people-search govuk-!-margin-bottom-6" data-people-search="{{ peopleSearchItems }}" hidden>
@@ -29,7 +29,7 @@
     {{ govukInput({
       inputWrapper: { classes: "moj-search__input-wrapper" },
       formGroup: {
-        beforeInput: { html: '<p class="govuk-error-message govuk-!-display-none" id="people-search-input-error" data-people-search-error><span class="govuk-visually-hidden">Error:</span> [Error message]</p>' },
+        beforeInput: { html: '<p class="govuk-error-message govuk-!-display-none" id="people-search-input-error" data-people-search-error><span class="govuk-visually-hidden">' + _words.errorHidden + '</span> ' + _words.errorMessage + '</p>' },
         afterInput: { html: _peopleSearchButton },
         classes: "govuk-!-margin-bottom-0"
       },
@@ -47,7 +47,7 @@
     }) }}
   </div>
   <div aria-live="polite">
-    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>Check the spelling, or search for part of the name.</p>
+    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>{{ _words.noMatch }}</p>
   </div>
 </div>
 <script>
@@ -76,7 +76,7 @@
       var h1 = document.querySelector('main h1')
       h1.parentNode.insertBefore(summary, h1)
     }
-    var title = document.title.replace(/^Error: /, '')
+    var title = document.title.replace(/^{{ _words.errorPrefix }}/, '')
     var items = Array.prototype.slice.call(document.querySelectorAll(root.getAttribute('data-people-search')))
     if (!items.length) return
     // The govukInput macro writes name=""; with no name the input never posts.
@@ -107,7 +107,7 @@
       else input.removeAttribute('aria-describedby')
       summaryItem.hidden = !on
       if (summary !== pageSummary) summary.hidden = !on
-      document.title = (on || pageSummary ? 'Error: ' : '') + title
+      document.title = (on || pageSummary ? '{{ _words.errorPrefix }}' : '') + title
     }
     function search () {
       var isEmpty = !norm(input.value)

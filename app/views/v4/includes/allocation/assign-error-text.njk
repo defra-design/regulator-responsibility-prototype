@@ -11,7 +11,7 @@
    ============================================================ #}
 {% macro assignErrorText (assignError, copy, future) -%}
   {%- set _words = pageContent("v4/includes/allocation/assign-error-text") -%}
-  {%- set _n = copy.noun or 'submission' -%}
+  {%- set _n = copy.noun or _words.noun -%}
   {%- set _gaps = { noun: _n, suffix: copy.alreadyAssignedSuffix } -%}
   {%- if assignError.problem == 'empty' -%}
     {%- if assignError.action == 'assign-caseworker' -%}{{ (_words.empty.assignCaseworker if future else _words.empty.assignFirstRelease) | fill(_gaps) }}

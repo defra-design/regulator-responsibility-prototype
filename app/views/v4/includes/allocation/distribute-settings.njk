@@ -12,18 +12,19 @@
      formAction, backHref
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/includes/allocation/distribute-settings") %}
 
 {% block pageTitle %}
-  {% if errors %}Error: {% endif %}Assign {{ noun or "submission" }}s – pEPR case management – GOV.UK
+  {% if errors %}{{ words.errorPrefix }}{% endif %}{{ words.pageTitle | fill({ noun: noun or words.noun }) }}
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({ text: "Back", href: backHref }) }}
+  {{ govukBackLink({ text: words.back, href: backHref }) }}
 {% endblock %}
 
 {% block content %}
   {# What a case is called: "submission", or "application" on approved people. #}
-  {% set _n = noun or "submission" %}
+  {% set _n = noun or words.noun %}
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
@@ -37,15 +38,15 @@
 
           {% if errors %}
             {{ govukErrorSummary({
-              titleText: "There is a problem",
+              titleText: words.errorSummaryTitle,
               errorList: errors.summary
             }) }}
           {% endif %}
 
-          <h1 class="govuk-heading-l">Assign {{ _n }}s</h1>
+          <h1 class="govuk-heading-l">{{ words.heading | fill({ noun: _n }) }}</h1>
 
           <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="distribute-remaining-counter">
-            <strong>{{ unallocatedCount }}</strong> of {{ unallocatedCount }} to assign
+            {{ words.counter | fill({ count: unallocatedCount | escape, total: unallocatedCount | escape }) | safe }}
           </p>
 
           {# A total that does not add up is an error on the whole group of
@@ -53,22 +54,22 @@
           {% if errors and errors.group %}
             <div class="govuk-form-group govuk-form-group--error">
               <p class="govuk-error-message" id="distribute-counts-error">
-                <span class="govuk-visually-hidden">Error:</span> {{ errors.group }}
+                <span class="govuk-visually-hidden">{{ words.errorHidden }}</span> {{ errors.group }}
               </p>
           {% endif %}
 
           {% set peopleSearchItems = "#distribute-people tbody tr" %}
-          {% set peopleSearchLabel = "Search by person's name" %}
+          {% set peopleSearchLabel = words.searchLabel %}
           {% include "v4/includes/allocation/people-search.njk" %}
 
           <div class="moj-scrollable-pane" role="region" tabindex="0">
             <table class="govuk-table" id="distribute-people">
-              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">Assign {{ _n }}s</caption>
+              <caption class="govuk-table__caption govuk-table__caption--m govuk-visually-hidden">{{ words.table.caption | fill({ noun: _n }) }}</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th class="govuk-table__header" scope="col">People</th>
-                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">Workload</th>
-                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">To assign</th>
+                  <th class="govuk-table__header" scope="col">{{ words.table.people }}</th>
+                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ words.table.workload }}</th>
+                  <th class="govuk-table__header govuk-table__header--numeric" scope="col">{{ words.table.toAssign }}</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
@@ -81,10 +82,10 @@
                     <td class="govuk-table__cell govuk-table__cell--numeric{% if _fieldError %} govuk-form-group--error{% endif %}">
                       {% if _fieldError %}
                         <p class="govuk-error-message" id="count-{{ member.id }}-error">
-                          <span class="govuk-visually-hidden">Error:</span> {{ _fieldError }}
+                          <span class="govuk-visually-hidden">{{ words.errorHidden }}</span> {{ _fieldError }}
                         </p>
                       {% endif %}
-                      <input class="govuk-input govuk-input--width-3{% if _fieldError %} govuk-input--error{% endif %}" id="count-{{ member.id }}" name="count-{{ member.id }}" type="text" value="{{ member.value }}" inputmode="numeric" spellcheck="false" aria-label="{{ _n | capitalize }}s to assign to {{ member.name }}"{% if _describedBy %} aria-describedby="{{ _describedBy | trim }}"{% endif %} data-distribute-count-input>
+                      <input class="govuk-input govuk-input--width-3{% if _fieldError %} govuk-input--error{% endif %}" id="count-{{ member.id }}" name="count-{{ member.id }}" type="text" value="{{ member.value }}" inputmode="numeric" spellcheck="false" aria-label="{{ words.table.inputLabel | fill({ Noun: _n | capitalize, name: member.name }) }}"{% if _describedBy %} aria-describedby="{{ _describedBy | trim }}"{% endif %} data-distribute-count-input>
                     </td>
                   </tr>
                 {% endfor %}
@@ -96,17 +97,17 @@
             </div>
           {% endif %}
 
-          {{ govukButton({ text: "Continue" }) }}
+          {{ govukButton({ text: words.continue }) }}
 
         {% elif teamMembers and teamMembers.length > 0 %}
 
-          <h1 class="govuk-heading-l">All {{ _n }}s are assigned</h1>
-          <p class="govuk-body">There are no unassigned {{ _n }}s to distribute.</p>
+          <h1 class="govuk-heading-l">{{ words.allAssigned.heading | fill({ noun: _n }) }}</h1>
+          <p class="govuk-body">{{ words.allAssigned.body | fill({ noun: _n }) }}</p>
 
         {% else %}
 
-          <h1 class="govuk-heading-l">No basic users available</h1>
-          <p class="govuk-body">You need at least one basic user on your team before you can bulk assign {{ _n }}s. Add a basic user, or contact your service administrator.</p>
+          <h1 class="govuk-heading-l">{{ words.noBasicUsers.heading }}</h1>
+          <p class="govuk-body">{{ words.noBasicUsers.body | fill({ noun: _n }) }}</p>
 
         {% endif %}
 
@@ -122,7 +123,7 @@
             var sum = 0;
             inputs.forEach(function(input) { sum += parseInt(input.value, 10) || 0; });
             var remaining = Math.max(0, total - sum);
-            counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' to assign';
+            counter.innerHTML = '{% set _count %}' + remaining + '{% endset %}{% set _total %}' + total + '{% endset %}{{ words.counter | fill({ count: _count, total: _total }) | safe }}';{# the same words as above, with the script's numbers in the gaps #}
           }
           inputs.forEach(function(input) { input.addEventListener('input', update); });
           update();

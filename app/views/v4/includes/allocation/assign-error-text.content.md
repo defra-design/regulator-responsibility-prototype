@@ -4,6 +4,8 @@
 # summary and by the checkboxes on every allocation list.
 # {noun} is what a case is called, {suffix} is the list's own ending.
 section: Assign and unassign errors
+# What a case is called when the list does not say
+noun: submission
 empty:
   # First release: the admin user can assign to anyone, themselves included.
   assignFirstRelease: "Select a {noun} to assign"

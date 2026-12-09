@@ -21,21 +21,16 @@ const PROTOTYPE_ONLY = {
 const ALLOWED = {
   '"s"': 'the plural ending that fills {n_s} (scenario S2)'
 }
+// Words the test accepts in one file only, each with its reason.
+const LOGO = 'the GOV.UK logo label, part of the logo (user, 8 Dec 2026)'
+const ALLOWED_IN = {
+  'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
+  'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO }
+}
 
 // Still to move. Each area's commit takes its entries off; done when empty.
 // A folder entry covers every file under it.
 const NOT_YET_MOVED = [
-  'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk',
-  'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk',
-  'app/views/v4/certificates-of-compliance/producer-certificate.njk',
-  'app/views/v4/includes/allocation/assign-count.njk',
-  'app/views/v4/includes/allocation/assign-error-text.njk',
-  'app/views/v4/includes/allocation/assign-to-basic-user.njk',
-  'app/views/v4/includes/allocation/distribute-review.njk',
-  'app/views/v4/includes/allocation/distribute-settings.njk',
-  'app/views/v4/includes/allocation/list-messages.njk',
-  'app/views/v4/includes/allocation/people-search.njk',
-  'app/views/v4/includes/allocation/table-cells.njk',
   'app/views/v4/includes/area-filter.njk',
   'app/views/v4/includes/before-content.njk',
   'app/views/v4/includes/footer.njk',
@@ -71,6 +66,8 @@ const hasLetters = s => /[A-Za-z]/.test(s.replace(/<[^>]*>?|^[^<]*>/g, ' ').repl
 // No spaces and a path, link, class, field name or id: never words on its own.
 // A plain lower-case word ("submission") is words: it ends up in a sentence.
 const isToken = s => { const t = s.trim(); return !/\s/.test(t) && !/^[A-Z]/.test(t) && (/[^a-z]/.test(t) || ID_TOKENS.has(t)) }
+// A CSS selector that starts with an id or class, such as "#people tbody tr".
+const isSelector = s => /^[#.][\w-]+(\s+[#.]?[\w-]+([#.][\w-]+)*)*$/.test(s.trim())
 
 // Text between tags, and spoken attribute values.
 function visibleText (src) {
@@ -112,7 +109,7 @@ function literals (ast) {
       if (parent && parent.typename === 'Pair' && field === 'key') return
       if (key && notWordsKey(key)) return
       if (parent && /^(FunCall|Filter)$/.test(parent.typename) && field === 'args' && NOT_WORDS_ARGS.has(parent.name && parent.name.value)) return
-      if (isToken(v) && !(key && WORDS_KEY.test(key))) return
+      if ((isToken(v) || isSelector(v)) && !(key && WORDS_KEY.test(key))) return
       out.push((key ? key + ': ' : '') + JSON.stringify(v))
       return
     }
@@ -190,7 +187,8 @@ function jsWords (src) {
 const wordsIn = file => {
   const src = fs.readFileSync(file, 'utf8')
   const hits = file.endsWith('.njk') ? templateWords(src) : jsWords(src)
-  return hits.filter(h => !ALLOWED[h])
+  const inFile = ALLOWED_IN[rel(file)] || {}
+  return hits.filter(h => !ALLOWED[h] && !inFile[h])
 }
 
 // ---- The checks -----------------------------------------------------------
@@ -236,7 +234,8 @@ describe('what counts as words', () => {
     '{% if status == "Not submitted" %}{% endif %}{{ words.status["Not submitted"] }}',
     '{% include "v4/includes/footer.njk" %}{% set tab = "mine" %}{{ x | date("D MMMM YYYY") }}',
     '<input type="hidden" name="org-id" value="Acme">{# A comment #}<!-- a comment -->',
-    '{{ wrcTable({ cells: "date", defaultDirection: "desc" }) }}'
+    '{{ wrcTable({ cells: "date", defaultDirection: "desc" }) }}',
+    '{% set items = "#assign-to-people .govuk-radios__item" %}{% set rows = "#distribute-people tbody tr" %}'
   ])('does not flag %s', src => expect(templateWords(src)).toEqual([]))
 
   test('JS: flags strings of two or more words, not data values or code', () => {

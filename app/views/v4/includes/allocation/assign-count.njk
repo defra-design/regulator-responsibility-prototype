@@ -13,31 +13,32 @@
      errors, countValue  on the re-render
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/includes/allocation/assign-count") %}
 
 {% block pageTitle %}
-  {{ "Error: " if errors }}Assign {{ noun or "submission" }}s — Admin user — pEPR – GOV.UK
+  {{ words.errorPrefix if errors }}{{ words.pageTitle | fill({ noun: noun or words.noun }) }}
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukBackLink({ text: "Back", href: cancelHref }) }}
+  {{ govukBackLink({ text: words.back, href: cancelHref }) }}
 {% endblock %}
 
 {% block content %}
-  {% set _n = noun or "submission" %}
+  {% set _n = noun or words.noun %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     {% if errors %}
       {{ govukErrorSummary({
-        titleText: "There is a problem",
+        titleText: words.errorSummaryTitle,
         errorList: errors.summary
       }) }}
     {% endif %}
 
-    <h1 class="govuk-heading-l">Assign pending {{ _n }}s to {{ memberName }}</h1>
+    <h1 class="govuk-heading-l">{{ words.heading | fill({ noun: _n, memberName: memberName }) }}</h1>
 
     <p class="govuk-body-l govuk-!-margin-bottom-6" aria-live="polite" aria-atomic="true" id="assign-counter">
-      <strong>{{ poolCount }}</strong> of {{ poolCount }} left to assign
+      {{ words.counter | fill({ count: poolCount | escape, total: poolCount | escape }) | safe }}
     </p>
 
     <form method="post" action="{{ formAction }}" novalidate>
@@ -48,11 +49,11 @@
 
       {{ govukInput({
         label: {
-          text: (_n | capitalize) + "s to assign",
+          text: words.label | fill({ Noun: _n | capitalize }),
           classes: "govuk-label--m"
         },
         hint: {
-          text: "You can assign up to " + (poolCount | numComma) + ". " + memberName + " currently has " + (currentCaseload | numComma) + " " + _n + "s."
+          text: words.hint | fill({ max: poolCount | numComma, memberName: memberName, current: currentCaseload | numComma, noun: _n })
         },
         id: "assign-count",
         name: "assign-count",
@@ -64,8 +65,8 @@
       }) }}
 
       <div class="govuk-button-group">
-        {{ govukButton({ text: "Assign " + _n + "s" }) }}
-        <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+        {{ govukButton({ text: words.button | fill({ noun: _n }) }) }}
+        <a class="govuk-link" href="{{ cancelHref }}">{{ words.cancel }}</a>
       </div>
     </form>
 
@@ -77,7 +78,7 @@
         if (!input || !counter) return;
         function update() {
           var remaining = Math.max(0, total - (parseInt(input.value, 10) || 0));
-          counter.innerHTML = '<strong>' + remaining + '</strong> of ' + total + ' left to assign';
+          counter.innerHTML = '{% set _count %}' + remaining + '{% endset %}{% set _total %}' + total + '{% endset %}{{ words.counter | fill({ count: _count, total: _total }) | safe }}';{# the same words as above, with the script's numbers in the gaps #}
         }
         input.addEventListener('input', update);
         update();
