@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:57:11.033Z",
+  "generatedAt": "2026-12-09T09:46:14.988Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4994,526 +4994,512 @@
     ],
     "cdp-migration-option-2-1": [
       {
-        "slug": "assign-to-me-on-certificate-details",
-        "title": "Certificate details: Assign to me and Unassign banners name the organisation",
-        "body": "\"{orgName} submission is assigned to you\" after Assign to me, and\n\"{orgName} submission is unassigned\" after Unassign, each shown once.\n\nCopy-from-user: in chat, 8 Dec 2026: \"CLEARSPRING LIMITED submission is assigned to you\", and the unassign banner \"with similar wording\" (derived from it at the user's request)",
-        "date": "2026-12-08",
-        "isoDate": "2026-12-08T16:14:40Z",
-        "fileCount": 5,
+        "slug": null,
+        "title": "v4 regulator index: every word moves into a words file",
+        "body": "The service's landing page, not a prototype-only page (user, 9 Dec 2026).\nThe page's HTML is byte for byte the same for each persona.",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T09:38:31Z",
+        "fileCount": 4,
         "commits": [
           {
-            "sha": "046fd1d484486446052b5a2fc0da60b95db4324c",
-            "shortSha": "046fd1d",
-            "subject": "Certificate details: Assign to me and Unassign banners name the organisation",
-            "isoDate": "2026-12-08T16:14:40Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/046fd1d484486446052b5a2fc0da60b95db4324c"
-          },
-          {
-            "sha": "b2b96ec1647a149c50bcd9a8c76c64617532d7ac",
-            "shortSha": "b2b96ec",
-            "subject": "Certificate details: Assign to me shows the list's success banner, \"1 submission assigned to you\"",
-            "isoDate": "2026-12-08T16:12:46Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b2b96ec1647a149c50bcd9a8c76c64617532d7ac"
-          },
-          {
-            "sha": "085eac79d452d12cc6d74b2a596dc61f165839db",
-            "shortSha": "085eac7",
-            "subject": "Assign to me and Unassign links on the v4 admin user's certificate details page",
-            "isoDate": "2026-12-08T15:58:27Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/085eac79d452d12cc6d74b2a596dc61f165839db"
+            "sha": "de702dde2eca9918e10366392d5607a0d334ff32",
+            "shortSha": "de702dd",
+            "subject": "v4 regulator index: every word moves into a words file",
+            "isoDate": "2026-12-09T09:38:31Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de702dde2eca9918e10366392d5607a0d334ff32"
           }
         ]
       },
       {
         "slug": null,
-        "title": "CSoC submission status tags read their words from one shared words file",
-        "body": "The lists, search results, Cancelled tab, and the details pages' submission\nhistory and previous years tables look the tag's words up by the status\nvalue. The value itself is unchanged, so sorting and branching are too.\nNo page changes: snapshot compare 0 of 1,062.",
-        "date": "2026-12-08",
-        "isoDate": "2026-12-08T16:06:34Z",
-        "fileCount": 8,
-        "commits": [
-          {
-            "sha": "5bcb8e0acbe8c659233ea60730b14ba1a0b0f02a",
-            "shortSha": "5bcb8e0",
-            "subject": "CSoC submission status tags read their words from one shared words file",
-            "isoDate": "2026-12-08T16:06:34Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5bcb8e0acbe8c659233ea60730b14ba1a0b0f02a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Tab words, CSoC column headings and producer type navigation move to words files, read on each request",
-        "body": "The v4 allocation tabs (admin and basic user) read their labels, summaries,\ncaptions and empty text from tabs-list.content.md, shared by the CSoC,\nregistration, packaging data and approved people lists. The CSoC column\nheadings move to list-table-cells.content.md and the producer type\nnavigation to list-producer-type-nav.content.md. Edits show on reload.\n/content now also lists words a route reads before it renders.\n\nPlan item 5, option C (user, 8 Dec 2026). Snapshot compare: 1,014 pages,\n0 changed.",
-        "date": "2026-12-08",
-        "isoDate": "2026-12-08T15:08:44Z",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "eef75154f61a35c5d41c79c3480aecf78d678989",
-            "shortSha": "eef7515",
-            "subject": "Tab words, CSoC column headings and producer type navigation move to words files, read on each request",
-            "isoDate": "2026-12-08T15:08:44Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/eef75154f61a35c5d41c79c3480aecf78d678989"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Tidy v4 and internal docs file names and folders, with no URL or wording changes",
-        "body": "v4:\n- The CSoC \"Previous years\" macro moves from v4/macros/coc-previous-years to\n  certificates-of-compliance/macros/details-previous-years (detailsPreviousYears),\n  beside the other details-… macros.\n- The submission history page and its table macro get their own folder,\n  v4/submission-history/, as both registration and packaging data render it.\n- Allocation parts loose in v4/includes/ move into includes/allocation/:\n  table-cells, page-messages, panel-above-tabs; the lone\n  allocation-panel--allocation-first becomes panel.\n- Deleted: summary-card-comments (never called) and its layout import,\n  registration/file-download (nothing linked to it), two empty folders.\n- VERSION.md gets the naming and folder rules.\n\nInternal docs pages (assessments, bugs, changes, build guides, docs) move\nfrom the views root into app/views/tools/<tool>/, list and detail together.\nRoutes render them, so no URL changes. content-view.njk stays for now:\nanother session was working on /content.\n\nSnapshot compare: 1015 pages, 0 changed. The 12 internal docs and history\npages are byte-identical before and after. npm test passes.\n\nBrief: briefs/2026-12-08-tidy-v4-and-tools-file-names.md",
-        "date": "2026-12-08",
-        "isoDate": "2026-12-08T14:55:06Z",
-        "fileCount": 50,
-        "commits": [
-          {
-            "sha": "7769c4c5133aea7155336fabe8bfb15ce66dd47b",
-            "shortSha": "7769c4c",
-            "subject": "Tidy v4 and internal docs file names and folders, with no URL or wording changes",
-            "isoDate": "2026-12-08T14:55:06Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7769c4c5133aea7155336fabe8bfb15ce66dd47b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Move the CSoC email preview into macros, and say the list includes are v4 CSoC only",
-        "body": "The email preview only defines a macro, so it now follows the macro.njk and\ntemplate.njk pattern in macros/cancel-email-preview/. The five list include\nheaders said they were shared across every v3 workflow; only v4 CSoC uses\nthem. No page changes: snapshot compare, 1,015 pages, 0 changed.",
-        "date": "2026-12-08",
-        "isoDate": "2026-12-08T14:22:16Z",
+        "title": "v4 shared includes: every word moves into words files",
+        "body": "Area filter, back link, footer and search button. Every footer word\nmoves, prototype tools included (user, 8 Dec 2026). Records the user's\ndecision that the regulator index's words move too (9 Dec 2026). No page\nchanges: 208 states and 88 side-by-side renders match, whole body.",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T09:37:18Z",
         "fileCount": 10,
         "commits": [
           {
-            "sha": "7ddd8c777f8442597dc31b9a69241f902d284a92",
-            "shortSha": "7ddd8c7",
-            "subject": "Move the CSoC email preview into macros, and say the list includes are v4 CSoC only",
-            "isoDate": "2026-12-08T14:22:16Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7ddd8c777f8442597dc31b9a69241f902d284a92"
+            "sha": "377c8caf2d6d922ed9aae2bf211f52f898e59135",
+            "shortSha": "377c8ca",
+            "subject": "v4 shared includes: every word moves into words files",
+            "isoDate": "2026-12-09T09:37:18Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/377c8caf2d6d922ed9aae2bf211f52f898e59135"
           }
         ]
       },
       {
         "slug": null,
-        "title": "Make the CSoC details page sections macros, with one words file per page",
-        "body": "The certificate details page is one template for the admin and basic user.\nIt lists its sections as macros (status and organisation, Regulation 43,\ndeclaration, recycling obligations, submission history, accept and cancel\nbuttons), and all its words are in one file, certificate-details.content.md,\nwith a group per section and notes on where each part shows. The cancelled\nsubmission page works the same way and shares the declaration and\nrecycling obligations macros. /content shows one table per section, in\npage order. The pages render the same HTML as before.\n\nBrief: briefs/2026-12-08-csoc-details-sections-as-macros.md",
+        "title": "Screen wall: every v4 CSoC screen as live cards, for content designers",
+        "body": "Local only (404 on Heroku). Each card runs on a throwaway session that is\nnever saved, so the wall cannot change the viewer's own session. Cards show\nerror states, accept and cancel banners, ~b copy variants with a compare\npage, and ready-for-dev marks that flag \"Changed since handoff\". JPG export\nin scripts/screen-wall-export.js. Served at /screen-wall/v4-csoc.\n\nBrief: briefs/2026-12-08-screen-wall.md",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T09:32:16Z",
+        "fileCount": 15,
+        "commits": [
+          {
+            "sha": "6fce8d1b2fcd9f5ae92f082fdee40b4fb3d3c2cb",
+            "shortSha": "6fce8d1",
+            "subject": "Screen wall: every v4 CSoC screen as live cards, for content designers",
+            "isoDate": "2026-12-09T09:32:16Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6fce8d1b2fcd9f5ae92f082fdee40b4fb3d3c2cb"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 first release: an all-users persona, to tell it apart from the future iteration",
+        "body": "First release gives everyone the same functionality, so its entry link is\nnow /v4/regulator-index?persona=all-users&view=first-release. all-users is\nthe admin user's person and rights under another name; the CSoC pages keep\n/admin-user/ in their path and no longer switch the persona back. The\nfuture iteration keeps admin-user and basic-user (user, 9 Dec 2026).\n\nCopy-from-user: chat, 9 Dec 2026 (\"change the persona for this to all-users\")",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T09:25:27Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "21d69e930a4de4dd30a66e0857c0a6b957046514",
+            "shortSha": "21d69e9",
+            "subject": "v4 first release: an all-users persona, to tell it apart from the future iteration",
+            "isoDate": "2026-12-09T09:25:27Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/21d69e930a4de4dd30a66e0857c0a6b957046514"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "ALC-R07: the refused banner is for anyone unassigning a case mid-decision",
+        "body": "First release gives everyone the same functionality, so the requirement,\nthe error and empty states doc and the code comments no longer say it is\nthe admin user who unassigns (user, 9 Dec 2026).",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T09:20:25Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "006ec0482dde11af5deb7649cbd599b9a0075ac9",
+            "shortSha": "006ec04",
+            "subject": "ALC-R07: the refused banner is for anyone unassigning a case mid-decision",
+            "isoDate": "2026-12-09T09:20:25Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/006ec0482dde11af5deb7649cbd599b9a0075ac9"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 CSoC pages and allocation includes: every word moves into words files",
+        "body": "The producer certificate's example data moves too; the GOV.UK logo label\nstays in the email preview (user, 8 Dec 2026). The words check skips CSS\nselectors. No page changes: 278 states and 798 side-by-side renders match.",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T09:19:20Z",
+        "fileCount": 20,
+        "commits": [
+          {
+            "sha": "0aa9aac354c1854e7bc81e2e1b3d0605d4fb201f",
+            "shortSha": "0aa9aac",
+            "subject": "v4 CSoC pages and allocation includes: every word moves into words files",
+            "isoDate": "2026-12-09T09:19:20Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0aa9aac354c1854e7bc81e2e1b3d0605d4fb201f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4: the decision refused banner is focused and announced",
+        "body": "role \"alert\" on the refused banner, so GOV.UK Frontend focuses it when the\ndetails page loads and screen readers announce it, as the success banners\nare. No wording change. Shared macro, so registration, packaging data and\napproved people get it too. Re-tested: focused, announced, no axe violations.",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T08:30:23Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "b5a609524d1e0fa98a9ca4116c944184ee3dea47",
+            "shortSha": "b5a6095",
+            "subject": "v4: the decision refused banner is focused and announced",
+            "isoDate": "2026-12-09T08:30:23Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b5a609524d1e0fa98a9ca4116c944184ee3dea47"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4: bring back the decision refused banner, for a case reassigned mid-decision",
+        "body": "Reverts 94998a30. The banner is needed when an admin user unassigns or\nreassigns a case while someone else is working on it: their next step\nis refused, saves nothing, and the details page says why (user,\n9 Dec 2026). Back on CSoC, registration, packaging data and approved\npeople. Code comments, the error and empty states doc, ALC-R07 and the\nrequirements log now name that scenario first.",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T08:28:35Z",
+        "fileCount": 15,
+        "commits": [
+          {
+            "sha": "ad984d7aa06167944d5b03e64ccf9bc396d1193d",
+            "shortSha": "ad984d7",
+            "subject": "v4: bring back the decision refused banner, for a case reassigned mid-decision",
+            "isoDate": "2026-12-09T08:28:35Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ad984d7aa06167944d5b03e64ccf9bc396d1193d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 CSoC lists: each tab and page has its own browser tab title",
+        "body": "The title starts with the open tab and, from page 2, the page number:\n\"Unassigned (page 2 of 13) – Certificates and statements of compliance —\npEPR – GOV.UK\". In the first release the admin user's title drops\n\"Admin user\", as everyone has the same access. Both lists, including the\nflagged Cancelled, Accepted and Assigned tabs. The refused banner item no\nlonger applies: it was removed on 8 Dec. Accessibility report updated.\n\nCopy-from-user: chat 9 Dec 2026, user chose the title pattern \"Unassigned (page 2 of 5) – Certificates and statements of compliance — …\" with the page number, and \"remove admin user from first release as everyone has the same access\"",
+        "date": "2026-12-09",
+        "isoDate": "2026-12-09T08:28:13Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "9158d808f823743990381a4380d92b2acaef351f",
+            "shortSha": "9158d80",
+            "subject": "v4 CSoC lists: each tab and page has its own browser tab title",
+            "isoDate": "2026-12-09T08:28:13Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9158d808f823743990381a4380d92b2acaef351f"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 submission history: every word moves into words files",
+        "body": "The page and its history table macro each get a .content.md; the macro\nloads its own. The folder is off NOT_YET_MOVED. Snapshot (only the known\n500's stack lines moved) and 68 states against a true before: no change in\nwords or markup.",
         "date": "2026-12-08",
-        "isoDate": "2026-12-08T13:14:20Z",
+        "isoDate": "2026-12-08T23:24:15Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "5a1818bb3de0bfbd6c0725ebbb46c49bf7341b60",
+            "shortSha": "5a1818b",
+            "subject": "v4 submission history: every word moves into words files",
+            "isoDate": "2026-12-08T23:24:15Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5a1818bb3de0bfbd6c0725ebbb46c49bf7341b60"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 manage organisation and manage account: every word moves into words files",
+        "body": "Each template gets a .content.md beside it, with its words carried across\ncharacter for character. Both folders are off NOT_YET_MOVED. Snapshot\n(0 of 1,061 pages changed) and 218 action states against a true before:\nno change in words or markup.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T23:14:58Z",
+        "fileCount": 32,
+        "commits": [
+          {
+            "sha": "e8a95d10ab2873567a3958b00a83d0319a77487a",
+            "shortSha": "e8a95d1",
+            "subject": "v4 manage organisation and manage account: every word moves into words files",
+            "isoDate": "2026-12-08T23:14:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e8a95d10ab2873567a3958b00a83d0319a77487a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved persons: every word moves into words files",
+        "body": "Each approved persons template and include gets a .content.md beside it,\nwith its words carried across character for character. The folder is off\nNOT_YET_MOVED. Snapshot (0 of 1,061 pages changed) and 106 action states\nagainst a true before: no change in words or markup.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T22:56:05Z",
+        "fileCount": 12,
+        "commits": [
+          {
+            "sha": "f3d409833bacd6cccfb4db8b5f9da948e24ccb51",
+            "shortSha": "f3d4098",
+            "subject": "v4 approved persons: every word moves into words files",
+            "isoDate": "2026-12-08T22:56:05Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f3d409833bacd6cccfb4db8b5f9da948e24ccb51"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 packaging data: every word moves into words files",
+        "body": "Each packaging data template and include gets a .content.md beside it,\nwith its words carried across character for character. The folder is off\nNOT_YET_MOVED. Snapshot (0 of 1,061 pages changed) and 118 action states\nagainst a true before: no change in words or markup.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T22:44:28Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "b02ded263c075bb92c021fb5bf4d059a230982f2",
+            "shortSha": "b02ded2",
+            "subject": "v4 packaging data: every word moves into words files",
+            "isoDate": "2026-12-08T22:44:28Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b02ded263c075bb92c021fb5bf4d059a230982f2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 registration: every word moves into words files",
+        "body": "Each registration template and include gets a .content.md beside it, with\nits words carried across character for character. The registration folder\nis off NOT_YET_MOVED. Snapshot and 92 action states against a true before:\nno change in words or markup.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T22:27:50Z",
+        "fileCount": 22,
+        "commits": [
+          {
+            "sha": "31cafcd9b73e6793b155d35e04a5277e804d5654",
+            "shortSha": "31cafcd",
+            "subject": "v4 registration: every word moves into words files",
+            "isoDate": "2026-12-08T22:27:50Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/31cafcd9b73e6793b155d35e04a5277e804d5654"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4: remove the decision refused banner from all four detail pages",
+        "body": "A decision someone cannot make (an old page or a typed address) still\nsaves nothing and goes back to the details page. The inset text there\nalready says who can act, so the banner is gone from CSoC, registration,\npackaging data and approved people (user, 8 Dec 2026). Its placeholder\nword, macro and the session flag behind it are removed too.\n\nDocs: the refused row and its screenshots are out of the v4 CSoC error\nand empty states doc; its row is out of the accessibility check.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T21:58:38Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "94998a305c3f0cd1dddea5709ea38d7cb63799b5",
+            "shortSha": "94998a3",
+            "subject": "v4: remove the decision refused banner from all four detail pages",
+            "isoDate": "2026-12-08T21:58:38Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/94998a305c3f0cd1dddea5709ea38d7cb63799b5"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 CSoC: fix two accessibility failures on the list and certificate details",
+        "body": "- Completed tab: each row's checkbox id now ends with its place in the\n  list, so an organisation with two completed rows no longer shares an id\n  (WCAG 4.1.2).\n- Assign to me: the hidden text now comes after the visible words, on the\n  details link and the list buttons (WCAG 2.5.3). Visible words unchanged.\n- Accessibility check and assessment items marked resolved, re-tested.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T21:54:35Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "0de71766686e7078e1316dff4e7fcebcbe72570d",
+            "shortSha": "0de7176",
+            "subject": "v4 CSoC: fix two accessibility failures on the list and certificate details",
+            "isoDate": "2026-12-08T21:54:35Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0de71766686e7078e1316dff4e7fcebcbe72570d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 words: titles for the last five words files, \"Content markdown\" link, \"Content on this page\" view",
+        "body": "- Footer link \"Content markdown\" (user corrected \"Content markfown\").\n- /content view H1 and page title \"Content on this page\" (user, 8 Dec 2026).\n- Titles in /content for status-tags, tabs-list, panel-above-tabs,\n  materials and defra-internal-frontend, written by Claude at the user's\n  request (\"you write i can tweak\"). Shown in /content only, never on a\n  prototype page. Brief item 9 done.\n\nCopy-from-user: chat, 8 Dec 2026 (\"Content markdown\", \"yes - Content on this page\", \"you write i can tweak\")",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T20:25:21Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "10e7a5d5a8bd6efe27c06645397dd4280e5b3992",
+            "shortSha": "10e7a5d",
+            "subject": "v4 words: titles for the last five words files, \"Content markdown\" link, \"Content on this page\" view",
+            "isoDate": "2026-12-08T20:25:21Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/10e7a5d5a8bd6efe27c06645397dd4280e5b3992"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 words editing: titles for the file and other pages, error hidden until a save fails, paths wrap",
+        "body": "- The panel's intro paragraph is removed (user, 8 Dec 2026).\n- \"Words file\" above the file's path and \"Other pages that will change\"\n  above the pages that use the same words, this page left out and the\n  title hidden when there are none (content designer's wording, from the\n  user's request).\n- The error showed as soon as the panel opened: GOV.UK's error message\n  sets display, which beat the hidden attribute. Hidden now until a save\n  fails.\n- File and page paths wrap anywhere, so nothing runs off a narrow panel.\n- Footer link \"Content markfown\" and switch \"Edit content markdown\", as\n  the user wrote them.\n\nCopy-from-user: chat, 8 Dec 2026 (\"Words on this page - Content markfown\", \"Edit words on this page - Edit content markdown\")",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T20:19:59Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "c512973b0d223933342685e4e55215e3a96c2941",
+            "shortSha": "c512973",
+            "subject": "v4 words editing: titles for the file and other pages, error hidden until a save fails, paths wrap",
+            "isoDate": "2026-12-08T20:19:59Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c512973b0d223933342685e4e55215e3a96c2941"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 words editing: the switch and panel get the content designer's wording",
+        "body": "The user asked for the content designer to fill the placeholders (8 Dec\n2026). Switch: \"Edit words on this page\". Panel: \"Edit these words\", a\nparagraph on the file, pages and {gaps}, the save error, \"Save and reload\npage\" and \"Cancel\". Recorded in the brief's Content table.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T19:46:53Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "2dc629da18a1136fdf9c84cfd3779bf249b8530b",
+            "shortSha": "2dc629d",
+            "subject": "v4 words editing: the switch and panel get the content designer's wording",
+            "isoDate": "2026-12-08T19:46:53Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2dc629da18a1136fdf9c84cfd3779bf249b8530b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 bulk assign review: Change links use govuk-link--no-visited-state",
+        "body": "",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T19:39:27Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "08f4049421b7c9bb7e7126648afa368946ab6b64",
+            "shortSha": "08f4049",
+            "subject": "v4 bulk assign review: Change links use govuk-link--no-visited-state",
+            "isoDate": "2026-12-08T19:39:27Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/08f4049421b7c9bb7e7126648afa368946ab6b64"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 bulk assign review: \"Check what you are assigning\", columns \"People\" and \"To assign\"",
+        "body": "One shared template, so the review page on every v4 workflow (certificates,\nregistration, packaging data, approved people) changes.\n\nCopy-from-user: chat, 8 Dec 2026 (\"Check what you are assigning\", \"People\", \"To assign\")",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T19:38:24Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "d9a74301a1149ba8061f7705fe522bbae8f0f34e",
+            "shortSha": "d9a7430",
+            "subject": "v4 bulk assign review: \"Check what you are assigning\", columns \"People\" and \"To assign\"",
+            "isoDate": "2026-12-08T19:38:24Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d9a74301a1149ba8061f7705fe522bbae8f0f34e"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 people search: the inline error shows only after an empty search",
+        "body": ".govuk-error-message sets display: block, which beat the hidden attribute,\nso the message showed on load. Toggle govuk-!-display-none instead.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T19:03:27Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "960375f74f3ffcb27625cb2fd932ab27b3d3502d",
+            "shortSha": "960375f",
+            "subject": "v4 people search: the inline error shows only after an empty search",
+            "isoDate": "2026-12-08T19:03:27Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/960375f74f3ffcb27625cb2fd932ab27b3d3502d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 people search: empty search also shows the error summary",
+        "body": "GOV.UK error summary above the H1, linking to the search box, focused, and\n\"Error: \" on the page title. A page already showing a summary after a failed\nsubmit gets the search's line added to it, so there is only ever one.\nTyping clears it. Wording stays the [Error message] placeholder.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T19:02:33Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "c1b63c0411f41f2138aff37be774dac906863b6b",
+            "shortSha": "c1b63c0",
+            "subject": "v4 people search: empty search also shows the error summary",
+            "isoDate": "2026-12-08T19:02:33Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c1b63c0411f41f2138aff37be774dac906863b6b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 people search: Search with nothing typed shows an inline [Error message]",
+        "body": "GOV.UK inline error on \"Search by person's name\" (Bulk assign and Assign to\nothers, every v4 list): red bar, message between label and box, input\ndescribed by it and focused. Typing clears it. Words are a placeholder until\nthe content designer gives them.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T19:00:14Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "10e1d80edcbd656e89997e6a03df29f1daef41bc",
+            "shortSha": "10e1d80",
+            "subject": "v4 people search: Search with nothing typed shows an inline [Error message]",
+            "isoDate": "2026-12-08T19:00:14Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/10e1d80edcbd656e89997e6a03df29f1daef41bc"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 words editing: posted fields leave the session; state the network limit of saving",
+        "body": "The panel's fields are named words-edit-… and taken out of session data\nagain, because the kit keeps every posted field. finish() adds its data with\na function, so \"$&\" in someone's words is not read as a pattern.\n\nnpm run dev's proxy on port 3000 listens on the whole network and sends no\nforwarded headers, so a hand-written request from another computer with a\nlocalhost Origin can save through it. Recorded as a shortcut in the code\nand the brief; a browser on another computer or site still cannot.\n\nBrief updated: item 9 lists five words files without a title, and the\nverification adds the edit mode on/off comparison of every v4 page, the\ndownloads, the writer over every v4 words value and the session check.",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T18:09:35Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "2d80d554bff53d03f936f3e5d5b1480b32641534",
+            "shortSha": "2d80d55",
+            "subject": "v4 words editing: posted fields leave the session; state the network limit of saving",
+            "isoDate": "2026-12-08T18:09:35Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2d80d554bff53d03f936f3e5d5b1480b32641534"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 bulk assign: over the total says \"You have assigned [number] too many submissions\"",
+        "body": "The number is how many over the pool the counts add up to. One line in the\nshared allocation layer, so every v4 list's assign page changes.\n\nCopy-from-user: chat, 8 Dec 2026 (\"You have assigned [number] too many submissions\")",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T18:09:08Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "e56ae1f6e66d009ed34fe33568d67cc1997cd5fe",
+            "shortSha": "e56ae1f",
+            "subject": "v4 bulk assign: over the total says \"You have assigned [number] too many submissions\"",
+            "isoDate": "2026-12-08T18:09:08Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e56ae1f6e66d009ed34fe33568d67cc1997cd5fe"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 bulk assign: no counts entered says \"Assign one or more submissions\"",
+        "body": "One line in the shared allocation layer, so the assign page on every v4 list\n(certificates, registration, packaging data, approved people) changes.\n\nCopy-from-user: chat, 8 Dec 2026 (\"Assign one or more submissions\")",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T18:08:15Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "bc532f6db3d328c65b16395a5599fdf30c1af9d9",
+            "shortSha": "bc532f6",
+            "subject": "v4 bulk assign: no counts entered says \"Assign one or more submissions\"",
+            "isoDate": "2026-12-08T18:08:15Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bc532f6db3d328c65b16395a5599fdf30c1af9d9"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 lists: the Completed tab's words have one home, read by both the admin user's and the basic user's tabs",
+        "body": "No wording changes. tabs-list.content.md had the same Completed words twice,\nunder adminTabs and ownWorkTabs; they are now one top-level completed group.\n\nBrief: briefs/2026-12-08-one-home-per-word.md",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T18:07:32Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "ab96af78eacc7f9ba26d3f8179557e0d42d4b892",
+            "shortSha": "ab96af7",
+            "subject": "v4 lists: the Completed tab's words have one home, read by both the admin user's and the basic user's tabs",
+            "isoDate": "2026-12-08T18:07:32Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ab96af78eacc7f9ba26d3f8179557e0d42d4b892"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 assign page: page title and hidden table caption match the H1",
+        "body": "\"Bulk assign submissions\" and \"Set submissions per team member\" become\n\"Assign submissions\" (\"Assign applications\" on approved people), on every\nv4 list's assign page.\n\nCopy-from-user: chat, 8 Dec 2026 (chose the H1 words \"Assign submissions\" for the title and caption)",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T18:06:04Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "5310d51e8653f523636150dab6b1472db56514d5",
+            "shortSha": "5310d51",
+            "subject": "v4 assign page: page title and hidden table caption match the H1",
+            "isoDate": "2026-12-08T18:06:04Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5310d51e8653f523636150dab6b1472db56514d5"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "One home for each word: the cancelled submission is a state of certificate details, and shared CSoC words live in one file",
+        "body": "The v4 cancelled submission page is now certificate details in a cancelled\nstate: /cancelled-submission renders certificate-details.njk with\ncancelledSnapshot, and its words come from certificate-details.content.md.\nIts own template, words file and status macro are deleted. The address and\nevery page stay the same.\n\nWords that the same element repeats across the CSoC pages (Error:, There is\na problem, Back, Continue, No data, Not applicable, {date} at {time},\n(opens in new tab), Back to home, the deadline notice, and certificate or\nstatement) now live once in includes/common.content.md. Words that already\nhad a shared home are read from it: the email's From, To, Subject,\ndepartment and What you need to do from the email macro's file, Enter a\nnote from activity, All submissions and Assign from the allocation panel,\nContents from the shared tabs, and the list table's column words from\nlist-table-cells. Each page's words file says which shared files it uses.\n\nNo wording changes. Before and after HTML matches, ignoring whitespace, on\n2,017 GET pages and 56 decision-flow pages. The duplicate scan drops from\n81 to 46. Still to do: one Completed tab group for both personas, waiting\non another session's edit to the same line of allocation-workflows.js.\n\nBrief: briefs/2026-12-08-one-home-per-word.md",
+        "date": "2026-12-08",
+        "isoDate": "2026-12-08T18:01:24Z",
         "fileCount": 40,
         "commits": [
           {
-            "sha": "c4e766596cfcc2f5146585272660cdec4cae5fc1",
-            "shortSha": "c4e7665",
-            "subject": "Make the CSoC details page sections macros, with one words file per page",
-            "isoDate": "2026-12-08T13:14:20Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c4e766596cfcc2f5146585272660cdec4cae5fc1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(v4): put certificates of compliance includes in the CSoC folder, named for the page they serve",
-        "body": "The 14 includes and 2 macros only certificates of compliance use move from\nv4/includes, v4/includes/allocation and v4/macros into\nv4/certificates-of-compliance/includes and /macros, each named after the\npage and part it shows (details-recycling-obligations, list-tabs …). Their\nwords files move with them, unchanged. Shared includes keep their place and\nnames.\n\n/content labels each table with a section line from its words file and\nlists the tables in page order. CSoC pages get a \"Words on this page\"\nfooter link. A new test fails if any v4 template or words path is missing.\n\nNo page changed apart from the link: snapshot 0 of 1,013; 89 states\ncompared before and after.\n\nBrief: briefs/2026-12-07-v4-includes-by-area.md",
-        "date": "2026-12-07",
-        "isoDate": "2026-12-07T22:28:32Z",
-        "fileCount": 72,
-        "commits": [
-          {
-            "sha": "ac61cd903019c125067fc014a5908531673eb9d3",
-            "shortSha": "ac61cd9",
-            "subject": "refactor(v4): put certificates of compliance includes in the CSoC folder, named for the page they serve",
-            "isoDate": "2026-12-07T22:28:32Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ac61cd903019c125067fc014a5908531673eb9d3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Split v4 approved people into three pages for the first CDP release",
-        "body": "Page 1 (/v4/approved-persons/index) lists new approved person\napplications only, with no search, Role or Application type, and its\norganisation page has no Remove or Nominate.\n\nPages 2 and 3 copy the current service's \"Manage applications for\napproved and delegated people\" and \"Manage organisations and their\napproved person\" verbatim, under /v4/current-service/, with the live\nheader, footer, Frontend 4 styles and GDS Transport scoped to those\npages. All three pages read the same shared state in cdp-migration.js.\n\nBrief: briefs/2026-12-07-approved-people-three-pages.md",
-        "date": "2026-12-07",
-        "isoDate": "2026-12-07T22:09:08Z",
-        "fileCount": 30,
-        "commits": [
-          {
-            "sha": "176d484b13f4c6ac8ed72d32e0267a6c79cdbea2",
-            "shortSha": "176d484",
-            "subject": "Split v4 approved people into three pages for the first CDP release",
-            "isoDate": "2026-12-07T22:09:08Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/176d484b13f4c6ac8ed72d32e0267a6c79cdbea2"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4): show the true reach of shared words files on /content",
-        "body": "The /content view now follows includes named in a variable, version-built\nincludes, macros' own template and words read from another template, so a\nshared words file is never shown as \"only this page\". The activity timeline\nlabels move to the detail-body words file, which both details pages share.\n\nChecked against the commit before the words files, served side by side:\n53 action states (assign and unassign errors and banners, accept and\ncancel journeys, the Cancelled tab, the other three lists) show the same\nwords and markup.\n\nBrief: briefs/2026-11-17-content-doc-into-prototype.md",
-        "date": "2026-12-07",
-        "isoDate": "2026-12-07T20:53:59Z",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "d79126a23fe04cd385353e0ddf73b94417f968d1",
-            "shortSha": "d79126a",
-            "subject": "fix(v4): show the true reach of shared words files on /content",
-            "isoDate": "2026-12-07T20:53:59Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d79126a23fe04cd385353e0ddf73b94417f968d1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4): move CSoC wording into words files beside each template",
-        "body": "Every word on the v4 CSoC pages, and on the shared detail and allocation\nincludes they use, now lives in a .content.md file beside its template, so\na content designer can change wording without touching data or logic.\n/content/<page path> shows a page's words, split into words used only on\nthat page and shared words, with every page a shared change reaches.\n\nWhat the pages show is unchanged: snapshot compare finds 20 of 1,008 pages\nchanged, all in whitespace only; a full-page check of 36 pages, including\nthe POST error states, finds none.\n\nBrief: briefs/2026-11-17-content-doc-into-prototype.md",
-        "date": "2026-12-07",
-        "isoDate": "2026-12-07T20:47:11Z",
-        "fileCount": 74,
-        "commits": [
-          {
-            "sha": "d0a585440c19e12ebce6ddbc9f7bc85526572f24",
-            "shortSha": "d0a5854",
-            "subject": "feat(v4): move CSoC wording into words files beside each template",
-            "isoDate": "2026-12-07T20:47:11Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d0a585440c19e12ebce6ddbc9f7bc85526572f24"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Admin CSoC search shows Actioned by for completed submissions",
-        "body": "Search results get an Actioned by column beside Assigned to. Accepted and\ncancelled submissions show who actioned them under Actioned by; open\nsubmissions keep their name under Assigned to. The empty cell reads\nNot applicable in both columns.\n\nCopy-from-user: chat, 7 Dec 2026 (\"Actioned by\" column; \"Not applicable in both\")",
-        "date": "2026-12-07",
-        "isoDate": "2026-12-07T13:31:21Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "78904f806e00f49ee06042bb8a5f1f456e1b55be",
-            "shortSha": "78904f8",
-            "subject": "Admin CSoC search shows Actioned by for completed submissions",
-            "isoDate": "2026-12-07T13:31:21Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/78904f806e00f49ee06042bb8a5f1f456e1b55be"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(deps): import defra-internal-frontend through the kit's Nunjucks path",
-        "body": "Prototype kit 14.0.5 only loads templates from inside its view folders,\nso imports by a node_modules/ path failed with \"template not found\".\nThe package registers dist/ as a Nunjucks path, so import from wrc/...\ninstead. Moves package.json to ^14.0.5 to match package-lock.json.",
-        "date": "2026-12-04",
-        "isoDate": "2026-12-04T14:30:26Z",
-        "fileCount": 21,
-        "commits": [
-          {
-            "sha": "cbe7ac3e79bfe773bbd809c462b4496297501259",
-            "shortSha": "cbe7ac3",
-            "subject": "fix(deps): import defra-internal-frontend through the kit's Nunjucks path",
-            "isoDate": "2026-12-04T14:30:26Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/cbe7ac3e79bfe773bbd809c462b4496297501259"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): \"Role\" in place of \"Applications\" in the applications list",
-        "body": "The column header on every tab of the approved people list is now Role.\nIts cells stay Approved person or Delegated person.\n\nCopy-from-user: chat, 4 Dec 2026 (\"lets change to Role then use Approved person and Delegated person\")",
-        "date": "2026-12-04",
-        "isoDate": "2026-12-04T09:41:23Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "8a974891e7846e99fa0d0f7566b9d38b35b32009",
-            "shortSha": "8a97489",
-            "subject": "feat(v4 approved people): \"Role\" in place of \"Applications\" in the applications list",
-            "isoDate": "2026-12-04T09:41:23Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8a974891e7846e99fa0d0f7566b9d38b35b32009"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): Organisation type column in the applications list",
-        "body": "Beside Organisation ID on every tab, sortable: the organisation's type\n(Companies House Company, Sole Trader, Partnership, Overseas Company,\nMutual Society, Joint Venture), so a regulator can tell an application\nnot on Companies House from a Companies House one. User flows\nre-captured.\n\nCopy-from-user: chat, 4 Dec 2026 (\"another column here called organisation type\")",
-        "date": "2026-12-04",
-        "isoDate": "2026-12-04T09:18:12Z",
-        "fileCount": 54,
-        "commits": [
-          {
-            "sha": "b565864cc0027910203566575374a1d55ba45458",
-            "shortSha": "b565864",
-            "subject": "feat(v4 approved people): Organisation type column in the applications list",
-            "isoDate": "2026-12-04T09:18:12Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b565864cc0027910203566575374a1d55ba45458"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): pending applications in the last 28 days; back on Unassigned after assigning",
-        "body": "- Every pending application is dated in the last 28 days, relative to\n  today: regulators decide within 28 days. getApplicants's recentPending\n  option, used by v4 only. Each person keeps the same offset, and the date\n  in the data stays as originalApplicationDate. Decided applications keep\n  their dates.\n- After confirming an assignment to the team, the admin user lands back on\n  the Unassigned tab (allocation layer afterAssignTab, approved people only).\n- User flows re-captured with the new dates and landing tab.",
-        "date": "2026-12-04",
-        "isoDate": "2026-12-04T09:11:20Z",
-        "fileCount": 66,
-        "commits": [
-          {
-            "sha": "b8dd2a4ffcc25c67ace30878a5bf1e1daaf3f39b",
-            "shortSha": "b8dd2a4",
-            "subject": "feat(v4 approved people): pending applications in the last 28 days; back on Unassigned after assigning",
-            "isoDate": "2026-12-04T09:11:20Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b8dd2a4ffcc25c67ace30878a5bf1e1daaf3f39b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4 approved people): \"Auto accepted\" in place of \"Auto approved\"",
-        "body": "The person card's status tag and the list's status column say Auto\naccepted. Tests, two code comments, VERSION.md and the process map\nfollow. Lower-case descriptions of the process (\"auto approved\",\n\"auto-approved\") and code names are unchanged.\n\nCopy-from-user: chat, 4 Dec 2026 (\"lets change the term to Auto accepted on the label as well\")",
-        "date": "2026-12-04",
-        "isoDate": "2026-12-04T08:11:40Z",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "3f3adc8b774033a79f53bbb3a984bfe395f6c0ac",
-            "shortSha": "3f3adc8",
-            "subject": "fix(v4 approved people): \"Auto accepted\" in place of \"Auto approved\"",
-            "isoDate": "2026-12-04T08:11:40Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3f3adc8b774033a79f53bbb3a984bfe395f6c0ac"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): \"Verified on Companies House\" with a tick under Auto approved",
-        "body": "An auto-approved person's card shows \"Verified on Companies House\" on a\nnew line under the Auto approved tag, ending in MoJ Frontend's progress\ntick, white on a GOV.UK green circle. The tick is decorative\n(aria-hidden): the sentence says it.\n\nCopy-from-user: chat, 4 Dec 2026 (\"a sentence that says verified on Companies House as a new line underneath the Auto approved tag\")",
-        "date": "2026-12-04",
-        "isoDate": "2026-12-04T08:09:10Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "bf31759a627da67815701b9772ecd2c6fe6fdcb8",
-            "shortSha": "bf31759",
-            "subject": "feat(v4 approved people): \"Verified on Companies House\" with a tick under Auto approved",
-            "isoDate": "2026-12-04T08:09:10Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bf31759a627da67815701b9772ecd2c6fe6fdcb8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "docs(v4 approved people): process map and VERSION.md follow the central data; brief closed",
-        "body": "- Process map: no list tags, the company types the data now holds, LLPs\n  and FC or BR overseas companies as Companies House companies, delegated\n  consultants, and new applications only from enrolment-only organisations.\n- VERSION.md: enrolment-only organisations, decisions and removals in the\n  data, and the check result as the only v4-only data.\n- Brief: organisation type values in the Content table, the snapshot\n  compare in Verification, status done.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T18:14:13Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "22c02fac73356a73a6ec47be2e021b9c7a7c4aa1",
-            "shortSha": "22c02fa",
-            "subject": "docs(v4 approved people): process map and VERSION.md follow the central data; brief closed",
-            "isoDate": "2026-12-03T18:14:13Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/22c02fac73356a73a6ec47be2e021b9c7a7c4aa1"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(approved people data): rejected and removed examples in Completed",
-        "body": "In the central data, each with a decider, a date and one of the EA\ntracker's 8 fixed reasons:\n- 2 rejected new applications from made-up enrolment-only organisations\n  (900187 overseas company, 900188 partnership)\n- 2 rejected changes of approved person (000103, 000133)\n- reasons for the 2 delegated people already rejected\n- 2 auto-approved people removed later (900101, 900102): Removed\n\nv4 reads person.decision and person.removal as it reads a session\ndecision: the card, the list and the history, and the organisation's\ndelegated people become basic users.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T18:10:38Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "4f26272e7c195bcd424420791320ee585139ee40",
-            "shortSha": "4f26272",
-            "subject": "feat(approved people data): rejected and removed examples in Completed",
-            "isoDate": "2026-12-03T18:10:38Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4f26272e7c195bcd424420791320ee585139ee40"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(approved people data): delegated people have senior roles, half are consultants",
-        "body": "- Every delegated person in submissions.json has a senior job title that\n  is not Director or Company Secretary. Half (179 of 358, by person id) are\n  consultants: Employee of organisation No, with a consultant title.\n  Shared data, so v3 shows the new roles too.\n- The v4 person card shows Employee of organisation for a delegated\n  person, as the live service's enrolment request card does.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T18:06:56Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "f6d54fdbbf016d7b4490ede27d07d71942aaa543",
-            "shortSha": "f6d54fd",
-            "subject": "feat(approved people data): delegated people have senior roles, half are consultants",
-            "isoDate": "2026-12-03T18:06:56Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f6d54fdbbf016d7b4490ede27d07d71942aaa543"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4 approved people): new applications from enrolment-only organisations, no false company types",
-        "body": "- Reverted the Partnership, Overseas Company, Mutual Society and Joint\n  Venture types laid over real Companies House companies (323334, 141516,\n  000100, 575859): organisations.json takes them from the public register.\n- Pending new applications belong to 6 made-up organisations that have\n  enrolled but not submitted (900181 to 900186, declared in\n  organisations.json). Their people are in app/data/enrolments.json, read by\n  v4 through getApplicants's withEnrolments option; v3 does not read them.\n- 000099 and 000114 had an earlier approved person and submissions, so\n  their applications are changes again.\n- Tests check each new row against the central data: first approved person,\n  no earlier submission, and a check that agrees with the type and number.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md\nCopy-from-user: chat, 3 Dec 2026 (\"include a few more variations\" of pEPR company types; chose enrolment-only organisations giving \"an honest partnership and joint venture\")",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T18:05:04Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "4a27770cda68a3d9240f35271d489d9cb36d7fd0",
-            "shortSha": "4a27770",
-            "subject": "fix(v4 approved people): new applications from enrolment-only organisations, no false company types",
-            "isoDate": "2026-12-03T18:05:04Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4a27770cda68a3d9240f35271d489d9cb36d7fd0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4 approved people): person card drops the check row and says Auto approved",
-        "body": "The Companies House check row on the person card is about the\norganisation, whose type is already in the summary, so it is removed. An\nauto-approved person's Status tag says Auto approved, as the list does.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md\nCopy-from-user: chat, 3 Dec 2026 (\"remove this as the org type is at the top\"; \"Auto approved\")",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:54:38Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "f616edf4116bff14671041de993443c3c521d9d7",
-            "shortSha": "f616edf",
-            "subject": "fix(v4 approved people): person card drops the check row and says Auto approved",
-            "isoDate": "2026-12-03T17:54:38Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f616edf4116bff14671041de993443c3c521d9d7"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): 30 unassigned, new applications kept and unassigned, 100 more auto-approved",
-        "body": "- Unassigned holds 30: every pending new application (5 not on Companies\n  House, 1 entered by hand) plus 24 changes. The team keeps 25, so the\n  pending cap is 55, and new applications are always kept.\n- Kite Environmental Solutions (575859) is a joint venture, a fifth type not\n  on Companies House (EA enrolment tracker's Queries and Decisions Log).\n- 100 more auto-approved examples: the newest accepted approved persons at\n  an English Companies House company are marked verified.\n- Allocation layer: seedUnassignedRow leaves chosen rows unassigned, and the\n  seed's batches count from the first assigned row, so the basic user keeps\n  a batch. Only approved people uses either.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:48:49Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "fc0d4c1617b1204b0ffae3300672d840f4050d23",
-            "shortSha": "fc0d4c1",
-            "subject": "feat(v4 approved people): 30 unassigned, new applications kept and unassigned, 100 more auto-approved",
-            "isoDate": "2026-12-03T17:48:49Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/fc0d4c1617b1204b0ffae3300672d840f4050d23"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): more company types, Companies House number only for Companies House companies",
-        "body": "- Three more \"Other company type\" new applications, v4 only: a\n  partnership (323334, role Partner), an overseas company (141516) and a\n  mutual society (000100), beside the sole trader (000099). Types from the\n  EA enrolment tracker's Queries and Decisions Log; submissions.json and v3\n  are unchanged.\n- The organisation summary hides the Companies House number row unless the\n  organisation is a Companies House company.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:45:07Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "d5af53a592b6c4be48f6ad57071b78f1ea4b5617",
-            "shortSha": "d5af53a",
-            "subject": "feat(v4 approved people): more company types, Companies House number only for Companies House companies",
-            "isoDate": "2026-12-03T17:45:07Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d5af53a592b6c4be48f6ad57071b78f1ea4b5617"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4 approved people): drop the repeated check row from the application history",
-        "body": "The history showed a Companies House check row on the same date as the\nsubmission row, which the user saw as a repeat. The check stays on the\nperson card.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:42:28Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "558a335b0e10971a34ca35970cb0c195a16364b2",
-            "shortSha": "558a335",
-            "subject": "fix(v4 approved people): drop the repeated check row from the application history",
-            "isoDate": "2026-12-03T17:42:28Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/558a335b0e10971a34ca35970cb0c195a16364b2"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4 approved people): Organisation type in the summary, not on the person card",
-        "body": "The organisation summary's Organisation type now shows the record's\norganisationType (Companies House Company, Sole Trader) in place of Direct\nproducer, as the live enrolment request page does. The person card's check\nrow goes back to [Label] with the tag, the kind of organisation for one not\non Companies House, and the date (reverting 96cc122f's card row). The\napp-8247 data fix from that commit stays.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md\nCopy-from-user: chat, 3 Dec 2026 (\"still days direct producer when should be companies house company\")",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:40:19Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "2e59483c120f695279d236dfa188c6af9bd9ed7a",
-            "shortSha": "2e59483",
-            "subject": "fix(v4 approved people): Organisation type in the summary, not on the person card",
-            "isoDate": "2026-12-03T17:40:19Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2e59483c120f695279d236dfa188c6af9bd9ed7a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): Organisation type on the approved person card",
-        "body": "The card's [Label] check row is now \"Organisation type\", showing the\nrecord's organisationType (Companies House Company or Sole Trader) as the\nlive enrolment request page does (epr-regulator-service\nViews/Applications/EnrolmentRequests.cshtml:66-67). The Verified or\nUnverified tag and the check date follow; an organisation not on Companies\nHouse shows its type only. app-8247 (000133) was \"not on Companies House\"\non a Companies House Company record, so it is now a change of approved\nperson.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md\nCopy-from-user: chat, 3 Dec 2026 (\"Organisation type    Companies House Company\")",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:36:57Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "96cc122f0389c3a4e923701716be39ceeeed60b4",
-            "shortSha": "96cc122",
-            "subject": "feat(v4 approved people): Organisation type on the approved person card",
-            "isoDate": "2026-12-03T17:36:57Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/96cc122f0389c3a4e923701716be39ceeeed60b4"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "fix(v4 approved people): list links open the organisation tab that holds the application",
-        "body": "The organisation link on each row now ends in #approved-person or\n#delegated-persons, so it lands on the application's tab rather than the\nfirst tab.",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:32:21Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "4d2fcfdca95968e15f4ff1359d67eec152e48d35",
-            "shortSha": "4d2fcfd",
-            "subject": "fix(v4 approved people): list links open the organisation tab that holds the application",
-            "isoDate": "2026-12-03T17:32:21Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4d2fcfdca95968e15f4ff1359d67eec152e48d35"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "feat(v4 approved people): Actioned by says Not applicable on auto-approved rows",
-        "body": "An auto-approved row had [Body] in Actioned by. It now shows the existing\n\"Not applicable\" in the grey hint style, as the search results do. The shared\nlist cell reads a row flag (actionedByNotApplicable), so other lists are\nunchanged.\n\nBrief: briefs/2026-12-03-approved-people-companies-house-verification.md",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:29:52Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "690fb0065f2db4912990dd4129974804afe8e3f5",
-            "shortSha": "690fb00",
-            "subject": "feat(v4 approved people): Actioned by says Not applicable on auto-approved rows",
-            "isoDate": "2026-12-03T17:29:52Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/690fb0065f2db4912990dd4129974804afe8e3f5"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style(v4 approved people): Change an approved person panel, heading m and even spacing",
-        "body": "The H2 is govuk-heading-m. The search panel had about 80px under the button\n(the search macro's wrapper margin, .moj-search's margin, the page wrapper's\nmargin and the panel's padding stacked). A --search modifier on this panel\nonly gives 20px all round. The other grey panels are unchanged.",
-        "date": "2026-12-03",
-        "isoDate": "2026-12-03T17:26:48Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "e67e5a80d101b318d6459c4bc91efaf0275b67b7",
-            "shortSha": "e67e5a8",
-            "subject": "style(v4 approved people): Change an approved person panel, heading m and even spacing",
-            "isoDate": "2026-12-03T17:26:48Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e67e5a80d101b318d6459c4bc91efaf0275b67b7"
+            "sha": "1ba69f1dd963f05751244c1a818e032ab8373874",
+            "shortSha": "1ba69f1",
+            "subject": "One home for each word: the cancelled submission is a state of certificate details, and shared CSoC words live in one file",
+            "isoDate": "2026-12-08T18:01:24Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1ba69f1dd963f05751244c1a818e032ab8373874"
           }
         ]
       }
