@@ -73,10 +73,6 @@ summary:
     registeredNation: Registered nation
     # Only in the new applications view (?view=new), from the application
     submittedOn: Submitted on
-    # Admin user only, while the application waits for a decision
-    assignedTo: Assigned to
-  # The Assigned to row, when nobody holds the application
-  unassigned: Unassigned
   # The Submitted on row
   dateAt: "{date} at {time}"
   # Under the Companies House number

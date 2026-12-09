@@ -1,0 +1,64 @@
+{# ============================================================
+   Assigned to, on a v4 details page
+
+   Who holds an open case, with Assign to me while nobody does and Unassign
+   while someone does, then a banner once after either link. CSoC
+   certificate details, registration details, packaging data submission
+   details and the approved people organisation page (?view=new) all use
+   it (brief 2026-12-09-assign-to-me-on-details-pages). The page decides
+   whether the row shows: admin user, open case, own nation.
+
+   Import with context:
+     {% import "v4/includes/allocation/assigned-to.njk" as assignedTo with context %}
+
+   row(rows, params) pushes the row into the page's own summary list rows.
+     holderName     who holds it, or empty when nobody does
+     hiddenText     what screen readers hear after the link: the
+                    organisation's name, and on CSoC "certificate" or
+                    "statement"
+     assignToMeUrl  optional: the Assign to me link
+     unassignUrl    optional: the Unassign link
+     at             optional: the row's position; the end when not given
+
+   banner(params) shows the banner once.
+     assignSuccess, unassignSuccess  from the route
+     variant        'submission' or 'application': which banner words
+   ============================================================ #}
+
+{% macro row(rows, params) %}
+  {% set _words = pageContent("v4/includes/allocation/assigned-to") %}
+  {% set _valueHtml %}{% if params.holderName %}{{ params.holderName }}{% else %}<span class="govuk-hint">{{ _words.unassigned }}</span>{% endif %}{% endset %}
+  {% set _action = [] %}
+  {% if params.holderName and params.unassignUrl %}
+    {% set _action = [{ href: params.unassignUrl, text: _words.unassign, visuallyHiddenText: params.hiddenText }] %}
+  {% elif not params.holderName and params.assignToMeUrl %}
+    {% set _hidden = '<span class="govuk-visually-hidden"> ' + (params.hiddenText | escape) + '</span>' %}
+    {% set _action = [{ href: params.assignToMeUrl, html: _words.assignToMe | fill({ hidden: _hidden }) | safe }] %}
+  {% endif %}
+  {% set _row = {
+    key: { text: _words.assignedTo },
+    value: { html: _valueHtml },
+    actions: { items: _action }
+  } %}
+  {% if params.at is defined %}
+    {% set _ = rows.splice(params.at, 0, _row) %}
+  {% else %}
+    {% set _ = rows.push(_row) %}
+  {% endif %}
+{% endmacro %}
+
+{% macro banner(params) %}
+  {% set _words = pageContent("v4/includes/allocation/assigned-to") %}
+  {% if params.assignSuccess or params.unassignSuccess %}
+    {% set _nounWords = _words.banners[params.variant] %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% set _bannerText = _nounWords.assigned if params.assignSuccess else _nounWords.unassigned %}
+        {{ govukNotificationBanner({
+          html: '<p class="govuk-notification-banner__heading">' + (_bannerText | escape) + '</p>',
+          type: "success"
+        }) }}
+      </div>
+    </div>
+  {% endif %}
+{% endmacro %}

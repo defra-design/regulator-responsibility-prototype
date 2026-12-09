@@ -96,3 +96,46 @@ test('assigning active work still moves the producer\'s active work, not its dec
   expect(bag()['A-R1']).toBe('me')
   expect(bag().A).toBe('')
 })
+
+// Brief 2026-12-09-assign-to-me-on-details-pages: the details page's Assign
+// to me and Unassign links. Only the admin user, only an open case; a
+// refused click changes nothing and shows no banner (S1, S2, S10, S11, S18).
+test('details-page Assign to me and Unassign change only an open case, for the admin user', () => {
+  const { rows, alloc, req, bag } = setup()
+  const routes = {}
+  const router = { get: (path, fn) => { routes[path] = fn } }
+  alloc.registerDetailRoutes(router, '/test', r => {
+    const row = rows.find(x => x.ref === r.query.ref)
+    return row ? { id: row.ref, row, back: '/back' } : null
+  }, '/list')
+  const hit = (path, ref, persona) => {
+    req.query = { ref }
+    req.session.data['a21-persona'] = persona || 'admin-user'
+    let to
+    routes['/test' + path](req, { redirect: u => { to = u } })
+    return to
+  }
+  req.session.data['a21-test-allocations'] = { A: '', 'A-R1': '', B: '' }
+
+  expect(hit('/assign-case-to-me', 'X')).toBe('/list')
+  expect(hit('/assign-case-to-me', 'A', 'basic-user')).toBe('/back')
+  expect(bag().A).toBe('')
+  expect(hit('/assign-case-to-me', 'B')).toBe('/back')
+  expect(bag().B).toBe('')
+
+  hit('/assign-case-to-me', 'A')
+  expect(bag().A).toBe('me')
+  expect(alloc.detailLocals(req, 'A').assignSuccess).toBe(true)
+  expect(alloc.detailLocals(req, 'A').assignSuccess).toBe(false)
+
+  bag().A = 'someone'
+  hit('/assign-case-to-me', 'A')
+  expect(bag().A).toBe('someone')
+  expect(alloc.detailLocals(req, 'A').assignSuccess).toBe(false)
+
+  hit('/unassign-case', 'A')
+  expect(bag().A).toBe('')
+  expect(alloc.detailLocals(req, 'A').unassignSuccess).toBe(true)
+  hit('/unassign-case', 'A')
+  expect(alloc.detailLocals(req, 'A').unassignSuccess).toBe(false)
+})

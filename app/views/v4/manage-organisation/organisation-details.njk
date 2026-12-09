@@ -91,6 +91,9 @@
         </div>
       </div>
     {% endif %}
+    {# Once, after Assign to me or Unassign in the Assigned to row. #}
+    {% import "v4/includes/allocation/assigned-to.njk" as assignedTo with context %}
+    {{ assignedTo.banner({ assignSuccess: assignSuccess, unassignSuccess: unassignSuccess, variant: "application" }) }}
     {% if removed and not newOnly %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -210,20 +213,14 @@
         value: { text: words.summary.dateAt | fill({ date: newApp.submittedDate | displayDate, time: newApp.submittedTime }) if newApp.submittedTime else (newApp.submittedDate | displayDate) }
       }) %}
       {% if a21 and a21.isAdmin and newApp.status == "Pending" %}
-        {% set assignedToHtml %}{% if newApp.holder.allocatedToName %}{{ newApp.holder.allocatedToName }}{% else %}<span class="govuk-hint">{{ words.summary.unassigned }}</span>{% endif %}{% endset %}
-        {# Assign to me while nobody holds it: the list's own button words,
-           with the organisation read out to screen readers. #}
-        {% set _assignAction = [] %}
-        {% if not newApp.holder.allocatedToName %}
-          {% set _cellWords = pageContent("v4/includes/allocation/table-cells") %}
-          {% set _hidden = '<span class="govuk-visually-hidden"> ' + (organisation.orgName | escape) + '</span>' %}
-          {% set _assignAction = [{ href: detailsBase + "/assign-application-to-me?id=" + newApp.id, html: _cellWords.buttons.assignToMe | fill({ hidden: _hidden }) | safe }] %}
-        {% endif %}
-        {% set _ = applicationRows.push({
-          key: { text: words.summary.rows.assignedTo },
-          value: { html: assignedToHtml },
-          actions: { items: _assignAction }
-        }) %}
+        {# Screen readers also hear the organisation's name after the link. #}
+        {% import "v4/includes/allocation/assigned-to.njk" as assignedTo with context %}
+        {{ assignedTo.row(applicationRows, {
+          holderName: newApp.holder.allocatedToName,
+          hiddenText: organisation.orgName,
+          assignToMeUrl: detailsBase + "/assign-case-to-me?id=" + newApp.id,
+          unassignUrl: detailsBase + "/unassign-case?id=" + newApp.id
+        }) }}
       {% endif %}
     {% endif %}
 

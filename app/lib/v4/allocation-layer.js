@@ -252,7 +252,11 @@ function createAllocation (config) {
     LAST_HOLDERS: prefix + 'last-holders',
     // A decision refused because the case is not the user's: the details page
     // says so once (S1, S2).
-    REFUSED: prefix + 'decision-refused'
+    REFUSED: prefix + 'decision-refused',
+    // Assign to me or Unassign from a details page's Assigned to row: the
+    // page shows a banner once (brief 2026-12-09-assign-to-me-on-details-pages).
+    DETAIL_ASSIGNED: prefix + 'detail-assigned',
+    DETAIL_UNASSIGNED: prefix + 'detail-unassigned'
   }
 
   var subNavParam = config.subNavParam || null
@@ -632,7 +636,13 @@ function createAllocation (config) {
     var refused = req.session.data[keys.REFUSED] === String(id)
     if (refused) delete req.session.data[keys.REFUSED]
     var isMine = !!assignee && assignee === user.id
+    var assignSuccess = req.session.data[keys.DETAIL_ASSIGNED] === String(id)
+    var unassignSuccess = req.session.data[keys.DETAIL_UNASSIGNED] === String(id)
+    if (assignSuccess) delete req.session.data[keys.DETAIL_ASSIGNED]
+    if (unassignSuccess) delete req.session.data[keys.DETAIL_UNASSIGNED]
     return {
+      assignSuccess: assignSuccess,
+      unassignSuccess: unassignSuccess,
       allocatedToName: assignee ? nameOf(assignee) : null,
       isMine: isMine,
       // Anyone can open a case, but only the person it is assigned to can
@@ -1022,6 +1032,25 @@ function createAllocation (config) {
     return true
   }
 
+  // The Assign to me and Unassign links in a details page's Assigned to row,
+  // as CSoC's (brief 2026-12-09-assign-to-me-on-details-pages). Links, so a
+  // GET: fine in a prototype. find(req) gives { id, row, back } for the case
+  // in the query, or null when there is none or it is another nation's. Only
+  // the admin user, only an open case; a stale or refused click changes
+  // nothing and shows no banner.
+  function registerDetailRoutes (router, base, find, notFoundUrl) {
+    function route (path, change, key) {
+      router.get(base + path, function (req, res) {
+        var c = find(req)
+        if (!c) return res.redirect(notFoundUrl)
+        if (isAdmin(req) && isActive(c.row) && change(req, c.id)) req.session.data[key] = String(c.id)
+        res.redirect(c.back)
+      })
+    }
+    route('/assign-case-to-me', function (req, id) { return assignOne(req, id, (req.session.data.currentUser || {}).id) }, keys.DETAIL_ASSIGNED)
+    route('/unassign-case', unassignOne, keys.DETAIL_UNASSIGNED)
+  }
+
   // Who a case can go to from outside the list, as the list's assign screen
   // offers: the lane's team, then the signed-in admin user. Each carries how
   // many active cases they hold, for the picker's hint.
@@ -1072,6 +1101,7 @@ function createAllocation (config) {
     assignFamilies: assignFamilies,
     assignOne: assignOne,
     unassignOne: unassignOne,
+    registerDetailRoutes: registerDetailRoutes,
     assignees: assignees,
     isActive: isActive,
     tabFor: tabFor,

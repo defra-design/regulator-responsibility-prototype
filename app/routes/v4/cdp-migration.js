@@ -2441,6 +2441,15 @@ function registerCdpMigrationRoutes (router) {
     return '?ref=' + encodeURIComponent(ref) + (req.query.size ? '&size=' + encodeURIComponent(req.query.size) : '')
   }
 
+  // Assign to me and Unassign in the details page's Assigned to row (brief
+  // 2026-12-09-assign-to-me-on-details-pages). Another nation's case is refused.
+  regAllocation.registerDetailRoutes(router, BASE + '/registration', function (req) {
+    var match = findRegistrationByRef(req.query.ref, req.query.size)
+    if (!match || !inRegulatorPool(match.record.orgId)) return null
+    var ref = match.record.refNumber
+    return { id: ref, row: withStatusOverrides([match.record], req)[0], back: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, ref) }
+  }, REG_LIST_URL)
+
   router.get(BASE + '/registration/registration-details', function (req, res) {
     var c = registrationCase(req)
     if (!c) return res.redirect(REG_LIST_URL)
@@ -2461,6 +2470,10 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/registration/registration-details', {
       submission: submission,
       allocation: regAllocation.detailLocals(req, ref),
+      // The Assigned to row: admin user, open case, own nation.
+      showAssignedTo: allocationLayer.isAdmin(req) && decidable(req, match) && inRegulatorPool(submission.orgId),
+      assignToMeUrl: REG_DETAILS_BASE + '/assign-case-to-me' + regCaseQuery(req, ref),
+      unassignUrl: REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref),
       detailsBase: REG_DETAILS_BASE,
       listUrl: regListUrlFor(req, submission, match.typeLabel),
       decidable: decidable(req, match),
@@ -2877,17 +2890,13 @@ function registerCdpMigrationRoutes (router) {
     res.redirect(orgUrlFor(request.submissionId) + (request.requestType === 'New' ? '&view=new' : ''))
   })
 
-  // The Assign to me link in the organisation page's Assigned to row, as
-  // certificate details has (user, 9 Dec 2026). A link, so a GET: fine in a
-  // prototype. Admin user and open applications only; a stale link changes nothing.
-  router.get(BASE + '/approved-persons/assign-application-to-me', function (req, res) {
+  // Assign to me and Unassign in the organisation page's Assigned to row, as
+  // certificate details has (brief 2026-12-09-assign-to-me-on-details-pages).
+  apAllocation.registerDetailRoutes(router, BASE + '/approved-persons', function (req) {
     var request = findRequest(req.query.id, req)
-    if (!request) return res.redirect(AP_LIST_URL)
-    if (allocationLayer.isAdmin(req) && request.applicationStatus === 'Pending') {
-      apAllocation.assignOne(req, request.id, (req.session.data.currentUser || {}).id)
-    }
-    res.redirect(apDetailsUrlFor(request.id))
-  })
+    if (!request || !inRegulatorPool(request.submissionId)) return null
+    return { id: request.id, row: request, back: apDetailsUrlFor(request.id) }
+  }, AP_LIST_URL)
 
   // Accept asks yes or no first, as every v4 accept and grant does
   // (4 Nov 2026). Reject needs no such page: its written reason confirms it.
@@ -3349,6 +3358,14 @@ function registerCdpMigrationRoutes (router) {
     }
   }
 
+  // Assign to me and Unassign in the details page's Assigned to row, as on
+  // registration. An H1 case moves alone, as on the list (user, 9 Dec 2026).
+  pdAllocation.registerDetailRoutes(router, BASE + '/packaging-data', function (req) {
+    var row = findPackagingByRef(req.query.ref)
+    if (!row || !inRegulatorPool(row.orgId)) return null
+    return { id: row.refNumber, row: pdRowFor(req, row), back: pdDetailsUrlFor(row.refNumber) }
+  }, PD_LIST_URL)
+
   router.get(BASE + '/packaging-data/submission-details', function (req, res) {
     var c = packagingCase(req)
     if (!c) return res.redirect(PD_LIST_URL)
@@ -3365,6 +3382,11 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/packaging-data/submission-details', {
       submission: submission,
       allocation: pdAllocation.detailLocals(req, ref),
+      // The Assigned to row: admin user, open case (a query answered by a
+      // re-submission is not), own nation.
+      showAssignedTo: allocationLayer.isAdmin(req) && pdAllocation.isActive(submission) && inRegulatorPool(submission.orgId),
+      assignToMeUrl: PD_DETAILS_BASE + '/assign-case-to-me?ref=' + encodeURIComponent(ref),
+      unassignUrl: PD_DETAILS_BASE + '/unassign-case?ref=' + encodeURIComponent(ref),
       detailsBase: PD_DETAILS_BASE,
       listUrl: pdListUrlFor(req, submission),
       downloadUrl: c.downloadUrl,
@@ -3636,9 +3658,13 @@ function registerCdpMigrationRoutes (router) {
     var requests = loadRequests(req, true).filter(function (r) { return r.submissionId === organisation.orgId })
     var applicationsById = {}
     var decisionRefused = false
+    var assignSuccess = false
+    var unassignSuccess = false
     requests.forEach(function (request) {
       var holder = apAllocation.detailLocals(req, request.id)
       if (holder.decisionRefused) decisionRefused = true
+      if (holder.assignSuccess) assignSuccess = true
+      if (holder.unassignSuccess) unassignSuccess = true
       applicationsById[request.id] = Object.assign({}, request.person, {
         canDecide: holder.canDecide,
         holder: holder,
@@ -3686,6 +3712,9 @@ function registerCdpMigrationRoutes (router) {
         showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House Company',
         // Transfer is gated like a decision (user, 2 Dec 2026).
         decisionRefused: decisionRefused,
+        // Once, after Assign to me or Unassign in the Assigned to row.
+        assignSuccess: assignSuccess,
+        unassignSuccess: unassignSuccess,
         transferId: requests.length && apAllocation.holds(req, requests[0].id) ? requests[0].id : null,
         addressLines: addressLinesFor(organisation.registeredAddress),
         people: people,

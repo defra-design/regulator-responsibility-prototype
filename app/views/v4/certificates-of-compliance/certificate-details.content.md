@@ -35,9 +35,6 @@ banners:
   section: Banners and errors
   # A decision that did not save
   saveFailed: "[Error message]"
-  # Once, after Assign to me or Unassign in the Assigned to row
-  assignBanner: Submission assigned to you
-  unassignBanner: Submission unassigned
   # Once, after the regulator accepts
   acceptBanner:
     title: "{Document} accepted"
@@ -65,8 +62,6 @@ statusAndOrganisation:
     recyclingObligations: Recycling obligations
     submissionStatus: Submission status
     submittedOn: Submitted on
-    # Admin user only, while the case is open
-    assignedTo: Assigned to
     # Once accepted
     acceptedBy: Accepted by
     acceptedDate: Accepted date
@@ -80,8 +75,6 @@ statusAndOrganisation:
     notMet: Not met
     compliant: Compliant
     notCompliant: Not compliant
-  # Assigned to, when no one has the case
-  unassigned: Unassigned
   # The second list
   organisationRows:
     organisationType: Organisation type

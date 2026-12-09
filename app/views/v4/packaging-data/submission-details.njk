@@ -10,8 +10,8 @@
    Built in the style of this option's registration details page
    (registration/registration-details.njk) — same summary lists,
    same success banners, same button group — rather than the
-   allocation mirror it shares data with: no assigned-to row, no
-   activity timeline, no case notes, no Compare data button.
+   allocation mirror it shares data with: no activity timeline, no
+   case notes, no Compare data button.
 
    The accept and reject journeys are ported from v1's
    packaging-data-accept and packaging-data-reject, which are what
@@ -30,6 +30,8 @@
      listUrl       back to the list, on the right lane and tab
      downloadUrl   packaging data file download
      acceptSuccess, rejectSuccess
+     showAssignedTo, assignToMeUrl, unassignUrl  the Assigned to row
+                   (v4/includes/allocation/assigned-to.njk)
    ============================================================ #}
 
 {% extends "layouts/" + version + ".njk" %}
@@ -131,6 +133,9 @@
         {{ holderMessage.refusedError(allocation) }}
       </div>
     </div>
+    {# Once, after Assign to me or Unassign in the Assigned to row. #}
+    {% import "v4/includes/allocation/assigned-to.njk" as assignedTo with context %}
+    {{ assignedTo.banner({ assignSuccess: allocation.assignSuccess, unassignSuccess: allocation.unassignSuccess, variant: "submission" }) }}
 
     {{ wrcHeading({ text: submission.orgName, caption: words.caption }) }}
 
@@ -192,6 +197,18 @@
         }
       }
     ] %}
+
+    {# Who holds it, while it is open: admin user only (showAssignedTo).
+       Screen readers also hear the organisation's name after the link. #}
+    {% if showAssignedTo %}
+      {{ assignedTo.row(baseRows, {
+        holderName: allocation.allocatedToName,
+        hiddenText: submission.orgName,
+        assignToMeUrl: assignToMeUrl,
+        unassignUrl: unassignUrl,
+        at: 2
+      }) }}
+    {% endif %}
 
     {% if submission.packagingDataFile %}
       {% set _ = baseRows.push({

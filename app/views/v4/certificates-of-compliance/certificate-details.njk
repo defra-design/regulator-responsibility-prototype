@@ -87,16 +87,9 @@
       </div>
     {% endif %}
     {# Once, after Assign to me or Unassign in the Assigned to row #}
-    {% if (assignSuccess or unassignSuccess) and not snapshot %}
-      <div class="govuk-grid-row">
-        <div class="govuk-grid-column-two-thirds">
-          {% set _bannerText = (words.banners.assignBanner if assignSuccess else words.banners.unassignBanner) | fill({ orgName: cert.orgName }) %}
-          {{ govukNotificationBanner({
-            html: '<p class="govuk-notification-banner__heading">' + (_bannerText | escape) + '</p>',
-            type: "success"
-          }) }}
-        </div>
-      </div>
+    {% if not snapshot %}
+      {% import "v4/includes/allocation/assigned-to.njk" as assignedTo with context %}
+      {{ assignedTo.banner({ assignSuccess: assignSuccess, unassignSuccess: unassignSuccess, variant: "submission" }) }}
     {% endif %}
 
     {# One-time banners after the accept or cancel action #}
