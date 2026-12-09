@@ -290,7 +290,7 @@
               {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
               {% set statusText = words.person.autoAccepted if autoApproved else app.status %}
               {# Why it was auto approved, on a new line (user, 4 Dec 2026). #}
-              {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.verified }}<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% if app.check and app.check.verifyManually and app.status == "Pending" %} <strong class="govuk-tag govuk-tag--orange">{{ pageContent("v4/approved-persons/includes/applications-tabs").verifyManually }}</strong>{% endif %}{% endset %}
+              {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.verified }}<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
               {% set _ = personRows.push({ key: { text: words.person.rows.status }, value: { html: statusHtml } }) %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: words.person.rows.companyRole }, value: { text: person.role or words.notProvided } }) %}

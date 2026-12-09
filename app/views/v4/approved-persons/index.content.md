@@ -9,6 +9,9 @@ section: Page title, headings and back link
 pageTitle: "[Heading] – pEPR – GOV.UK"
 backToHome: Back to home
 heading: "[Heading]"
+# Under the heading, on every tab but Completed: everything not auto
+# accepted needs verifying by hand
+verifyManually: "[Placeholder text]"
 # Above the tabs
 tabsHeading: Applications
 # What a case is called in the shared allocation words ({noun}), such as

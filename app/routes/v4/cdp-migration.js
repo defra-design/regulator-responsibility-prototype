@@ -1284,10 +1284,6 @@ function chCheckFor (person, record, tagWords) {
     // The record's organisationType, as the live enrolment request shows it
     // (epr-regulator-service Views/Applications/EnrolmentRequests.cshtml:66-67).
     organisationType: organisationTypeFor(record),
-    // Everything is unverified unless auto accepted, so an approved person at
-    // a Companies House company that was not is checked by hand, whatever the
-    // reason, such as the Companies House API being down (user, 9 Dec 2026).
-    verifyManually: person.type === 'Approved person' && key !== 'verified' && organisationTypeFor(record) === 'Companies House Company',
     // Checked once, at submission (Q3).
     checkedOn: entry && key !== 'entered-by-hand' ? (person.applicationDate || record.date || '') : null
   }
