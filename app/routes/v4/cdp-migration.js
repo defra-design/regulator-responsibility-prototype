@@ -1363,7 +1363,9 @@ function loadRequests (req, uncapped, scope) {
   // New applications are few (about 120 a year), so every pending one is kept;
   // changes fill the rest, newest first.
   if (scope === 'new' || scope === 'change') {
-    rows = rows.filter(function (r) { return (r.requestType === 'New') === (scope === 'new') })
+    // A removed person is not a submission: left off the lists, kept on the
+    // organisation page (user, 9 Dec 2026).
+    rows = rows.filter(function (r) { return (r.requestType === 'New') === (scope === 'new') && r.displayStatus !== 'Removed' })
   }
   if (scope === 'change') return rows
   var pending = rows.filter(function (r) { return (r.person.applicationStatus || 'Pending') === 'Pending' })
