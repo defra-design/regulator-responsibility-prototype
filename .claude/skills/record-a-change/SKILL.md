@@ -79,9 +79,9 @@ Run these checks when the user chooses to record, from the project root
    `app/routes.js`, not by `app/views/changes/`.
 <!-- /repo-only -->
 
-Only capture from the user's own prototype. Never submit a form to set up a
-page: if a page only shows the change after answers are in the session, say
-so in the record instead.
+Only capture from the user's own prototype. A change that shows only after a
+form is sent still gets a picture. Send the form in a new, empty browser
+session, never in the user's own (step 2).
 
 ## 1. Pin down the change
 
@@ -131,6 +131,28 @@ before then, without `--from`.
 
 A new page has no before: capture only the after.
 
+**Picture every change.** The reader must see each change for themselves, side
+by side, to be confident in it.
+
+- One pair for each change the record lists, or for each group of changes
+  that one crop shows. A table of old and new wording can stay, but it does
+  not replace the pictures. Pictures also find mistakes in the table.
+- **A change that shows only after a form is sent**, such as an error
+  message, a check page or a banner: `capture.js` cannot send forms, so write
+  a short Playwright script. Give each shot a new browser context: it has its
+  own session, so the user's session does not change. Send the form, then
+  crop. Run the before against a copy of the prototype at the starting commit
+  (`git worktree add --detach <folder> <commit>`, link `node_modules`, start
+  it on another port). Run the after against a copy at the latest commit, so
+  uncommitted work is not in the pictures. Remove both copies after.
+- **A browser tab title** is not on the page. Show the page's real
+  `document.title` as text in a plain strip, and say so in the label.
+- **Visually hidden text**, such as a table caption: make it visible for the
+  shot, with a dashed outline, and say so in the label.
+- **Keep crops narrow.** A wide crop is scaled down, and its text gets too
+  small. Take small parts, such as error summaries, inset text and banners,
+  in a browser about 700px wide.
+
 **Look at every image** (Read it) before writing the record. A crop that
 missed, or a page that loaded empty, is plain in the picture and invisible
 in the tool's output.
@@ -178,6 +200,10 @@ Write `app/data/changes/<slug>.json`:
   already in hand; never chase one). Canonical example:
   `admin-user-in-workload-and-assign.json`. Full field list:
   `app/data/changes/README.md`.
+- Here, set `"wide": true` when a record has before and after pictures. Each
+  pair then sits side by side in one grey card, each picture about 490px
+  wide. Example with a pair for every change:
+  `v4-csoc-allocation-wording.json`.
 <!-- /repo-only -->
 
 **The `why` is what matters.** A business analyst can see the screenshots;
@@ -266,5 +292,6 @@ Offer to commit the record, its screenshots and its pages together.
 
 - `/changes/<slug>` opens, with the opening sentence, the bullets and every
   screenshot.
+- Every change the record lists has a before and after picture.
 - `/changes` lists it at the top, with its opening sentence as the summary.
 - `git status` shows nothing left over.

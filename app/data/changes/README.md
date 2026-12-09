@@ -85,6 +85,10 @@ npm run capture-change -- <slug> after  <page-url> "<label>" --section="Team wor
 - `--selector=.v3-allocation-panel` — the first element matching a CSS
   selector, when there is a wrapper to aim at.
 
+**Picture every change**, with `"wide": true` so each pair sits side by side.
+That includes errors, check pages, browser tab titles and hidden captions: the
+`record-a-change` skill says how. Example: `v4-csoc-allocation-wording.json`.
+
 An uncropped pair is two near-identical full pages with the change buried
 somewhere in the middle, and a record several screens tall before it gets to
 the point. Cropping took one record's shots from 5,602px to ~660px.
