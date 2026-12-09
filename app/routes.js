@@ -691,34 +691,6 @@ router.use(function (req, res, next) {
   next();
 });
 
-// ============================================
-// FLOW RECORDER (local only) — inject the recorder control into prototype pages
-// ============================================
-//
-// On localhost, wrap res.send to append the recorder control + script to HTML
-// responses, so "Record flow" is available on every prototype page. Skips /docs
-// (the doc editor owns those), the kit admin, and the recorder's own endpoints.
-// Never mounts on Heroku (!process.env.DYNO).
-router.use(function (req, res, next) {
-  if (process.env.DYNO) return next();
-  const p = req.path;
-  if (p.indexOf('/docs') === 0 || p.indexOf('/manage-prototype') === 0 || p.indexOf('/flow-recorder') === 0) {
-    return next();
-  }
-  const origSend = res.send;
-  res.send = function (body) {
-    // Detect HTML from the body itself: res.render doesn't set Content-Type
-    // until inside res.send, so the header isn't reliable here. A </body> tag
-    // is a safe HTML signal; JSON/text responses never contain one.
-    if (typeof body === 'string' && body.indexOf('</body>') !== -1) {
-      const rec = (req.session.data && req.session.data['flow-recording']) || {};
-      body = flowRecorder.injectRecorder(body, { active: !!rec.active, count: (rec.events || []).length });
-    }
-    return origSend.call(this, body);
-  };
-  next();
-});
-
 // Flow recorder endpoints (local only). The client beacons one event per page;
 // state accumulates in the kit session under 'flow-recording'. Stop writes the
 // manifest into app/docs/<topic>/flows/<slug>.flow.json for the capture+build

@@ -207,10 +207,10 @@ capturing; they default to each page's `h1`. If the window leaves the
 prototype, nothing is recorded there.
 
 <!-- repo-only -->
-This repo also has an in-app recorder (`app/lib/flow-recorder.js` and the
-`/flow-recorder` routes in `app/routes.js`): a "Record flow" bar on every
-local page in your own browser, saving to `app/docs/<topic>/flows/`. Both
-write the same manifest. `record-flow.js` is the one other teams get.
+This repo also has `app/lib/flow-recorder.js` and the `/flow-recorder`
+routes in `app/routes.js`, which save the same manifest to
+`app/docs/<topic>/flows/`. The in-app "Record flow" button was removed on
+9 Dec 2026: use `record-flow.js`.
 <!-- /repo-only -->
 
 To write the manifest by hand instead, save it beside the built page, as `<out>` with `.flow.json` in place of
