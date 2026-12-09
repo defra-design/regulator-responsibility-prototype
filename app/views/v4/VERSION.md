@@ -80,6 +80,11 @@ anything in the left column changes v4 only.
 - Every allocation part lives in `includes/allocation/`.
 - A `--suffix` name is only for a variant of a file that exists.
 - A words file keeps its template's name: `panel.njk`, `panel.content.md`.
+- Every word a v4 page shows lives in a words file, never in a template or
+  in `app/routes/v4/` or `app/lib/v4/`. Data values (names, statuses, types,
+  periods, nations) stay as data, and so does the CSoC Excel export.
+  `tests/lib/v4-words-only.test.js` enforces it; each exception names its
+  file and reason (`briefs/2026-12-08-all-v4-words-in-words-files.md`).
 
 Shared with v3 on purpose, so both show the same organisations and the same
 decisions:

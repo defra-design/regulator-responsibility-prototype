@@ -441,7 +441,11 @@ test('every chrome word v4 asks for has its v4 words', () => {
   const layout = fs.readFileSync(path.join(ROOT, 'app/views/layouts/v4.njk'), 'utf8')
   const asked = [...layout.matchAll(/_chromeWords\.([\w.]+)/g)].map(m => m[1])
   expect(asked.length).toBeGreaterThan(0)
-  const missing = asked.filter(k => !k.split('.').reduce((w, x) => w && w[x], chrome))
+  // The Defra footer in layouts/main.njk reads _chromeWords.footer as _footerWords on v4 pages
+  const main = fs.readFileSync(path.join(ROOT, 'app/views/layouts/main.njk'), 'utf8')
+  const footerAsked = [...main.matchAll(/_footerWords\.([\w.]+)/g)].map(m => 'footer.' + m[1])
+  expect(footerAsked.length).toBeGreaterThan(0)
+  const missing = asked.concat(footerAsked).filter(k => !k.split('.').reduce((w, x) => w && w[x], chrome))
   let v4Menu
   pageContent.middleware({ path: '/v4/x' }, {}, () => { v4Menu = buildAccountNavigation({ userName: 'A' }) })
   for (const item of v4Menu) for (const k of ['text', 'visuallyHiddenText']) if (k in item && !item[k]) missing.push('account menu ' + k)

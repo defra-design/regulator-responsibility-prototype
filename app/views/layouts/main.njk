@@ -118,17 +118,23 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
   {% if brand == "defra-internal-docs" %}
     {% include "includes/defra-chrome/docs-footer.njk" %}
   {% elif brand == "defra-internal" %}
+    {# v4 reads these words from v4/includes/chrome.content.md (layouts/v4.njk sets _chromeWords); v3 keeps them here. #}{% set _footerWords = _chromeWords.footer if _chromeWords else {
+      email: "eprcustomerservice@defra.gov.uk",
+      telephone: "0300 060 0002",
+      hours: "Monday to Friday, 8am to 6pm",
+      links: { accessibility: "Accessibility statement", cookies: "Cookies", privacy: "Privacy", clearData: "Clear session data" }
+    } -%}
     {{ wrcFooter({
       getHelp: {
-        email: "eprcustomerservice@defra.gov.uk",
-        telephone: "0300 060 0002",
-        hours: "Monday to Friday, 8am to 6pm"
+        email: _footerWords.email,
+        telephone: _footerWords.telephone,
+        hours: _footerWords.hours
       },
       links: [
-        { href: "#", text: "Accessibility statement" },
-        { href: "#", text: "Cookies" },
-        { href: "#", text: "Privacy" },
-        { href: "/manage-prototype/clear-data", text: "Clear session data" }
+        { href: "#", text: _footerWords.links.accessibility },
+        { href: "#", text: _footerWords.links.cookies },
+        { href: "#", text: _footerWords.links.privacy },
+        { href: "/manage-prototype/clear-data", text: _footerWords.links.clearData }
       ]
     }) }}
   {% else %}
