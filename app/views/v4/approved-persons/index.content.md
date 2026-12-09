@@ -12,8 +12,6 @@ heading: "[Heading]"
 # Under the heading, on every tab but Completed: everything not auto
 # accepted needs verifying by hand
 verifyManually: "[Placeholder text]"
-# Above the tabs
-tabsHeading: Applications
 # What a case is called in the shared allocation words ({noun}), such as
 # "Unassigned applications". Read by app/routes/v4/cdp-migration.js
 noun: application
