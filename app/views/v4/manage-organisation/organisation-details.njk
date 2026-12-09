@@ -290,15 +290,16 @@
             {# An auto-approved application says so, as the list does (user,
                3 Dec 2026). The Companies House check row is gone: the
                organisation type is in the summary above. #}
-            {% if app and newOnly %}
-              {% set _ = personRows.push({ key: { text: words.person.rows.applicationType }, value: { text: app.type } }) %}
-            {% endif %}
             {% if app %}
               {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
               {% set statusText = words.person.autoAccepted if autoApproved else app.status %}
               {# Why it was auto approved, on a new line (user, 4 Dec 2026). #}
               {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.verified }}<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
               {% set _ = personRows.push({ key: { text: words.person.rows.status }, value: { html: statusHtml } }) %}
+              {# Status first, then the type (user, 9 Dec 2026). #}
+              {% if newOnly %}
+                {% set _ = personRows.push({ key: { text: words.person.rows.applicationType }, value: { text: app.type } }) %}
+              {% endif %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: words.person.rows.companyRole }, value: { text: person.role or words.notProvided } }) %}
             {# A delegated person can be a consultant: the live service's enrolment
@@ -395,7 +396,7 @@
 
     {# Application history and case notes, as certificate details have
        (brief 2026-12-03, S23). #}
-    <div class="govuk-grid-row govuk-!-margin-top-6">
+    <div class="govuk-grid-row govuk-!-margin-top-9">
       <div class="govuk-grid-column-two-thirds">
         {% include "v4/includes/allocation/activity.njk" %}
       </div>
