@@ -443,8 +443,8 @@
       "id": "V4C-S-062",
       "journey": "Certificate details",
       "situation": "A decision for a case the user no longer holds, for example unassigned while they were deciding it",
-      "expected": "The decision is refused and saves nothing. The user returns to details with the refused banner shown once, focused and announced. It is gone on reload.",
-      "source": "User, 9 December 2026: banner kept for a case unassigned while someone is working on it (ALC-R07)",
+      "expected": "The decision is refused and saves nothing. The user returns to details with an error summary shown once, focused and announced, and \"Error:\" at the start of the page title. It is gone on reload.",
+      "source": "User, 9 December 2026: kept for a case unassigned while someone is working on it (ALC-R07), and shown as an error, not a banner, because something they expected to work has failed",
       "sourceKind": "team-decision",
       "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
       "lenses": [
@@ -452,8 +452,8 @@
       ],
       "preconditions": "The admin user holds the certificate (Assign to me) and opens Accept or Cancel; in a second browser tab, Unassign on its details page before they continue.",
       "result": "pass",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
-      "observed": "COVESTRO (100032): Yes then Continue on Accept, after it was unassigned in another tab, returns to details with one notification banner, role \"alert\", focused on load. Still Pending, Unassigned, Current year \"No previous submissions\", no buttons. Gone on reload. The same for opening the accept or cancel address once unassigned, and for Confirm and send on Tamar Packaging (100036): still Pending, no cancellation. Refused on 100032, then opening Tamar Packaging (100036) shows no banner, and 100032 still shows it once. No axe violations in main. Only shortfall: the banner wording is still \"[Placeholder text]\". Reassigning to someone else was not tried; the route makes the same holder check (read in the code)."
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100036",
+      "observed": "Since 9 Dec 2026 an error summary, not a banner. Tamar Packaging (100036): opening the accept address unassigned returns to details with one error summary, \"There is a problem\" and \"[Placeholder text]\", focused on load; title \"Error: Tamar Packaging Limited – Certificate of compliance – GOV.UK\"; gone on reload; no axe violations in main. Earlier the same day, as a banner: COVESTRO (100032) Yes then Continue on Accept after it was unassigned in another tab returned to details, still Pending and Unassigned, nothing saved; the same for Confirm and send on cancel, and it did not show on another case. Only shortfall: the wording is still \"[Placeholder text]\". Reassigning to someone else was not tried; the route makes the same holder check (read in the code)."
     },
     {
       "id": "V4C-S-022",
@@ -569,7 +569,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100049",
-      "observed": "Cancelled (105300) redirects to details with no buttons and no refused banner. Not submitted (100049) redirects to the list."
+      "observed": "Cancelled (105300) redirects to details with no buttons and no refused error. Not submitted (100049) redirects to the list."
     },
     {
       "id": "V4C-S-029",
@@ -584,7 +584,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
-      "observed": "Resending the stale accept form from a second tab returns to details with no banner, not even the refused banner; Current year shows 1 Accepted row."
+      "observed": "Resending the stale accept form from a second tab returns to details with no banner and no refused error; Current year shows 1 Accepted row."
     },
     {
       "id": "V4C-S-030",
@@ -696,7 +696,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036",
-      "observed": "Resending the stale check page from a second tab returns to details: still Cancelled, no banner (not even the refused banner), and search shows one Cancelled row."
+      "observed": "Resending the stale check page from a second tab returns to details: still Cancelled, no banner and no refused error, and search shows one Cancelled row."
     },
     {
       "id": "V4C-S-037",
@@ -711,7 +711,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105300",
-      "observed": "Cancelled (105300) redirects to details, with no refused banner. Not submitted (100049) redirects to the list."
+      "observed": "Cancelled (105300) redirects to details, with no refused error. Not submitted (100049) redirects to the list."
     },
     {
       "id": "V4C-S-038",
@@ -1016,7 +1016,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
-      "observed": "Adare SEC Limited (assigned to Sarah Sheridan) offers Accept and Cancel; accepting shows \"Certificate accepted\", Accepted by Sarah Sheridan. COVESTRO (unassigned) shows \"This certificate is unassigned.\" and no buttons; its typed accept address returns to details with the refused banner, focused (its wording is still placeholder text), and the banner is gone on reload."
+      "observed": "Adare SEC Limited (assigned to Sarah Sheridan) offers Accept and Cancel; accepting shows \"Certificate accepted\", Accepted by Sarah Sheridan. COVESTRO (unassigned) shows \"This certificate is unassigned.\" and no buttons; its typed accept address returns to details with the refused error summary, focused (its wording is still placeholder text), and the banner is gone on reload."
     },
     {
       "id": "V4C-S-056",

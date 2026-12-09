@@ -38,7 +38,7 @@
   {% if snapshot %}
   {{ words.cancelledPageTitle | fill({ orgName: cert.orgName }) }}
   {% else %}
-  {{ commonWords.errorPrefix if commentError }}{{ words.pageTitle | fill(who) | fill({ orgName: cert.orgName }) }}
+  {{ commonWords.errorPrefix if commentError or (holder and holder.decisionRefused) }}{{ words.pageTitle | fill(who) | fill({ orgName: cert.orgName }) }}
   {% endif %}
 {% endblock %}
 
@@ -82,7 +82,7 @@
     {% if holder and holder.decisionRefused and not snapshot %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {{ holderMessage.refusedBanner(holder) }}
+          {{ holderMessage.refusedError(holder) }}
         </div>
       </div>
     {% endif %}

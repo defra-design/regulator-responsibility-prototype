@@ -7,7 +7,7 @@
    routes refused is explained once at the top of the page. The main case:
    anyone unassigns the case while someone else is working on it, so that
    person's next step is refused (user, 9 Dec 2026). Also a stale page or
-   a typed address. The refused banner is still a placeholder (brief
+   a typed address. The refused error is still a placeholder (brief
    section 4).
 
    Import with context:
@@ -17,12 +17,13 @@
    allocation layer's detailLocals.
    ============================================================ #}
 
-{% macro refusedBanner(holder) %}
+{% macro refusedError(holder) %}
   {% set _words = pageContent("v4/includes/allocation/holder-message") %}
   {% if holder and holder.decisionRefused %}
-    {# role "alert": GOV.UK Frontend focuses the banner on load and it is
-       announced, as the success banners are. #}
-    {{ govukNotificationBanner({ text: _words.refusedBanner, role: "alert" }) }}
+    {# An error, not a banner: something the user expected to work has failed
+       (user, 9 Dec 2026). GOV.UK Frontend focuses the summary on load and it
+       is announced. No field to link to, so the item has no href. #}
+    {{ govukErrorSummary({ titleText: _words.refusedError.title, errorList: [{ text: _words.refusedError.text }] }) }}
   {% endif %}
 {% endmacro %}
 
