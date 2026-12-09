@@ -77,6 +77,15 @@
       }) }}
     {% endif %}
 
+    {# A decision refused because the case is not the user's: mostly, an admin
+       user unassigned or reassigned it while they were working on it #}
+    {% if holder and holder.decisionRefused and not snapshot %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ holderMessage.refusedBanner(holder) }}
+        </div>
+      </div>
+    {% endif %}
     {# Once, after Assign to me or Unassign in the Assigned to row #}
     {% if (assignSuccess or unassignSuccess) and not snapshot %}
       <div class="govuk-grid-row">

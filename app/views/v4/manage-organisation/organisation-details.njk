@@ -83,6 +83,13 @@
         </div>
       </div>
     {% endif %}
+    {% if decisionRefused %}
+      <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+          {{ holderMessage.refusedBanner({ decisionRefused: true }) }}
+        </div>
+      </div>
+    {% endif %}
     {% if removed and not newOnly %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">

@@ -137,6 +137,11 @@
     {% endif %}
 
     {% import "v4/includes/allocation/holder-message.njk" as holderMessage with context %}
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {{ holderMessage.refusedBanner(allocation) }}
+      </div>
+    </div>
 
     {{ wrcHeading({ text: submission.orgName, caption: words.caption }) }}
 

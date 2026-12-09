@@ -2549,9 +2549,10 @@ function registerCdpMigrationRoutes (router) {
 
   // Only the person a submission is assigned to can action it (user, 2 Dec
   // 2026). Checked on every decision page and post, so a stale page or a
-  // typed address cannot decide it; the details page says who can.
+  // typed address cannot decide it; the details page says why.
   function regMayDecide (req, res, match) {
     if (regAllocation.holds(req, match.record.refNumber)) return true
+    regAllocation.refuse(req, match.record.refNumber)
     res.redirect(detailsUrlFor(match.record.refNumber))
     return false
   }
@@ -2753,11 +2754,14 @@ function registerCdpMigrationRoutes (router) {
   // with no confirmation, as in v1 and on the live service's two buttons.
   // A delegated person waits for the approved person on the same request.
   // The page and the routes share one rule for who may decide: only the
-  // person the request is assigned to (user, 2 Dec 2026).
+  // person the request is assigned to (user, 2 Dec 2026). A refusal is
+  // explained on the details page.
   function cannotDecide (personId, req) {
     var request = findRequest(personId, req)
     if (!request) return true
-    return !apAllocation.holds(req, request.id)
+    if (apAllocation.holds(req, request.id)) return false
+    apAllocation.refuse(req, request.id)
+    return true
   }
 
   // Once no one on the request is pending, it is decided: held by no one.
@@ -3125,6 +3129,7 @@ function registerCdpMigrationRoutes (router) {
   // 2026), as on registration: a refusal goes back to the details page.
   function pdMayDecide (req, res, row) {
     if (pdAllocation.holds(req, row.refNumber)) return true
+    pdAllocation.refuse(req, row.refNumber)
     res.redirect(pdDetailsUrlFor(row.refNumber))
     return false
   }
@@ -3445,8 +3450,10 @@ function registerCdpMigrationRoutes (router) {
     // (allocation) and whether it waits on the request's approved person.
     var requests = loadRequests(req, true).filter(function (r) { return r.submissionId === organisation.orgId })
     var applicationsById = {}
+    var decisionRefused = false
     requests.forEach(function (request) {
       var holder = apAllocation.detailLocals(req, request.id)
+      if (holder.decisionRefused) decisionRefused = true
       applicationsById[request.id] = Object.assign({}, request.person, {
         canDecide: holder.canDecide,
         holder: holder,
@@ -3489,6 +3496,7 @@ function registerCdpMigrationRoutes (router) {
         // Only a Companies House company has a Companies House number (user, 3 Dec 2026).
         showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House Company',
         // Transfer is gated like a decision (user, 2 Dec 2026).
+        decisionRefused: decisionRefused,
         transferId: requests.length && apAllocation.holds(req, requests[0].id) ? requests[0].id : null,
         addressLines: addressLinesFor(organisation.registeredAddress),
         people: people,

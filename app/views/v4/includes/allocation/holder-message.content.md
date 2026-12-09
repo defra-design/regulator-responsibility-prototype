@@ -1,8 +1,9 @@
 ---
 # Words on the "who can action this case" messages (holder-message.njk): the
-# inset text shown in place of the decision buttons.
+# refused banner and the inset text shown in place of the decision buttons.
 # {noun} is the page's own word for the case, {name} who it is assigned to.
 section: Messages about who can action the case
+refusedBanner: "[Placeholder text]"
 inset:
   assignedToOther: "[Placeholder text]"
   unassignedAdmin: "[Placeholder text]"
