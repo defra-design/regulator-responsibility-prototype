@@ -343,7 +343,7 @@
             body: "Baseline the existing system in CDP whilst enabling caseworking with the ability to allocate cases.",
             featureFlags: true,
             linkGroups: [
-              { heading: "First release", buttonGroup: true, links: [
+              { heading: "First release", links: [
                 { text: "Open prototype", href: "/v4/regulator-index?persona=all-users&view=first-release" }
               ] }
             ],
@@ -407,9 +407,6 @@
           }
         ] %}
 
-        {# The screen wall is served only locally (app/lib/screen-wall.js) #}
-        {% if screenWall %}{% set _ = cdpOptions[0].linkGroups[0].links.push({ text: "Screen wall", href: "/screen-wall/v4-csoc", asLink: true }) %}{% endif %}
-
         {# Option 2.1's `context` was the certificates of compliance tab's
            Iteration 2 card, which now keeps only its exploration links. #}
 
@@ -449,19 +446,13 @@
                      user first, then both personas in a later iteration. #}
                   {% for group in option.linkGroups %}
                     <h5 class="govuk-heading-s govuk-!-margin-top-4 govuk-!-margin-bottom-2">{{ group.heading }}</h5>
-                    {% if group.buttonGroup %}<div class="govuk-button-group">{% endif %}
                     {% for link in group.links %}
-                      {% if link.asLink %}
-                      <a href="{{ link.href }}" class="govuk-link">{{ link.text }}</a>
-                      {% else %}
                       {{ govukButton({
                         text: link.text,
                         href: link.href,
                         classes: "govuk-!-margin-bottom-2"
                       }) }}
-                      {% endif %}
                     {% endfor %}
-                    {% if group.buttonGroup %}</div>{% endif %}
                   {% endfor %}
 
                   {# v4 prototype feature flags, held in the session
@@ -519,6 +510,15 @@
                        page stays where it is. Without JavaScript the form
                        posts as normal. #}
                     <div class="index__toast" role="status" aria-live="polite"></div>
+                  {% endif %}
+
+                  {# One link per screen wall area; the wall is served only locally (app/lib/screen-wall.js) #}
+                  {% if option.featureFlags and screenWall %}
+                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Screen wall</h5>
+                    <ul class="govuk-list govuk-!-margin-bottom-0">
+                      <li><a href="/screen-wall/v4-csoc" class="govuk-link">CSoC</a></li>
+                    </ul>
                   {% endif %}
 
                   {% for group in option.laterLinkGroups %}
