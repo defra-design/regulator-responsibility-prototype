@@ -107,7 +107,7 @@ persona's journey. Still v3: the footer's
 
 The whole folder runs as one of two people, held in the session. Add
 `?persona=admin-user` or `?persona=basic-user` to any page to switch. Without
-it, the last choice stands, and the admin user is the default.
+it, the last choice stands, and all-users (first release) is the default.
 
 | Persona | Person | What they see |
 |---------|--------|---------------|
@@ -270,10 +270,17 @@ Bulk assign lets the admin user take a share themselves on every list.
 
 | Persona | List |
 |---------|------|
-| Admin user | `/v4/certificates-of-compliance/admin-user/certificates` |
-| Basic user | `/v4/certificates-of-compliance/basic-user/certificates` |
+| All users (first release) | `/v4/certificates-of-compliance/all-users/certificates` |
+| Admin user (exploration) | `/v4/explorations/certificates-of-compliance/admin-user/certificates` |
+| Basic user (exploration) | `/v4/explorations/certificates-of-compliance/basic-user/certificates` |
 
 These pages carry the persona in their path, so the path sets v4's persona.
+One set of CSoC routes is mounted twice on the same session state: first
+release, and the future role split as an exploration. Both render the
+templates in `certificates-of-compliance/`; only the basic user's list sits in
+`explorations/certificates-of-compliance/basic-user/`. Old `/admin-user/`
+addresses redirect to `/all-users/`, old `/basic-user/` ones to the
+exploration (briefs/2026-12-09-v4-csoc-all-users.md).
 
 ## Approved and delegated people: one link
 

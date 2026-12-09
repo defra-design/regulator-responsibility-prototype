@@ -70,6 +70,13 @@ opts = opts || {}
 var ROUTE_ROOT = opts.routeRoot || '/certificates-of-compliance/allocation'
 var KEY_PREFIX = opts.keyPrefix || 'm3-'
 var STATUS_OVERRIDES_KEY = opts.statusOverridesKey || 'mvp-coc-status-overrides'
+// The admin journey's folder: all-users for first release, admin-user in the
+// exploration (briefs/2026-12-09-v4-csoc-all-users.md).
+var ADMIN = opts.admin || 'admin-user'
+// Where the shared details, accept and cancel templates sit: first release's
+// folder, which the exploration renders too. The admin list is all-users'.
+var VIEW = version + (opts.viewRoot || ROUTE_ROOT)
+var ADMIN_LIST = VIEW + '/all-users/certificates'
 
 var SESSION_KEYS = {
   ALLOCATIONS: KEY_PREFIX + 'allocations',
@@ -110,7 +117,7 @@ certificateState.registerAllocationBags(STATUS_OVERRIDES_KEY, [SESSION_KEYS.ALLO
 var alloc = allocationLayer.createAllocation({
   key: 'csoc',
   keyPrefix: KEY_PREFIX,
-  urlBase: '/' + version + ROUTE_ROOT + '/admin-user',
+  urlBase: '/' + version + ROUTE_ROOT + '/' + ADMIN,
   distributeUrlBase: '/' + version + ROUTE_ROOT,
   listPage: 'certificates',
   idField: 'orgId',
@@ -286,8 +293,8 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
   var path = ROUTE_ROOT + '/' + persona
   // The two v4 personas share the layer's allocations; the unmounted ones
   // keep their own rules.
-  var holderOnly = persona === 'admin-user' || persona === 'basic-user'
-  var view = version + ROUTE_ROOT
+  var holderOnly = persona === ADMIN || persona === 'basic-user'
+  var view = VIEW
 
   function detailsUrl (orgId) {
     return base + '/certificate-details?orgId=' + encodeURIComponent(orgId)
@@ -1804,7 +1811,7 @@ function registerM3AllocationRoutes (router) {
     var complianceSchemeCount = allCerts.filter(function (c) { return c.type === 'compliance-scheme' }).length
     var typeFilteredCerts = allCerts.filter(function (c) { return c.type === producerType })
 
-    var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor('admin-user'))
+    var data = buildListPageData(typeFilteredCerts, currentUser.id, journeyBaseFor(ADMIN))
 
     // Caseworker allocation breakdown for the team-lead allocation overview.
     // Scoped to the current producer-type view so the figures line up with the
@@ -1860,7 +1867,7 @@ function registerM3AllocationRoutes (router) {
       return sum + cw.accepted
     }, 0)
 
-    var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor('admin-user'))
+    var search = buildSearchVars(req, typeFilteredCerts, journeyBaseFor(ADMIN))
 
     // Back on the list, no assign is in flight: an abandoned selection or its
     // counts must not carry into the next bulk assign.
@@ -1871,7 +1878,7 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    var adminWords = pageContent.load('v4/certificates-of-compliance/admin-user/certificates')
+    var adminWords = pageContent.load(ADMIN_LIST)
     var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
     if (cancelledTabOn) {
       var mineTabWords = WF.tabs.find(function (t) { return t.id === 'mine' })
@@ -1891,7 +1898,7 @@ function registerM3AllocationRoutes (router) {
       // Same rows and columns as main's Cancelled tab: one per cancellation.
       data.cancellationsTab = cocUtils.buildCancellationRows(
         typeFilteredCerts,
-        function (cert) { return submissionUrlsFor(cert, journeyBaseFor('admin-user')) }
+        function (cert) { return submissionUrlsFor(cert, journeyBaseFor(ADMIN)) }
       )
     }
 
@@ -1900,7 +1907,8 @@ function registerM3AllocationRoutes (router) {
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
-      base: BASE
+      base: BASE,
+      admin: ADMIN
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
@@ -1929,14 +1937,15 @@ function registerM3AllocationRoutes (router) {
       successBanner: successBanner,
       assignError: assignError,
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
+      journeyBase: journeyBaseFor(ADMIN),
       version: version
     }))
   }
 
   // Scenario interstitial — "About this scenario" entry from the index card.
-  router.get(ROUTE_ROOT + '/admin-user/scenario', function (req, res) {
+  router.get(ROUTE_ROOT + '/' + ADMIN + '/scenario', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
-    res.render(version + ROUTE_ROOT + '/admin-user/scenario', { version: version })
+    res.render(version + ROUTE_ROOT + '/' + ADMIN + '/scenario', { version: version })
   })
 
   // ------------------------------------------
@@ -1947,9 +1956,9 @@ function registerM3AllocationRoutes (router) {
   // period report pointing at this journey rather than main's. Routed rather
   // than left to auto-serve so the persona is set before anything downstream
   // reads it.
-  router.get(ROUTE_ROOT + '/admin-user/regulator-index', function (req, res) {
+  router.get(ROUTE_ROOT + '/' + ADMIN + '/regulator-index', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
-    res.render(version + ROUTE_ROOT + '/admin-user/regulator-index', { version: version })
+    res.render(version + ROUTE_ROOT + '/' + ADMIN + '/regulator-index', { version: version })
   })
 
   // ------------------------------------------
@@ -1981,19 +1990,19 @@ function registerM3AllocationRoutes (router) {
     var mainBase = '/v3/certificates-of-compliance/main'
     return cocReport.buildReportViewModel(closed, {
       complianceYear: COMPLIANCE_YEAR,
-      urlsFor: function (cert) { return submissionUrlsFor(cert, journeyBaseFor('admin-user')) },
+      urlsFor: function (cert) { return submissionUrlsFor(cert, journeyBaseFor(ADMIN)) },
       tabUrlFor: function (tab) { return mainBase + '/dp-report?tab=' + tab + '#' + tab }
     })
   }
 
-  router.get(ROUTE_ROOT + '/admin-user/certificates', function (req, res) {
-    renderTeamLeadCerts(req, res, version + ROUTE_ROOT + '/admin-user/certificates')
+  router.get(ROUTE_ROOT + '/' + ADMIN + '/certificates', function (req, res) {
+    renderTeamLeadCerts(req, res, ADMIN_LIST)
   })
 
   // ------------------------------------------
   // GET /allocation/admin-user/certificate-details
   // ------------------------------------------
-  router.get(ROUTE_ROOT + '/admin-user/certificate-details', function (req, res) {
+  router.get(ROUTE_ROOT + '/' + ADMIN + '/certificate-details', function (req, res) {
     applyPersonaForJourney(req, 'team-lead')
     // Opened straight from a link, details still shows who holds it (CS-10).
     seedAllocationsIfEmpty(req)
@@ -2004,11 +2013,11 @@ function registerM3AllocationRoutes (router) {
 
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
+      return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
     }
     // Nothing submitted means no case to open.
     if (!SHOW_NOT_SUBMITTED && !isSubmitted(cert)) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
+      return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
     }
 
     // The submission a cancellation leaves owing has no record of its own, so
@@ -2031,10 +2040,10 @@ function registerM3AllocationRoutes (router) {
     var unassignSuccess = req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS] === orgId
     if (unassignSuccess) delete req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS]
 
-    res.render(version + ROUTE_ROOT + '/certificate-details', {
+    res.render(VIEW + '/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
-      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor('admin-user'))) }),
+      cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor(ADMIN))) }),
       obligationStatus: cert.obligationStatus,
       breakdown: cert.breakdown,
       isMonitoring: isMonitoring,
@@ -2044,19 +2053,19 @@ function registerM3AllocationRoutes (router) {
       assignSuccess: assignSuccess,
       unassignSuccess: unassignSuccess,
       // The Assign to me and Unassign links in the Assigned to row.
-      assignToMeUrl: '/' + version + ROUTE_ROOT + '/admin-user/assign-case-to-me?orgId=' + encodeURIComponent(orgId),
-      unassignUrl: '/' + version + ROUTE_ROOT + '/admin-user/unassign-case?orgId=' + encodeURIComponent(orgId),
+      assignToMeUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/assign-case-to-me?orgId=' + encodeURIComponent(orgId),
+      unassignUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/unassign-case?orgId=' + encodeURIComponent(orgId),
       // Only the person it is assigned to can action it (user, 2 Dec 2026).
       holder: alloc.detailLocals(req, orgId),
       previousCertificates: buildPreviousCertificates(cert),
       deadlinePassed: !!req.session.data['mvp-coc-deadline-passed'],
       comments: getCommentsFor(req, orgId),
-      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('admin-user'))),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor(ADMIN))),
       activityLabels: activityLabelsFor(cert),
       commentError: takeCommentError(req),
       isTeamLead: true,
-      addCommentUrl: '/' + version + ROUTE_ROOT + '/admin-user/add-comment',
-      journeyBase: '/' + version + ROUTE_ROOT + '/admin-user',
+      addCommentUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/add-comment',
+      journeyBase: '/' + version + ROUTE_ROOT + '/' + ADMIN,
       // The back link returns to the tab the list was last on.
       activeTab: validTab(req.query.tab) || req.session.data[SESSION_KEYS.TAB] || 'unassigned',
       version: version
@@ -2066,11 +2075,11 @@ function registerM3AllocationRoutes (router) {
   // ------------------------------------------
   // POST /allocation/admin-user/add-comment
   // ------------------------------------------
-  router.post(ROUTE_ROOT + '/admin-user/add-comment', function (req, res) {
+  router.post(ROUTE_ROOT + '/' + ADMIN + '/add-comment', function (req, res) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
-    var detailsUrl = '/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId)
+    var detailsUrl = '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?orgId=' + encodeURIComponent(orgId)
     if (!text || !text.trim()) {
       req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
       // To the top, where the error summary takes focus and links to the note.
@@ -2086,14 +2095,14 @@ function registerM3AllocationRoutes (router) {
   // The links in the details page's Assigned to row. Links, so a GET: fine
   // in a prototype. Open cases only; a stale link changes nothing.
   function detailAllocationRoute (path, change) {
-    router.get(ROUTE_ROOT + '/admin-user/' + path, function (req, res) {
+    router.get(ROUTE_ROOT + '/' + ADMIN + '/' + path, function (req, res) {
       applyPersonaForJourney(req, 'team-lead')
       seedAllocationsIfEmpty(req)
       var orgId = String(req.query.orgId || '')
       var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
-      if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificates')
+      if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
       if (alloc.isActive(cert)) change(req, orgId)
-      res.redirect('/' + version + ROUTE_ROOT + '/admin-user/certificate-details?orgId=' + encodeURIComponent(orgId))
+      res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?orgId=' + encodeURIComponent(orgId))
     })
   }
   detailAllocationRoute('assign-case-to-me', function (req, orgId) {
@@ -2103,7 +2112,7 @@ function registerM3AllocationRoutes (router) {
     if (alloc.unassignOne(req, orgId)) req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS] = orgId
   })
 
-  registerDecisionRoutes(router, 'admin-user', 'team-lead', SESSION_KEYS.ALLOCATIONS)
+  registerDecisionRoutes(router, ADMIN, 'team-lead', SESSION_KEYS.ALLOCATIONS)
 
   // Assign, Assign to me, Unassign, assign by count and bulk assign are the
   // shared v4 allocation routes (app/lib/v4/allocation-layer.js), registered
@@ -2243,7 +2252,8 @@ function registerM3AllocationRoutes (router) {
       searchColumns: WF.searchColumnsFor(producerType, { obligations: true }),
       tabSpecs: WF.ownWorkTabs,
       subNavValue: producerType,
-      base: BASE
+      base: BASE,
+      admin: ADMIN
     })
 
     // "To action" or "Completed", each its own page, sorted and paged here.
@@ -2251,8 +2261,9 @@ function registerM3AllocationRoutes (router) {
     var ownPagination = listView.sortAndPageTab(listLocals.listTabs, ownTab, req.query,
       '?producer-type=' + encodeURIComponent(producerType) + searchQuery(req) + '&tab=' + ownTab, WF.rowLabelField)
 
-    var basicWords = pageContent.load('v4/certificates-of-compliance/basic-user/certificates')
+    var basicWords = pageContent.load(version + ROUTE_ROOT + '/basic-user/certificates')
     res.render(version + ROUTE_ROOT + '/basic-user/certificates', Object.assign(data, search, listLocals, {
+      journeyBase: journeyBaseFor('basic-user'),
       // Caseworkers no longer allocate their own work — the team lead manages
       // allocation — so the page shows a single "Your tasks" list, not the
       // pending/accepted pool tabs.
@@ -2314,7 +2325,7 @@ function registerM3AllocationRoutes (router) {
     var saveFailed = req.session.data[SESSION_KEYS.SAVE_FAILED] === orgId
     if (saveFailed) delete req.session.data[SESSION_KEYS.SAVE_FAILED]
 
-    res.render(version + ROUTE_ROOT + '/certificate-details', {
+    res.render(VIEW + '/certificate-details', {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
       cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor('basic-user'))) }),
@@ -2377,7 +2388,7 @@ function registerM3AllocationRoutes (router) {
 
     res.render(version + ROUTE_ROOT + '/examples/submission-history', {
       cert: cert,
-      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor('admin-user'))),
+      activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor(ADMIN))),
       activityLabels: activityLabelsFor(cert),
       isTeamLead: false,
       addCommentUrl: '/' + version + ROUTE_ROOT + '/examples/submission-history-add-comment',
@@ -3277,7 +3288,7 @@ function register (router) {
   // by count under the admin user's path, bulk assign under the journey's.
   // Assigned tab (Cancelled tab flag on): each table's Unassign acts on that table's ticked
   // rows only, though both tables share the page's one form.
-  router.post(ROUTE_ROOT + '/admin-user/unassign', function (req, res, next) {
+  router.post(ROUTE_ROOT + '/' + ADMIN + '/unassign', function (req, res, next) {
     var section = req.body.tab
     if (section !== 'team-mine' && section !== 'team-others') return next()
     var bag = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
@@ -3287,7 +3298,7 @@ function register (router) {
     })
     next()
   })
-  alloc.register(router, ROUTE_ROOT + '/admin-user', ROUTE_ROOT)
+  alloc.register(router, ROUTE_ROOT + '/' + ADMIN, ROUTE_ROOT)
   if (!opts.routeFilter) return registerM3AllocationRoutes(router)
   function keep (path) { return [].concat(path).some(opts.routeFilter) }
   registerM3AllocationRoutes({

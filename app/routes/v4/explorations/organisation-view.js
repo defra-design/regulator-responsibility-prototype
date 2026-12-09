@@ -90,7 +90,7 @@ function registerOrganisationViewRoutes (router, d) {
         rows: d.csocAlloc.stamp(req, d.certificateRows(req).filter(mine)),
         idOf: function (r) { return r.orgId },
         lane: function (r) { return r.type },
-        href: function (r) { return '/' + d.version + '/certificates-of-compliance/admin-user/certificate-details?orgId=' + encodeURIComponent(r.orgId) }
+        href: function (r) { return '/' + d.version + '/certificates-of-compliance/all-users/certificate-details?orgId=' + encodeURIComponent(r.orgId) }
       }
     }
   }

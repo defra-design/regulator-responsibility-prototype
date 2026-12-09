@@ -1,12 +1,13 @@
 {# ============================================================
-   2.1 — certificates and statements of compliance, basic user.
+   2.1 — certificates and statements of compliance, basic user. Exploration:
+   the role split is a future iteration (briefs/2026-12-09-v4-csoc-all-users.md).
 
    The CSoC allocation journey's basic user list: their own caseload as "To
    action" and "Completed". Run by 2.1's own instance of that journey; only
    the URLs and option 2's back link are 2.1's.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
-{% set words = pageContent("v4/certificates-of-compliance/basic-user/certificates") %}
+{% set words = pageContent("v4/explorations/certificates-of-compliance/basic-user/certificates") %}
 {% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 
 {% block pageTitle %}
@@ -21,7 +22,7 @@
 {% endblock %}
 
 {% block content %}
-  {% set journeyBase = "/" + version + "/certificates-of-compliance/basic-user" %}
+  {# journeyBase comes from the route #}
   {% set dataSourceId = "caseworker-search-data" %}
   {% set mineOnly = true %}
   {% set listNoticeText = commonWords.deadlineNotice if deadlinePassed else "" %}

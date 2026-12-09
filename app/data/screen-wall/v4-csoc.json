@@ -10,8 +10,7 @@
   "off": {
     "cancel-certificate-email-preview": "Not a regulator screen (user, 8 Dec 2026)",
     "email-cancelled": "Not a regulator screen (user, 8 Dec 2026)",
-    "producer-certificate": "Not a regulator screen (user, 8 Dec 2026)",
-    "basic-user/certificates": "Future iteration, now exploration (user, 9 Dec 2026)"
+    "producer-certificate": "Not a regulator screen (user, 8 Dec 2026)"
   },
   "notErrors": [
     "v4/certificates-of-compliance/includes/list-tabs#error",
@@ -19,8 +18,8 @@
   ],
   "pages": [
     {
-      "template": "admin-user/certificates",
-      "personas": ["admin-user"],
+      "template": "all-users/certificates",
+      "personas": ["all-users"],
       "path": "/{persona}/certificates",
       "query": { "producer-type": "{type}" },
       "errors": {
@@ -39,7 +38,7 @@
     },
     {
       "template": "certificate-details",
-      "personas": ["admin-user"],
+      "personas": ["all-users"],
       "path": "/{persona}/certificate-details",
       "query": { "orgId": "{pending}", "_wallHold": "1" },
       "errors": {
@@ -47,16 +46,16 @@
         "v4/includes/allocation/activity#note.error": { "a21-previous-submissions": "on", "a21-csoc-comment-error": "true" }
       },
       "states": {
-        "v4/certificates-of-compliance/certificate-details#banners.acceptBanner": { "personas": ["admin-user"], "query": { "_wallDecision": "accept" } },
-        "v4/certificates-of-compliance/certificate-details#banners.cancelBanner": { "personas": ["admin-user"], "query": { "_wallDecision": "cancel" } },
-        "v4/certificates-of-compliance/certificate-details#banners.assignBanner": { "personas": ["admin-user"], "query": { "a21-csoc-detail-assign-success": "{orgId}" } },
-        "v4/certificates-of-compliance/certificate-details#banners.unassignBanner": { "personas": ["admin-user"], "query": { "_wallHold": "", "a21-csoc-detail-unassign-success": "{orgId}" } },
-        "v4/certificates-of-compliance/certificate-details#cancelledPageTitle": { "personas": ["admin-user"], "path": "/{persona}/cancelled-submission", "query": { "orgId": "{cancelled}", "_wallHold": "" } }
+        "v4/certificates-of-compliance/certificate-details#banners.acceptBanner": { "personas": ["all-users"], "query": { "_wallDecision": "accept" } },
+        "v4/certificates-of-compliance/certificate-details#banners.cancelBanner": { "personas": ["all-users"], "query": { "_wallDecision": "cancel" } },
+        "v4/certificates-of-compliance/certificate-details#banners.assignBanner": { "personas": ["all-users"], "query": { "a21-csoc-detail-assign-success": "{orgId}" } },
+        "v4/certificates-of-compliance/certificate-details#banners.unassignBanner": { "personas": ["all-users"], "query": { "_wallHold": "", "a21-csoc-detail-unassign-success": "{orgId}" } },
+        "v4/certificates-of-compliance/certificate-details#cancelledPageTitle": { "personas": ["all-users"], "path": "/{persona}/cancelled-submission", "query": { "orgId": "{cancelled}", "_wallHold": "" } }
       }
     },
     {
       "template": "accept-certificate",
-      "personas": ["admin-user"],
+      "personas": ["all-users"],
       "path": "/{persona}/accept-certificate",
       "query": { "orgId": "{pending}", "_wallHold": "1" },
       "errors": {
@@ -65,7 +64,7 @@
     },
     {
       "template": "cancel-certificate",
-      "personas": ["admin-user"],
+      "personas": ["all-users"],
       "path": "/{persona}/cancel-certificate",
       "query": { "orgId": "{pending}", "_wallHold": "1" },
       "errors": {
@@ -74,13 +73,13 @@
     },
     {
       "template": "cancel-certificate-check",
-      "personas": ["admin-user"],
+      "personas": ["all-users"],
       "path": "/{persona}/cancel-certificate-check",
       "query": { "orgId": "{pending}", "_wallHold": "1", "a21-csoc-cancel-reason": { "orgId": "{pending}", "reason": "incorrect-signer" } }
     }
   ],
   "flow": [
-    ["admin-user/certificates", "certificate-details"],
+    ["all-users/certificates", "certificate-details"],
     ["certificate-details", "accept-certificate"],
     ["certificate-details", "cancel-certificate"],
     ["cancel-certificate", "cancel-certificate-check"],

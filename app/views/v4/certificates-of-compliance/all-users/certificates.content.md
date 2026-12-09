@@ -1,6 +1,6 @@
 ---
 # Words on the admin user's list of certificates and statements of compliance
-# (admin-user/certificates.njk). Most of the list's own words are in the shared
+# (all-users/certificates.njk; the exploration admin user shows it too). Most of the list's own words are in the shared
 # list files; the words below are the ones this page adds.
 # Also uses the shared words in includes/common.content.md: "Error: ", Back to
 # home, and the deadline notice.

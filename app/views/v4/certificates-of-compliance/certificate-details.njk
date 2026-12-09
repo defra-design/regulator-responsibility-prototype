@@ -45,7 +45,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: words.back,
-    href: (journeyBase + "/certificates?producer-type=" + cert.type) if snapshot else (("/" + version + "/certificates-of-compliance/admin-user/certificates?producer-type=" + cert.type + "&tab=" + activeTab) if isAdmin else ("/" + version + "/certificates-of-compliance/basic-user/certificates?producer-type=" + cert.type))
+    href: journeyBase + "/certificates?producer-type=" + cert.type + (("&tab=" + activeTab) if isAdmin and not snapshot else "")
   }) }}
 {% endblock %}
 

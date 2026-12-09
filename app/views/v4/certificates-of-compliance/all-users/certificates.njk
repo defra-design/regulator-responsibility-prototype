@@ -1,5 +1,6 @@
 {# ============================================================
-   2.1 — certificates and statements of compliance, admin user.
+   2.1 — certificates and statements of compliance, all users (first release).
+   The exploration's admin user renders this page too, under its own address.
 
    The CSoC allocation journey's admin user list, run by 2.1's own instance of
    that journey (app/routes/v3/cdp-migration-allocation.js), with its own
@@ -7,7 +8,7 @@
    to this folder's regulator index.
    ============================================================ #}
 {% extends "layouts/" + version + ".njk" %}
-{% set words = pageContent("v4/certificates-of-compliance/admin-user/certificates") %}
+{% set words = pageContent("v4/certificates-of-compliance/all-users/certificates") %}
 {% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 
 {% block pageTitle %}
@@ -22,7 +23,7 @@
 {% endblock %}
 
 {% block content %}
-  {% set journeyBase = "/" + version + "/certificates-of-compliance/admin-user" %}
+  {# journeyBase comes from the route: /all-users, or the exploration's /admin-user #}
   {% set dataSourceId = "team-lead-search-data" %}
   {% set searchShowAssignedTo = true %}
   {% set listNoticeText = commonWords.deadlineNotice if deadlinePassed else "" %}

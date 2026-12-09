@@ -77,7 +77,7 @@ var PERSONAS = {
 // First release: everyone has the same functionality (user, 3 Nov 2026), so
 // its persona is "all-users", to tell it apart from the future iteration's
 // admin user and basic user (user, 9 Dec 2026). It is the admin user's person
-// and rights; the CSoC pages keep /admin-user/ in their path.
+// and rights; its CSoC pages are under /all-users/.
 PERSONAS['all-users'] = PERSONAS['admin-user']
 
 function basicUsers () {
@@ -125,17 +125,19 @@ function cleanSelection (value) {
 // ============================================
 //
 // Mounted on the folder's base path. ?persona= switches; otherwise the session
-// keeps whoever was chosen last, defaulting to the admin user. currentUser is
+// keeps whoever was chosen last, defaulting to all-users. currentUser is
 // re-asserted on every request because other journeys set it too.
 function personaMiddleware (urlBase) {
   return function (req, res, next) {
     var data = req.session.data
     if (PERSONAS[req.query.persona]) data[PERSONA_KEY] = req.query.persona
-    // The certificates pages carry the persona in their path, as the CSoC
-    // allocation journey does, so the path decides there.
-    var inPath = req.path.match(/\/(admin-user|basic-user)(\/|$)/)
-    if (inPath && !(inPath[1] === 'admin-user' && data[PERSONA_KEY] === 'all-users')) data[PERSONA_KEY] = inPath[1]
-    if (!PERSONAS[data[PERSONA_KEY]]) data[PERSONA_KEY] = 'admin-user'
+    // The certificates pages carry the persona in their path, so the path
+    // decides there: all-users is first release, admin-user and basic-user the
+    // exploration (briefs/2026-12-09-v4-csoc-all-users.md).
+    var inPath = req.path.match(/\/certificates-of-compliance\/(all-users|admin-user|basic-user)(\/|$)/)
+    if (inPath) data[PERSONA_KEY] = inPath[1]
+    // No choice yet: first release (user, 9 Dec 2026)
+    if (!PERSONAS[data[PERSONA_KEY]]) data[PERSONA_KEY] = 'all-users'
     var persona = data[PERSONA_KEY]
     var user = PERSONAS[persona]
     var current = data.currentUser
@@ -151,8 +153,8 @@ function personaMiddleware (urlBase) {
     res.locals.a21 = {
       persona: persona,
       isAdmin: persona !== 'basic-user',
-      // The persona as the CSoC page paths spell it
-      pathPersona: persona === 'all-users' ? 'admin-user' : persona,
+      // The persona's CSoC folder: first release, or the role split exploration
+      csocBase: urlBase + (persona === 'all-users' ? '' : '/explorations') + '/certificates-of-compliance/' + persona,
       base: urlBase
     }
     next()

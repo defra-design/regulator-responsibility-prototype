@@ -202,7 +202,7 @@ function buildListLocals (wf, data, opts) {
     headlineHeading: wf.headlineHeading,
     subNavValue: subNavValue,
     distributeHref: wf.distributeHref ? wf.distributeHref(o.base, subNavValue) : null,
-    assignCountBase: o.base ? o.base + '/admin-user/assign-count' : null,
+    assignCountBase: o.base ? o.base + '/' + (o.admin || 'admin-user') + '/assign-count' : null,
     extraTable: null
   }
 

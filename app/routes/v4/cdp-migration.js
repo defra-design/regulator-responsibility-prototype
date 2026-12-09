@@ -1973,24 +1973,42 @@ function registerCdpMigrationRoutes (router) {
   // allocation journey — the same code and templates, under this folder's URLs,
   // with its own session keys. Only the admin user and basic user journeys and
   // the bulk distribute screens; the scenario pages, regulator index, panel
-  // variant and the other operating models stay with the CSoC journey. Its
-  // pages are thin wrappers in certificates-of-compliance/ in this folder.
-  var csoc = csocAllocation.createCsocAllocation({
-    routeRoot: BASE + '/certificates-of-compliance',
-    keyPrefix: 'a21-csoc-',
-    // Accept and cancel decisions are main's, shared (decided 16 Oct 2026).
-    statusOverridesKey: 'mvp-coc-status-overrides',
-    onPersona: function (req, key) {
-      // The first release's all-users persona is the admin user: keep it.
-      if (key === 'team-lead' && req.session.data['a21-persona'] === 'all-users') return
-      req.session.data['a21-persona'] = key === 'team-lead' ? 'admin-user' : 'basic-user'
-    },
-    routeFilter: function (path) {
-      if (/\/(scenario|regulator-index)$/.test(path)) return false
-      return /\/certificates-of-compliance\/(admin-user|basic-user|distribute-settings|distribute-review)(\/|$)/.test(path)
-    }
+  // variant and the other operating models stay with the CSoC journey.
+  // Mounted twice, on one session state (briefs/2026-12-09-v4-csoc-all-users.md):
+  // first release as all-users, and the future admin user and basic user as an
+  // exploration. Both render the templates in certificates-of-compliance/.
+  function csocMount (routeRoot, admin, folders, personaFor) {
+    var pattern = new RegExp('^' + routeRoot + '/(' + folders + '|distribute-settings|distribute-review)(/|$)')
+    return csocAllocation.createCsocAllocation({
+      routeRoot: routeRoot,
+      viewRoot: BASE + '/certificates-of-compliance',
+      admin: admin,
+      keyPrefix: 'a21-csoc-',
+      // Accept and cancel decisions are main's, shared (decided 16 Oct 2026).
+      statusOverridesKey: 'mvp-coc-status-overrides',
+      onPersona: function (req, key) { req.session.data['a21-persona'] = personaFor(key) },
+      routeFilter: function (path) {
+        if (/\/(scenario|regulator-index)$/.test(path)) return false
+        return pattern.test(path)
+      }
+    })
+  }
+
+  // Old addresses, from before the move: the admin user's were first release,
+  // so they open all-users; the basic user's open the exploration. A form
+  // posted to one is sent on (308), so the decision is not lost.
+  router.all(/^\/certificates-of-compliance\/(admin-user|basic-user)(\/.*)?$/, function (req, res) {
+    var to = req.params[0] === 'admin-user' ? '/certificates-of-compliance/all-users' : '/explorations/certificates-of-compliance/basic-user'
+    var q = req.originalUrl.indexOf('?')
+    res.redirect(req.method === 'GET' || req.method === 'HEAD' ? 301 : 308,
+      '/' + version + to + (req.params[1] || '') + (q === -1 ? '' : req.originalUrl.slice(q)))
   })
+
+  var csoc = csocMount(BASE + '/certificates-of-compliance', 'all-users', 'all-users', function () { return 'all-users' })
   csoc.register(router)
+  var csocExplore = csocMount(BASE + '/explorations/certificates-of-compliance', 'admin-user', 'admin-user|basic-user',
+    function (key) { return key === 'team-lead' ? 'admin-user' : 'basic-user' })
+  csocExplore.register(router)
 
   // Design explorations live under /v4/explorations/, apart from release
   // work (briefs/2026-11-13-v4-explorations-folder.md). Their old paths
@@ -2113,7 +2131,7 @@ function registerCdpMigrationRoutes (router) {
     var certs = enrichCertificates(req.session.data['mvp-coc-status-overrides'] || {})
       .filter(function (c) { return inRegulatorPool(c.orgId) })
     res.render(VIEW + '/explorations/regulator-index/' + layout, {
-      queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csoc),
+      queues: allocationLayer.isAdmin(req) ? null : basicUserQueues(req, csocExplore),
       taskCounts: {
         registration: pending(withStatusOverrides(allRegistrations(), req), 'registrationStatus'),
         packaging: pending(withPackagingOverrides(loadPackagingData(), req), 'packagingStatus'),
