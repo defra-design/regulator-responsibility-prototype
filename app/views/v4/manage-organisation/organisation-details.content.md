@@ -111,6 +111,9 @@ person:
   remove: Remove
   # The row names, top to bottom
   rows:
+    # Only in the new applications view (?view=new); its value is the
+    # application's type, Approved person
+    applicationType: Application type
     status: Status
     companyRole: Company role
     # Only for a delegated person

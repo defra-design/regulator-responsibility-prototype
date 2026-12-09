@@ -37,7 +37,8 @@
   canNominate   — show the nominate link
   detailsBase   — "/v4/approved-persons", for accept, reject and transfer
   nominatedName, acceptedPerson, rejectedPerson — one-time banner subjects
-  newOnly       — page 1's view (?view=new): no Remove, no nominating and no
+  newOnly       — page 1's view (?view=new): no tabs (the approved person
+                  panel only), no Remove, no nominating and no
                   removed or nominated banner, as those are on the current
                   service's pages (briefs/2026-12-07-approved-people-three-pages.md)
      removed       — the removed person's name, once, or null
@@ -224,12 +225,13 @@
 
     {# One definition per tab. Only the approved person can be removed, and
        only the approved person tab offers nominating. Page 1's view
-       (?view=new) shows only the approved and delegated tabs (user, 9 Dec 2026). #}
+       (?view=new) has no tabs: its applications are only ever for an
+       approved person, so it shows that panel alone (user, 9 Dec 2026). #}
     {% set tabDefs = [
-      { id: "approved-person", label: words.tabs.approved.label, people: people.approved, empty: words.tabs.approved.empty, canRemove: true },
-      { id: "delegated-persons", label: words.tabs.delegated.label, people: people.delegated, empty: words.tabs.delegated.empty, canRemove: false }
+      { id: "approved-person", label: words.tabs.approved.label, people: people.approved, empty: words.tabs.approved.empty, canRemove: true }
     ] %}
     {% if not newOnly %}
+      {% set _ = tabDefs.push({ id: "delegated-persons", label: words.tabs.delegated.label, people: people.delegated, empty: words.tabs.delegated.empty, canRemove: false }) %}
       {% set _ = tabDefs.push({ id: "admin-users", label: words.tabs.admin.label, people: people.admin, empty: words.tabs.admin.empty, canRemove: false }) %}
       {% set _ = tabDefs.push({ id: "basic-users", label: words.tabs.basic.label, people: people.basic, empty: words.tabs.basic.empty, canRemove: false }) %}
     {% endif %}
@@ -238,6 +240,7 @@
        a tab with an application waiting to be accepted or rejected carries
        an MoJ notification badge, so it shows from whichever tab is open.
        Every panel is rendered, inactive ones hidden, as govukTabs does. #}
+    {% if not newOnly %}
     <div class="govuk-tabs" data-module="govuk-tabs">
       <h2 class="govuk-tabs__title">{{ words.tabs.title }}</h2>
       <ul class="govuk-tabs__list">
@@ -264,8 +267,9 @@
           </li>
         {% endfor %}
       </ul>
+    {% endif %}
     {% for tab in tabDefs %}
-      <div class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}" id="{{ tab.id }}">
+      <div{% if not newOnly %} class="govuk-tabs__panel{% if not loop.first %} govuk-tabs__panel--hidden{% endif %}"{% endif %} id="{{ tab.id }}">
         {% if tab.canRemove and nomination and not newOnly %}
           {# Nominated this session: waiting for the nominee to apply. #}
           {{ govukSummaryList({
@@ -286,6 +290,9 @@
             {# An auto-approved application says so, as the list does (user,
                3 Dec 2026). The Companies House check row is gone: the
                organisation type is in the summary above. #}
+            {% if app and newOnly %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.applicationType }, value: { text: app.type } }) %}
+            {% endif %}
             {% if app %}
               {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
               {% set statusText = words.person.autoAccepted if autoApproved else app.status %}
@@ -382,7 +389,9 @@
         {% endif %}
       </div>
     {% endfor %}
+    {% if not newOnly %}
     </div>
+    {% endif %}
 
     {# Application history and case notes, as certificate details have
        (brief 2026-12-03, S23). #}
