@@ -20,7 +20,9 @@
 {% macro refusedBanner(holder) %}
   {% set _words = pageContent("v4/includes/allocation/holder-message") %}
   {% if holder and holder.decisionRefused %}
-    {{ govukNotificationBanner({ text: _words.refusedBanner }) }}
+    {# role "alert": GOV.UK Frontend focuses the banner on load and it is
+       announced, as the success banners are. #}
+    {{ govukNotificationBanner({ text: _words.refusedBanner, role: "alert" }) }}
   {% endif %}
 {% endmacro %}
 
