@@ -1,7 +1,6 @@
 ---
 # Words on "What is the name of the nominated approved person?"
-# (new-ap-name.njk). The error messages come from
-# app/routes/v4/cdp-migration.js.
+# (new-ap-name.njk).
 section: Page title, back link, question, button and error title
 # Before the browser tab title when the page shows an error
 errorPrefix: "Error: "
@@ -13,4 +12,8 @@ legend: What is the name of the nominated approved person?
 firstName: First name
 lastName: Last name
 continue: Continue
+# When a box is left empty. Read by app/routes/v4/cdp-migration.js
+errors:
+  firstName: Enter a first name
+  lastName: Enter a last name
 ---

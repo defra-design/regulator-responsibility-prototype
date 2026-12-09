@@ -100,6 +100,11 @@ var regulatorNation = require('../../lib/v4/regulator-nation')
 var submissionHistory = require('../../lib/v4/submission-history')
 var generatedSubmissions = require('../../lib/generated-submissions')
 var searchTermRules = require('../../lib/v4/search-term')
+// Words come from words files, read when used, so an edit shows on the next
+// page load. Words that are kept in the session, compared, sorted on or
+// written to a file are read with load(), so they carry no edit marks; words
+// a page shows straight away with pageContent().
+var pageContent = require('../../lib/page-content')
 
 // Registration statuses are Pending, Queried, Granted, Refused — distinct from
 // the Pending / Accepted / Rejected the other two sections use.
@@ -415,22 +420,31 @@ function loadSchemeSubmissions (size) {
   })
 }
 
-// The sub-navigation's four lanes, by the label each one shows.
-var SUB_NAV_LABELS = {
-  'large-producer': 'Direct producers: Large',
-  'small-producer': 'Direct producers: Small',
-  'compliance-scheme-large': 'Compliance schemes: Large',
-  'compliance-scheme-small': 'Compliance schemes: Small'
+// The sub-navigation's four lanes, each with the key of the label it shows
+// in the registration list's words (producerTypeNav).
+var SUB_NAV_WORDS = {
+  'large-producer': 'large',
+  'small-producer': 'small',
+  'compliance-scheme-large': 'schemeLarge',
+  'compliance-scheme-small': 'schemeSmall'
+}
+function subNavLabel (lane) {
+  return pageContent.lookup('v4/registration/index', 'producerTypeNav', SUB_NAV_WORDS[lane])
 }
 
 // Packaging data's lanes: registration's direct producer lanes, by size, and
 // one compliance scheme lane, since a scheme's packaging data is one
 // submission, not a large and a small (decision, 3 Nov 2026). The size is in
-// the sub-navigation, so the list has no Organisation type column.
+// the sub-navigation, so the list has no Organisation type column. Each with
+// the key of its label in the packaging data list's words (producerTypeNav).
 var PD_LANES = {
-  'large-producer': SUB_NAV_LABELS['large-producer'],
-  'small-producer': SUB_NAV_LABELS['small-producer'],
-  'compliance-scheme': 'Compliance schemes'
+  'large-producer': 'large',
+  'small-producer': 'small',
+  'compliance-scheme': 'scheme'
+}
+// read: pageContent.load for the label written into the report.
+function pdLaneLabel (lane, read) {
+  return pageContent.lookup('v4/packaging-data/index', 'producerTypeNav', PD_LANES[lane], read)
 }
 
 // The lane a packaging data row sits in.
@@ -454,9 +468,10 @@ function pdLane (value) {
 // the lane it came from, because a result can sit outside the list on screen.
 function allRegistrations () {
   var rows = []
-  Object.keys(SUB_NAV_LABELS).forEach(function (lane) {
+  Object.keys(SUB_NAV_WORDS).forEach(function (lane) {
+    var laneLabel = subNavLabel(lane)
     scopedRegistrations(lane).forEach(function (row) {
-      rows.push(Object.assign({}, row, { lane: lane, laneLabel: SUB_NAV_LABELS[lane] }))
+      rows.push(Object.assign({}, row, { lane: lane, laneLabel: laneLabel }))
     })
   })
   return rows
@@ -644,6 +659,29 @@ var REG_DETAILS_BASE = '/' + version + BASE + '/registration'
 
 var ADMIN_USER_ID = allocationLayer.PERSONAS['admin-user'].id
 
+// A list's words for allocation, read on each use: its Team workload columns,
+// caption and headline in v4/includes/allocation/panel.content.md, and the
+// assign page's column headings in assign-to-basic-user.content.md, each in
+// the list's own group. createAllocation copies the caption and the headings
+// into its wf when it is called, so listWordsOnWf makes them getters there.
+function workloadColumn (list, key, status) {
+  return {
+    key: key,
+    status: status,
+    get label () { return pageContent.lookup('v4/includes/allocation/panel', list + '.workloadColumns', key) }
+  }
+}
+function listHeadline (list) {
+  return pageContent.lookup('v4/includes/allocation/panel', list, 'headlineHeading')
+}
+function listWordsOnWf (allocation, list) {
+  Object.defineProperties(allocation.wf, {
+    idLabel: { enumerable: true, get: function () { return pageContent.lookup('v4/includes/allocation/assign-to-basic-user', 'lists.' + list, 'id') } },
+    nameLabel: { enumerable: true, get: function () { return pageContent.lookup('v4/includes/allocation/assign-to-basic-user', 'lists.' + list, 'name') } },
+    workloadCaption: { enumerable: true, get: function () { return pageContent.lookup('v4/includes/allocation/panel', list, 'workloadCaption') } }
+  })
+}
+
 // Allocation for registration. A case is one submission, by reference, in
 // whichever of the four lanes it sits. Cancelled registrations are historical
 // records, so they are neither allocated nor counted.
@@ -653,20 +691,18 @@ var regAllocation = allocationLayer.createAllocation({
   listPage: 'index',
   idField: 'refNumber',
   rowLabelField: 'orgName',
-  idLabel: 'Reference number',
-  nameLabel: 'Organisation name',
+  // idLabel, nameLabel and workloadCaption: listWordsOnWf, below.
   statusField: 'registrationStatus',
   oldestFirst: newestFirst('submittedAt', 'orgName', true),
   poolStatus: 'Pending',
   activeStatuses: ['Pending', 'Queried'],
   workloadColumns: [
-    { key: 'queried', label: 'Queried', status: 'Queried' },
-    { key: 'pending', label: 'Pending', status: 'Pending' },
-    { key: 'granted', label: 'Granted', status: 'Granted' },
-    { key: 'refused', label: 'Refused', status: 'Refused' }
+    workloadColumn('registration', 'queried', 'Queried'),
+    workloadColumn('registration', 'pending', 'Pending'),
+    workloadColumn('registration', 'granted', 'Granted'),
+    workloadColumn('registration', 'refused', 'Refused')
   ],
-  workloadCaption: 'Caseload by basic user and submission status',
-  headlineHeading: 'Pending submissions',
+  get headlineHeading () { return listHeadline('registration') },
   subNavParam: 'producer-type',
   normaliseSubNav: function (value) {
     return LEGACY_SUB_NAV[value] || (REGISTRATION_SUB_NAV[value] ? value : 'large-producer')
@@ -687,16 +723,20 @@ var regAllocation = allocationLayer.createAllocation({
   // The producer's packaging data goes with its registration.
   afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) }
 })
+listWordsOnWf(regAllocation, 'registration')
 
 // Allocation for packaging data, approved and delegated people, and
 // organisation details: one case per submission (or request), Pending is the
 // pool, and the workload counts the three status tabs. Wording from the
 // packaging data and enrolment allocation explorations.
-var REVIEW_WORKLOAD = [
-  { key: 'pending', label: 'Pending', status: 'Pending' },
-  { key: 'accepted', label: 'Accepted', status: 'Accepted' },
-  { key: 'rejected', label: 'Rejected', status: 'Rejected' }
-]
+function reviewWorkload (list) {
+  return [
+    workloadColumn(list, 'pending', 'Pending'),
+    workloadColumn(list, 'accepted', 'Accepted'),
+    workloadColumn(list, 'rejected', 'Rejected')
+  ]
+}
+var PD_WORKLOAD = reviewWorkload('packagingData')
 
 var pdAllocation = allocationLayer.createAllocation({
   key: 'packaging-data',
@@ -705,16 +745,14 @@ var pdAllocation = allocationLayer.createAllocation({
   idField: 'refNumber',
   rowLabelField: 'orgName',
   idColumnField: 'orgId',
-  idLabel: 'Organisation ID',
-  nameLabel: 'Organisation name',
+  // idLabel, nameLabel and workloadCaption: listWordsOnWf, below.
   statusField: 'packagingStatus',
   oldestFirst: newestFirst('submittedAt', 'orgName', true),
   poolStatus: 'Pending',
   // A queried submission stays work, with whoever queried it.
   activeStatuses: ['Pending', 'Queried'],
-  workloadColumns: [REVIEW_WORKLOAD[0], { key: 'queried', label: 'Queried', status: 'Queried' }, REVIEW_WORKLOAD[1], REVIEW_WORKLOAD[2]],
-  workloadCaption: 'Caseload by basic user and submission status',
-  headlineHeading: 'Pending submissions',
+  workloadColumns: [PD_WORKLOAD[0], workloadColumn('packagingData', 'queried', 'Queried'), PD_WORKLOAD[1], PD_WORKLOAD[2]],
+  get headlineHeading () { return listHeadline('packagingData') },
   subNavParam: 'producer-type',
   normaliseSubNav: pdLane,
   allRows: function (req) { return withPackagingOverrides(loadPackagingData(), req) },
@@ -737,6 +775,7 @@ var pdAllocation = allocationLayer.createAllocation({
   // As registration's: Sun Europa and Euro Packaging for Assigned to me.
   seedFamilyHolders: { 900117: ADMIN_USER_ID, 565758: ADMIN_USER_ID }
 })
+listWordsOnWf(pdAllocation, 'packagingData')
 
 var apAllocation = allocationLayer.createAllocation({
   key: 'approved-persons',
@@ -745,15 +784,17 @@ var apAllocation = allocationLayer.createAllocation({
   idField: 'id',
   rowLabelField: 'organisation',
   idColumnField: 'submissionId',
-  idLabel: 'Organisation ID',
-  nameLabel: 'Organisation',
+  // idLabel, nameLabel and workloadCaption: listWordsOnWf, below.
   statusField: 'applicationStatus',
   poolStatus: 'Pending',
   activeStatuses: ['Pending'],
-  workloadColumns: REVIEW_WORKLOAD,
-  workloadCaption: 'Caseload by basic user and application status',
-  headlineHeading: 'Pending applications',
-  noun: 'application',
+  workloadColumns: reviewWorkload('approvedPersons'),
+  get headlineHeading () { return listHeadline('approvedPersons') },
+  // Read raw (load), as templates capitalise it.
+  get noun () {
+    var apListWords = pageContent.load('v4/approved-persons/index')
+    return apListWords.noun
+  },
   // The admin user's Completed is back (brief 2026-12-03): auto-approved
   // applications sit there, with a tag that shows they were verified.
   adminOmitTabs: [],
@@ -772,6 +813,7 @@ var apAllocation = allocationLayer.createAllocation({
   allRows: function (req) { return loadRequests(req, false, 'new') },
   rowsFor: function (req) { return loadRequests(req, false, 'new') }
 })
+listWordsOnWf(apAllocation, 'approvedPersons')
 
 var findRegistrationByRef = registrations.findByRef
 
@@ -817,9 +859,11 @@ function seededDecision (row, status) {
   var mm = h % 60
   var date = at.getDate() + ' ' + SEED_MONTHS[at.getMonth()] + ' ' + at.getFullYear()
   var time = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm
+  // Compared with the signed-in user's name, so read raw (load).
+  var activityWords = pageContent.load('v4/includes/allocation/activity')
   return {
     action: status,
-    by: SEEDED_DECIDERS[row.refNumber] || (people.length ? people[h % people.length].name : 'Unknown user'),
+    by: SEEDED_DECIDERS[row.refNumber] || (people.length ? people[h % people.length].name : activityWords.unknownUser),
     date: date,
     time: time,
     stamp: date + ' at ' + time
@@ -1091,30 +1135,28 @@ var AP_SESSION = {
 }
 
 // The regulators an application can be transferred to, from the signed-in
-// Environment Agency user. Wording from the live service's transfer page:
-// `label` is the radio, `name` is how the success banner names it — the live
-// service says "Northern Ireland Environment (NIEA)" on the radio and
-// "Northern Ireland Environment Agency (NIEA)" in the banner.
-var TRANSFER_REGULATORS = [
-  { value: 'niea', label: 'Northern Ireland Environment (NIEA)', name: 'Northern Ireland Environment Agency (NIEA)' },
-  { value: 'sepa', label: 'Scottish Environment Protection Agency (SEPA)', name: 'Scottish Environment Protection Agency (SEPA)' },
-  { value: 'nrw', label: 'Natural Resources Wales (NRW)', name: 'Natural Resources Wales (NRW)' }
-]
+// Environment Agency user. Wording from the live service's transfer page, in
+// approved-persons/transfer-organisation.content.md: `label` is the radio,
+// `name` is how the success banner names it — the live service says
+// "Northern Ireland Environment (NIEA)" on the radio and "Northern Ireland
+// Environment Agency (NIEA)" in the banner. The banner's name is kept in the
+// session, so it is read raw (load); the radio's is shown straight away.
+function transferRegulators () {
+  var transferWords = pageContent.pageContent('v4/approved-persons/transfer-organisation')
+  var transferRawWords = pageContent.load('v4/approved-persons/transfer-organisation')
+  return Object.keys(transferRawWords.regulators).map(function (value) {
+    return { value: value, label: transferWords.regulators[value].label, name: transferRawWords.regulators[value].name }
+  })
+}
 
 // The EA Enrolment Tracker's 8 rejection reasons, word for word (its
 // Reference tab), then Other with the regulator's own words (user, 3 Dec 2026).
-var REJECTION_REASONS = [
-  'The company details are incorrect.',
-  'The application has been withdrawn.',
-  'We are unable to approve the nominated Approved Person as they do not appear on Companies House as a Director or the Company Secretary.',
-  'We are unable to approve the nominated Approved Person as the name submitted does not match that of any Director or the Company Secretary listed on Companies House.',
-  'We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role.',
-  'We are unable to approve the nominated Approved Person because we have not been provided with evidence required to establish that they satisfy this role.',
-  'We are unable to approve the nominated Delegate because we have not been provided with evidence required to establish that they satisfy this role.',
-  'The application has been submitted to the incorrect National Regulator.'
-].map(function (text, i) { return { value: 'reason-' + (i + 1), text: text } })
-// Placeholders until content design gives the wording (brief section 4).
-var REJECT_ERRORS = { noReason: '[Error message]', noOther: '[Error message]' }
+// In approved-persons/reject-application.content.md. read: pageContent.load
+// for the reason kept with the decision.
+function rejectionReasons (read) {
+  var reasons = (read || pageContent.pageContent)('v4/approved-persons/reject-application').reasons
+  return Object.keys(reasons).map(function (value) { return { value: value, text: reasons[value] } })
+}
 
 var AP_LIST_URL = '/' + version + BASE + '/approved-persons/index'
 var AP_DETAILS_BASE = '/' + version + BASE + '/approved-persons'
@@ -1200,32 +1242,43 @@ applications.getApplicants(null, { withEnrolments: true, recentPending: true }).
 // Unverfied is entered manually"; changes and delegated people (no check)
 // are Unverified too. A "no match" can't happen: the front end only offers
 // names that are on Companies House (user, 3 Dec 2026).
+// The tags' words are in approved-persons/includes/applications-tabs.content.md
+// (checkTags), read once per list by the caller and passed to chCheckFor.
 var CH_CHECK_TAGS = {
-  verified: { text: 'Verified', classes: 'govuk-tag--green', sortValue: '3' },
-  'not-on-companies-house': { text: 'Other company type', classes: 'govuk-tag--orange', sortValue: '1' },
-  'entered-by-hand': { text: 'Unverified', classes: 'govuk-tag--orange', sortValue: '2' },
-  review: { text: 'Unverified', classes: 'govuk-tag--orange', sortValue: '2' }
+  verified: { classes: 'govuk-tag--green', sortValue: '3' },
+  'not-on-companies-house': { classes: 'govuk-tag--orange', sortValue: '1' },
+  'entered-by-hand': { classes: 'govuk-tag--orange', sortValue: '2' },
+  review: { classes: 'govuk-tag--orange', sortValue: '2' }
+}
+function chCheckWords () {
+  var words = {}
+  Object.keys(CH_CHECK_TAGS).forEach(function (key) {
+    words[key] = pageContent.lookup('v4/approved-persons/includes/applications-tabs', 'checkTags', key)
+  })
+  return words
 }
 // History: the approved people workflow's labels, then the events this brief
 // adds, as placeholders. A function, so the words are read on each use.
 function apActivityLabels () {
+  var activityWords = pageContent.pageContent('v4/includes/allocation/activity')
   return Object.assign({}, allocationWorkflows.approvedPersonsActivityLabels(), {
-    autoApproved: '[Body]',
-    removed: '[Body]',
-    notified: '[Body]'
+    autoApproved: activityWords.approvedPeopleEvents.autoApproved,
+    removed: activityWords.approvedPeopleEvents.removed,
+    notified: activityWords.approvedPeopleEvents.notified
   })
 }
 
 // The check result for one application: a new approved person's from the
 // data, otherwise "needs review" (changes and delegated people, always).
-function chCheckFor (person, record) {
+// tagWords: chCheckWords().
+function chCheckFor (person, record, tagWords) {
   var entry = person.type === 'Approved person' ? chChecks[person.id] : null
   var key = entry ? entry.check : 'review'
   var tag = CH_CHECK_TAGS[key]
   return {
     key: key,
     isNew: !!entry,
-    tagText: tag.text,
+    tagText: tagWords[key],
     tagClasses: tag.classes,
     sortValue: tag.sortValue,
     // The record's organisationType, as the live enrolment request shows it
@@ -1253,6 +1306,7 @@ function loadRequests (req, uncapped, scope) {
   var demoted = demotedOrgIds(req)
   var removedIds = removedPersonIds(req)
   var rows = []
+  var tagWords = chCheckWords()
   // Another nation's producers are never this regulator's, as a transfer.
   applications.getApplicants(function (orgId) { return !!transfers[orgId] || !inRegulatorPool(orgId) }, { withEnrolments: true, recentPending: true }).forEach(function (a) {
     var record = a.record
@@ -1262,7 +1316,7 @@ function loadRequests (req, uncapped, scope) {
     if (a.person.type === 'Delegated person' && demoted.indexOf(record.orgId) !== -1 &&
       (a.person.applicationStatus || 'Pending') === 'Pending') return
     var person = withApplicationOverride(a.person, bag)
-    var check = chCheckFor(a.person, record)
+    var check = chCheckFor(a.person, record, tagWords)
     var autoApproved = check.key === 'verified' && person.status === 'Accepted'
     var status = person.status
     // Removed after the decision: flagged in the status column (user, 3 Dec 2026).
@@ -1384,10 +1438,12 @@ var ACC_SESSION = {
 var ACC_LIST_URL = '/' + version + BASE + '/manage-account/index'
 var ACC_SECTION_BASE = '/' + version + BASE + '/manage-account'
 
-// The radios post "basic" or "admin"; the table shows the label.
-var USER_TYPE_LABELS = {
-  basic: 'Basic user',
-  admin: 'Admin user'
+// The radios post "basic" or "admin"; the table shows the label, from
+// manage-account/check-details.content.md. read: pageContent.load for the
+// label an invitation keeps.
+function userTypeLabel (value, read) {
+  var types = (read || pageContent.pageContent)('v4/manage-account/check-details').userTypes
+  return types[value] || types.basic
 }
 
 // The live page sorts invitations above members, each group alphabetically
@@ -1462,9 +1518,12 @@ function findMember (req, id) {
 // Mapped for display only, and only on the two pages that mirror the live
 // screens. The stored typeLabel is untouched, so registration's Large / Small
 // lanes and the packaging data file names still work off it.
+// The words are in manage-organisation/search-results.content.md, read raw
+// (load), as the organisation view exploration compares them.
 function liveOrgType (org) {
   if (!org) return ''
-  return org.typeLabel === 'Compliance scheme' ? 'Compliance scheme' : 'Direct producer'
+  var orgTypeWords = pageContent.load('v4/manage-organisation/search-results')
+  return org.typeLabel === 'Compliance scheme' ? orgTypeWords.organisationTypes.complianceScheme : orgTypeWords.organisationTypes.directProducer
 }
 
 function withLiveType (org) {
@@ -1675,9 +1734,10 @@ function nominationItems (orgId, req) {
     })
   })
 
+  var selectWords = pageContent.pageContent('v4/manage-organisation/select-new-ap')
   items.push({
     value: 'someone-new',
-    text: 'Someone new',
+    text: selectWords.someoneNew,
     checked: chosen === 'someone-new'
   })
   return items
@@ -1705,7 +1765,9 @@ function completeRemoval (req) {
 
   if (personId && removed.indexOf(personId) === -1) removed.push(personId)
   req.session.data[ORG_SESSION.REMOVED_PERSON_IDS] = removed
-  req.session.data[ORG_SESSION.REMOVED] = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] || 'Removed'
+  // Kept in the session, so read raw (load).
+  var orgPageWords = pageContent.load('v4/manage-organisation/organisation-details')
+  req.session.data[ORG_SESSION.REMOVED] = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] || orgPageWords.banners.removed.unknownName
 
   recordNomination(req, orgId)
   clearAnswers(req)
@@ -1717,9 +1779,11 @@ function recordApEvent (req, orgId, event) {
   var bag = req.session.data[AP_SESSION.HISTORY] || {}
   var user = req.session.data.currentUser || {}
   var now = new Date()
+  // Kept in the session, so read raw (load).
+  var activityWords = pageContent.load('v4/includes/allocation/activity')
   ;(bag[orgId] = bag[orgId] || []).push(Object.assign({
     kind: 'system',
-    by: user.name || user.roleLabel || 'Current user',
+    by: user.name || user.roleLabel || activityWords.currentUser,
     dateText: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
     timeText: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
     sortKey: now.toISOString()
@@ -1748,10 +1812,11 @@ function apHistoryFor (req, orgId) {
   var bag = getApplicationOverrides(req)
   var items = []
   function sortKey (date, time) { return toIsoDateTime(date, time) || '' }
+  var tagWords = chCheckWords()
   applications.getApplicants(function (o) { return String(o) !== String(orgId) }, { withEnrolments: true, recentPending: true }).forEach(function (a) {
     var p = a.person
     var date = p.applicationDate || a.record.date
-    var check = chCheckFor(p, a.record)
+    var check = chCheckFor(p, a.record, tagWords)
     items.push({ kind: 'system', event: 'submitted', detail: p.name, dateText: date, timeText: p.applicationTime, sortKey: sortKey(date, p.applicationTime) })
     // No separate check row: it repeated the submission row (user, 3 Dec 2026).
     if (check.key === 'verified' && p.applicationStatus === 'Accepted') {
@@ -1879,16 +1944,18 @@ function basicUserQueues (req, csoc) {
       groups: groups
     }
   }
-  var DIRECT = 'Direct producers'
+  // The explorations dashboard's words, shown straight away.
+  var dashboardWords = pageContent.pageContent('v4/explorations/regulator-index/dashboard')
+  var DIRECT = dashboardWords.directProducers
   var directRegistrations = scopedRegistrations('large-producer').concat(scopedRegistrations('small-producer'))
   return [
-    queue('registration', 'Registration', [group(DIRECT,
+    queue('registration', dashboardWords.queues.registration, [group(DIRECT,
       mine(regAllocation, withStatusOverrides(directRegistrations, req), 'registrationStatus', ['Pending', 'Queried']))]),
-    queue('packaging', 'Packaging', [group(DIRECT,
+    queue('packaging', dashboardWords.queues.packaging, [group(DIRECT,
       mine(pdAllocation, withPackagingOverrides(loadPackagingData().filter(function (r) { return r.producerType === 'direct-producer' }), req), 'packagingStatus', ['Pending', 'Queried']))]),
-    queue('certificates', 'CSoC', [group(DIRECT,
+    queue('certificates', dashboardWords.queues.certificates, [group(DIRECT,
       csoc.getCaseworkerItems(req, userId, version).filter(function (c) { return c.type === 'direct-producer' }))]),
-    queue('people', 'People applications', [group(null,
+    queue('people', dashboardWords.queues.people, [group(null,
       mine(apAllocation, loadRequests(req, false, 'new'), 'applicationStatus', ['Pending']))])
   ]
 }
@@ -2100,7 +2167,7 @@ function registerCdpMigrationRoutes (router) {
   router.get(BASE + '/manage-account/check-details', function (req, res) {
     res.render(VIEW + '/manage-account/check-details', {
       email: req.session.data[ACC_SESSION.EMAIL],
-      userType: USER_TYPE_LABELS[req.session.data[ACC_SESSION.USER_TYPE]] || USER_TYPE_LABELS.basic,
+      userType: userTypeLabel(req.session.data[ACC_SESSION.USER_TYPE]),
       version: version
     })
   })
@@ -2115,7 +2182,8 @@ function registerCdpMigrationRoutes (router) {
     invitations.push({
       id: 'a21acc-invite-' + (invitations.length + 1),
       email: email,
-      userType: USER_TYPE_LABELS[userType] || USER_TYPE_LABELS.basic,
+      // Kept with the invitation in the session, so read raw (load).
+      userType: userTypeLabel(userType, pageContent.load),
       status: 'pending'
     })
 
@@ -2178,7 +2246,11 @@ function registerCdpMigrationRoutes (router) {
     dateSubmitted: function (r) { return r.submittedAt || '' },
     year: function (r) { return String(r.year || '') },
     resubmissionStatus: function (r) { return r.resubmissionStatus || 'zzz' },
-    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' },
+    // The words the Type column shows, read raw (load) as they are sorted on.
+    type: function (r) {
+      var regTabsWords = pageContent.load('v4/registration/includes/submissions-tabs')
+      return r.isResubmission ? regTabsWords.submissionType.resubmission : regTabsWords.submissionType.firstSubmission
+    },
     area: function (r) { return r.area || '' }
   }, ALLOCATION_SORT_COLUMNS)
 
@@ -2261,18 +2333,21 @@ function registerCdpMigrationRoutes (router) {
     // The list's own columns, then the contact details a regulator chases a
     // submission on. The file holds every tab at once, so each row carries its
     // own status: a re-submission's reads Accepted or Rejected, as its tag does.
+    // The words are the list's (registration/index.content.md), read raw
+    // (load), as they are written to a file.
+    var regReportWords = pageContent.load('v4/registration/index')
     var columns = [
-      { label: 'Organisation name', value: function (r) { return r.orgName } },
-      { label: 'Organisation ID', value: function (r) { return r.orgId } },
-      { label: 'Reference number', value: function (r) { return r.refNumber } },
-      { label: 'Date submitted', value: function (r) { return r.date } },
-      { label: 'Relevant year', value: function (r) { return r.year } },
-      { label: 'Submission status', value: function (r) { return r.displayStatus || r.registrationStatus } },
-      { label: 'Telephone', value: function (r) { return r.telephone } },
-      { label: 'Email', value: function (r) { return r.email } }
+      { label: regReportWords.report.columns.orgName, value: function (r) { return r.orgName } },
+      { label: regReportWords.report.columns.orgId, value: function (r) { return r.orgId } },
+      { label: regReportWords.report.columns.reference, value: function (r) { return r.refNumber } },
+      { label: regReportWords.report.columns.dateSubmitted, value: function (r) { return r.date } },
+      { label: regReportWords.report.columns.year, value: function (r) { return r.year } },
+      { label: regReportWords.report.columns.submissionStatus, value: function (r) { return r.displayStatus || r.registrationStatus } },
+      { label: regReportWords.report.columns.telephone, value: function (r) { return r.telephone } },
+      { label: regReportWords.report.columns.email, value: function (r) { return r.email } }
     ]
     // Every area is in the file, each row with its own (brief S17).
-    if (areaFilterOn(req)) columns.splice(5, 0, { label: 'Area', value: function (r) { return r.area } })
+    if (areaFilterOn(req)) columns.splice(5, 0, { label: regReportWords.areaFlag.reportArea, value: function (r) { return r.area } })
 
     var downloadedOn = new Date()
     var titleDate = downloadedOn.toLocaleDateString('en-GB', {
@@ -2281,8 +2356,11 @@ function registerCdpMigrationRoutes (router) {
 
     // A title row above the header, so a file opened away from the service
     // still says which list it is and when it was taken.
-    var lines = [csvEscape((REGISTRATION_SUB_NAV[producerType] || 'Large producer') +
-      ' registration submissions, ' + titleDate)]
+    // {type} is the producer type value from the data.
+    var lines = [csvEscape(pageContent.fill(regReportWords.report.title, {
+      type: REGISTRATION_SUB_NAV[producerType] || 'Large producer',
+      date: titleDate
+    }))]
     lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
     rows.forEach(function (row) {
       lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
@@ -2391,7 +2469,7 @@ function registerCdpMigrationRoutes (router) {
       activity: registrationActivity(req, historyFamily, submission.refNumber, { notesKey: registrationNotesKey(submission.refNumber) }),
       addCommentUrl: REG_DETAILS_BASE + '/add-note',
       commentError: takeCaseNoteError(req, registrationNotesKey(submission.refNumber)),
-      activityLabels: REGISTRATION_ACTIVITY_LABELS,
+      activityLabels: registrationActivityLabels(),
       // The Area row, from the organisation's address as the lists use (brief S11).
       area: areaFilterOn(req) ? regulatorNation.areaOf(submission.orgId) : null,
       version: version
@@ -2429,7 +2507,9 @@ function registerCdpMigrationRoutes (router) {
   function addCaseNote (req, key, text) {
     var user = req.session.data.currentUser || {}
     var bag = req.session.data[CASE_NOTES] || {}
-    bag[key] = (bag[key] || []).concat([{ author: user.name || 'Unknown user', text: text, timestamp: new Date().toISOString() }])
+    // Kept in the session, so read raw (load).
+    var activityWords = pageContent.load('v4/includes/allocation/activity')
+    bag[key] = (bag[key] || []).concat([{ author: user.name || activityWords.unknownUser, text: text, timestamp: new Date().toISOString() }])
     req.session.data[CASE_NOTES] = bag
   }
 
@@ -2521,16 +2601,11 @@ function registerCdpMigrationRoutes (router) {
     return h12 + (min ? ':' + (min < 10 ? '0' : '') + min : '') + (h < 12 ? 'am' : 'pm')
   }
 
-  var REGISTRATION_ACTIVITY_LABELS = {
-    submitted: 'Registration submitted',
-    queried: 'Queried registration',
-    granted: 'Granted registration',
-    refused: 'Refused registration',
-    cancelled: 'Cancelled registration',
-    'resubmission-submitted': 'Re-submission submitted',
-    'resubmission-queried': 'Queried re-submission',
-    'resubmission-accepted': 'Accepted re-submission',
-    'resubmission-rejected': 'Rejected re-submission'
+  // The bold lead for each event in the Submission history section, from
+  // the details page's words, read on each use.
+  function registrationActivityLabels () {
+    var regDetailsWords = pageContent.pageContent('v4/registration/registration-details')
+    return regDetailsWords.historyFlag.activityEvents
   }
 
   function detailsUrlFor (refNumber) {
@@ -2588,7 +2663,8 @@ function registerCdpMigrationRoutes (router) {
     var choice = req.body['confirm-grant']
 
     if (choice !== 'yes' && choice !== 'no') {
-      var errText = 'Select yes or no'
+      var grantWords = pageContent.pageContent('v4/registration/grant-registration')
+      var errText = grantWords.error
       return renderDecision(res, 'grant-registration', match, {
         summary: [{ text: errText, href: '#confirm-grant' }],
         confirmGrant: { text: errText }
@@ -2620,7 +2696,8 @@ function registerCdpMigrationRoutes (router) {
     var reason = (req.body['query-reason'] || '').trim()
 
     if (!reason) {
-      var errText = 'Enter why you are querying this registration'
+      var regQueryWords = pageContent.pageContent('v4/registration/query-registration')
+      var errText = regQueryWords.error
       return renderDecision(res, 'query-registration', match, {
         summary: [{ text: errText, href: '#query-reason' }],
         queryReason: { text: errText }
@@ -2648,7 +2725,8 @@ function registerCdpMigrationRoutes (router) {
     var reason = (req.body['refuse-reason'] || '').trim()
 
     if (!reason) {
-      var errText = match.record.isResubmission ? 'Enter why you are rejecting this re-submission' : 'Enter why you are refusing this registration'
+      var refuseWords = pageContent.pageContent('v4/registration/refuse-registration')
+      var errText = match.record.isResubmission ? refuseWords.error.resubmission : refuseWords.error.original
       return renderDecision(res, 'refuse-registration', match, {
         summary: [{ text: errText, href: '#refuse-reason' }],
         refuseReason: { text: errText }
@@ -2691,7 +2769,8 @@ function registerCdpMigrationRoutes (router) {
     var reason = (req.body['cancel-reason'] || '').trim()
 
     if (!reason) {
-      var errText = 'Enter why you are cancelling this registration'
+      var regCancelWords = pageContent.pageContent('v4/registration/cancel-registration')
+      var errText = regCancelWords.error
       return renderDecision(res, 'cancel-registration', match, {
         summary: [{ text: errText, href: '#cancel-reason' }],
         cancelReason: { text: errText }
@@ -2827,7 +2906,8 @@ function registerCdpMigrationRoutes (router) {
     var choice = req.body['confirm-accept']
     if (choice !== 'yes' && choice !== 'no') {
       // The same message as the other v4 accept and grant pages.
-      var errText = 'Select yes or no'
+      var apAcceptWords = pageContent.pageContent('v4/approved-persons/accept-application')
+      var errText = apAcceptWords.error
       return renderAccept(res, person, record, {
         errors: { confirmAccept: { text: errText } },
         errorList: [{ text: errText, href: '#confirm-accept' }]
@@ -2857,7 +2937,7 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/approved-persons/reject-application', Object.assign({
       person: person,
       organisation: record,
-      reasons: REJECTION_REASONS,
+      reasons: rejectionReasons(),
       detailsBase: AP_DETAILS_BASE,
       version: version
     }, extra || {}))
@@ -2877,18 +2957,20 @@ function registerCdpMigrationRoutes (router) {
 
     var choice = String(req.body['rejection-reason'] || '')
     var otherText = String(req.body['rejection-reason-other'] || '').trim()
-    var fixed = REJECTION_REASONS.filter(function (r) { return r.value === choice })[0]
+    // The reason is kept with the decision, so read raw (load).
+    var fixed = rejectionReasons(pageContent.load).filter(function (r) { return r.value === choice })[0]
+    var apRejectWords = pageContent.pageContent('v4/approved-persons/reject-application')
     if (!fixed && choice !== 'other') {
       return renderReject(res, person, record, {
-        errors: { reason: { text: REJECT_ERRORS.noReason } },
-        errorList: [{ text: REJECT_ERRORS.noReason, href: '#rejection-reason' }]
+        errors: { reason: { text: apRejectWords.errors.noReason } },
+        errorList: [{ text: apRejectWords.errors.noReason, href: '#rejection-reason' }]
       })
     }
     if (choice === 'other' && !otherText) {
       return renderReject(res, person, record, {
         chosen: 'other',
-        errors: { other: { text: REJECT_ERRORS.noOther } },
-        errorList: [{ text: REJECT_ERRORS.noOther, href: '#rejection-reason-other' }]
+        errors: { other: { text: apRejectWords.errors.noOther } },
+        errorList: [{ text: apRejectWords.errors.noOther, href: '#rejection-reason-other' }]
       })
     }
 
@@ -2911,7 +2993,7 @@ function registerCdpMigrationRoutes (router) {
     res.render(VIEW + '/approved-persons/transfer-organisation', Object.assign({
       personId: personId,
       organisation: request.record,
-      regulators: TRANSFER_REGULATORS,
+      regulators: transferRegulators(),
       detailsBase: AP_DETAILS_BASE,
       version: version
     }, extra || {}))
@@ -2933,19 +3015,20 @@ function registerCdpMigrationRoutes (router) {
     if (!request) return res.redirect(AP_LIST_URL)
     if (cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
 
-    var regulator = TRANSFER_REGULATORS.filter(function (r) {
+    var regulator = transferRegulators().filter(function (r) {
       return r.value === req.body['transfer-regulator']
     })[0]
     var reason = regulator ? String(req.body['transfer-reason-' + regulator.value] || '').trim() : ''
 
     if (!regulator || !reason) {
+      var transferErrorWords = pageContent.pageContent('v4/approved-persons/transfer-organisation')
       var errors = {}
       var errorList = []
       if (!regulator) {
-        errors.regulator = { text: 'Select which regulator to transfer this application to' }
+        errors.regulator = { text: transferErrorWords.errors.regulator }
         errorList.push({ text: errors.regulator.text, href: '#transfer-regulator' })
       } else {
-        errors.reason = { text: 'Enter why you’re transferring this application' }
+        errors.reason = { text: transferErrorWords.errors.reason }
         errorList.push({ text: errors.reason.text, href: '#transfer-reason-' + regulator.value })
       }
       return renderTransfer(res, personId, request, {
@@ -2975,7 +3058,11 @@ function registerCdpMigrationRoutes (router) {
     organisationId: function (r) { return String(r.orgId || '') },
     dateSubmitted: function (r) { return r.submittedAt || '' },
     period: function (r) { return r.periodSortKey || '' },
-    type: function (r) { return r.isResubmission ? 'Re-submission' : 'First submission' },
+    // The words the Type column shows, read raw (load) as they are sorted on.
+    type: function (r) {
+      var pdTabsWords = pageContent.load('v4/packaging-data/includes/submissions-tabs')
+      return r.isResubmission ? pdTabsWords.submissionType.resubmission : pdTabsWords.submissionType.firstSubmission
+    },
     area: function (r) { return r.area || '' }
   }, ALLOCATION_SORT_COLUMNS)
 
@@ -3015,7 +3102,7 @@ function registerCdpMigrationRoutes (router) {
       exportSort: serverListLib.parseSort(req.query.sort, PD_SORT_COLUMNS) ? req.query.sort : null,
       decision: decision,
       producerType: producerType,
-      pdSubNav: Object.keys(PD_LANES).map(function (lane) { return { value: lane, label: PD_LANES[lane] } }),
+      pdSubNav: Object.keys(PD_LANES).map(function (lane) { return { value: lane, label: pdLaneLabel(lane) } }),
       searchTerm: searchTerm,
       searchError: searchTermRules.tooShort(searchTerm) ? searchTermRules.minLengthText : null,
       // Across both producer types, as registration's search covers all its
@@ -3023,7 +3110,7 @@ function registerCdpMigrationRoutes (router) {
       searchResults: (function (results) {
         return tree ? withPreviousSubmissions(results, everyPackaging, packagingHref) : results
       })(withArea(ownSearch(req, pdAllocation.stamp(req, searchPackaging(everyPackaging, searchTerm))))
-        .map(function (s) { return Object.assign({}, s, { laneLabel: PD_LANES[s.lane] }) })),
+        .map(function (s) { return Object.assign({}, s, { laneLabel: pdLaneLabel(s.lane) }) })),
       resubmissionTree: tree,
       version: version
     }, areaLocals(req)))
@@ -3058,18 +3145,21 @@ function registerCdpMigrationRoutes (router) {
     // tab is a single status and this file is all of them at once. Organisation
     // type is in the file on both lanes, though the schemes lane hides it on
     // screen — every row there holds the same value.
+    // The words are the list's (packaging-data/index.content.md), read raw
+    // (load), as they are written to a file.
+    var pdReportWords = pageContent.load('v4/packaging-data/index')
     var columns = [
-      { label: 'Organisation name', value: function (r) { return r.orgName } },
-      { label: 'Organisation ID', value: function (r) { return r.orgId } },
-      { label: 'Organisation type', value: function (r) { return r.typeLabel } },
-      { label: 'Date submitted', value: function (r) { return r.date } },
-      { label: 'Submission period', value: function (r) { return r.SubmissionPeriod } },
-      { label: 'Submission status', value: function (r) { return r.packagingStatus } },
-      { label: 'Telephone', value: function (r) { return r.telephone } },
-      { label: 'Email', value: function (r) { return r.email } }
+      { label: pdReportWords.report.columns.orgName, value: function (r) { return r.orgName } },
+      { label: pdReportWords.report.columns.orgId, value: function (r) { return r.orgId } },
+      { label: pdReportWords.report.columns.organisationType, value: function (r) { return r.typeLabel } },
+      { label: pdReportWords.report.columns.dateSubmitted, value: function (r) { return r.date } },
+      { label: pdReportWords.report.columns.submissionPeriod, value: function (r) { return r.SubmissionPeriod } },
+      { label: pdReportWords.report.columns.submissionStatus, value: function (r) { return r.packagingStatus } },
+      { label: pdReportWords.report.columns.telephone, value: function (r) { return r.telephone } },
+      { label: pdReportWords.report.columns.email, value: function (r) { return r.email } }
     ]
     // Every area is in the file, each row with its own (brief S17).
-    if (areaFilterOn(req)) columns.splice(5, 0, { label: 'Area', value: function (r) { return r.area } })
+    if (areaFilterOn(req)) columns.splice(5, 0, { label: pdReportWords.areaFlag.reportArea, value: function (r) { return r.area } })
 
     var downloadedOn = new Date()
     var titleDate = downloadedOn.toLocaleDateString('en-GB', {
@@ -3078,8 +3168,10 @@ function registerCdpMigrationRoutes (router) {
 
     // A title row above the header, so a file opened away from the service
     // still says which list it is and when it was taken.
-    var lines = [csvEscape(PD_LANES[producerType] +
-      ' packaging data submissions, ' + titleDate)]
+    var lines = [csvEscape(pageContent.fill(pdReportWords.report.title, {
+      type: pdLaneLabel(producerType, pageContent.load),
+      date: titleDate
+    }))]
     lines.push(columns.map(function (col) { return csvEscape(col.label) }).join(','))
     rows.forEach(function (row) {
       lines.push(columns.map(function (col) { return csvEscape(col.value(row)) }).join(','))
@@ -3138,15 +3230,11 @@ function registerCdpMigrationRoutes (router) {
     return false
   }
 
-  var PACKAGING_ACTIVITY_LABELS = {
-    submitted: 'Packaging data submitted',
-    accepted: 'Accepted packaging data',
-    rejected: 'Rejected packaging data',
-    queried: 'Queried packaging data',
-    'resubmission-submitted': 'Re-submission submitted',
-    'resubmission-accepted': 'Accepted re-submission',
-    'resubmission-rejected': 'Rejected re-submission',
-    'resubmission-queried': 'Queried re-submission'
+  // The bold lead for each event in the Submission history section, from
+  // the details page's words, read on each use.
+  function packagingActivityLabels () {
+    var pdDetailsWords = pageContent.pageContent('v4/packaging-data/submission-details')
+    return pdDetailsWords.historyFlag.activityEvents
   }
 
   // The packaging data submission at ?ref with this session's decisions, and
@@ -3201,7 +3289,7 @@ function registerCdpMigrationRoutes (router) {
       }),
       addCommentUrl: PD_DETAILS_BASE + '/add-note',
       commentError: takeCaseNoteError(req, 'packaging:' + ref),
-      activityLabels: PACKAGING_ACTIVITY_LABELS,
+      activityLabels: packagingActivityLabels(),
       acceptSuccess: acceptSuccess,
       rejectSuccess: rejectSuccess,
       querySuccess: querySuccess,
@@ -3244,7 +3332,8 @@ function registerCdpMigrationRoutes (router) {
     if (!pdMayDecide(req, res, row)) return
     var reason = String(req.body['query-reason'] || '').trim()
     if (!reason) {
-      var errText = 'Enter the reason for querying this submission'
+      var pdQueryWords = pageContent.pageContent('v4/packaging-data/query-submission')
+      var errText = pdQueryWords.error
       return res.render(VIEW + '/packaging-data/query-submission', {
         submission: row,
         ref: row.refNumber,
@@ -3292,7 +3381,8 @@ function registerCdpMigrationRoutes (router) {
     if (!choice) {
       // Carried verbatim from the CDP packaging data route, which asks the
       // same question (option 3's cdp-packaging-data.js, accept action, since deleted).
-      var acceptError = 'Select yes or no'
+      var pdAcceptWords = pageContent.pageContent('v4/packaging-data/accept-submission')
+      var acceptError = pdAcceptWords.error
       return res.render(VIEW + '/packaging-data/accept-submission', {
         submission: row,
         ref: row.refNumber,
@@ -3340,18 +3430,19 @@ function registerCdpMigrationRoutes (router) {
     // The live service errors when the form is submitted empty. Both fields
     // are required there. Both messages are ported, not invented — see the
     // comments on them below.
+    var pdRejectWords = pageContent.pageContent('v4/packaging-data/reject-submission')
     var errors = {}
     var errorList = []
     if (!reason) {
       // Carried verbatim from the CDP packaging data route, which rejects the
       // same thing (option 3's cdp-packaging-data.js, reject action, since deleted).
-      var reasonError = 'Enter why you are rejecting this packaging data submission'
+      var reasonError = pdRejectWords.errors.reason
       errors.rejectionReason = { text: reasonError }
       errorList.push({ text: reasonError, href: '#rejection-reason' })
     }
     if (!resubmission) {
       // Verbatim from org-single-view-poc.js, which asks this same question.
-      var resubError = 'Select whether you require a resubmission'
+      var resubError = pdRejectWords.errors.resubmission
       errors.requireResubmission = { text: resubError }
       errorList.push({ text: resubError, href: '#require-resubmission' })
     }
@@ -3411,7 +3502,8 @@ function registerCdpMigrationRoutes (router) {
     // journeys in this file already do. Error wording carried from v1 — the
     // live service's error states are not captured.
     if (!searchTerm || searchTermRules.tooShort(searchTerm)) {
-      var errText = searchTerm ? searchTermRules.minLengthText : 'Enter an organisation name or ID'
+      var moSearchWords = pageContent.pageContent('v4/manage-organisation/index')
+      var errText = searchTerm ? searchTermRules.minLengthText : moSearchWords.error
       return res.render(VIEW + '/manage-organisation/index',
         moView('index', '/' + version + BASE + '/regulator-index', {
           errors: { 'a21org-search': { text: errText } },
@@ -3468,6 +3560,7 @@ function registerCdpMigrationRoutes (router) {
     })
     var noteError = !!req.session.data[AP_SESSION.NOTE_ERROR]
     delete req.session.data[AP_SESSION.NOTE_ERROR]
+    var orgPageWords = pageContent.pageContent('v4/manage-organisation/organisation-details')
 
     // Page 1's view (?view=new, briefs/2026-12-07-approved-people-three-pages.md
     // S16): new applications only. A pending change or delegated person is the
@@ -3516,7 +3609,7 @@ function registerCdpMigrationRoutes (router) {
         activity: apHistoryFor(req, organisation.orgId),
         activityLabels: apActivityLabels(),
         // Heading as the enrolment workflow's (allocation-workflows.js).
-        wf: { activityHeading: 'Application history', idParam: 'id' },
+        wf: { activityHeading: orgPageWords.activityHeading, idParam: 'id' },
         addCommentUrl: MO_BASE + '/add-note' + (newOnly ? '?view=new' : ''),
         recordId: organisation.orgId,
         commentError: noteError
@@ -3536,7 +3629,9 @@ function registerCdpMigrationRoutes (router) {
     }
     var user = req.session.data.currentUser || {}
     var bag = req.session.data[AP_SESSION.NOTES] || {}
-    ;(bag[orgId] = bag[orgId] || []).push({ author: user.name || 'Unknown user', text: text, timestamp: new Date().toISOString() })
+    // Kept in the session, so read raw (load).
+    var activityWords = pageContent.load('v4/includes/allocation/activity')
+    ;(bag[orgId] = bag[orgId] || []).push({ author: user.name || activityWords.unknownUser, text: text, timestamp: new Date().toISOString() })
     req.session.data[AP_SESSION.NOTES] = bag
     res.redirect(orgUrlFor(orgId) + (req.query.view === 'new' ? '&view=new' : '') + '#case-notes')
   })
@@ -3586,7 +3681,8 @@ function registerCdpMigrationRoutes (router) {
       if (!reason) {
         var organisation = findOrganisation(req.session.data[ORG_SESSION.SELECTED_ORG_ID])
         var person = findPersonOnRecord(recordForOrganisation(organisation.orgId), personId)
-        var errText = '[Error message]'
+        var confirmRemoveWords = pageContent.pageContent('v4/manage-organisation/confirm-remove')
+        var errText = confirmRemoveWords.reason.error
         return renderConfirmRemove(req, res, organisation, person, {
           errors: { reason: { text: errText } },
           errorList: [{ text: errText, href: '#remove-reason' }]
@@ -3614,7 +3710,8 @@ function registerCdpMigrationRoutes (router) {
     var answer = req.session.data[ORG_SESSION.NOMINATED]
 
     if (!answer) {
-      var errText = 'Select yes if the organisation has nominated a new approved person'
+      var nominatedWords = pageContent.pageContent('v4/manage-organisation/nominated-new-ap')
+      var errText = nominatedWords.error
       return res.render(VIEW + '/manage-organisation/nominated-new-ap',
         moView('nominated-new-ap', nominatedBackHref(req), {
           errors: { 'a21org-nominated-new-ap': { text: errText } },
@@ -3669,7 +3766,8 @@ function registerCdpMigrationRoutes (router) {
     var selection = req.session.data[ORG_SESSION.SELECTION]
 
     if (!selection) {
-      var errText = 'Select who has been nominated as the new approved person'
+      var selectWords = pageContent.pageContent('v4/manage-organisation/select-new-ap')
+      var errText = selectWords.error
       return res.render(VIEW + '/manage-organisation/select-new-ap',
         moView('select-new-ap', selectBackHref(req), {
           radioItems: nominationItems(orgId, req),
@@ -3712,16 +3810,17 @@ function registerCdpMigrationRoutes (router) {
     var firstName = String(req.session.data[ORG_SESSION.FIRST_NAME] || '').trim()
     var lastName = String(req.session.data[ORG_SESSION.LAST_NAME] || '').trim()
 
+    var nameWords = pageContent.pageContent('v4/manage-organisation/new-ap-name')
     var errors = {}
     var errorSummary = []
 
     if (!firstName) {
-      errors['a21org-new-ap-first-name'] = { text: 'Enter a first name' }
-      errorSummary.push({ text: 'Enter a first name', href: '#a21org-new-ap-first-name' })
+      errors['a21org-new-ap-first-name'] = { text: nameWords.errors.firstName }
+      errorSummary.push({ text: nameWords.errors.firstName, href: '#a21org-new-ap-first-name' })
     }
     if (!lastName) {
-      errors['a21org-new-ap-last-name'] = { text: 'Enter a last name' }
-      errorSummary.push({ text: 'Enter a last name', href: '#a21org-new-ap-last-name' })
+      errors['a21org-new-ap-last-name'] = { text: nameWords.errors.lastName }
+      errorSummary.push({ text: nameWords.errors.lastName, href: '#a21org-new-ap-last-name' })
     }
 
     if (errorSummary.length) {
@@ -3744,10 +3843,11 @@ function registerCdpMigrationRoutes (router) {
     var email = String(req.session.data[ORG_SESSION.EMAIL] || '').trim()
     var errText = null
 
+    var emailWords = pageContent.pageContent('v4/manage-organisation/new-ap-email')
     if (!email) {
-      errText = 'Enter an email address'
+      errText = emailWords.errors.empty
     } else if (email.indexOf('@') === -1 || email.indexOf('.') === -1) {
-      errText = 'Enter an email address in the correct format, like name@example.com'
+      errText = emailWords.errors.format
     }
 
     if (errText) {
@@ -3793,4 +3893,13 @@ function registerCdpMigrationRoutes (router) {
   })
 }
 
-module.exports = { registerCdpMigrationRoutes, newestFirst, toIsoDateTime, loadRequests, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS }
+module.exports = {
+  registerCdpMigrationRoutes,
+  newestFirst,
+  toIsoDateTime,
+  loadRequests,
+  apHeldBack,
+  // A getter, so the words are read when asked for, not when the file loads.
+  get REJECTION_REASONS () { return rejectionReasons(pageContent.load) },
+  REPLACED_AP_IDS
+}

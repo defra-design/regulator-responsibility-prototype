@@ -18,4 +18,6 @@ options:
   yes: "Yes"
   no: "No"
 continue: Continue
+# When the page is sent with no answer. Read by app/routes/v4/cdp-migration.js
+error: Select yes or no
 ---

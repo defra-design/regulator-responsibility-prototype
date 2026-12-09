@@ -19,4 +19,8 @@ hint: If you refuse this submission, the organisation will need to re-submit the
 continue: Continue
 # The link beside Continue, back to the details page
 cancel: Cancel
+# When the page is sent with no reason. Read by app/routes/v4/cdp-migration.js
+error:
+  original: Enter why you are refusing this registration
+  resubmission: Enter why you are rejecting this re-submission
 ---

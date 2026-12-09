@@ -21,4 +21,9 @@ options:
 continue: Continue
 # The link beside Continue, back to the details page
 cancel: Cancel
+# When the page is sent with an answer missing. Read by
+# app/routes/v4/cdp-migration.js
+errors:
+  reason: Enter why you are rejecting this packaging data submission
+  resubmission: Select whether you require a resubmission
 ---

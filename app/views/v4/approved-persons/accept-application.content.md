@@ -1,7 +1,6 @@
 ---
 # Words on "Are you sure you want to accept {name}'s application?"
-# (accept-application.njk). The error message comes from
-# app/routes/v4/cdp-migration.js.
+# (accept-application.njk).
 # Text in curly brackets marks where data goes. Do not change it:
 #   {orgName}  the organisation's name
 #   {name}     the name of the person applying
@@ -16,4 +15,6 @@ options:
   yes: "Yes"
   no: "No"
 continue: Continue
+# When the page is sent with no answer. Read by app/routes/v4/cdp-migration.js
+error: Select yes or no
 ---

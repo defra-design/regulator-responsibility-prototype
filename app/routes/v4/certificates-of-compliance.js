@@ -115,7 +115,11 @@ var alloc = allocationLayer.createAllocation({
   listPage: 'certificates',
   idField: 'orgId',
   rowLabelField: 'orgName',
-  headlineHeading: 'Pending submissions',
+  // Read on each use, so an edit to the words shows on the next page load.
+  get headlineHeading () {
+    var panelWords = pageContent.pageContent('v4/includes/allocation/panel')
+    return panelWords.certificates.headlineHeading
+  },
   subNavParam: 'producer-type',
   normaliseSubNav: function (value) { return value === 'compliance-scheme' ? 'compliance-scheme' : 'direct-producer' },
   activeStatuses: [],
@@ -715,9 +719,11 @@ function addCommentForUser (req, orgId, text, currentUser) {
   // before the case's seeded events, so a plain "now" would drop to the bottom;
   // this keeps the new note at the top and the dates in order.
   var stampMs = Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)
+  // Kept in the session, so read raw (load).
+  var activityWords = pageContent.load('v4/includes/allocation/activity')
   bag[orgId].push({
     id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
-    author: currentUser.name || 'Unknown user',
+    author: currentUser.name || activityWords.unknownUser,
     roleLabel: currentUser.roleLabel || '',
     teamLabel: currentUser.teamLabel || '',
     region: currentUser.region || '',
@@ -801,7 +807,9 @@ function recordAllocationEvent (req, orgId, byName, toName) {
   var at = _ukDateTime(new Date(Math.max(Date.now(), _latestActivityMs(req, orgId) + 60000)))
   var bag = req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] || {}
   if (!bag[orgId]) bag[orgId] = []
-  bag[orgId].push({ type: toName ? 'assigned' : 'unassigned', to: toName || '', by: byName || 'Unknown user', date: at.date, time: at.time })
+  // Kept in the session, so read raw (load).
+  var activityWords = pageContent.load('v4/includes/allocation/activity')
+  bag[orgId].push({ type: toName ? 'assigned' : 'unassigned', to: toName || '', by: byName || activityWords.unknownUser, date: at.date, time: at.time })
   req.session.data[SESSION_KEYS.UNASSIGN_EVENTS] = bag
 }
 
@@ -885,6 +893,8 @@ function activityLabelsFor (cert) {
 
 function buildActivityFor (req, orgId, cert, urls) {
   var items = []
+  // Shown on the page straight away.
+  var activityWords = pageContent.pageContent('v4/includes/allocation/activity')
 
   // System events. A curated activityLog takes precedence and is the full,
   // authoritative timeline for that cert; otherwise fall back to the
@@ -895,7 +905,7 @@ function buildActivityFor (req, orgId, cert, urls) {
       if (e.type === 'note') {
         items.push({
           kind: 'note',
-          author: e.author || 'Unknown user',
+          author: e.author || activityWords.unknownUser,
           roleLabel: e.roleLabel || '',
           teamLabel: e.teamLabel || '',
           region: e.region || '',
@@ -931,7 +941,7 @@ function buildActivityFor (req, orgId, cert, urls) {
     var at = _ukDateTime(new Date(c.timestamp))
     items.push({
       kind: 'note',
-      author: c.author || 'Unknown user',
+      author: c.author || activityWords.unknownUser,
       roleLabel: c.roleLabel || '',
       teamLabel: c.teamLabel || '',
       region: c.region || '',
@@ -1676,37 +1686,36 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
 // PERSONAS — three regulator personas the iter2 journeys auto-apply on entry
 // ============================================
 
+// Each persona's role and team words are in v4/includes/personas.content.md,
+// under `words`, added when the persona is applied (personaUser).
 var PERSONAS = {
   'team-lead': {
+    words: 'admin-user',
     currentUser: {
       id: 'cs-tl-01',
       name: 'Rachel Adams',
       role: 'team-lead',
-      team: 'compliance-schemes',
-      teamLabel: 'Environment Agency',
-      roleLabel: 'Admin user'
+      team: 'compliance-schemes'
     }
   },
   'caseworker': {
+    words: 'basic-user',
     currentUser: {
       id: 'cs-cw-01',
       name: 'Sarah Sheridan',
       role: 'caseworker',
-      team: 'compliance-schemes',
-      teamLabel: 'Environment Agency',
-      roleLabel: 'Basic user'
+      team: 'compliance-schemes'
     }
   },
   // Devolved-nations regulator caseworker. Small team (no team lead) that
   // self-organises — see the self-organising journey below.
   'self-organising': {
+    words: 'devolved-caseworker',
     currentUser: {
       id: 'dn-cw-01',
       name: 'Bethan Williams',
       role: 'self-organising',
       team: 'devolved-nations',
-      teamLabel: 'Devolved nations regulator',
-      roleLabel: 'Caseworker',
       region: 'Wales'
     }
   },
@@ -1716,13 +1725,12 @@ var PERSONAS = {
   // allocate-by-preassigned-list journey below. Shares the devolved cert pool
   // but uses its own allocation bag (PA_ALLOCATIONS).
   'allocate-by-preassigned-list': {
+    words: 'devolved-caseworker',
     currentUser: {
       id: 'dn-cw-01',
       name: 'Bethan Williams',
       role: 'allocate-by-preassigned-list',
       team: 'devolved-nations',
-      teamLabel: 'Devolved nations regulator',
-      roleLabel: 'Caseworker',
       region: 'Wales'
     }
   },
@@ -1733,16 +1741,22 @@ var PERSONAS = {
   // stays with that caseworker until reassigned. Drives the central-assignment
   // page; the caseworkers themselves use the allocate-by-preassigned-list view.
   'preassigned-coordinator': {
+    words: 'devolved-coordinator',
     currentUser: {
       id: 'dn-co-01',
       name: 'Mark Reynolds',
       role: 'preassigned-coordinator',
       team: 'devolved-nations',
-      teamLabel: 'Devolved nations regulator',
-      roleLabel: 'Coordinator',
       region: 'Wales'
     }
   }
+}
+
+// The persona's user, with its role and team words. Kept in the session, so
+// read raw (load), and a new object each time, so PERSONAS never changes.
+function personaUser (persona) {
+  var words = pageContent.lookup('v4/includes/personas', 'personas', persona.words, pageContent.load)
+  return Object.assign({}, persona.currentUser, { teamLabel: words.teamLabel, roleLabel: words.roleLabel })
 }
 
 // Set currentUser to a journey's persona if it isn't already set to that persona.
@@ -1757,7 +1771,7 @@ function applyPersonaForJourney (req, key) {
   // journeys are both Bethan Williams) but differ in operating model, so a
   // stale role must be refreshed when switching journeys.
   if (!current || current.id !== persona.currentUser.id || current.role !== persona.currentUser.role) {
-    req.session.data['currentUser'] = persona.currentUser
+    req.session.data['currentUser'] = personaUser(persona)
   }
   if (opts.onPersona) opts.onPersona(req, key)
 }
@@ -3106,6 +3120,8 @@ function getCaseworkerItems (req, currentUserId, ver) {
     if (c.allocatedTo === currentUserId) items.push(Object.assign({ active: true }, c))
     if (decided && c.reviewedBy === userName) items.push(Object.assign({ active: false }, c))
   })
+  // The explorations dashboard's words for a CSoC item.
+  var dashboardWords = pageContent.pageContent('v4/explorations/regulator-index/dashboard')
   return items
     .map(function (c) {
       return {
@@ -3113,7 +3129,7 @@ function getCaseworkerItems (req, currentUserId, ver) {
         type: c.type,
         submissionStatus: c.submissionStatus,
         processKey: 'coc',
-        process: 'Certificate of compliance',
+        process: dashboardWords.certificateItem.process,
         orgName: c.orgName,
         orgId: c.orgId || '',
         reference: '',
@@ -3126,7 +3142,7 @@ function getCaseworkerItems (req, currentUserId, ver) {
         statusClass: c.displayStatusClass || '',
         dateLabel: c.submissionDate || '',
         dateIso: toIso(c.submissionDate),
-        dateHeader: 'Date submitted',
+        dateHeader: dashboardWords.certificateItem.dateHeader,
         detailHref: '/' + ver + ROUTE_ROOT + '/basic-user/certificate-details?orgId=' + encodeURIComponent(c.orgId)
       }
     })

@@ -1,6 +1,6 @@
 ---
 # Words on "Results" (search-results.njk), the organisations that match
-# the search. The organisation types come from the organisation data.
+# the search.
 section: Page title, back link, heading and table
 pageTitle: "Results – pEPR: Regulators' Service – GOV.UK"
 back: Back
@@ -17,4 +17,10 @@ table:
 notAvailable: Not available
 # Instead of the table, when nothing matches
 noResults: No results found.
+# The line under each organisation's name: a compliance scheme, or any
+# other organisation. Also on the organisation page, when the record has no
+# organisation type. Read by app/routes/v4/cdp-migration.js
+organisationTypes:
+  complianceScheme: Compliance scheme
+  directProducer: Direct producer
 ---

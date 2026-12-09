@@ -1,7 +1,6 @@
 ---
 # Words on "You have selected {name} to be removed from {orgName} account"
-# (confirm-remove.njk). The error message comes from
-# app/routes/v4/cdp-migration.js.
+# (confirm-remove.njk).
 # Text in curly brackets marks where data goes. Do not change it:
 #   {name}     the approved person being removed
 #   {orgName}  the organisation's name
@@ -21,5 +20,8 @@ delegatedPersons: Any delegated persons linked to the organisation will receive 
 reason:
   label: "[Label]"
   hint: "[Hint]"
+  # When the page is sent with no reason. Read by
+  # app/routes/v4/cdp-migration.js
+  error: "[Error message]"
 continue: Continue
 ---

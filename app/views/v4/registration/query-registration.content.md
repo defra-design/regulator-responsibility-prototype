@@ -13,4 +13,6 @@ hint: "[Hint — what the organisation is told when a registration is queried]"
 continue: Continue
 # The link beside Continue, back to the details page
 cancel: Cancel
+# When the page is sent with no reason. Read by app/routes/v4/cdp-migration.js
+error: Enter why you are querying this registration
 ---

@@ -50,6 +50,22 @@ producerTypeNav:
   # Admin user only, above the tabs
   download: Download report (CSV)
 
+report:
+  section: The downloaded report (CSV)
+  # The file's first row. Read by app/routes/v4/cdp-migration.js. {type} is
+  # the producer type from the data, {date} the day it was downloaded
+  title: "{type} registration submissions, {date}"
+  # The column headings, left to right
+  columns:
+    orgName: Organisation name
+    orgId: Organisation ID
+    reference: Reference number
+    dateSubmitted: Date submitted
+    year: Relevant year
+    submissionStatus: Submission status
+    telephone: Telephone
+    email: Email
+
 # ── START feature flag: Filtering submissions by area ──
 # Feature flag only: these words show only when "Filtering submissions by
 # area" is ticked in the home page's feature flags (a21-area-filter), for the
@@ -58,5 +74,7 @@ areaFlag:
   section: "Feature flag only: Filtering submissions by area"
   # The search results table's extra column
   area: Area
+  # The downloaded report's extra column, after Relevant year
+  reportArea: Area
 # ── END feature flag: Filtering submissions by area ──
 ---

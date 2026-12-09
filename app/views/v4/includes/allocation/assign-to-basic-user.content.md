@@ -27,6 +27,19 @@ selected:
   # The column headings, when the list does not give its own
   name: Organisation name
   id: Organisation ID
+# The column headings each list gives its own, read by
+# app/routes/v4/cdp-migration.js
+lists:
+  section: Each list's column headings for the selected cases
+  registration:
+    name: Organisation name
+    id: Reference number
+  packagingData:
+    name: Organisation name
+    id: Organisation ID
+  approvedPersons:
+    name: Organisation
+    id: Organisation ID
 confirm: Confirm
 cancel: Cancel
 noBasicUsers:

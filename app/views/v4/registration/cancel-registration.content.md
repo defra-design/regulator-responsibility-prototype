@@ -14,4 +14,6 @@ label: Why are you cancelling this registration?
 button: Save and continue
 # Under the button, back to the list
 backToList: Go back to all submissions
+# When the page is sent with no reason. Read by app/routes/v4/cdp-migration.js
+error: Enter why you are cancelling this registration
 ---

@@ -11,6 +11,9 @@ backToHome: Back to home
 heading: "[Heading]"
 # Above the tabs
 tabsHeading: Applications
+# What a case is called in the shared allocation words ({noun}), such as
+# "Unassigned applications". Read by app/routes/v4/cdp-migration.js
+noun: application
 
 banners:
   section: Banner after a transfer

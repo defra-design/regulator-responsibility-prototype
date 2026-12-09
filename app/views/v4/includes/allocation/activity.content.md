@@ -27,6 +27,13 @@ table:
   description: Description
   actions: Actions
 empty: No data
+# Who wrote a note or took an action, when the person is not known. Read by
+# app/routes/v4/certificates-of-compliance.js and app/routes/v4/cdp-migration.js
+unknownUser: Unknown user
+# Who took an action in the approved people history on the organisation
+# details page, when the signed-in user has no name or role. Read by
+# app/routes/v4/cdp-migration.js
+currentUser: Current user
 # The bold lead for each event in the approved people history, on the
 # organisation details page. Read by app/lib/v4/allocation-workflows.js
 approvedPeopleEvents:
@@ -35,4 +42,9 @@ approvedPeopleEvents:
   unassigned: Unassigned
   accepted: Accepted application
   rejected: Rejected application
+  # The events the organisation details page adds, as placeholders. Read by
+  # app/routes/v4/cdp-migration.js
+  autoApproved: "[Body]"
+  removed: "[Body]"
+  notified: "[Body]"
 ---

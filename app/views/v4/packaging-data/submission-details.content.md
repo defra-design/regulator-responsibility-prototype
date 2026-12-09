@@ -93,4 +93,23 @@ actions:
   reject: Reject
   # At the bottom of the page
   backToList: Go back to all submissions
+
+# ── START feature flag: Showing previous submissions on the current submission ──
+# Feature flag only: these words show only when "Showing previous submissions
+# on the current submission" is ticked in the home page's feature flags
+# (a21-previous-submissions).
+historyFlag:
+  section: "Feature flag only: Showing previous submissions on the current submission"
+  # The bold lead for each event in the Submission history section. Read by
+  # app/routes/v4/cdp-migration.js
+  activityEvents:
+    submitted: Packaging data submitted
+    accepted: Accepted packaging data
+    rejected: Rejected packaging data
+    queried: Queried packaging data
+    resubmission-submitted: Re-submission submitted
+    resubmission-accepted: Accepted re-submission
+    resubmission-rejected: Rejected re-submission
+    resubmission-queried: Queried re-submission
+# ── END feature flag: Showing previous submissions on the current submission ──
 ---

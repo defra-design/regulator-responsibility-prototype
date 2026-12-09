@@ -31,6 +31,11 @@ const STATUS_VALUE = 'a status value held in the data and matched, not words (us
 const RECORD_EXAMPLE = 'an example query reason that belongs to the record (user, 9 Dec 2026; brief question 4)'
 const NATION_VALUE = 'a nation value worked out from the data and matched, not a label (user, 9 Dec 2026)'
 const PERIOD_VALUE = 'a submission period value, matched against the data and built into one, not a label (user, 9 Dec 2026)'
+const DOC_TYPE_VALUE = 'a document type value a submission carries, matched, not a label (user, 9 Dec 2026)'
+const PRODUCER_TYPE_VALUE = 'a producer type value held in the data (typeLabel) and matched, not a label (user, 9 Dec 2026: data values stay)'
+const PERSON_TYPE_VALUE = 'a person type value held in the data (person.type) and matched, not a label (user, 9 Dec 2026: data values stay)'
+const CSOC_EXPORT = "the CSoC Excel export's column headings, fixed values and file name, which stay in the route: the export is a file, not a page (user, 9 Dec 2026)"
+const HTTP_HEADER = 'the start of the HTTP header that names a downloaded file: code, not words'
 const ALLOWED_IN = {
   'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
   'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
@@ -47,16 +52,61 @@ const ALLOWED_IN = {
     '"The member list has 12 more members than the scheme registered. Confirm the members and re-submit."': RECORD_EXAMPLE
   },
   'app/lib/v4/regulator-nation.js': { '"Northern Ireland"': NATION_VALUE },
-  'app/lib/v4/submission-history.js': { '"January to June"': PERIOD_VALUE, '"July to December"': PERIOD_VALUE, '"January to June "': PERIOD_VALUE }
+  'app/lib/v4/submission-history.js': { '"January to June"': PERIOD_VALUE, '"July to December"': PERIOD_VALUE, '"January to June "': PERIOD_VALUE },
+  'app/routes/v4/index.js': { '"Sarah Sheridan"': MOCK_PERSON },
+  'app/routes/v4/certificates-of-compliance.js': {
+    '"Bethan Williams"': MOCK_PERSON,
+    '"James Bennett"': MOCK_PERSON,
+    '"Priya Shah"': MOCK_PERSON,
+    '"Daniel Okafor"': MOCK_PERSON,
+    '"Rachel Adams"': MOCK_PERSON,
+    '"Sarah Sheridan"': MOCK_PERSON,
+    '"Mark Reynolds"': MOCK_PERSON,
+    '"Not submitted"': STATUS_VALUE,
+    '"Certificate of compliance"': DOC_TYPE_VALUE,
+    '"Packaging data"': DOC_TYPE_VALUE,
+    '"Approved person"': DOC_TYPE_VALUE,
+    '"H2 2025"': PERIOD_VALUE,
+    // The plain-text 404 of the docs embed route /examples/submission-history.
+    '"Example certificate not found"': DEV_ERROR,
+    '"Organisation name"': CSOC_EXPORT,
+    '"Organisation ID"': CSOC_EXPORT,
+    '"Regulation 43"': CSOC_EXPORT,
+    '"Not compliant"': CSOC_EXPORT,
+    '"Recycling obligations"': CSOC_EXPORT,
+    '"Not met"': CSOC_EXPORT,
+    '"Percentage met"': CSOC_EXPORT,
+    '"Total obligation (tonnes)"': CSOC_EXPORT,
+    '"Date submitted"': CSOC_EXPORT,
+    '"Date accepted"': CSOC_EXPORT,
+    '"Assigned to"': CSOC_EXPORT,
+    '"Accepted by"': CSOC_EXPORT,
+    '"Date cancelled"': CSOC_EXPORT,
+    '"Cancelled by"': CSOC_EXPORT,
+    '"Status when cancelled"': CSOC_EXPORT,
+    '"attachment; filename=\\""': CSOC_EXPORT
+  },
+  'app/routes/v4/cdp-migration.js': {
+    '"Compliance scheme"': PRODUCER_TYPE_VALUE,
+    '"Large producer"': PRODUCER_TYPE_VALUE,
+    '"Small producer"': PRODUCER_TYPE_VALUE,
+    '"Not submitted"': STATUS_VALUE,
+    '"Auto accepted"': STATUS_VALUE,
+    '"January to June"': PERIOD_VALUE,
+    '"July to December"': PERIOD_VALUE,
+    '"Approved person"': PERSON_TYPE_VALUE,
+    '"Delegated person"': PERSON_TYPE_VALUE,
+    '"Admin user"': PERSON_TYPE_VALUE,
+    '"Basic user"': PERSON_TYPE_VALUE,
+    '"attachment; filename=\\"registration-"': HTTP_HEADER,
+    '"attachment; filename=\\"packaging-data-"': HTTP_HEADER
+  }
 }
 
 // Still to move. Each area's commit takes its entries off; done when empty.
 // A folder entry covers every file under it.
 const NOT_YET_MOVED = [
-  'app/views/layouts/v4.njk',
-  'app/routes/v4/cdp-migration.js',
-  'app/routes/v4/certificates-of-compliance.js',
-  'app/routes/v4/index.js'
+  'app/views/layouts/v4.njk'
 ]
 
 // ---- What counts as words -------------------------------------------------

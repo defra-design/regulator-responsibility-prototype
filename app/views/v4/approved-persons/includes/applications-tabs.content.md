@@ -21,4 +21,11 @@ columns:
   dateSubmitted: Date submitted
 # The Organisation type column, when the application has none
 notProvided: Not provided
+# The Companies House check tag for each kind of check. No page shows them
+# today. Read by app/routes/v4/cdp-migration.js
+checkTags:
+  verified: Verified
+  not-on-companies-house: Other company type
+  entered-by-hand: Unverified
+  review: Unverified
 ---

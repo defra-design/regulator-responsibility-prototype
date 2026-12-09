@@ -30,6 +30,9 @@ errorSummaryTitle: There is a problem
 notProvided: Not provided
 # The Companies House number row, when there is none
 notAvailable: Not available
+# The heading of the history section, in place of activity.content.md's.
+# Read by app/routes/v4/cdp-migration.js
+activityHeading: Application history
 
 banners:
   section: Banners after a change
@@ -37,6 +40,9 @@ banners:
   removed:
     heading: "{name} has been removed."
     body: The organisation has been notified by email.
+    # Fills {name} when the person's name is not known. Read by
+    # app/routes/v4/cdp-migration.js
+    unknownName: Removed
   # Once, after nominating a new approved person without removing anyone
   nominated:
     heading: "{name} has been nominated as the approved person."

@@ -13,4 +13,6 @@ hint: The organisation will be notified by email. They can answer by re-submitti
 continue: Continue
 # The link beside Continue, back to the details page
 cancel: Cancel
+# When the page is sent with no reason. Read by app/routes/v4/cdp-migration.js
+error: Enter the reason for querying this submission
 ---

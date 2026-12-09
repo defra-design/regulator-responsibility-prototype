@@ -120,5 +120,17 @@ historyFlag:
   # The last row of Submission details
   rowName: Submission history
   link: View submission history (opens in new tab)
+  # The bold lead for each event in the Submission history section. Read by
+  # app/routes/v4/cdp-migration.js
+  activityEvents:
+    submitted: Registration submitted
+    queried: Queried registration
+    granted: Granted registration
+    refused: Refused registration
+    cancelled: Cancelled registration
+    resubmission-submitted: Re-submission submitted
+    resubmission-queried: Queried re-submission
+    resubmission-accepted: Accepted re-submission
+    resubmission-rejected: Rejected re-submission
 # ── END feature flag: Showing previous submissions on the current submission ──
 ---
