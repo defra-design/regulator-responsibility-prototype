@@ -209,8 +209,9 @@ async function model (area, origin) {
         const orgId = page.query.orgId ? toQuery({ v: page.query.orgId }, gaps).slice(2) : null
         gaps.orgId = orgId
         const missing = Object.keys(t.samples).find(kind => String(page.query.orgId || '').includes('{' + kind + '}') && sampleProblem[kind + '|' + type])
-        const cardPath = t.urlBase + page.path.replace('{persona}', persona)
-        const urlFor = extra => cardPath + '?' + toQuery(Object.assign({}, page.query, extra, { [FLAG]: '1' }), gaps)
+        const pathOf = path => t.urlBase + path.replace('{persona}', persona)
+        const cardPath = pathOf(page.path)
+        const urlFor = (extra, at = cardPath) => at + '?' + toQuery(Object.assign({}, page.query, extra, { [FLAG]: '1' }), gaps)
         const base = {
           id,
           type: persona + ' · ' + type + (orgId ? ' · ' + orgId : ''),
@@ -223,9 +224,13 @@ async function model (area, origin) {
         cards.push(base)
         for (const [key, state] of Object.entries(page.states || {})) {
           if (!state.personas.includes(persona)) continue
+          // A state can sit at its own address, on another record: cancelled submission is certificate details, cancelled
+          const at = state.path ? pathOf(state.path) : cardPath
+          const stateOrgId = state.query.orgId ? toQuery({ v: state.query.orgId }, gaps).slice(2) : orgId
           cards.push(Object.assign({}, base, {
-            type: base.type + ' · ' + key.split('#')[1],
-            url: urlFor(state.query),
+            type: persona + ' · ' + type + (stateOrgId ? ' · ' + stateOrgId : '') + ' · ' + key.split('#')[1],
+            path: at,
+            url: urlFor(state.query, at),
             errors: [],
             state: key,
             anchor: anchorOf(id + '-' + persona + '-' + type + '-' + key.split('#')[1])

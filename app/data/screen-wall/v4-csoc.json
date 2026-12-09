@@ -1,5 +1,5 @@
 {
-  "_about": "The screen wall's card table for v4 CSoC (app/lib/screen-wall.js, briefs/2026-12-08-screen-wall.md). One row per regulator page: its template, the personas that see it and the query that sets it up. Every row is shown for a certificate (direct-producer) and a statement (compliance-scheme). {type} is the producer type, {pending} and {cancelled} that type's sample record, {orgId} the card's record. errors: each error key the page can show and the query that shows it. states: other states, each named by the words key it shows, as cards of their own, for the personas that can see them. Query keys starting _wall set up the card on its throwaway session only (wallState in app/routes/v4/certificates-of-compliance.js); the rest are the session keys and query the pages already read.",
+  "_about": "The screen wall's card table for v4 CSoC (app/lib/screen-wall.js, briefs/2026-12-08-screen-wall.md). One row per regulator page: its template, the personas that see it and the query that sets it up. Every row is shown for a certificate (direct-producer) and a statement (compliance-scheme). {type} is the producer type, {pending} and {cancelled} that type's sample record, {orgId} the card's record. errors: each error key the page can show and the query that shows it. states: other states, each named by the words key it shows, as cards of their own, for the personas that can see them; a state with a path sits at that address. Query keys starting _wall set up the card on its throwaway session only (wallState in app/routes/v4/certificates-of-compliance.js); the rest are the session keys and query the pages already read.",
   "area": "v4/certificates-of-compliance",
   "urlBase": "/v4/certificates-of-compliance",
   "types": ["direct-producer", "compliance-scheme"],
@@ -50,7 +50,8 @@
         "v4/certificates-of-compliance/certificate-details#banners.acceptBanner": { "personas": ["admin-user"], "query": { "_wallDecision": "accept" } },
         "v4/certificates-of-compliance/certificate-details#banners.cancelBanner": { "personas": ["admin-user"], "query": { "_wallDecision": "cancel" } },
         "v4/certificates-of-compliance/certificate-details#banners.assignBanner": { "personas": ["admin-user"], "query": { "a21-csoc-detail-assign-success": "{orgId}" } },
-        "v4/certificates-of-compliance/certificate-details#banners.unassignBanner": { "personas": ["admin-user"], "query": { "_wallHold": "", "a21-csoc-detail-unassign-success": "{orgId}" } }
+        "v4/certificates-of-compliance/certificate-details#banners.unassignBanner": { "personas": ["admin-user"], "query": { "_wallHold": "", "a21-csoc-detail-unassign-success": "{orgId}" } },
+        "v4/certificates-of-compliance/certificate-details#cancelledPageTitle": { "personas": ["admin-user"], "path": "/{persona}/cancelled-submission", "query": { "orgId": "{cancelled}", "_wallHold": "" } }
       }
     },
     {
@@ -76,13 +77,6 @@
       "personas": ["admin-user"],
       "path": "/{persona}/cancel-certificate-check",
       "query": { "orgId": "{pending}", "_wallHold": "1", "a21-csoc-cancel-reason": { "orgId": "{pending}", "reason": "incorrect-signer" } }
-    },
-    {
-      "id": "cancelled-submission",
-      "template": "certificate-details",
-      "personas": ["admin-user"],
-      "path": "/{persona}/cancelled-submission",
-      "query": { "orgId": "{cancelled}" }
     }
   ],
   "flow": [
@@ -91,7 +85,6 @@
     ["certificate-details", "cancel-certificate"],
     ["cancel-certificate", "cancel-certificate-check"],
     ["accept-certificate", "certificate-details"],
-    ["cancel-certificate-check", "certificate-details"],
-    ["certificate-details", "cancelled-submission"]
+    ["cancel-certificate-check", "certificate-details"]
   ]
 }
