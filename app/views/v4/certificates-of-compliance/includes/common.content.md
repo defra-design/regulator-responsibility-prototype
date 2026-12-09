@@ -14,6 +14,11 @@ section: Shared words
 # Before the browser tab title when a page shows an error: the accept,
 # cancel and details pages and both lists
 errorPrefix: "Error: "
+# Before the browser tab title on both lists: the open tab's name, and from
+# page 2 its page number, so each tab and page has its own title
+listTitle:
+  tab: "{tab} – "
+  paged: "{tab} (page {page} of {pages}) – "
 # The title of the error box at the top of the accept, cancel and details
 # pages and the list search
 errorSummaryTitle: There is a problem

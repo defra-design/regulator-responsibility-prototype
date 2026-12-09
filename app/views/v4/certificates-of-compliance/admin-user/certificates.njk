@@ -11,7 +11,7 @@
 {% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 
 {% block pageTitle %}
-  {{ commonWords.errorPrefix if assignError or searchError }}{{ words.pageTitle }}
+  {{ commonWords.errorPrefix if assignError or searchError }}{% include "v4/certificates-of-compliance/includes/list-page-title.njk" %}{{ words.pageTitle if futureView else words.pageTitleFirstRelease }}
 {% endblock %}
 
 {% block beforeContent %}

@@ -8,6 +8,8 @@
 # filled in later with "s" when there is more than one.
 section: Page title
 pageTitle: Certificates and statements of compliance — Admin user — pEPR – GOV.UK
+# First release: everyone has the same access, so the title names no role
+pageTitleFirstRelease: Certificates and statements of compliance — pEPR – GOV.UK
 # ── START feature flag: Re-introduce the cancelled tab for CSoC ──
 # Feature flag only: these words show only when "Re-introduce the cancelled
 # tab for CSoC" is ticked in the home page's feature flags (a21-cancelled-tab).

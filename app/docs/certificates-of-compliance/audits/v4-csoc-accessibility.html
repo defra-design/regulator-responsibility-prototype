@@ -183,7 +183,7 @@
                 </tr>
                 <tr class="govuk-table__row" id="a11y-09">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-09">A11Y-09</a></td>
-                  <td class="govuk-table__cell"><strong>2.4.2 Page Titled.</strong> Each page&rsquo;s title names the page and the organisation. The list&rsquo;s tabs and pages share one title: see &ldquo;Worth doing&rdquo;.</td>
+                  <td class="govuk-table__cell"><strong>2.4.2 Page Titled.</strong> Each page&rsquo;s title names the page and the organisation. Since 9 Dec 2026 the list&rsquo;s title also starts with the open tab and, from page 2, the page number.</td>
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"></td>
                 </tr>
@@ -217,7 +217,8 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The materials and submission history tables on certificate details, and both on the cancelled submission, have no caption. Each is named by the heading above it, so this is the project&rsquo;s rule (a caption on every table), not a WCAG failure.</td><td class="govuk-table__cell"><code>macros/details-recycling-obligations</code>, <code>macros/details-submission-history</code></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The cancellation email and its preview have no h1: they show an email, not a service page.</td><td class="govuk-table__cell"><code>email-cancelled.njk</code>, <code>cancel-certificate-email-preview.njk</code></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Every tab, page and sort order of the list has the same page title, and choosing one reloads the page with focus back at the top. So nothing tells a screen reader user the tab, page or order changed. GOV.UK&rsquo;s pagination guidance adds the page number to the title. A title is wording, so it needs the content designer.</td><td class="govuk-table__cell"><code>admin-user/certificates.njk</code>, <code>basic-user/certificates.njk</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Done, 9 Dec 2026: each tab and page of both lists now has its own title, such as &ldquo;Unassigned (page 2 of 13) &ndash; Certificates and statements of compliance &mdash; pEPR &ndash; GOV.UK&rdquo; (wording chosen by the user). In the first release the admin user&rsquo;s title no longer says &ldquo;Admin user&rdquo;. A sort order is not in the title: it reorders the same page.</td><td class="govuk-table__cell"><code>admin-user/certificates.njk</code>, <code>basic-user/certificates.njk</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">No longer applies, 9 Dec 2026: the refused banner was removed on 8 Dec. Opening accept or cancel on a case that is not yours returns to certificate details, whose message about who holds the case is part of the page, so there is nothing to announce.</td><td class="govuk-table__cell"><code>certificate-details.njk</code> (the refused banner)</td></tr>
               </tbody>
             </table>
           </section>

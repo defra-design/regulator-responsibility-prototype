@@ -1,0 +1,20 @@
+{# Start of a list's browser tab title: the open tab's name, and from page 2
+   its page number, so each tab and page has its own title (WCAG 2.4.2).
+   Reads the route's listTabs, pagination and the open tab: ownTab on the
+   basic user's list, activeTab on the admin user's. The flagged
+   Cancelled tab is not in listTabs, so it takes its name from the status
+   tags. A {% set %} inside a for loop stays in the loop, hence the push. #}
+{%- set _tabNames = [] -%}
+{%- set _openTab = ownTab or activeTab -%}
+{%- for t in listTabs -%}{%- if t.id == _openTab -%}{%- set _ = _tabNames.push(t.label) -%}{%- endif -%}{%- endfor -%}
+{%- if not _tabNames.length and _openTab == "cancelled" and cancellationsTab -%}
+  {%- set _ = _tabNames.push(pageContent("v4/certificates-of-compliance/includes/status-tags").submissionStatus.Cancelled) -%}
+{%- endif -%}
+{%- if _tabNames.length -%}
+  {%- set _titleWords = pageContent("v4/certificates-of-compliance/includes/common") -%}
+  {%- if pagination and pagination.currentPage > 1 -%}
+    {{ _titleWords.listTitle.paged | fill({ tab: _tabNames[0], page: pagination.currentPage, pages: pagination.totalPages }) }}
+  {%- else -%}
+    {{ _titleWords.listTitle.tab | fill({ tab: _tabNames[0] }) }}
+  {%- endif -%}
+{%- endif -%}

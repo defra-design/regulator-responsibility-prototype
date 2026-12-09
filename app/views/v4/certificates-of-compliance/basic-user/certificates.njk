@@ -10,7 +10,7 @@
 {% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 
 {% block pageTitle %}
-  {{ commonWords.errorPrefix if searchError }}{{ words.pageTitle }}
+  {{ commonWords.errorPrefix if searchError }}{% include "v4/certificates-of-compliance/includes/list-page-title.njk" %}{{ words.pageTitle }}
 {% endblock %}
 
 {% block beforeContent %}
