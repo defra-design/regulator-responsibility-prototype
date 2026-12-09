@@ -36,7 +36,18 @@ const PRODUCER_TYPE_VALUE = 'a producer type value held in the data (typeLabel) 
 const PERSON_TYPE_VALUE = 'a person type value held in the data (person.type) and matched, not a label (user, 9 Dec 2026: data values stay)'
 const CSOC_EXPORT = "the CSoC Excel export's column headings, fixed values and file name, which stay in the route: the export is a file, not a page (user, 9 Dec 2026)"
 const HTTP_HEADER = 'the start of the HTTP header that names a downloaded file: code, not words'
+// Prototype-only words in the v4 layout, beside the chrome it moved (user,
+// 8 Dec 2026, question 2).
+const CHANGELOG = "the changelog modal's button: prototype-only words (user, 8 Dec 2026, question 2)"
+const PAGE_CONTEXT = "the page-context card's button: prototype-only words (user, 8 Dec 2026, question 2)"
+const WORDS_TOOLS = 'the link to the words view and the edit switch: prototype-only tools for the words files themselves, on this computer only (question 2)'
 const ALLOWED_IN = {
+  'app/views/layouts/v4.njk': {
+    'View page changes': CHANGELOG,
+    [JSON.stringify(' <button type="button" class="govuk-phase-banner__text-link" id="page-context-modal-trigger" aria-controls="page-context-modal">View requirements</button>')]: PAGE_CONTEXT,
+    'Content markdown': WORDS_TOOLS,
+    'Edit content markdown': WORDS_TOOLS
+  },
   'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
   'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
   'app/lib/v4/allocation-layer.js': { '"Rachel Adams"': MOCK_PERSON, '"Sarah Sheridan"': MOCK_PERSON },
@@ -105,9 +116,7 @@ const ALLOWED_IN = {
 
 // Still to move. Each area's commit takes its entries off; done when empty.
 // A folder entry covers every file under it.
-const NOT_YET_MOVED = [
-  'app/views/layouts/v4.njk'
-]
+const NOT_YET_MOVED = []
 
 // ---- What counts as words -------------------------------------------------
 
@@ -271,7 +280,8 @@ describe('v4 words live in words files', () => {
   })
 
   // An entry left on the list after its words moved would hide new words.
-  test.each(NOT_YET_MOVED)('%s still has words to move (take it off NOT_YET_MOVED when not)', entry => {
+  // (Jest fails test.each on an empty list, so only while it has entries.)
+  if (NOT_YET_MOVED.length) test.each(NOT_YET_MOVED)('%s still has words to move (take it off NOT_YET_MOVED when not)', entry => {
     const files = inScope.filter(f => rel(f) === entry || (entry.endsWith('/') && rel(f).startsWith(entry)))
     expect(files.length).toBeGreaterThan(0)
     expect(files.some(f => wordsIn(f).length > 0)).toBe(true)
@@ -419,4 +429,30 @@ test('every word the defra-internal-frontend package asks for has its v4 words',
     for (const key of Object.keys(WORDING)) if (!t('en', key)) missing.push(key)
   })
   expect(missing).toEqual([])
+})
+
+// ---- The chrome's words on v4 pages ----------------------------------------
+
+// layouts/v4.njk and lib/navigation.js read v4/includes/chrome.content.md on a
+// v4 page; v3 keeps the words written in navigation.js.
+test('every chrome word v4 asks for has its v4 words', () => {
+  const { buildAccountNavigation } = require('../../app/lib/navigation')
+  const chrome = pageContent.load('v4/includes/chrome')
+  const layout = fs.readFileSync(path.join(ROOT, 'app/views/layouts/v4.njk'), 'utf8')
+  const asked = [...layout.matchAll(/_chromeWords\.([\w.]+)/g)].map(m => m[1])
+  expect(asked.length).toBeGreaterThan(0)
+  const missing = asked.filter(k => !k.split('.').reduce((w, x) => w && w[x], chrome))
+  let v4Menu
+  pageContent.middleware({ path: '/v4/x' }, {}, () => { v4Menu = buildAccountNavigation({ userName: 'A' }) })
+  for (const item of v4Menu) for (const k of ['text', 'visuallyHiddenText']) if (k in item && !item[k]) missing.push('account menu ' + k)
+  expect(missing).toEqual([])
+  expect(v4Menu).toEqual([
+    { text: 'A', visuallyHiddenText: chrome.accountNavigation.signedInAs },
+    { text: chrome.accountNavigation.signOut, href: '#' }
+  ])
+  // Outside v4, v3's words, as written in navigation.js
+  expect(buildAccountNavigation({ userName: 'A' })).toEqual([
+    { text: 'A', visuallyHiddenText: 'Signed in as ' },
+    { text: 'Sign out', href: '#' }
+  ])
 })

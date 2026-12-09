@@ -32,6 +32,8 @@
 // department and the regulator the signed-in person works for — and takes the
 // regulator as a plain string, not a list.
 
+const pageContent = require('./page-content')
+
 /**
  * The service links — the green band under the Defra bar.
  *
@@ -89,10 +91,13 @@ function buildNavigation (req, version) { // eslint-disable-line no-unused-vars
  */
 function buildAccountNavigation (currentUser) {
   const name = (currentUser && currentUser.userName) || 'Syed Raza'
+  // v4 reads its words from v4/includes/chrome.content.md, on each request;
+  // v3 keeps the words written here.
+  const v4 = pageContent.isV4() && pageContent.pageContent('v4/includes/chrome').accountNavigation
 
   return [
-    { text: name, visuallyHiddenText: 'Signed in as ' },
-    { text: 'Sign out', href: '#' }
+    { text: name, visuallyHiddenText: v4 ? v4.signedInAs : 'Signed in as ' },
+    { text: v4 ? v4.signOut : 'Sign out', href: '#' }
   ]
 }
 

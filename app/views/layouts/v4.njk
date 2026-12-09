@@ -14,8 +14,13 @@
     {% set _hasPageScenario = true %}
   {% endif %}
 {% endif %}
+{# The chrome's words on v4 pages (v4/includes/chrome.content.md): the service
+   name and the prototype tag here, the account menu in lib/navigation.js.
+   layouts/main.njk shows them; v3 keeps its own words. #}
+{% set _chromeWords = pageContent("v4/includes/chrome") %}
+{% set serviceName = _chromeWords.serviceName %}
 {# Shown in the header by layouts/main.njk, in place of the old phase banner. #}
-{% set prototypeTag = "Prototype: &nbsp" ~ version %}
+{% set prototypeTag = _chromeWords.prototypeTag | fill({ version: version }) %}
 {% set _pageContextTrigger = '' %}
 {% if _hasPageScenario %}
   {% set _pageContextTrigger = ' <button type="button" class="govuk-phase-banner__text-link" id="page-context-modal-trigger" aria-controls="page-context-modal">View requirements</button>' %}
