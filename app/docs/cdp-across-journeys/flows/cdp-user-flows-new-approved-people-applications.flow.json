@@ -3,7 +3,7 @@
   "description": "The first CDP release has three pages for approved people. Page 1 covers new applications in the new service. Pages 2 and 3 cover the current service.",
   "topic": "cdp-across-journeys",
   "slug": "cdp-user-flows-new-approved-people-applications",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "tileWidth": 550,
   "scenarios": [
     {
@@ -244,40 +244,27 @@
           ],
           "next": [
             {
-              "click": "main button:has-text(\"Reject application\")",
-              "label": "Reject application"
+              "click": "main button:has-text(\"Continue\")",
+              "label": "Continue"
             }
           ],
           "maxHeight": 1500
+        },
+        {
+          "id": "c-check",
+          "url": "/v4/approved-persons/reject-application-check?id=app-9502",
+          "label": "Check the reason",
+          "next": [
+            {
+              "click": "main form .govuk-button",
+              "label": "[Button label]"
+            }
+          ]
         },
         {
           "id": "c-done",
           "label": "Rejected, with a banner",
           "maxHeight": 1800
-        }
-      ]
-    },
-    {
-      "group": "Page 1: new approved person applications",
-      "name": "Completed: check an auto accepted person who was removed later",
-      "description": "Removed after the system accepted them. The removal and its reason are in the history.",
-      "steps": [
-        {
-          "id": "g-list",
-          "url": "/v4/approved-persons/index?persona=admin-user&tab=completed&sort=status%5Bdesc%5D",
-          "label": "Completed, sorted by status",
-          "next": [
-            {
-              "click": "main table a[href*=\"id=900101\"]",
-              "label": "Organisation name"
-            }
-          ],
-          "maxHeight": 1500
-        },
-        {
-          "id": "g-org",
-          "label": "No approved person; removal in the history",
-          "maxHeight": 2200
         }
       ]
     },
