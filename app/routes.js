@@ -820,30 +820,43 @@ const DOCS_SECTIONS = [
     key: ['regulator-user-needs', 'rpd-regulators-pain-points', 'epr-regs', 'CW_REGULATOR_TEAMS', 'regulator-process-map'],
     docs: ['regulator-user-needs', 'rpd-regulators-pain-points', 'CW_REGULATOR_TEAMS', 'direct-registration-journey-map']
   },
+  // The CDP move & improve workflow groups, each its own section (user, 9 Dec 2026).
+  // Every doc is a key doc, so the card lists them all. Across journeys keeps the
+  // old slug, so /docs#cdp-migration and the CDP folders still land on it.
   {
     slug: 'cdp-migration',
-    title: 'CDP move & improve',
+    title: 'Across journeys',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    // Grouped by workflow (user, 17 Nov 2026): the card opens on the first group.
-    key: [],
-    groups: [
-      { title: 'Across journeys', docs: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'v4-allocation-refinement', 'case-management-alignment'] },
-      { title: 'Registration', docs: ['cdp-option-2-1-registration-side-by-side'] },
-      { title: 'Packaging data', docs: ['cdp-option-2-1-packaging-data-side-by-side'] },
-      { title: 'Approved and delegated people', docs: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options', 'approved-people-process-map', 'cdp-user-flows-new-approved-people-applications', 'approved-people-sitemap'] },
-      { title: 'CSoC', docs: ['current-service-certificates-requirements'] }
-    ]
+    key: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'case-management-alignment']
+  },
+  {
+    slug: 'cdp-registration',
+    title: 'Registration',
+    key: ['cdp-option-2-1-registration-side-by-side']
+  },
+  {
+    slug: 'cdp-packaging-data',
+    title: 'Packaging data',
+    key: ['cdp-option-2-1-packaging-data-side-by-side']
+  },
+  {
+    slug: 'cdp-approved-people',
+    title: 'Approved and delegated people',
+    key: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options', 'approved-people-process-map', 'cdp-user-flows-new-approved-people-applications', 'approved-people-sitemap']
   },
   {
     slug: 'allocation',
     title: 'Allocation',
     description: 'System-wide allocation: the roles, requirements, shared components and audits that apply to every process. Notes on one process\'s allocation journey stay with that process.',
-    // CSoC's allocation docs moved to its milestones (12 Nov 2026).
+    // Every allocation doc lives here, grouped by the pages it lands on (user, 9 Dec 2026).
     // The readiness doc moved to the archive (18 Nov 2026): verdicts live at /assessments.
-    key: ['allocation-prototype-gaps-registration-packaging-approved-people'],
-    docs: ['allocation-prototype-gaps-registration-packaging-approved-people'],
+    key: [],
+    docs: ['allocation-roles-and-requirements', 'v4-allocation-refinement', 'allocation-prototype-gaps-registration-packaging-approved-people',
+      'allocation-prototype-gaps-csoc', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-design-options-admin-user-panel', 'csoc-user-flows-assign-to-me-from-details'],
     // The region filter options live in the one list filters doc (user, 30 Nov 2026); listed here as a part.
     groups: [
+      { title: 'Across journeys', docs: ['allocation-roles-and-requirements', 'v4-allocation-refinement', 'allocation-prototype-gaps-registration-packaging-approved-people'] },
+      { title: 'Certificates of compliance', docs: ['allocation-prototype-gaps-csoc', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-design-options-admin-user-panel', 'csoc-user-flows-assign-to-me-from-details'] },
       { title: 'Region filter', docs: [{ doc: 'list-filters', hash: 'region' }] }
     ]
   },
@@ -854,14 +867,15 @@ const DOCS_SECTIONS = [
     // No key docs: the card opens on the first group, and "Show all" reveals
     // the rest.
     key: [],
-    docs: ['case-notes-timeline-design-options'],
+    // current-service-certificates-requirements: from the CDP CSoC card (user, 9 Dec 2026).
+    docs: ['case-notes-timeline-design-options', 'current-service-certificates-requirements'],
     // Optional sub-sections, each a heading and its docs, in this order. `prefix` tags the doc's title wherever this card lists it.
     // A { doc, hash } entry lists one part of a doc that spans milestones.
     // Docs no group names are listed after the groups, with no heading.
     groups: [
       { title: 'Milestone 1', prefix: 'M1', docs: ['COC_OVERVIEW', 'ITERATION_1_REQUIREMENTS', 'csoc-states', 'csoc-scenarios', 'csoc-scenarios-and-gaps', 'mvp-screen-sitemap', 'current-year-history', 'atos_ur_doc', 'COC_TRACKER_TEMPLATE'] },
-      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['allocation-roles-and-requirements', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-prototype-gaps-csoc', 'csoc-prototype-gaps-v4', 'v4-csoc-accessibility', 'v4-csoc-error-and-empty-states', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
-      { title: 'Milestone 3 - Lead and caseworker roles', prefix: 'M3', docs: ['allocation-design-options-admin-user-panel', 'case-notes-timeline-design-options', { doc: 'allocation-roles-and-requirements', hash: 'releases' }, { doc: 'allocation-sitemap-csoc', hash: 'basic-user' }, { doc: 'allocation-user-flows-csoc', hash: 'group-basic-user-future-release' }] }
+      { title: 'Milestone 2 - One allocation role', prefix: 'M2', docs: ['csoc-prototype-gaps-v4', 'v4-csoc-accessibility', 'v4-csoc-error-and-empty-states', 'cancelled-submissions-design-options', 'csoc-admin-list-refinement'] },
+      { title: 'Milestone 3 - Lead and caseworker roles', prefix: 'M3', docs: ['case-notes-timeline-design-options'] }
     ]
   },
   {
@@ -882,8 +896,9 @@ const DOCS_SECTIONS = [
     slug: 'decision-records',
     title: 'Decision records',
     description: 'Decisions the team has made about the prototype and how we work, and why.',
-    key: ['markdown-driven-prototype-decision'],
-    docs: ['markdown-driven-prototype-decision']
+    // The markdown-driven decision was removed as no longer true (user, 9 Dec 2026); the card hides until a record is added.
+    key: [],
+    docs: []
   }
 ];
 
@@ -1057,12 +1072,18 @@ function prefixTitles (groups, docs) {
  * rest, each newest first) and the archive. Runs on each request so new files appear
  * without a restart.
  */
-function buildDocsIndex () {
+function buildDocsIndex (type) {
   const all = listDocFiles().map(function (f) { return buildDocEntry(f.topic, f.type, f.file); });
-  const live = all.filter(function (d) {
+  const unfiltered = all.filter(function (d) {
     // Build guides are listed at /build-guides; the patterns page is in the docs nav
     return !d.archived && !/-build-guide$/.test(d.filename) && d.href !== '/docs/design-patterns/patterns/patterns';
   });
+  // The type filter's quick links (user, 9 Dec 2026): counts come from every doc,
+  // so each link says what it will show. An unknown ?type= shows everything.
+  const counts = {};
+  unfiltered.forEach(function (d) { counts[d.type] = (counts[d.type] || 0) + 1; });
+  const chosenType = counts[type] ? type : null;
+  const live = chosenType ? unfiltered.filter(function (d) { return d.type === chosenType; }) : unfiltered;
   const newestFirst = function (a, b) { return (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title); };
   const byName = function (name) { return live.find(function (d) { return d.filename === name; }); };
   return {
@@ -1085,9 +1106,13 @@ function buildDocsIndex () {
         groups: s.groups ? groupDocs(s.groups, moreDocs, byName) : null
       };
     }).filter(function (s) { return s.docs.length; }),
-    archive: all.filter(function (d) { return d.archived; }).sort(newestFirst),
-    briefGroups: listBriefs(),
-    recentDocs: recentlyUpdatedDocs(live)
+    // The archive and briefs have no type, so a chosen type hides them.
+    archive: chosenType ? [] : all.filter(function (d) { return d.archived; }).sort(newestFirst),
+    briefGroups: chosenType ? [] : listBriefs(),
+    recentDocs: recentlyUpdatedDocs(live),
+    docTypes: Object.keys(counts).sort().map(function (t) { return { type: t, count: counts[t] }; }),
+    docCount: unfiltered.length,
+    chosenType: chosenType
   };
 }
 
@@ -1174,7 +1199,7 @@ router.get('/docs', function (req, res) {
       const slug = DOCS_SECTIONS.some(function (s) { return s.slug === q; }) ? q : DOCS_TOPIC_ALIASES[q];
       return res.redirect('/docs' + (slug ? '#' + slug : ''));
     }
-    res.render('tools/docs/index', Object.assign(buildDocsIndex(), { assessmentChildren: assessmentChildren() }));
+    res.render('tools/docs/index', Object.assign(buildDocsIndex(req.query.type), { assessmentChildren: assessmentChildren() }));
   } catch (err) {
     console.error('Error loading documentation index:', err);
     res.status(500).render('error', { error: 'Error loading documentation', message: err.message });
