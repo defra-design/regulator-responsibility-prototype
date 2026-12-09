@@ -36,7 +36,7 @@ Starts only after the CSoC proof of concept is complete (user, 8 Dec 2026): `bri
   - Words files keep their template's name (`app/views/v4/VERSION.md`, "Naming and folders").
   - `tests/lib/page-content.test.js` checks that every key a template or route asks for is in the words file it loads.
   - Feature flag words go in their own group, between START and END comments (memory `feedback-flagged-words-marked`).
-- **Data:** No data records change. Status labels that v4 shows straight from data values are looked up in a words file, as the CSoC status tags already do (option F, plan item 6).
+- **Data:** No data records change. Data values that v4 shows as they are (statuses and tags, organisation and person types, user types, periods, nations, regions and areas) are data, not words a content designer edits, so they stay as they are (user, 9 Dec 2026). This replaces the earlier plan to look status labels up in a words file. The CSoC status tags, which already read a words file, stay as they are.
 - **Decisions already made:**
   - Each v4 page's wording lives in a `.content.md` file beside its template. The prototype stays in Nunjucks, with no markdown engine (user, 4 Dec 2026).
   - Shared wording has one home, and a page never overrides it (user, 4 Dec 2026, option F).
@@ -317,3 +317,7 @@ Filled in during the Verify step.
   - Per request (S31): one value changed on each moved path, shown on reload with no restart, and put back exactly (`git diff` unchanged): a registration error, the packaging data report title, the registration and CSoC list headings, the registration workload caption and a workload column (both copied by `createAllocation` when the routes register, now getters), the registration ID column on the assign picker, the basic user's dashboard queue, and a rejection reason. This change adds no words file read while the routes load and register. One read was there before: the CSoC list's tab ids come from `WF.tabs` at load (`certificates-of-compliance.js`, `LIST_TAB_IDS`), which reads `tabs-list` and keeps only the ids.
   - Edit mode does not reach a file or the session: the registration and packaging data CSVs and the CSoC Excel report downloaded in edit mode are the same as in normal mode, with no marks; an invitation and an approved person rejection made in edit mode show the same with edit mode off.
   - v3 CSoC allocation pages: the same as HEAD.
+- **Data values shown on pages, 9 Dec 2026:**
+  - An agent listed every place a v4 page shows a data value as words: 45 template lines (statuses and tags 22, organisation and person types 6, user types 2, periods 6, nations, regions and areas 9). Many values are raw record data: organisation types such as "Sole Trader" and "Companies House Company", registered nations such as "ENGLAND", "SC" and "Netherlands", and periods with their year.
+  - The user decided these are data, not words a content designer edits, so they stay as they are (9 Dec 2026). No template changed.
+  - `lookup()` in `app/lib/page-content.js` stays: the lib and route JS use it to read words by key and fail loudly. The template function for it in `app/filters.js` is removed, as no template uses it.

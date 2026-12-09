@@ -29,7 +29,6 @@ const { marked } = require('marked')
 // returns the words beside a template; fill puts data into its {gaps}.
 const pageContent = require('./lib/page-content')
 govukPrototypeKit.views.addFunction('pageContent', pageContent.pageContent)
-govukPrototypeKit.views.addFunction('lookup', (name, group, value) => pageContent.lookup(name, group, value))
 addFilter('fill', pageContent.fill)
 
 addFilter('numComma', function (value) {
