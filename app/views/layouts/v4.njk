@@ -56,7 +56,8 @@
     {%- if wordsEdit and (wordsUrl or wordsEdit.on) %}
     <form method="post" action="/words-edit/switch" class="govuk-!-display-inline">
       <input type="hidden" name="words-edit-return-to" value="{{ wordsEdit.returnTo }}">
-      <button type="submit" class="govuk-phase-banner__text-link" aria-pressed="{{ 'true' if wordsEdit.on else 'false' }}">Edit content markdown</button>
+      {#- The label says what the button does next, so it has no aria-pressed #}
+      <button type="submit" class="govuk-phase-banner__text-link">{{ 'Close editor' if wordsEdit.on else 'Edit content markdown' }}</button>
     </form>
     {%- endif %}
   </div>

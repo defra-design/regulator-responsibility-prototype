@@ -46,7 +46,8 @@ const ALLOWED_IN = {
     'View page changes': CHANGELOG,
     [JSON.stringify(' <button type="button" class="govuk-phase-banner__text-link" id="page-context-modal-trigger" aria-controls="page-context-modal">View requirements</button>')]: PAGE_CONTEXT,
     'Content markdown': WORDS_TOOLS,
-    'Edit content markdown': WORDS_TOOLS
+    '"Edit content markdown"': WORDS_TOOLS,
+    '"Close editor"': WORDS_TOOLS
   },
   'app/views/v4/certificates-of-compliance/cancel-certificate-email-preview.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
   'app/views/v4/certificates-of-compliance/macros/cancel-email-preview/template.njk': { 'aria-label="GOV.UK"': LOGO, 'GOV.UK': LOGO },
