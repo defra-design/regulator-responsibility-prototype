@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "doc": {
     "layout": "assessment",
     "title": "CSoC prototype gaps: v4",
@@ -10,7 +10,7 @@
     "idPrefix": "V4C-",
     "summary": [
       "Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation prototype gaps for CSoC</a>.",
-      "<strong>Scenarios.</strong> 61 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 58, 54 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).",
+      "<strong>Scenarios.</strong> 63 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 60, 56 work and 4 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Two are low: the signer's label (V4C-S-013) and no record with empty materials (V4C-S-019).",
       "<strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check."
     ],
     "method": [
@@ -88,7 +88,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=",
-      "observed": "Error summary and inline error \"Enter an organisation name or ID\"; the page title starts \"Error:\".",
+      "observed": "Error summary and inline error \"Enter an organisation name or ID\"; the page title starts \"Error:\", then the open tab: \"Error: Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\".",
       "proves": [
         "CS-27"
       ],
@@ -163,6 +163,21 @@
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?mvp-coc-search=100167",
       "observed": "HERO UK FOODS LIMITED: Pending row Unassigned, Actioned by Not applicable; its two Cancelled rows Not applicable, Actioned by Emily Chen and Mark Anderson. An accepted one (105226) names Mark Anderson. A certificate accepted or cancelled in the session names Rachel Adams. The basic user's search has neither column."
+    },
+    {
+      "id": "V4C-S-063",
+      "journey": "Lists",
+      "situation": "Each tab and page of the lists has its own browser tab title",
+      "expected": "The title starts with the open tab and, from page 2, the page number, for example \"Unassigned (page 2 of 13) – Certificates and statements of compliance — pEPR – GOV.UK\". Page 1 has no page number. In the first release the admin user's title does not say \"Admin user\"; the future view still does. Both lists.",
+      "source": "User, 9 December 2026: title pattern with the tab and page number, and no \"Admin user\" in the first release (commit 9158d808); WCAG 2.4.2 Page titled",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&page=2",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&tab=unassigned&page=2",
+      "observed": "Admin user: \"Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\", \"Unassigned (page 2 of 13) – …\", \"Assigned to me – …\", \"Assigned to others (page 2 of 3) – …\", \"Completed – …\", and Unassigned on Compliance schemes. With view=future: \"Unassigned – Certificates and statements of compliance — Admin user — pEPR – GOV.UK\" and \"Unassigned (page 2 of 13) – … — Admin user — …\". Basic user: \"To action – Certificates and statements of compliance — Basic user — pEPR – GOV.UK\" and \"Completed – …\"; neither has a page 2. An empty search adds \"Error: \" in front. The flagged Cancelled tab was not checked."
     },
     {
       "id": "V4C-S-007",
@@ -425,6 +440,22 @@
       "observed": "101095: Assigned to Rachel Adams, with an Unassign link; 100032: Assigned to Unassigned, with an Assign to me link."
     },
     {
+      "id": "V4C-S-062",
+      "journey": "Certificate details",
+      "situation": "A decision for a case the user no longer holds, for example unassigned while they were deciding it",
+      "expected": "The decision is refused and saves nothing. The user returns to details with the refused banner shown once, focused and announced. It is gone on reload.",
+      "source": "User, 9 December 2026: banner kept for a case unassigned while someone is working on it (ALC-R07)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100032",
+      "lenses": [
+        "in-flight"
+      ],
+      "preconditions": "The admin user holds the certificate (Assign to me) and opens Accept or Cancel; in a second browser tab, Unassign on its details page before they continue.",
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
+      "observed": "COVESTRO (100032): Yes then Continue on Accept, after it was unassigned in another tab, returns to details with one notification banner, role \"alert\", focused on load. Still Pending, Unassigned, Current year \"No previous submissions\", no buttons. Gone on reload. The same for opening the accept or cancel address once unassigned, and for Confirm and send on Tamar Packaging (100036): still Pending, no cancellation. Refused on 100032, then opening Tamar Packaging (100036) shows no banner, and 100032 still shows it once. No axe violations in main. Only shortfall: the banner wording is still \"[Placeholder text]\". Reassigning to someone else was not tried; the route makes the same holder check (read in the code)."
+    },
+    {
       "id": "V4C-S-022",
       "journey": "Accept",
       "situation": "Accept a pending, met certificate",
@@ -538,7 +569,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100049",
-      "observed": "Cancelled (105300) redirects to details with no buttons. Not submitted (100049) redirects to the list."
+      "observed": "Cancelled (105300) redirects to details with no buttons and no refused banner. Not submitted (100049) redirects to the list."
     },
     {
       "id": "V4C-S-029",
@@ -553,7 +584,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/accept-certificate?orgId=100032",
-      "observed": "The second send returns to details with no banner; Current year shows 1 Accepted row."
+      "observed": "Resending the stale accept form from a second tab returns to details with no banner, not even the refused banner; Current year shows 1 Accepted row."
     },
     {
       "id": "V4C-S-030",
@@ -665,7 +696,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate-check?orgId=100036",
-      "observed": "The second send returns to details: still Cancelled, no banner, and search shows one Cancelled row."
+      "observed": "Resending the stale check page from a second tab returns to details: still Cancelled, no banner (not even the refused banner), and search shows one Cancelled row."
     },
     {
       "id": "V4C-S-037",
@@ -680,7 +711,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/cancel-certificate?orgId=105300",
-      "observed": "Cancelled (105300) redirects to details. Not submitted (100049) redirects to the list."
+      "observed": "Cancelled (105300) redirects to details, with no refused banner. Not submitted (100049) redirects to the list."
     },
     {
       "id": "V4C-S-038",
@@ -884,7 +915,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/admin-user/certificate-details?orgId=100105",
-      "observed": "After Assign to me and Accept: Current year lists Accepted (Rachel Adams) above the two Cancelled rows, newest first."
+      "observed": "Aston & Fincher was held by Chloe Morgan, so the admin user unassigned it and used Assign to me first. After Accept: Current year lists Accepted (Rachel Adams) above the two Cancelled rows, newest first."
     },
     {
       "id": "V4C-S-051",
@@ -985,7 +1016,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/basic-user/certificate-details?orgId=900128",
-      "observed": "Adare SEC Limited (assigned to Sarah Sheridan) offers Accept and Cancel; accepting shows \"Certificate accepted\", Accepted by Sarah Sheridan. COVESTRO (unassigned) shows \"This certificate is unassigned.\" and no buttons; its typed accept address returns to details with a message (still placeholder text)."
+      "observed": "Adare SEC Limited (assigned to Sarah Sheridan) offers Accept and Cancel; accepting shows \"Certificate accepted\", Accepted by Sarah Sheridan. COVESTRO (unassigned) shows \"This certificate is unassigned.\" and no buttons; its typed accept address returns to details with the refused banner, focused (its wording is still placeholder text), and the banner is gone on reload."
     },
     {
       "id": "V4C-S-056",
