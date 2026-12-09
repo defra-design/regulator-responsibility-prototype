@@ -99,7 +99,7 @@ decisions:
 The certificate report download (Excel), the cancelled-submission snapshot,
 the producer's certificate for a previous year and the cancellation email are
 v4's own copies of main's (CSOC-01 and CSOC-02, 18 Nov 2026), under each
-persona's journey; the report adds Assigned to. Still v3: the footer's
+persona's journey. Still v3: the footer's
 "Advance past deadline" tool, which points at
 `/v3/certificates-of-compliance/main/` explicitly.
 

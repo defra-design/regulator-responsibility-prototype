@@ -3155,10 +3155,9 @@ function getCaseworkerItems (req, currentUserId, ver) {
 //
 // A copy of v3 main's export-all (app/routes/v3/main-coc.js, buildAllExport),
 // so this one can change without touching main (CSOC-01, decided 18 Nov 2026).
-// Same rows and columns, plus Assigned to before Accepted by. Every UK nation,
-// as main's: only producers in this regulator's pool can hold an assignee, so
-// the rest leave Assigned to empty. Main's one-row-per-submission design
-// variant and its ?period=closed read are not copied: nothing here links to them.
+// Same rows and columns, every UK nation, as main's. No Assigned to column: it
+// was not a stakeholder decision (user, 9 Dec 2026). Main's one-row-per-submission
+// design variant and its ?period=closed read are not copied: nothing here links to them.
 function buildCsocReport (req, res, next) {
   var producerType = req.query['producer-type']
   if (producerType !== 'direct-producer' && producerType !== 'compliance-scheme') {
@@ -3166,12 +3165,7 @@ function buildCsocReport (req, res, next) {
   }
   var isCs = producerType === 'compliance-scheme'
 
-  seedAllocationsIfEmpty(req)
-  var certs = addAllocationData(
-    enrichAllCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}),
-    req.session.data[SESSION_KEYS.ALLOCATIONS] || {},
-    getTeamMembers()
-  )
+  var certs = enrichAllCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
     .filter(function (cert) { return cert.type === producerType })
     .sort(function (a, b) { return a.orgName.localeCompare(b.orgName) })
 
@@ -3233,8 +3227,6 @@ function buildCsocReport (req, res, next) {
       value: function (r) { return r.submissionDate ? formatDisplayDate(r.submissionDate) : '' }
     },
     { label: 'Date accepted', value: function (r) { return currentAction(r, 'date') } },
-    // Who holds the producer's case now, as the lists show it (CSOC-01).
-    { label: 'Assigned to', value: function (r) { return r.cert.allocatedToName || '' } },
     { label: 'Accepted by', value: function (r) { return currentAction(r, 'by') } },
     { label: 'Cancellations', value: function (r) { return r.cancellationEvents.length } }
   )

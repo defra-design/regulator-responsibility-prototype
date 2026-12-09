@@ -960,8 +960,8 @@
       "id": "V4C-S-053",
       "journey": "Download report",
       "situation": "Download report (Excel) for the producer type",
-      "expected": "An Excel file of that producer type, one row per organisation, with an Assigned to column before Accepted by.",
-      "source": "Register CS-12 (decided 18 Nov 2026), CS-25, CS-39; built in 640859cb",
+      "expected": "An Excel file of that producer type, one row per organisation, with the current report's columns and no Assigned to column.",
+      "source": "Register CS-12 (decided 18 Nov 2026; Assigned to removed 9 Dec 2026, user: not a stakeholder decision), CS-25, CS-39; built in 640859cb",
       "sourceKind": "team-decision",
       "exampleUrl": "/v4/certificates-of-compliance/export-all?producer-type=direct-producer",
       "lenses": [
@@ -969,7 +969,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/export-all?producer-type=direct-producer",
-      "observed": "An Excel file (one sheet). Direct producers: 430 rows, one per organisation, with Assigned to before Accepted by, then the cancellation columns.",
+      "observed": "An Excel file (one sheet). Direct producers: 430 rows, one per organisation; compliance schemes: 24. No Assigned to column: Date accepted is followed by Accepted by, then the cancellation columns (re-checked 9 Dec 2026).",
       "proves": [
         "CS-25",
         "CS-39"
@@ -993,14 +993,14 @@
       ],
       "result": "gap",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/export-all?producer-type=direct-producer",
-      "observed": "Unchanged: direct producers 430 rows, 50 from another nation; compliance schemes 24 rows, 5 from another nation. None of those has anyone under Assigned to.",
+      "observed": "Unchanged: direct producers 430 rows, 50 from another nation; compliance schemes 24 rows, 5 from another nation.",
       "gap": {
         "type": "rule-unclear",
         "severity": "medium",
-        "gap": "The report lists organisations from every UK nation, while every v4 list, search and details page holds only the regulator's own nation. An admin user can download other regulators' organisations, with blank Assigned to.",
+        "gap": "The report lists organisations from every UK nation, while every v4 list, search and details page holds only the regulator's own nation. An admin user can download other regulators' organisations.",
         "suggestedFix": "Decide whether the report holds only the regulator's own nation, like the lists.",
         "question": "Should Download report (Excel) hold only the regulator's own nation, like every v4 list?",
-        "source": "Register CS-12 (decision: same information as the current report, plus Assigned to); memory: every v4 pool is the regulator's nation"
+        "source": "Register CS-12 (decision: same information as the current report); memory: every v4 pool is the regulator's nation"
       }
     },
     {
