@@ -447,8 +447,8 @@ function createAllocation (config) {
   }
 
   // A decision route that is refused: the details page says why, once.
-  // Mostly when an admin user unassigns or reassigns a case while someone is
-  // part way through deciding it (user, 9 Dec 2026).
+  // Mostly when anyone unassigns a case while someone else is part way
+  // through deciding it (user, 9 Dec 2026).
   function refuse (req, id) {
     req.session.data[keys.REFUSED] = String(id)
   }
