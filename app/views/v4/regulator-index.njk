@@ -1,4 +1,5 @@
 {% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/regulator-index") %}
 
 {# 2.1: option 2's regulator index, word for word
    (v3/cdp-migration/regulator-index.njk). Every section opens inside this
@@ -10,7 +11,7 @@
    2026; it is now a design option at explorations/regulator-index/search-cards. #}
 
 {% block pageTitle %}
-  pEPR: Regulators' Service – pEPR – GOV.UK
+  {{ words.pageTitle | safe }}
 {% endblock %}
 
 {% block beforeContent %}
@@ -23,12 +24,12 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-visually-hidden">pEPR: Regulators' Service</h1>
+    <h1 class="govuk-visually-hidden">{{ words.heading | safe }}</h1>
 
     <ul class="govuk-list">
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-account/index">Manage your account</a>
-        <p class="govuk-body govuk-!-margin-top-2">Add or remove team members from your account</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-account/index">{{ words.links.manageAccount.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.manageAccount.description }}</p>
       </li>
       {# Three links for the first CDP release
          (briefs/2026-12-07-approved-people-three-pages.md): new approved person
@@ -36,28 +37,28 @@
          live landing page (Home/LandingPage.en.resx). Placeholders until
          content design names page 1 (C1). #}
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/approved-persons/index">[Link text]</a>
-        <p class="govuk-body govuk-!-margin-top-2">[Description]</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/approved-persons/index">{{ words.links.approvedPersons.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.approvedPersons.description }}</p>
       </li>
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/current-service/applications">Manage applications for approved and delegated people</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject applications for approved and delegated persons</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/current-service/applications">{{ words.links.applications.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.applications.description }}</p>
       </li>
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/current-service/search">Manage organisations and their approved person</a>
-        <p class="govuk-body govuk-!-margin-top-2">Remove or invite approved persons</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/current-service/search">{{ words.links.organisations.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.organisations.description }}</p>
       </li>
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/registration/index">Manage registration submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject registration application submissions</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/registration/index">{{ words.links.registration.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.registration.description }}</p>
       </li>
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/packaging-data/index">Manage packaging data submissions</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or reject packaging data submissions</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/packaging-data/index">{{ words.links.packagingData.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.packagingData.description }}</p>
       </li>
       <li>
-        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/certificates-of-compliance/{{ a21.pathPersona }}/certificates{{ '?tab=pending' if a21.isAdmin }}">View certificates and statements of compliance</a>
-        <p class="govuk-body govuk-!-margin-top-2">View, accept or cancel certificates and statements of compliance</p>
+        <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/certificates-of-compliance/{{ a21.pathPersona }}/certificates{{ '?tab=pending' if a21.isAdmin }}">{{ words.links.certificates.link }}</a>
+        <p class="govuk-body govuk-!-margin-top-2">{{ words.links.certificates.description }}</p>
       </li>
     </ul>
   </div>
