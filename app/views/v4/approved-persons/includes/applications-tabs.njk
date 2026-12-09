@@ -64,7 +64,7 @@
     {% if kind == 'completed' %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {% set _noticeLinkHtml %}<a class="govuk-link" href="/{{ version }}/manage-organisation/index">{{ _words.completedNoticeLink }}</a>{% endset %}<p class="govuk-body">{{ _words.completedNotice | fill({ link: _noticeLinkHtml }) | safe }}</p>
+          <p class="govuk-body">{{ _words.completedNotice }}</p>
         </div>
       </div>
     {% endif %}

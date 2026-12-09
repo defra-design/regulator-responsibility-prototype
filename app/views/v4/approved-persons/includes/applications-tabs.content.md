@@ -3,13 +3,9 @@
 # (applications-tabs.njk). The tab names, captions, counts and empty messages
 # come from app/lib/v4/allocation-workflows.js; the buttons from the shared
 # allocation parts (v4/includes/allocation/).
-# Text in curly brackets marks where data goes. Do not change it:
-#   {link}  the "organisation details page" link, whose words are in
-#           completedNoticeLink
 section: Completed tab notice and table
-# Above the Completed tab's table
-completedNotice: "Showing applications from the last 12 months. Find historical applications on the {link}."
-completedNoticeLink: organisation details page
+# Above the Completed tab's table: how long an application stays in this tab
+completedNotice: "[Placeholder text]"
 # The word for the rows in the hidden text of the Assigned to me tab's
 # Unassign button ("selected applications assigned to you")
 buttonsNoun: applications
