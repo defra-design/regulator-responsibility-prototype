@@ -1,5 +1,5 @@
 {
-  "_comment": "Organisations that have enrolled but not submitted anything yet, in the shape of a submissions.json record (orgId, orgName, organisationType, companiesHouseNumber, registeredNation, persons) so the people loaders read them the same way. Each holds only its first approved person, pending or rejected. Made up (user, 3 Dec 2026); the organisations are in organisations.json. v4 reads them; v3 does not (app/lib/data/applications.js, withEnrolments).",
+  "_comment": "Organisations that have enrolled but not submitted anything yet, in the shape of a submissions.json record (orgId, orgName, organisationType, companiesHouseNumber, registeredNation, persons) so the people loaders read them the same way. Each holds only its first approved person, pending, accepted by a person or rejected. Made up (user, 3 Dec 2026); the organisations are in organisations.json. v4 reads them; v3 does not (app/lib/data/applications.js, withEnrolments).",
   "enrolments": [
     {
       "orgId": "900181",
@@ -185,6 +185,87 @@
             "date": "29 October 2026",
             "time": "11:52",
             "reason": "We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role."
+          }
+        }
+      ]
+    },
+    {
+      "orgId": "900189",
+      "orgName": "Pennant Pottery",
+      "organisationType": "Sole Trader",
+      "companiesHouseNumber": null,
+      "registeredAddress": "3 Chapel Row, Aberaeron Road, Tregaron, SY25 6JL",
+      "registeredNation": "England",
+      "persons": [
+        {
+          "id": "app-9509",
+          "name": "Rhian Pennant",
+          "type": "Approved person",
+          "role": "Sole trader",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900189",
+          "email": "rhian@pennantpottery.co.uk",
+          "applicationDate": "22 Sep 2026",
+          "applicationTime": "09:41",
+          "applicationStatus": "Accepted",
+          "decision": {
+            "by": "Sarah Sheridan",
+            "date": "1 October 2026",
+            "time": "14:20"
+          }
+        }
+      ]
+    },
+    {
+      "orgId": "900190",
+      "orgName": "Hartley & Shaw",
+      "organisationType": "Partnership",
+      "companiesHouseNumber": null,
+      "registeredAddress": "27 Market Place, Malton, YO17 7LX",
+      "registeredNation": "England",
+      "persons": [
+        {
+          "id": "app-9510",
+          "name": "Joanna Hartley",
+          "type": "Approved person",
+          "role": "Partner",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900190",
+          "email": "joanna@hartleyandshaw.co.uk",
+          "applicationDate": "30 Oct 2026",
+          "applicationTime": "11:05",
+          "applicationStatus": "Accepted",
+          "decision": {
+            "by": "James Cooper",
+            "date": "12 November 2026",
+            "time": "10:37"
+          }
+        }
+      ]
+    },
+    {
+      "orgId": "900191",
+      "orgName": "Solway Fresh Joint Venture",
+      "organisationType": "Joint Venture",
+      "companiesHouseNumber": null,
+      "registeredAddress": "Unit 9, Kingmoor Park, Carlisle, CA6 4SJ",
+      "registeredNation": "England",
+      "persons": [
+        {
+          "id": "app-9511",
+          "name": "Callum Reid",
+          "type": "Approved person",
+          "role": "Director",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900191",
+          "email": "callum.reid@solwayfresh.co.uk",
+          "applicationDate": "17 Nov 2026",
+          "applicationTime": "15:58",
+          "applicationStatus": "Accepted",
+          "decision": {
+            "by": "Sarah Sheridan",
+            "date": "25 November 2026",
+            "time": "09:12"
           }
         }
       ]
