@@ -13,7 +13,7 @@
  * The cards come from a card table per area (app/data/screen-wall/<area>.json).
  * When the wall loads, it renders each card once with `_wallWords` to learn
  * the words files the card reads (page-content.js notes them), and whether it
- * redirected or failed. Ready marks are one committed file, ready-marks.json.
+ * redirected or failed. Ready marks are one committed file, screen-wall-ready-marks.json.
  */
 const fs = require('fs')
 const path = require('path')
@@ -28,7 +28,8 @@ const FLAG = '_wall'
 const ROOT = path.join(__dirname, '..', '..')
 const VIEWS = path.join(ROOT, 'app', 'views')
 const DATA = path.join(ROOT, 'app', 'data', 'screen-wall')
-const MARKS = path.join(DATA, 'ready-marks.json')
+// Outside app/: the kit restarts on any .json written there, mid-reload
+const MARKS = path.join(ROOT, 'screen-wall-ready-marks.json')
 const AREAS = { 'v4-csoc': 'v4-csoc.json' }
 const allowed = () => !process.env.DYNO && process.env.NODE_ENV !== 'production'
 

@@ -195,7 +195,7 @@
       })
   })
 
-  // Marking a page ready for dev (local only) writes ready-marks.json and
+  // Marking a page ready for dev (local only) writes screen-wall-ready-marks.json and
   // reloads the wall, which has to come back where it was: scrolled to the
   // same place, each wall at the same sideways scroll, the card's menu open
   const RESTORE_KEY = 'journey-tools-wall-restore'
