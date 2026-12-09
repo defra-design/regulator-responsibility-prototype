@@ -71,6 +71,14 @@ summary:
     registeredAddress: Registered address
     companyNumber: Companies House number
     registeredNation: Registered nation
+    # Only in the new applications view (?view=new), from the application
+    submittedOn: Submitted on
+    # Admin user only, while the application waits for a decision
+    assignedTo: Assigned to
+  # The Assigned to row, when nobody holds the application
+  unassigned: Unassigned
+  # The Submitted on row
+  dateAt: "{date} at {time}"
   # Under the Companies House number
   companiesHouseLink: View on Companies House register
   # Under the registered nation, when the organisation has applications
@@ -111,7 +119,12 @@ person:
   remove: Remove
   # The row names, top to bottom
   rows:
+    # Only in the new applications view (?view=new), where there is no card
+    # to carry the name
+    name: Name
     status: Status
+    # In place of Status in the new applications view (?view=new)
+    applicationStatus: Application status
     # Only in the new applications view (?view=new); its value is the
     # application's type, Approved person
     applicationType: Application type

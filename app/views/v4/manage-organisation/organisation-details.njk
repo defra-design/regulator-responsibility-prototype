@@ -192,6 +192,41 @@
        Company, Sole Trader), as the live enrolment request page shows it
        (user, 3 Dec 2026); displayType only if the record has none. The
        Companies House number shows only for a Companies House company. #}
+    {# The new applications view (?view=new) says when the application was
+       submitted and who holds it, as certificate details does: Assigned to for
+       the admin user only, while it waits for a decision (user, 9 Dec 2026).
+       The view shows one person, so the first application is the one. #}
+    {% set newApps = [] %}
+    {% if newOnly %}
+      {% for person in people.approved %}
+        {% if person.application %}{% set _ = newApps.push(person.application) %}{% endif %}
+      {% endfor %}
+    {% endif %}
+    {% set newApp = newApps[0] %}
+    {% set applicationRows = [] %}
+    {% if newApp %}
+      {% set _ = applicationRows.push({
+        key: { text: words.summary.rows.submittedOn },
+        value: { text: words.summary.dateAt | fill({ date: newApp.submittedDate | displayDate, time: newApp.submittedTime }) if newApp.submittedTime else (newApp.submittedDate | displayDate) }
+      }) %}
+      {% if a21 and a21.isAdmin and newApp.status == "Pending" %}
+        {% set assignedToHtml %}{% if newApp.holder.allocatedToName %}{{ newApp.holder.allocatedToName }}{% else %}<span class="govuk-hint">{{ words.summary.unassigned }}</span>{% endif %}{% endset %}
+        {# Assign to me while nobody holds it: the list's own button words,
+           with the organisation read out to screen readers. #}
+        {% set _assignAction = [] %}
+        {% if not newApp.holder.allocatedToName %}
+          {% set _cellWords = pageContent("v4/includes/allocation/table-cells") %}
+          {% set _hidden = '<span class="govuk-visually-hidden"> ' + (organisation.orgName | escape) + '</span>' %}
+          {% set _assignAction = [{ href: detailsBase + "/assign-application-to-me?id=" + newApp.id, html: _cellWords.buttons.assignToMe | fill({ hidden: _hidden }) | safe }] %}
+        {% endif %}
+        {% set _ = applicationRows.push({
+          key: { text: words.summary.rows.assignedTo },
+          value: { html: assignedToHtml },
+          actions: { items: _assignAction }
+        }) %}
+      {% endif %}
+    {% endif %}
+
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         {{ govukSummaryList({
@@ -215,7 +250,9 @@
             {
               key: { text: words.summary.rows.registeredNation },
               value: { html: nationHtml }
-            }
+            },
+            applicationRows[0] or false,
+            applicationRows[1] or false
           ]
         }) }}
       </div>
@@ -287,6 +324,7 @@
           {% for person in tab.people %}
             {% set app = person.application %}
             {% set personRows = [] %}
+            {# No card in the new applications view, so the name is a row (user, 9 Dec 2026). #}
             {# An auto-approved application says so, as the list does (user,
                3 Dec 2026). The Companies House check row is gone: the
                organisation type is in the summary above. #}
@@ -295,11 +333,14 @@
               {% set statusText = words.person.autoAccepted if autoApproved else app.status %}
               {# Why it was auto approved, on a new line (user, 4 Dec 2026). #}
               {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.verified }}<span class="v4-verified-tick" aria-hidden="true"></span></p>{% endif %}{% endset %}
-              {% set _ = personRows.push({ key: { text: words.person.rows.status }, value: { html: statusHtml } }) %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.applicationStatus if newOnly else words.person.rows.status }, value: { html: statusHtml } }) %}
               {# Status first, then the type (user, 9 Dec 2026). #}
               {% if newOnly %}
+                {% set _ = personRows.push({ key: { text: words.person.rows.name }, value: { text: person.name } }) %}
                 {% set _ = personRows.push({ key: { text: words.person.rows.applicationType }, value: { text: app.type } }) %}
               {% endif %}
+            {% elif newOnly %}
+              {% set _ = personRows.push({ key: { text: words.person.rows.name }, value: { text: person.name } }) %}
             {% endif %}
             {% set _ = personRows.push({ key: { text: words.person.rows.companyRole }, value: { text: person.role or words.notProvided } }) %}
             {# A delegated person can be a consultant: the live service's enrolment
@@ -322,18 +363,30 @@
             {# The card shell is written out, rather than passed to the macro,
                so the inset and the Accept and Reject buttons sit inside the
                card, as on the live service. Only a current approved person
-               can be removed — not one still applying or rejected. #}
-            <div class="govuk-summary-card" id="{{ person.id }}">
+               can be removed — not one still applying or rejected.
+               The new applications view has no card: a plain summary list,
+               as certificate details has (user, 9 Dec 2026). #}
+            <div{% if not newOnly %} class="govuk-summary-card"{% endif %} id="{{ person.id }}">
+              {% if not newOnly %}
               <div class="govuk-summary-card__title-wrapper">
                 <h2 class="govuk-summary-card__title">{{ person.name }}</h2>
-                {% if tab.canRemove and not newOnly and (not app or app.status == "Accepted") %}
+                {% if tab.canRemove and (not app or app.status == "Accepted") %}
                   <div class="govuk-summary-card__actions">
                     <a class="govuk-link govuk-!-font-weight-regular" href="{{ moBase }}/confirm-remove?id={{ organisation.orgId }}&personId={{ person.id }}">{{ words.person.remove }}<span class="govuk-visually-hidden"> ({{ person.name }})</span></a>
                   </div>
                 {% endif %}
               </div>
-              <div class="govuk-summary-card__content">
-                {{ govukSummaryList({ rows: personRows }) }}
+              {% endif %}
+              <div{% if not newOnly %} class="govuk-summary-card__content"{% endif %}>
+                {% if newOnly %}
+                  <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-two-thirds">
+                      {{ govukSummaryList({ rows: personRows }) }}
+                    </div>
+                  </div>
+                {% else %}
+                  {{ govukSummaryList({ rows: personRows }) }}
+                {% endif %}
 
                 {% if app and app.status == "Pending" %}
                   {% if app.heldBack %}

@@ -2877,6 +2877,18 @@ function registerCdpMigrationRoutes (router) {
     res.redirect(orgUrlFor(request.submissionId) + (request.requestType === 'New' ? '&view=new' : ''))
   })
 
+  // The Assign to me link in the organisation page's Assigned to row, as
+  // certificate details has (user, 9 Dec 2026). A link, so a GET: fine in a
+  // prototype. Admin user and open applications only; a stale link changes nothing.
+  router.get(BASE + '/approved-persons/assign-application-to-me', function (req, res) {
+    var request = findRequest(req.query.id, req)
+    if (!request) return res.redirect(AP_LIST_URL)
+    if (allocationLayer.isAdmin(req) && request.applicationStatus === 'Pending') {
+      apAllocation.assignOne(req, request.id, (req.session.data.currentUser || {}).id)
+    }
+    res.redirect(apDetailsUrlFor(request.id))
+  })
+
   // Accept asks yes or no first, as every v4 accept and grant does
   // (4 Nov 2026). Reject needs no such page: its written reason confirms it.
   function renderAccept (res, person, record, extra) {
@@ -3632,7 +3644,10 @@ function registerCdpMigrationRoutes (router) {
         holder: holder,
         heldBack: apHeldBack(request, requests),
         check: request.check,
-        autoApproved: request.autoApproved
+        autoApproved: request.autoApproved,
+        // The Submitted on row, with the list's fallback to the record's date.
+        submittedDate: request.applicationDate,
+        submittedTime: request.person.applicationTime || request.record.time
       })
     })
     var noteError = !!req.session.data[AP_SESSION.NOTE_ERROR]
