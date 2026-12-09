@@ -47,37 +47,21 @@
         </ul>
       {% endmacro %}
 
-      {# One card per section, all in view: the key docs as links, then
-         "Show all" opens the section's other docs, below them. /docs#<slug> lands on the
-         card; breadcrumbs and ?topic= use it. #}
+      {# One card per section, every doc in view (user, 9 Dec 2026): the key docs, then
+         the rest, under their group headings. /docs#<slug> lands on the card;
+         breadcrumbs and ?topic= use it. #}
       {% macro card(slug, title, description, keyDocs, moreDocs, groups) %}
         <section class="app-docs-card" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
           <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
           {% if description %}<p class="govuk-body-s">{{ description }}</p>{% endif %}
           {% if keyDocs.length %}{{ docLinks(keyDocs) }}{% endif %}
-          {# A grouped card opens on its first group; "Show all" holds the rest. #}
           {% if groups %}
-            {% if groups[0].title %}<h3 class="govuk-heading-s">{{ groups[0].title }}</h3>{% endif %}
-            {{ docLinks(groups[0].docs) }}
-          {% endif %}
-          {% if moreDocs.length and (not groups or groups.length > 1) %}
-            {% set allDocs %}
-              {% if groups %}
-                {% for group in groups %}
-                  {% if not loop.first %}
-                    {% if group.title %}<h3 class="govuk-heading-s">{{ group.title }}</h3>{% endif %}
-                    {{ docLinks(group.docs) }}
-                  {% endif %}
-                {% endfor %}
-              {% else %}
-                {{ docLinks(moreDocs) }}
-              {% endif %}
-            {% endset %}
-            {{ govukDetails({
-              summaryText: "Show all",
-              html: allDocs,
-              classes: "govuk-!-margin-bottom-0"
-            }) }}
+            {% for group in groups %}
+              {% if group.title %}<h3 class="govuk-heading-s">{{ group.title }}</h3>{% endif %}
+              {{ docLinks(group.docs) }}
+            {% endfor %}
+          {% elif moreDocs.length %}
+            {{ docLinks(moreDocs) }}
           {% endif %}
         </section>
       {% endmacro %}
