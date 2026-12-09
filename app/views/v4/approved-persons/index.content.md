@@ -9,9 +9,6 @@ section: Page title, headings and back link
 pageTitle: "[Heading] – pEPR – GOV.UK"
 backToHome: Back to home
 heading: "[Heading]"
-# Under the heading, on every tab but Completed: everything not auto
-# accepted needs verifying by hand
-verifyManually: "[Placeholder text]"
 # What a case is called in the shared allocation words ({noun}), such as
 # "Unassigned applications". Read by app/routes/v4/cdp-migration.js
 noun: application
