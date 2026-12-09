@@ -347,12 +347,6 @@
                 { text: "Open prototype", href: "/v4/regulator-index?persona=all-users&view=first-release" }
               ] }
             ],
-            laterLinkGroups: [
-              { heading: "Future iteration", links: [
-                { text: "Admin user", href: "/v4/regulator-index?persona=admin-user&view=future" },
-                { text: "Basic user", href: "/v4/regulator-index?persona=basic-user" }
-              ] }
-            ],
             variants: [
               { text: "Regulator index: search and MoJ cards", href: "/v4/explorations/regulator-index/search-cards?persona=admin-user", hint: "A search for a producer, then the services as cards grouped by section" },
               { text: "Regulator index: service links", href: "/v4/explorations/regulator-index/service-list?persona=admin-user", hint: "Services three to a row, from the Digital Prison Services home page" },
@@ -362,6 +356,13 @@
               { text: "Regulator index: layout options compared", href: "/docs/cdp-across-journeys/design-options/regulator-index-layout-design-options", hint: "The current layout and the four options side by side" }
             ],
             contexts: [
+              {
+                summaryText: "Allocation roles",
+                links: [
+                  { text: "Admin user", href: "/v4/regulator-index?persona=admin-user&view=future" },
+                  { text: "Basic user", href: "/v4/regulator-index?persona=basic-user" }
+                ]
+              },
               {
               summaryText: "CSoC",
               links: [
@@ -521,19 +522,8 @@
                     </ul>
                   {% endif %}
 
-                  {% for group in option.laterLinkGroups %}
-                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">{{ group.heading }}</h5>
-                    {% for link in group.links %}
-                      {{ govukButton({
-                        text: link.text,
-                        href: link.href,
-                        classes: "govuk-!-margin-bottom-2"
-                      }) }}
-                    {% endfor %}
-                  {% endfor %}
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}
-                  {# Design exploration sits under Future iteration (user, 13 Nov 2026). #}
+                  {# The admin and basic user roles are exploration now, under Allocation roles (user, 9 Dec 2026). #}
                   {% if _contexts.length %}
                     <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
                     <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Design exploration</h5>
