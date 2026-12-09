@@ -1,10 +1,10 @@
-{# GRID #}
+{# GRID #}{% set _words = pageContent("v4/includes/before-content") %}
 <div class="govuk-grid-row">
     {# BACK LINK #}
     {% if showBackLink %}
         <div class="govuk-grid-column-one-half">
             {{ govukBackLink({
-                text: backLinkText or "Back",
+                text: backLinkText or _words.back,
                 href: backLinkHref or "javascript:history.back()",
                 classes: "govuk-!-display-inline-block"
             }) }} 

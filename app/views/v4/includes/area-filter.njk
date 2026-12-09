@@ -10,8 +10,8 @@
    Expects: areaFilter, areaChosen, areaNames, pagePath, activeTab,
    producerType
    ============================================================ #}
-{% if areaFilter %}
-  {% set areaItems = [{ value: "", text: "All areas", selected: not areaChosen }] %}
+{% if areaFilter %}{% set _words = pageContent("v4/includes/area-filter") %}
+  {% set areaItems = [{ value: "", text: _words.allAreas, selected: not areaChosen }] %}
   {% for name in areaNames %}
     {% set _ = areaItems.push({ value: name, text: name, selected: areaChosen == name }) %}
   {% endfor %}
@@ -22,13 +22,13 @@
       id: "a21-area",
       name: "a21-area",
       label: {
-        text: "Filter by area",
+        text: _words.label,
         classes: "govuk-label--s"
       },
       items: areaItems,
       formGroup: {
         afterInput: {
-          html: govukButton({ text: "Apply filters", classes: "govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-left-2" })
+          html: govukButton({ text: _words.button, classes: "govuk-button--secondary govuk-!-margin-bottom-0 govuk-!-margin-left-2" })
         }
       }
     }) }}

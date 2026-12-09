@@ -31,10 +31,6 @@ const ALLOWED_IN = {
 // Still to move. Each area's commit takes its entries off; done when empty.
 // A folder entry covers every file under it.
 const NOT_YET_MOVED = [
-  'app/views/v4/includes/area-filter.njk',
-  'app/views/v4/includes/before-content.njk',
-  'app/views/v4/includes/footer.njk',
-  'app/views/v4/includes/search-button.njk',
   'app/views/v4/regulator-index.njk',
   'app/views/layouts/v4.njk',
   'app/routes/v4/cdp-migration.js',
