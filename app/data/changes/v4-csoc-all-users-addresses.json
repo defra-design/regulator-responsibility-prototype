@@ -1,0 +1,83 @@
+{
+  "slug": "v4-csoc-all-users-addresses",
+  "title": "Move first release CSoC to all-users addresses, and the admin and basic user roles to explorations",
+  "type": "change",
+  "categories": [
+    "logic"
+  ],
+  "date": "2026-12-09",
+  "wide": true,
+  "why": "First release gives the same functionality to all users, but its CSoC pages had admin-user in their addresses. The admin user and basic user roles are now a future exploration, so their pages move out of first release.\n\n**What changed**\n\n- First release CSoC pages are at /v4/certificates-of-compliance/all-users/.\n- The admin user and basic user pages are at /v4/explorations/certificates-of-compliance/.\n- Both use the same pages and the same session. An assignment or decision on one shows on the other.\n- Old admin-user addresses redirect to all-users. Old basic-user addresses redirect to the exploration.\n- With no persona chosen, the prototype runs as all users.\n- No wording changes. The pages look the same; the pictures show the addresses as text.",
+  "milestones": [
+    "cdp-migration-option-2-1"
+  ],
+  "pages": [
+    {
+      "label": "All users — certificates list",
+      "url": "/v4/certificates-of-compliance/all-users/certificates?tab=pending"
+    },
+    {
+      "label": "All users — certificate details",
+      "url": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100032"
+    },
+    {
+      "label": "Exploration: admin user — certificates list",
+      "url": "/v4/explorations/certificates-of-compliance/admin-user/certificates?view=future"
+    },
+    {
+      "label": "Exploration: basic user — certificates list",
+      "url": "/v4/explorations/certificates-of-compliance/basic-user/certificates"
+    },
+    {
+      "label": "Release index",
+      "url": "/v4/regulator-index?persona=all-users&view=first-release"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "First release list, address",
+      "before": "changes/v4-csoc-all-users-addresses/before--first-release-list.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--first-release-list.png"
+    },
+    {
+      "label": "First release details, address",
+      "before": "changes/v4-csoc-all-users-addresses/before--first-release-details.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--first-release-details.png"
+    },
+    {
+      "label": "Old address, opened from a bookmark or a doc",
+      "before": "changes/v4-csoc-all-users-addresses/before--old-address.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--old-address.png"
+    },
+    {
+      "label": "Release index, all users: CSoC link",
+      "before": "changes/v4-csoc-all-users-addresses/before--index-all-users.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--index-all-users.png"
+    },
+    {
+      "label": "Release index, no persona chosen: CSoC link",
+      "before": "changes/v4-csoc-all-users-addresses/before--index-no-persona.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--index-no-persona.png"
+    },
+    {
+      "label": "Release index, admin user (future iteration): CSoC link",
+      "before": "changes/v4-csoc-all-users-addresses/before--index-admin-user.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--index-admin-user.png"
+    },
+    {
+      "label": "Release index, basic user: CSoC link",
+      "before": "changes/v4-csoc-all-users-addresses/before--index-basic-user.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--index-basic-user.png"
+    },
+    {
+      "label": "Regulator index exploration, admin user: CSoC link",
+      "before": "changes/v4-csoc-all-users-addresses/before--exploration-index-admin-user.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--exploration-index-admin-user.png"
+    },
+    {
+      "label": "Home page: Activity timeline example link",
+      "before": "changes/v4-csoc-all-users-addresses/before--home-activity-timeline.png",
+      "after": "changes/v4-csoc-all-users-addresses/after--home-activity-timeline.png"
+    }
+  ]
+}
