@@ -97,7 +97,7 @@
               <td class="govuk-table__cell">{{ app.submissionId }}</td>
               {# Tells a Companies House company (needs checking by hand when
                  it is pending) from one not on Companies House (user, 4 Dec 2026). #}
-              <td class="govuk-table__cell">{{ app.check.organisationType or _words.notProvided }}</td>
+              <td class="govuk-table__cell">{{ app.check.organisationType or _words.notProvided }}{% if app.check.verifyManually and app.applicationStatus == "Pending" %} <strong class="govuk-tag govuk-tag--orange">{{ _words.verifyManually }}</strong>{% endif %}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationAt }}">{{ app.applicationDate or '—' }}</td>
               {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, null, kind != 'own' and kind != 'completed') }}
             </tr>

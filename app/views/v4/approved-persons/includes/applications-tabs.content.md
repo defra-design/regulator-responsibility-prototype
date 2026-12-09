@@ -28,4 +28,8 @@ checkTags:
   not-on-companies-house: Other company type
   entered-by-hand: Unverified
   review: Unverified
+# The tag after "Companies House Company" in the list, and beside Pending on
+# the organisation page card, while an approved person at a Companies House
+# company waits to be checked by hand
+verifyManually: Verify manually
 ---
