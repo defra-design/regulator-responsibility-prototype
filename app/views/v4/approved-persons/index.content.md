@@ -6,9 +6,9 @@
 #   {orgName}        the organisation's name
 #   {regulatorName}  the regulator it was transferred to
 section: Page title, headings and back link
-pageTitle: "[Heading] – pEPR – GOV.UK"
+pageTitle: "View new approved person applications – pEPR – GOV.UK"
 backToHome: Back to home
-heading: "[Heading]"
+heading: "View new approved person applications"
 # What a case is called in the shared allocation words ({noun}), such as
 # "Unassigned applications". Read by app/routes/v4/cdp-migration.js
 noun: application
