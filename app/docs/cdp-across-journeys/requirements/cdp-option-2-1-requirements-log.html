@@ -1344,6 +1344,343 @@
 
           <section id="approved-persons">
             <h2 class="govuk-heading-l">Approved and delegated people</h2>
+            <p class="govuk-body">The agreed requirements from Business Analysis for Approved Person new enrolments, received 10 December 2026, verbatim. These are existing requirements, not additions. The prototype calls an enrolment an application. Status is v4, checked against the code on 10 December 2026. Scope, assumptions, requirements to confirm and open questions are in <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements">Approved person new enrolments: requirements</a>.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Existing approved person new enrolment requirements</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">ID</th>
+                    <th scope="col" class="govuk-table__header">Requirement</th>
+                    <th scope="col" class="govuk-table__header">Why</th>
+                    <th scope="col" class="govuk-table__header">Type</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-01</td>
+                    <td class="govuk-table__cell">
+                      <strong>See new enrolment cases</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can see the Approved Person enrolments for organisations in their environment agency, and the status of each</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Unassigned, Assigned to others, Assigned to me and Completed tabs. Completed shows Accepted, Rejected or Auto accepted.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-01</td>
+                    <td class="govuk-table__cell">
+                      <strong>See new enrolment cases</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must only give regulators access to enrolments for organisations registered in their nation</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Lists leave out other nations&rsquo; organisations, and their details pages redirect away. The nation is England only, because every v4 user is Environment Agency.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-02</td>
+                    <td class="govuk-table__cell">
+                      <strong>See new enrolment cases</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able tell pending new enrolments from updates to approved persons</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: The list holds new applications only. Changes and delegated people are on separate pages.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-03</td>
+                    <td class="govuk-table__cell">
+                      <strong>See new enrolment cases</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to find or search for an organisation's enrolment case</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: The applications list has no search. An organisation search exists in manage organisation, but nothing links to it from approved people. See <a class="govuk-link" href="#approved-persons">APP-Q02</a>.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-04</td>
+                    <td class="govuk-table__cell">
+                      <strong>See new enrolment cases</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to differentiate between cases for direct producers and compliance schemes</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: The Organisation type column shows the Companies House company type, not direct producer or compliance scheme.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-02</td>
+                    <td class="govuk-table__cell">
+                      <strong>History and notes</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can see the history of each enrolment case</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: The organisation details page has a history, but assignments and transfers are not in it.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-05</td>
+                    <td class="govuk-table__cell">
+                      <strong>History and notes</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must record every action on an enrolment (assignment, decision, transfer, note) with the date, time and regulator ID.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Decisions and notes are recorded with date and time. Assignments and transfers are not (<a class="govuk-link" href="#allocation">CA-14</a>). People are recorded by name, not regulator ID.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-06</td>
+                    <td class="govuk-table__cell">
+                      <strong>History and notes</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to see an enrolment's history.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: The history shows submission, auto-approval, decisions with who, when and why, removals, notifications and notes. It is per organisation, not per application.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-07</td>
+                    <td class="govuk-table__cell">
+                      <strong>History and notes</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to add a note to an enrolment.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Notes are added on the organisation details page, with author and time. They are per organisation.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-03</td>
+                    <td class="govuk-table__cell">
+                      <strong>Companies House outcome</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can see the Companies House verification outcome from submission</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: See FR-08 and FR-09.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-08</td>
+                    <td class="govuk-table__cell">
+                      <strong>Companies House outcome</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must receive and store the Companies House verification outcome supplied by the submission side with each enrolment.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Each new application holds one result: verified, not on Companies House, or entered by hand. There is no result for the API being down.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-09</td>
+                    <td class="govuk-table__cell">
+                      <strong>Companies House outcome</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">For each enrolment, the system must show regulators the result of the Companies House check supplied by the Submit side.<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Three routes: checked with Companies House via the API (verified); API down (on Companies House but not verified); details entered manually (not checked against Companies House).</p></p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Only verified applications show a result, as Auto accepted. Tags for the other results exist, but no page shows them.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-04</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assignment</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can assign enrolment cases across their team</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: See FR-10 to FR-13. Only the admin user assigns.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-10</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assignment</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to assign an enrolment to themselves.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Assign to me, from the Unassigned tab and from the details page.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-11</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assignment</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to assign multiple enrolments at once.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Select several rows, then Assign or Assign to me. See open question Q1 in the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements#to-be-confirmed">full requirements</a>.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-12</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assignment</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to see whether an enrolment is unassigned or assigned, and to whom.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Tabs split the work, Assigned to others has an Assigned to column, and the details page has an Assigned to row while Pending.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-13</td>
+                    <td class="govuk-table__cell">
+                      <strong>Assignment</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to unassign an enrolment.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Unassign from selected rows on the list, and from the details page.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-05</td>
+                    <td class="govuk-table__cell">
+                      <strong>Accept or reject</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can accept or reject an enrolment case, giving a reason for rejection</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: See FR-14 to FR-17.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-14</td>
+                    <td class="govuk-table__cell">
+                      <strong>Accept or reject</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must allow a decision (Accept/reject) on an enrolment case.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Accept and Reject on the details page, for the person the application is assigned to.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-15</td>
+                    <td class="govuk-table__cell">
+                      <strong>Accept or reject</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A rejection must have a reason.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: One of 8 fixed reasons, or Other with text, then a check page. Whether these are the agreed set is TBC-02.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-16</td>
+                    <td class="govuk-table__cell">
+                      <strong>Accept or reject</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must prevent a decision being made on an enrolment that has already been decided.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: A decision releases the application, so the buttons go and the routes refuse a second decision.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-17</td>
+                    <td class="govuk-table__cell">
+                      <strong>Accept or reject</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">For a decision, the system must record the outcome/status, the regulator ID, the date and time, and (for a rejection) the reason.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Outcome, person, date, time and rejection reason are recorded and shown. The person is a name, not a regulator ID.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-06</td>
+                    <td class="govuk-table__cell">
+                      <strong>Transfer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can transfer an enrolment to a different environmental regulator</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: See FR-18 to FR-21.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-18</td>
+                    <td class="govuk-table__cell">
+                      <strong>Transfer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators must be able to transfer an enrolment waiting for a decision to a different environmental regulator.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Transfer link in the Registered nation row, for the person holding the application. Offers NRW, SEPA and NIEA.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-19</td>
+                    <td class="govuk-table__cell">
+                      <strong>Transfer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">A transfer must have a reason.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: A regulator and a reason are both required.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-20</td>
+                    <td class="govuk-table__cell">
+                      <strong>Transfer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Once transferred, the enrolment must be available to the receiving regulator and must no longer be in the transferring regulator's open work.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: It leaves the Environment Agency lists. There is no receiving regulator&rsquo;s view, and the transfer is not in the history.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-21</td>
+                    <td class="govuk-table__cell">
+                      <strong>Transfer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Once an enrolment case has been accepted or rejected, it cannot be transferred.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: A decided application is released, so the Transfer link goes and the route refuses.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-07</td>
+                    <td class="govuk-table__cell">
+                      <strong>Notify the producer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Producers are informed of the outcome of their enrolment</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: See FR-22 to FR-24.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-22</td>
+                    <td class="govuk-table__cell">
+                      <strong>Notify the producer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must notify the applicant when their enrolment is accepted.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Accepting adds a notified line to the history, with placeholder text. No message is shown.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-23</td>
+                    <td class="govuk-table__cell">
+                      <strong>Notify the producer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must notify the applicant when their enrolment is rejected, including the reason.</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Rejecting adds the same placeholder line. Nothing shows the reason being sent.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">FR-24</td>
+                    <td class="govuk-table__cell">
+                      <strong>Notify the producer</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">The system must record whether each notification was sent, and identify failed notifications so they can be re-sent. (Not sure how we do this with Notify)</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: Only the placeholder notified line, which assumes the send worked. No failed status or re-send.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly done</strong></td>
+                  </tr>
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">BR-08</td>
+                    <td class="govuk-table__cell">
+                      <strong>Reporting</strong>
+                      <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Regulators can view basic reporting data for the service (needs more refining)</p>
+                    </td>
+                    <td class="govuk-table__cell">In v4: No reporting or download for approved people, only counts per tab.</td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Existing</strong></td>
+                    <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not started</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--m">Approved and delegated people requirements</caption>
