@@ -2146,6 +2146,36 @@ function registerCdpMigrationRoutes (router) {
     })
   })
 
+  // Exploration: regulator index option G (grouped), design d shows each
+  // review queue's Unassigned and assigned counts, as on the list tabs: every
+  // lane together, all areas. The admin user only: a basic user never sees
+  // team counts. The other designs ignore them.
+  router.get(BASE + '/explorations/regulator-index/grouped', function (req, res) {
+    var holderCounts = null
+    if (allocationLayer.isAdmin(req)) {
+      var me = (req.session.data.currentUser || {}).id
+      var counts = function (allocation, rows) {
+        var stamped = allocation.stamp(req, rows)
+        // Held work, as the list's tabs: active, or decided but assigned to cancel.
+        var held = allocation.byHolder(stamped.filter(function (r) { return allocation.isActive(r) || !!r.allocatedTo }), me)
+        return { unassigned: held.unassigned.length, assigned: held.team.length + held.mine.length }
+      }
+      var registrations = []
+      Object.keys(REGISTRATION_SUB_NAV).forEach(function (lane) {
+        registrations = registrations.concat(withStatusOverrides(scopedRegistrations(lane), req))
+      })
+      holderCounts = {
+        registration: counts(regAllocation, registrations.filter(function (r) {
+          return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
+        })),
+        packaging: counts(pdAllocation, withPackagingOverrides(loadPackagingData(), req)),
+        people: counts(apAllocation, loadRequests(req, false, 'new')),
+        certificates: csocExplore.adminHolderCounts(req)
+      }
+    }
+    res.render(VIEW + '/explorations/regulator-index/grouped', { holderCounts: holderCounts })
+  })
+
   // ------------------------------------------
   // Manage account details — the team list
   // ------------------------------------------

@@ -2173,6 +2173,39 @@
     margin-bottom: 0;
   }
 
+  // Option G, design d — a card's unassigned and assigned counts as two
+  // tiles pinned to its foot, so they line up across a row. Colours are the
+  // GOV.UK grey and blue tags' (user, 10 Dec 2026).
+  .app-card--counts {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-card__counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: govuk-spacing(1);
+    margin: auto 0 0;
+    padding: govuk-spacing(4) 0 0;
+    list-style: none;
+  }
+
+  .app-card__count {
+    @include govuk-font($size: 16);
+    padding: govuk-spacing(1) govuk-spacing(2);
+    color: govuk-colour("black");
+    background-color: govuk-colour("black", $variant: "tint-80");
+  }
+
+  .app-card__count--assigned {
+    color: govuk-colour("blue", $variant: "shade-50");
+    background-color: govuk-colour("blue", $variant: "tint-80");
+  }
+
+  .app-card__count-number {
+    @include govuk-typography-weight-bold;
+  }
+
   // Option C — a large search for a producer above the cards. The button is
   // icon only and sits flush against the input.
   .app-home-search {

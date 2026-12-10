@@ -1,0 +1,137 @@
+{% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/regulator-index") %}
+
+{# Design option for the regulator index — not the live page.
+   Option G: the first-release links (regulator-index.njk), word for word and
+   to the same addresses, grouped into Data submissions and People
+   applications, with Manage your account on its own (user, 10 Dec 2026).
+   A group's title is not a link; each item in it is.
+   Three visual designs, chosen with ?design= (the kit keeps it in the session):
+     a (default)  a summary card per group, side by side, after the producer
+                  account home page the user supplied
+     b            a summary card per group, full width, stacked
+     c            no cards: a heading per group over option A's service list
+     d            a heading per group over option B's clickable MoJ cards
+                  (cards.njk); Manage your account is a card on its own.
+                  For the admin user, a card with a review queue shows its
+                  unassigned and assigned counts (holderCounts, from the route) #}
+
+{% block pageTitle %}
+  {{ words.pageTitle | safe }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set base = "/" + version + "" %}
+{% set groups = [
+  { title: "Data submissions", items: [
+    { task: "registration", href: a21.areas.registration + "/index", copy: words.links.registration },
+    { task: "packaging", href: a21.areas["packaging-data"] + "/index", copy: words.links.packagingData },
+    { task: "certificates", href: a21.csocBase + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), copy: words.links.certificates }
+  ] },
+  { title: "People applications", items: [
+    { task: "people", href: a21.areas["approved-persons"] + "/index", copy: words.links.approvedPersons },
+    { href: base + "/current-service/applications", copy: words.links.applications },
+    { href: base + "/current-service/search", copy: words.links.organisations }
+  ] }
+] %}
+{% set design = data.design if data.design in ["b", "c", "d"] else "a" %}
+
+{# One card per group: the title is not a link; each item is, its
+   description beneath it. Designs a and b. #}
+{% macro groupCard(g) %}
+  <div class="govuk-summary-card">
+    <div class="govuk-summary-card__title-wrapper">
+      <h2 class="govuk-summary-card__title">{{ g.title }}</h2>
+    </div>
+    <div class="govuk-summary-card__content">
+      <ul class="govuk-list" role="list">
+        {% for i in g.items %}
+          <li class="govuk-!-margin-bottom-4">
+            <a class="govuk-link govuk-link--no-visited-state govuk-!-font-weight-bold" href="{{ i.href }}">{{ i.copy.link }}</a>
+            <p class="govuk-body govuk-!-margin-top-1 govuk-!-margin-bottom-0">{{ i.copy.description }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endmacro %}
+
+<h1 class="govuk-visually-hidden">{{ words.heading | safe }}</h1>
+
+{% if design == "c" %}
+  {% for g in groups %}
+    {% if not loop.first %}<hr class="govuk-section-break govuk-section-break--xl">{% endif %}
+    <h2 class="govuk-heading-l">{{ g.title }}</h2>
+    <ul class="govuk-grid-row app-service-list" role="list">
+      {% for i in g.items %}
+        <li class="govuk-grid-column-one-third app-service-list__item">
+          <h3 class="govuk-heading-s app-service-list__heading">
+            <a class="govuk-link govuk-link--no-visited-state app-service-list__link" href="{{ i.href }}">{{ i.copy.link }}</a>
+          </h3>
+          <p class="govuk-body app-service-list__description">{{ i.copy.description }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+{% elif design == "d" %}
+  {% for g in groups %}
+    {% if not loop.first %}<hr class="govuk-section-break govuk-section-break--l">{% endif %}
+    <h2 class="govuk-heading-l">{{ g.title }}</h2>
+    <ul class="govuk-grid-row app-card-group" role="list">
+      {% for i in g.items %}
+        <li class="govuk-grid-column-one-third app-card-group__item">
+          <div class="app-card app-card--clickable app-card--counts">
+            <h3 class="govuk-heading-m app-card__heading">
+              <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ i.href }}">{{ i.copy.link }}</a>
+            </h3>
+            <p class="govuk-body app-card__description">{{ i.copy.description }}</p>
+            {% set n = holderCounts[i.task] if holderCounts and i.task else null %}
+            {% if n %}
+              <ul class="app-card__counts" role="list">
+                <li class="app-card__count"><span class="app-card__count-number">{{ n.unassigned | numComma }}</span> unassigned</li>
+                <li class="app-card__count app-card__count--assigned"><span class="app-card__count-number">{{ n.assigned | numComma }}</span> assigned</li>
+              </ul>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  <hr class="govuk-section-break govuk-section-break--l">
+  <ul class="govuk-grid-row app-card-group" role="list">
+    <li class="govuk-grid-column-one-third app-card-group__item">
+      <div class="app-card app-card--clickable">
+        <h2 class="govuk-heading-m app-card__heading">
+          <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ base }}/manage-account/index">{{ words.links.manageAccount.link }}</a>
+        </h2>
+        <p class="govuk-body app-card__description">{{ words.links.manageAccount.description }}</p>
+      </div>
+    </li>
+  </ul>
+{% elif design == "b" %}
+  {% for g in groups %}
+    {% if not loop.first %}<hr class="govuk-section-break govuk-section-break--l">{% endif %}
+    {{ groupCard(g) }}
+  {% endfor %}
+{% else %}
+  <div class="govuk-grid-row">
+    {% for g in groups %}
+      <div class="govuk-grid-column-one-half">
+        {{ groupCard(g) }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% if design != "d" %}
+<p class="govuk-body govuk-!-margin-top-6 govuk-!-margin-bottom-1">
+  <a class="govuk-link govuk-body-l govuk-!-font-weight-bold govuk-link--no-visited-state" href="{{ base }}/manage-account/index">{{ words.links.manageAccount.link }}</a>
+</p>
+<p class="govuk-body">{{ words.links.manageAccount.description }}</p>
+{% endif %}
+{% endblock %}

@@ -3317,7 +3317,18 @@ function register (router) {
   })
 }
 
-return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems, alloc: alloc }
+// The admin user's Unassigned and assigned (to me + to others) tab counts,
+// both producer types together, from the same rows the list builds its tabs
+// from. For the regulator index exploration's grouped cards.
+function adminHolderCounts (req) {
+  seedAllocationsIfEmpty(req)
+  var certs = addAllocationData(enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}),
+    req.session.data[SESSION_KEYS.ALLOCATIONS] || {}, getTeamMembers())
+  var data = buildListPageData(certs, (req.session.data.currentUser || {}).id, journeyBaseFor(ADMIN))
+  return { unassigned: data.unassignedTab.count, assigned: data.teamTab.count + data.mineTab.count }
+}
+
+return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems, alloc: alloc, adminHolderCounts: adminHolderCounts }
 }
 
 module.exports = { createCsocAllocation: createCsocAllocation, byKeyThenName: byKeyThenName }
