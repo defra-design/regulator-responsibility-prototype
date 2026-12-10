@@ -41,7 +41,7 @@ require(path.resolve(statesFile))(h, (id, run) => S.push({ id, run }))
     const p = await ctx.newPage()
     // The kit restarts on file changes: wait for it to answer.
     for (let attempt = 0; attempt < 3; attempt++) {
-      try { await fetch(ROOT, { redirect: 'manual' }); break } catch (_) {} // any answer means the server is up
+      try { if ((await fetch(ROOT, { redirect: 'manual' })).status < 400) break } catch (_) {} // a redirect to sign-in still means up
       await new Promise(res => setTimeout(res, 5000))
     }
     try {
