@@ -10,7 +10,7 @@
     "idPrefix": "V4C-",
     "summary": [
       "Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation prototype gaps for CSoC</a>.",
-      "<strong>Scenarios.</strong> 72 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 69, 63 work and 6 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Four are low: the signer's label (V4C-S-013), and no record shows empty materials (V4C-S-019), an empty Completed tab (V4C-S-070) or an empty flagged Accepted tab (V4C-S-071).",
+      "<strong>Scenarios.</strong> 72 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 69, 62 work and 7 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Five are low: the signer's label (V4C-S-013), the page title when a decision does not save (V4C-S-030), and no record shows empty materials (V4C-S-019), an empty Completed tab (V4C-S-070) or an empty flagged Accepted tab (V4C-S-071). Four scenarios are the basic user, a future release (user, 10 Dec 2026): V4C-S-055, 056, 068 and 069.",
       "<strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check."
     ],
     "method": [
@@ -162,7 +162,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?mvp-coc-search=100167",
-      "observed": "HERO UK FOODS LIMITED: Pending row Unassigned, Actioned by Not applicable; its two Cancelled rows Not applicable, Actioned by Emily Chen and Mark Anderson. An accepted one (105226) names Mark Anderson. A certificate accepted or cancelled in the session names Rachel Adams. The basic user's search has neither column."
+      "observed": "HERO UK FOODS LIMITED: Pending row Unassigned, Actioned by Not applicable; its two Cancelled rows Not applicable, Actioned by Emily Chen and Mark Anderson. An accepted one (105226) names Mark Anderson. A certificate accepted or cancelled in the session names Rachel Adams. The basic user's search has neither column. The basic user part is a future release (user, 10 Dec 2026)."
     },
     {
       "id": "V4C-S-063",
@@ -177,7 +177,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=direct-producer&tab=unassigned&page=2",
-      "observed": "First release: \"Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\", \"Unassigned (page 2 of 13) – …\", \"Assigned to me – …\", \"Assigned to others (page 2 of 3) – …\", \"Completed (page 2 of 3) – …\", and Unassigned on Compliance schemes; none says \"Admin user\". The future view still does: \"Unassigned – Certificates and statements of compliance — Admin user — pEPR – GOV.UK\". Basic user exploration: \"To action – Certificates and statements of compliance — Basic user — pEPR – GOV.UK\" and \"Completed – …\"; neither has a page 2. An empty search adds \"Error: \" in front. The flagged Cancelled tab: \"Cancelled – …\"."
+      "observed": "First release: \"Unassigned – Certificates and statements of compliance — pEPR – GOV.UK\", \"Unassigned (page 2 of 13) – …\", \"Assigned to me – …\", \"Assigned to others (page 2 of 3) – …\", \"Completed (page 2 of 3) – …\", and Unassigned on Compliance schemes; none says \"Admin user\". The future view still does: \"Unassigned – Certificates and statements of compliance — Admin user — pEPR – GOV.UK\". Basic user exploration: \"To action – Certificates and statements of compliance — Basic user — pEPR – GOV.UK\" and \"Completed – …\"; neither has a page 2. An empty search adds \"Error: \" in front. The flagged Cancelled tab: \"Cancelled – …\". The basic user part is a future release (user, 10 Dec 2026)."
     },
     {
       "id": "V4C-S-007",
@@ -597,9 +597,16 @@
       "lenses": [
         "edges"
       ],
-      "result": "pass",
+      "result": "gap",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/accept-certificate?orgId=100032&v4-save-fails=yes",
-      "observed": "Error summary shown (its message is still [Error message] placeholder copy, CS-07); status still Pending. The summary is focused and gone on reload, but the page title does not start with \"Error:\" (re-checked 9 Dec 2026)."
+      "observed": "Error summary shown (its message is still [Error message] placeholder copy, CS-07); status still Pending. The summary is focused and gone on reload, but the page title does not start with \"Error:\" (re-checked 9 Dec 2026).",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "low",
+        "gap": "When a decision does not save, the browser tab title does not start with \"Error:\", so a screen reader user does not hear that something went wrong when the page loads. A refused decision does start with \"Error:\".",
+        "suggestedFix": "Start the title with \"Error:\" when the decision did not save, as on the refused decision.",
+        "source": "Re-check, 9 Dec 2026; gap agreed by the user, 10 Dec 2026"
+      }
     },
     {
       "id": "V4C-S-031",
@@ -1005,7 +1012,7 @@
     },
     {
       "id": "V4C-S-055",
-      "journey": "Basic user",
+      "journey": "Future release: basic user",
       "situation": "A basic user opens and decides a certificate",
       "expected": "The basic user's details page offers Accept and Cancel on a Pending certificate assigned to them, and the decision works the same way. A certificate not assigned to them is read only.",
       "source": "Team decision 22 October 2026: anyone who can open a submission can decide it; v4 CSoC error and empty states (Allocation: Who works on a submission, basic user)",
@@ -1020,7 +1027,7 @@
     },
     {
       "id": "V4C-S-056",
-      "journey": "Basic user",
+      "journey": "Future release: basic user",
       "situation": "The basic user's details page has no Assigned to row",
       "expected": "Only the admin user's page shows who holds it.",
       "source": "Register CS-10 resolution",
@@ -1046,7 +1053,7 @@
       ],
       "result": "pass",
       "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificate-details?orgId=999999",
-      "observed": "All seven first release pages land on the list, with an unknown ID and with no ID; so does the basic user's details page in the exploration."
+      "observed": "All seven first release pages land on the list, with an unknown ID and with no ID; so does the basic user's details page in the exploration. The basic user part is a future release (user, 10 Dec 2026)."
     },
     {
       "id": "V4C-S-058",
@@ -1143,7 +1150,7 @@
     },
     {
       "id": "V4C-S-068",
-      "journey": "Basic user",
+      "journey": "Future release: basic user",
       "situation": "The basic user's To action tab with nothing in it",
       "expected": "The tab says they have nothing to action, with no rows.",
       "source": "v4 CSoC error and empty states (Empty states: To action tab, basic user)",
@@ -1159,7 +1166,7 @@
     },
     {
       "id": "V4C-S-069",
-      "journey": "Basic user",
+      "journey": "Future release: basic user",
       "situation": "The basic user searches with the box empty or with 1 or 2 characters, or adds an empty note",
       "expected": "The same errors as the first release, each as an error summary and an inline error.",
       "source": "Error states audit (Certificates and statements of compliance: basic user list and details)",
