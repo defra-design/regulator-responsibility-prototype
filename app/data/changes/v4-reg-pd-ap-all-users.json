@@ -1,0 +1,81 @@
+{
+  "slug": "v4-reg-pd-ap-all-users",
+  "title": "Run first release registration, packaging data and approved people as all users, and move the admin and basic user roles to explorations",
+  "type": "change",
+  "categories": [
+    "logic"
+  ],
+  "date": "2026-12-10",
+  "wide": true,
+  "why": "First release gives the same functionality to all users. But registration, packaging data and approved people showed the last persona chosen. After a basic user visit, the first release lists showed only To action and Completed.\n\n**What changed**\n\n- First release lists and pages always show the all users view.\n- Approved people details always show the all users view.\n- The admin user and basic user views are at /v4/explorations/registration/, /packaging-data/ and /approved-persons/.\n- The exploration uses the same pages and the same session. An assignment or decision on one shows on the other.\n- An old link with ?persona=basic-user or ?persona=admin-user opens the exploration.\n- The release index and the basic user dashboard link to the persona's own lists.\n- No wording changes.",
+  "milestones": [
+    "cdp-migration-option-2-1"
+  ],
+  "pages": [
+    {
+      "label": "All users — registration list",
+      "url": "/v4/registration/index"
+    },
+    {
+      "label": "All users — packaging data list",
+      "url": "/v4/packaging-data/index"
+    },
+    {
+      "label": "All users — approved people list",
+      "url": "/v4/approved-persons/index"
+    },
+    {
+      "label": "Exploration: basic user — registration list",
+      "url": "/v4/explorations/registration/basic-user/index"
+    },
+    {
+      "label": "Exploration: admin user — registration list",
+      "url": "/v4/explorations/registration/admin-user/index"
+    },
+    {
+      "label": "Release index, basic user",
+      "url": "/v4/regulator-index?persona=basic-user"
+    },
+    {
+      "label": "Exploration dashboard, basic user",
+      "url": "/v4/explorations/regulator-index/dashboard?persona=basic-user"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "First release registration list, after a basic user visit",
+      "before": "changes/v4-reg-pd-ap-all-users/before--registration-list.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--registration-list.png"
+    },
+    {
+      "label": "First release packaging data list, after a basic user visit",
+      "before": "changes/v4-reg-pd-ap-all-users/before--packaging-data-list.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--packaging-data-list.png"
+    },
+    {
+      "label": "First release approved people list, after a basic user visit",
+      "before": "changes/v4-reg-pd-ap-all-users/before--approved-people-list.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--approved-people-list.png"
+    },
+    {
+      "label": "Old link with ?persona=basic-user",
+      "before": "changes/v4-reg-pd-ap-all-users/before--old-persona-link.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--old-persona-link.png"
+    },
+    {
+      "label": "Release index, basic user: links",
+      "before": "changes/v4-reg-pd-ap-all-users/before--release-index-basic-user.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--release-index-basic-user.png"
+    },
+    {
+      "label": "Release index, admin user (future iteration): links",
+      "before": "changes/v4-reg-pd-ap-all-users/before--release-index-admin-user.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--release-index-admin-user.png"
+    },
+    {
+      "label": "Exploration dashboard, basic user: queue links",
+      "before": "changes/v4-reg-pd-ap-all-users/before--dashboard-basic-user.png",
+      "after": "changes/v4-reg-pd-ap-all-users/after--dashboard-basic-user.png"
+    }
+  ]
+}
