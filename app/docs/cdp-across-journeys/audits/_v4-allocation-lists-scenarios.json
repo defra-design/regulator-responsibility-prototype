@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-03",
- "scope": "v4 allocation on the registration, packaging data and approved people lists: admin user and basic user tabs, assign, assign to me, unassign, bulk assign, producer-level allocation, deciding, search",
+ "generated": "2026-12-10",
+ "scope": "v4 allocation on the registration, packaging data and approved people lists and details pages: first release (all users) tabs, assign, assign to me, unassign, bulk assign, producer-level allocation, deciding by the holder only, search; the basic user and the allocation panel in the explorations",
  "doc": {
   "layout": "assessment",
   "title": "Allocation prototype gaps: registration, packaging and approved people",
@@ -9,17 +9,18 @@
   "heading": "Allocation prototype gaps: registration, packaging and approved people",
   "idPrefix": "VAL-",
   "summary": [
-   "Allocation on the v4 <a class=\"govuk-link\" href=\"/v4/registration/index?persona=admin-user\">registration</a>, <a class=\"govuk-link\" href=\"/v4/packaging-data/index?persona=admin-user\">packaging data</a> and <a class=\"govuk-link\" href=\"/v4/approved-persons/index?persona=admin-user\">approved people</a> lists, for the admin user and the basic user, after they moved to the certificates tabs on 3 November 2026: Unassigned, Assigned to me, Assigned to team and Completed. Certificates have their own <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation scenarios and gaps</a>.",
-   "The allocation panel and Team workload are the future option (<code>?view=future</code>) and are not covered.",
-   "The gaps found on 3 November 2026 were fixed or settled by team decisions the same day: queried registrations can be bulk assigned, bulk assign checks its counts, only the admin user can allocate, a basic user's search finds only their own cases, and packaging data January to June follows the registration while July to December is assigned on its own."
+   "Allocation on the v4 <a class=\"govuk-link\" href=\"/v4/registration/index\">registration</a>, <a class=\"govuk-link\" href=\"/v4/packaging-data/index\">packaging data</a> and <a class=\"govuk-link\" href=\"/v4/approved-persons/index\">approved people</a> lists, after they moved to the certificates tabs on 3 November 2026: Unassigned, Assigned to me, Assigned to others and Completed. Since 9 December 2026 the first release runs as all users: every regulator has the same functionality. The basic user is a future release, in the explorations: its scenarios are listed last, under Future release. Certificates have their own <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation scenarios and gaps</a>.",
+   "The allocation panel and Team workload are the future option (<code>?view=future</code>), in the admin user exploration: one scenario checks it is still there.",
+   "The gaps found on 3 November 2026 were fixed or settled by team decisions the same day: queried registrations can be bulk assigned, bulk assign checks its counts, only the admin user can allocate, a basic user's search finds only their own cases, and packaging data January to June follows the registration while July to December is assigned on its own.",
+   "Re-checked on 10 December 2026, after only the person a case is assigned to can action it (ALC-R01 to ALC-R15, 2 December 2026), the Assigned to row on the details pages and the move of the basic user to the explorations (9 December 2026). 84 scenarios: 78 work, 5 are gaps and 1 was removed (approved people lost its organisation search on 7 December 2026). None is high or medium. The low gaps: a re-submission never arrives during a session, so the last holder rule cannot be shown (VAL-S-034, VAL-S-036); a first release list shows the future allocation panel once it has been opened (VAL-S-014); bulk assign counts a negative number (VAL-S-023); and Completed lets a regulator take a Cancelled registration (VAL-S-071). Several messages are still placeholders, recorded in each scenario."
   ],
   "method": [
    "Requirements came from the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements\">allocation roles and requirements</a> (TL and CW IDs), the <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log\">CDP re-platform requirements log</a> (REG and PKG IDs), the user needs log, v4's VERSION.md and the team's recorded decisions.",
    "Scenarios were listed four ways: each journey, each allocation state on each tab, edge cases, and each requirement and rule. The certificates catalogue was the starting point.",
-   "Each scenario was tried in the running prototype in a fresh session, as the admin user and the basic user, with scripted requests and a browser for pagination, select all, phone width and JavaScript off.",
+   "Each scenario was tried in the running prototype in a fresh session, as the first release (all users: every regulator has the same functionality), with the basic user tested in its exploration and the allocation panel in the admin user exploration. Scripted requests and a browser were used for pagination, select all, phone width and JavaScript off.",
    "A second review tried to disprove each gap. Only those that held up are listed."
   ],
-  "footnote": "Checked against the prototype on 3 November 2026, and re-checked after the fixes the same day.",
+  "footnote": "Checked against the prototype on 10 December 2026.",
   "chrome": {
    "slot": "<!-- docs-chrome -->",
    "phaseTag": "Notes and thinking",
@@ -34,372 +35,335 @@
  "scenarios": [
   {
    "id": "VAL-S-001",
-   "journey": "Admin list tabs",
-   "situation": "Admin user opens a list and sees the work split by who holds it",
-   "preconditions": "Fresh session, admin user",
+   "journey": "First release list tabs",
+   "situation": "A regulator opens a list and sees the work split by who holds it",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open registration, packaging data and approved people",
-   "expected": "Four tabs in this order: Unassigned, Assigned to me, Assigned to team, Completed, each with its count. The list opens on Unassigned.",
-   "source": "app/views/v4/VERSION.md \"What allocation adds\"; app/routes/v4/cdp-migration.js:175 allocationListLocals; app/lib/v4/allocation-layer.js:376 listLocals; team decision 3 Nov 2026 (follow the certificates list)",
+   "expected": "Four tabs in this order: Unassigned, Assigned to me, Assigned to others, Completed, each with its count. The list opens on Unassigned. In the first release every regulator has these tabs.",
+   "source": "app/views/v4/VERSION.md \"What allocation adds\"; team decision 3 Nov 2026 (follow the certificates list); tab renamed \"Assigned to others\" 8 Dec 2026; Brief: first release as all users, role split to explorations (9 Dec 2026)",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index",
    "lenses": [
     "journeys",
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "All three lists show Unassigned, Assigned to me, Assigned to team and Completed. Registration (Large) 32 / 31 / 0 / 323, packaging data (direct producers) 18 / 52 / 0 / 334, approved people 5 / 25 / 0 / 454. Each opens on Unassigned.",
+   "checkedUrl": "/v4/registration/index",
+   "observed": "All three lists show Unassigned, Assigned to me, Assigned to others and Completed, and open on Unassigned. Registration (Direct producers: Large) 30 / 2 / 35 / 324, packaging data 11 / 2 / 55 / 322, approved people 6 / 0 / 0 / 59. The header says \"Signed in as Rachel Adams\".",
    "gap": null,
    "requirementId": "TL-01"
   },
   {
    "id": "VAL-S-002",
-   "journey": "Admin list tabs",
-   "situation": "Unassigned holds active work nobody holds, with Assign and Assign to me",
-   "preconditions": "Admin user",
+   "journey": "First release list tabs",
+   "situation": "Unassigned holds open work nobody holds, with Assign and Assign to me",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open the Unassigned tab",
-   "expected": "Only Pending (and, on registration, Queried) rows with no holder. Columns end Submission status, with no Assigned to column (3 Nov 2026). Buttons: Assign, Assign to me. No Unassign.",
+   "expected": "Only Pending (and, on registration, Queried) rows with no holder. No Assigned to column (3 Nov 2026). Buttons: Assign, Assign to me. No Unassign.",
    "source": "app/lib/v4/allocation-layer.js:397; app/views/v4/includes/allocation/table-cells.njk:34 buttons",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "Registration: rows all Pending, columns end Submission status, no Assigned to. Buttons Assign and Assign to me only. Same on packaging data, approved people and certificates.",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "Registration: 20 of 30 rows on page 1, all Pending, columns end Submission status, no Assigned to. Buttons \"Assign selected unassigned submissions\" and \"… to me\" only. The same on packaging data and approved people. A queried registration shows here once its holder is unassigned.",
    "gap": null,
    "requirementId": "TL-02"
   },
   {
    "id": "VAL-S-003",
-   "journey": "Admin list tabs",
-   "situation": "Assigned to team holds active work a basic user holds, with Unassign only",
-   "preconditions": "Admin user",
+   "journey": "First release list tabs",
+   "situation": "Assigned to others holds open work someone else holds, with Unassign only",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open the Assigned to team tab",
-   "expected": "Pending or Queried rows held by someone other than the admin user, with the holder named. Unassign is the only button.",
+   "expected": "Pending or Queried rows held by someone other than the regulator, with the holder named. Unassign is the only button.",
    "source": "app/lib/v4/allocation-layer.js:398; app/views/v4/includes/allocation/table-cells.njk:34",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "exampleUrl": "/v4/registration/index?tab=team",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
-   "observed": "Registration: 31 rows (30 Pending, 1 Queried), each naming a basic user. Unassign is the only button. Packaging data 53 rows, approved people 30.",
+   "checkedUrl": "/v4/registration/index?tab=team",
+   "observed": "Registration: 35 rows (one Queried, CURIOUS BREWERY, Sarah Sheridan), each naming its holder; the only button is \"Unassign selected submissions assigned to the team\". Packaging data 55 rows. Approved people opens with Assigned to others (0): every new application starts unassigned. After assigning one to Abigail Hughes it showed in Assigned to others (1), and its organisation page named her with Unassign and no decision buttons.",
    "gap": null,
-   "requirementId": "TL-08"
+   "requirementId": "TL-08",
+   "notAGap": "Every new approved person application starts unassigned on purpose (user, 3 Dec 2026; the 6 kept, user, 7 Dec 2026), and one assigned in the session shows the held-by-someone-else state."
   },
   {
    "id": "VAL-S-004",
-   "journey": "Admin list tabs",
-   "situation": "Assigned to me holds the admin user's own active work",
-   "preconditions": "Admin user has taken a case with Assign to me",
+   "journey": "First release list tabs",
+   "situation": "Assigned to me holds the regulator's own work",
+   "preconditions": "First release; the regulator has taken a case with Assign to me",
    "steps": "Open Assigned to me",
-   "expected": "Their own Pending or Queried rows with a Submission status column and no Assigned to column. Unassign only. Decided cases are not here.",
-   "source": "app/lib/v4/allocation-layer.js:399; app/views/v4/includes/allocation/table-cells.njk:67 headTrail",
+   "expected": "Their own rows with a Submission status column and no Assigned to column. Unassign only. A case they decide leaves Assigned to me for Completed, held by no one (ALC-R09). A decided case they take again to cancel it is listed here too.",
+   "source": "Team decision 3 Nov 2026; CDP re-platform requirements log, allocation: ALC-R09, ALC-R11 (user, 2 and 3 Dec 2026)",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=mine",
+   "exampleUrl": "/v4/registration/index?tab=mine",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=mine",
-   "observed": "After Assign to me, the row appears with Submission status \"Pending\" and no Assigned to column; Unassign is the only button. A case the admin user grants leaves this tab for Completed.",
+   "checkedUrl": "/v4/registration/index?tab=mine",
+   "observed": "After Assign to me, IRSAP UK LIMITED shows tagged Pending with no Assigned to column; Unassign is the only button. Granting it moved it to Completed (Actioned by Rachel Adams) and out of Assigned to me. Taking it again from Completed listed it in Assigned to me, tagged Granted.",
    "gap": null,
    "requirementId": "TL-10"
   },
   {
    "id": "VAL-S-005",
-   "journey": "Admin list tabs",
-   "situation": "Completed lists every decided case with whoever decided it, and no allocation controls",
-   "preconditions": "Admin user",
+   "journey": "First release list tabs",
+   "situation": "Completed lists every decided case with whoever actioned it, and lets the regulator assign it",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open Completed",
-   "expected": "Every decided row, tagged with its status, with the decider in Assigned to. No checkboxes or buttons.",
-   "source": "app/lib/v4/allocation-layer.js:386 done rows take actionedBy; app/routes/v4/cdp-migration.js:602 withStatusOverrides (seeded decider)",
+   "expected": "Every decided row from the last 12 months, tagged with its status, with whoever actioned it in Actioned by. Checkboxes, Assign and Assign to me, so a decided case can be given to someone, or taken, to cancel it (ALC-R11).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R11 (user, 2 Dec 2026); app/views/v4/VERSION.md \"What allocation adds\"",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "exampleUrl": "/v4/registration/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
-   "observed": "Registration: 323 rows tagged Granted, Refused, Cancelled or Accepted (a re-submission), each naming its decider (for example \"Liam Murray\"). No checkboxes or buttons. Packaging data 334 (Accepted, Rejected), approved people 454.",
+   "checkedUrl": "/v4/registration/index?tab=completed",
+   "observed": "Registration: 324 rows (312 Granted, 7 Refused, 1 Cancelled, 3 Accepted and 1 Rejected re-submissions), each naming who actioned it (for example \"Ruth Okoro\"). Checkboxes on every row; buttons \"Assign selected completed submissions\" and \"… to me\". A line says the list shows the latest actioned submissions and older ones are in Power BI. Packaging data 322, approved people 59 (auto-accepted rows say \"Not applicable\").",
    "gap": null,
-   "requirementId": "CW-03"
+   "requirementId": "ALC-R11"
   },
   {
    "id": "VAL-S-006",
-   "journey": "Admin list tabs",
+   "journey": "First release list tabs",
    "situation": "A case decided in this session shows who decided it",
-   "preconditions": "Admin user",
-   "steps": "Grant a registration held by James Cooper, then open Completed",
-   "expected": "The row moves to Completed with \"Rachel Adams\" in Assigned to.",
-   "source": "app/routes/v4/cdp-migration.js:617 override actionedBy; app/lib/v4/allocation-layer.js:386",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Assign to me an unassigned registration, grant it, then open Completed",
+   "expected": "The row moves to Completed with \"Rachel Adams\" in Actioned by. Only the holder can grant, so the case is taken first (ALC-R03).",
+   "source": "Team decision 3 Nov 2026; CDP re-platform requirements log, allocation: ALC-R03",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "exampleUrl": "/v4/registration/index?tab=completed",
    "lenses": [
     "journeys",
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
-   "observed": "Granting R25EP1718192021-R1 (held by James Cooper) moved it to Completed, tagged Accepted, Assigned to \"Rachel Adams\". Completed went from 323 to 324.",
+   "checkedUrl": "/v4/registration/index?tab=completed",
+   "observed": "IRSAP UK LIMITED (R26EP4033701777): Assign to me, then Grant. It moved to Completed, tagged Granted, Actioned by \"Rachel Adams\"; Completed went from 324 to 325.",
    "gap": null
   },
   {
    "id": "VAL-S-007",
-   "journey": "Admin list tabs",
+   "journey": "First release list tabs",
    "situation": "Every tab has a Submission status column",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open each tab",
-   "expected": "Submission status is a column on all four tabs, as on certificates.",
-   "source": "app/views/v4/includes/allocation/table-cells.njk:67 headTrail; commit 4cf87372 (decision, 2 Nov 2026)",
+   "expected": "Submission status is a column on all four tabs of registration and packaging data. Approved people's work tabs hold only Pending applications, so only Completed has a status column (Application status).",
+   "source": "Team decision 3 Nov 2026; approved people: brief on the Companies House check (3 Dec 2026), follow-up fixes: the Application status column goes back on Completed only, where accepted, rejected and auto-accepted rows sit together",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Submission status is a column on Unassigned, Assigned to me, Assigned to team and Completed on all three lists.",
+   "checkedUrl": "/v4/registration/index",
+   "observed": "Registration and packaging data: Submission status on Unassigned, Assigned to me, Assigned to others and Completed. Approved people: Organisation, Organisation ID, Organisation type, Date submitted on the work tabs; Completed adds Application status and Actioned by.",
    "gap": null
   },
   {
    "id": "VAL-S-008",
-   "journey": "Admin list tabs",
-   "situation": "Tab count, summary line and rows agree, and a long tab shows 50 a page",
-   "preconditions": "Admin user",
+   "journey": "First release list tabs",
+   "situation": "Tab count, summary line and rows agree, and a long tab shows 20 a page",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Compare the tab label, the summary and the rows; open a long tab",
-   "expected": "The three numbers agree. More than 50 rows paginate.",
-   "source": "app/views/v4/includes/allocation/table-cells.njk; app/assets/javascripts/application.js PaginatedSortableTable (data-paginate-rows=\"50\")",
+   "expected": "The three numbers agree. More than 20 rows paginate; each tab is its own page.",
+   "source": "Brief: use defra-internal-frontend components (23 Nov 2026): tabs, sorting and pagination",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "exampleUrl": "/v4/registration/index?tab=completed",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
-   "observed": "Registration Completed (323) / \"323 completed submissions\" / 323 rows, 50 visible with pagination. Packaging data Assigned to team 53 / 53 / 53. Approved people Completed 454 / 454 / 454, 50 visible.",
+   "checkedUrl": "/v4/registration/index?tab=completed",
+   "observed": "Registration Completed (324) / \"324 completed submissions\" / 324 rows over 17 pages of 20. Packaging data Assigned to others 55 / \"55 submissions assigned to the team\". Approved people Completed 59 / \"59 completed applications\", 20 on page 1.",
    "gap": null
   },
   {
    "id": "VAL-S-009",
-   "journey": "Admin list tabs",
+   "journey": "First release list tabs",
    "situation": "A tab with nothing in it shows its empty text and no table or buttons",
-   "preconditions": "Fresh session, admin user",
-   "steps": "Open Assigned to me in a fresh session",
-   "expected": "\"You have no submissions assigned to you.\" / \"You have no applications assigned to you.\" with no table or buttons.",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open an empty tab: approved people Assigned to me or Assigned to others, or registration Direct producers: Small Unassigned",
+   "expected": "A count of 0 and the empty text (\"You have no applications assigned to you.\", \"No unassigned submissions.\") with no table or buttons.",
    "source": "app/views/v4/registration/includes/submissions-tabs.njk renderTabPanel",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+   "exampleUrl": "/v4/approved-persons/index?tab=mine",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
-   "observed": "Assigned to me shows \"You have no submissions assigned to you.\" (registration, packaging data) and \"You have no applications assigned to you.\" (approved people) in a fresh session.",
+   "checkedUrl": "/v4/approved-persons/index?tab=mine",
+   "observed": "Approved people Assigned to me: \"0 assigned to you\" and \"You have no applications assigned to you.\", no table or buttons. Assigned to others: \"No applications assigned to the team.\" Registration Small Unassigned: \"No unassigned submissions.\" Registration Assigned to me is no longer empty in a fresh session (2 rows).",
    "gap": null
   },
   {
    "id": "VAL-S-010",
-   "journey": "Admin list tabs",
+   "journey": "First release list tabs",
    "situation": "An old link to a status tab opens Unassigned",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open the list with ?tab=pending (an old link or bookmark)",
    "expected": "The list opens on Unassigned, not a blank panel.",
    "source": "app/routes/v4/cdp-migration.js:190 normaliseTab",
    "sourceKind": "inferred",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=pending",
+   "exampleUrl": "/v4/registration/index?tab=pending",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=pending",
-   "observed": "?tab=pending opens Unassigned. ?tab=completed opens Completed.",
+   "checkedUrl": "/v4/registration/index?tab=pending",
+   "observed": "?tab=pending, queried, granted and an unknown value all open Unassigned, on registration and approved people.",
    "gap": null
   },
   {
    "id": "VAL-S-011",
-   "journey": "Admin list tabs",
-   "situation": "Without JavaScript every tab panel is in the page",
-   "preconditions": "Admin user, JavaScript off",
-   "steps": "Open each list",
-   "expected": "All four panels render; three are hidden until chosen.",
-   "source": "CLAUDE.md \"Tabbed list pages — render every panel\"",
+   "journey": "First release list tabs",
+   "situation": "Without JavaScript every tab still opens",
+   "preconditions": "First release, JavaScript off",
+   "steps": "Open each list and follow a tab link",
+   "expected": "Each tab is a link to its own page, so it opens without JavaScript (the v4 allocation lists are the agreed exception to rendering every tab panel).",
+   "source": "CLAUDE.md hard rules (v4 allocation lists exception); brief: use defra-internal-frontend components (23 Nov 2026)",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "With JavaScript off, all three lists render unassigned, team (hidden), mine (hidden) and completed (hidden).",
+   "checkedUrl": "/v4/registration/index",
+   "observed": "With JavaScript off, each list shows one table and four tab links. Following Completed opened /…/index?tab=completed with its table, on all three lists.",
    "gap": null
   },
   {
    "id": "VAL-S-012",
-   "journey": "Admin list tabs",
+   "journey": "First release list tabs",
    "situation": "Lists sort by any column and work at phone width",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Sort a column; open at 375px",
-   "expected": "Sortable headers carry aria-sort. No horizontal page scroll; every table sits in a scrollable pane.",
+   "expected": "Sortable headers carry aria-sort and reload the page sorted. No horizontal page scroll; every table sits in a scrollable pane.",
    "source": "CLAUDE.md \"Tables — always wrap in the MoJ scrollable pane\"; user need CWM-12",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index",
    "lenses": [
     "edges",
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "25 sortable headers on registration, 24 on packaging data, 12 on approved people. At 375px the page is 375px wide and every table is inside a moj-scrollable-pane.",
+   "checkedUrl": "/v4/registration/index",
+   "observed": "Registration Unassigned has 7 sortable headers (Date submitted ascending by default); Organisation name sorts A to Z (Adare SEC Limited first). Packaging data 6, approved people 6. At 375px each page is 375px wide and every table is inside a scrollable pane.",
    "gap": null
   },
   {
    "id": "VAL-S-013",
-   "journey": "Admin list tabs",
-   "situation": "Download report (CSV) on registration and packaging data is the admin user's only",
-   "preconditions": "Admin and basic user",
+   "journey": "First release list tabs",
+   "situation": "Download report (CSV) on registration and packaging data",
+   "preconditions": "First release; basic user in the exploration",
    "steps": "Open each list",
-   "expected": "Admin user: \"Download report (CSV)\" above the tabs on registration and packaging data. Basic user: none. Approved people has no download.",
+   "expected": "First release: \"Download report (CSV)\" above the tabs on registration and packaging data. Approved people has no download. The basic user (future release, tested in the exploration) has none.",
    "source": "app/views/v4/VERSION.md \"What allocation adds\"; app/views/v4/registration/index.njk (a21.isAdmin)",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Admin: CSV button on registration and packaging data; none on approved people. Basic user: no CSV button on any of the three.",
+   "checkedUrl": "/v4/registration/index",
+   "observed": "First release: the CSV button on registration and packaging data, none on approved people. Basic user exploration: no CSV button on any of the three.",
    "gap": null
-  },
-  {
-   "id": "VAL-S-014",
-   "journey": "Admin list tabs",
-   "situation": "The future view still shows the allocation panel",
-   "preconditions": "Admin user",
-   "steps": "Open a list with ?view=future",
-   "expected": "The allocation panel (To assign, Assigned, Team workload) shows above the tabs; the tabs are the same four.",
-   "source": "app/lib/v4/allocation-layer.js futureView; app/views/v4/VERSION.md \"What allocation adds\"",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&view=future",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&view=future",
-   "observed": "?view=future shows To assign and Team workload above the four tabs, on all three lists.",
-   "gap": null
-  },
-  {
-   "id": "VAL-S-015",
-   "journey": "Section differences",
-   "situation": "A queried registration is still work, held by whoever queried it",
-   "preconditions": "Basic user holds a Pending registration",
-   "steps": "Query it from its details page",
-   "expected": "It stays in the basic user's To action, tagged Queried. The admin user sees it in Assigned to team under the basic user's name.",
-   "source": "app/routes/v4/cdp-migration.js:471 activeStatuses Pending, Queried; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02; user decision 3 Nov 2026",
-   "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "state-x-page",
-    "rules"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "Sarah queried R26EP5118261575: it stayed in her To action tagged Queried, and the admin list showed it in Assigned to team, Queried, \"Sarah Sheridan\".",
-   "gap": null,
-   "requirementId": "REG-02"
   },
   {
    "id": "VAL-S-016",
    "journey": "Section differences",
    "situation": "Registration's Completed holds Granted, Refused and Cancelled with Re-submission status",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open registration Completed",
    "expected": "Granted, Refused, Cancelled and decided re-submissions (Accepted, Rejected) together, tagged, with a Re-submission status column showing whether a refused or cancelled producer has re-submitted.",
    "source": "app/views/v4/registration/includes/submissions-tabs.njk:64; user decision 3 Nov 2026",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "exampleUrl": "/v4/registration/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
-   "observed": "Completed lists 307 Granted, 7 Refused, 1 Cancelled and 6 Accepted re-submissions, with a Re-submission status column (for example \"Pending\" against a refused submission).",
+   "checkedUrl": "/v4/registration/index?tab=completed",
+   "observed": "Completed lists 312 Granted, 7 Refused, 1 Cancelled, 3 Accepted and 1 Rejected re-submission, with a Re-submission status column (\"Pending\" against 6 decided submissions, \"Accepted\" against 1).",
    "gap": null
   },
   {
    "id": "VAL-S-017",
    "journey": "Section differences",
    "situation": "Packaging data's Completed holds Accepted and Rejected",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open packaging data Completed",
-   "expected": "Accepted and Rejected rows, tagged, with the decider.",
+   "expected": "Accepted and Rejected rows, tagged, with whoever actioned them. A Queried row answered by a re-submission is here too.",
    "source": "app/routes/v4/cdp-migration.js:518 activeStatuses Pending",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=completed",
+   "exampleUrl": "/v4/packaging-data/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=completed",
-   "observed": "334 rows: 321 Accepted, 13 Rejected, each naming its decider.",
+   "checkedUrl": "/v4/packaging-data/index?tab=completed",
+   "observed": "322 rows: 312 Accepted, 9 Rejected and 1 answered Queried (Sun Europa Limited), each naming who actioned it. Accepting GYMAX LIMITED in session added it with \"Rachel Adams\".",
    "gap": null
   },
   {
    "id": "VAL-S-018",
    "journey": "Section differences",
-   "situation": "Approved people's Completed shows who decided each request",
-   "preconditions": "Admin user",
+   "situation": "Approved people's Completed shows who decided each application",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open approved people Completed",
-   "expected": "Accepted and Rejected requests with the decider in Assigned to.",
+   "expected": "Accepted and Rejected applications with the decider in Actioned by; auto-accepted ones say \"Not applicable\".",
    "source": "app/routes/v4/cdp-migration.js:968 request actionedBy (decision or seeded decider)",
    "sourceKind": "inferred",
-   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+   "exampleUrl": "/v4/approved-persons/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
-   "observed": "454 Accepted requests, each naming a decider (for example \"Sophie Clarke\"). Accepting Target Components Ltd in session showed \"Rachel Adams\".",
+   "checkedUrl": "/v4/approved-persons/index?tab=completed",
+   "observed": "59 rows: 54 Auto accepted (\"Not applicable\"), 3 Accepted, 2 Rejected, naming Sarah Sheridan or James Cooper. Accepting Wessex Growers Co-operative Society Limited in session showed \"Rachel Adams\".",
    "gap": null
   },
   {
    "id": "VAL-S-019",
    "journey": "Section differences",
    "situation": "Approved people's list has its own columns",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open approved people",
-   "expected": "Organisation, Date submitted, Applications (single or multiple, with types), Application type (New or Change), then Submission status and Assigned to.",
-   "source": "app/views/v4/approved-persons/includes/applications-tabs.njk",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/approved-persons/index?persona=admin-user",
+   "expected": "New approved person applications only. Organisation, Organisation ID, Organisation type, Date submitted; Completed adds Application status and Actioned by. No Application type column and no organisation search (7 Dec 2026).",
+   "source": "Brief: approved people in three pages (7 Dec 2026), question 7 and in scope; user, 3 and 4 Dec 2026 (Organisation type column, Application status in Completed)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/approved-persons/index",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/approved-persons/index?persona=admin-user",
-   "observed": "Columns: Organisation, Date submitted, Applications, Application type, Submission status, Assigned to.",
+   "checkedUrl": "/v4/approved-persons/index",
+   "observed": "Unassigned: Organisation, Organisation ID, Organisation type, Date submitted. Completed: the same plus Application status and Actioned by. No Application type column, no search box. The H1 is \"[Heading]\".",
    "gap": null
   },
   {
    "id": "VAL-S-020",
    "journey": "Section differences",
    "situation": "A rejected approved person application shows in Completed",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open approved people Completed and look for a Rejected request",
-   "expected": "A Rejected row, tagged red, with whoever rejected it.",
+   "expected": "A Rejected row, tagged, with whoever rejected it.",
    "source": "app/routes/v4/cdp-migration.js requestStatus",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+   "exampleUrl": "/v4/approved-persons/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&tab=completed",
-   "observed": "Two delegated person applications are rejected in the data (Waste Management & Recycling Solution Limited and Waste Management Assessment Services Limited); both requests show in Completed tagged Rejected, with their decider.",
+   "checkedUrl": "/v4/approved-persons/index?tab=completed",
+   "observed": "Two new applications are Rejected: Morgan & Rees (James Cooper) and Lindqvist Förpackning AB (Sarah Sheridan). Delegated people are no longer on this list (they moved to the current service page on 7 Dec 2026).",
    "gap": null,
    "resolvedGap": {
     "type": "no-example-data",
@@ -417,18 +381,18 @@
    "id": "VAL-S-021",
    "journey": "Section differences",
    "situation": "Approved people's Unassigned tab has work to assign on arrival",
-   "preconditions": "Fresh session, admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open approved people",
    "expected": "Some pending requests are unassigned, so Assign and Assign to me can be shown.",
    "source": "app/routes/v4/cdp-migration.js:552 apAllocation seedBatch 10",
    "sourceKind": "inferred",
-   "exampleUrl": "/v4/approved-persons/index?persona=admin-user",
+   "exampleUrl": "/v4/approved-persons/index",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/approved-persons/index?persona=admin-user",
-   "observed": "Unassigned (5): the first five pending requests are left unassigned on arrival; the rest are with basic users.",
+   "checkedUrl": "/v4/approved-persons/index",
+   "observed": "Unassigned (6): six pending new applications, the newest dated today.",
    "gap": null,
    "resolvedGap": {
     "type": "no-example-data",
@@ -445,19 +409,19 @@
   {
    "id": "VAL-S-022",
    "journey": "Assign",
-   "situation": "Admin user assigns selected rows through bulk assign",
-   "preconditions": "Admin user on Unassigned",
+   "situation": "A regulator assigns selected rows through bulk assign",
+   "preconditions": "First release, on Unassigned",
    "steps": "Tick rows, press Assign, set how many each basic user gets, review, Confirm",
-   "expected": "Assign goes into bulk assign with only the ticked rows in the pool (\"3 of 3 left to assign\"). Confirm lands on Assigned to team with \"3 submissions assigned\".",
+   "expected": "Assign goes into bulk assign with only the ticked rows in the pool (\"3 of 3 to assign\"). Confirm lands on Assigned to others with \"3 submissions assigned\".",
    "source": "app/lib/v4/allocation-layer.js:471 assign-to-basic-user; app/lib/v4/allocation-layer.js:366 bulkPool",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "exampleUrl": "/v4/packaging-data/index?tab=unassigned",
    "lenses": [
     "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
-   "observed": "Ticking 3 packaging data rows and pressing Assign opened \"3 of 3 left to assign\". 2 + 1 then Confirm landed on Assigned to team with \"3 submissions assigned\"; Unassigned 17 to 14, Assigned to team 53 to 56.",
+   "checkedUrl": "/v4/packaging-data/index?tab=unassigned",
+   "observed": "Ticking 3 packaging data rows and pressing Assign opened \"3 of 3 to assign\". 2 to Abigail Hughes and 1 to Adebayo Okonkwo, Continue, then Confirm landed on Assigned to others with \"3 submissions assigned\"; Unassigned 11 to 8, Assigned to others 55 to 58.",
    "gap": null,
    "requirementId": "TL-07"
   },
@@ -465,19 +429,25 @@
    "id": "VAL-S-023",
    "journey": "Assign",
    "situation": "Bulk assign refuses counts it cannot meet",
-   "preconditions": "Bulk assign with 2 rows selected",
-   "steps": "Enter 5 for one basic user; or all 0; or text; or a negative number",
+   "preconditions": "First release; bulk assign with 3 rows selected",
+   "steps": "Enter 5 for one person; or all 0; or text; or a negative number",
    "expected": "An error on the page for each: more than the selection, nothing assigned, not a whole number. Nothing moves to review.",
    "source": "app/lib/v4/allocation-layer.js:663 POST distribute-settings; certificates equivalent app/routes/v4/certificates-of-compliance.js:3059",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "exampleUrl": "/v4/packaging-data/index?tab=unassigned",
    "lenses": [
     "edges"
    ],
-   "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
-   "observed": "5 for a selection of 2 returns to the page with \"You can only assign 2 submissions total\"; all 0 gives \"Assign at least one submission to a basic user\"; \"abc\" and -1 give \"Enter a whole number of 0 or more for Sarah Sheridan\". The values entered stay in the boxes.",
-   "gap": null,
+   "result": "gap",
+   "checkedUrl": "/v4/packaging-data/index?tab=unassigned",
+   "observed": "5 for a selection of 3: \"You have assigned 2 too many submissions\"; all 0: \"Assign one or more submissions\"; \"abc\" and -1: \"Enter a whole number of 0 or more for Abigail Hughes\". Each returns to the page with the value kept and nothing moved to review. With -1 the counter reads \"4 of 3 to assign\".",
+   "gap": {
+    "type": "behaviour-missing",
+    "severity": "low",
+    "gap": "A negative number is refused, but the counter above the list adds it back and reads \"4 of 3 to assign\".",
+    "source": "Bulk assign, 10 Dec 2026",
+    "suggestedFix": "Leave values that are not whole numbers of 0 or more out of the counter."
+   },
    "resolvedGap": {
     "type": "behaviour-missing",
     "severity": "medium",
@@ -493,20 +463,20 @@
   {
    "id": "VAL-S-024",
    "journey": "Assign",
-   "situation": "An unassigned queried registration can be assigned to a basic user",
+   "situation": "An unassigned queried registration can be assigned to someone",
    "preconditions": "A Queried registration is unassigned (its holder was unassigned)",
    "steps": "Tick it on Unassigned and press Assign",
    "expected": "Bulk assign opens with the queried row in the pool, and it can be given to a basic user.",
    "source": "app/lib/v4/allocation-layer.js:360 unallocatedPool (poolStatus Pending only); user decision 3 Nov 2026 (queried is active work)",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "state-x-page",
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "Unassigning the queried row put it in Unassigned; Assign opened bulk assign with \"1 of 1 left to assign\", and Confirm gave it to Sarah Sheridan (\"1 submission assigned\").",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "Unassigning CURIOUS BREWERY (Queried) put it in Unassigned; Assign opened bulk assign with \"1 of 1 to assign\", and Confirm gave it to Sarah Sheridan (\"1 submission assigned\").",
    "gap": null,
    "resolvedGap": {
     "type": "behaviour-missing",
@@ -523,92 +493,110 @@
   {
    "id": "VAL-S-025",
    "journey": "Assign",
-   "situation": "Admin user abandons bulk assign, then opens it again from the list",
-   "preconditions": "Admin user started bulk assign with a selection",
+   "situation": "A regulator abandons bulk assign, then opens it again from the list",
+   "preconditions": "First release; bulk assign started with a selection",
    "steps": "Go back to the list, then open bulk assign again (or ?view=future's Assign)",
    "expected": "The old selection is gone: the pool is the whole unassigned lane.",
    "source": "app/lib/v4/allocation-layer.js:432 listLocals clears PENDING_ASSIGN",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=unassigned",
-   "observed": "After an abandoned 1-row selection and a visit to the list, bulk assign showed \"15 of 15 left to assign\" (the whole lane).",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "After an abandoned 1-row selection and a visit to the list, bulk assign showed \"30 of 30 to assign\" (the whole lane).",
    "gap": null
   },
   {
    "id": "VAL-S-026",
    "journey": "Assign",
    "situation": "Confirm is pressed twice",
-   "preconditions": "Bulk assign confirmed",
+   "preconditions": "First release; bulk assign confirmed",
    "steps": "Press Back, then Confirm again",
    "expected": "No second assignment; back to the list.",
    "source": "app/lib/v4/allocation-layer.js:697 distribute-review returns to the list when nothing is proposed",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "exampleUrl": "/v4/packaging-data/index",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
-   "observed": "A second Confirm went straight back to the packaging data list with no banner and nothing assigned.",
+   "checkedUrl": "/v4/packaging-data/index",
+   "observed": "A second Confirm went back to the packaging data list on Assigned to others with no banner and nothing assigned (counts unchanged).",
    "gap": null
   },
   {
    "id": "VAL-S-027",
    "journey": "Assign",
    "situation": "Assign is not offered on rows somebody holds",
-   "preconditions": "Admin user",
-   "steps": "Open Assigned to team; post Assign with a held row (stale form)",
+   "preconditions": "First release, Assigned to others open",
+   "steps": "Open Assigned to others; Assign a held row from a list loaded before it was taken",
    "expected": "No Assign button on the tab. A posted held row is refused: \"This submission is already assigned.\"",
    "source": "app/lib/v4/allocation-layer.js:471 taken check",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "exampleUrl": "/v4/registration/index?tab=team",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
-   "observed": "Assigned to team offers Unassign only. Posting Assign with a held row showed \"There is a problem This submission is already assigned.\"",
+   "checkedUrl": "/v4/registration/index?tab=team",
+   "observed": "Assigned to others offers Unassign only. Assigning a held row showed \"There is a problem This submission is already assigned.\"",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-062",
+   "journey": "Assign",
+   "situation": "A regulator takes a share of a bulk assign themselves",
+   "preconditions": "First release, rows ticked on Unassigned",
+   "steps": "Press Assign, give \"Rachel Adams (you)\" all the rows, review, Confirm",
+   "expected": "The regulator is listed first in bulk assign, then everyone A to Z; when every row goes to them, Confirm lands on Assigned to me.",
+   "source": "Brief: v4 people picker (17 Nov 2026); app/views/v4/VERSION.md",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "Bulk assign lists \"Rachel Adams (you)\" first, then Abigail Hughes and the rest A to Z. Giving her both rows on registration, or the one application on approved people, landed on Assigned to me with \"2 submissions assigned\" / \"1 application assigned\".",
    "gap": null
   },
   {
    "id": "VAL-S-028",
    "journey": "Assign to me and unassign",
-   "situation": "Admin user takes unassigned rows with Assign to me",
-   "preconditions": "Admin user on Unassigned",
+   "situation": "A regulator takes unassigned rows with Assign to me",
+   "preconditions": "First release, on Unassigned",
    "steps": "Tick a row, press Assign to me",
    "expected": "\"1 submission assigned to you\"; the row moves to Assigned to me.",
    "source": "app/lib/v4/allocation-layer.js:565",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "\"1 submission assigned to you\"; Unassigned 32 to 31, Assigned to me 0 to 1.",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "\"1 submission assigned to you\"; Unassigned 30 to 29, Assigned to me 2 to 3.",
    "gap": null,
    "requirementId": "TL-12"
   },
   {
    "id": "VAL-S-029",
    "journey": "Assign to me and unassign",
-   "situation": "Admin user unassigns from Assigned to team and from Assigned to me",
-   "preconditions": "Admin user",
+   "situation": "A regulator unassigns from Assigned to others and from Assigned to me",
+   "preconditions": "First release",
    "steps": "Tick a row on each tab and press Unassign",
    "expected": "\"1 submission unassigned\"; the row returns to Unassigned. The list stays on the tab the action came from.",
    "source": "app/lib/v4/allocation-layer.js:545",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "exampleUrl": "/v4/registration/index?tab=team",
    "lenses": [
     "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
-   "observed": "From Assigned to team: Unassigned 32 to 33, back on the team tab. From Assigned to me: back to Unassigned, back on the mine tab.",
+   "checkedUrl": "/v4/registration/index?tab=team",
+   "observed": "\"1 submission unassigned\" each time; the row returns to Unassigned and the list stays on the tab the action came from (Assigned to me 3 to 2; Assigned to others 35 to 34, Unassigned 30 to 31).",
    "gap": null,
    "requirementId": "TL-08"
   },
@@ -616,17 +604,17 @@
    "id": "VAL-S-030",
    "journey": "Assign to me and unassign",
    "situation": "Assign to me on a row someone else holds",
-   "preconditions": "Admin user",
-   "steps": "Post Assign to me with a held row (stale form)",
+   "preconditions": "First release",
+   "steps": "Assign to me a held row from a list loaded before it was taken",
    "expected": "\"You must unassign a submission before you can assign it to yourself\"; nothing moves.",
    "source": "app/lib/v4/allocation-layer.js:565",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "exampleUrl": "/v4/registration/index?tab=team",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "checkedUrl": "/v4/registration/index?tab=team",
    "observed": "\"There is a problem You must unassign a submission before you can assign it to yourself\"; counts unchanged.",
    "gap": null
   },
@@ -634,17 +622,17 @@
    "id": "VAL-S-031",
    "journey": "Assign to me and unassign",
    "situation": "Unassign on a row nobody holds",
-   "preconditions": "Admin user",
-   "steps": "Post Unassign with an unassigned row (stale form)",
+   "preconditions": "First release",
+   "steps": "Unassign a row from a list loaded before it was unassigned",
    "expected": "\"This submission is already unassigned\"; nothing moves.",
    "source": "app/lib/v4/allocation-layer.js:545",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
    "observed": "\"There is a problem This submission is already unassigned\".",
    "gap": null
   },
@@ -652,36 +640,36 @@
    "id": "VAL-S-032",
    "journey": "Assign to me and unassign",
    "situation": "Assign to me on an unassigned queried registration",
-   "preconditions": "Queried registration on Unassigned",
+   "preconditions": "First release; a queried registration on Unassigned",
    "steps": "Tick it, press Assign to me",
    "expected": "It moves to Assigned to me, still tagged Queried.",
    "source": "app/lib/v4/allocation-layer.js:565",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "\"1 submission assigned to you\"; the row shows in Assigned to me tagged Queried.",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "\"1 submission assigned to you\"; CURIOUS BREWERY shows in Assigned to me tagged Queried.",
    "gap": null
   },
   {
    "id": "VAL-S-033",
    "journey": "Assign to me and unassign",
    "situation": "Assign to me with a submission that does not exist",
-   "preconditions": "Admin user",
+   "preconditions": "First release",
    "steps": "Post Assign to me with only an unknown id (tampered or stale form)",
    "expected": "Unknown ids are ignored; with none left, the nothing-selected error shows and no success banner.",
    "source": "app/lib/v4/allocation-layer.js:565; certificates fix commit 745ee001",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "Posting only \"NOPE-123\" shows \"Select a submission to assign to you\" and assigns nothing.",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "Sending only \"NOPE-123\" shows \"There is a problem Select a submission to assign\" and assigns nothing.",
    "gap": null,
    "resolvedGap": {
     "type": "behaviour-missing",
@@ -698,308 +686,481 @@
   {
    "id": "VAL-S-034",
    "journey": "Allocated by producer",
-   "situation": "A re-submission stays with whoever holds the producer",
-   "preconditions": "Producer's original registration held by a basic user",
+   "situation": "A re-submission comes back to whoever last held the producer",
+   "preconditions": "A producer's registration was held by someone, then decided",
    "steps": "A re-submission arrives",
-   "expected": "The re-submission arrives assigned to the same person, in Assigned to team.",
-   "source": "app/routes/v4/cdp-migration.js:488 familyKeyOf orgId; app/lib/v4/allocation-layer.js:287 allocations (a new row takes its producer's holder); app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-02",
+   "expected": "The re-submission arrives assigned to the producer's last holder (ALC-R13).",
+   "source": "Requirements log REG-02 and ALC-R13 (user, 2 Dec 2026)",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "exampleUrl": "/v4/registration/index?tab=mine",
    "lenses": [
     "rules"
    ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
-   "observed": "Amberdale Manufacturing's re-submission R25EP1718192021-R1 sits in Assigned to team with James Cooper, who holds the producer.",
-   "gap": null,
-   "requirementId": "REG-02"
+   "result": "gap",
+   "checkedUrl": "/v4/registration/index?tab=mine",
+   "observed": "The re-submissions in the example data already have a holder or none (Amberdale Manufacturing and Jason Plastics with Rachel Adams; Bowland Foods unassigned). Nothing makes a re-submission arrive during a session, so whether it goes to the last holder cannot be seen.",
+   "gap": {
+    "type": "no-example-data",
+    "severity": "low",
+    "gap": "No re-submission arrives while someone uses the prototype, so ALC-R13 (back to the last holder) cannot be shown.",
+    "source": "CDP re-platform requirements log, allocation: ALC-R13",
+    "suggestedFix": "Add a way to make a re-submission arrive for a producer someone decided, or a record that shows it."
+   },
+   "requirementId": "ALC-R13"
   },
   {
    "id": "VAL-S-035",
    "journey": "Allocated by producer",
    "situation": "H1 packaging data goes with its registration",
-   "preconditions": "Admin user",
+   "preconditions": "First release",
    "steps": "Unassign a producer's registration, then Assign it to me",
    "expected": "The producer's January to June (H1) packaging data follows: unassigned with it, then in Assigned to me with it. July to December (H2) stays where it is.",
    "source": "app/routes/v4/cdp-migration.js:490 afterSave; app/routes/v4/cdp-migration.js:531 familyOwners; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html REG-01",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "exampleUrl": "/v4/packaging-data/index?tab=mine",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
-   "observed": "Unassigning Amberdale's registration put its packaging data in Unassigned; Assign to me on the registration moved the packaging data to Assigned to me too. Re-checked after the H1/H2 decision: assigning a registration moved its H1 packaging data and left its H2 packaging data in Unassigned.",
+   "checkedUrl": "/v4/packaging-data/index?tab=mine",
+   "observed": "Assign to me on GYMAX LIMITED's registration moved its January to June packaging data from Unassigned to Assigned to me; unassigning the registration put it back in Unassigned. CURIOUS BREWERY's July to December packaging data stayed in Unassigned when its registration was unassigned and then taken.",
    "gap": null,
    "requirementId": "REG-01"
   },
   {
    "id": "VAL-S-036",
    "journey": "Allocated by producer",
-   "situation": "A packaging data re-submission stays with whoever holds that half",
+   "situation": "A packaging data re-submission comes back to whoever last held that half",
    "preconditions": "Packaging data producer held by a basic user",
    "steps": "A re-submission arrives",
-   "expected": "It arrives assigned to whoever holds the producer's packaging data for that half (H1 with the registration, H2 on its own).",
-   "source": "app/routes/v4/cdp-migration.js:530 familyKeyOf orgId; app/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log.html PKG-01",
+   "expected": "It arrives with whoever last held the producer's packaging data for that half (January to June with the registration, July to December on its own).",
+   "source": "Requirements log PKG-01 and ALC-R13 (user, 2 Dec 2026)",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
+   "exampleUrl": "/v4/packaging-data/index?tab=unassigned",
    "lenses": [
     "rules"
    ],
-   "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
-   "observed": "Packaging data rows of one producer are held by one person; a new row takes its producer's holder (allocation-layer.js allocations).",
-   "gap": null,
-   "requirementId": "PKG-01"
+   "result": "gap",
+   "checkedUrl": "/v4/packaging-data/index?tab=unassigned",
+   "observed": "The packaging data re-submissions in the example data (IMPERIAL POLYTHENE PRODUCTS LIMITED and Bowland Foods Limited, January to June) sit in Unassigned. Nothing makes one arrive during a session, so the last holder rule cannot be seen.",
+   "gap": {
+    "type": "no-example-data",
+    "severity": "low",
+    "gap": "No packaging data re-submission arrives while someone uses the prototype, so whether it goes back to the last holder of that half cannot be shown.",
+    "source": "CDP re-platform requirements log, allocation: ALC-R13; PKG-01",
+    "suggestedFix": "As for registration: a way to make a re-submission arrive, or a record that shows it."
+   },
+   "requirementId": "ALC-R13"
   },
   {
    "id": "VAL-S-037",
    "journey": "Allocated by producer",
    "situation": "A cancelled registration is a record, not held with its producer",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Open registration Completed and find the Cancelled row",
-   "expected": "It shows its decider and does not move when the producer is assigned or unassigned.",
+   "expected": "It shows who actioned it and does not move when the producer's other submissions are assigned or unassigned.",
    "source": "app/routes/v4/cdp-migration.js:488 familyKeyOf returns null for Cancelled",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
+   "exampleUrl": "/v4/registration/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=completed",
-   "observed": "The Cancelled row sits in Completed with its decider; it is left out of the producer's family.",
+   "checkedUrl": "/v4/registration/index?tab=completed",
+   "observed": "Lattice Labels Limited's Cancelled row sits in Completed, Actioned by Rachel Thompson; search shows \"Not applicable\" in Assigned to. Taking the producer's Granted submission left the Cancelled row where it was.",
    "gap": null
   },
   {
-   "id": "VAL-S-038",
-   "journey": "Basic user list",
-   "situation": "Basic user sees only their own work, To action and Completed",
-   "preconditions": "Fresh session, basic user",
-   "steps": "Open each list",
-   "expected": "Two tabs: To action (their active work, oldest first) and Completed. No checkboxes, buttons or Assigned to column.",
-   "source": "app/lib/v4/allocation-layer.js:400; app/routes/v4/cdp-migration.js:175 (oldest first, CWM-13); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "journeys",
-    "rules"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "Registration To action (9) / Completed (31), packaging data 16 / 32, approved people 10 / 54. No checkboxes, buttons or Assigned to column.",
-   "gap": null,
-   "requirementId": "CW-01"
-  },
-  {
-   "id": "VAL-S-039",
-   "journey": "Basic user list",
-   "situation": "Basic user's To action includes their queried registrations",
-   "preconditions": "Basic user",
-   "steps": "Open registration To action",
-   "expected": "Pending and Queried rows, tagged.",
-   "source": "app/routes/v4/cdp-migration.js:471 activeStatuses",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "The first To action row is CURIOUS BREWERY, tagged Queried.",
-   "gap": null
-  },
-  {
-   "id": "VAL-S-040",
-   "journey": "Basic user list",
-   "situation": "Basic user's Completed holds only what they decided",
-   "preconditions": "Basic user",
-   "steps": "Decide a case; open Completed",
-   "expected": "Cases they decided, whoever holds the producer now. Cases someone else decided are not there.",
-   "source": "app/lib/v4/allocation-layer.js:402 (decider is the user); certificates decision 2 Nov 2026",
+   "id": "VAL-S-059",
+   "journey": "Allocated by producer",
+   "situation": "Packaging data H2 is assigned on its own; H1 follows the registration",
+   "preconditions": "First release; a producer with an open registration and packaging data",
+   "steps": "Assign the registration; then assign packaging data on its own",
+   "expected": "January to June (H1) packaging data moves with the registration. July to December (H2) does not: the admin user assigns it separately. Either can be unassigned and assigned again by hand if it was missed or needs to change.",
+   "source": "app/routes/v4/cdp-migration.js:531 pdAllocation familyKeyOf (H2 keyed apart); team decision 3 Nov 2026",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "exampleUrl": "/v4/packaging-data/index?tab=unassigned",
    "lenses": [
-    "rules"
+    "rules",
+    "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user&tab=completed",
-   "observed": "After Sarah refused R26EP5118261575 it moved from To action to her Completed (31 to 32), tagged Refused.",
+   "checkedUrl": "/v4/packaging-data/index?tab=unassigned",
+   "observed": "Taking GYMAX LIMITED's registration moved its January to June packaging data with it. CURIOUS BREWERY's July to December packaging data stayed in Unassigned when its registration moved, and Assign to me on it from its details page took it on its own.",
    "gap": null,
-   "requirementId": "CW-03"
-  },
-  {
-   "id": "VAL-S-041",
-   "journey": "Basic user list",
-   "situation": "The basic user's lists agree with the admin user's",
-   "preconditions": "Both personas",
-   "steps": "Compare Sarah's To action with her rows on the admin list",
-   "expected": "Every case in Sarah's To action is under her name on the admin list, and the reverse.",
-   "source": "app/lib/v4/allocation-layer.js:376 listLocals (same rows, same allocation)",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "lenses": [
-    "state-x-page"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Sarah's queried case showed in the admin user's Assigned to team under \"Sarah Sheridan\"; her refusal showed in the admin Completed under \"Sarah Sheridan\".",
-   "gap": null
-  },
-  {
-   "id": "VAL-S-042",
-   "journey": "Basic user list",
-   "situation": "The header names the basic user",
-   "preconditions": "Fresh session",
-   "steps": "Open a list with ?persona=basic-user",
-   "expected": "\"Sarah Sheridan\" in the header.",
-   "source": "app/lib/v4/allocation-layer.js:98 personaMiddleware",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "The header shows \"Sarah Sheridan\".",
-   "gap": null
-  },
-  {
-   "id": "VAL-S-043",
-   "journey": "Deciding a case",
-   "situation": "Basic user decides their own case",
-   "preconditions": "Basic user",
-   "steps": "Open a To action case and refuse it",
-   "expected": "The decision is saved; the case moves to their Completed; the admin user sees it in Completed with the basic user's name.",
-   "source": "app/routes/v4/cdp-migration.js refuse-registration-confirm; app/lib/v4/allocation-layer.js:386",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "journeys"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "Refusing R26EP5118261575 returned to its details page; it moved to Sarah's Completed and the admin Completed showed \"Sarah Sheridan\".",
-   "gap": null
+   "resolvedGap": {
+    "type": "rule-unclear",
+    "severity": "medium",
+    "gap": "Assigning registration moves the producer's packaging data with it, but assigning packaging data on its own does not move the registration, so one producer can be held by two people.",
+    "source": "app/routes/v4/cdp-migration.js:490 (registration carries to packaging), app/routes/v4/cdp-migration.js:508-531 (no carry back)",
+    "suggestedFix": "Either carry a packaging data assignment back to registration, or take allocation off the packaging data list and let it follow registration only.",
+    "question": "Can the admin user assign packaging data separately from its registration, or should packaging data always follow whoever holds the registration?"
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Team decision: H1 goes with the registration, H2 is assigned on its own. H2 rows are keyed apart from the registration."
+   }
   },
   {
    "id": "VAL-S-044",
    "journey": "Deciding a case",
-   "situation": "Admin user opens a case a basic user holds",
-   "preconditions": "Admin user",
-   "steps": "Open a case in Assigned to team; then type its grant link",
-   "expected": "Read only: no decision buttons, and a message says who holds it. A typed action link saves nothing and returns to the case with a message.",
-   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
+   "situation": "A regulator opens a case someone else holds",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open a case in Assigned to others; then send its grant from a page loaded earlier",
+   "expected": "They can read it (ALC-R04): no decision buttons, and a message about who holds it. A decision sent anyway saves nothing and returns to the case with an error.",
+   "source": "CDP re-platform requirements log, allocation: ALC-R03, ALC-R04, ALC-R06, ALC-R07 (user, 2 Dec 2026)",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP7845704704",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=team",
-   "observed": "R26EP3233343536 (Assigned to team): no Grant registration, message shown. A refuse sent from a stale page saved nothing; the case stayed Queried. Walked 2 Dec 2026.",
-   "gap": null
-  },
-  {
-   "id": "VAL-S-045",
-   "journey": "Deciding a case",
-   "situation": "Basic user opens a case someone else holds",
-   "preconditions": "Basic user, case held by Priya Patel",
-   "steps": "Open it by its address",
-   "expected": "Read only: no decision buttons, and a message says who holds it, or that it is unassigned.",
-   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
-   "sourceKind": "team-decision",
-   "exampleUrl": "/v4/packaging-data/index?persona=basic-user",
-   "lenses": [
-    "rules"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=basic-user",
-   "observed": "Sarah Sheridan opened R26EP4033701777, which is not hers: no Grant registration, message shown. Walked 2 Dec 2026.",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP7845704704",
+   "observed": "Sun Europa Limited (held by Abigail Hughes): Assigned to \"Abigail Hughes\" with Unassign, no Grant, Query or Refuse, and an inset reading \"[Placeholder text]\". A grant sent anyway returned to the case with \"There is a problem\" and \"[Placeholder text]\"; the status stayed Pending.",
    "gap": null
   },
   {
    "id": "VAL-S-046",
    "journey": "Deciding a case",
    "situation": "Packaging data decisions return to the list on Completed",
-   "preconditions": "Admin user",
+   "preconditions": "First release; the regulator holds the case",
    "steps": "Accept or reject a packaging data submission",
    "expected": "Back on the list, on the Completed tab, with the decision banner.",
    "source": "app/routes/v4/cdp-migration.js:2361 pdListUrlFor",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
+   "exampleUrl": "/v4/packaging-data/index?tab=completed",
    "lenses": [
     "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer",
-   "observed": "Accepting returned to /v4/packaging-data/index?producer-type=direct-producer&tab=completed.",
+   "checkedUrl": "/v4/packaging-data/index?tab=completed",
+   "observed": "Accepting GYMAX LIMITED returned to the packaging data list on Completed with \"You have accepted GYMAX LIMITED's packaging data submission.\"",
    "gap": null
   },
   {
    "id": "VAL-S-047",
    "journey": "Deciding a case",
    "situation": "Registration and approved people decisions return to the case",
-   "preconditions": "Admin user",
+   "preconditions": "First release; the regulator holds the case",
    "steps": "Grant a registration; accept an application",
    "expected": "Back on the registration details page or the organisation page, with its banner.",
    "source": "app/routes/v4/cdp-migration.js grant-registration; approved-persons/application-details",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP4033701777",
    "lenses": [
     "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Grant returned to registration-details?ref=…; Accept returned to manage-organisation/organisation-details?id=900107.",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP4033701777",
+   "observed": "Grant returned to the registration details page with \"Submission has been granted\". Accept returned to the organisation page (new applications view) with a banner reading \"[Title] [Heading] [Body]\".",
    "gap": null
+  },
+  {
+   "id": "VAL-S-063",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "rules",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "An unassigned case is read only for everyone until someone takes it",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open an unassigned registration, packaging data submission and application; send a grant from a page loaded earlier",
+   "expected": "No decision buttons; a message in their place; Assigned to says Unassigned with Assign to me. A decision sent anyway saves nothing and returns to the case with an error.",
+   "source": "CDP re-platform requirements log, allocation: ALC-R05, ALC-R06, ALC-R07 (user, 2 Dec 2026)",
+   "requirementId": "ALC-R05",
+   "observed": "IRSAP UK LIMITED, GYMAX LIMITED (packaging data) and Harbourside Packaging Joint Venture: Assigned to \"Unassigned\" with Assign to me, no decision buttons, and an inset reading \"[Placeholder text]\". A grant sent anyway returned to the case with \"There is a problem\" and \"[Placeholder text]\"; the status stayed Pending.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP4033701777",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP4033701777"
+  },
+  {
+   "id": "VAL-S-064",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Taking a case from its details page shows the decision buttons",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open an unassigned registration and press Assign to me in Assigned to",
+   "expected": "The page reloads with the regulator's name in Assigned to and the decision buttons (ALC-R03).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R03; Brief: Assign to me on every v4 details page (9 Dec 2026), done looks like",
+   "requirementId": "ALC-R03",
+   "observed": "IRSAP UK LIMITED: Assigned to \"Rachel Adams\" with Unassign, and Grant registration, Query registration and Refuse registration. Approved people: Accept and Reject appeared after Assign to me.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP4033701777",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP4033701777"
+  },
+  {
+   "id": "VAL-S-065",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "rules",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A decision leaves the case held by no one",
+   "preconditions": "First release; the regulator holds the case",
+   "steps": "Grant a registration, accept packaging data, accept an application",
+   "expected": "The case leaves Assigned to me for Completed, named in Actioned by, and is held by no one: its details page has no Assigned to row (ALC-R09).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R09 (user, 2 Dec 2026); Brief: Assign to me on every v4 details page (9 Dec 2026), question 2",
+   "requirementId": "ALC-R09",
+   "observed": "IRSAP UK LIMITED (Granted), GYMAX LIMITED packaging data (Accepted) and Wessex Growers Co-operative Society Limited (Accepted) each left Assigned to me and showed in Completed with \"Rachel Adams\". Their details pages have no Assigned to row; registration and packaging data show an inset reading \"[Placeholder text]\".",
+   "exampleUrl": "/v4/registration/index?tab=completed",
+   "checkedUrl": "/v4/registration/index?tab=completed"
+  },
+  {
+   "id": "VAL-S-066",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Cancelling a granted registration needs the case to be taken first",
+   "preconditions": "First release; a registration granted in this session",
+   "steps": "Open it; take it from Completed with Assign to me; open it again",
+   "expected": "No Cancel registration while nobody holds it, the person who granted it included. After Assign to me it shows in Assigned to me and Completed, and Cancel registration appears (ALC-R12).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R11, ALC-R12 (user, 2 Dec 2026)",
+   "requirementId": "ALC-R12",
+   "observed": "Granted IRSAP UK LIMITED had no Cancel registration and a typed cancel address returned to the case. Assign to me from Completed: \"1 submission assigned to you\"; it then showed in Assigned to me (tagged Granted) and in Completed, and its details page offered Cancel registration.",
+   "exampleUrl": "/v4/registration/index?tab=completed",
+   "checkedUrl": "/v4/registration/index?tab=completed"
+  },
+  {
+   "id": "VAL-S-067",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A query keeps the case with the regulator who queried it",
+   "preconditions": "First release; the regulator holds a Pending registration",
+   "steps": "Query it with a reason",
+   "expected": "It stays in Assigned to me, tagged Queried, and the regulator can still decide it (ALC-R01).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R01 (user, 2 Dec 2026)",
+   "requirementId": "ALC-R01",
+   "observed": "F B PARRISH AND SON LIMITED: after the query it is in Assigned to me, tagged Queried; its details page names Rachel Adams and still shows Grant, Query and Refuse.",
+   "exampleUrl": "/v4/registration/index?tab=mine",
+   "checkedUrl": "/v4/registration/index?tab=mine"
+  },
+  {
+   "id": "VAL-S-068",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "in-flight"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A decision from someone who does not hold the case saves nothing, in every area",
+   "preconditions": "First release; the regulator holds a case and has its refuse page open",
+   "steps": "Unassign a case while its refuse page is open, then submit; send each other action (registration query, refuse, cancel; packaging data accept, query, reject; approved person accept, reject, transfer) for a case someone else holds or nobody holds",
+   "expected": "Each is refused and saves nothing; the case page shows an error summary saying why (ALC-R07, ALC-R15).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R07 (user, 9 Dec 2026: an error summary), ALC-R15",
+   "requirementId": "ALC-R15",
+   "observed": "Direct Global Trading Ltd: the refusal sent after the case was unassigned returned to the case with an error summary \"There is a problem\" and \"[Placeholder text]\"; the status stayed Pending. The same error, with nothing saved, for registration query, refuse and cancel, packaging data accept, query and reject (on a case Chloe Morgan holds and an unassigned one), and approved person accept, reject and transfer. The last step of a rejection (after its check page) cannot be reached without holding the case.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP1224436521",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP1224436521"
+  },
+  {
+   "id": "VAL-S-069",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A regulator takes over a case someone else holds",
+   "preconditions": "First release; a case held by Abigail Hughes",
+   "steps": "Open it; Unassign; Assign to me",
+   "expected": "Two steps: unassign, then assign to themselves; then the decision buttons show (ALC-R08).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R08 (user, 2 Dec 2026)",
+   "requirementId": "ALC-R08",
+   "observed": "Sun Europa Limited: Unassign gave \"Submission unassigned\" and Assigned to \"Unassigned\"; Assign to me gave \"Rachel Adams\" and Grant, Query and Refuse.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP7845704704",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP7845704704"
+  },
+  {
+   "id": "VAL-S-070",
+   "journey": "Deciding a case",
+   "sourceKind": "grounded",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Only the holder can transfer an approved person application",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open an unassigned application's organisation page; open its transfer address; then take it and look again",
+   "expected": "No Transfer link while it is not theirs; the transfer address returns to the case. Once theirs, \"Transfer to another environmental regulator\" shows (ALC-R14).",
+   "source": "CDP re-platform requirements log, allocation: ALC-R14 (user, 2 Dec 2026)",
+   "requirementId": "ALC-R14",
+   "observed": "Wessex Growers Co-operative Society Limited: no Transfer link while unassigned, and the transfer address returned to the application. After Assign to me, \"Transfer to another environmental regulator\" showed and the transfer page opened.",
+   "exampleUrl": "/v4/manage-organisation/organisation-details?id=900184&view=new",
+   "checkedUrl": "/v4/manage-organisation/organisation-details?id=900184&view=new"
+  },
+  {
+   "id": "VAL-S-071",
+   "journey": "Deciding a case",
+   "sourceKind": "inferred",
+   "lenses": [
+    "edges"
+   ],
+   "result": "gap",
+   "gap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "Completed offers Assign and Assign to me on a Cancelled registration, which then sits in someone's Assigned to me with nothing to do.",
+    "source": "CDP re-platform requirements log, allocation: ALC-R11",
+    "suggestedFix": "Decide whether Completed offers Assign on rows that can no longer be actioned.",
+    "question": "Should a Cancelled registration be assignable?"
+   },
+   "situation": "Completed lets a regulator take a Cancelled registration",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Tick the Cancelled row on Completed and press Assign to me",
+   "expected": "A Cancelled registration is a record that cannot be actioned again, so taking it from Completed serves no purpose.",
+   "source": "CDP re-platform requirements log, allocation: ALC-R11 (Completed has Assign so a decided case can be cancelled)",
+   "observed": "Lattice Labels Limited's Cancelled row: \"1 submission assigned to you\". It then sat in Assigned to me, tagged Cancelled, with nothing to action on its details page; it can be unassigned from the list.",
+   "exampleUrl": "/v4/registration/index?tab=completed",
+   "checkedUrl": "/v4/registration/index?tab=completed"
+  },
+  {
+   "id": "VAL-S-072",
+   "journey": "Assign from a details page",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Assign to me and Unassign from the registration details page",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open an unassigned registration; Assign to me; reload; Unassign",
+   "expected": "Assigned to row with Assign to me. After it, \"Submission assigned to you\" once and the regulator's name with Unassign. After Unassign, \"Submission unassigned\". The back link goes to the tab the case now sits in.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), done looks like and scenario S18",
+   "observed": "GYMAX LIMITED: \"Success Submission assigned to you\", gone on reload; Assigned to \"Rachel Adams\" with Unassign; Back goes to Assigned to me. Unassign: \"Success Submission unassigned\" and Assigned to \"Unassigned\" with Assign to me.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP6653701782",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP6653701782"
+  },
+  {
+   "id": "VAL-S-073",
+   "journey": "Assign from a details page",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Assign to me from an approved person application's organisation page",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open an unassigned application from the list and press Assign to me",
+   "expected": "\"Application assigned to you\" once, and back on the same application's new applications view.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), question 4 and scenario S16",
+   "observed": "Wessex Growers Co-operative Society Limited: \"Success Application assigned to you\" on the same view, gone on reload; Assigned to \"Rachel Adams\" with Unassign, and Accept and Reject.",
+   "exampleUrl": "/v4/manage-organisation/organisation-details?id=900184&view=new",
+   "checkedUrl": "/v4/manage-organisation/organisation-details?id=900184&view=new"
+  },
+  {
+   "id": "VAL-S-074",
+   "journey": "Assign from a details page",
+   "sourceKind": "grounded",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "No Assigned to row on a decided case",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open a Granted registration, an Accepted packaging data submission, an Accepted application; open an Unassign address for a decided application",
+   "expected": "No Assigned to row on a closed case. A typed Unassign changes nothing.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), question 2 and scenario S10",
+   "observed": "Amberdale Manufacturing's Granted original, GYMAX LIMITED's Accepted packaging data and Wessex Growers' Accepted application have no Assigned to row. The Unassign address for the accepted application returned to it, unchanged.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R25EP1718192021",
+   "checkedUrl": "/v4/registration/registration-details?ref=R25EP1718192021"
+  },
+  {
+   "id": "VAL-S-075",
+   "journey": "Assign from a details page",
+   "sourceKind": "grounded",
+   "lenses": [
+    "state-x-page",
+    "edges"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A packaging data query answered by a re-submission has no Assigned to row",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Open the answered Queried row from Completed; open its Assign to me address",
+   "expected": "It counts as decided: no row, and the address changes nothing.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), scenario S9",
+   "observed": "Sun Europa Limited (Queried, answered): no Assigned to row, no decision buttons, an inset reading \"[Placeholder text]\". The Assign to me address returned to the page unchanged.",
+   "exampleUrl": "/v4/packaging-data/submission-details?ref=R26EP7845704704",
+   "checkedUrl": "/v4/packaging-data/submission-details?ref=R26EP7845704704"
+  },
+  {
+   "id": "VAL-S-076",
+   "journey": "Assign from a details page",
+   "sourceKind": "team-decision",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Packaging data taken from its details page moves on its own; a registration takes its January to June packaging data",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Assign to me on a January to June packaging data submission's details page; then on a registration's details page",
+   "expected": "The packaging data moves alone: the registration stays where it was. Taking a registration also takes its January to June packaging data.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), question 1 and scenarios S4, S5",
+   "observed": "GYMAX LIMITED: Assign to me on its packaging data left its registration in Unassigned. Assign to me on its registration moved its January to June packaging data to Assigned to me; Unassign put it back in Unassigned.",
+   "exampleUrl": "/v4/packaging-data/submission-details?ref=R26EP6653701782",
+   "checkedUrl": "/v4/packaging-data/submission-details?ref=R26EP6653701782"
+  },
+  {
+   "id": "VAL-S-077",
+   "journey": "Assign from a details page",
+   "sourceKind": "inferred",
+   "lenses": [
+    "in-flight"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Assign to me on a details page left open while someone else took the case",
+   "preconditions": "First release; a case Abigail Hughes holds",
+   "steps": "Press Assign to me from a page loaded before she took it",
+   "expected": "Nothing changes and no success banner; the page shows the real holder.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), scenario S1 (Assumption: no message)",
+   "observed": "Sun Europa Limited: the page reloaded with Assigned to \"Abigail Hughes\" and no banner.",
+   "exampleUrl": "/v4/registration/registration-details?ref=R26EP7845704704",
+   "checkedUrl": "/v4/registration/registration-details?ref=R26EP7845704704"
   },
   {
    "id": "VAL-S-048",
    "journey": "Search",
-   "situation": "Admin search shows who holds each result, with no allocation actions",
-   "preconditions": "Admin user",
+   "situation": "Search shows who holds each result, with no allocation actions",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Search registration and packaging data",
    "expected": "Results carry an Assigned to column and no Assign or Unassign, as on certificates.",
    "source": "app/views/v4/registration/index.njk search table; app/views/v4/includes/allocation/table-cells.njk:109 searchAssigned; certificates decision 2 Nov 2026",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=Limited",
+   "exampleUrl": "/v4/registration/index?reg-search=Limited",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=Limited",
-   "observed": "Registration: 251 results with Organisation name, Organisation ID, Reference number, Producer type, Submission type, Submission status, Assigned to; no buttons. Packaging data the same.",
+   "checkedUrl": "/v4/registration/index?reg-search=Limited",
+   "observed": "Registration: \"244 results for \"Limited\"\" with Organisation name, Organisation ID, Reference number, Producer type, Submission type, Submission status, Assigned to; no checkboxes or buttons on the results (the Unassigned tab still shows below). Packaging data 260 results, the same.",
    "gap": null
-  },
-  {
-   "id": "VAL-S-049",
-   "journey": "Search",
-   "situation": "Basic user search finds only their own cases",
-   "preconditions": "Basic user",
-   "steps": "Search for \"Limited\" on registration",
-   "expected": "Only cases assigned to them or that they decided, as on certificates. On approved people, only the organisations of their own requests.",
-   "source": "app/routes/v4/cdp-migration.js:1631 searchResults (not filtered by user); certificates decision 2 Nov 2026 (basic search holds only their own)",
-   "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=basic-user&reg-search=Limited",
-   "lenses": [
-    "rules"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user&reg-search=Limited",
-   "observed": "Sarah's registration search for \"Limited\" returns 28 results (her own); the admin user's returns 251. Packaging data 37, approved people 39 organisations of her own requests.",
-   "gap": null,
-   "resolvedGap": {
-    "type": "rule-unclear",
-    "severity": "medium",
-    "gap": "A basic user's search covers every submission on these lists, while on certificates it covers only their own cases. The sources disagree: certificates scopes it, but a basic user can open and decide any case by its address (21 Oct 2026).",
-    "source": "app/routes/v4/cdp-migration.js:1631, 2272; certificates commit 04f46d98",
-    "suggestedFix": "Decide whether a basic user's search is scoped to their own cases, as on certificates, then match it on all four lists.",
-    "question": "Should a basic user's search on registration, packaging data and approved people find only their own cases, as on certificates?"
-   },
-   "fixed": {
-    "date": "2026-11-03",
-    "how": "Team decision, 3 Nov 2026: a basic user's search finds only cases they hold or decided, as on certificates."
-   }
   },
   {
    "id": "VAL-S-050",
@@ -1007,100 +1168,52 @@
    "situation": "Approved people search finds organisations, not requests",
    "preconditions": "Admin user",
    "steps": "Search approved people",
-   "expected": "A list of organisations, each opening its organisation page; no Assigned to column.",
+   "expected": "Removed: approved people's organisation search came off the new applications list on 7 Dec 2026. Finding an organisation is now the current service's remove and nominate journey (brief: approved people in three pages).",
    "source": "app/routes/v4/cdp-migration.js:2078 organisationSearchResults; design option B (19 Oct 2026)",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/approved-persons/index?persona=admin-user&reg-search=Limited",
+   "exampleUrl": "/v4/approved-persons/index",
    "lenses": [
     "rules"
    ],
-   "result": "pass",
-   "checkedUrl": "/v4/approved-persons/index?persona=admin-user&reg-search=Limited",
-   "observed": "335 organisations, columns Organisation and Organisation ID.",
+   "result": "removed",
+   "checkedUrl": "/v4/approved-persons/index",
+   "observed": "No search box on the approved people list.",
    "gap": null
   },
   {
    "id": "VAL-S-051",
    "journey": "Search",
    "situation": "A search with no results",
-   "preconditions": "Either persona",
+   "preconditions": "First release; basic user exploration",
    "steps": "Search for \"zzzzqq\"",
    "expected": "\"0 results for …\", Clear search, and \"Check the spelling, or search for part of the organisation name or ID.\"",
    "source": "app/views/v4/registration/index.njk",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=zzzzqq",
+   "exampleUrl": "/v4/registration/index?reg-search=zzzzqq",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&reg-search=zzzzqq",
-   "observed": "\"0 results for \"zzzzqq\". Clear search Check the spelling, or search for part of the organisation name or ID.\"",
-   "gap": null
-  },
-  {
-   "id": "VAL-S-052",
-   "journey": "Who sees what",
-   "situation": "A basic user cannot assign work to themselves",
-   "preconditions": "Basic user, an admin page still open from before switching persona",
-   "steps": "Press Assign to me or Assign on that page",
-   "expected": "Refused: only the admin user allocates.",
-   "source": "CLAUDE.md \"Allocation — basic users never assign themselves work\"; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "rules",
-    "edges"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "With the persona switched to basic user, posting Assign to me returns to the basic user's list with no banner and nothing assigned; opening bulk assign does the same.",
-   "gap": null,
-   "resolvedGap": {
-    "type": "contradicts-rule",
-    "severity": "medium",
-    "gap": "The allocation routes do not check the role, so a basic user can assign work to themselves (or others) from a stale admin form or a crafted request. The basic user's own page never offers the buttons.",
-    "source": "app/lib/v4/allocation-layer.js:471, 545, 565, 644, 663",
-    "suggestedFix": "Refuse assign, assign to me, unassign and bulk assign for a basic user, and send them back to their list."
-   },
-   "fixed": {
-    "date": "2026-11-03",
-    "how": "Every allocation route sends a basic user back to their own list."
-   }
-  },
-  {
-   "id": "VAL-S-053",
-   "journey": "Who sees what",
-   "situation": "Basic user sees no allocation controls",
-   "preconditions": "Basic user",
-   "steps": "Open each list",
-   "expected": "No checkboxes, Assign, Assign to me, Unassign or Assigned to column.",
-   "source": "app/views/v4/*/includes/*-tabs.njk (own kind)",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=basic-user",
-   "lenses": [
-    "rules"
-   ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user",
-   "observed": "None on any of the three lists.",
+   "checkedUrl": "/v4/registration/index?reg-search=zzzzqq",
+   "observed": "\"0 results for \"zzzzqq\". Clear search\" and \"Check the spelling, or search for part of the organisation name or ID.\" The same in the basic user exploration.",
    "gap": null
   },
   {
    "id": "VAL-S-054",
    "journey": "Who sees what",
    "situation": "Only the signed-in regulator's nation",
-   "preconditions": "Environment Agency persona",
-   "steps": "Open each list",
-   "expected": "Only producers in England: no Scottish, Welsh or Northern Irish producers in any tab, count or search.",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Search for a Welsh, Scottish or Northern Irish producer; open one by its address",
+   "expected": "Only producers in England: none from Scotland, Wales or Northern Ireland in any tab, count or search. Opened by address, the case shows but cannot be taken.",
    "source": "app/lib/v4/regulator-nation.js; VERSION.md \"Each regulator's own nation\"",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index?reg-search=Henllan",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Rows come from scopedRegistrations / loadPackagingData / loadRequests, each filtered by inRegulatorPool.",
+   "checkedUrl": "/v4/registration/index?reg-search=Henllan",
+   "observed": "Searching for Henllan Bread (UK) Limited (Wales), Packaging Solutions Ireland Limited (Northern Ireland) or Valpak Select (Scotland) gives 0 results on registration and packaging data. Henllan's details page opens by address with no Assigned to row and no decision buttons; its Assign to me link returns to the list and assigns nothing.",
    "gap": null
   },
   {
@@ -1112,31 +1225,31 @@
    "expected": "v3's assignments are unchanged (v4 uses a21-* session keys).",
    "source": "app/lib/v4/allocation-layer.js:179 keys a21-<key>-*; VERSION.md \"Session keys\"",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v3/caseworking/manage-registration/allocation/admin-user/registrations",
    "lenses": [
     "rules"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Allocation keys are a21-registration-allocations, a21-packaging-data-allocations, a21-approved-persons-allocations.",
+   "checkedUrl": "/v3/caseworking/manage-registration/allocation/admin-user/registrations",
+   "observed": "After Assign to me on IRSAP UK LIMITED in v4, v3's registration allocation list still showed it with Ben Taylor, and every tab count was unchanged.",
    "gap": null
   },
   {
    "id": "VAL-S-056",
    "journey": "Errors and edge cases",
    "situation": "Assign, Assign to me or Unassign with nothing ticked",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Press the button with no rows ticked",
-   "expected": "An error summary (\"Select a submission to assign to a basic user\", \"… to assign to you\", \"… to unassign\") linking to the tab's select-all, and the same message next to the checkboxes.",
+   "expected": "An error summary (\"Select a submission to assign\", \"Select a submission to unassign\") linking to the tab's select-all, and the same message next to the checkboxes.",
    "source": "CLAUDE.md \"Errors: govukErrorSummary at page top + inline errorMessage\"; certificates submissions-tabs.njk renders both",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "The error summary links to #select-all-unassigned and the same message sits next to the checkboxes on that tab, inside an error group.",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "Assign and Assign to me: \"Select a submission to assign\"; Unassign: \"Select a submission to unassign\". The summary links to the tab's Select all and the message sits beside the checkboxes in an error group.",
    "gap": null,
    "resolvedGap": {
     "type": "behaviour-missing",
@@ -1154,85 +1267,390 @@
    "id": "VAL-S-057",
    "journey": "Errors and edge cases",
    "situation": "The kit's _unchecked value is the only value posted",
-   "preconditions": "Admin user",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Post a button with only \"_unchecked\"",
    "expected": "Treated as nothing ticked.",
    "source": "app/lib/v4/allocation-layer.js:84 cleanSelection",
    "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
+   "exampleUrl": "/v4/registration/index",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer",
-   "observed": "Posting selected-orgs=_unchecked showed the nothing-ticked error for each button.",
+   "checkedUrl": "/v4/registration/index",
+   "observed": "Sending only the kit's empty checkbox value showed the nothing-ticked error for each button.",
    "gap": null
   },
   {
    "id": "VAL-S-058",
    "journey": "Errors and edge cases",
-   "situation": "Select all ticks every row in the tab",
-   "preconditions": "Admin user",
+   "situation": "Select all ticks every row on the page",
+   "preconditions": "Fresh session, first release (all users)",
    "steps": "Tick Select all on Unassigned",
-   "expected": "Every row in the tab is ticked, including rows on other pages.",
-   "source": "app/assets/javascripts/application.js select-all",
-   "sourceKind": "grounded",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
+   "expected": "Every row on the page on screen is ticked. Rows on other pages are not (user, 23 Nov 2026).",
+   "source": "Brief: use defra-internal-frontend components (23 Nov 2026), question 2",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&producer-type=large-producer&tab=unassigned",
-   "observed": "Select all ticked 32 rows on registration Unassigned, 17 on packaging data, 30 on approved people Assigned to team.",
+   "checkedUrl": "/v4/registration/index?tab=unassigned",
+   "observed": "Select all ticked the 20 rows on page 1 of registration Unassigned (30); Assign to me then assigned 20.",
    "gap": null
   },
   {
-   "id": "VAL-S-059",
-   "journey": "Allocated by producer",
-   "situation": "Packaging data H2 is assigned on its own; H1 follows the registration",
-   "preconditions": "Producer with an active registration and packaging data",
-   "steps": "Assign the registration; then assign packaging data on its own",
-   "expected": "January to June (H1) packaging data moves with the registration. July to December (H2) does not: the admin user assigns it separately. Either can be unassigned and assigned again by hand if it was missed or needs to change.",
-   "source": "app/routes/v4/cdp-migration.js:531 pdAllocation familyKeyOf (H2 keyed apart); team decision 3 Nov 2026",
-   "sourceKind": "team-decision",
-   "exampleUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
+   "id": "VAL-S-078",
+   "journey": "First release and explorations",
+   "sourceKind": "grounded",
    "lenses": [
-    "rules",
     "journeys"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=admin-user&producer-type=direct-producer&tab=team",
-   "observed": "Assigning a registration to the admin user moved its producer's H1 packaging data to Assigned to me and left its H2 packaging data in Unassigned. Packaging data can still be unassigned and assigned on its own.",
+   "gap": null,
+   "situation": "A first release address runs as all users whatever the session last held",
+   "preconditions": "The last page visited was a basic user exploration page",
+   "steps": "Open the registration, packaging data and approved people first release lists",
+   "expected": "Every regulator's first release view: Rachel Adams, with the four tabs and allocation.",
+   "source": "Brief: first release as all users, role split to explorations (9 Dec 2026), scenarios S1 and S2",
+   "observed": "After a basic user exploration page, all three first release lists say \"Signed in as Rachel Adams\" and show Unassigned, Assigned to me, Assigned to others and Completed.",
+   "exampleUrl": "/v4/registration/index",
+   "checkedUrl": "/v4/registration/index"
+  },
+  {
+   "id": "VAL-S-079",
+   "journey": "First release and explorations",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys",
+    "edges"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "An old link that asks for a role opens the exploration",
+   "preconditions": "None",
+   "steps": "Open first release lists and details pages with ?persona=admin-user or basic-user; then with all-users or an unknown value",
+   "expected": "A role redirects to the same page in the exploration, keeping the other parts of the address. all-users or an unknown value does not redirect. Approved people's organisation page has no exploration address and runs as all users.",
+   "source": "Brief: first release as all users, role split to explorations (9 Dec 2026), scenarios S4, S5, S7 and question 1",
+   "observed": "Registration with a tab and a search went to /v4/explorations/registration/basic-user/index?tab=completed&reg-search=Limited. Packaging data, approved people, registration details (reference and size kept) and packaging data details went to their exploration pages. ?persona=all-users and an unknown value stayed. The organisation page with ?persona=basic-user stayed.",
+   "exampleUrl": "/v4/registration/index?persona=basic-user&tab=completed&reg-search=Limited",
+   "checkedUrl": "/v4/registration/index?persona=basic-user&tab=completed&reg-search=Limited"
+  },
+  {
+   "id": "VAL-S-080",
+   "journey": "First release and explorations",
+   "sourceKind": "team-decision",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A form sent to a first release address with a role in it still runs as all users",
+   "preconditions": "Fresh session, first release (all users)",
+   "steps": "Send Assign to me to the first release address with ?persona=basic-user",
+   "expected": "Not redirected; it runs as all users.",
+   "source": "Brief: first release as all users, role split to explorations (9 Dec 2026), scenario S6 and question 2",
+   "observed": "\"1 submission assigned to you\" on the first release list, signed in as Rachel Adams.",
+   "exampleUrl": "/v4/registration/index?tab=unassigned",
+   "checkedUrl": "/v4/registration/index?tab=unassigned"
+  },
+  {
+   "id": "VAL-S-081",
+   "journey": "First release and explorations",
+   "sourceKind": "inferred",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "Work done in the admin user exploration stays in the exploration and shows on first release",
+   "preconditions": "Admin user exploration",
+   "steps": "Assign to me from the exploration list; open the case; open the first release list",
+   "expected": "The action returns to the exploration list; the case's back link stays in the exploration; the first release list shows the same holder.",
+   "source": "Brief: first release as all users, role split to explorations (9 Dec 2026), scenarios S16 to S18 and S24 (Assumption: shared session)",
+   "observed": "HAPPY PLANTS LIMITED: \"1 submission assigned to you\" on the exploration list; its details back link goes to the exploration's Assigned to me; the first release Assigned to me lists it too.",
+   "exampleUrl": "/v4/explorations/registration/admin-user/index?tab=mine",
+   "checkedUrl": "/v4/explorations/registration/admin-user/index?tab=mine"
+  },
+  {
+   "id": "VAL-S-082",
+   "journey": "First release and explorations",
+   "sourceKind": "grounded",
+   "lenses": [
+    "edges"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "An unknown reference in the exploration returns to the exploration list",
+   "preconditions": "None",
+   "steps": "Open an exploration details page with an unknown reference",
+   "expected": "Back to the exploration list, never first release.",
+   "source": "Brief: first release as all users, role split to explorations (9 Dec 2026), scenario S25",
+   "observed": "Registration (basic user) and packaging data (admin user) both went to their exploration list.",
+   "exampleUrl": "/v4/explorations/registration/basic-user/registration-details?ref=NOPE",
+   "checkedUrl": "/v4/explorations/registration/basic-user/registration-details?ref=NOPE"
+  },
+  {
+   "id": "VAL-S-083",
+   "journey": "First release and explorations",
+   "sourceKind": "grounded",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "The regulator index links follow the persona",
+   "preconditions": "None",
+   "steps": "Open the regulator index as all users, admin user and basic user",
+   "expected": "All users: first release lists. Admin user and basic user: the explorations.",
+   "source": "Brief: first release as all users, role split to explorations (9 Dec 2026), scenario S19",
+   "observed": "All users: /v4/approved-persons/index, /v4/registration/index, /v4/packaging-data/index. Admin user and basic user: the same three under /v4/explorations/<area>/<role>/index.",
+   "exampleUrl": "/v4/regulator-index?persona=all-users",
+   "checkedUrl": "/v4/regulator-index?persona=all-users"
+  },
+  {
+   "id": "VAL-S-015",
+   "journey": "Future release: basic user",
+   "situation": "A basic user's queried registration stays theirs",
+   "preconditions": "Basic user exploration; Sarah holds a Pending registration",
+   "steps": "Query it from its details page",
+   "expected": "It stays in her To action, tagged Queried. The admin user sees it in Assigned to others under her name (ALC-R01).",
+   "source": "Requirements log REG-02 and ALC-R01 (user, 2 Dec 2026)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "state-x-page",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "Sarah queried Cooneen At Work Limited (R26EP5118261575): it stayed in her To action tagged Queried, and the admin user exploration showed it in Assigned to others, Queried, \"Sarah Sheridan\".",
+   "gap": null,
+   "requirementId": "ALC-R01"
+  },
+  {
+   "id": "VAL-S-038",
+   "journey": "Future release: basic user",
+   "situation": "Basic user sees only their own work, To action and Completed",
+   "preconditions": "Basic user exploration, fresh session",
+   "steps": "Open each list",
+   "expected": "Two tabs: To action (their active work, oldest first) and Completed. No checkboxes, buttons or Assigned to column.",
+   "source": "app/lib/v4/allocation-layer.js:400; app/routes/v4/cdp-migration.js:175 (oldest first, CWM-13); app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html CW-01, CW-03",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "journeys",
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "Registration To action (10) / Completed (2), packaging data 18 / 3, approved people 0 / 105. No checkboxes, buttons or Assigned to column.",
+   "gap": null,
+   "requirementId": "CW-01"
+  },
+  {
+   "id": "VAL-S-039",
+   "journey": "Future release: basic user",
+   "situation": "Basic user's To action includes their queried registrations",
+   "preconditions": "Basic user exploration",
+   "steps": "Open registration To action",
+   "expected": "Pending and Queried rows, tagged.",
+   "source": "app/routes/v4/cdp-migration.js:471 activeStatuses",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "The first To action row is CURIOUS BREWERY, tagged Queried; the rest are Pending.",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-040",
+   "journey": "Future release: basic user",
+   "situation": "Basic user's Completed holds only what they decided",
+   "preconditions": "Basic user exploration",
+   "steps": "Decide a case; open Completed",
+   "expected": "Cases they actioned, whether or not they hold them now. Cases someone else decided are not there (ALC-R10).",
+   "source": "Requirements log CW-03 and ALC-R10 (user, 2 Dec 2026)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index?tab=completed",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index?tab=completed",
+   "observed": "After Sarah refused APOLLO GARDENING LIMITED (R26EP2046029329) it moved from To action to her Completed (2 to 3), tagged Refused.",
+   "gap": null,
+   "requirementId": "CW-03"
+  },
+  {
+   "id": "VAL-S-041",
+   "journey": "Future release: basic user",
+   "situation": "The basic user's lists agree with the admin user's",
+   "preconditions": "Basic user and admin user explorations",
+   "steps": "Compare Sarah's To action with her rows on the admin list",
+   "expected": "Every case in Sarah's To action is under her name on the admin list, and the reverse.",
+   "source": "app/lib/v4/allocation-layer.js:376 listLocals (same rows, same allocation)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/admin-user/index?tab=team",
+   "lenses": [
+    "state-x-page"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/admin-user/index?tab=team",
+   "observed": "Every row in Sarah's To action is under \"Sarah Sheridan\" in the admin user's Assigned to others, and the reverse. Her query showed there; her refusal showed in the admin Completed under \"Sarah Sheridan\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-042",
+   "journey": "Future release: basic user",
+   "situation": "The header names the basic user",
+   "preconditions": "Fresh session",
+   "steps": "Open a basic user exploration page",
+   "expected": "\"Sarah Sheridan\" in the header.",
+   "source": "app/lib/v4/allocation-layer.js:98 personaMiddleware",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "The header shows \"Signed in as Sarah Sheridan\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-043",
+   "journey": "Future release: basic user",
+   "situation": "Basic user decides their own case",
+   "preconditions": "Basic user exploration",
+   "steps": "Open a To action case and refuse it",
+   "expected": "The decision is saved; the case moves to their Completed and is held by no one; the admin user sees it in Completed with the basic user's name.",
+   "source": "app/routes/v4/cdp-migration.js refuse-registration-confirm; app/lib/v4/allocation-layer.js:386",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "journeys"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "Refusing APOLLO GARDENING LIMITED returned to its details page with \"Submission has been refused APOLLO GARDENING LIMITED's registrationsubmission has been refused …\" and the message \"This submission is unassigned.\" with \"[Placeholder text]\". It moved to Sarah's Completed and the admin Completed showed \"Sarah Sheridan\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-045",
+   "journey": "Future release: basic user",
+   "situation": "Basic user opens a case someone else holds",
+   "preconditions": "Basic user exploration; case held by Abigail Hughes",
+   "steps": "Open it by its address",
+   "expected": "Read only: no decision buttons, and a message says who holds it, or that it is unassigned.",
+   "source": "briefs/2026-12-02-action-only-assigned-cases.md (user, 2 Dec 2026): only the person a case is assigned to can action it; replaces CA-13",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/explorations/registration/basic-user/registration-details?ref=R26EP7845704704",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/registration-details?ref=R26EP7845704704",
+   "observed": "Sarah opened Sun Europa Limited: no decision buttons and no Assigned to row; the inset reads \"[Placeholder text]\".",
+   "gap": null
+  },
+  {
+   "id": "VAL-S-049",
+   "journey": "Future release: basic user",
+   "situation": "Basic user search finds only their own cases",
+   "preconditions": "Basic user exploration",
+   "steps": "Search for \"Limited\" on registration",
+   "expected": "Only cases assigned to them or that they actioned, as on certificates.",
+   "source": "app/routes/v4/cdp-migration.js:1631 searchResults (not filtered by user); certificates decision 2 Nov 2026 (basic search holds only their own)",
+   "sourceKind": "team-decision",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index?reg-search=Limited",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index?reg-search=Limited",
+   "observed": "Sarah's registration search for \"Limited\" returns 8 results; first release returns 244. Packaging data 18 against 260. Approved people no longer has a search (7 Dec 2026).",
    "gap": null,
    "resolvedGap": {
     "type": "rule-unclear",
     "severity": "medium",
-    "gap": "Assigning registration moves the producer's packaging data with it, but assigning packaging data on its own does not move the registration, so one producer can be held by two people.",
-    "source": "app/routes/v4/cdp-migration.js:490 (registration carries to packaging), app/routes/v4/cdp-migration.js:508-531 (no carry back)",
-    "suggestedFix": "Either carry a packaging data assignment back to registration, or take allocation off the packaging data list and let it follow registration only.",
-    "question": "Can the admin user assign packaging data separately from its registration, or should packaging data always follow whoever holds the registration?"
+    "gap": "A basic user's search covers every submission on these lists, while on certificates it covers only their own cases. The sources disagree: certificates scopes it, but a basic user can open and decide any case by its address (21 Oct 2026).",
+    "source": "app/routes/v4/cdp-migration.js:1631, 2272; certificates commit 04f46d98",
+    "suggestedFix": "Decide whether a basic user's search is scoped to their own cases, as on certificates, then match it on all four lists.",
+    "question": "Should a basic user's search on registration, packaging data and approved people find only their own cases, as on certificates?"
    },
    "fixed": {
     "date": "2026-11-03",
-    "how": "Team decision: H1 goes with the registration, H2 is assigned on its own. H2 rows are keyed apart from the registration."
+    "how": "Team decision, 3 Nov 2026: a basic user's search finds only cases they hold or decided, as on certificates."
    }
   },
   {
+   "id": "VAL-S-052",
+   "journey": "Future release: basic user",
+   "situation": "A basic user cannot assign work to themselves",
+   "preconditions": "Basic user exploration, an allocation form still open from before",
+   "steps": "Send Assign to me, Assign or Unassign; open bulk assign",
+   "expected": "Refused: only the admin user allocates.",
+   "source": "CLAUDE.md \"Allocation — basic users never assign themselves work\"; app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "rules",
+    "edges"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "Each returns to the basic user's list with no banner; nothing is assigned or unassigned (HAPPY PLANTS LIMITED stayed unassigned, CURIOUS BREWERY stayed with Sarah). Opening bulk assign returns to the list.",
+   "gap": null,
+   "resolvedGap": {
+    "type": "contradicts-rule",
+    "severity": "medium",
+    "gap": "The allocation routes do not check the role, so a basic user can assign work to themselves (or others) from a stale admin form or a crafted request. The basic user's own page never offers the buttons.",
+    "source": "app/lib/v4/allocation-layer.js:471, 545, 565, 644, 663",
+    "suggestedFix": "Refuse assign, assign to me, unassign and bulk assign for a basic user, and send them back to their list."
+   },
+   "fixed": {
+    "date": "2026-11-03",
+    "how": "Every allocation route sends a basic user back to their own list."
+   }
+  },
+  {
+   "id": "VAL-S-053",
+   "journey": "Future release: basic user",
+   "situation": "Basic user sees no allocation controls",
+   "preconditions": "Basic user exploration",
+   "steps": "Open each list",
+   "expected": "No checkboxes, Assign, Assign to me, Unassign or Assigned to column.",
+   "source": "app/views/v4/*/includes/*-tabs.njk (own kind)",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index",
+   "lenses": [
+    "rules"
+   ],
+   "result": "pass",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index",
+   "observed": "None on any of the three lists.",
+   "gap": null
+  },
+  {
    "id": "VAL-S-060",
-   "journey": "Basic user list",
+   "journey": "Future release: basic user",
    "situation": "Basic user's To action lists same-date cases A to Z",
-   "preconditions": "Basic user",
+   "preconditions": "Basic user exploration",
    "steps": "Open packaging data To action",
    "expected": "Oldest first; cases on the same date by organisation name, A to Z.",
    "source": "app/routes/v4/cdp-migration.js:183 toActionTab reverses the newest-first sort",
    "sourceKind": "inferred",
-   "exampleUrl": "/v4/packaging-data/index?persona=basic-user",
+   "exampleUrl": "/v4/explorations/packaging-data/basic-user/index",
    "lenses": [
     "edges"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/packaging-data/index?persona=basic-user",
-   "observed": "Same-date cases list A to Z: \"Be Modern Limited\" before \"Belmont Packaging\" (27 August 2026).",
+   "checkedUrl": "/v4/explorations/packaging-data/basic-user/index",
+   "observed": "Oldest first; same-date cases A to Z: \"Be Modern Limited\" before \"Belmont Packaging Ltd\" (27 August 2026).",
    "gap": null,
    "resolvedGap": {
     "type": "behaviour-missing",
@@ -1248,19 +1666,19 @@
   },
   {
    "id": "VAL-S-061",
-   "journey": "Basic user list",
+   "journey": "Future release: basic user",
    "situation": "Basic user's registration Completed shows Re-submission status",
-   "preconditions": "Basic user",
+   "preconditions": "Basic user exploration",
    "steps": "Open registration Completed",
    "expected": "The same Re-submission status column as the admin user's Completed.",
    "source": "app/views/v4/registration/includes/submissions-tabs.njk:64 (kind completed only)",
    "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "exampleUrl": "/v4/explorations/registration/basic-user/index?tab=completed",
    "lenses": [
     "state-x-page"
    ],
    "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=basic-user&tab=completed",
+   "checkedUrl": "/v4/explorations/registration/basic-user/index?tab=completed",
    "observed": "The basic user's registration Completed has the Re-submission status column.",
    "gap": null,
    "resolvedGap": {
@@ -1277,22 +1695,48 @@
    }
   },
   {
-   "id": "VAL-S-062",
-   "journey": "Assign",
-   "situation": "Admin user takes a share of a bulk assign themselves",
-   "preconditions": "Admin user, rows ticked on Unassigned",
-   "steps": "Press Assign, give \"Rachel Adams (you)\" all the rows, review, Confirm",
-   "expected": "The admin user is listed last in bulk assign; when every row goes to them, Confirm lands on Assigned to me.",
-   "source": "app/lib/v4/allocation-layer.js register() (assignable, distribute-review); certificates decision, carried to every list 3 Nov 2026",
-   "sourceKind": "team-decision",
-   "exampleUrl": "/v4/registration/index?persona=admin-user&tab=unassigned",
+   "id": "VAL-S-084",
+   "journey": "Future release: basic user",
+   "sourceKind": "grounded",
+   "lenses": [
+    "rules",
+    "state-x-page"
+   ],
+   "result": "pass",
+   "gap": null,
+   "situation": "A basic user opens an unassigned case",
+   "preconditions": "Basic user exploration",
+   "steps": "Open an unassigned registration; open its Assign to me address",
+   "expected": "No Assigned to row and no decision buttons; a message says it is unassigned. The address changes nothing: only the admin user allocates.",
+   "source": "Brief: Assign to me on every v4 details page (9 Dec 2026), scenario S11; Brief: first release as all users, role split to explorations (9 Dec 2026), scenario S13; CDP re-platform requirements log, allocation: ALC-R06",
+   "observed": "IRSAP UK LIMITED: no Assigned to row, no decision buttons, and \"This submission is unassigned.\" followed by \"[Placeholder text]\". The Assign to me address returned to the case; it stayed in the admin user's Unassigned.",
+   "exampleUrl": "/v4/explorations/registration/basic-user/registration-details?ref=R26EP4033701777",
+   "checkedUrl": "/v4/explorations/registration/basic-user/registration-details?ref=R26EP4033701777"
+  },
+  {
+   "id": "VAL-S-014",
+   "journey": "Future release: allocation panel",
+   "situation": "The future view still shows the allocation panel",
+   "preconditions": "Admin user exploration",
+   "steps": "Open a list with ?view=future, then open a first release list",
+   "expected": "The allocation panel (To assign, Assigned, Team workload) shows above the tabs in the admin user exploration. A first release address shows the first release, whatever the session last held.",
+   "source": "app/views/v4/VERSION.md (\"?view=future\" held in the session); Brief: first release as all users, role split to explorations (9 Dec 2026), outcomes",
+   "sourceKind": "grounded",
+   "exampleUrl": "/v4/explorations/registration/admin-user/index?view=future",
    "lenses": [
     "journeys"
    ],
-   "result": "pass",
-   "checkedUrl": "/v4/registration/index?persona=admin-user&tab=unassigned",
-   "observed": "Bulk assign lists \"Rachel Adams (you)\" after the basic users on registration, packaging data and approved people, as on certificates. Shared code since 3 Nov 2026.",
-   "gap": null
+   "result": "gap",
+   "checkedUrl": "/v4/explorations/registration/admin-user/index?view=future",
+   "observed": "The exploration shows To assign, Assigned, Assign and Team workload above the four tabs, on all three lists. After that, /v4/registration/index, /v4/packaging-data/index, /v4/approved-persons/index and the CSoC first release list all show Team workload too, until the regulator index is visited. ?view=future also works on a first release address.",
+   "gap": {
+    "type": "rule-unclear",
+    "severity": "low",
+    "gap": "The future allocation panel is held in the session, so after visiting it a first release list shows the panel. The all-users brief says a first release address always shows the first release.",
+    "source": "Brief: first release as all users, role split to explorations (9 Dec 2026) (outcomes); app/views/v4/VERSION.md (future view held in the session); the future view rule dates from 2 Nov 2026, before the first release split",
+    "suggestedFix": "Decide whether the allocation panel belongs only to the admin user exploration.",
+    "question": "Should a first release list ever show the allocation panel?"
+   }
   }
  ]
 }

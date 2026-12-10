@@ -823,11 +823,11 @@ const DOCS_SECTIONS = [
     // Every allocation doc lives here, grouped by the pages it lands on (user, 9 Dec 2026).
     // The readiness doc moved to the archive (18 Nov 2026): verdicts live at /assessments.
     key: [],
-    docs: ['allocation-roles-and-requirements', 'v4-allocation-refinement', 'allocation-prototype-gaps-registration-packaging-approved-people',
+    docs: ['allocation-roles-and-requirements', 'v4-allocation-refinement', 'allocation-prototype-gaps-registration-packaging-approved-people', 'v4-allocation-accessibility',
       'allocation-prototype-gaps-csoc', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-design-options-admin-user-panel', 'csoc-user-flows-assign-to-me-from-details'],
     // The region filter options live in the one list filters doc (user, 30 Nov 2026); listed here as a part.
     groups: [
-      { title: 'Across journeys', docs: ['allocation-roles-and-requirements', 'v4-allocation-refinement', 'allocation-prototype-gaps-registration-packaging-approved-people'] },
+      { title: 'Across journeys', docs: ['allocation-roles-and-requirements', 'v4-allocation-refinement', 'allocation-prototype-gaps-registration-packaging-approved-people', 'v4-allocation-accessibility'] },
       { title: 'Certificates of compliance', docs: ['allocation-prototype-gaps-csoc', 'allocation-user-flows-csoc', 'allocation-sitemap-csoc', 'allocation-design-options-admin-user-panel', 'csoc-user-flows-assign-to-me-from-details'] },
       { title: 'Region filter', docs: [{ doc: 'list-filters', hash: 'region' }] }
     ]
