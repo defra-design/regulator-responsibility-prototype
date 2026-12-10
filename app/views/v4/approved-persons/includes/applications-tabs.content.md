@@ -4,8 +4,6 @@
 # come from app/lib/v4/allocation-workflows.js; the buttons from the shared
 # allocation parts (v4/includes/allocation/).
 section: Completed tab notice and table
-# Above the Completed tab's table: how long an application stays in this tab
-completedNotice: "[Placeholder text]"
 # The word for the rows in the hidden text of the Assigned to me tab's
 # Unassign button ("selected applications assigned to you")
 buttonsNoun: applications
