@@ -67,7 +67,7 @@
           <h1 class="govuk-heading-xl">Approved person new enrolments: requirements</h1>
 
           <p class="govuk-body-l">The agreed requirements from Business Analysis for Approved Person new enrolments, received 10 December 2026. These are the BA&rsquo;s requirements, copied here verbatim. They are not additions proposed by the prototype.</p>
-          <p class="govuk-body">The prototype calls an enrolment an &ldquo;application&rdquo;. What v4 does against each requirement is in the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons">requirements log</a>.</p>
+          <p class="govuk-body">The prototype calls an enrolment an &ldquo;application&rdquo;. The Prototype (v4) column says whether v4 meets each item, checked against the code on 10 December 2026. Status is the BA&rsquo;s. What v4 does against each requirement is in the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons">requirements log</a>.</p>
 
           <section id="purpose">
             <h2 class="govuk-heading-l">Purpose</h2>
@@ -82,33 +82,67 @@
 
           <section id="scope">
             <h2 class="govuk-heading-l">Scope</h2>
-            <h3 class="govuk-heading-m">In scope</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Viewing enrolments and their status</li>
-              <li>Companies House verification outcome</li>
-              <li>Assignment of cases</li>
-              <li>Accept or reject</li>
-              <li>Transfer to another regulator</li>
-              <li>Notifying the producer</li>
-              <li>History and notes</li>
-              <li>Reporting</li>
-            </ul>
-            <h3 class="govuk-heading-m">Out of scope</h3>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>Auto-accept of enrolments that pass the Companies House checks</li>
-              <li>Changes to an existing Approved Person (replacing an Approved Person, and the effect on Delegated Persons). Planned for a later increment.</li>
-            </ul>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">In scope</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Item</th>
+                    <th scope="col" class="govuk-table__header">Prototype (v4)</th>
+                    <th scope="col" class="govuk-table__header">In v4</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Viewing enrolments and their status</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-01">BR-01</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Companies House verification outcome</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-03">BR-03</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Assignment of cases</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-04">BR-04</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Accept or reject</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-05">BR-05</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Transfer to another regulator</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-06">BR-06</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Notifying the producer</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-07">BR-07</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">History and notes</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-02">BR-02</a>.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Reporting</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell">See <a class="govuk-link" href="#br-08">BR-08</a>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Out of scope</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Item</th>
+                    <th scope="col" class="govuk-table__header">Prototype (v4)</th>
+                    <th scope="col" class="govuk-table__header">In v4</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Auto-accept of enrolments that pass the Companies House checks</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td><td class="govuk-table__cell">v4 auto-accepts verified applications. They show as Auto accepted on the Completed tab and the organisation details page.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Changes to an existing Approved Person (replacing an Approved Person, and the effect on Delegated Persons). Planned for a later increment.</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td><td class="govuk-table__cell">The applications list holds new applications only. But v4 lets a regulator remove an approved person, and a new application after a removal comes in as a replacement.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="assumptions">
             <h2 class="govuk-heading-l">Assumptions</h2>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>This increment covers account creation only: each enrolment is for a new account, where the organisation does not yet have an Approved Person.</li>
-              <li>The Companies House check runs on the Submit side at submission.</li>
-              <li>Applicants who fail the Companies House match do not reach the regulator service.</li>
-              <li>Standard patterns, such as error states, confirmation messages, are assumed and not listed here - they will be part of the implementation details.</li>
-              <li>Notifications are sent through Gov Notify.</li>
-            </ul>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+              <table class="govuk-table">
+                <caption class="govuk-table__caption govuk-table__caption--m">Assumptions</caption>
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Assumption</th>
+                    <th scope="col" class="govuk-table__header">Prototype (v4)</th>
+                    <th scope="col" class="govuk-table__header">In v4</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">This increment covers account creation only: each enrolment is for a new account, where the organisation does not yet have an Approved Person.</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td><td class="govuk-table__cell">An organisation never has two approved people at once. But some applications replace an approved person who was removed first.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">The Companies House check runs on the Submit side at submission.</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">The result comes with the application. Regulators do not run the check.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Applicants who fail the Companies House match do not reach the regulator service.</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td><td class="govuk-table__cell">No application has a failed match. Applications for organisations not on Companies House, and details entered by hand, do reach the regulator, as FR-09 expects.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Standard patterns, such as error states, confirmation messages, are assumed and not listed here - they will be part of the implementation details.</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not applicable</strong></td><td class="govuk-table__cell">An assumption about the requirements list, not something the prototype does.</td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">Notifications are sent through Gov Notify.</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Not applicable</strong></td><td class="govuk-table__cell">The prototype sends nothing. It shows a placeholder line in the history (see <a class="govuk-link" href="#br-07">BR-07</a>).</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="dependency">
@@ -127,17 +161,18 @@
                     <th scope="col" class="govuk-table__header">ID</th>
                     <th scope="col" class="govuk-table__header">Business requirement</th>
                     <th scope="col" class="govuk-table__header">Status</th>
+                    <th scope="col" class="govuk-table__header">Prototype (v4)</th>
                   </tr>
                 </thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-01</td><td class="govuk-table__cell">Regulators can see the Approved Person enrolments for organisations in their environment agency, and the status of each</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-02</td><td class="govuk-table__cell">Regulators can see the history of each enrolment case</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-03</td><td class="govuk-table__cell">Regulators can see the Companies House verification outcome from submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-04</td><td class="govuk-table__cell">Regulators can assign enrolment cases across their team</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-05</td><td class="govuk-table__cell">Regulators can accept or reject an enrolment case, giving a reason for rejection</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-06</td><td class="govuk-table__cell">Regulators can transfer an enrolment to a different environmental regulator</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-07</td><td class="govuk-table__cell">Producers are informed of the outcome of their enrolment</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-08</td><td class="govuk-table__cell">Regulators can view basic reporting data for the service (needs more refining)</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-01</td><td class="govuk-table__cell">Regulators can see the Approved Person enrolments for organisations in their environment agency, and the status of each</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-02</td><td class="govuk-table__cell">Regulators can see the history of each enrolment case</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-03</td><td class="govuk-table__cell">Regulators can see the Companies House verification outcome from submission</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-04</td><td class="govuk-table__cell">Regulators can assign enrolment cases across their team</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-05</td><td class="govuk-table__cell">Regulators can accept or reject an enrolment case, giving a reason for rejection</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-06</td><td class="govuk-table__cell">Regulators can transfer an enrolment to a different environmental regulator</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-07</td><td class="govuk-table__cell">Producers are informed of the outcome of their enrolment</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">BR-08</td><td class="govuk-table__cell">Regulators can view basic reporting data for the service (needs more refining)</td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Draft</strong></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -152,12 +187,12 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-01 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-01</td><td class="govuk-table__cell">The system must only give regulators access to enrolments for organisations registered in their nation</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-02</td><td class="govuk-table__cell">Regulators must be able tell pending new enrolments from updates to approved persons</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-03</td><td class="govuk-table__cell">Regulators must be able to find or search for an organisation's enrolment case</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-04</td><td class="govuk-table__cell">Regulators must be able to differentiate between cases for direct producers and compliance schemes</td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-01</td><td class="govuk-table__cell">The system must only give regulators access to enrolments for organisations registered in their nation</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-02</td><td class="govuk-table__cell">Regulators must be able tell pending new enrolments from updates to approved persons</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-03</td><td class="govuk-table__cell">Regulators must be able to find or search for an organisation's enrolment case</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-04</td><td class="govuk-table__cell">Regulators must be able to differentiate between cases for direct producers and compliance schemes</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Not met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -167,11 +202,11 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-02 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-05</td><td class="govuk-table__cell">The system must record every action on an enrolment (assignment, decision, transfer, note) with the date, time and regulator ID.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-06</td><td class="govuk-table__cell">Regulators must be able to see an enrolment's history.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-07</td><td class="govuk-table__cell">Regulators must be able to add a note to an enrolment.</td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-05</td><td class="govuk-table__cell">The system must record every action on an enrolment (assignment, decision, transfer, note) with the date, time and regulator ID.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-06</td><td class="govuk-table__cell">Regulators must be able to see an enrolment's history.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-07</td><td class="govuk-table__cell">Regulators must be able to add a note to an enrolment.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -181,10 +216,10 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-03 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-08</td><td class="govuk-table__cell">The system must receive and store the Companies House verification outcome supplied by the submission side with each enrolment.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-09</td><td class="govuk-table__cell">For each enrolment, the system must show regulators the result of the Companies House check supplied by the Submit side.<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Three routes: checked with Companies House via the API (verified); API down (on Companies House but not verified); details entered manually (not checked against Companies House).</p></td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-08</td><td class="govuk-table__cell">The system must receive and store the Companies House verification outcome supplied by the submission side with each enrolment.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-09</td><td class="govuk-table__cell">For each enrolment, the system must show regulators the result of the Companies House check supplied by the Submit side.<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">Three routes: checked with Companies House via the API (verified); API down (on Companies House but not verified); details entered manually (not checked against Companies House).</p></td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -194,12 +229,12 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-04 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-10</td><td class="govuk-table__cell">Regulators must be able to assign an enrolment to themselves.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-11</td><td class="govuk-table__cell">Regulators must be able to assign multiple enrolments at once.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-12</td><td class="govuk-table__cell">Regulators must be able to see whether an enrolment is unassigned or assigned, and to whom.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-13</td><td class="govuk-table__cell">Regulators must be able to unassign an enrolment.</td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-10</td><td class="govuk-table__cell">Regulators must be able to assign an enrolment to themselves.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-11</td><td class="govuk-table__cell">Regulators must be able to assign multiple enrolments at once.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-12</td><td class="govuk-table__cell">Regulators must be able to see whether an enrolment is unassigned or assigned, and to whom.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-13</td><td class="govuk-table__cell">Regulators must be able to unassign an enrolment.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -209,12 +244,12 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-05 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-14</td><td class="govuk-table__cell">The system must allow a decision (Accept/reject) on an enrolment case.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-15</td><td class="govuk-table__cell">A rejection must have a reason.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-16</td><td class="govuk-table__cell">The system must prevent a decision being made on an enrolment that has already been decided.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-17</td><td class="govuk-table__cell">For a decision, the system must record the outcome/status, the regulator ID, the date and time, and (for a rejection) the reason.</td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-14</td><td class="govuk-table__cell">The system must allow a decision (Accept/reject) on an enrolment case.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-15</td><td class="govuk-table__cell">A rejection must have a reason.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-16</td><td class="govuk-table__cell">The system must prevent a decision being made on an enrolment that has already been decided.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-17</td><td class="govuk-table__cell">For a decision, the system must record the outcome/status, the regulator ID, the date and time, and (for a rejection) the reason.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -224,12 +259,12 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-06 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-18</td><td class="govuk-table__cell">Regulators must be able to transfer an enrolment waiting for a decision to a different environmental regulator.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-19</td><td class="govuk-table__cell">A transfer must have a reason.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-20</td><td class="govuk-table__cell">Once transferred, the enrolment must be available to the receiving regulator and must no longer be in the transferring regulator's open work.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-21</td><td class="govuk-table__cell">Once an enrolment case has been accepted or rejected, it cannot be transferred.</td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-18</td><td class="govuk-table__cell">Regulators must be able to transfer an enrolment waiting for a decision to a different environmental regulator.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-19</td><td class="govuk-table__cell">A transfer must have a reason.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-20</td><td class="govuk-table__cell">Once transferred, the enrolment must be available to the receiving regulator and must no longer be in the transferring regulator's open work.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-21</td><td class="govuk-table__cell">Once an enrolment case has been accepted or rejected, it cannot be transferred.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--green">Met</strong></td></tr>
                 </tbody>
               </table>
             </div>
@@ -239,11 +274,11 @@
             <div class="moj-scrollable-pane" role="region" tabindex="0">
               <table class="govuk-table">
                 <caption class="govuk-table__caption govuk-table__caption--s">BR-07 functional requirements</caption>
-                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th></tr></thead>
+                <thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">ID</th><th scope="col" class="govuk-table__header">Requirement</th><th scope="col" class="govuk-table__header">Status</th><th scope="col" class="govuk-table__header">Prototype (v4)</th></tr></thead>
                 <tbody class="govuk-table__body">
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-22</td><td class="govuk-table__cell">The system must notify the applicant when their enrolment is accepted.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-23</td><td class="govuk-table__cell">The system must notify the applicant when their enrolment is rejected, including the reason.</td><td class="govuk-table__cell"></td></tr>
-                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-24</td><td class="govuk-table__cell">The system must record whether each notification was sent, and identify failed notifications so they can be re-sent. (Not sure how we do this with Notify)</td><td class="govuk-table__cell"></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-22</td><td class="govuk-table__cell">The system must notify the applicant when their enrolment is accepted.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-23</td><td class="govuk-table__cell">The system must notify the applicant when their enrolment is rejected, including the reason.</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
+                  <tr class="govuk-table__row"><td class="govuk-table__cell">FR-24</td><td class="govuk-table__cell">The system must record whether each notification was sent, and identify failed notifications so they can be re-sent. (Not sure how we do this with Notify)</td><td class="govuk-table__cell"></td><td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">Partly met</strong></td></tr>
                 </tbody>
               </table>
             </div>
