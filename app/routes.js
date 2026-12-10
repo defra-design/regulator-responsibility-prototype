@@ -799,7 +799,7 @@ const DOCS_SECTIONS = [
     slug: 'cdp-migration',
     title: 'Across journeys',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    key: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'case-management-alignment']
+    key: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'cdp-production-error-and-empty-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'case-management-alignment']
   },
   {
     slug: 'cdp-registration',

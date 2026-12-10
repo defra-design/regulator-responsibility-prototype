@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>CDP production error and empty states</title>
+  <meta name="description" content="Every error state, empty state and already-decided outcome in the live regulator front end (waste-packaging-regulators-fe), with a screenshot of each from its local mock data, and the states the mock data never reaches.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-12-10">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#errors">Error states</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#form-errors">Forms</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#cases-errors">Cases list</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#preview-errors">Cancellation email preview</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#service-errors">Service error pages</a></li>
+              <li class="moj-side-navigation__item"><a href="#already-decided">Already decided</a></li>
+              <li class="moj-side-navigation__item"><a href="#empty-states">Empty states</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-reached">In the code, not reached</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">CDP production error and empty states</h1>
+          <!-- mural-button -->
+          <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy to Mural</button>
+          <section id="errors">
+            <h2 class="govuk-heading-l">Error states</h2>
+            <p class="govuk-body">From the live service’s front end, <code>waste-packaging-regulators-fe</code>, at commit <code>b272cde</code> (main, 9 December 2026). It ran on a laptop with its own mock data and mock sign-in, as an Environment Agency regulator unless a row says otherwise. English only.</p>
+            <section id="form-errors">
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Forms: 6 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Certificates and statements of compliance (list)</td><td class="govuk-table__cell">Search with the box empty.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/search-empty.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/search-empty.png" width="640" alt="Certificates and statements of compliance (list) showing Enter an organisation name or ID, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificates and statements of compliance (list)</td><td class="govuk-table__cell">Search with 1 or 2 characters.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/search-too-short.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/search-too-short.png" width="640" alt="Certificates and statements of compliance (list) showing Enter at least 3 characters, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Accept certificate or statement</td><td class="govuk-table__cell">Continue without choosing Yes or No.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/accept-no-choice.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/accept-no-choice.png" width="640" alt="Accept certificate or statement showing Select yes or no, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancel certificate (choose reason)</td><td class="govuk-table__cell">Continue without choosing a reason.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cancel-certificate-no-reason.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cancel-certificate-no-reason.png" width="640" alt="Cancel certificate (choose reason) showing Select why you are cancelling this certificate, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancel statement (choose reason)</td><td class="govuk-table__cell">Continue without choosing a reason.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cancel-statement-no-reason.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cancel-statement-no-reason.png" width="640" alt="Cancel statement (choose reason) showing Select why you are cancelling this statement, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancel certificate (choose reason)</td><td class="govuk-table__cell">The check page is opened with no reason in the address. It goes back to the reason page with no error.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cancel-check-no-reason.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cancel-check-no-reason.png" width="640" alt="Cancel certificate (choose reason) showing Why are you cancelling Howco Group plc's certificate?, outlined"></a></td></tr></tbody></table></div>
+            </section>
+            <section id="cases-errors">
+              <h3 class="govuk-heading-m">Cases list</h3>
+              <p class="govuk-body">Cases is behind a feature flag and is not switched on in production yet.</p>
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Cases list: 3 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Cases list: Unassigned tab</td><td class="govuk-table__cell">Assign to me with nothing ticked. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-assign-none.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-assign-none.png" width="640" alt="Cases list: Unassigned tab showing Select a submission to assign, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cases list: Unassigned tab</td><td class="govuk-table__cell">Assign to me, but someone else took the ticked case first. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-assign-already-assigned.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-assign-already-assigned.png" width="640" alt="Cases list: Unassigned tab showing Important 1 submission is already assigned, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cases list: Unassigned tab</td><td class="govuk-table__cell">Assign to me, but the case could not be found. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-assign-could-not.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-assign-could-not.png" width="640" alt="Cases list: Unassigned tab showing Important 1 submission could not be assigned, outlined"></a></td></tr></tbody></table></div>
+            </section>
+            <section id="preview-errors">
+              <h3 class="govuk-heading-m">Cancellation email preview</h3>
+              <p class="govuk-body">“View the cancellation email” on the check page opens this in a new tab, as a page without the service’s styles.</p>
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Cancellation email preview: 2 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Cancellation email preview (new tab)</td><td class="govuk-table__cell">GOV.UK Notify is not set up for the environment.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/email-preview-notify-off.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/email-preview-notify-off.png" width="640" alt="Cancellation email preview (new tab) showing The cancellation email preview is unavailable because GOV.UK Notify is not configured for this environment., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cancellation email preview (new tab)</td><td class="govuk-table__cell">The organisation has no email address to send to.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/email-preview-no-recipients.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/email-preview-no-recipients.png" width="640" alt="Cancellation email preview (new tab) showing We could not find any recipient email addresses for this organisation., outlined"></a></td></tr></tbody></table></div>
+            </section>
+            <section id="service-errors">
+              <h3 class="govuk-heading-m">Service error pages</h3>
+              <p class="govuk-body">Every failure ends on one of 4 pages. Each row is a different way to reach one.</p>
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Service error pages: 9 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Page not found</td><td class="govuk-table__cell">An address with 2 or more parts that the service does not have.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/page-not-found.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/page-not-found.png" width="640" alt="Page not found showing Page not found, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Service unavailable</td><td class="govuk-table__cell">An address with 1 part that the service does not have, for example a mistyped page. The service reads it as an organisation ID, which the backend cannot find.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/unknown-organisation-address.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/unknown-organisation-address.png" width="640" alt="Service unavailable showing Sorry, the service is unavailable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Page not found</td><td class="govuk-table__cell">A case address with an ID that does not exist. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-not-found.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-not-found.png" width="640" alt="Page not found showing Page not found, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Problem with the service</td><td class="govuk-table__cell">The address has a tab, producer type or sort the service does not know.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/bad-address-query.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/bad-address-query.png" width="640" alt="Problem with the service showing Sorry, there is a problem with the service, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Problem with the service</td><td class="govuk-table__cell">A backend answers 400, 401, 403, 409, 500 or another error.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/backend-500.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/backend-500.png" width="640" alt="Problem with the service showing Sorry, there is a problem with the service, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Service unavailable</td><td class="govuk-table__cell">A backend answers 404, 429, 502, 503 or 504, or does not answer.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/backend-503.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/backend-503.png" width="640" alt="Service unavailable showing Sorry, the service is unavailable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Service unavailable</td><td class="govuk-table__cell">The service is shut for maintenance. If a date is set, it shows when the service will be back instead of “Try again later.”</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/maintenance.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/maintenance.png" width="640" alt="Service unavailable showing Sorry, the service is unavailable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Access denied</td><td class="govuk-table__cell">A form is sent with an out-of-date security token, for example after the session ends.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/csrf-rejected.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/csrf-rejected.png" width="640" alt="Access denied showing You do not have permission to access this page, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Sign-in failed</td><td class="govuk-table__cell">Signing in fails, for example the user cancels sign-in or the sign-in link is out of date.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/sign-in-failed.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/sign-in-failed.png" width="640" alt="Sign-in failed showing Sorry, there was a problem signing you in, outlined"></a></td></tr></tbody></table></div>
+            </section>
+          </section>
+          <section id="already-decided">
+            <h2 class="govuk-heading-l">Already decided</h2>
+            <p class="govuk-body">What a regulator sees when the submission was accepted or cancelled before they acted.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Already decided: 4 states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">Accept is opened on a submission that is already accepted or cancelled. The details page shows with no message.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/accept-already-decided.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/accept-already-decided.png" width="640" alt="Certificate or statement details showing Submission status Accepted, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">Cancel is opened on a submission that is already cancelled. The details page shows with no message.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cancel-already-cancelled.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cancel-already-cancelled.png" width="640" alt="Certificate or statement details showing Submission status Cancelled, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">Someone else accepted it while the Accept page was open. Yes and Continue shows the success banner again.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/accept-post-already-accepted.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/accept-post-already-accepted.png" width="640" alt="Certificate or statement details showing Certificate accepted Certificate has been accepted., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">Someone else cancelled it while the check page was open. Confirm shows the cancelled banner, which says an email was sent.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cancel-post-already-cancelled.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cancel-post-already-cancelled.png" width="640" alt="Certificate or statement details showing Certificate cancelled Certificate has been cancelled and an email sent to the producer., outlined"></a></td></tr></tbody></table></div>
+          </section>
+          <section id="empty-states">
+            <h2 class="govuk-heading-l">Empty states</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">List and search: 8 empty states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">List: Pending tab</td><td class="govuk-table__cell">No pending submissions. Seen as the Northern Ireland regulator.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-empty-pending.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-empty-pending.png" width="640" alt="List: Pending tab showing No submissions waiting for review. New submissions will appear here as they arrive., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Accepted tab</td><td class="govuk-table__cell">No accepted submissions. Seen as the Northern Ireland regulator.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-empty-accepted.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-empty-accepted.png" width="640" alt="List: Accepted tab showing No accepted submissions yet. Submissions you accept will be listed here., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Not submitted tab</td><td class="govuk-table__cell">Every organisation has submitted. Seen as the Northern Ireland regulator.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-empty-not-submitted.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-empty-not-submitted.png" width="640" alt="List: Not submitted tab showing There are no outstanding submissions, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Pending tab</td><td class="govuk-table__cell">A page number past the last page. The tab still shows its count.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-page-out-of-range.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-page-out-of-range.png" width="640" alt="List: Pending tab showing No submissions waiting for review. New submissions will appear here as they arrive., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: search results</td><td class="govuk-table__cell">A search finds nothing.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/search-no-results.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/search-no-results.png" width="640" alt="List: search results showing Check the spelling, or search for part of the organisation name or ID, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Not submitted tab</td><td class="govuk-table__cell">An organisation has no recycling obligations yet.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-row-obligations-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-row-obligations-no-data.png" width="640" alt="List: Not submitted tab showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Not submitted tab (compliance schemes)</td><td class="govuk-table__cell">No Regulation 43 result, because nothing was submitted.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-row-reg43-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-row-reg43-no-data.png" width="640" alt="List: Not submitted tab (compliance schemes) showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Pending tab</td><td class="govuk-table__cell">A submission has no recycling obligations. The row shows Not met, where the details page shows No data.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/list-row-not-met-without-obligations.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/list-row-not-met-without-obligations.png" width="640" alt="List: Pending tab showing Sterling Packaging Ltd 734921 Not met — 31 January 2027, outlined"></a></td></tr></tbody></table></div>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Certificate or statement details: 12 empty states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">The organisation has not submitted. There are no Accept or Cancel buttons.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-not-submitted-inset.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-not-submitted-inset.png" width="640" alt="Certificate or statement details showing This certificate is not submitted so the information will update if changed by the producer., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">The address has a submission ID that does not exist. The page shows as not submitted, with No data in every value.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-unknown-declaration.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-unknown-declaration.png" width="640" alt="Certificate or statement details showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: Recycling obligations</td><td class="govuk-table__cell">The submission has no recycling obligations.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-obligations-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-obligations-no-data.png" width="640" alt="Certificate or statement details: Recycling obligations showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: Recycling obligations</td><td class="govuk-table__cell">A material has no status.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-material-status-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-material-status-no-data.png" width="640" alt="Certificate or statement details: Recycling obligations showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Statement details: organisation</td><td class="govuk-table__cell">A compliance scheme has not submitted, so there is no Regulation 43 result.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-reg43-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-reg43-no-data.png" width="640" alt="Statement details: organisation showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: organisation</td><td class="govuk-table__cell">No contact for the person who submitted. Name on account and Phone number also show No data.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-contact-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-contact-no-data.png" width="640" alt="Certificate or statement details: organisation showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: organisation</td><td class="govuk-table__cell">The organisation is not found in the account service. Email address and Phone number also show No data.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-org-id-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-org-id-no-data.png" width="640" alt="Certificate or statement details: organisation showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: organisation</td><td class="govuk-table__cell">The organisation has no company number.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-company-number-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-company-number-no-data.png" width="640" alt="Certificate or statement details: organisation showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details</td><td class="govuk-table__cell">The regulator who accepted it has no name on record. The same for Cancelled by.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-accepted-by-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-accepted-by-no-data.png" width="640" alt="Certificate or statement details showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: Current year</td><td class="govuk-table__cell">The regulator who made an earlier decision has no name on record.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-history-by-no-data.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-history-by-no-data.png" width="640" alt="Certificate or statement details: Current year showing No data, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: Current year</td><td class="govuk-table__cell">An acceptance has no reason.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-history-reason-na.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-history-reason-na.png" width="640" alt="Certificate or statement details: Current year showing Not applicable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Certificate or statement details: Current year</td><td class="govuk-table__cell">No earlier decisions this year.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/detail-no-previous-submissions.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/detail-no-previous-submissions.png" width="640" alt="Certificate or statement details: Current year showing No previous submissions, outlined"></a></td></tr></tbody></table></div>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Cases: 6 empty states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Cases list: Assigned to me tab</td><td class="govuk-table__cell">No cases assigned to them. Seen as the Northern Ireland regulator. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-empty-assigned-to-me.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-empty-assigned-to-me.png" width="640" alt="Cases list: Assigned to me tab showing There are no cases assigned to you., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cases list: Assigned to team tab</td><td class="govuk-table__cell">Always empty for now: the tab never shows a table. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-empty-assigned-to-team.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-empty-assigned-to-team.png" width="640" alt="Cases list: Assigned to team tab showing There are no cases assigned to your team., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Cases list: Completed tab</td><td class="govuk-table__cell">Always empty for now: the tab never shows a table. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-empty-completed.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-empty-completed.png" width="640" alt="Cases list: Completed tab showing There are no completed cases., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Case details</td><td class="govuk-table__cell">The submission behind the case cannot be loaded. The page has no heading or back link. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-unavailable.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-unavailable.png" width="640" alt="Case details showing Submission details are unavailable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Case details</td><td class="govuk-table__cell">Nobody is assigned to the case. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-unassigned.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-unassigned.png" width="640" alt="Case details showing Unassigned, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Case details</td><td class="govuk-table__cell">No earlier decisions this year. Feature flag: case management must be on.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-no-previous.png"><img src="/public/images/docs/cdp-production-error-and-empty-states/cases-detail-no-previous.png" width="640" alt="Case details showing No previous submissions, outlined"></a></td></tr></tbody></table></div>
+          </section>
+          <section id="not-reached">
+            <h2 class="govuk-heading-l">In the code, not reached</h2>
+            <p class="govuk-body">These are in the code, but the mock data or mock sign-in never shows them, so there is no screenshot.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Not reached: 11</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">What it says</th><th scope="col" class="govuk-table__header">Where</th><th scope="col" class="govuk-table__header">Why it was not reached</th><th scope="col" class="govuk-table__header">Words from</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Showing the first {{count}} results. Refine your search to narrow them down.</td><td class="govuk-table__cell">List: search results</td><td class="govuk-table__cell">A search must match more than 100 organisations. The mock data has fewer.</td><td class="govuk-table__cell"><code>partials/search-results.njk</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">0 results (the no results message)</td><td class="govuk-table__cell">List: search results</td><td class="govuk-table__cell">The search backend refuses the request (403) and the list shows no results instead of an error. The mock cannot fail one call after sign-in.</td><td class="govuk-table__cell"><code>list/controller.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">There are no unassigned cases.<br>No unassigned submissions</td><td class="govuk-table__cell">Cases list: Unassigned tab</td><td class="govuk-table__cell">Every regulator in the mock data has unassigned cases of both types.</td><td class="govuk-table__cell"><code>en.json (cases.list.emptyTab)</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">You do not have permission to access this page</td><td class="govuk-table__cell">Cases list and case details</td><td class="govuk-table__cell">The regulator has no nation for case management. Every mock regulator has one.</td><td class="govuk-table__cell"><code>cases/list/controller.js, cases/detail/controller.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">You do not have permission to access this page (with Sign out in the header)</td><td class="govuk-table__cell">Sign in</td><td class="govuk-table__cell">The account has no regulator role. Every mock account has one.</td><td class="govuk-table__cell"><code>auth/controller.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Sorry, the service is unavailable</td><td class="govuk-table__cell">Sign in</td><td class="govuk-table__cell">The account service cannot find the user. The mock always finds them.</td><td class="govuk-table__cell"><code>handle-api-error.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">We could not find an email template for the selected cancellation reason.<br>We could not find the compliance declaration for this preview.<br>The selected cancellation reason is not valid.</td><td class="govuk-table__cell">Cancellation email preview</td><td class="govuk-table__cell">The cancel pages send the user back before the preview can show these.</td><td class="govuk-table__cell"><code>cancel/controller.js, en.json (cancel.emailPreviewUnavailable)</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Sorry, there is a problem with the service</td><td class="govuk-table__cell">Cancellation email preview</td><td class="govuk-table__cell">GOV.UK Notify is set up but does not answer. Notify is not set up locally.</td><td class="govuk-table__cell"><code>govuk-notify.service.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Sorry, the service is unavailable<br>Sorry, there is a problem with the service</td><td class="govuk-table__cell">Download report (Excel)</td><td class="govuk-table__cell">A backend fails, or the data changes twice while the report is made. The error page replaces the list. The mock data never changes.</td><td class="govuk-table__cell"><code>download/controller.js, report.service.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Unknown organisation</td><td class="govuk-table__cell">List and details</td><td class="govuk-table__cell">An organisation has no name in any backend. Every mock organisation has one.</td><td class="govuk-table__cell"><code>common/locale-strings.js</code></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Not implemented yet.</td><td class="govuk-table__cell">Cases list</td><td class="govuk-table__cell">A browser alert on Assign, Unassign, Download report and search. It is reached, but a screenshot cannot show a browser alert. Feature flag: case management must be on.</td><td class="govuk-table__cell"><code>unimplemented-link-message.js</code></td></tr></tbody></table></div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+<!-- mural:start -->
+  <script>
+/*
+ * doc-export-client.js — the browser side of "Download as PNG" and
+ * "Copy to Mural", shared by the diagram skills.
+ * Each builder inlines this file into the page it writes (the docs are
+ * self-contained), so a fix here reaches a doc the next time it is built.
+ *
+ * Exposes window.DocExport:
+ *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
+ *   mural.text / shape / photo / arrow — one Mural widget each
+ *   mural.inArea(widgets, now)   — wrap them all in one Mural area
+ *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
+ *   mural.decodeImage / cropAndScale / toDataUri
+ *   mural.wireButton(btn, buildHtml, plainText)
+ */
+(function () {
+  // ---- Download as PNG ----
+  // Serialise with explicit scaled pixel dimensions so every browser
+  // rasterises the SVG (and the screenshots inside it) at full resolution.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
+  var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+  var MAX_AREA = 100e6 // and very large areas, depending on the browser
+
+  function downloadSvgAsPng (svgEl, opts) {
+    var w = svgEl.viewBox.baseVal.width
+    var h = svgEl.viewBox.baseVal.height
+    var scale = Math.min(opts.maxScale || 2, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+    var cw = Math.round(w * scale)
+    var ch = Math.round(h * scale)
+    var clone = svgEl.cloneNode(true)
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    clone.setAttribute('width', cw)
+    clone.setAttribute('height', ch)
+    if (opts.css) {
+      var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+      style.textContent = opts.css
+      clone.insertBefore(style, clone.firstChild)
+    }
+    var img = new Image()
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
+      var canvas = document.createElement('canvas')
+      canvas.width = cw
+      canvas.height = ch
+      var ctx = canvas.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, cw, ch)
+      ctx.drawImage(img, 0, 0, cw, ch)
+      canvas.toBlob(function (blob) {
+        var a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = opts.filename
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+      }, 'image/png')
+    })
+  }
+
+  // ---- Copy to Mural ----
+  // Writes Mural's own clipboard format (reverse-engineered 9 Jul 2026 by
+  // copying a mixed selection out of Mural and inspecting the clipboard):
+  // text/html containing <murally hiddenContent="mly://<base64 widget JSON>">.
+  // Verified by pasting a synthesized payload into a live board: text
+  // widgets arrive editable, arrows arrive bound to their widgets via
+  // startRefId/endRefId, and PhotoWidgets render from data-URI photoURLs.
+  // The arrowHEAD renders at the START end, so startRefId = the target.
+  // Mural does not crop a PhotoWidget: send the image already cut to the
+  // frame's shape, or it is squashed to fit.
+  //
+  // Provenance a real Mural copy carries. Empty strings paste fine; a
+  // project sets its own with the `mural` setting, and a page can swap them
+  // with setIds(). (They are not secrets: muralId and canvasLink appear in
+  // every board URL.)
+  var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
+  var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
+  var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+
+  function setIds (ids) {
+    if ('owner' in ids) MURAL_OWNER = ids.owner
+    if ('muralId' in ids) MURAL_SOURCE_ID = ids.muralId
+    if ('canvasLink' in ids) MURAL_SOURCE_LINK = ids.canvasLink
+  }
+
+  function baseProps (now) {
+    return {
+      appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null
+    }
+  }
+
+  function esc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+
+  function widget (type, o, props) {
+    return {
+      height: o.h, id: o.id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+      stackingOrder: o.order, type: type, width: o.w, x: o.x, y: o.y, properties: props
+    }
+  }
+
+  // A text box. lines: [{ text, bold }], one <div> each. textType must be
+  // 'stickyNote' — only a live paste proves another value works.
+  function text (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
+    props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = '<html v="1">' + o.lines.map(function (l) {
+      return '<div>' + (l.bold ? '<b><span>' + esc(l.text) + '</span></b>' : '<span>' + esc(l.text) + '</span>') + '</div>'
+    }).join('') + '</html>'
+    props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
+    props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
+    return widget('murally.widget.TextWidget', o, props)
+  }
+
+  // An empty rectangle outline, as copied from a board (30 Sep 2026). Unlike
+  // an empty text box, Mural keeps the height it is given.
+  function shape (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = 'center'; props.fontSize = 24; props.color = ''
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = ''; props.htmlText = '<html v="1"><div><br></div></html>'
+    props.background = o.bg || 'rgba(255,255,255,0)'
+    props.shapeType = 'rectangle'; props.strokeSize = o.thick; props.strokeColor = o.border
+    props.strokeStyle = 'solid'; props.verticalAlign = 'middle'
+    return widget('murally.widget.ShapeWidget', o, props)
+  }
+
+  // A screenshot. image: { uri, w, h } — already cut to the frame's shape.
+  function photo (o) {
+    var props = baseProps(o.now)
+    props.aspectRatio = o.w / o.h
+    props.border = true; props.contentPrivate = false; props.footer = ''
+    props.link = null; props.mask = null
+    props.naturalHeight = o.image.h; props.naturalWidth = o.image.w
+    props.photoURL = o.image.uri
+    props.privateImage = false; props.scanning = false; props.showCaption = true
+    props.tags = []; props.thumbURL = ''
+    return widget('murally.widget.PhotoWidget', o, props)
+  }
+
+  // An arrow bound to two widgets. points: board px, TARGET end first, as
+  // Mural draws it. The caller lays out the orthogonal elbows. Solid
+  // arrowhead on the target, solid circle on the source; tip counts the tips.
+  // An unfixed bound arrow is re-routed by Mural around the widgets it joins;
+  // fixed keeps the elbows given, so it draws over them and stays bound
+  // (live paste test, 30 Sep 2026).
+  function arrow (o) {
+    var xs = o.points.map(function (p) { return p.x })
+    var ys = o.points.map(function (p) { return p.y })
+    var bx = Math.min.apply(null, xs); var by = Math.min.apply(null, ys)
+    var props = baseProps(o.now)
+    props.title = o.label || ''
+    props.arrowType = 2
+    props.startRefId = o.toId
+    props.endRefId = o.fromId
+    props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+    props.tip = 2
+    props.points = o.points.map(function (p) { return { x: p.x - bx, y: p.y - by } })
+    props.stackable = true
+    props.strategy = { fixed: !!o.fixed, type: 'orthogonal' }
+    props.strokeColor = o.color
+    props.strokeStyle = o.dashed ? 'dashed' : 'solid'
+    props.strokeWidth = 3
+    return widget('murally.widget.arrow', {
+      id: o.id, order: o.order, x: bx, y: by,
+      w: Math.max(1, Math.max.apply(null, xs) - bx), h: Math.max(1, Math.max.apply(null, ys) - by)
+    }, props)
+  }
+
+  // Put every widget inside one Mural area (a ClusterWidget), styled as a
+  // user set one up by hand: light grey, black border. Copied from a real
+  // area (28 Sep 2026): children carry parentId = the area's id. That copy
+  // had the area at 0,0, so it can't show whether children are placed on
+  // the board or relative to the area — the area goes at 0,0 here too, which
+  // makes both readings the same.
+  var AREA_PAD = 120
+
+  function inArea (widgets, now) {
+    var minX = Infinity; var minY = Infinity; var maxX = -Infinity; var maxY = -Infinity
+    widgets.forEach(function (w) {
+      minX = Math.min(minX, w.x); minY = Math.min(minY, w.y)
+      maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height)
+    })
+    var id = 'area-' + now
+    var dx = AREA_PAD - minX; var dy = AREA_PAD - minY
+    widgets.forEach(function (w) {
+      w.x += dx; w.y += dy
+      w.properties.parentId = id
+    })
+    var props = baseProps(now)
+    props.strokeColor = '#000000'; props.strokeWidth = 3; props.strokeStyle = 'solid'
+    props.background = '#f7f7f7'
+    props.showTitle = false; props.titleFontSize = 36; props.layout = 'free'; props.group = false
+    return [widget('murally.widget.ClusterWidget', {
+      id: id, order: 0, x: 0, y: 0, w: maxX - minX + AREA_PAD * 2, h: maxY - minY + AREA_PAD * 2
+    }, props)].concat(widgets)
+  }
+
+  function clipboardHtml (widgets) {
+    var payload = {
+      canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
+      muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
+    }
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+    return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
+  }
+
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
+  // Decoding several 2560px-wide retina screenshots at once can fail with
+  // EncodingError under memory pressure — decode with a retry, and callers
+  // process images one at a time rather than in parallel.
+  function decodeImage (href, attempt) {
+    var img = new Image()
+    img.src = href
+    return img.decode().then(function () { return img }).catch(function (err) {
+      if (attempt >= 2) throw err
+      return new Promise(function (resolve) { setTimeout(resolve, 400) })
+        .then(function () { return decodeImage(href, (attempt || 0) + 1) })
+    })
+  }
+
+  // Cut a screenshot to the frame's shape (from the top, as the SVG clip
+  // does) and downscale it to maxW for payload size.
+  function cropAndScale (href, frameW, frameH, maxW) {
+    return decodeImage(href, 0).then(function (img) {
+      var srcW = img.naturalWidth
+      var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
+      if (srcW <= maxW && srcH >= img.naturalHeight) {
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
+      }
+      var w = Math.min(srcW, maxW)
+      var h = Math.round(srcH * (w / srcW))
+      var c = document.createElement('canvas')
+      c.width = w; c.height = h
+      var ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(img, 0, 0, srcW, srcH, 0, 0, w, h)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0 // release canvas memory before the next image
+      return { uri: uri, w: w, h: h }
+    })
+  }
+
+  // buildHtml() returns a promise of the clipboard HTML (cache it there).
+  function wireButton (btn, buildHtml, plainText) {
+    var original = btn.textContent
+    btn.addEventListener('click', function () {
+      btn.textContent = 'Preparing…'
+      buildHtml().then(function (html) {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plainText], { type: 'text/plain' })
+        })])
+      }).then(function () {
+        btn.textContent = 'Copied — paste into Mural'
+        setTimeout(function () { btn.textContent = original }, 4000)
+      }).catch(function (err) {
+        btn.textContent = 'Copy failed — click again'
+        console.error('Copy to Mural failed:', err)
+        setTimeout(function () { btn.textContent = original }, 4000)
+      })
+    })
+  }
+
+  window.DocExport = {
+    downloadSvgAsPng: downloadSvgAsPng,
+    mural: {
+      setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
+    }
+  }
+})()
+
+  </script>
+  <script>
+  (function reader () {
+  var M = window.DocExport.mural
+  var CARD_W = 640
+  var GAP = 80
+  var PER_ROW = 4
+  var NO_SHOT_H = 200
+  // Screenshots are 1280px wide; very tall ones are sent a little smaller, never cropped.
+  var MAX_SHOT_PIXELS = 1280 * 12000
+
+  function build () {
+    var now = Date.now()
+    var widgets = []
+    var n = 0
+    function nid () { n++; return 'audit-' + now + '-' + n }
+    var rowW = PER_ROW * CARD_W + (PER_ROW - 1) * GAP
+    var y = 0
+    var h1 = document.querySelector('main h1')
+    widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: rowW, h: 90, size: 64, lines: [{ text: h1.textContent.trim(), bold: true }] }))
+    y += 160
+    var queue = Promise.resolve()
+    document.querySelectorAll('main table').forEach(function (table) {
+      var caption = table.querySelector('caption')
+      var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'))
+      queue = queue.then(function () {
+        widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: rowW, h: 60, size: 40, lines: [{ text: caption ? caption.textContent.trim() : '', bold: true }] }))
+        y += 100
+      })
+      for (var i = 0; i < rows.length; i += PER_ROW) {
+        (function (chunk) {
+          queue = queue.then(function () {
+            var tallest = 0
+            return chunk.reduce(function (p, tr, col) {
+              return p.then(function () {
+                var x = col * (CARD_W + GAP)
+                var cells = Array.prototype.slice.call(tr.children)
+                // A screenshot cell's own words (a feature flag note) come too; an image has no text.
+                var words = cells.map(function (td) { return td.textContent.replace(/\s+/g, ' ').trim() }).filter(Boolean)
+                var lines = words.map(function (t, k) { return { text: t, bold: k === 0 } })
+                var textH = 40 + 30 * lines.length
+                widgets.push(M.text({ id: nid(), order: n, now: now, x: x, y: y, w: CARD_W, h: textH, size: 20, lines: lines }))
+                var img = tr.querySelector('img')
+                if (!img) { tallest = Math.max(tallest, textH); return }
+                return M.decodeImage(img.getAttribute('src'), 0).then(function (im) {
+                  var frameH = Math.round(CARD_W * im.naturalHeight / im.naturalWidth)
+                  var scale = Math.min(1, Math.sqrt(MAX_SHOT_PIXELS / (im.naturalWidth * im.naturalHeight)))
+                  var w = Math.round(im.naturalWidth * scale); var h = Math.round(im.naturalHeight * scale)
+                  var c = document.createElement('canvas')
+                  c.width = w; c.height = h
+                  var ctx = c.getContext('2d')
+                  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
+                  ctx.drawImage(im, 0, 0, w, h)
+                  // JPEG: PNG data for a whole page of screenshots is too big to paste.
+                  var image = { uri: c.toDataURL('image/jpeg', 0.85), w: w, h: h }
+                  c.width = 0; c.height = 0
+                  widgets.push(M.photo({ id: nid(), order: n, now: now, x: x, y: y + textH + 10, w: CARD_W, h: frameH, image: image }))
+                  tallest = Math.max(tallest, textH + 10 + frameH)
+                })
+              })
+            }, Promise.resolve()).then(function () { y += (tallest || NO_SHOT_H) + GAP })
+          })
+        })(rows.slice(i, i + PER_ROW))
+      }
+      queue = queue.then(function () { y += 80 })
+    })
+    return queue.then(function () { return M.clipboardHtml(M.inArea(widgets, now)) })
+  }
+
+  var btn = document.querySelector('[data-mural-all]')
+  var cached = null
+  M.wireButton(btn, function () { return cached || (cached = build()) }, document.querySelector('main h1').textContent.trim())
+})()
+  </script>
+  <!-- mural:end -->
+</body>
+</html>
