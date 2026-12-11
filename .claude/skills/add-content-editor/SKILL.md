@@ -1,0 +1,145 @@
+---
+name: add-content-editor
+description: >
+  For GOV.UK Prototype Kit prototypes only. Add the content markdown editor to
+  a prototype whose words already live in markdown files: a content designer
+  selects words on the page, changes them in a side panel, and the change is
+  saved to the markdown file they came from. Checks first that the prototype
+  is a content markdown prototype, then links each rendered page to the
+  markdown files behind it. Use when the user says "/add-content-editor",
+  "add the content editor", "add the content markdown GUI", "edit content on
+  the page", "edit the markdown from the browser", or "link the pages to
+  their markdown files". Not for moving words out of templates into markdown.
+---
+
+# Add the content markdown editor
+
+On the user's own computer, every page gets two links at the bottom:
+
+- **Edit content markdown** outlines every piece of wording that comes from a
+  markdown file. Select one to change it in a panel. Saving changes only those
+  words in the file.
+- **Content markdown** lists every markdown file the page used, its words, and
+  the other pages that use the same file.
+
+A hosted prototype gets neither.
+
+`<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/add-content-editor` in this repo. v4 here already has its own version (`app/lib/words-edit.js`, `app/lib/content-view.js`, `app/lib/page-content.js`), which this one was made from: never install this one over it. The two are separate code, so a fix to one may be needed in the other<!-- /repo-only -->.
+
+## 1. Check it is a content markdown prototype
+
+Run these from the project root. Change nothing until all of them pass.
+
+1. `package.json` lists `govuk-prototype-kit` version 14 or later in
+   `dependencies`. The skill is tested on version 14. On 13, say so and ask
+   before going on.
+2. **The pages' words come from `.md` files.** Find the files, then find the
+   code that reads them: search `app/` for `.md`, `yaml`, `gray-matter`,
+   `marked` and `readFile`. Open one page's template and its markdown file, and
+   confirm that the words on the page come from the file.
+3. Each file is YAML front matter between `---` lines, text below it, or both.
+4. The prototype reads a changed file again without a restart. If it keeps
+   files in memory and never checks them, a saved change will not show.
+
+**If the words are in the templates, stop.** Tell the user the editor has
+nothing to edit, because it needs a prototype whose words are in markdown
+files. Do not move any words yourself. If only some pages use markdown, name
+them, and say the editor will work on those only.
+
+## 2. Add the editor
+
+1. Check that none of these exist: `app/lib/content-editor.js`,
+   `app/assets/content-editor/`, `app/views/includes/content-editor/`. If one
+   does, stop and ask: the editor may already be there.
+2. Copy the files: `cp -R <skill>/files/app .`
+3. The editor needs the `yaml` package. If `package.json` does not list it
+   in `dependencies`, ask before running `npm install yaml@2`.
+4. In `app/routes.js`, straight after `setupRouter()`, before every other route:
+
+   ```js
+   require('./lib/content-editor').routes(router)
+   ```
+
+## 3. Link each page to its markdown files
+
+This is the step that differs in every prototype. The editor gives you one
+function. Call it wherever the prototype hands words to a page:
+
+```js
+const { link } = require('./content-editor')
+
+link(file, words)                                  // every string in the front matter
+link(file, option.label, ['options', 0, 'label'])  // one value, and the keys that lead to it
+link(file, html, [])                               // the text below the front matter
+```
+
+`file` is the markdown file's path, from the project root or in full. `link`
+returns the same words, with invisible marks when editing is on.
+
+Choose the place by how the prototype reads its files:
+
+- **Templates ask for a words file**, such as `{{ words("apply/start").title }}`.
+  Link the whole front matter in that function, on the way out:
+  `return link(file, load(name))`.
+- **An engine builds the page from the markdown file.** Link each piece where
+  the engine builds what it gives the template, after it has filled in data and
+  turned markdown into HTML:
+
+  ```js
+  const md = (words, ...keys) => link(page.file, words, keys)
+
+  heading: md(heading),          // written as "# Heading" below the front matter
+  hint: md(hint, 'hint'),
+  html: md(html),
+  items: options.map((o, i) => ({ text: md(o.label, 'options', i, 'label'), value: o.value }))
+  ```
+
+Rules:
+
+- **Link only words the page shows.** Never link a setting, such as `type`, an
+  option's `value` or a page name. Never link words that code compares, saves in
+  session data or writes to a file. The marks would change them.
+- **Link on every request, after any cache.** Never store what `link` returns. A
+  page whose words were linked once, when the prototype started, has no link.
+- **Link a string, not a Nunjucks safe string.** Mark it safe afterwards.
+- **Keep the keys as they are in the file.** If the engine drops or sorts list
+  items before it shows them, use the item's place in the file.
+
+## 4. Prove every page is linked
+
+1. Start the prototype and open every page that uses markdown, including shared
+   layouts, headers and footers. For each one, open
+   `/content-markdown/<page path>` and compare its list with the files that the
+   page should use.
+2. Turn on **Edit content markdown**. Every piece of wording from a markdown
+   file should have a dashed outline. For any that does not, add the missing
+   `link`.
+3. Read the prototype's log. `Content editor: <file> has no words at "<keys>"`
+   means one of two things. Either the keys are wrong, so fix them. Or the words
+   are a default in the code, not in the file, so leave them and tell the user.
+4. Change one value, one list item and one piece of text below the front matter.
+   Check `git diff` shows only those lines, then put the words back exactly.
+5. Turn editing off. Check that the pages look the same as before, and that the
+   prototype's own tests pass.
+
+Then give the user a table of every page, its markdown files, and anything on it
+that cannot be edited and why.
+
+## What it does not do
+
+Tell the user about any of these that affect their prototype:
+
+- Pages shown by a POST, such as an error message shown without a redirect, have
+  no editor. Change those words in the file.
+- "Other pages that will change" finds pages whose templates ask for the file by
+  name. For an engine, it lists the pages opened since the prototype started. If
+  files are shared between an engine's pages, open those pages first.
+- All the text below the front matter is one piece, edited as markdown.
+- It does not commit or push. Saved words are ordinary changes in git.
+- Someone on the same network who writes the save request by hand could change
+  words in a linked file. A website cannot. Do not use it on a network you do
+  not trust.
+
+## Test
+
+`test/smoke.js` runs the whole thing in a brand-new kit: see the top of the file.

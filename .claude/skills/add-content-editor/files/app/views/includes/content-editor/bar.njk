@@ -1,0 +1,36 @@
+{# The content editor's links, added to the end of every page on your own
+   computer, and its panel when editing is on (app/lib/content-editor.js). #}
+<link rel="stylesheet" href="/public/content-editor/content-editor.css">
+<div class="govuk-width-container govuk-!-margin-top-4 govuk-!-margin-bottom-4 app-content-editor-bar">
+  <a class="govuk-link govuk-!-margin-right-4" href="{{ contentEditor.viewUrl }}">Content markdown</a>
+  <form method="post" action="/content-editor/switch">
+    <input type="hidden" name="content-editor-return-to" value="{{ contentEditor.returnTo }}">
+    {# The label says what the button does next, so it has no aria-pressed #}
+    <button type="submit" class="govuk-link app-content-editor-switch">{{ "Close editor" if contentEditor.editing else "Edit content markdown" }}</button>
+  </form>
+</div>
+{% if contentEditor.editing %}
+<div class="app-content-editor-panel" id="app-content-editor-panel" role="dialog" aria-labelledby="app-content-editor-heading" hidden>
+  <h2 class="govuk-heading-m" id="app-content-editor-heading" tabindex="-1">Edit content</h2>
+  <div class="govuk-inset-text">Changing this content updates the markdown file in your local repo.</div>
+  <h3 class="govuk-heading-s">Markdown file</h3>
+  <p class="govuk-body"><code data-words-file></code></p>
+  <div data-words-others>
+    <h3 class="govuk-heading-s">Other pages that will change</h3>
+    <ul class="govuk-list govuk-list--bullet" data-words-pages></ul>
+  </div>
+  <form data-words-form novalidate>
+    <div class="govuk-form-group" data-words-group>
+      <label class="govuk-label govuk-label--s" for="app-content-editor-words" data-words-key></label>
+      <p class="govuk-error-message" id="app-content-editor-error" hidden><span class="govuk-visually-hidden">Error:</span> These words were not saved. The file could not be written, or the key no longer exists. Try again, or edit the file instead.</p>
+      <textarea class="govuk-textarea" id="app-content-editor-words" rows="8"></textarea>
+    </div>
+    <div class="govuk-button-group">
+      <button type="submit" class="govuk-button">Save and reload page</button>
+      <button type="button" class="govuk-button govuk-button--secondary" data-words-cancel>Cancel</button>
+    </div>
+  </form>
+</div>
+<script type="application/json" id="app-content-editor-data">{{ contentEditor.data | safe }}</script>
+<script src="/public/content-editor/content-editor.js"></script>
+{% endif %}

@@ -1,0 +1,25 @@
+/* The content markdown editor. Plain CSS, so it works with any version of
+   GOV.UK Frontend. Colours are GOV.UK's focus, text and border colours. */
+.app-content-editor-bar { display: flex; flex-wrap: wrap; }
+.app-content-editor-switch { padding: 0; border: 0; background: none; font-size: 19px; line-height: 1.32; cursor: pointer; }
+.app-content-editor-bar .govuk-link { font-size: 19px; line-height: 1.32; }
+
+.app-content-editor-words { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.app-content-editor-mark { outline: 2px dashed #ffdd00; outline-offset: 1px; cursor: text; }
+.app-content-editor-mark:hover,
+.app-content-editor-mark:focus { outline: 3px solid #0b0c0c; background-color: #ffdd00; color: #0b0c0c; }
+/* A whole block of text: an outline only, so the text inside stays readable */
+div.app-content-editor-mark:hover,
+div.app-content-editor-mark:focus { background-color: transparent; color: inherit; }
+
+.app-content-editor-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1000;
+  box-sizing: border-box; width: 100%; max-width: 420px; padding: 20px;
+  overflow-y: auto; border-left: 5px solid #0b0c0c; background-color: #ffffff;
+}
+/* GOV.UK styles set display, which would beat the hidden attribute */
+.app-content-editor-panel[hidden],
+.app-content-editor-panel [hidden] { display: none; }
+.app-content-editor-panel code,
+.app-content-editor-panel li { overflow-wrap: anywhere; }

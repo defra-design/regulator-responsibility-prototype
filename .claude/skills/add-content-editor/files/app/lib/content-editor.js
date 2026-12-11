@@ -1,0 +1,289 @@
+/**
+ * The content markdown editor: see, and change, the markdown behind each page
+ * from the page itself. On your own computer only, never on a hosted prototype.
+ *
+ * link(file, words, keys) ties words to the markdown file they come from. The
+ * prototype calls it wherever it hands words to a page:
+ *
+ *   link(file, words)                              every string in the front matter
+ *   link(file, option.label, ['options', 0, 'label'])   one value
+ *   link(file, html, [])                           the text below the front matter
+ *
+ * It notes the file for the page being rendered. In edit mode it also wraps the
+ * words in invisible characters, which survive escaping, markdown and macros,
+ * so the browser script can outline the words and knows what to save.
+ *
+ * Saving replaces only that value. Every comment and every other line stays as
+ * it is, and nothing is written unless the file then reads back the same apart
+ * from that value.
+ */
+const fs = require('fs')
+const path = require('path')
+const { isDeepStrictEqual } = require('util')
+const { AsyncLocalStorage } = require('async_hooks')
+const YAML = require('yaml')
+
+const PROJECT = path.join(__dirname, '..', '..')
+const VIEWS = path.join(PROJECT, 'app', 'views')
+const PREFIX = '/content-markdown'
+const SESSION_KEY = 'content-editor'
+const TEMPLATES = 'includes/content-editor/'
+const allowed = () => !process.env.DYNO && process.env.NODE_ENV !== 'production'
+const relative = file => path.relative(PROJECT, file).split(path.sep).join('/')
+
+// ---- Linking words to their file --------------------------------------
+
+// START, the id in binary (ZERO and ONE), SEP, the words, END
+const START = '⁣'
+const SEP = '⁢'
+const END = '⁤'
+const ZERO = '​'
+const ONE = '‌'
+
+const request = new AsyncLocalStorage()
+const ids = new Map()
+const places = []
+// Files linked since the prototype started (only these can be saved), each
+// with the pages seen using it
+const linked = new Map()
+
+function idFor (file, keys) {
+  const k = JSON.stringify([file, keys])
+  if (!ids.has(k)) ids.set(k, places.push({ file, keys }) - 1)
+  return ids.get(k)
+}
+
+function link (file, words, keys = []) {
+  const store = request.getStore()
+  if (!store) return words
+  const full = path.resolve(PROJECT, file)
+  if (!linked.has(full)) linked.set(full, new Set())
+  linked.get(full).add(store.page)
+  return walk(full, words, keys, store)
+}
+
+function walk (file, words, keys, store) {
+  if (typeof words === 'string') {
+    // A blank value stays as it is: a marked "" would be truthy
+    if (!words.trim()) return words
+    const id = idFor(file, keys)
+    store.used.add(id)
+    if (!store.editing) return words
+    return START + id.toString(2).replace(/0/g, ZERO).replace(/1/g, ONE) + SEP + words + END
+  }
+  if (Array.isArray(words)) return words.map((w, i) => walk(file, w, keys.concat(i), store))
+  if (words && Object.getPrototypeOf(words) === Object.prototype) {
+    return Object.fromEntries(Object.entries(words).map(([k, w]) => [k, walk(file, w, keys.concat(k), store)]))
+  }
+  return words
+}
+
+// ---- Reading and saving one value -------------------------------------
+
+function parts (text) {
+  const m = /^(---[ \t]*\r?\n)([\s\S]*?\r?\n)??---[ \t]*(?:\r?\n|$)/.exec(text)
+  return m ? { start: m[1].length, yaml: m[2] || '', body: m[0].length } : { start: 0, yaml: '', body: 0 }
+}
+
+// Where the value is in the file's text, and the words it holds. Null when
+// there is no text there: a missing key, a group, a number.
+function find (text, keys) {
+  const p = parts(text)
+  if (!keys.length) {
+    const from = p.body + /^(?:[ \t]*\r?\n)*/.exec(text.slice(p.body))[0].length
+    const words = text.slice(from).trimEnd()
+    return { from, to: from + words.length, words }
+  }
+  const node = YAML.parseDocument(p.yaml).getIn(keys, true)
+  if (!YAML.isScalar(node) || typeof node.value !== 'string') return null
+  return { from: p.start + node.range[0], to: p.start + node.range[1], words: node.value }
+}
+
+function read (text) {
+  const p = parts(text)
+  return { words: YAML.parse(p.yaml), body: find(text, []).words }
+}
+
+// Safe without quotes in any YAML reader; anything else is double quoted
+// (JSON's escapes are YAML's)
+const plain = value => /^[A-Za-z][^\r\n\t]*$/.test(value) && value === value.trimEnd() &&
+  !/:( |$)| #/.test(value) && !/^(true|false|null|yes|no|on|off|y|n)$/i.test(value)
+
+// The file's text with one value changed, or throws
+function setValue (text, keys, value) {
+  const at = find(text, keys)
+  if (!at) throw new Error('No words at ' + keys.join('.'))
+  const expected = read(text)
+  if (keys.length) keys.slice(0, -1).reduce((o, k) => o[k], expected.words)[keys[keys.length - 1]] = value
+  else expected.body = value = (text.includes('\r\n') ? value.replace(/\n/g, '\r\n') : value).trimEnd()
+  const tries = keys.length ? [...(plain(value) ? [value] : []), JSON.stringify(value)] : [value]
+  // A block value (|, >) ends after its last new line
+  const end = keys.length && text.slice(at.from, at.to).endsWith('\n') ? '\n' : ''
+  for (const t of tries) {
+    const next = text.slice(0, at.from) + t + end + text.slice(at.to)
+    try {
+      if (isDeepStrictEqual(read(next), expected)) return next
+    } catch (e) {}
+  }
+  throw new Error('The file would not read back the same')
+}
+
+// was: the words the page was showing. Refused if the file has changed since,
+// so a change made in a code editor is never lost.
+function save (name, keys, was, value) {
+  const file = path.resolve(PROJECT, name)
+  if (!linked.has(file)) throw new Error('Not a file this prototype has linked: ' + name)
+  if (!Array.isArray(keys)) throw new Error('No keys')
+  const text = fs.readFileSync(file, 'utf8')
+  const at = find(text, keys)
+  if (!at || at.words !== was) throw new Error('The file has changed since the page was shown')
+  const next = setValue(text, keys, value)
+  const tmp = file + '.saving'
+  fs.writeFileSync(tmp, next)
+  fs.renameSync(tmp, file)
+}
+
+// Only from a page served on localhost, not another website. The port can
+// differ: the kit serves pages through a proxy that changes the Host.
+// shortcut: the kit's proxy listens on the whole network, so someone on the
+// same network who writes the request by hand can save; a browser cannot.
+// Bind the proxy to localhost if the network is not trusted.
+const LOCALHOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/
+function isLocal (req) {
+  const origin = String(req.headers.origin || '')
+  return ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) &&
+    LOCALHOST.test(req.headers.host || '') && origin.startsWith('http://') && LOCALHOST.test(origin.slice(7))
+}
+
+// ---- The other pages that use a file ----------------------------------
+
+const walkDir = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? walkDir(path.join(dir, e.name)) : [path.join(dir, e.name)])
+
+// Every page template, with the source of everything it extends and includes.
+// shortcut: a template name built from variables is not followed, so pages
+// found only that way are listed once someone has opened them.
+function pageSources () {
+  const src = {}
+  for (const f of walkDir(VIEWS)) {
+    if (/\.(njk|html)$/.test(f)) src[path.relative(VIEWS, f).split(path.sep).join('/').replace(/\.\w+$/, '')] = fs.readFileSync(f, 'utf8')
+  }
+  const refs = name => [...src[name].matchAll(/["']([\w./ -]+)\.(?:njk|html)["']/g)]
+    .map(m => /^\.\.?\//.test(m[1]) ? path.posix.join(path.posix.dirname(name), m[1]) : m[1]).filter(n => n in src)
+  return Object.keys(src).filter(n => /\{%-?\s*extends\b/.test(src[n]) && !/(^|\/)(layouts|includes)\//.test(n)).map(page => {
+    const seen = new Set([page])
+    for (const n of seen) refs(n).forEach(r => seen.add(r))
+    return { path: '/' + page.replace(/(^|\/)index$/, ''), src: [...seen].map(n => src[n]).join('\n') }
+  })
+}
+
+// Pages whose templates ask for the file by name, such as words("apply/start"),
+// and pages seen using it since the prototype started
+function usedOn (file, sources, thisPage) {
+  const bare = '/' + relative(file).replace(/(\.content)?\.md$/, '')
+  const asks = src => [...src.matchAll(/\w\(\s*["']([^"'\n]+)["']/g)].some(m => bare.endsWith('/' + m[1].replace(/^\//, '').replace(/(\.content)?\.md$/, '')))
+  return [...new Set(sources.filter(s => asks(s.src)).map(s => s.path).concat(...linked.get(file)))].filter(p => p !== thisPage).sort()
+}
+
+// ---- The page ---------------------------------------------------------
+
+const unmark = html => html.replace(/[⁢-⁤​‌]/g, '')
+// Places a mark must never be: inside a tag (attributes), and the contents of
+// title, script, style, textarea, option and comments
+const NO_MARKS = /<(title|script|style|textarea|option)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]*>/gi
+
+// What the page used: { id: { file, keys, words, usedOn } }
+function details (store) {
+  const texts = new Map()
+  const sources = pageSources()
+  const out = {}
+  for (const id of store.used) {
+    const { file, keys } = places[id]
+    if (!texts.has(file)) texts.set(file, { text: fs.readFileSync(file, 'utf8'), usedOn: usedOn(file, sources, store.page) })
+    const at = find(texts.get(file).text, keys)
+    if (!at) {
+      console.warn('Content editor: ' + relative(file) + ' has no words at "' + keys.join('.') + '", so they cannot be edited. Check the keys given to link().')
+      continue
+    }
+    out[id] = { file: relative(file), keys, words: at.words, usedOn: texts.get(file).usedOn }
+  }
+  return out
+}
+
+// The markdown view: one table per file, in the order the page used them
+function viewModel (store, html) {
+  const files = new Map()
+  for (const d of Object.values(details(store))) {
+    if (!files.has(d.file)) files.set(d.file, { file: d.file, usedOn: d.usedOn, editUrl: 'vscode://file' + path.join(PROJECT, d.file), rows: [] })
+    files.get(d.file).rows.push([{ text: d.keys.join('.') || 'body' }, { text: d.words, classes: 'app-content-editor-words' }])
+  }
+  const all = [...files.values()]
+  const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)
+  return {
+    pageUrl: store.url,
+    pagePath: store.page,
+    pageName: h1 ? { html: h1[1].replace(/<[^>]+>/g, '').trim() } : { html: store.page },
+    own: all.filter(f => !f.usedOn.length),
+    shared: all.filter(f => f.usedOn.length)
+  }
+}
+
+function middleware (req, res, next) {
+  if (!allowed() || req.method !== 'GET') return next()
+  const viewing = req.path.startsWith(PREFIX + '/')
+  if (viewing) req.url = req.url.slice(PREFIX.length)
+  const url = viewing ? req.originalUrl.slice(PREFIX.length) : req.originalUrl
+  const page = decodeURI(url.split('?')[0]).replace(/(.)\/$/, '$1')
+  const editing = !viewing && Boolean(req.session && req.session.data && req.session.data[SESSION_KEY] === 'on')
+  const store = { page, url, editing, used: new Set() }
+  const render = res.render.bind(res)
+  res.render = function (view, locals, callback) {
+    if (typeof locals === 'function') { callback = locals; locals = {} }
+    const done = (err, html) => callback ? callback(err, html) : err ? next(err) : res.send(html)
+    render(view, locals || {}, function (err, html) {
+      if (err) return done(err)
+      try {
+        if (viewing) return render(TEMPLATES + 'view', viewModel(store, html), done)
+        // Part of a page, such as one fetched by a script: no editor
+        const at = html.lastIndexOf('</body>')
+        if (at < 0) return done(null, unmark(html))
+        if (editing) html = html.replace(NO_MARKS, unmark)
+        // So words holding "</script>" cannot end the script early
+        const data = editing ? JSON.stringify(details(store)).replace(/</g, '\\u003c') : null
+        const end = html.lastIndexOf('</body>')
+        render(TEMPLATES + 'bar', { contentEditor: { editing, data, viewUrl: PREFIX + url, returnTo: url } }, (err, bar) =>
+          err ? done(err) : done(null, html.slice(0, end) + bar + html.slice(end)))
+      } catch (e) { done(e) }
+    })
+  }
+  request.run(store, next)
+}
+
+// In app/routes.js, before every other route: require('./lib/content-editor').routes(router)
+function routes (router) {
+  if (!allowed()) return
+  router.use(middleware)
+  // The kit keeps every posted field in session data, so each is taken out again
+  const FIELDS = ['return-to', 'file', 'keys', 'was', 'words'].map(f => 'content-editor-' + f)
+  const forget = req => FIELDS.forEach(f => delete req.session.data[f])
+  router.post('/content-editor/switch', function (req, res) {
+    req.session.data[SESSION_KEY] = req.session.data[SESSION_KEY] === 'on' ? 'off' : 'on'
+    const back = req.body['content-editor-return-to']
+    forget(req)
+    // A path on this prototype, never another website (//example.com)
+    res.redirect(typeof back === 'string' && /^\/(?![/\\])/.test(back) ? back : '/')
+  })
+  router.post('/content-editor/save', function (req, res) {
+    forget(req)
+    if (!isLocal(req)) return res.status(403).json({ error: 'Only from this computer' })
+    const field = f => String(req.body['content-editor-' + f] || '')
+    try {
+      save(field('file'), JSON.parse(field('keys') || 'null'), field('was'), field('words').replace(/\r\n/g, '\n'))
+    } catch (e) {
+      return res.status(422).json({ error: e.message })
+    }
+    res.json({ ok: true })
+  })
+}
+
+module.exports = { link, routes, setValue, find, isLocal }
