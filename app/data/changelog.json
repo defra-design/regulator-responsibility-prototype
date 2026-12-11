@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T10:48:00.467Z",
+  "generatedAt": "2026-12-11T16:39:54.989Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -4995,6 +4995,108 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "v4 approved people: search the applications by organisation name or ID",
+        "body": "The list gets the search the certificates list has: part of the name or ID,\nacross every tab, with who holds or actioned each result, and an error when\nit is empty or under 3 characters. It finds the applications on this page,\nnot every organisation. Replaces the 7 December \"no search\" decision (user,\n11 Dec 2026).\n\nCopy-from-user: agreed in chat, 11 Dec 2026, from the wording list taken verbatim from the certificates search",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T16:33:36Z",
+        "fileCount": 5,
+        "commits": [
+          {
+            "sha": "9bb4b1d67e8f04b4336eed7a6300e9ce4868b63e",
+            "shortSha": "9bb4b1d",
+            "subject": "v4 approved people: search the applications by organisation name or ID",
+            "isoDate": "2026-12-11T16:33:36Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bb4b1d67e8f04b4336eed7a6300e9ce4868b63e"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 lists: a decided case someone holds is in their tab only, not in Completed too",
+        "body": "Completed now lists only decided cases nobody holds, on CSoC, registration,\npackaging data and approved people. Assigning one moves it to Assigned to me or\nAssigned to others, and Unassign puts it back. A cancelled CSoC moves too. The\ndetails page's back link follows the row. Replaces the 3 December rule that\nlisted it in both (user, 11 Dec 2026).",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T16:26:38Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "05631a6f00a88ad2211be11fcf9716419e5d8964",
+            "shortSha": "05631a6",
+            "subject": "v4 lists: a decided case someone holds is in their tab only, not in Completed too",
+            "isoDate": "2026-12-11T16:26:38Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/05631a6f00a88ad2211be11fcf9716419e5d8964"
+          }
+        ]
+      },
+      {
+        "slug": "approved-people-transfer-auto-accepted",
+        "title": "v4 approved people: transfer an auto accepted application to another regulator",
+        "body": "An auto accepted application is held by no one, and only the holder could\ntransfer, so the link under Registered nation never showed on one. Any\nuser can now transfer it. One that needs manual checks is still\ntransferred only while pending, by whoever holds it.\n\nEvery transfer now has a check page before it happens, as reject does.\nIts new wording is placeholders. It still lands on the list with the\nexisting banner.\n\nBrief: briefs/2026-12-09-reopen-closed-case.md",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T10:56:33Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "f6cf01c569e87b44a0e241807e827e7c3c9cda8a",
+            "shortSha": "f6cf01c",
+            "subject": "v4 approved people: transfer an auto accepted application to another regulator",
+            "isoDate": "2026-12-11T10:56:33Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f6cf01c569e87b44a0e241807e827e7c3c9cda8a"
+          }
+        ]
+      },
+      {
+        "slug": "approved-people-completed-no-assign",
+        "title": "v4 approved people: the Completed tab has no checkboxes or Assign buttons",
+        "body": "A completed application can't be opened and cancelled, so there is nothing\nto assign. Status and Actioned by stay. Only this list's Completed tab\nchanges: the shared allocation cells, and the other lists, are untouched.",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T10:56:00Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "44907d900dbf6eea2d5d78b66261ca99295ab70a",
+            "shortSha": "44907d9",
+            "subject": "v4 approved people: the Completed tab has no checkboxes or Assign buttons",
+            "isoDate": "2026-12-11T10:56:00Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/44907d900dbf6eea2d5d78b66261ca99295ab70a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 allocation lists: the Assign to me button's hidden text now follows its visible words (WCAG 2.5.3)",
+        "body": "On the registration, packaging data and approved people lists the button was\nnamed \"Assign selected unassigned submissions to me\", so its visible words\nwere not one string in its name. It is now \"Assign to me selected unassigned\nsubmissions\", as CSoC has been since 8 December. The visible words do not\nchange. Agreed by the user in the v4 allocation triage, 11 December 2026.\nTested in the browser: 35 Assign and Unassign buttons across every lane and\ntab start with their visible words. The approved people user flow clicks the\nbutton by its new name.",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T10:16:19Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "7feb9170565139dfe804d6684cdd8d4e9ab15626",
+            "shortSha": "7feb917",
+            "subject": "v4 allocation lists: the Assign to me button's hidden text now follows its visible words (WCAG 2.5.3)",
+            "isoDate": "2026-12-11T10:16:19Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7feb9170565139dfe804d6684cdd8d4e9ab15626"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "heading update",
+        "body": "",
+        "date": "2026-12-10",
+        "isoDate": "2026-12-10T10:44:01Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "dc59dc7aa5b96af0f8ec267f0d89fd5df62b446d",
+            "shortSha": "dc59dc7",
+            "subject": "heading update",
+            "isoDate": "2026-12-10T10:44:01Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dc59dc7aa5b96af0f8ec267f0d89fd5df62b446d"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "v4 approved people: the Completed tab drops its [Placeholder text] notice",
         "body": "The CDP approved people user flows and sitemap show the Completed tab\nunsorted, as the page opens, with Accepted, Rejected and Auto accepted\nrows. Only that screen is recaptured.\n\nCopy-from-user: chat, 10 Dec 2026 (\"remove placeholder text [Placeholder text]\")",
         "date": "2026-12-10",
@@ -5398,108 +5500,6 @@
             "subject": "v4 approved people: a placeholder message replaces the Verify manually tag",
             "isoDate": "2026-12-09T13:21:37Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/524bfabe2072e8e65f39eb431a118dd80b093f06"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the list's Verify manually tag is 16px, as the cells are",
-        "body": "",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T13:19:12Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "c408f09b8e22c65b4660f8f101a4e3e80abdac5e",
-            "shortSha": "c408f09",
-            "subject": "v4 approved people: the list's Verify manually tag is 16px, as the cells are",
-            "isoDate": "2026-12-09T13:19:12Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c408f09b8e22c65b4660f8f101a4e3e80abdac5e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: a Companies House company not auto accepted is tagged Verify manually",
-        "body": "Everything is unverified unless auto accepted. A pending approved person\nat a Companies House company, whatever the reason the check did not\npass (entered by hand, or the Companies House API down), now shows an\norange Verify manually tag after the organisation type in the list and\nbeside Pending on the organisation page card.\n\nCopy-from-user: chat, 9 Dec 2026 (\"a tag which says verify manually\", sentence case confirmed)",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T13:15:53Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "22af5c9c708d4f91e8cb536c20e24a583ddafc26",
-            "shortSha": "22af5c9",
-            "subject": "v4 approved people: a Companies House company not auto accepted is tagged Verify manually",
-            "isoDate": "2026-12-09T13:15:53Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/22af5c9c708d4f91e8cb536c20e24a583ddafc26"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Revert \"v4 success banners: Defra green frame, as live\"",
-        "body": "This reverts commit 8fa17be6c7e598e7b19d7fafcaf58b82bbe5addd.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T12:20:09Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "62a3ca3a3330abf072281692546ef07e5bae494c",
-            "shortSha": "62a3ca3",
-            "subject": "Revert \"v4 success banners: Defra green frame, as live\"",
-            "isoDate": "2026-12-09T12:20:09Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/62a3ca3a3330abf072281692546ef07e5bae494c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 organisation page: ?view=new shows only the approved and delegated tabs",
-        "body": "The applications queue opens the page with ?view=new. That view no longer\nshows the Admin users and Basic users tabs. The Manage organisation search\nview keeps all 4 tabs, as on the live page.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T12:05:16Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "621cd68cf2a6b3316f2da60d22a6db6db2db648b",
-            "shortSha": "621cd68",
-            "subject": "v4 organisation page: ?view=new shows only the approved and delegated tabs",
-            "isoDate": "2026-12-09T12:05:16Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/621cd68cf2a6b3316f2da60d22a6db6db2db648b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: a removed person is not a list item",
-        "body": "Removed people leave the New applications list (Completed tab) and the\ncurrent service's change list. The organisation page keeps them on record.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T11:40:22Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "4df2ec6349e3d8e63bd87bdbf805485c444a9d65",
-            "shortSha": "4df2ec6",
-            "subject": "v4 approved people: a removed person is not a list item",
-            "isoDate": "2026-12-09T11:40:22Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4df2ec6349e3d8e63bd87bdbf805485c444a9d65"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 success banners: Defra green frame, as live",
-        "body": "Only the frame changes; links in the banner keep the GOV.UK success\ngreen, which passes contrast. /v4/current-service stays GOV.UK green.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T11:33:16Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "8fa17be6c7e598e7b19d7fafcaf58b82bbe5addd",
-            "shortSha": "8fa17be",
-            "subject": "v4 success banners: Defra green frame, as live",
-            "isoDate": "2026-12-09T11:33:16Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8fa17be6c7e598e7b19d7fafcaf58b82bbe5addd"
           }
         ]
       }
@@ -6873,6 +6873,23 @@
     "design-system-branding": [
       {
         "slug": null,
+        "title": "Load the Defra components from npm, not from GitHub",
+        "body": "@defra/waste-regulator-components-fe 0.4.0 replaces defra-internal-frontend\n(GitHub tag v0.3.1). It is the same library, so the wrc/ imports in the\ntemplates do not change. It and govuk-frontend are pinned exactly.\n\nThe kit loads plugins in alphabetical order, so the new name moved the\nlibrary's styles before MoJ's. basePlugins in app/config.json keeps MoJ first.\n\nChecked by comparing copies before and after: the HTML of 1,536 of 1,537\npages is the same, and the other page changes on every load. The compiled CSS\ndiffers only by the three rules 0.4.0 adds. Of 678 screenshots, 34 differ,\nall because 0.4.0 moves small checkboxes in scrollable tables 10px right.",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T16:05:08Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "3296c7d74c7e8affd48cd8ad7a64c8323787fe77",
+            "shortSha": "3296c7d",
+            "subject": "Load the Defra components from npm, not from GitHub",
+            "isoDate": "2026-12-11T16:05:08Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3296c7d74c7e8affd48cd8ad7a64c8323787fe77"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "v4 chrome: service name, prototype tag and account menu move into a words file",
         "body": "layouts/v4.njk reads v4/includes/chrome.content.md; buildAccountNavigation\nreads it on a v4 request. v3 keeps its words. NOT_YET_MOVED is now empty.",
         "date": "2026-12-09",
@@ -7410,23 +7427,6 @@
             "subject": "change(branding): keep the regulator to the right on small viewports",
             "isoDate": "2026-08-24T11:44:53+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6d021cc2609f25bcc60506f4217651bb2ad889ac"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "style(docs): run every table in the docs library at 16px",
-        "body": "Why docs are dense reference material read by scanning, and table sizing\nhad drifted — most artefacts already set 16px in their own <style>, the\nMarkdown path ran headers at 19px against 16px cells, and anything with\nno local rule fell back to the 19px GDS default.\n\nOne rule covers it. docs-chrome.js already adds a body class to every\nartefact it serves, so it now adds `docs-page` alongside `defra-internal`\n— a docs-only hook, because the prototype's own pages wear\n`defra-internal` too and must keep the default size. Component examples\ninside a `.x-example` keep 19px, so a pattern is still shown at its real\nsize.",
-        "date": "2026-08-23",
-        "isoDate": "2026-08-23T19:26:17+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "1a6e4fd1e7a01df755d6e0f7aaf3974380eee765",
-            "shortSha": "1a6e4fd",
-            "subject": "style(docs): run every table in the docs library at 16px",
-            "isoDate": "2026-08-23T19:26:17+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1a6e4fd1e7a01df755d6e0f7aaf3974380eee765"
           }
         ]
       }

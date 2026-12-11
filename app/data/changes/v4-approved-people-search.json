@@ -1,0 +1,43 @@
+{
+  "slug": "v4-approved-people-search",
+  "title": "Search approved person applications by organisation name or ID",
+  "type": "new",
+  "categories": ["logic", "content"],
+  "date": "2026-12-11",
+  "wide": true,
+  "why": "The approved person applications list had no search. A regulator had to look through each tab to find one organisation. The list now has the same search as the certificates and statements list.\n\n**What changed**\n\n- A search box is above the tabs. It finds part of an organisation name or ID.\n- The search looks in all the tabs. The newest application is first.\n- Each result shows the application status, the date submitted, who it is assigned to and who actioned it.\n- An auto accepted application shows \"Not applicable\" for both people.\n- An empty search, or a search with fewer than 3 characters, shows an error.\n- The search stays on the page when the user changes tab, sorts or changes page.\n- A basic user finds only their own applications and auto accepted applications.\n\n**What did not change**\n\n- The search does not find organisations that have no application on this list.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["CWM-02"],
+  "pages": [
+    { "label": "New approved person applications", "url": "/v4/approved-persons/index" },
+    { "label": "Search results", "url": "/v4/approved-persons/index?tab=unassigned&reg-search=90018" },
+    { "label": "Basic user, search results", "url": "/v4/explorations/approved-persons/basic-user/index?reg-search=ltd" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "The list",
+      "before": "changes/v4-approved-people-search/before--list.png",
+      "after": "changes/v4-approved-people-search/after--list.png"
+    },
+    {
+      "label": "Search results",
+      "before": "changes/v4-approved-people-search/before--search-results.png",
+      "after": "changes/v4-approved-people-search/after--search-results.png"
+    },
+    {
+      "label": "Search with nothing typed",
+      "before": "changes/v4-approved-people-search/before--no-search.png",
+      "after": "changes/v4-approved-people-search/after--nothing-typed.png"
+    },
+    {
+      "label": "Search with fewer than 3 characters",
+      "before": "changes/v4-approved-people-search/before--no-search.png",
+      "after": "changes/v4-approved-people-search/after--too-short.png"
+    },
+    {
+      "label": "Search with no results",
+      "before": "changes/v4-approved-people-search/before--no-search.png",
+      "after": "changes/v4-approved-people-search/after--no-results.png"
+    }
+  ]
+}
