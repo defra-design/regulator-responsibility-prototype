@@ -23,11 +23,11 @@ On the user's own computer, every page gets two links at the bottom:
   the other pages that use the same file.
 
 The editor is off on Heroku, and whenever `NODE_ENV` is set to anything but
-`development`. `npm start` turns it off too. It is on wherever `npm run dev` runs,
-so **never add it to a prototype that is hosted with `npm run dev`**, or shared
-through a tunnel or Codespaces: anyone who can open the prototype could change its
-files. Ask the user how the prototype is hosted before step 2. If it is hosted
-that way, stop.
+`development`. `npm start` turns it off too, unless `NODE_ENV` is `development`. It
+is on wherever `npm run dev` runs, so **never add it to a prototype that is hosted
+with `npm run dev`**, or shared through a tunnel or Codespaces: anyone who can open
+the prototype could change its files. Ask the user how the prototype is hosted
+before step 2. If it is hosted that way, stop.
 
 **Connecting the pages is most of the work, and it is your job.** Copying the
 files in step 2 adds the two links but connects nothing: the editor cannot work
@@ -238,12 +238,12 @@ Tell the user about any of these that affect their prototype:
 - A YAML value that other values copy (`&name` and `*name`) cannot be changed
   from the page. A `.yaml` file that holds more than one document cannot either.
 - It does not commit or push. Saved words are ordinary changes in git.
-- Someone on the same network who writes the save request by hand could change
-  words in a linked file. To stop that, start the prototype with
-  `USE_BROWSER_SYNC=false npm run dev`. Pages then do not reload by themselves
-  when a file changes.
+- Someone on the same network can open the prototype, as with any kit prototype,
+  and if they write the save request by hand could change words in a linked file.
+  To stop the change, add `"useBrowserSync": false` to `app/config.json`. Pages
+  then do not reload by themselves when a file changes.
 - The editor changes only `.md`, `.yaml` and `.yml` files inside the project, saved
-  as UTF-8. Text below the front matter over about 45KB is too long to save.
+  as UTF-8. Text below the front matter over about 25KB can be too long to save.
 
 ## Test
 

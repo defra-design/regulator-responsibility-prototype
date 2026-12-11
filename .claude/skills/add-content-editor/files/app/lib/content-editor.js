@@ -16,9 +16,8 @@
  * words in invisible characters, which survive escaping, markdown and macros,
  * so the browser script can outline the words and knows what to save.
  *
- * Saving replaces only that value. Every comment and every other line stays as
- * it is, and nothing is written unless the file then reads back the same apart
- * from that value.
+ * Saving replaces only that value. Every other line stays as it is, and nothing
+ * is written unless the file then reads back the same apart from that value.
  */
 const fs = require('fs')
 const path = require('path')
@@ -163,7 +162,7 @@ function save (name, keys, was, value) {
 // differ: the kit serves pages through a proxy that changes the Host.
 // shortcut: the kit's proxy listens on the whole network and hides who is
 // asking, so someone on the same network who writes the request by hand can
-// save. Run with USE_BROWSER_SYNC=false if the network is not trusted.
+// save. Set "useBrowserSync": false in app/config.json if it is not trusted.
 const LOCALHOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/
 function isLocal (req) {
   const origin = String(req.headers.origin || '')

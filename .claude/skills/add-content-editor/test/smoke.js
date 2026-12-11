@@ -38,8 +38,11 @@ const ADDED = ['content/ce', 'app/views/ce', 'app/lib/ce-words.js', 'app/lib/con
 // Before anything is changed, so a kit without it is left alone
 const { chromium } = require('module').createRequire(path.join(KIT, 'package.json'))('playwright')
 
-// A small content markdown prototype
-const NAME = `---
+;(async function () {
+  const browser = await chromium.launch({ headless: true })
+
+  // A small content markdown prototype
+  const NAME = `---
 # The name page
 title: Your name
 options:
@@ -57,17 +60,17 @@ note: |-
 
 [Body text]
 `
-write('content/ce/name.md', NAME)
-write('content/ce/shared.md', '---\nbutton: Continue\n---\n')
-// The same words as plain YAML, with no --- lines
-const PLAIN = `# The plain page
+  write('content/ce/name.md', NAME)
+  write('content/ce/shared.md', '---\nbutton: Continue\n---\n')
+  // The same words as plain YAML, with no --- lines
+  const PLAIN = `# The plain page
 title: Plain title
 steps:
   - First step # the first
   - Second step
 `
-write('content/ce/plain-words.yaml', PLAIN)
-write('app/lib/ce-words.js', `const fs = require('fs')
+  write('content/ce/plain-words.yaml', PLAIN)
+  write('app/lib/ce-words.js', `const fs = require('fs')
 const YAML = require('yaml')
 const { link } = require('./content-editor')
 module.exports = function (name) {
@@ -81,30 +84,28 @@ module.exports = function (name) {
   return { words: link(file, words), values, html: html && link(file, html, []) }
 }
 `)
-const page = body => '{% extends "layouts/main.html" %}\n{% set name = ceWords("ce/name") %}\n{% block pageTitle %}{{ name.words.title }}{% endblock %}\n{% block content %}' + body + '<button class="govuk-button">{{ ceWords("ce/shared").words.button }}</button>{% endblock %}\n'
-write('app/views/ce/name.html', page('<h1>{{ name.words.title }}</h1><p id="note">{{ name.words.note }}</p>{% for o in name.words.options %}<label data-label="{{ o.label }}">{{ o.label }}</label>{% endfor %}<div id="text">{{ name.html | safe }}</div>'))
-write('app/views/ce/other.html', page('<h1>{{ ceWords("ce/shared").words.button }}</h1>'))
-write('app/views/ce/plain.html', '{% extends "layouts/main.html" %}{% block content %}<h1>No words file</h1>{% endblock %}')
+  const page = body => '{% extends "layouts/main.html" %}\n{% set name = ceWords("ce/name") %}\n{% block pageTitle %}{{ name.words.title }}{% endblock %}\n{% block content %}' + body + '<button class="govuk-button">{{ ceWords("ce/shared").words.button }}</button>{% endblock %}\n'
+  write('app/views/ce/name.html', page('<h1>{{ name.words.title }}</h1><p id="note">{{ name.words.note }}</p>{% for o in name.words.options %}<label data-label="{{ o.label }}">{{ o.label }}</label>{% endfor %}<div id="text">{{ name.html | safe }}</div>'))
+  write('app/views/ce/other.html', page('<h1>{{ ceWords("ce/shared").words.button }}</h1>'))
+  write('app/views/ce/plain.html', '{% extends "layouts/main.html" %}{% block content %}<h1>No words file</h1>{% endblock %}')
 
-write('app/views/ce/yaml.html', '{% extends "layouts/main.html" %}{% set w = ceWords("ce/plain-words.yaml").words %}{% block content %}<h1>{{ w.title }}</h1>{% for s in w.steps %}<p class="step">{{ s }}</p>{% endfor %}{% endblock %}')
+  write('app/views/ce/yaml.html', '{% extends "layouts/main.html" %}{% set w = ceWords("ce/plain-words.yaml").words %}{% block content %}<h1>{{ w.title }}</h1>{% for s in w.steps %}<p class="step">{{ s }}</p>{% endfor %}{% endblock %}')
 
-// A file whose name no template gives, and a value filled in at the end of another
-write('content/ce/fill.yaml', 'title: For {{length}}\nlength: 1 year\n')
-write('app/views/ce/fill.html', '{% extends "layouts/main.html" %}{% set file = "fill" %}{% set w = ceWords("ce/" + file + ".yaml").words %}{% block content %}<h1>{{ w.title | replace("{{length}}", w.length) }}</h1>{% endblock %}')
-write('app/views/ce/frame.html', '{% extends "layouts/main.html" %}{% block content %}<iframe src="/ce/fill"></iframe>{% endblock %}')
+  // A file whose name no template gives, and a value filled in at the end of another
+  write('content/ce/fill.yaml', 'title: For {{length}}\nlength: 1 year\n')
+  write('app/views/ce/fill.html', '{% extends "layouts/main.html" %}{% set file = "fill" %}{% set w = ceWords("ce/" + file + ".yaml").words %}{% block content %}<h1>{{ w.title | replace("{{length}}", w.length) }}</h1>{% endblock %}')
+  write('app/views/ce/frame.html', '{% extends "layouts/main.html" %}{% block content %}<iframe src="/ce/fill"></iframe>{% endblock %}')
 
-// Added the way SKILL.md says
-fs.cpSync(path.join(SKILL, 'files', 'app'), path.join(KIT, 'app'), { recursive: true })
-if (!/ce-words/.test(read('app/filters.js'))) write('app/filters.js', read('app/filters.js') + "\ngovukPrototypeKit.views.addFunction('ceWords', require('./lib/ce-words'))\n")
-if (!/content-editor/.test(read('app/routes.js'))) write('app/routes.js', read('app/routes.js').replace(/(const router = .*\n)/, "$1require('./lib/content-editor').routes(router)\n"))
-// Last, so a kit that answers with this run's number has every file above
-const RUN = String(Date.now())
-write('app/routes.js', read('app/routes.js').replace(/router\.get\('\/ce-run'.*\n/, '').trimEnd() + "\nrouter.get('/ce-run', (req, res) => res.send('" + RUN + "'))\n")
+  // Added the way SKILL.md says
+  fs.cpSync(path.join(SKILL, 'files', 'app'), path.join(KIT, 'app'), { recursive: true })
+  if (!/ce-words/.test(read('app/filters.js'))) write('app/filters.js', read('app/filters.js') + "\ngovukPrototypeKit.views.addFunction('ceWords', require('./lib/ce-words'))\n")
+  if (!/content-editor/.test(read('app/routes.js'))) write('app/routes.js', read('app/routes.js').replace(/(const router = .*\n)/, "$1require('./lib/content-editor').routes(router)\n"))
+  // Last, so a kit that answers with this run's number has every file above
+  const RUN = String(Date.now())
+  write('app/routes.js', read('app/routes.js').replace(/router\.get\('\/ce-run'.*\n/, '').trimEnd() + "\nrouter.get('/ce-run', (req, res) => res.send('" + RUN + "'))\n")
 
-const MARKS = /[\u2062-\u2064\u200B\u200C]/
+  const MARKS = /[\u2062-\u2064\u200B\u200C]/
 
-;(async function () {
-  const browser = await chromium.launch({ headless: true })
   const context = await browser.newContext()
   // The kit's browser-sync reloads the page under the test
   await context.route('**/browser-sync/**', r => r.abort())
