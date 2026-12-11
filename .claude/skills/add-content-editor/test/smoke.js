@@ -246,6 +246,17 @@ module.exports = function (name) {
         (await ask(host, 'POST', '/content-editor/save', headers)).status === 403 && (await ask(host, 'POST', '/content-editor/switch', headers)).status === 403, 'and off for ' + who)
     }
 
+    // A save hidden in the body of another request, which the kit's proxy sends on as a request of its own
+    const before = read('content/ce/shared.md')
+    const words = String(new URLSearchParams(form))
+    const hidden = ['POST /content-editor/save HTTP/1.1', 'Host: ' + here.host, 'Origin: ' + here.origin, 'Content-Type: application/x-www-form-urlencoded', 'Content-Length: ' + words.length, '', words].join('\r\n')
+    await new Promise(resolve => {
+      const socket = require('net').connect(here.port, here.hostname, () => socket.write(['OPTIONS /x HTTP/1.1', 'Host: service.example', 'Transfer-Encoding: chunked', 'Connection: upgrade', '', hidden.length.toString(16), hidden, '0', '', ''].join('\r\n')))
+      socket.on('error', () => {}).on('close', resolve)
+      setTimeout(() => socket.destroy(), 2000)
+    })
+    check(read('content/ce/shared.md') === before, 'and for a save hidden inside another request')
+
     const registered = env => execFileSync('node', ['-e', "let n = 0; const add = () => n++; require('./app/lib/content-editor').routes({ use: add, post: add }); console.log(n)"], { cwd: KIT, env: { ...process.env, NODE_ENV: '', DYNO: '', ...env }, encoding: 'utf8' }).trim()
     check(registered({}) !== '0' && [{ NODE_ENV: 'production' }, { NODE_ENV: 'Production' }, { NODE_ENV: 'staging' }, { DYNO: 'web.1' }].every(env => registered(env) === '0'), 'adds nothing on Heroku, or when NODE_ENV is not development')
   } finally {
