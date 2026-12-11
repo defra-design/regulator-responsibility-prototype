@@ -22,7 +22,7 @@ area: v4 allocation, every workflow (registration, packaging data, approved peop
 - **Out of scope:**
 - **Constraints:** v4 only.
 - **Data:** [to ask]
-- **Decisions already made:** Completed cases show no Assigned to row on details pages until this brief decides otherwise (user, 9 Dec 2026).
+- **Decisions already made:** Completed cases show no Assigned to row on details pages until this brief decides otherwise (user, 9 Dec 2026). As a stopgap, any user can transfer an approved person application to another regulator once it is auto accepted, without taking it first. One that needs manual checks can only be transferred while it is pending, as the checks can be done before accepting. New approved people are released first, and for now are treated as having no other applications, so what a transfer does to a pending delegated person is not covered. The transfer has a check page before it happens, and lands on the approved people list with the existing banner (user, 11 Dec 2026).
 - **Assumptions:**
 
 **Clarity:** [not yet scored]
@@ -32,6 +32,21 @@ area: v4 allocation, every workflow (registration, packaging data, approved peop
 ## 3. Approach
 
 ## 4. Content
+
+Only the transfer stopgap so far (user, 11 Dec 2026).
+
+| Page | Slot | Wording (exact) | Source |
+|---|---|---|---|
+| Transfer check page (new) | Browser tab title | [Heading] - {orgName} - GOV.UK | Placeholder, in the shape of `reject-application-check.content.md` pageTitle |
+| Transfer check page | Back link | Back | Existing: `app/views/v4/approved-persons/reject-application-check.content.md` |
+| Transfer check page | H1 | [Heading] | Placeholder |
+| Transfer check page | Row: organisation | Organisation | Existing: `app/views/v4/approved-persons/reject-application-check.content.md` |
+| Transfer check page | Row: the regulator | [Label] | Placeholder |
+| Transfer check page | Row: the reason | [Label] | Placeholder |
+| Transfer check page | Change links on the regulator and reason rows | Change | Existing: `app/views/v4/approved-persons/reject-application-check.content.md` |
+| Transfer check page | Change links' hidden text | [Hidden text] | Placeholder |
+| Transfer check page | Button | [Button label] | Placeholder |
+| Transfer check page | Link beside the button, to the organisation page | Cancel | Existing: `app/views/v4/approved-persons/reject-application-check.content.md` |
 
 ## 5. Plan
 

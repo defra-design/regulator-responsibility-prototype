@@ -1,0 +1,82 @@
+{# ============================================================
+   Check the regulator and the reason before transferring an organisation's
+   applications, as reject does (reject-application-check.njk; user,
+   11 Dec 2026). Nothing is transferred until the button is pressed.
+
+   Inputs:
+     personId       — the person the transfer was opened on
+     organisation   — the record they sit on
+     regulatorLabel — the chosen regulator, as its radio names it
+     reasonText     — why, in the regulator's own words
+     changeHref     — back to the transfer page, the answers kept
+     cancelHref     — the organisation page
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/approved-persons/transfer-organisation-check") %}
+
+{% block pageTitle %}
+  {{ words.pageTitle | fill({ orgName: organisation.orgName }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = words.back %}
+  {% set backLinkHref = changeHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: words.summary.organisation },
+            value: { text: organisation.orgName }
+          },
+          {
+            key: { text: words.summary.regulator },
+            value: { text: regulatorLabel },
+            actions: {
+              items: [
+                {
+                  href: changeHref,
+                  text: words.summary.change,
+                  visuallyHiddenText: words.summary.changeRegulatorHidden
+                }
+              ]
+            }
+          },
+          {
+            key: { text: words.summary.reason },
+            value: { text: reasonText },
+            actions: {
+              items: [
+                {
+                  href: changeHref,
+                  text: words.summary.change,
+                  visuallyHiddenText: words.summary.changeReasonHidden
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <form method="post" action="transfer-organisation-confirm" novalidate>
+        <input type="hidden" name="id" value="{{ personId }}">
+
+        <div class="govuk-button-group">
+          {{ govukButton({
+            text: words.button
+          }) }}
+
+          <a href="{{ cancelHref }}" class="govuk-link">{{ words.cancel }}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1134,7 +1134,10 @@ var AP_SESSION = {
   REMOVE_REASON: 'a21a-remove-reason',
   // The reason chosen on the reject page, per application, until it is
   // confirmed on the check page (brief 2026-12-09-reject-application-check-answers, Q2).
-  REJECT_REASONS: 'a21a-reject-reasons'
+  REJECT_REASONS: 'a21a-reject-reasons',
+  // The regulator and reason chosen on the transfer page, per application,
+  // until they are confirmed on its check page (user, 11 Dec 2026).
+  TRANSFER_ANSWERS: 'a21a-transfer-answers'
 }
 
 // The regulators an application can be transferred to, from the signed-in
@@ -2916,6 +2919,13 @@ function registerCdpMigrationRoutes (router) {
     return true
   }
 
+  // Who may transfer: any user once it is auto accepted, whatever else the
+  // organisation has pending. One that needs manual checks is transferred
+  // while pending, by whoever holds it, never after (user, 11 Dec 2026).
+  function canTransfer (request, req) {
+    return request.autoApproved || apAllocation.holds(req, request.id)
+  }
+
   // Once no one on the request is pending, it is decided: held by no one.
   function releaseIfDecided (personId, req) {
     var request = findRequest(personId, req)
@@ -3136,8 +3146,39 @@ function registerCdpMigrationRoutes (router) {
 
   // Transfer an organisation's applications to another environmental
   // regulator. Built from the live service's screens: pick a regulator, give a
-  // reason, then land back on the list with a success banner. The reason sits
-  // under each radio, so each regulator has its own field.
+  // reason, check both (as reject does; user, 11 Dec 2026), then land back on
+  // the list with a success banner. The reason sits under each radio, so each
+  // regulator has its own field.
+  function transferAnswers (req) {
+    req.session.data[AP_SESSION.TRANSFER_ANSWERS] = req.session.data[AP_SESSION.TRANSFER_ANSWERS] || {}
+    return req.session.data[AP_SESSION.TRANSFER_ANSWERS]
+  }
+
+  function transferUrlFor (personId, change) {
+    return AP_DETAILS_BASE + '/transfer-organisation?id=' + encodeURIComponent(personId) + (change ? '&change=true' : '')
+  }
+
+  function regulatorFor (value) {
+    return transferRegulators().filter(function (r) { return r.value === value })[0]
+  }
+
+  // The request to transfer, or null once it has redirected: to the list when
+  // there is none (already transferred), to the organisation page when this
+  // user may not transfer it.
+  function transferRequest (personId, req, res) {
+    var request = findRequest(personId, req)
+    if (!request) {
+      res.redirect(AP_LIST_URL)
+      return null
+    }
+    if (!canTransfer(request, req)) {
+      apAllocation.refuse(req, request.id)
+      res.redirect(apDetailsUrlFor(personId))
+      return null
+    }
+    return request
+  }
+
   function renderTransfer (res, personId, request, extra) {
     res.render(VIEW + '/approved-persons/transfer-organisation', Object.assign({
       personId: personId,
@@ -3149,24 +3190,30 @@ function registerCdpMigrationRoutes (router) {
   }
 
   router.get(BASE + '/approved-persons/transfer-organisation', function (req, res) {
-    var request = findRequest(req.query.id, req)
-    if (!request) return res.redirect(AP_LIST_URL)
-    // Gated like a decision (user, 2 Dec 2026).
-    if (cannotDecide(req.query.id, req)) return res.redirect(apDetailsUrlFor(req.query.id))
-    renderTransfer(res, req.query.id, request)
+    var request = transferRequest(req.query.id, req, res)
+    if (!request) return
+
+    // From the check page (Change or Back) the answers are kept; opened
+    // afresh, the page starts empty, as reject's does.
+    var store = transferAnswers(req)
+    var stored = store[request.id]
+    if (!req.query.change) delete store[request.id]
+    var extra = null
+    if (req.query.change && stored) {
+      extra = { selectedRegulator: stored.regulator, reasons: {} }
+      extra.reasons['transfer-reason-' + stored.regulator] = stored.reason
+    }
+    renderTransfer(res, request.id, request, extra)
   })
 
   // A regulator and a reason are both required. The live service's error
   // messages are not known, so these follow the GOV.UK pattern.
   router.post(BASE + '/approved-persons/transfer-organisation', function (req, res) {
     var personId = req.body.id
-    var request = findRequest(personId, req)
-    if (!request) return res.redirect(AP_LIST_URL)
-    if (cannotDecide(personId, req)) return res.redirect(apDetailsUrlFor(personId))
+    var request = transferRequest(personId, req, res)
+    if (!request) return
 
-    var regulator = transferRegulators().filter(function (r) {
-      return r.value === req.body['transfer-regulator']
-    })[0]
+    var regulator = regulatorFor(req.body['transfer-regulator'])
     var reason = regulator ? String(req.body['transfer-reason-' + regulator.value] || '').trim() : ''
 
     if (!regulator || !reason) {
@@ -3188,12 +3235,43 @@ function registerCdpMigrationRoutes (router) {
       })
     }
 
+    // Continue: nothing is transferred yet. The answers wait for the check page.
+    transferAnswers(req)[request.id] = { regulator: regulator.value, reason: reason }
+    res.redirect(AP_DETAILS_BASE + '/transfer-organisation-check?id=' + encodeURIComponent(request.id))
+  })
+
+  router.get(BASE + '/approved-persons/transfer-organisation-check', function (req, res) {
+    var request = transferRequest(req.query.id, req, res)
+    if (!request) return
+    var stored = transferAnswers(req)[request.id]
+    if (!stored) return res.redirect(transferUrlFor(request.id))
+
+    res.render(VIEW + '/approved-persons/transfer-organisation-check', {
+      personId: request.id,
+      organisation: request.record,
+      regulatorLabel: regulatorFor(stored.regulator).label,
+      reasonText: stored.reason,
+      changeHref: transferUrlFor(request.id, true),
+      cancelHref: apDetailsUrlFor(request.id),
+      version: version
+    })
+  })
+
+  // Confirm: the transfer itself. Sent twice, the organisation has already
+  // left the lists, so transferRequest opens the list.
+  router.post(BASE + '/approved-persons/transfer-organisation-confirm', function (req, res) {
+    var request = transferRequest(req.body.id, req, res)
+    if (!request) return
+    var stored = transferAnswers(req)[request.id]
+    if (!stored) return res.redirect(transferUrlFor(request.id))
+    delete transferAnswers(req)[request.id]
+
     var transfers = req.session.data[AP_SESSION.TRANSFERS] || {}
-    transfers[request.record.orgId] = { regulator: regulator.value, reason: reason }
+    transfers[request.record.orgId] = stored
     req.session.data[AP_SESSION.TRANSFERS] = transfers
     req.session.data[AP_SESSION.TRANSFER_SUCCESS] = {
       orgName: request.record.orgName,
-      regulatorName: regulator.name
+      regulatorName: regulatorFor(stored.regulator).name
     }
     res.redirect(AP_LIST_URL)
   })
@@ -3707,6 +3785,10 @@ function registerCdpMigrationRoutes (router) {
     // Each applicant's application, with whether this user can decide it
     // (allocation) and whether it waits on the request's approved person.
     var requests = loadRequests(req, true).filter(function (r) { return r.submissionId === organisation.orgId })
+    // The first application, or the auto-accepted one wherever it sits.
+    var transferable = requests.filter(function (r, i) {
+      return (i === 0 || r.autoApproved) && canTransfer(r, req)
+    })[0]
     var applicationsById = {}
     var decisionRefused = false
     var assignSuccess = false
@@ -3761,12 +3843,11 @@ function registerCdpMigrationRoutes (router) {
         organisationType: organisationTypeFor(record),
         // Only a Companies House company has a Companies House number (user, 3 Dec 2026).
         showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House Company',
-        // Transfer is gated like a decision (user, 2 Dec 2026).
         decisionRefused: decisionRefused,
         // Once, after Assign to me or Unassign in the Assigned to row.
         assignSuccess: assignSuccess,
         unassignSuccess: unassignSuccess,
-        transferId: requests.length && apAllocation.holds(req, requests[0].id) ? requests[0].id : null,
+        transferId: transferable ? transferable.id : null,
         addressLines: addressLinesFor(organisation.registeredAddress),
         people: people,
         nomination: nomination,
