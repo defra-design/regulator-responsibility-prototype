@@ -22,7 +22,12 @@ On the user's own computer, every page gets two links at the bottom:
 - **Content markdown** lists every markdown file the page used, its words, and
   the other pages that use the same file.
 
-A hosted prototype gets neither.
+The editor is off on Heroku, and whenever `NODE_ENV` is set to anything but
+`development`. `npm start` turns it off too. It is on wherever `npm run dev` runs,
+so **never add it to a prototype that is hosted with `npm run dev`**, or shared
+through a tunnel or Codespaces: anyone who can open the prototype could change its
+files. Ask the user how the prototype is hosted before step 2. If it is hosted
+that way, stop.
 
 **Connecting the pages is most of the work, and it is your job.** Copying the
 files in step 2 adds the two links but connects nothing: the editor cannot work
@@ -34,23 +39,44 @@ do not leave the connecting to the user.
 In these steps, "markdown file" also means a `.yaml` or `.yml` file that holds
 words a page shows, even if it holds settings too.
 
-`<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/add-content-editor` in this repo. v4 here already has its own version (`app/lib/words-edit.js`, `app/lib/content-view.js`, `app/lib/page-content.js`), which this one was made from: never install this one over it. The two are separate code, so a fix to one may be needed in the other<!-- /repo-only -->.
+`<skill>` below means the folder this file is in, not a path in the prototype you
+are changing<!-- repo-only -->. In `regulator-responsibility-prototype`, v4 already has its own version (`app/lib/words-edit.js`, `app/lib/content-view.js`, `app/lib/page-content.js`), which this one was made from: never install this one over it. The two are separate code, so a fix to one may be needed in the other<!-- /repo-only -->.
+
+## First-time setup
+
+Run these checks from the project root (the folder with `package.json`). The
+checks change nothing. If something needs installing, ask first.
+
+1. **It is a GOV.UK Prototype Kit.** `package.json` lists `govuk-prototype-kit`
+   in `dependencies`. If not, stop: the editor uses the kit's routes, session and
+   styles. The skill is tested on version 14. On an older version, say so and ask
+   before going on.
+2. **Git is set up.** `git status` works, so the user can undo any change. List
+   the files with changes they have not committed, and leave those changes alone.
+3. **The prototype is running** on this computer. Load `http://localhost:3000`,
+   or the local address the user gives. If nothing answers, ask the user to run
+   `npm run dev`. Never use this skill on a live service.
+4. **The `yaml` package**, version 2, is in `dependencies`. If not, step 2
+   installs it, after asking.
+5. **Playwright**, for the checks in step 4, unless you have another browser tool.
+   Check with `node -e "require.resolve('playwright')"`. If it fails, ask before
+   installing, then run
+   `npm install --save-dev playwright@1 && npx playwright install chromium`. Tell
+   the user that this downloads a browser.
 
 ## 1. Check it is a content markdown prototype
 
-Run these from the project root. Change nothing until all of them pass.
+Change nothing until all of these pass.
 
-1. `package.json` lists `govuk-prototype-kit` version 14 or later in
-   `dependencies`. The skill is tested on version 14. On 13, say so and ask
-   before going on.
-2. **The pages' words come from `.md`, `.yaml` or `.yml` files.** Find the
+1. **The pages' words come from `.md`, `.yaml` or `.yml` files.** Find the
    files, then find the code that reads them: search `app/` for `.md`, `yaml`,
-   `yml`, `gray-matter`, `marked` and `readFile`. Open one page's template and its markdown file, and
-   confirm that the words on the page come from the file.
-3. Each `.md` file is YAML front matter between `---` lines, text below it, or
-   both. Each `.yaml` or `.yml` file is one YAML document.
-4. The prototype reads a changed file again without a restart. If it keeps
-   files in memory and never checks them, a saved change will not show.
+   `yml`, `gray-matter`, `marked` and `readFile`. Open one page's template and
+   its markdown file, and confirm that the words on the page come from the file.
+2. **The files are in a form the editor can read.** Each `.md`
+   file is YAML front matter between `---` lines, text below it, or both. Each `.yaml` or `.yml` file is one YAML document.
+3. **The prototype reads a changed file again without a restart.** If it keeps
+   files in memory and never checks them, a saved change will not show. Tell the
+   user, and ask before changing how it reads files.
 
 **If the words are in the templates, stop.** Tell the user the editor has
 nothing to edit, because it needs a prototype whose words are in markdown
@@ -59,8 +85,8 @@ them, and say the editor will work on those only.
 
 ## 2. Add the editor
 
-Before you change anything, start the prototype and save the HTML of every page.
-Step 4 compares against it.
+Before you change anything, save the HTML of every page in a folder outside the
+project. Step 4 compares against it.
 
 1. Check that none of these exist: `app/lib/content-editor.js`,
    `app/assets/content-editor/`, `app/views/includes/content-editor/`. If one
@@ -160,7 +186,7 @@ Rules:
   this time.
 - **Never link a frozen copy.** If the prototype keeps old versions of pages, a
   save from one would change today's file.
-- **Link on every request, after any cache.** Never store what `link` returns. A
+- **Link on every request, even when the words come from a cache.** Never store what `link` returns. A
   page whose words were linked once, when the prototype started, has no link.
 - **Link a string, not a Nunjucks safe string.** Mark it safe afterwards.
 - **Keep the keys as they are in the file.** If the engine drops or sorts list
@@ -168,8 +194,8 @@ Rules:
 
 ## 4. Prove every page is linked
 
-1. Start the prototype and open every page that uses markdown, including shared
-   layouts, headers and footers. For each one, open
+1. Start the prototype and open every page that uses markdown. Check the words
+   in shared layouts, headers and footers too. For each one, open
    `/content-markdown/<page path>` and compare its list with the page's row in
    the table from step 3. A file missing from the list is not linked: go back
    and link it. Where a page shows different words for different answers or
@@ -185,8 +211,8 @@ Rules:
 4. Copy the markdown files you are about to test somewhere safe. Change one
    value, one list item and one piece of text below the front matter in the
    browser. Compare each file with its copy: only those words differ. Then put
-   the copies back. Do not retype the old words, as the editor can add quotes,
-   and do not use `git checkout`, which loses any change the user had not
+   the copies back. Do not retype the old words, because the editor may add
+   quote marks the file did not have, and do not use `git checkout`, which loses any change the user had not
    committed.
 5. Turn editing off. Check that each page's HTML matches what you saved in step
    2, apart from the two links, and that the prototype's own tests pass.
@@ -198,8 +224,8 @@ that cannot be edited and why.
 
 Tell the user about any of these that affect their prototype:
 
-- Pages shown by a POST, such as an error message shown without a redirect, have
-  no editor. Change those words in the file.
+- Pages shown straight after a form is submitted, without a redirect, have no
+  editor. Error messages are often shown this way. Change those words in the file.
 - While editing is on, selecting outlined words opens the panel, even in a link,
   button or radio label. Select **Close editor** to use the page as normal.
 - "Other pages that will change" finds pages whose templates ask for the file by
@@ -213,8 +239,11 @@ Tell the user about any of these that affect their prototype:
   from the page. A `.yaml` file that holds more than one document cannot either.
 - It does not commit or push. Saved words are ordinary changes in git.
 - Someone on the same network who writes the save request by hand could change
-  words in a linked file. A website cannot. Do not use it on a network you do
-  not trust.
+  words in a linked file. To stop that, start the prototype with
+  `USE_BROWSER_SYNC=false npm run dev`. Pages then do not reload by themselves
+  when a file changes.
+- The editor changes only `.md`, `.yaml` and `.yml` files inside the project, saved
+  as UTF-8. Text below the front matter over about 45KB is too long to save.
 
 ## Test
 

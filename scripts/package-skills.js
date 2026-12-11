@@ -74,6 +74,12 @@ const PACKAGES = [
     ]
   },
   {
+    plugin: 'add-content-editor',
+    skills: [
+      { name: 'add-content-editor', files: [], dirs: ['files', 'test'] }
+    ]
+  },
+  {
     plugin: 'model-data-states',
     skills: [
       { name: 'model-data-states', files: ['data-states.js', 'sources.md'], dirs: ['examples', 'test'] }

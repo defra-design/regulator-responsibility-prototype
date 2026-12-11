@@ -24,13 +24,19 @@ if (!fs.existsSync(path.join(KIT, '.skills-new-kit'))) { console.error('KIT_DIR 
 
 function check (ok, what) {
   console.log((ok ? '  ✓ ' : '  ✗ ') + what)
-  if (!ok) process.exit(1)
+  if (!ok) throw new Error(what)
 }
 const write = (file, text) => {
   fs.mkdirSync(path.dirname(path.join(KIT, file)), { recursive: true })
   fs.writeFileSync(path.join(KIT, file), text)
 }
 const read = file => fs.readFileSync(path.join(KIT, file), 'utf8')
+// Put back at the end, so the next skill's test gets the kit as it was
+const BEFORE = { 'app/routes.js': read('app/routes.js'), 'app/filters.js': read('app/filters.js') }
+const ADDED = ['content/ce', 'app/views/ce', 'app/lib/ce-words.js', 'app/lib/content-editor.js', 'app/assets/content-editor', 'app/views/includes/content-editor']
+
+// Before anything is changed, so a kit without it is left alone
+const { chromium } = require('module').createRequire(path.join(KIT, 'package.json'))('playwright')
 
 // A small content markdown prototype
 const NAME = `---
@@ -67,7 +73,7 @@ const { link } = require('./content-editor')
 module.exports = function (name) {
   if (name.endsWith('.yaml')) return { words: link('content/' + name, YAML.parse(fs.readFileSync('content/' + name, 'utf8'))) }
   const file = 'content/' + name + '.md'
-  const [, front, body] = /^---\\n([\\s\\S]*?)\\n---\\n([\\s\\S]*)$/.exec(fs.readFileSync(file, 'utf8'))
+  const [, front, body] = /^---\\n([\\s\\S]*?)\\n---\\n([\\s\\S]*)$/.exec(fs.readFileSync(file, 'utf8').replace(/\\r/g, ''))
   const words = YAML.parse(front)
   const html = body.trim().split('\\n\\n').map(p => p.startsWith('## ') ? '<h2>' + p.slice(3) + '</h2>' : '<p>' + p + '</p>').join('')
   // Settings, such as an option's value, are not linked
@@ -95,15 +101,14 @@ if (!/content-editor/.test(read('app/routes.js'))) write('app/routes.js', read('
 const RUN = String(Date.now())
 write('app/routes.js', read('app/routes.js').replace(/router\.get\('\/ce-run'.*\n/, '').trimEnd() + "\nrouter.get('/ce-run', (req, res) => res.send('" + RUN + "'))\n")
 
-const MARKS = /[⁢-⁤​‌]/
+const MARKS = /[\u2062-\u2064\u200B\u200C]/
 
 ;(async function () {
-  const { chromium } = require('module').createRequire(path.join(KIT, 'package.json'))('playwright')
   const browser = await chromium.launch({ headless: true })
   const context = await browser.newContext()
   // The kit's browser-sync reloads the page under the test
   await context.route('**/browser-sync/**', r => r.abort())
-  let tab = await context.newPage()
+  const tab = await context.newPage()
   const open = async function (url, ready) {
     for (let i = 0; i < 40; i++) {
       const res = await tab.goto(URL + url).catch(() => null)
@@ -117,15 +122,15 @@ const MARKS = /[⁢-⁤​‌]/
     await tab.locator('#app-content-editor-words').fill(words)
     await Promise.all([tab.waitForNavigation(), tab.getByRole('button', { name: 'Save and reload page' }).click()])
   }
-  // The kit restarts when its files change: wait until it has, and stays up
-  let ready = 0
-  for (let i = 0; i < 60 && ready < 4; i++) {
-    const res = await context.request.get(URL + '/ce-run').catch(() => null)
-    ready = res && await res.text() === RUN ? ready + 1 : 0
-    await tab.waitForTimeout(1000)
-  }
-  check(ready === 4, 'the kit restarts with the editor added')
   try {
+    // The kit restarts when its files change: wait until it has, and stays up
+    let ready = 0
+    for (let i = 0; i < 60 && ready < 4; i++) {
+      const res = await context.request.get(URL + '/ce-run').catch(() => null)
+      ready = res && await res.text() === RUN ? ready + 1 : 0
+      await tab.waitForTimeout(1000)
+    }
+    check(ready === 4, 'the kit restarts with the editor added')
     const off = await (await open('/ce/name', '.app-content-editor-bar')).text()
     check(!MARKS.test(off) && !/app-content-editor-panel/.test(off), 'every page gets the two links, and nothing else until editing is on')
 
@@ -159,8 +164,23 @@ const MARKS = /[⁢-⁤​‌]/
     await tab.getByRole('button', { name: 'Save and reload page' }).click()
     await tab.locator('#app-content-editor-error').waitFor({ state: 'visible' })
     check(/Changed in a code editor/.test(read('content/ce/shared.md')), 'refuses to overwrite a change made in a code editor')
+    check(await tab.locator('#app-content-editor-words').inputValue() === 'Mine', 'and keeps what was typed')
+    await Promise.all([tab.waitForNavigation(), tab.getByRole('button', { name: 'Save and reload page' }).click()])
+    await tab.locator('#app-content-editor-error').waitFor({ state: 'visible' })
+    check(/Changed in a code editor/.test(read('content/ce/shared.md')), 'and saving again still does not overwrite it')
     await tab.keyboard.press('Escape')
     check(!await tab.locator('#app-content-editor-panel').isVisible(), 'Escape closes the panel')
+    await open('/ce/name')
+    check(!await tab.locator('#app-content-editor-panel').isVisible(), 'a refused save shows once')
+
+    // A file with Windows line endings, and a page longer than the screen
+    write('content/ce/name.md', NAME.replace(/\n/g, '\r\n').replace('[Body text]', '[Body text]\r\n\r\n' + 'Line\r\n\r\n'.repeat(80) + 'Last'))
+    const crlf = read('content/ce/name.md')
+    await open('/ce/name')
+    await tab.evaluate(() => window.scrollTo(0, 900))
+    await edit(tab.locator('#text .app-content-editor-mark p').nth(30), crlf.split('---\r\n')[2].trim().replace(/\r\n/g, '\n').replace('Last', 'End'))
+    check(read('content/ce/name.md') === crlf.replace('Last', 'End'), 'changes the text in a file with Windows line endings, and keeps them')
+    check(await tab.evaluate(() => window.scrollY) > 300, 'comes back to the same place on the page after a save')
 
     await open('/ce/yaml')
     await edit(tab.locator('h1 .app-content-editor-mark'), 'New: title')
@@ -179,14 +199,41 @@ const MARKS = /[⁢-⁤​‌]/
     const frame = tab.frameLocator('iframe')
     check(await frame.locator('h1').innerText() === 'For 1 year' && await frame.locator('.app-content-editor-bar, .app-content-editor-mark').count() === 0, 'a page shown inside another page has no editor')
 
-    const post = (form, origin) => context.request.post(URL + '/content-editor/save', { form, headers: { origin } }).then(r => r.status())
+    // Another website can send someone to any address on the prototype
+    const other = await browser.newContext()
+    const sent = await (await other.request.get(URL + '/ce/name?content-editor=on&content-editor-failed[file]=content/ce/name.md&content-editor-failed[words]=Theirs')).text()
+    check(/app-content-editor-bar/.test(sent) && !/app-content-editor-panel/.test(sent), 'an address cannot turn editing on or fill in the panel')
+    for (const dest of ['object', 'embed', 'frame']) {
+      check(!/app-content-editor/.test(await (await context.request.get(URL + '/ce/name', { headers: { 'Sec-Fetch-Dest': dest } })).text()), 'no editor in a page shown with <' + dest + '>')
+    }
+    await other.close()
+
+    // Files a save could damage
+    const title = async words => { await open('/ce/name'); await edit(tab.locator('h1 .app-content-editor-mark'), words) }
+    const latin = Buffer.from(NAME.replace('[Body text]', 'Caf\u00E9'), 'latin1')
+    fs.writeFileSync(path.join(KIT, 'content/ce/name.md'), latin)
+    await title('New')
+    check(await tab.locator('#app-content-editor-error').isVisible() && fs.readFileSync(path.join(KIT, 'content/ce/name.md')).equals(latin), 'refuses to save a file that is not UTF-8')
+    write('content/ce/name.md', NAME)
+    fs.renameSync(path.join(KIT, 'content/ce/name.md'), path.join(KIT, 'content/ce/real.md'))
+    fs.symlinkSync('real.md', path.join(KIT, 'content/ce/name.md'))
+    await title('New')
+    check(fs.lstatSync(path.join(KIT, 'content/ce/name.md')).isSymbolicLink() && /title: New/.test(read('content/ce/real.md')), 'saves through a link to another file, and keeps the link')
+
+    const post = (form, origin) => context.request.post(URL + '/content-editor/save', { form, headers: { origin }, maxRedirects: 0 }).then(r => r.status())
     const form = { 'content-editor-file': 'content/ce/shared.md', 'content-editor-keys': '["button"]', 'content-editor-was': 'Changed in a code editor', 'content-editor-words': 'x' }
     check(await post(form, 'http://service.example') === 403, 'refuses a save from another website')
-    check(await post({ ...form, 'content-editor-file': 'package.json', 'content-editor-keys': '[]', 'content-editor-was': read('package.json').trim() }, URL) === 422, 'refuses a file no page has linked')
+    const pkg = read('package.json')
+    await post({ ...form, 'content-editor-file': 'package.json', 'content-editor-keys': '[]', 'content-editor-was': pkg.trim() }, URL)
+    check(read('package.json') === pkg, 'refuses a file no page has linked')
 
-    const registered = execFileSync('node', ['-e', "let n = 0; const add = () => n++; require('./app/lib/content-editor').routes({ use: add, post: add }); console.log(n)"], { cwd: KIT, env: { ...process.env, NODE_ENV: 'production' }, encoding: 'utf8' })
-    check(registered.trim() === '0', 'adds nothing to a hosted prototype')
+    const registered = env => execFileSync('node', ['-e', "let n = 0; const add = () => n++; require('./app/lib/content-editor').routes({ use: add, post: add }); console.log(n)"], { cwd: KIT, env: { ...process.env, NODE_ENV: '', DYNO: '', ...env }, encoding: 'utf8' }).trim()
+    check(registered({}) !== '0' && [{ NODE_ENV: 'production' }, { NODE_ENV: 'Production' }, { NODE_ENV: 'staging' }, { DYNO: 'web.1' }].every(env => registered(env) === '0'), 'adds nothing on Heroku, or when NODE_ENV is not development')
   } finally {
     await browser.close()
+    Object.entries(BEFORE).forEach(([file, text]) => write(file, text))
+    ADDED.forEach(f => fs.rmSync(path.join(KIT, f), { recursive: true, force: true }))
+    // Let the kit finish restarting
+    await new Promise(resolve => setTimeout(resolve, 8000))
   }
 })().catch(function (err) { console.error(err); process.exit(1) })

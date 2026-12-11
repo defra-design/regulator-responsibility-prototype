@@ -1,6 +1,7 @@
 /**
  * The content markdown editor: see, and change, the markdown behind each page
- * from the page itself. On your own computer only, never on a hosted prototype.
+ * from the page itself. For your own computer: it is off on Heroku and whenever
+ * NODE_ENV is anything but development.
  *
  * link(file, words, keys) ties words to the markdown file they come from. The
  * prototype calls it wherever it hands words to a page:
@@ -29,18 +30,23 @@ const PROJECT = path.join(__dirname, '..', '..')
 const VIEWS = path.join(PROJECT, 'app', 'views')
 const PREFIX = '/content-markdown'
 const SESSION_KEY = 'content-editor'
+const FAILED_KEY = 'content-editor-failed'
+// Both are kept beside the kit's session data, not in it: any address can set
+// session data, with ?name=value
+// Put in the page itself, only in edit mode, so nothing extra is loaded
+const SCRIPT = fs.readFileSync(path.join(PROJECT, 'app', 'assets', 'content-editor', 'content-editor.js'), 'utf8')
 const TEMPLATES = 'includes/content-editor/'
-const allowed = () => !process.env.DYNO && process.env.NODE_ENV !== 'production'
+const allowed = () => !process.env.DYNO && ['', 'development'].includes(process.env.NODE_ENV || '')
 const relative = file => path.relative(PROJECT, file).split(path.sep).join('/')
 
 // ---- Linking words to their file --------------------------------------
 
 // START, the id in binary (ZERO and ONE), SEP, the words, END
-const START = '⁣'
-const SEP = '⁢'
-const END = '⁤'
-const ZERO = '​'
-const ONE = '‌'
+const START = '\u2063'
+const SEP = '\u2062'
+const END = '\u2064'
+const ZERO = '\u200B'
+const ONE = '\u200C'
 
 const request = new AsyncLocalStorage()
 const ids = new Map()
@@ -59,6 +65,11 @@ function link (file, words, keys = []) {
   const store = request.getStore()
   if (!store) return words
   const full = path.resolve(PROJECT, file)
+  const inside = path.relative(PROJECT, full)
+  if (!/\.(md|ya?ml)$/i.test(full) || inside.startsWith('..') || path.isAbsolute(inside)) {
+    console.warn('Content editor: ' + file + ' is not a markdown or YAML file in this project, so it cannot be edited.')
+    return words
+  }
   if (!linked.has(full)) linked.set(full, new Set())
   linked.get(full).add(store.page)
   return walk(full, words, keys, store)
@@ -86,7 +97,7 @@ const isYaml = file => /\.ya?ml$/i.test(file)
 
 function parts (text, file) {
   if (isYaml(file)) return { start: 0, yaml: text, body: text.length }
-  const m = /^(---[ \t]*\r?\n)([\s\S]*?\r?\n)??---[ \t]*(?:\r?\n|$)/.exec(text)
+  const m = /^(\uFEFF?---[ \t]*\r?\n)([\s\S]*?\r?\n)??---[ \t]*(?:\r?\n|$)/.exec(text)
   return m ? { start: m[1].length, yaml: m[2] || '', body: m[0].length } : { start: 0, yaml: '', body: 0 }
 }
 
@@ -96,7 +107,7 @@ function find (text, keys, file) {
   const p = parts(text, file)
   if (!keys.length) {
     if (isYaml(file)) return null
-    const from = p.body + /^(?:[ \t]*\r?\n)*/.exec(text.slice(p.body))[0].length
+    const from = p.body + /^\uFEFF?(?:[ \t]*\r?\n)*/.exec(text.slice(p.body))[0].length
     const words = text.slice(from).trimEnd()
     return { from, to: from + words.length, words }
   }
@@ -139,20 +150,20 @@ function save (name, keys, was, value) {
   const file = path.resolve(PROJECT, name)
   if (!linked.has(file)) throw new Error('Not a file this prototype has linked: ' + name)
   if (!Array.isArray(keys)) throw new Error('No keys')
-  const text = fs.readFileSync(file, 'utf8')
+  const bytes = fs.readFileSync(file)
+  const text = bytes.toString('utf8')
+  if (!Buffer.from(text).equals(bytes)) throw new Error('The file is not UTF-8, so saving would damage it')
   const at = find(text, keys, file)
-  if (!at || at.words !== was) throw new Error('The file has changed since the page was shown')
-  const next = setValue(text, keys, value, file)
-  const tmp = file + '.saving'
-  fs.writeFileSync(tmp, next)
-  fs.renameSync(tmp, file)
+  // A form sends every new line as \r\n, whatever the file has
+  if (!at || at.words.replace(/\r\n/g, '\n') !== was) throw new Error('The file has changed since the page was shown')
+  fs.writeFileSync(file, setValue(text, keys, value, file))
 }
 
 // Only from a page served on localhost, not another website. The port can
 // differ: the kit serves pages through a proxy that changes the Host.
-// shortcut: the kit's proxy listens on the whole network, so someone on the
-// same network who writes the request by hand can save; a browser cannot.
-// Bind the proxy to localhost if the network is not trusted.
+// shortcut: the kit's proxy listens on the whole network and hides who is
+// asking, so someone on the same network who writes the request by hand can
+// save. Run with USE_BROWSER_SYNC=false if the network is not trusted.
 const LOCALHOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/
 function isLocal (req) {
   const origin = String(req.headers.origin || '')
@@ -195,7 +206,7 @@ function usedOn (file, sources, thisPage) {
 
 // ---- The page ---------------------------------------------------------
 
-const unmark = html => html.replace(/[⁢-⁤​‌]/g, '')
+const unmark = html => html.replace(/[\u2062-\u2064\u200B\u200C]/g, '')
 // Places a mark must never be: inside a tag (attributes), and the contents of
 // title, script, style, textarea, option and comments
 const NO_MARKS = /<(title|script|style|textarea|option)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]*>/gi
@@ -207,7 +218,7 @@ function details (store) {
   const out = {}
   for (const id of store.used) {
     const { file, keys } = places[id]
-    if (!texts.has(file)) texts.set(file, { text: fs.readFileSync(file, 'utf8'), ...usedOn(file, sources, store.page) })
+    if (!texts.has(file)) texts.set(file, { text: fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '', ...usedOn(file, sources, store.page) })
     const at = find(texts.get(file).text, keys, file)
     if (!at) {
       console.warn('Content editor: ' + relative(file) + ' has no words at "' + keys.join('.') + '", so they cannot be edited. Check the keys given to link().')
@@ -238,13 +249,15 @@ function viewModel (store, html) {
 }
 
 function middleware (req, res, next) {
-  // A page shown inside another, such as a preview, gets no editor
-  if (!allowed() || req.method !== 'GET' || req.headers['sec-fetch-dest'] === 'iframe') return next()
+  // A page shown inside another gets no editor: a preview does not need it, and
+  // another website could hide it under something to click
+  if (!allowed() || req.method !== 'GET' || ['iframe', 'frame', 'object', 'embed'].includes(req.headers['sec-fetch-dest'])) return next()
   const viewing = req.path.startsWith(PREFIX + '/')
   if (viewing) req.url = req.url.slice(PREFIX.length)
-  const url = viewing ? req.originalUrl.slice(PREFIX.length) : req.originalUrl
+  // One slash at the start, so a link to it never leads to another website
+  const url = (viewing ? req.originalUrl.slice(PREFIX.length) : req.originalUrl).replace(/^\/+/, '/')
   const page = decodeURI(url.split('?')[0]).replace(/(.)\/$/, '$1')
-  const editing = !viewing && Boolean(req.session && req.session.data && req.session.data[SESSION_KEY] === 'on')
+  const editing = !viewing && Boolean(req.session && req.session[SESSION_KEY] === 'on')
   const store = { page, url, editing, used: new Set() }
   const render = res.render.bind(res)
   res.render = function (view, locals, callback) {
@@ -259,9 +272,11 @@ function middleware (req, res, next) {
         if (at < 0) return done(null, unmark(html))
         if (editing) html = html.replace(NO_MARKS, unmark)
         // So words holding "</script>" cannot end the script early
-        const data = editing ? JSON.stringify(details(store)).replace(/</g, '\\u003c') : null
+        const failed = editing ? req.session[FAILED_KEY] : null
+        if (editing) delete req.session[FAILED_KEY]
+        const data = editing ? JSON.stringify({ words: details(store), failed }).replace(/</g, '\\u003c') : null
         const end = html.lastIndexOf('</body>')
-        render(TEMPLATES + 'bar', { contentEditor: { editing, data, viewUrl: PREFIX + url, returnTo: url } }, (err, bar) =>
+        render(TEMPLATES + 'bar', { contentEditor: { editing, data, script: SCRIPT, viewUrl: PREFIX + url, returnTo: url } }, (err, bar) =>
           err ? done(err) : done(null, html.slice(0, end) + bar + html.slice(end)))
       } catch (e) { done(e) }
     })
@@ -275,24 +290,28 @@ function routes (router) {
   router.use(middleware)
   // The kit keeps every posted field in session data, so each is taken out again
   const FIELDS = ['return-to', 'file', 'keys', 'was', 'words'].map(f => 'content-editor-' + f)
-  const forget = req => FIELDS.forEach(f => delete req.session.data[f])
+  const forget = req => FIELDS.forEach(f => req.session.data && delete req.session.data[f])
+  const field = (req, f) => String(req.body['content-editor-' + f] || '').replace(/\r\n/g, '\n')
+  // A path on this prototype, never another website (//example.com)
+  const goBack = (req, res) => res.redirect(/^\/(?![/\\])/.test(field(req, 'return-to')) ? field(req, 'return-to') : '/')
   router.post('/content-editor/switch', function (req, res) {
-    req.session.data[SESSION_KEY] = req.session.data[SESSION_KEY] === 'on' ? 'off' : 'on'
-    const back = req.body['content-editor-return-to']
+    req.session[SESSION_KEY] = req.session[SESSION_KEY] === 'on' ? 'off' : 'on'
     forget(req)
-    // A path on this prototype, never another website (//example.com)
-    res.redirect(typeof back === 'string' && /^\/(?![/\\])/.test(back) ? back : '/')
+    goBack(req, res)
   })
   router.post('/content-editor/save', function (req, res) {
     forget(req)
-    if (!isLocal(req)) return res.status(403).json({ error: 'Only from this computer' })
-    const field = f => String(req.body['content-editor-' + f] || '')
+    if (!isLocal(req)) return res.sendStatus(403)
+    const [file, was, words] = ['file', 'was', 'words'].map(f => field(req, f))
+    let keys = null
     try {
-      save(field('file'), JSON.parse(field('keys') || 'null'), field('was'), field('words').replace(/\r\n/g, '\n'))
+      keys = JSON.parse(field(req, 'keys'))
+      save(file, keys, was, words)
     } catch (e) {
-      return res.status(422).json({ error: e.message })
+      // The page opens the panel again with what was typed, so it is not lost
+      req.session[FAILED_KEY] = { file, keys: Array.isArray(keys) ? keys : [], was, words, reason: e.message }
     }
-    res.json({ ok: true })
+    goBack(req, res)
   })
 }
 

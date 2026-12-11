@@ -19,11 +19,15 @@
     <h3 class="govuk-heading-s">Other pages that will change</h3>
     <ul class="govuk-list govuk-list--bullet" data-words-pages></ul>
   </div>
-  <form data-words-form novalidate>
+  <form method="post" action="/content-editor/save" data-words-form novalidate>
+    <input type="hidden" name="content-editor-return-to" value="{{ contentEditor.returnTo }}">
+    <input type="hidden" name="content-editor-file">
+    <input type="hidden" name="content-editor-keys">
+    <input type="hidden" name="content-editor-was">
     <div class="govuk-form-group" data-words-group>
       <label class="govuk-label govuk-label--s" for="app-content-editor-words" data-words-key></label>
       <p class="govuk-error-message" id="app-content-editor-error" hidden><span class="govuk-visually-hidden">Error:</span> These words were not saved. The file could not be written, or the key no longer exists. Try again, or edit the file instead.</p>
-      <textarea class="govuk-textarea" id="app-content-editor-words" rows="8"></textarea>
+      <textarea class="govuk-textarea" id="app-content-editor-words" name="content-editor-words" rows="8"></textarea>
     </div>
     <div class="govuk-button-group">
       <button type="submit" class="govuk-button">Save and reload page</button>
@@ -32,5 +36,5 @@
   </form>
 </div>
 <script type="application/json" id="app-content-editor-data">{{ contentEditor.data | safe }}</script>
-<script src="/public/content-editor/content-editor.js"></script>
+<script>{{ contentEditor.script | safe }}</script>
 {% endif %}
