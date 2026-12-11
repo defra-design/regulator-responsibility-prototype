@@ -1,7 +1,8 @@
 /**
  * The content markdown editor: see, and change, the markdown behind each page
- * from the page itself. For your own computer: it is off on Heroku and whenever
- * NODE_ENV is anything but development.
+ * from the page itself. For your own computer only: it is off on Heroku, whenever
+ * NODE_ENV is anything but development, and for every request from anywhere else
+ * (content-editor-local.js).
  *
  * link(file, words, keys) ties words to the markdown file they come from. The
  * prototype calls it wherever it hands words to a page:
@@ -24,6 +25,7 @@ const path = require('path')
 const { isDeepStrictEqual } = require('util')
 const { AsyncLocalStorage } = require('async_hooks')
 const YAML = require('yaml')
+const { atThisComputer } = require('./content-editor-local')
 
 const PROJECT = path.join(__dirname, '..', '..')
 const VIEWS = path.join(PROJECT, 'app', 'views')
@@ -160,9 +162,7 @@ function save (name, keys, was, value) {
 
 // Only from a page served on localhost, not another website. The port can
 // differ: the kit serves pages through a proxy that changes the Host.
-// shortcut: the kit's proxy listens on the whole network and hides who is
-// asking, so someone on the same network who writes the request by hand can
-// save. Set "useBrowserSync": false in app/config.json if it is not trusted.
+// Who really sent it, before that proxy, is checked by atThisComputer.
 const LOCALHOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/
 function isLocal (req) {
   const origin = String(req.headers.origin || '')
@@ -250,7 +250,7 @@ function viewModel (store, html) {
 function middleware (req, res, next) {
   // A page shown inside another gets no editor: a preview does not need it, and
   // another website could hide it under something to click
-  if (!allowed() || req.method !== 'GET' || ['iframe', 'frame', 'object', 'embed'].includes(req.headers['sec-fetch-dest'])) return next()
+  if (!allowed() || !atThisComputer(req) || req.method !== 'GET' || ['iframe', 'frame', 'object', 'embed'].includes(req.headers['sec-fetch-dest'])) return next()
   const viewing = req.path.startsWith(PREFIX + '/')
   if (viewing) req.url = req.url.slice(PREFIX.length)
   // One slash at the start, so a link to it never leads to another website
@@ -293,6 +293,7 @@ function routes (router) {
   const field = (req, f) => String(req.body['content-editor-' + f] || '').replace(/\r\n/g, '\n')
   // A path on this prototype, never another website (//example.com)
   const goBack = (req, res) => res.redirect(/^\/(?![/\\])/.test(field(req, 'return-to')) ? field(req, 'return-to') : '/')
+  router.use('/content-editor', (req, res, next) => atThisComputer(req) ? next() : res.sendStatus(403))
   router.post('/content-editor/switch', function (req, res) {
     req.session[SESSION_KEY] = req.session[SESSION_KEY] === 'on' ? 'off' : 'on'
     forget(req)

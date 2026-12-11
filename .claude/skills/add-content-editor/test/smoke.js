@@ -33,7 +33,7 @@ const write = (file, text) => {
 const read = file => fs.readFileSync(path.join(KIT, file), 'utf8')
 // Put back at the end, so the next skill's test gets the kit as it was
 const BEFORE = { 'app/routes.js': read('app/routes.js'), 'app/filters.js': read('app/filters.js') }
-const ADDED = ['content/ce', 'app/views/ce', 'app/lib/ce-words.js', 'app/lib/content-editor.js', 'app/assets/content-editor', 'app/views/includes/content-editor']
+const ADDED = ['content/ce', 'app/views/ce', 'app/lib/ce-words.js', 'app/lib/content-editor.js', 'app/lib/content-editor-local.js', 'app/assets/content-editor', 'app/views/includes/content-editor']
 
 // Before anything is changed, so a kit without it is left alone
 const { chromium } = require('module').createRequire(path.join(KIT, 'package.json'))('playwright')
@@ -227,6 +227,24 @@ module.exports = function (name) {
     const pkg = read('package.json')
     await post({ ...form, 'content-editor-file': 'package.json', 'content-editor-keys': '[]', 'content-editor-was': pkg.trim() }, URL)
     check(read('package.json') === pkg, 'refuses a file no page has linked')
+
+    // Anyone not at this computer, as the kit's proxy sees them
+    const network = Object.values(require('os').networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)
+    const here = new global.URL(URL)
+    const away = [['a tunnel', here.hostname, { 'x-forwarded-for': '203.0.113.5' }], ['another website pointed here', here.hostname, { host: 'service.example' }]]
+    if (network) away.push(['another computer on the network, with a forged Host', network.address, {}])
+    const ask = (host, method, page, headers) => new Promise((resolve, reject) => {
+      require('http').request({ host, port: here.port, method, path: page, headers: { host: here.host, origin: URL, ...headers } }, res => {
+        let body = ''
+        res.on('data', d => { body += d }).on('end', () => resolve({ status: res.statusCode, body }))
+      }).on('error', reject).end()
+    })
+    check(/app-content-editor-bar/.test((await ask(here.hostname, 'GET', '/ce/name', {})).body), 'the editor is on for someone at this computer')
+    for (const [who, host, headers] of away) {
+      const got = await ask(host, 'GET', '/ce/name', headers)
+      check(got.status === 200 && !/app-content-editor/.test(got.body) && (await ask(host, 'GET', '/content-markdown/ce/name', headers)).status === 404 &&
+        (await ask(host, 'POST', '/content-editor/save', headers)).status === 403 && (await ask(host, 'POST', '/content-editor/switch', headers)).status === 403, 'and off for ' + who)
+    }
 
     const registered = env => execFileSync('node', ['-e', "let n = 0; const add = () => n++; require('./app/lib/content-editor').routes({ use: add, post: add }); console.log(n)"], { cwd: KIT, env: { ...process.env, NODE_ENV: '', DYNO: '', ...env }, encoding: 'utf8' }).trim()
     check(registered({}) !== '0' && [{ NODE_ENV: 'production' }, { NODE_ENV: 'Production' }, { NODE_ENV: 'staging' }, { DYNO: 'web.1' }].every(env => registered(env) === '0'), 'adds nothing on Heroku, or when NODE_ENV is not development')

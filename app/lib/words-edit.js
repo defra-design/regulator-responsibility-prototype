@@ -19,10 +19,11 @@ const fs = require('fs')
 const path = require('path')
 const yaml = require('js-yaml')
 const pageContent = require('./page-content')
+const { atThisComputer } = require('./words-edit-local')
 
 const VIEWS = path.join(__dirname, '..', 'views')
 const SESSION_KEY = 'words-edit'
-const allowed = () => !process.env.DYNO && process.env.NODE_ENV !== 'production'
+const allowed = () => !process.env.DYNO && ['', 'development', 'test'].includes(process.env.NODE_ENV || '')
 const { START, SEP, END, ZERO, ONE } = pageContent.MARKS
 
 // ---- Saving one value -------------------------------------------------
@@ -113,10 +114,7 @@ function save (name, keys, value) {
 // Only from a page served on localhost (not another website). The port can
 // differ: npm run dev serves pages on 3000 through a proxy that changes the
 // Host to the app's own port.
-// shortcut: the proxy on 3000 listens on the whole network and sends no
-// forwarded headers, so someone on the same network who writes the request by
-// hand (with a localhost Origin) can save; a browser cannot. Upgrade if the
-// prototype is run on an untrusted network: bind the proxy to localhost.
+// Who really sent it, before that proxy, is checked by atThisComputer.
 const LOCALHOST = /^(localhost|127\.0\.0\.1)(:\d+)?$/
 function isLocal (req) {
   const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
@@ -156,7 +154,7 @@ function finish (html, reach) {
 }
 
 function middleware (req, res, next) {
-  if (!allowed() || req.method !== 'GET' || !req.path.startsWith('/v4/')) return next()
+  if (!allowed() || !atThisComputer(req) || req.method !== 'GET' || !req.path.startsWith('/v4/')) return next()
   const on = Boolean(req.session && req.session.data && req.session.data[SESSION_KEY] === 'on')
   // The switch, in the v4 footer beside the link to the words view
   res.locals.wordsEdit = { on, returnTo: req.originalUrl }
@@ -181,6 +179,7 @@ function routes (router) {
   // for this tool and taken out again.
   const FIELDS = ['words-edit-return-to', 'words-edit-name', 'words-edit-keys', 'words-edit-words']
   const forget = req => FIELDS.forEach(f => delete req.session.data[f])
+  router.use('/words-edit', (req, res, next) => atThisComputer(req) ? next() : res.status(403).json({ error: 'Only from this computer' }))
   router.post('/words-edit/switch', function (req, res) {
     req.session.data[SESSION_KEY] = req.session.data[SESSION_KEY] === 'on' ? 'off' : 'on'
     const back = req.body['words-edit-return-to']

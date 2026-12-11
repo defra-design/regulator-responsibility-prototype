@@ -22,12 +22,13 @@ On the user's own computer, every page gets two links at the bottom:
 - **Content markdown** lists every markdown file the page used, its words, and
   the other pages that use the same file.
 
-The editor is off on Heroku, and whenever `NODE_ENV` is set to anything but
-`development`. `npm start` turns it off too, unless `NODE_ENV` is `development`. It
-is on wherever `npm run dev` runs, so **never add it to a prototype that is hosted
-with `npm run dev`**, or shared through a tunnel or Codespaces: anyone who can open
-the prototype could change its files. Ask the user how the prototype is hosted
-before step 2. If it is hosted that way, stop.
+The editor works only for someone at the computer the prototype runs on, at a
+`localhost` address. It is off on Heroku, whenever `NODE_ENV` is set to anything but
+`development`, and with `npm start` unless `NODE_ENV` is `development`. With
+`npm run dev` it is also off for every request from another computer, a tunnel such
+as ngrok, or Codespaces. Never weaken these checks
+(`app/lib/content-editor-local.js`), even if the user wants to edit from another
+computer.
 
 **Connecting the pages is most of the work, and it is your job.** Copying the
 files in step 2 adds the two links but connects nothing: the editor cannot work
@@ -89,6 +90,7 @@ Before you change anything, save the HTML of every page in a folder outside the
 project. Step 4 compares against it.
 
 1. Check that none of these exist: `app/lib/content-editor.js`,
+   `app/lib/content-editor-local.js`,
    `app/assets/content-editor/`, `app/views/includes/content-editor/`. If one
    does, stop and ask: the editor may already be there.
 2. Copy the files: `cp -R <skill>/files/app .`
@@ -238,10 +240,10 @@ Tell the user about any of these that affect their prototype:
 - A YAML value that other values copy (`&name` and `*name`) cannot be changed
   from the page. A `.yaml` file that holds more than one document cannot either.
 - It does not commit or push. Saved words are ordinary changes in git.
-- Someone on the same network can open the prototype, as with any kit prototype,
-  and if they write the save request by hand could change words in a linked file.
-  To stop the change, add `"useBrowserSync": false` to `app/config.json`. Pages
-  then do not reload by themselves when a file changes.
+- It does not work at an address other than `localhost` or `127.0.0.1`, even on the
+  same computer.
+- It cannot recognise a tunnel that forwards raw connections, such as `ssh -R`.
+  Tell the user not to share the prototype that way.
 - The editor changes only `.md`, `.yaml` and `.yml` files inside the project, saved
   as UTF-8. Text below the front matter over about 25KB can be too long to save.
 
