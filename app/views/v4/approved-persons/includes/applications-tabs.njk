@@ -53,6 +53,9 @@
 
   {% set id = activeSpec.id %}
   {% set kind = activeSpec.kind %}
+  {# A completed application cannot be opened and cancelled, so Completed
+     has no checkboxes and no assign buttons here (user, 10 Dec 2026). #}
+  {% set selKind = "" if kind == "completed" else kind %}
   {% set tab = activeSpec.tab %}
   {% set captionText = activeSpec.captionText %}
   {% set summaryText = activeSpec.summaryText | replace("{n_s}", "s" if tab.count != 1 else "") %}
@@ -62,16 +65,16 @@
     </p>
     {% if tab.data and tab.data.length > 0 %}
       {# Horizontal scroll on narrow viewports so the table never overflows the page. #}
-      {{ alloc.errorOpen(kind, id) }}
-      {{ alloc.buttons(kind, id, allocActionBase, captionText, _words.buttonsNoun) }}
-      {{ alloc.open(kind) }}
+      {{ alloc.errorOpen(selKind, id) }}
+      {{ alloc.buttons(selKind, id, allocActionBase, captionText, _words.buttonsNoun) }}
+      {{ alloc.open(selKind) }}
       <div class="moj-scrollable-pane" role="region" tabindex="0">
       {# Sorted and paged by the route, 20 a page. Ties go A to Z by name. #}
       <table class="govuk-table v4-compact-table">
         <caption class="govuk-table__caption govuk-visually-hidden">{{ captionText }}</caption>
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
-            {{ alloc.headLead(kind, id) }}
+            {{ alloc.headLead(selKind, id) }}
             {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: _words.columns.orgName, sort: listSort, firstColumn: true }) }}
             {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: _words.columns.orgId, sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "organisationType", columnLabel: _words.columns.organisationType, sort: listSort }) }}
@@ -82,7 +85,7 @@
         <tbody class="govuk-table__body">
           {% for app in listRows %}
             <tr class="govuk-table__row">
-              {{ alloc.rowLead(kind, id, app.id, app.organisation) }}
+              {{ alloc.rowLead(selKind, id, app.id, app.organisation) }}
               {# Lands on the tab that holds this application (user, 3 Dec 2026). #}
               <td class="govuk-table__cell" data-sort-value="{{ app.organisation | lower }}"><a class="govuk-link govuk-link--no-visited-state" href="/{{ version }}/manage-organisation/organisation-details?id={{ app.submissionId | urlencode }}&view=new">{{ app.organisation }}</a></td>
               <td class="govuk-table__cell">{{ app.submissionId }}</td>
@@ -96,8 +99,8 @@
         </tbody>
       </table>
       </div>
-      {{ alloc.close(kind) }}
-      {{ alloc.errorClose(kind, id) }}
+      {{ alloc.close(selKind) }}
+      {{ alloc.errorClose(selKind, id) }}
 
       {# The package's pagination reads `pagination` and shows nothing for one page. #}
       {% set pagination = listPagination %}
