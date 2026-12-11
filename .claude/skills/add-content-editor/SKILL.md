@@ -2,11 +2,11 @@
 name: add-content-editor
 description: >
   For GOV.UK Prototype Kit prototypes only. Add the content markdown editor to
-  a prototype whose words already live in markdown files: a content designer
-  selects words on the page, changes them in a side panel, and the change is
-  saved to the markdown file they came from. Checks first that the prototype
-  is a content markdown prototype, then links each rendered page to the
-  markdown files behind it. Use when the user says "/add-content-editor",
+  a prototype whose words already live in markdown or YAML files: a content
+  designer selects words on the page, changes them in a side panel, and the
+  change is saved to the file they came from. Checks first that the prototype
+  is a content markdown prototype, then does the work of connecting every
+  rendered page to the files behind it. Use when the user says "/add-content-editor",
   "add the content editor", "add the content markdown GUI", "edit content on
   the page", "edit the markdown from the browser", or "link the pages to
   their markdown files". Not for moving words out of templates into markdown.
@@ -24,6 +24,16 @@ On the user's own computer, every page gets two links at the bottom:
 
 A hosted prototype gets neither.
 
+**Connecting the pages is most of the work, and it is your job.** Copying the
+files in step 2 adds the two links but connects nothing: the editor cannot work
+out from a URL which files a page uses. Every prototype reads its files in its
+own way, so you must find that code and change it, in step 3. The skill is not
+finished until step 4 shows every page connected. Do not stop after step 2, and
+do not leave the connecting to the user.
+
+In these steps, "markdown file" also means a `.yaml` or `.yml` file that holds
+the words of a page.
+
 `<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/add-content-editor` in this repo. v4 here already has its own version (`app/lib/words-edit.js`, `app/lib/content-view.js`, `app/lib/page-content.js`), which this one was made from: never install this one over it. The two are separate code, so a fix to one may be needed in the other<!-- /repo-only -->.
 
 ## 1. Check it is a content markdown prototype
@@ -33,11 +43,12 @@ Run these from the project root. Change nothing until all of them pass.
 1. `package.json` lists `govuk-prototype-kit` version 14 or later in
    `dependencies`. The skill is tested on version 14. On 13, say so and ask
    before going on.
-2. **The pages' words come from `.md` files.** Find the files, then find the
-   code that reads them: search `app/` for `.md`, `yaml`, `gray-matter`,
-   `marked` and `readFile`. Open one page's template and its markdown file, and
+2. **The pages' words come from `.md`, `.yaml` or `.yml` files.** Find the
+   files, then find the code that reads them: search `app/` for `.md`, `yaml`,
+   `yml`, `gray-matter`, `marked` and `readFile`. Open one page's template and its markdown file, and
    confirm that the words on the page come from the file.
-3. Each file is YAML front matter between `---` lines, text below it, or both.
+3. Each `.md` file is YAML front matter between `---` lines, text below it, or
+   both. Each `.yaml` or `.yml` file is one YAML document.
 4. The prototype reads a changed file again without a restart. If it keeps
    files in memory and never checks them, a saved change will not show.
 
@@ -62,8 +73,37 @@ them, and say the editor will work on those only.
 
 ## 3. Link each page to its markdown files
 
-This is the step that differs in every prototype. The editor gives you one
-function. Call it wherever the prototype hands words to a page:
+This is the step that differs in every prototype.
+
+### Find which files each page uses
+
+Trace it in the code. Do not guess from matching names. Start from the URL and
+follow it to the file:
+
+1. **URL to template.** Is there a route for it in `app/routes.js` or a file it
+   loads, or does the kit serve the template with the same path? One route with
+   a parameter, such as `/:page`, can serve many pages.
+2. **Template to words.** Where does each piece of wording come from: a function
+   the template calls, a value the route passes to `res.render`, or an engine
+   that builds the page? Follow its layouts, includes and macros too.
+3. **Words to file.** Which function reads the file, how does it build the file's
+   path, and does it keep the result in memory?
+
+Write down a table with a row for every page, and keep it for step 4:
+
+| Page | Served by | Code that hands over the words | Markdown files |
+|---|---|---|---|
+
+Then list every markdown file in the prototype's content folders. Each one is
+in the table, or you can say why not, such as a README or a file nothing uses.
+
+If you cannot tell where a page's words come from, ask the user. Do not link it
+to a file that only looks right: a save would change the wrong words.
+
+### Link the words
+
+The editor gives you one function. Call it wherever the prototype hands words to
+a page. Use the fewest places that cover every row of the table:
 
 ```js
 const { link } = require('./content-editor')
@@ -73,6 +113,8 @@ link(file, option.label, ['options', 0, 'label'])  // one value, and the keys th
 link(file, html, [])                               // the text below the front matter
 ```
 
+A `.yaml` or `.yml` file is all front matter, so use the first two only.
+
 `file` is the markdown file's path, from the project root or in full. `link`
 returns the same words, with invisible marks when editing is on.
 
@@ -81,6 +123,10 @@ Choose the place by how the prototype reads its files:
 - **Templates ask for a words file**, such as `{{ words("apply/start").title }}`.
   Link the whole front matter in that function, on the way out:
   `return link(file, load(name))`.
+- **A route passes the words to the page.** Link them in the route:
+  `res.render('apply/start', { content: link(file, content) })`.
+- **The words are read once, when the prototype starts.** Keep that, and link
+  them where each request uses them, not where they are read.
 - **An engine builds the page from the markdown file.** Link each piece where
   the engine builds what it gives the template, after it has filled in data and
   turned markdown into HTML:
@@ -109,8 +155,10 @@ Rules:
 
 1. Start the prototype and open every page that uses markdown, including shared
    layouts, headers and footers. For each one, open
-   `/content-markdown/<page path>` and compare its list with the files that the
-   page should use.
+   `/content-markdown/<page path>` and compare its list with the page's row in
+   the table from step 3. A file missing from the list is not linked: go back
+   and link it. Where a page shows different words for different answers or
+   users, open it each way.
 2. Turn on **Edit content markdown**. Every piece of wording from a markdown
    file should have a dashed outline. For any that does not, add the missing
    `link`.
@@ -135,6 +183,8 @@ Tell the user about any of these that affect their prototype:
   name. For an engine, it lists the pages opened since the prototype started. If
   files are shared between an engine's pages, open those pages first.
 - All the text below the front matter is one piece, edited as markdown.
+- A YAML value that other values copy (`&name` and `*name`) cannot be changed
+  from the page. A `.yaml` file that holds more than one document cannot either.
 - It does not commit or push. Saved words are ordinary changes in git.
 - Someone on the same network who writes the save request by hand could change
   words in a linked file. A website cannot. Do not use it on a network you do

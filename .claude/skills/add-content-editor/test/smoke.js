@@ -9,7 +9,7 @@
  *
  * Makes two pages whose words are in markdown files, adds the editor as
  * SKILL.md says, then edits words in a browser: a value, a list item, the text
- * below the front matter and a shared file. Exits non-zero on the first failure.
+ * below the front matter, a shared file and a plain YAML file. Exits non-zero on the first failure.
  */
 const fs = require('fs')
 const path = require('path')
@@ -53,10 +53,19 @@ note: |-
 `
 write('content/ce/name.md', NAME)
 write('content/ce/shared.md', '---\nbutton: Continue\n---\n')
+// The same words as plain YAML, with no --- lines
+const PLAIN = `# The plain page
+title: Plain title
+steps:
+  - First step # the first
+  - Second step
+`
+write('content/ce/plain-words.yaml', PLAIN)
 write('app/lib/ce-words.js', `const fs = require('fs')
 const YAML = require('yaml')
 const { link } = require('./content-editor')
 module.exports = function (name) {
+  if (name.endsWith('.yaml')) return { words: link('content/' + name, YAML.parse(fs.readFileSync('content/' + name, 'utf8'))) }
   const file = 'content/' + name + '.md'
   const [, front, body] = /^---\\n([\\s\\S]*?)\\n---\\n([\\s\\S]*)$/.exec(fs.readFileSync(file, 'utf8'))
   const words = YAML.parse(front)
@@ -70,6 +79,8 @@ const page = body => '{% extends "layouts/main.html" %}\n{% set name = ceWords("
 write('app/views/ce/name.html', page('<h1>{{ name.words.title }}</h1><p id="note">{{ name.words.note }}</p>{% for o in name.words.options %}<label data-label="{{ o.label }}">{{ o.label }}</label>{% endfor %}<div id="text">{{ name.html | safe }}</div>'))
 write('app/views/ce/other.html', page('<h1>{{ ceWords("ce/shared").words.button }}</h1>'))
 write('app/views/ce/plain.html', '{% extends "layouts/main.html" %}{% block content %}<h1>No words file</h1>{% endblock %}')
+
+write('app/views/ce/yaml.html', '{% extends "layouts/main.html" %}{% set w = ceWords("ce/plain-words.yaml").words %}{% block content %}<h1>{{ w.title }}</h1>{% for s in w.steps %}<p class="step">{{ s }}</p>{% endfor %}{% endblock %}')
 
 // Added the way SKILL.md says
 fs.cpSync(path.join(SKILL, 'files', 'app'), path.join(KIT, 'app'), { recursive: true })
@@ -131,6 +142,13 @@ const MARKS = /[⁢-⁤​‌]/
     check(/Changed in a code editor/.test(read('content/ce/shared.md')), 'refuses to overwrite a change made in a code editor')
     await tab.keyboard.press('Escape')
     check(!await tab.locator('#app-content-editor-panel').isVisible(), 'Escape closes the panel')
+
+    await open('/ce/yaml')
+    await edit(tab.locator('h1 .app-content-editor-mark'), 'New: title')
+    await edit(tab.locator('.step .app-content-editor-mark').first(), 'New step')
+    check(read('content/ce/plain-words.yaml') === PLAIN.replace('Plain title', '"New: title"').replace('First step', 'New step'), 'changes a value and a list item in a plain YAML file, and nothing else')
+    await open('/content-markdown/ce/yaml')
+    check(/content\/ce\/plain-words\.yaml[\s\S]*steps\.0/.test(await tab.locator('main').innerText()), 'the markdown view lists a plain YAML file')
 
     const post = (form, origin) => context.request.post(URL + '/content-editor/save', { form, headers: { origin } }).then(r => r.status())
     const form = { 'content-editor-file': 'content/ce/shared.md', 'content-editor-keys': '["button"]', 'content-editor-was': 'Changed in a code editor', 'content-editor-words': 'x' }

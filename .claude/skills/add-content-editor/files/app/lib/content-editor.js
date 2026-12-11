@@ -9,6 +9,8 @@
  *   link(file, option.label, ['options', 0, 'label'])   one value
  *   link(file, html, [])                           the text below the front matter
  *
+ * A .yaml or .yml file is all front matter: it has no text below.
+ *
  * It notes the file for the page being rendered. In edit mode it also wraps the
  * words in invisible characters, which survive escaping, markdown and macros,
  * so the browser script can outline the words and knows what to save.
@@ -80,16 +82,20 @@ function walk (file, words, keys, store) {
 
 // ---- Reading and saving one value -------------------------------------
 
-function parts (text) {
+const isYaml = file => /\.ya?ml$/i.test(file)
+
+function parts (text, file) {
+  if (isYaml(file)) return { start: 0, yaml: text, body: text.length }
   const m = /^(---[ \t]*\r?\n)([\s\S]*?\r?\n)??---[ \t]*(?:\r?\n|$)/.exec(text)
   return m ? { start: m[1].length, yaml: m[2] || '', body: m[0].length } : { start: 0, yaml: '', body: 0 }
 }
 
 // Where the value is in the file's text, and the words it holds. Null when
 // there is no text there: a missing key, a group, a number.
-function find (text, keys) {
-  const p = parts(text)
+function find (text, keys, file) {
+  const p = parts(text, file)
   if (!keys.length) {
+    if (isYaml(file)) return null
     const from = p.body + /^(?:[ \t]*\r?\n)*/.exec(text.slice(p.body))[0].length
     const words = text.slice(from).trimEnd()
     return { from, to: from + words.length, words }
@@ -99,9 +105,8 @@ function find (text, keys) {
   return { from: p.start + node.range[0], to: p.start + node.range[1], words: node.value }
 }
 
-function read (text) {
-  const p = parts(text)
-  return { words: YAML.parse(p.yaml), body: find(text, []).words }
+function read (text, file) {
+  return { words: YAML.parse(parts(text, file).yaml), body: isYaml(file) ? '' : find(text, [], file).words }
 }
 
 // Safe without quotes in any YAML reader; anything else is double quoted
@@ -110,10 +115,10 @@ const plain = value => /^[A-Za-z][^\r\n\t]*$/.test(value) && value === value.tri
   !/:( |$)| #/.test(value) && !/^(true|false|null|yes|no|on|off|y|n)$/i.test(value)
 
 // The file's text with one value changed, or throws
-function setValue (text, keys, value) {
-  const at = find(text, keys)
+function setValue (text, keys, value, file) {
+  const at = find(text, keys, file)
   if (!at) throw new Error('No words at ' + keys.join('.'))
-  const expected = read(text)
+  const expected = read(text, file)
   if (keys.length) keys.slice(0, -1).reduce((o, k) => o[k], expected.words)[keys[keys.length - 1]] = value
   else expected.body = value = (text.includes('\r\n') ? value.replace(/\n/g, '\r\n') : value).trimEnd()
   const tries = keys.length ? [...(plain(value) ? [value] : []), JSON.stringify(value)] : [value]
@@ -122,7 +127,7 @@ function setValue (text, keys, value) {
   for (const t of tries) {
     const next = text.slice(0, at.from) + t + end + text.slice(at.to)
     try {
-      if (isDeepStrictEqual(read(next), expected)) return next
+      if (isDeepStrictEqual(read(next, file), expected)) return next
     } catch (e) {}
   }
   throw new Error('The file would not read back the same')
@@ -135,9 +140,9 @@ function save (name, keys, was, value) {
   if (!linked.has(file)) throw new Error('Not a file this prototype has linked: ' + name)
   if (!Array.isArray(keys)) throw new Error('No keys')
   const text = fs.readFileSync(file, 'utf8')
-  const at = find(text, keys)
+  const at = find(text, keys, file)
   if (!at || at.words !== was) throw new Error('The file has changed since the page was shown')
-  const next = setValue(text, keys, value)
+  const next = setValue(text, keys, value, file)
   const tmp = file + '.saving'
   fs.writeFileSync(tmp, next)
   fs.renameSync(tmp, file)
@@ -179,9 +184,10 @@ function pageSources () {
 
 // Pages whose templates ask for the file by name, such as words("apply/start"),
 // and pages seen using it since the prototype started
+const ENDING = /(\.content)?\.(md|ya?ml)$/i
 function usedOn (file, sources, thisPage) {
-  const bare = '/' + relative(file).replace(/(\.content)?\.md$/, '')
-  const asks = src => [...src.matchAll(/\w\(\s*["']([^"'\n]+)["']/g)].some(m => bare.endsWith('/' + m[1].replace(/^\//, '').replace(/(\.content)?\.md$/, '')))
+  const bare = '/' + relative(file).replace(ENDING, '')
+  const asks = src => [...src.matchAll(/\w\(\s*["']([^"'\n]+)["']/g)].some(m => bare.endsWith('/' + m[1].replace(/^\//, '').replace(ENDING, '')))
   return [...new Set(sources.filter(s => asks(s.src)).map(s => s.path).concat(...linked.get(file)))].filter(p => p !== thisPage).sort()
 }
 
@@ -200,7 +206,7 @@ function details (store) {
   for (const id of store.used) {
     const { file, keys } = places[id]
     if (!texts.has(file)) texts.set(file, { text: fs.readFileSync(file, 'utf8'), usedOn: usedOn(file, sources, store.page) })
-    const at = find(texts.get(file).text, keys)
+    const at = find(texts.get(file).text, keys, file)
     if (!at) {
       console.warn('Content editor: ' + relative(file) + ' has no words at "' + keys.join('.') + '", so they cannot be edited. Check the keys given to link().')
       continue
