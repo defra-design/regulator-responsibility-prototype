@@ -166,13 +166,14 @@ The whole-lane Download report (CSV) is the admin user's only, except on
 certificates, where the basic user has it too. On every section (certificates
 2 Nov 2026, the others 3 Nov 2026) the admin user's tabs follow who holds the
 work: Unassigned offers Assign and Assign to me, Assigned to others and
-Assigned to me offer Unassign only, and Completed lists every decided case,
+Assigned to me offer Unassign only, and Completed lists every decided case nobody holds,
 with whoever decided each row in Actioned by (Assigned to on the other tabs).
 A decided case is held by no one, so Completed offers Assign and Assign to me:
 whoever cancels a case takes it there first (user, 2 Dec 2026, brief
 `briefs/2026-12-02-action-only-assigned-cases.md`). While someone holds a
-decided case it is also listed in Assigned to me or Assigned to others (a basic
-user's To action), where it can be unassigned like any other (user, 3 Dec 2026). A basic user's Completed holds only what
+decided case it moves to Assigned to me or Assigned to others (a basic
+user's To action), where it can be unassigned like any other (user, 3 Dec 2026),
+and leaves Completed: a submission is in one tab at a time (user, 11 Dec 2026). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and

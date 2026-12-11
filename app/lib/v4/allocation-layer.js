@@ -586,7 +586,8 @@ function createAllocation (config) {
       return Object.assign({}, r, { allocatedToName: r.actionedBy || r.allocatedToName })
     })
     // A decided case someone has been assigned, to cancel it, sits in the
-    // work tabs like any held case, so it can be unassigned (user, 3 Dec 2026).
+    // work tabs like any held case, so it can be unassigned (user, 3 Dec 2026),
+    // and not in Completed: a row is in one tab at a time (user, 11 Dec 2026).
     var held = byHolder(rows.filter(function (r) { return isActive(r) || !!r.allocatedTo }), user.id)
     var mine = held.mine
 
@@ -601,7 +602,9 @@ function createAllocation (config) {
       mineTab: tab(mine),
       toActionTab: tab(mine),
       // The basic user's Completed holds only what they decided.
-      completedTab: tab(admin ? done : done.filter(function (r) { return r.allocatedToName === user.name }))
+      completedTab: tab(done.filter(function (r) {
+        return admin ? !r.allocatedTo : r.allocatedTo !== user.id && r.allocatedToName === user.name
+      }))
     }
 
     if (admin) {
@@ -1114,11 +1117,11 @@ function createAllocation (config) {
   // The tab a row sits in for the signed-in user, by the same rules as
   // listLocals, so a details page's back link returns to it.
   function tabFor (req, row) {
-    if (!isActive(row)) return 'completed'
-    if (!isAdmin(req)) return 'to-action'
     var holder = stamp(req, [row])[0].allocatedTo
-    if (!holder) return 'unassigned'
-    return holder === (req.session.data.currentUser || {}).id ? 'mine' : 'team'
+    var isMine = !!holder && holder === (req.session.data.currentUser || {}).id
+    if (!isAdmin(req)) return isActive(row) || isMine ? 'to-action' : 'completed'
+    if (!holder) return isActive(row) ? 'unassigned' : 'completed'
+    return isMine ? 'mine' : 'team'
   }
 
   // Who holds each active row: the one split every list's tabs are built from.

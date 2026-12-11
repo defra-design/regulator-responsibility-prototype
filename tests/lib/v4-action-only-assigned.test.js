@@ -97,6 +97,27 @@ test('assigning active work still moves the producer\'s active work, not its dec
   expect(bag().A).toBe('')
 })
 
+// A decided case someone holds leaves Completed for the holder's tab, and the
+// details page's back link follows it (user, 11 Dec 2026).
+test('a decided case is in one tab at a time: with its holder, or in Completed', () => {
+  const { rows, alloc, req } = setup()
+  rows[2].actionedBy = 'Me'
+  const row = rows[2]
+  req.query = {}
+  const tabs = ['unassignedTab', 'mineTab', 'teamTab', 'completedTab']
+  const where = (persona, holder) => {
+    req.session.data['a21-persona'] = persona
+    req.session.data['a21-test-allocations'] = { A: '', 'A-R1': '', B: holder }
+    const locals = alloc.listLocals(req, alloc.stamp(req, [row]))
+    return [tabs.filter(t => locals[t].count).join(), alloc.tabFor(req, row)]
+  }
+  expect(where('admin-user', '')).toEqual(['completedTab', 'completed'])
+  expect(where('admin-user', 'me')).toEqual(['mineTab', 'mine'])
+  expect(where('admin-user', 'someone')).toEqual(['teamTab', 'team'])
+  expect(where('basic-user', 'me')).toEqual(['mineTab', 'to-action'])
+  expect(where('basic-user', '')).toEqual(['completedTab', 'completed'])
+})
+
 // Brief 2026-12-09-assign-to-me-on-details-pages: the details page's Assign
 // to me and Unassign links. Only the admin user, only an open case; a
 // refused click changes nothing and shows no banner (S1, S2, S10, S11, S18).

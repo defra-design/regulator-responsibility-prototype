@@ -1212,14 +1212,40 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   }).sort(byKeyThenName('pendingSortKey'))
 
   // The list tabs: pending work split by who holds it, then what is done.
-  // An accepted certificate someone has been assigned, to cancel it, sits in
-  // the work tabs like any held case, so it can be unassigned (user, 3 Dec 2026).
+  // A decided certificate someone has been assigned sits in the work tabs like
+  // any held case, so it can be unassigned (user, 3 Dec 2026), and not in
+  // Completed: a submission is in one tab at a time (user, 11 Dec 2026).
   var heldAccepted = allCerts.filter(function (c) {
     return c.reviewStatus === 'Accepted' && !!c.allocatedTo
   }).map(function (cert) {
     return Object.assign({}, cert, deriveDisplayStatus(cert), { dateSortKey: cert.submittedAt || 'zzzz' })
   })
-  var held = alloc.byHolder(pending.concat(heldAccepted), currentUserId)
+  // One row per cancelled submission, with whoever cancelled it.
+  var cancellations = cocUtils.buildCancellationRows(allCerts, function (cert) {
+    return submissionUrlsFor(cert, journeyBase)
+  }).data
+  // An earlier cancellation is another submission, so the holder does not move it.
+  var heldCancelled = {}
+  allCerts.forEach(function (c) {
+    if (c.reviewStatus === 'Cancelled' && c.allocatedTo) heldCancelled[c.orgId] = c
+  })
+  var isHeldCancellation = function (row) { return row.isLatestCancellation && !!heldCancelled[row.orgId] }
+  var cancelledRow = function (row) {
+    return Object.assign({}, row, {
+      submissionDate: row.submittedDateIso,
+      displayStatus: 'Cancelled',
+      displayStatusClass: 'govuk-tag--yellow',
+      allocatedToName: row.by,
+      // A cancelled submission's date carries no time.
+      dateSortKey: row.submittedDateIso || ''
+    }, cancellationFields(row))
+  }
+  var heldCancellations = cancellations.filter(isHeldCancellation).map(function (row) {
+    var cert = heldCancelled[row.orgId]
+    return Object.assign(cancelledRow(row), { allocatedTo: cert.allocatedTo, allocatedToName: cert.allocatedToName })
+  })
+  var unheldCancellations = cancellations.filter(function (row) { return !isHeldCancellation(row) })
+  var held = alloc.byHolder(pending.concat(heldAccepted, heldCancellations), currentUserId)
   var unassigned = held.unassigned
   // Every work tab oldest first (team decision 3 Nov 2026).
   var byDate = byKeyThenName('dateSortKey')
@@ -1237,25 +1263,14 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     })
   }).sort(byKeyThenName('acceptedSortKey'))
 
-  // Completed: every accepted certificate, with whoever accepted it, and
-  // every cancelled submission, with whoever cancelled it. One row per
-  // submission, newest first, tagged Accepted or Cancelled.
-  var completed = accepted.map(function (cert) {
+  // Completed: every accepted certificate nobody holds, with whoever accepted
+  // it, and every cancelled submission nobody holds, with whoever cancelled it.
+  // One row per submission, newest first, tagged Accepted or Cancelled.
+  var completed = accepted.filter(function (cert) { return !cert.allocatedTo }).map(function (cert) {
     return Object.assign({}, cert, deriveDisplayStatus(cert), {
       dateSortKey: cert.submittedAt || ''
     })
-  }).concat(cocUtils.buildCancellationRows(allCerts, function (cert) {
-    return submissionUrlsFor(cert, journeyBase)
-  }).data.map(function (row) {
-    return Object.assign({}, row, {
-      submissionDate: row.submittedDateIso,
-      displayStatus: 'Cancelled',
-      displayStatusClass: 'govuk-tag--yellow',
-      allocatedToName: row.by,
-      // A cancelled submission's date carries no time.
-      dateSortKey: row.submittedDateIso || ''
-    }, cancellationFields(row))
-  })).map(function (row) {
+  }).concat(unheldCancellations.map(cancelledRow)).map(function (row) {
     return Object.assign(row, { displayStatusSortKey: row.displayStatus + '-' + row.dateSortKey })
   }).sort(byKeyThenName('dateSortKey', true))
 
@@ -1329,6 +1344,7 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     teamTab: { data: team, count: team.length },
     mineTab: { data: mine, count: mine.length },
     completedTab: { data: completed, count: completed.length },
+    unheldCancellations: unheldCancellations,
     pendingCount: pending.length,
     acceptedCount: accepted.length,
     notSubmittedCount: notSubmitted.length,
@@ -1905,11 +1921,8 @@ function registerM3AllocationRoutes (router) {
           { id: 'team-others', heading: teamTabWords.label, buttonObject: teamTabWords.buttonObject, emptyText: teamTabWords.emptyText, data: data.teamTab.data }
         ]
       }
-      // Same rows and columns as main's Cancelled tab: one per cancellation.
-      data.cancellationsTab = cocUtils.buildCancellationRows(
-        typeFilteredCerts,
-        function (cert) { return submissionUrlsFor(cert, journeyBaseFor(ADMIN)) }
-      )
+      // Same columns as main's Cancelled tab: one row per cancellation nobody holds.
+      data.cancellationsTab = { data: data.unheldCancellations, count: data.unheldCancellations.length }
     }
 
     var listLocals = listView.buildListLocals(WF, data, {
