@@ -362,6 +362,17 @@ function searchPackaging (rows, searchTerm) {
   })
 }
 
+// Approved people search: part of the name or of the ID, as on certificates
+// (coc-utils filterBySearch).
+function searchApplications (rows, searchTerm) {
+  if (!searchTerm) return []
+  var q = searchTerm.toLowerCase()
+  return rows.filter(function (row) {
+    return String(row.organisation || '').toLowerCase().indexOf(q) !== -1 ||
+      String(row.submissionId || '').toLowerCase().indexOf(q) !== -1
+  })
+}
+
 function loadRegistrations () {
   // Each record followed by its re-submissions (lib/data/registrations.js).
   return registrations.topLevelRows()
@@ -2892,9 +2903,25 @@ function registerCdpMigrationRoutes (router) {
       own.count = own.data.length
     }
 
+    // Search, as on certificates: empty is an error too, once Search is
+    // pressed. A basic user finds what their own tabs hold.
+    var searchTerm = String(req.query['reg-search'] || '').trim()
+    var searchError = null
+    if (searchTermRules.tooShort(searchTerm)) searchError = searchTermRules.minLengthText
+    else if (req.query['reg-search'] !== undefined && !searchTerm) {
+      var apListWords = pageContent.pageContent('v4/approved-persons/index')
+      searchError = apListWords.search.error
+    }
+    var ownRequests = ownSearch(req, requests)
+
     res.render(VIEW + '/approved-persons/index', Object.assign(locals,
       serverTab(locals, req, AP_SORT_COLUMNS, function (r) { return r.organisation }), {
       transferred: transferred,
+      searchTerm: searchTerm,
+      searchError: searchError,
+      searchResults: searchApplications(requests.filter(function (r) {
+        return r.autoApproved || ownRequests.indexOf(r) !== -1
+      }), searchTerm).sort(sort),
       version: version
     }))
   })
@@ -4151,6 +4178,7 @@ module.exports = {
   newestFirst,
   toIsoDateTime,
   loadRequests,
+  searchApplications,
   apHeldBack,
   // A getter, so the words are read when asked for, not when the file loads.
   get REJECTION_REASONS () { return rejectionReasons(pageContent.load) },

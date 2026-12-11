@@ -1,6 +1,6 @@
 // v4 approved people, one row per application with a Companies House check
 // (brief 2026-12-03-approved-people-companies-house-verification).
-const { loadRequests, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS } = require('../../app/routes/v4/cdp-migration')
+const { loadRequests, searchApplications, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS } = require('../../app/routes/v4/cdp-migration')
 const checks = require('../../app/data/v4-companies-house-checks.json').new
 
 const rows = loadRequests(null)
@@ -40,6 +40,15 @@ test('changes and delegated people always need review; exactly one entered by ha
 
 test('the pending list keeps the newest 55 rows', () => {
   expect(rows.filter(r => r.applicationStatus === 'Pending')).toHaveLength(55)
+})
+
+test('search finds new applications by part of the name or ID, in any case, and nothing for no term', () => {
+  const list = loadRequests(null, false, 'new')
+  const row = list[0]
+  expect(searchApplications(list, row.organisation.slice(1, 5).toUpperCase())).toContain(row)
+  expect(searchApplications(list, row.submissionId.slice(1))).toContain(row)
+  expect(searchApplications(list, 'zzzz')).toEqual([])
+  expect(searchApplications(list, '')).toEqual([])
 })
 
 test('reject offers the EA tracker\'s 8 fixed reasons', () => {

@@ -351,6 +351,10 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
   Accepting or rejecting records that the applicant was notified. Rejecting or
   removing the approved person makes the organisation's delegated people basic
   users. Removing an auto-approved person asks why.
+- **Search** (user, 11 Dec 2026). The list's search works as certificates'
+  does, over the applications on this page: part of the name or ID, every tab,
+  an error when empty or under 3 characters. It replaces the 7 Dec "no
+  search", and does not find other organisations.
 - Labels the content designer has not written yet show as placeholders
   (`[Body]`, `[Label]`).
 
