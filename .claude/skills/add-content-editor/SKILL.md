@@ -74,6 +74,9 @@ Step 4 compares against it.
    require('./lib/content-editor').routes(router)
    ```
 5. If the project has a formatter or linter, run it on the copied files.
+6. If the project has a script that takes screenshots of its pages, hide the two
+   links in them. In Playwright, add
+   `style: '.app-content-editor-bar { display: none }'` to `page.screenshot()`.
 
 ## 3. Link each page to its markdown files
 
