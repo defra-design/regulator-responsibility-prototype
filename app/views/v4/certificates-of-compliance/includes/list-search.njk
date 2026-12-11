@@ -102,11 +102,12 @@
                 <tr class="govuk-table__row">
                   {% for col in searchColumns %}{{ cells.renderCell(row, col, detailBasePath, wf) }}{% endfor %}
                   {% if searchShowAssignedTo %}
-                    {# A cancelled submission keeps the name of whoever cancelled it:
-                       they were the one working it. Only the producer's live case can
-                       be unassigned; closed submissions read Not applicable. #}
+                    {# Who holds it now. A closed submission nobody holds reads Not
+                       applicable; only the producer's live case can be unassigned. #}
                     <td class="govuk-table__cell">
-                      {% if row.isActioned %}
+                      {% if row.isActioned and row.holderName %}
+                        {{ row.holderName }}
+                      {% elif row.isActioned %}
                         <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _commonWords.notApplicable }}</span>
                       {% elif row.assignedToName %}
                         {{ row.assignedToName }}

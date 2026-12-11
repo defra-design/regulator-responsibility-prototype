@@ -460,7 +460,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     applyPersonaForJourney(req, personaKey)
     var cert = certFor(req, res, req.query.orgId)
     if (!cert) return
-    var data = cancelledSubmissionLocals(cert, req.query.cancellation, submissionUrlsFor(cert, base))
+    var data = cancelledSubmissionLocals(alloc.stamp(req, [cert])[0], req.query.cancellation, submissionUrlsFor(cert, base))
     if (!data) return res.redirect(detailsUrl(cert.orgId))
     res.render(view + '/certificate-details', locals(data.cert, Object.assign(data, { cancelledSnapshot: true })))
   })
@@ -528,6 +528,8 @@ function cancelledSubmissionLocals (cert, at, urls) {
     cancelReason: entry.reason || cert.cancelReason || null,
     submissionDate: submittedOn,
     submissionTime: keepsTime ? cert.submissionTime : null,
+    // Whoever holds the case holds its current submission, not an earlier one.
+    allocatedToName: isCurrent ? cert.allocatedToName : null,
     // The current year up to and including this cancellation; its own is unlinked.
     submissionHistory: buildCurrentYearHistory(cert, cancellations.indexOf(entry), urls)
   })
@@ -1703,6 +1705,10 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
           displayStatusClass: submission.statusClass,
           viewUrl: submission.viewUrl,
           assignedToName: assignedToName,
+          // Who holds the producer's current submission now, decided or not. A
+          // Cancelled certificate's is its latest cancellation, listed under the
+          // new one the producer has yet to submit.
+          holderName: i === (cert.reviewStatus === 'Cancelled' ? 1 : 0) ? cert.allocatedToName : null,
           // Accepted and cancelled submissions show their name under Actioned by.
           isActioned: submission.status === 'Accepted' || submission.status === 'Cancelled',
           displaySubmittedDate: submittedDates[submissions.length - 1 - i],
@@ -3341,7 +3347,7 @@ function adminHolderCounts (req) {
   return { unassigned: data.unassignedTab.count, assigned: data.teamTab.count + data.mineTab.count }
 }
 
-return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems, alloc: alloc, adminHolderCounts: adminHolderCounts }
+return { register: register, getCaseworkerActiveItems: getCaseworkerActiveItems, getCaseworkerItems: getCaseworkerItems, alloc: alloc, adminHolderCounts: adminHolderCounts, buildSearchVars: buildSearchVars }
 }
 
 module.exports = { createCsocAllocation: createCsocAllocation, byKeyThenName: byKeyThenName }
