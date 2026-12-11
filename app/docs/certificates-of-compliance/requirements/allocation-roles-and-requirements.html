@@ -157,7 +157,7 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">If a cancelled case is resubmitted it goes back into the Unassigned pool as it is a new submission. Should the previous cancelled submission remain in the caseworker&rsquo;s &lsquo;Completed&rsquo; list?</td><td class="govuk-table__cell">Yes</td><td class="govuk-table__cell">Certificates: met. Cancelling releases the allocation, the cancelled certificate stays in Completed, and a re-submission is allocated from Unassigned (decided 2 November 2026; Custompac Limited, 100172, and HERO UK FOODS, 100167, are examples). Registration and packaging data: not met. Allocation is by producer, so a re-submission goes to whoever holds the producer, and arrives in Unassigned only if nobody does. The sample data leaves Bowland Foods Limited (272829) held by no one, so its re-submission is in Unassigned. Once a producer&rsquo;s cases are all decided, the code remembers who last held it and a later re-submission goes back to them (seen in the code, not by clicking)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">If a cancelled case is resubmitted it goes back into the Unassigned pool as it is a new submission. Should the previous cancelled submission remain in the caseworker&rsquo;s &lsquo;Completed&rsquo; list?</td><td class="govuk-table__cell">Yes</td><td class="govuk-table__cell">Certificates: met. Cancelling releases the allocation, the cancelled certificate stays in Completed, and a re-submission is allocated from Unassigned (decided 2 November 2026; Custompac Limited, 100172, and HERO UK FOODS, 100167, are examples). Registration and packaging data: changed on purpose. ALC-R13 replaces this answer for them (user, 11 December 2026). Allocation is by producer, so a re-submission goes to whoever holds the producer, and arrives in Unassigned only if nobody does. The sample data leaves Bowland Foods Limited (272829) held by no one, so its re-submission is in Unassigned. Once a producer&rsquo;s cases are all decided, the code remembers who last held it and a later re-submission goes back to them (seen in the code, not by clicking)</td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Can basic users only search their assigned cases - or can they search all submissions? </td><td class="govuk-table__cell">Only assigned cases</td><td class="govuk-table__cell">Met for the basic user in every section (their own and decided cases), now in <code>/v4/explorations/</code>. The requirements now have a single role, so in the first release everyone searches all cases. The approved people list has no search</td></tr>
               </tbody>
             </table>
@@ -176,13 +176,8 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row" id="ca-14">
                   <td class="govuk-table__cell">CA-14</td>
-                  <td class="govuk-table__cell">Registration, packaging data and approved people do not record assign or unassign, on the list or the details page. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.</td>
+                  <td class="govuk-table__cell">Registration, packaging data and approved people do not record assign or unassign, on the list or the details page. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator. User, 11 December 2026: &ldquo;Agree a fix now&rdquo;: record assign and unassign on the three sections, as certificates do. Planned in the brief &ldquo;Record assign and unassign on every v4 section&rdquo; (<code>briefs/2026-12-11-record-assign-and-unassign.md</code>); not built yet.</td>
                   <td class="govuk-table__cell"><strong class="status status--warn">Partial</strong></td>
-                </tr>
-                <tr class="govuk-table__row" id="open-question-1">
-                  <td class="govuk-table__cell">Open question 1</td>
-                  <td class="govuk-table__cell">Registration and packaging data re-submissions follow the producer&rsquo;s holder instead of going to Unassigned.</td>
-                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -258,6 +253,10 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="open-question-1">
+                  <td class="govuk-table__cell">Open question 1 said a cancelled case that is re-submitted goes back to Unassigned. For registration and packaging data it is void: a re-submission goes back to whoever last held the producer (<a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#alc-r13">ALC-R13</a>, user, 2 December 2026). User, 11 December 2026: &ldquo;Void: ALC-R13 replaces it&rdquo;. Certificates still follow the answer: a re-submission arrives in Unassigned.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                </tr>
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell">The team lead and caseworker split is gone: every requirement is for a single role, which matches the first release.</td>
                   <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>

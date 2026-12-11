@@ -22,11 +22,11 @@
         "app/routes/v4/certificates-of-compliance.js"
       ],
       "children": [
-        { "lens": "thing", "type": "requirements", "doc": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html", "assessed": { "date": "2026-12-10", "sha": "643c8f85" },
+        { "lens": "thing", "type": "requirements", "doc": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html", "assessed": { "date": "2026-12-11", "sha": "7feb9170" },
           "passes": { "label": "Met", "count": 13 },
           "items": [
-            {"id":"CA-14","pill":"Partial","title":"Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.","anchor":"ca-14"},
-            {"id":"Open question 1","pill":"Open question","title":"Registration and packaging data re-submissions follow the producer’s holder instead of going to Unassigned.","anchor":"open-question-1"},
+            {"id":"CA-14","pill":"Partial","decide":"Fix agreed (user, 11 Dec 2026): record assign and unassign on registration, packaging data and approved people, as certificates do. Not built yet: briefs/2026-12-11-record-assign-and-unassign.md.","title":"Registration, packaging data and approved people do not record assign or unassign. No section records role or regulator; both are implicit while there is one role and each user only sees their own regulator.","anchor":"ca-14"},
+            {"id":"Open question 1","pill":"Changed on purpose","blocking":false,"decide":"Void: ALC-R13 replaces it (user, 11 Dec 2026). A registration or packaging data re-submission goes back to whoever last held the producer.","title":"Registration and packaging data re-submissions follow the producer’s holder instead of going to Unassigned.","anchor":"open-question-1"},
             {"title":"The Completed tab: last 12 months on registration, packaging data and approved people, one relevant year on certificates. Open question 1 assumes it exists.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
             {"title":"Case notes on registration, packaging data and certificates.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
             {"title":"Allocation by producer on registration: assigning one submission moves the producer’s others and its January to June packaging data.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
@@ -39,12 +39,12 @@
             {"title":"Work tabs open oldest first; Completed newest first.","pill":"Open question","blocking":false,"anchor":"not-blocking"},
             {"title":"A second role: Team workload (?view=future) and the basic user, who cannot assign. The requirements now have a single role.","pill":"Open question","blocking":false,"anchor":"not-blocking"}
           ] },
-        { "lens": "way", "type": "scenarios", "doc": "app/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people.html", "data": "app/docs/cdp-across-journeys/audits/_v4-allocation-lists-scenarios.json", "assessed": { "date": "2026-12-10", "sha": "643c8f85" } },
-        { "lens": "way", "type": "scenarios", "doc": "app/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc.html", "data": "app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json", "assessed": { "date": "2026-12-10", "sha": "643c8f85" } },
-        { "lens": "way", "type": "accessibility", "doc": "app/docs/cdp-across-journeys/audits/v4-allocation-accessibility.html", "hash": "good-to-know", "assessed": { "date": "2026-12-10", "sha": "643c8f85" },
+        { "lens": "way", "type": "scenarios", "doc": "app/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people.html", "data": "app/docs/cdp-across-journeys/audits/_v4-allocation-lists-scenarios.json", "assessed": { "date": "2026-12-11", "sha": "7feb9170" } },
+        { "lens": "way", "type": "scenarios", "doc": "app/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc.html", "data": "app/docs/certificates-of-compliance/audits/_v4-csoc-allocation-scenarios.json", "assessed": { "date": "2026-12-11", "sha": "7feb9170" } },
+        { "lens": "way", "type": "accessibility", "doc": "app/docs/cdp-across-journeys/audits/v4-allocation-accessibility.html", "hash": "good-to-know", "assessed": { "date": "2026-12-11", "sha": "7feb9170" },
           "items": [
-            { "id": "2.5.3", "pill": "Not met", "title": "2.5.3 Label in Name (A): on the registration, packaging data and approved people lists, the Assign to me button is named “Assign selected unassigned submissions to me”, so its visible words are not one string in its name. CSoC was fixed on 8 Dec 2026; the shared words were not.", "anchor": "a11y-01" },
-            { "id": "2.4.2", "pill": "Not met", "title": "2.4.2 Page Titled (A) and 2.4.6 Headings and Labels (AA): the approved people list’s page title and h1 are “[Heading]”, on every tab and error state.", "anchor": "a11y-02" },
+            { "id": "2.5.3", "pill": "Resolved", "blocking": false, "decide": "Fixed and re-tested (11 Dec 2026): the hidden text now comes after the visible words, so the button is named “Assign to me selected unassigned submissions”. The visible words did not change.", "title": "2.5.3 Label in Name (A): on the registration, packaging data and approved people lists, the Assign to me button was named “Assign selected unassigned submissions to me”, so its visible words were not one string in its name. CSoC was fixed on 8 Dec 2026.", "anchor": "a11y-01" },
+            { "id": "2.4.2", "pill": "Resolved", "blocking": false, "decide": "Fixed by the user in dc59dc7a and re-tested (11 Dec 2026): the title and h1 are now “View new approved person applications”.", "title": "2.4.2 Page Titled (A) and 2.4.6 Headings and Labels (AA): the approved people list’s page title and h1 were “[Heading]”, on every tab and error state.", "anchor": "a11y-02" },
             { "id": "2.4.7", "pill": "Needs changing", "blocking": false, "title": "2.4.7 Focus Visible and 3.3.1 Error Identification: after an allocation error on any list, the error summary link focuses select all, which ends up just above the screen and is not linked to the error. The same finding as the v4 CSoC check’s A11Y-11.", "anchor": "a11y-03" }
           ],
           "passes": { "label": "Met", "count": 9 } }

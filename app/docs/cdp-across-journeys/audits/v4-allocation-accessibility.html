@@ -70,45 +70,19 @@
           <span class="govuk-caption-l">Allocation</span>
           <h1 class="govuk-heading-xl">v4 allocation accessibility check</h1>
 
-          <p class="govuk-body">The allocation parts every v4 list shares in the first release do not yet meet WCAG 2.2 AA. 2 failures are open: the Assign to me buttons on the registration, packaging data and approved people lists have hidden text between their visible words, and the approved people list&rsquo;s page title and heading are still placeholders. One risk is open, shared with the v4 CSoC check: where the Assign error&rsquo;s link leaves focus. First checked on 10 December 2026, at <code>643c8f85</code> (with other work not yet committed in the tree). Nothing was changed in the prototype. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-allocation">v4 allocation</a>. Deciding a certificate or statement (accept and cancel) is in the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-accessibility">v4 CSoC accessibility check</a>.</p>
+          <p class="govuk-body">The allocation parts every v4 list shares in the first release have no known WCAG 2.2 AA failures. The two found on 10 December 2026 are fixed: the Assign to me buttons&rsquo; hidden text on the registration, packaging data and approved people lists, and the approved people list&rsquo;s page title and heading. One risk is open, shared with the v4 CSoC check: where the Assign error&rsquo;s link leaves focus. First checked on 10 December 2026, at <code>643c8f85</code> (with other work not yet committed in the tree). The two fixes were re-tested on 11 December 2026, at <code>7feb9170</code>; the rest was not run again. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-allocation">v4 allocation</a>. Deciding a certificate or statement (accept and cancel) is in the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-accessibility">v4 CSoC accessibility check</a>.</p>
 
           <p class="govuk-body">
-            <strong class="status status--bad">Not met</strong>&nbsp;2
+            <strong class="status status--bad">Not met</strong>&nbsp;0
             <strong class="status status--warn">Risk</strong>&nbsp;1
             <strong class="status status--good">Met</strong>&nbsp;9
-            <strong class="status status--info">Resolved</strong>&nbsp;0
+            <strong class="status status--info">Resolved</strong>&nbsp;2
           </p>
 
           <section id="resolve">
             <h2 class="govuk-heading-l">To resolve</h2>
-            <p class="govuk-body">WCAG 2.2 AA failures. Each blocks build.</p>
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-visually-hidden">To resolve</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">ID</th>
-                  <th scope="col" class="govuk-table__header">Item</th>
-                  <th scope="col" class="govuk-table__header">Status</th>
-                  <th scope="col" class="govuk-table__header">Fix</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row" id="a11y-01">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-01">A11Y-01</a></td>
-                  <td class="govuk-table__cell"><strong>2.5.3 Label in Name (A).</strong> On the registration, packaging data and approved people lists, the Assign to me button shows &ldquo;Assign to me&rdquo;, but its name is &ldquo;Assign selected unassigned submissions to me&rdquo; (&ldquo;&hellip;applications to me&rdquo; on approved people): the hidden text splits the visible words. W3C gives this as a failure (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F96">F96</a>, example 2). Someone using speech recognition who says &ldquo;click Assign to me&rdquo; may not reach it. Every lane, on the Unassigned and Completed tabs. The CSoC list is not affected: its button is &ldquo;Assign to me selected unassigned submissions&rdquo;, fixed on 8 December in its own words file (<a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-accessibility#a11y-12">v4 CSoC check, A11Y-12</a>). axe&rsquo;s rule for this cannot see hidden text.</td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Put the hidden text after the visible words, as CSoC does: <code>buttons.assignToMe</code> becomes <code>&quot;Assign to me{hidden}&quot;</code> (<code>v4/includes/allocation/table-cells.content.md</code> line 17, used by <code>table-cells.njk</code> line 43). The visible words do not change. Assign (&ldquo;Assign selected unassigned submissions&rdquo;) and Unassign already start with their visible words.</td>
-                </tr>
-                <tr class="govuk-table__row" id="a11y-02">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-02">A11Y-02</a></td>
-                  <td class="govuk-table__cell"><strong>2.4.2 Page Titled (A), 2.4.6 Headings and Labels (AA).</strong> The approved people list&rsquo;s page title is &ldquo;[Heading] &ndash; pEPR &ndash; GOV.UK&rdquo; and its h1 is &ldquo;[Heading]&rdquo;, on every tab and in every error state. Neither says what the page is, so someone using a screen reader, or moving between browser tabs, cannot tell this list from another. The registration, packaging data and CSoC lists have real titles and headings.</td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Needs the page&rsquo;s words, not code: <code>pageTitle</code> and <code>heading</code> in <code>v4/approved-persons/index.content.md</code> (lines 9 and 11). Wording comes from the user or the content designer.</td>
-                </tr>
-              </tbody>
-            </table>
+            <p class="govuk-body">Nothing blocks build. The two failures found on 10 December 2026 are fixed: see <a class="govuk-link" href="#a11y-01">A11Y-01</a> and <a class="govuk-link" href="#a11y-02">A11Y-02</a>.</p>
           </section>
-
           <section id="not-blocking">
             <h2 class="govuk-heading-l">Not blocking</h2>
             <p class="govuk-body">Risks: not a confirmed WCAG failure without a screen reader or user test.</p>
@@ -146,6 +120,18 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-01">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-01">A11Y-01</a></td>
+                  <td class="govuk-table__cell"><strong>2.5.3 Label in Name (A).</strong> On the registration, packaging data and approved people lists, the Assign to me button shows &ldquo;Assign to me&rdquo;, but its name is &ldquo;Assign selected unassigned submissions to me&rdquo; (&ldquo;&hellip;applications to me&rdquo; on approved people): the hidden text splits the visible words. W3C gives this as a failure (<a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F96">F96</a>, example 2). Someone using speech recognition who says &ldquo;click Assign to me&rdquo; may not reach it. Every lane, on the Unassigned and Completed tabs. The CSoC list is not affected: its button is &ldquo;Assign to me selected unassigned submissions&rdquo;, fixed on 8 December in its own words file (<a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-accessibility#a11y-12">v4 CSoC check, A11Y-12</a>). axe&rsquo;s rule for this cannot see hidden text.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed on 11 December 2026 (user: &ldquo;Fix it now&rdquo;), in <code>7feb9170</code>: <code>buttons.assignToMe</code> in <code>v4/includes/allocation/table-cells.content.md</code> is now &ldquo;Assign to me{hidden}&rdquo;, so the hidden text comes after the visible words. The name is now &ldquo;Assign to me selected unassigned submissions&rdquo; (&ldquo;&hellip;applications&rdquo; on approved people). The visible words did not change. Re-tested in a browser the same day: the names of all 35 Assign, Assign to me and Unassign buttons on the three lists, in every lane and tab, start with their visible words.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-02">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-02">A11Y-02</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.2 Page Titled (A), 2.4.6 Headings and Labels (AA).</strong> The approved people list&rsquo;s page title is &ldquo;[Heading] &ndash; pEPR &ndash; GOV.UK&rdquo; and its h1 is &ldquo;[Heading]&rdquo;, on every tab and in every error state. Neither says what the page is, so someone using a screen reader, or moving between browser tabs, cannot tell this list from another. The registration, packaging data and CSoC lists have real titles and headings.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed by the user in <code>dc59dc7a</code>: the page title is now &ldquo;View new approved person applications &ndash; pEPR &ndash; GOV.UK&rdquo; and the h1 is &ldquo;View new approved person applications&rdquo;. Re-tested on 11 December 2026 on every tab of the list. The error states were not opened again: they use the same title and heading.</td>
+                </tr>
                 <tr class="govuk-table__row" id="a11y-04">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-04">A11Y-04</a></td>
                   <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> Duplicate checkbox ids on the Completed tab, re-checked on every list after the v4 CSoC check found them there (<a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-accessibility#a11y-10">A11Y-10</a>). Every page of every lane&rsquo;s Completed tab: 19 pages on registration, 19 on packaging data, 3 on approved people and 4 on CSoC, 839 checkboxes in all. No id repeats, each checkbox has one label, and none is unnamed. The shared <code>table-cells.njk</code> builds each id from the row&rsquo;s reference, which is unique. Some rows share a name, because an organisation has two completed submissions on one page, such as &ldquo;Select Lattice Labels Limited&rdquo; twice on registration and packaging data large producers page 1, and &ldquo;Select Beyondly&rdquo; on CSoC compliance schemes. Each is named, so this is not a 4.1.2 failure.</td>
