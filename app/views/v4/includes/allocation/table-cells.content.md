@@ -13,7 +13,7 @@
 section: Buttons, select boxes and allocation columns
 buttons:
   assign: "Assign{hidden}"
-  assignToMe: "Assign{hidden} to me"
+  assignToMe: "Assign to me{hidden}"
   unassign: "Unassign{hidden}"
   # Read out by screen readers only, after the button's words
   hidden: " selected {rows}"
