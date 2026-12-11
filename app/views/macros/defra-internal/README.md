@@ -1,8 +1,9 @@
 # defra-internal
 
 > **Changed 23 November 2026.** The header, service header and footer now come
-> from the `defra-internal-frontend` package
-> (`node_modules/defra-internal-frontend/dist/wrc/components/`), the design
+> from the `@defra/waste-regulator-components-fe` package
+> (on npm; called `defra-internal-frontend` here until 11 December 2026)
+> (`node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/`), the design
 > system the front-end developer built for production from these components.
 > The local `header/` and `footer/` macros in this folder are deleted. "What's
 > here" and "Calling the components" below are up to date. The other sections
@@ -42,9 +43,9 @@ package's:
 
 | File | Purpose |
 | --- | --- |
-| `node_modules/defra-internal-frontend/dist/wrc/components/header/` | `wrcHeader(params)`: the Defra bar and the account menu |
-| `node_modules/defra-internal-frontend/dist/wrc/components/service-header/` | `wrcServiceHeader(params)`: govuk-frontend's service navigation, the regulator at its end, and the language bar |
-| `node_modules/defra-internal-frontend/dist/wrc/components/footer/` | `wrcFooter(params)` |
+| `node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/header/` | `wrcHeader(params)`: the Defra bar and the account menu |
+| `node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/service-header/` | `wrcServiceHeader(params)`: govuk-frontend's service navigation, the regulator at its end, and the language bar |
+| `node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/footer/` | `wrcFooter(params)` |
 | `app/assets/sass/application.scss` | Imports the three components' styles from the package |
 | `app/assets/sass/_defra-internal.scss` | The typeface, and the green links for a service navigation called outside the package's service header |
 | `app/lib/defra-internal-frontend.js` | `t()` and `localeUrl()`, which the package's templates call for their wording |

@@ -27,14 +27,15 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
 // Not version-scoped — see the note at the top of the file.
 @import "report-chart.scss";
 @import "defra-internal.scss";
-// The Defra chrome, from the defra-internal-frontend package.
-@import "node_modules/defra-internal-frontend/dist/wrc/components/header";
-@import "node_modules/defra-internal-frontend/dist/wrc/components/service-header";
-@import "node_modules/defra-internal-frontend/dist/wrc/components/footer";
+// The Defra chrome, from the @defra/waste-regulator-components-fe package. `basePlugins` in
+// app/config.json keeps its stylesheet after MoJ's, which it overrides.
+@import "node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/header";
+@import "node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/service-header";
+@import "node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/footer";
 // Page components from the package.
-@import "node_modules/defra-internal-frontend/dist/wrc/components/subnavigation";
-@import "node_modules/defra-internal-frontend/dist/wrc/components/heading";
-@import "node_modules/defra-internal-frontend/dist/wrc/components/sorting-column-header";
+@import "node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/subnavigation";
+@import "node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/heading";
+@import "node_modules/@defra/waste-regulator-components-fe/dist/wrc/components/sorting-column-header";
 @import "caseworking-patterns.scss";
 @import "data-table.scss";
 @import "scenarios.scss";
