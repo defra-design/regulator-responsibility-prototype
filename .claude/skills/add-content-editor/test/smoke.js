@@ -82,10 +82,18 @@ write('app/views/ce/plain.html', '{% extends "layouts/main.html" %}{% block cont
 
 write('app/views/ce/yaml.html', '{% extends "layouts/main.html" %}{% set w = ceWords("ce/plain-words.yaml").words %}{% block content %}<h1>{{ w.title }}</h1>{% for s in w.steps %}<p class="step">{{ s }}</p>{% endfor %}{% endblock %}')
 
+// A file whose name no template gives, and a value filled in at the end of another
+write('content/ce/fill.yaml', 'title: For {{length}}\nlength: 1 year\n')
+write('app/views/ce/fill.html', '{% extends "layouts/main.html" %}{% set file = "fill" %}{% set w = ceWords("ce/" + file + ".yaml").words %}{% block content %}<h1>{{ w.title | replace("{{length}}", w.length) }}</h1>{% endblock %}')
+write('app/views/ce/frame.html', '{% extends "layouts/main.html" %}{% block content %}<iframe src="/ce/fill"></iframe>{% endblock %}')
+
 // Added the way SKILL.md says
 fs.cpSync(path.join(SKILL, 'files', 'app'), path.join(KIT, 'app'), { recursive: true })
 if (!/ce-words/.test(read('app/filters.js'))) write('app/filters.js', read('app/filters.js') + "\ngovukPrototypeKit.views.addFunction('ceWords', require('./lib/ce-words'))\n")
 if (!/content-editor/.test(read('app/routes.js'))) write('app/routes.js', read('app/routes.js').replace(/(const router = .*\n)/, "$1require('./lib/content-editor').routes(router)\n"))
+// Last, so a kit that answers with this run's number has every file above
+const RUN = String(Date.now())
+write('app/routes.js', read('app/routes.js').replace(/router\.get\('\/ce-run'.*\n/, '').trimEnd() + "\nrouter.get('/ce-run', (req, res) => res.send('" + RUN + "'))\n")
 
 const MARKS = /[⁢-⁤​‌]/
 
@@ -109,6 +117,14 @@ const MARKS = /[⁢-⁤​‌]/
     await tab.locator('#app-content-editor-words').fill(words)
     await Promise.all([tab.waitForNavigation(), tab.getByRole('button', { name: 'Save and reload page' }).click()])
   }
+  // The kit restarts when its files change: wait until it has, and stays up
+  let ready = 0
+  for (let i = 0; i < 60 && ready < 4; i++) {
+    const res = await context.request.get(URL + '/ce-run').catch(() => null)
+    ready = res && await res.text() === RUN ? ready + 1 : 0
+    await tab.waitForTimeout(1000)
+  }
+  check(ready === 4, 'the kit restarts with the editor added')
   try {
     const off = await (await open('/ce/name', '.app-content-editor-bar')).text()
     check(!MARKS.test(off) && !/app-content-editor-panel/.test(off), 'every page gets the two links, and nothing else until editing is on')
@@ -122,6 +138,9 @@ const MARKS = /[⁢-⁤​‌]/
 
     await open('/ce/name')
     await tab.getByRole('button', { name: 'Edit content markdown' }).click()
+    // The marks go when the page's script has run
+    await tab.locator('.app-content-editor-mark').first().waitFor()
+    await tab.waitForLoadState()
     check(tab.url() === URL + '/ce/name' && !MARKS.test(await tab.title()) && !MARKS.test(await tab.locator('label').first().getAttribute('data-label')) && !MARKS.test(await tab.locator('body').innerText()), 'edit mode comes back to the page, with no marks left in the title, attributes or text')
 
     await edit(tab.locator('h1 .app-content-editor-mark'), 'What is your name: "in full" # now')
@@ -149,6 +168,16 @@ const MARKS = /[⁢-⁤​‌]/
     check(read('content/ce/plain-words.yaml') === PLAIN.replace('Plain title', '"New: title"').replace('First step', 'New step'), 'changes a value and a list item in a plain YAML file, and nothing else')
     await open('/content-markdown/ce/yaml')
     check(/content\/ce\/plain-words\.yaml[\s\S]*steps\.0/.test(await tab.locator('main').innerText()), 'the markdown view lists a plain YAML file')
+
+    await open('/ce/fill')
+    const outlined = await tab.locator('h1 .app-content-editor-mark').allInnerTexts()
+    check(outlined[0] === 'For 1 year' && outlined[1] === '1 year', 'outlines words that end in a filled-in value, and the value')
+    await open('/content-markdown/ce/fill')
+    const unsure = await tab.locator('main').innerText()
+    check(/content\/ce\/fill\.yaml/.test(unsure) && !/only/.test(unsure), 'does not say a file is used only here when it cannot know')
+    await open('/ce/frame')
+    const frame = tab.frameLocator('iframe')
+    check(await frame.locator('h1').innerText() === 'For 1 year' && await frame.locator('.app-content-editor-bar, .app-content-editor-mark').count() === 0, 'a page shown inside another page has no editor')
 
     const post = (form, origin) => context.request.post(URL + '/content-editor/save', { form, headers: { origin } }).then(r => r.status())
     const form = { 'content-editor-file': 'content/ce/shared.md', 'content-editor-keys': '["button"]', 'content-editor-was': 'Changed in a code editor', 'content-editor-words': 'x' }

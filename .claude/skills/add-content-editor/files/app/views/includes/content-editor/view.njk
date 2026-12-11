@@ -4,7 +4,8 @@
 
 {# /content-markdown/<page>: every markdown file a page used
    (app/lib/content-editor.js), split into files used only on that page and
-   files other pages use too. #}
+   files other pages use too. A file that may be used elsewhere, but has not
+   been seen there, comes first with no claim either way. #}
 
 {% block pageTitle %}Content on this page{% endblock %}
 
@@ -38,14 +39,20 @@
   <h1 class="govuk-heading-l">Content on this page</h1>
   <p class="govuk-body"><a class="govuk-link" href="{{ pageUrl }}">View {{ pageName.html | safe }}</a></p>
 
-  {% if not own.length and not shared.length %}
+  {% if not unsure.length and not own.length and not shared.length %}
     <p class="govuk-body">This page does not have a words file yet.</p>
   {% else %}
+    {% for file in unsure %}{{ fileSection(file) }}{% endfor %}
+  {% endif %}
+
+  {% if own.length or shared.length %}
+    {% if own.length or not unsure.length %}
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Content used only on this page</h2>
     <p class="govuk-hint">Changing these words changes this page only.</p>
     {% for file in own %}{{ fileSection(file) }}{% else %}
       <p class="govuk-body">This page has no words of its own.</p>
     {% endfor %}
+    {% endif %}
 
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Shared content</h2>
     <p class="govuk-hint">Changing these words changes every page that uses them.</p>

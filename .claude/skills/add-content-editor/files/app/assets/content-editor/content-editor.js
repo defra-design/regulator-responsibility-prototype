@@ -61,7 +61,7 @@
 
   // 3. Outline each piece; one holding tags across elements outlines the
   // element that holds it all
-  pieces.forEach(function (p) {
+  pieces.forEach(function (p, i) {
     if (!words[p.id] || p.range.collapsed) return
     // The text below the front matter holds paragraphs and headings
     var blocks = p.range.cloneContents().querySelector('h1, h2, h3, h4, p, ul, ol, div, table')
@@ -69,8 +69,13 @@
     span.className = 'app-content-editor-mark'
     span.setAttribute('data-words-id', p.id)
     span.tabIndex = 0
+    // Wrapping a value at the end of a longer piece cuts that piece short
+    var outer = pieces.slice(i + 1).filter(function (q) {
+      return q.range.compareBoundaryPoints(Range.END_TO_END, p.range) === 0 && q.range.compareBoundaryPoints(Range.START_TO_START, p.range) <= 0
+    })
     try {
       p.range.surroundContents(span)
+      outer.forEach(function (q) { q.range.setEndAfter(span) })
     } catch (e) {
       var el = p.range.commonAncestorContainer
       if (el.nodeType === 3) el = el.parentNode

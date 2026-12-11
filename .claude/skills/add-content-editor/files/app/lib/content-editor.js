@@ -183,12 +183,14 @@ function pageSources () {
 }
 
 // Pages whose templates ask for the file by name, such as words("apply/start"),
-// and pages seen using it since the prototype started
+// and pages seen using it since the prototype started. named: a template does
+// ask for it. If none does, other pages may use it without this knowing.
 const ENDING = /(\.content)?\.(md|ya?ml)$/i
 function usedOn (file, sources, thisPage) {
   const bare = '/' + relative(file).replace(ENDING, '')
   const asks = src => [...src.matchAll(/\w\(\s*["']([^"'\n]+)["']/g)].some(m => bare.endsWith('/' + m[1].replace(/^\//, '').replace(ENDING, '')))
-  return [...new Set(sources.filter(s => asks(s.src)).map(s => s.path).concat(...linked.get(file)))].filter(p => p !== thisPage).sort()
+  const asking = sources.filter(s => asks(s.src)).map(s => s.path)
+  return { named: asking.length > 0, usedOn: [...new Set([...asking, ...linked.get(file)])].filter(p => p !== thisPage).sort() }
 }
 
 // ---- The page ---------------------------------------------------------
@@ -198,20 +200,20 @@ const unmark = html => html.replace(/[⁢-⁤​‌]/g, '')
 // title, script, style, textarea, option and comments
 const NO_MARKS = /<(title|script|style|textarea|option)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]*>/gi
 
-// What the page used: { id: { file, keys, words, usedOn } }
+// What the page used: { id: { file, keys, words, usedOn, named } }
 function details (store) {
   const texts = new Map()
   const sources = pageSources()
   const out = {}
   for (const id of store.used) {
     const { file, keys } = places[id]
-    if (!texts.has(file)) texts.set(file, { text: fs.readFileSync(file, 'utf8'), usedOn: usedOn(file, sources, store.page) })
+    if (!texts.has(file)) texts.set(file, { text: fs.readFileSync(file, 'utf8'), ...usedOn(file, sources, store.page) })
     const at = find(texts.get(file).text, keys, file)
     if (!at) {
       console.warn('Content editor: ' + relative(file) + ' has no words at "' + keys.join('.') + '", so they cannot be edited. Check the keys given to link().')
       continue
     }
-    out[id] = { file: relative(file), keys, words: at.words, usedOn: texts.get(file).usedOn }
+    out[id] = { file: relative(file), keys, words: at.words, usedOn: texts.get(file).usedOn, named: texts.get(file).named }
   }
   return out
 }
@@ -220,7 +222,7 @@ function details (store) {
 function viewModel (store, html) {
   const files = new Map()
   for (const d of Object.values(details(store))) {
-    if (!files.has(d.file)) files.set(d.file, { file: d.file, usedOn: d.usedOn, editUrl: 'vscode://file' + path.join(PROJECT, d.file), rows: [] })
+    if (!files.has(d.file)) files.set(d.file, { file: d.file, usedOn: d.usedOn, named: d.named, editUrl: 'vscode://file' + path.join(PROJECT, d.file), rows: [] })
     files.get(d.file).rows.push([{ text: d.keys.join('.') || 'body' }, { text: d.words, classes: 'app-content-editor-words' }])
   }
   const all = [...files.values()]
@@ -229,13 +231,15 @@ function viewModel (store, html) {
     pageUrl: store.url,
     pagePath: store.page,
     pageName: h1 ? { html: h1[1].replace(/<[^>]+>/g, '').trim() } : { html: store.page },
-    own: all.filter(f => !f.usedOn.length),
+    unsure: all.filter(f => !f.usedOn.length && !f.named),
+    own: all.filter(f => !f.usedOn.length && f.named),
     shared: all.filter(f => f.usedOn.length)
   }
 }
 
 function middleware (req, res, next) {
-  if (!allowed() || req.method !== 'GET') return next()
+  // A page shown inside another, such as a preview, gets no editor
+  if (!allowed() || req.method !== 'GET' || req.headers['sec-fetch-dest'] === 'iframe') return next()
   const viewing = req.path.startsWith(PREFIX + '/')
   if (viewing) req.url = req.url.slice(PREFIX.length)
   const url = viewing ? req.originalUrl.slice(PREFIX.length) : req.originalUrl

@@ -32,7 +32,7 @@ finished until step 4 shows every page connected. Do not stop after step 2, and
 do not leave the connecting to the user.
 
 In these steps, "markdown file" also means a `.yaml` or `.yml` file that holds
-the words of a page.
+words a page shows, even if it holds settings too.
 
 `<skill>` below means this skill's folder<!-- repo-only --> — `.claude/skills/add-content-editor` in this repo. v4 here already has its own version (`app/lib/words-edit.js`, `app/lib/content-view.js`, `app/lib/page-content.js`), which this one was made from: never install this one over it. The two are separate code, so a fix to one may be needed in the other<!-- /repo-only -->.
 
@@ -59,6 +59,9 @@ them, and say the editor will work on those only.
 
 ## 2. Add the editor
 
+Before you change anything, start the prototype and save the HTML of every page.
+Step 4 compares against it.
+
 1. Check that none of these exist: `app/lib/content-editor.js`,
    `app/assets/content-editor/`, `app/views/includes/content-editor/`. If one
    does, stop and ask: the editor may already be there.
@@ -70,6 +73,7 @@ them, and say the editor will work on those only.
    ```js
    require('./lib/content-editor').routes(router)
    ```
+5. If the project has a formatter or linter, run it on the copied files.
 
 ## 3. Link each page to its markdown files
 
@@ -89,7 +93,9 @@ follow it to the file:
 3. **Words to file.** Which function reads the file, how does it build the file's
    path, and does it keep the result in memory?
 
-Write down a table with a row for every page, and keep it for step 4:
+Write down a table with a row for every page of the service, and keep it for step
+4. Leave out pages only the team uses, such as a list of screens or a comparison
+tool, and tell the user you did.
 
 | Page | Served by | Code that hands over the words | Markdown files |
 |---|---|---|---|
@@ -145,6 +151,12 @@ Rules:
 - **Link only words the page shows.** Never link a setting, such as `type`, an
   option's `value` or a page name. Never link words that code compares, saves in
   session data or writes to a file. The marks would change them.
+- **Link words to the file and key they are written in.** A page can show words
+  from another page's file, such as an option's label on a check your answers
+  page. A heading can fall back to `title`. Link to where the words came from
+  this time.
+- **Never link a frozen copy.** If the prototype keeps old versions of pages, a
+  save from one would change today's file.
 - **Link on every request, after any cache.** Never store what `link` returns. A
   page whose words were linked once, when the prototype started, has no link.
 - **Link a string, not a Nunjucks safe string.** Mark it safe afterwards.
@@ -158,17 +170,23 @@ Rules:
    `/content-markdown/<page path>` and compare its list with the page's row in
    the table from step 3. A file missing from the list is not linked: go back
    and link it. Where a page shows different words for different answers or
-   users, open it each way.
+   users, open it each way. If a page sends you elsewhere until earlier
+   questions are answered, answer them first, or use the prototype's own preview
+   address.
 2. Turn on **Edit content markdown**. Every piece of wording from a markdown
    file should have a dashed outline. For any that does not, add the missing
    `link`.
 3. Read the prototype's log. `Content editor: <file> has no words at "<keys>"`
    means one of two things. Either the keys are wrong, so fix them. Or the words
    are a default in the code, not in the file, so leave them and tell the user.
-4. Change one value, one list item and one piece of text below the front matter.
-   Check `git diff` shows only those lines, then put the words back exactly.
-5. Turn editing off. Check that the pages look the same as before, and that the
-   prototype's own tests pass.
+4. Copy the markdown files you are about to test somewhere safe. Change one
+   value, one list item and one piece of text below the front matter in the
+   browser. Compare each file with its copy: only those words differ. Then put
+   the copies back. Do not retype the old words, as the editor can add quotes,
+   and do not use `git checkout`, which loses any change the user had not
+   committed.
+5. Turn editing off. Check that each page's HTML matches what you saved in step
+   2, apart from the two links, and that the prototype's own tests pass.
 
 Then give the user a table of every page, its markdown files, and anything on it
 that cannot be edited and why.
@@ -179,9 +197,14 @@ Tell the user about any of these that affect their prototype:
 
 - Pages shown by a POST, such as an error message shown without a redirect, have
   no editor. Change those words in the file.
+- While editing is on, selecting outlined words opens the panel, even in a link,
+  button or radio label. Select **Close editor** to use the page as normal.
 - "Other pages that will change" finds pages whose templates ask for the file by
-  name. For an engine, it lists the pages opened since the prototype started. If
-  files are shared between an engine's pages, open those pages first.
+  name. For an engine, it lists only the pages opened since the prototype
+  started, so more pages may change than it shows.
+- Words saved as blank are no longer on the page to select. Put them back in the
+  file.
+- A page shown inside another page, in an iframe, has no editor.
 - All the text below the front matter is one piece, edited as markdown.
 - A YAML value that other values copy (`&name` and `*name`) cannot be changed
   from the page. A `.yaml` file that holds more than one document cannot either.
