@@ -131,6 +131,16 @@ async function sharedEverywhere () {
   let r = await go('GET', '/v3/caseworking/manage-packaging-data/allocation/admin-user/submission-details?ref=' + ref)
   expect('v4: v3 caseworking shows a packaging accept made in v4', tagged(r.html, 'Accepted'))
 
+  // v4: a decided registration someone takes (to cancel it, say) names them on
+  // its page, and a decided one nobody holds has no Assigned to row.
+  const granted = live.filter(r => r.typeLabel === 'Large producer' && r.registrationStatus === 'Granted')[0].refNumber
+  const regPage = '/v4/registration/registration-details?ref=' + encodeURIComponent(granted)
+  const before = text((await go('GET', regPage)).html)
+  await go('POST', '/v4/registration/assign-to-me', { 'selected-orgs': granted, tab: 'completed' })
+  const after = text((await go('GET', regPage)).html)
+  expect('v4: a granted registration shows Assigned to only while someone holds it',
+    !/Assigned to/.test(before) && /Assigned to Rachel Adams/.test(after))
+
   // Auto-accept: a cancel shows in main.
   const certs = require('../app/data/certificates.json').certificates
   const orgId = Object.values(certs).filter(c => c.reviewStatus === 'Pending' && c.type === 'direct-producer').map(c => c.orgId).sort()[5]

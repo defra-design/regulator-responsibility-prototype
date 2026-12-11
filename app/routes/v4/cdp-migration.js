@@ -2532,16 +2532,21 @@ function registerCdpMigrationRoutes (router) {
     if (querySuccess) delete req.session.data[REG_SESSION.QUERY_SUCCESS]
     if (refuseSuccess) delete req.session.data[REG_SESSION.REFUSE_SUCCESS]
 
+    var allocation = regAllocation.detailLocals(req, ref)
+    var isOpen = decidable(req, match)
+
     res.render(VIEW + '/registration/registration-details', {
       submission: submission,
-      allocation: regAllocation.detailLocals(req, ref),
-      // The Assigned to row: admin user, open case, own nation.
-      showAssignedTo: allocationLayer.isAdmin(req) && decidable(req, match) && inRegulatorPool(submission.orgId),
+      allocation: allocation,
+      // The Assigned to row: admin user, own nation, open case. Once decided,
+      // only while someone holds it (to cancel it, say), and with no link:
+      // Unassign is on the list (user, 11 Dec 2026).
+      showAssignedTo: allocationLayer.isAdmin(req) && (isOpen || !!allocation.allocatedToName) && inRegulatorPool(submission.orgId),
       assignToMeUrl: REG_DETAILS_BASE + '/assign-case-to-me' + regCaseQuery(req, ref),
-      unassignUrl: REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref),
+      unassignUrl: isOpen ? REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref) : null,
       detailsBase: REG_DETAILS_BASE,
       listUrl: regListUrlFor(req, submission, match.typeLabel),
-      decidable: decidable(req, match),
+      decidable: isOpen,
       cancellable: cancellable(req, match),
       downloadUrl: c.downloadUrl,
       historyUrl: REG_DETAILS_BASE + '/historical-submissions' + regCaseQuery(req, ref),

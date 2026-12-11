@@ -174,9 +174,10 @@ whoever cancels a case takes it there first (user, 2 Dec 2026, brief
 decided case it moves to Assigned to me or Assigned to others (a basic
 user's To action), where it can be unassigned like any other (user, 3 Dec 2026),
 and leaves Completed: a submission is in one tab at a time (user, 11 Dec 2026).
-On certificates, search and the details page then name who holds it (user,
-11 Dec 2026; replaces the 9 Dec 2026 decision that a decided case shows no
-Assigned to row). A basic user's Completed holds only what
+On certificates and registration, search and the details page then name who
+holds it (user, 11 Dec 2026; replaces the 9 Dec 2026 decision that a decided
+case shows no Assigned to row). Packaging data's details page does not: an
+accepted submission cannot be cancelled (user, 11 Dec 2026). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's
 Completed keeps the Re-submission status column the old Refused and

@@ -145,12 +145,13 @@
 {% endmacro %}
 
 {# Search results, admin user only, as on CSoC: who holds each result, with
-   no allocation actions. A cancelled registration is a record, not work. #}
+   no allocation actions. A cancelled registration nobody holds is a record,
+   not work. #}
 {% macro searchAssigned(row) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
-  {% if row.registrationStatus == 'Cancelled' %}
-    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
-  {% elif row.allocatedToName %}
+  {% if row.allocatedToName %}
     {{ row.allocatedToName }}
+  {% elif row.registrationStatus == 'Cancelled' %}
+    <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.notApplicable }}</span>
   {% else %}
     <span class="govuk-hint govuk-!-font-size-16 govuk-!-margin-bottom-0">{{ _words.unassigned }}</span>
   {% endif %}

@@ -274,7 +274,7 @@
         value: { html: submissionStatusHtml | safe }
       }
     ] %}
-    {# Who holds it, while it is open: admin user only (showAssignedTo).
+    {# Who holds it, open or decided: admin user only (showAssignedTo).
        Screen readers also hear the organisation's name after the link. #}
     {% if showAssignedTo %}
       {{ assignedTo.row(summaryRows, {
