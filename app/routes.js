@@ -861,7 +861,7 @@ const DOCS_SECTIONS = [
     title: 'Design system and prototype how-to',
     description: 'Frontend references and guides to prototyping here.',
     key: ['ai-prototyping-getting-started', 'docs-style-guide'],
-    docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'docs-style-guide', 'DWP_FRONTEND', 'MOJ_FRONTEND']
+    docs: ['ai-prototyping-getting-started', 'ai-prototyping-playbook', 'docs-style-guide', 'DWP_FRONTEND', 'MOJ_FRONTEND', 'govuk-forms-lessons-for-words-files']
   },
   {
     // Added at the user's request (2 Dec 2026). A decision record claims its place here by name.
