@@ -16,6 +16,7 @@ area: v4 allocation, every workflow (registration, packaging data, approved peop
 - **Who:** [to ask]
 - **User needs:** [to ask]
 - **Evidence:** User, 9 Dec 2026. [More to ask]
+  - 13 Dec 2026: v4 now follows the case management backend (`briefs/2026-11-26-case-management-model.md`). In the backend a decided case is final: it cannot be assigned, unassigned or actioned, and a cancellation after acceptance is a second case of its own type, which nothing creates yet (`app/docs/cdp-across-journeys/audits/v4-against-production-code.md` R01, R02). The Completed tab will have no Assign actions for anything accepted. User, verbatim: "i think we need to explore how to re-open and cancel a case based on this".
 - **Outcomes:** [to ask]
 - **Done looks like:** [to ask]
 - **In scope:**
