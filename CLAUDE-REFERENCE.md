@@ -17,19 +17,12 @@ This file contains detailed patterns, examples, and reference material extracted
 - `app/docs/shared/guidance/rpd_roles.md` — RPD roles and permissions matrix. Maps capabilities (inviting users, uploading/submitting data, approving/rejecting) to service roles (approved user, delegated user, admin, basic) and regulator roles (admin, basic). Use when building RBAC features or checking what actions each role can perform.
 
 *Certificates of compliance (`app/docs/certificates-of-compliance/`):*
-- `app/docs/certificates-of-compliance/overview/COC_OVERVIEW.md` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
-- `app/docs/certificates-of-compliance/requirements/COC_REQUIREMENTS.md` — Functional requirements for the CoC feature. User stories, business rules, certificate actions, data requirements for review and portfolio views, system constraints, and scope. Use when building or checking CoC features.
-- `app/docs/certificates-of-compliance/research/COC_RESEARCH_FINDINGS.md` — Research findings from DAERA and NRW regulators. Observed behaviours, mental models, cross-regulator differences, compliance scheme specifics, and enforcement context. Use to understand how regulators actually work with certificates today.
-- `app/docs/certificates-of-compliance/research/atos_product_doc.md` — Confluence product document for Certificates and Statements of Compliance regulator workflow.
-- `app/docs/certificates-of-compliance/research/atos_ur_doc.md` — User research document for CoC feature.
-
-*Archived CoC context (not up to date — only use when explicitly requested):*
-- `app/docs/certificates-of-compliance/research/COC_PROTOTYPING_BRIEF.md` — Design direction for CoC prototyping. Design principles, pain points, scope decisions.
-- `app/docs/certificates-of-compliance/reference/COC_MINIMUM_REGULATORY_REQUIREMENTS.md` — Minimum regulatory requirements analysis for CoC.
+- `app/docs/certificates-of-compliance/overview/COC_OVERVIEW.html` — Certificate of compliance (CoC) and statement of compliance reference. Covers the statutory basis (Regs 41 and 56), who needs one, what it certifies, recycling targets, the regulator review process, data needed, enforcement consequences, and open questions. Use when building CoC review workflows, obligation verification features, or annual compliance cycle views.
+- `app/docs/certificates-of-compliance/research/atos_ur_doc.html` — User research document for CoC feature.
 
 *Component reference:*
 - `app/docs/shared/reference/MOJ_FRONTEND.md` — MoJ Frontend v11 component reference. Lists all available components, when to use MoJ over GDS equivalents, overlapping component comparison, and setup requirements. Prefer MoJ components for internal staff-facing patterns (sortable tables, filters, sub-navigation, identity bars, timelines). Check this before building custom components.
-- `app/docs/shared/reference/DWP_FRONTEND.md` — DWP Frontend v5 component and pattern reference (package not installed since 25 Nov 2026) (<https://design-system.dwp.gov.uk/>). Covers the installed macros (internal-service header/footer, side/horizontal navigation, timeline, quick reference, key details bar, language toggle, UC section/action cards) plus DWP's published patterns, templates, guidance, and research write-ups. Use as a third source of approved patterns after GOV.UK and MoJ — particularly for internal services without GOV.UK branding. Pinned to v4.1.0 (v4.x requires GOV.UK Frontend 6).
+- `app/docs/shared/reference/DWP_FRONTEND.md` — DWP Frontend reference (package not installed since 25 Nov 2026).
 
 ---
 
@@ -209,7 +202,7 @@ const submission = submissions.find(s =>
 ### Dynamic table rows
 Use includes to build table rows dynamically:
 ```nunjucks
-{% include "v1/includes/submission-table-rows.njk" %}
+{% include "v1/includes/manage-registration/submission-table-rows.njk" %}
 ```
 
 ### Building govukTable rows dynamically
@@ -561,7 +554,6 @@ Applies to every POST that reads a checkbox array, not just `selected-orgs`.
 
 - Use `orgName` for organisation names, `name` for person names in `persons[]`.
 - Keep field names consistent across versions.
-- Document data usage (see `app/docs/caseworking/audits/CW_DATA_AUDIT.md`).
 
 ### Forms
 
@@ -575,7 +567,7 @@ Applies to every POST that reads a checkbox array, not just `selected-orgs`.
 
 ---
 
-> **Note:** Workflow, agent pipeline, and PR sharing now live in `CLAUDE-AGENTS.md`.
+> **Note:** Workflow, agent pipeline, and sharing changes now live in `CLAUDE-AGENTS.md`.
 
 ---
 
@@ -619,25 +611,21 @@ Example: 2025 obligations are based on 2024 packaging data, certified by 31 Janu
 ## Architecture (moved from CLAUDE.md)
 
 #### Versioned routes and views
-- Versioned folders: `baseline/`, `v1/`, `v2/`, `v3/`, `v4/`. Each has its own routes (`app/routes/{version}/`), views (`app/views/{version}/`), layout (`app/views/layouts/{version}.njk`), and SCSS (`app/assets/sass/_v{n}.scss`).
+- Versioned folders: `v0/`, `v1/`, `v2/`, `v3/`, `v4/`. Each has its own routes (`app/routes/{version}/`), views (`app/views/{version}/`), layout (`app/views/layouts/{version}.njk`), and SCSS (`app/assets/sass/_v{n}.scss`).
 - **v3 and v4 are independent — never port changes between them.**
-  - **v3** is the source of truth for certificates of compliance (`v3/certificates-of-compliance/main/`). Option 2 (`v3/cdp-migration/`) and the v3 CSoC allocation journey stay frozen there.
+  - **v3** is the source of truth for certificates of compliance (`v3/certificates-of-compliance/main/`). The v3 CSoC allocation journey stays frozen there; Option 2 (`v3/cdp-migration/`) follows fixes to main's shared helpers.
   - **v4** is the source of truth for the CDP migration: regulator index, every workflow, and allocation across them. All new CDP migration and allocation work goes in v4. It was Option 2.1 (`v3/cdp-migration__allocation/`, flattened into `v4/` on 16 Oct 2026). v4 has its own templates, layout, Sass, routes and allocation logic (`app/lib/v4/`); it shares only data (`app/data`, `app/lib/data`), decisions (`app/lib/state`) and chrome plumbing with v3. Read `app/views/v4/VERSION.md`.
 - Shared logic lives in `lib/`, `data/`, `utils/`.
 - Version metadata in `app/config.json`.
 
-When changes affect versioned folders (v1, v2, v3, m1, m2, m3), ask which version(s) to apply to. Default to applying across ALL relevant versions unless told otherwise. Never create a new version folder unless explicitly asked.
-
 #### Feature folders (v3 CoC work)
-Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders: `main/` (canonical), `dashboard/`, `allocation/`, `notifications/`, `historical-certificates/`, `auto-accept/`, `exploration/`. Each folder has a README.md and its own route file in `app/routes/v3/`.
+Within v3, certificate-of-compliance work lives under `app/views/v3/certificates-of-compliance/` in feature folders: `main/` (canonical), `allocation/`, `exploration/`. Each folder has a README.md and its own route file in `app/routes/v3/`.
 
 **Key principles:**
 - **main/ stays clean** — never modify main files to add feature-specific explorations.
 - **Self-contained features** — each folder can be demoed independently.
 - **Shared session data** — folders share session keys (e.g. `mvp-coc-status-overrides`) so actions in one folder are visible in others.
 - **Accept/cancel actions** — feature detail pages link to the shared main action routes.
-
-For the per-feature page-and-route layout and the shared-include conventions, see `CLAUDE-REFERENCE.md`.
 
 #### File organization
 `app/`: `config.json` (version config), `routes.js` (main routing), `routes/{version}/`, `views/{version}/`, `views/layouts/`, `lib/` (shared logic), `data/` (JSON + loaders), `utils/`, `assets/sass/`, `docs/`.
@@ -650,7 +638,7 @@ Pages in `app/views/` are auto-served as GET — `routes.js` is only needed for 
 
 ### Tech stack / constraints
 
-- **Framework:** GOV.UK Prototype Kit v14.0.3 (needs Node 22 or later)
+- **Framework:** GOV.UK Prototype Kit v14.0.5 (Node 22.x)
 - **Templating:** Nunjucks (`.njk`)
 - **Backend:** Node.js / Express.js 5. Route paths: a wildcard needs a name (`/*splat`), and there are no inline patterns such as `:name(a|b)`. A request with no body gets `{}` from shared middleware in `app/routes.js`
 - **Frontend:** GOV.UK Frontend v6.6.0, MoJ Frontend v11.1.0 (pinned: v12 needs `node_modules` on the Sass load path, which the kit does not set). DWP Frontend is not installed (removed 25 Nov 2026)
@@ -691,7 +679,7 @@ selected = (Array.isArray(selected) ? selected : [selected].filter(Boolean))
 ```
 
 #### Nunjucks array filters do not exist
-Nunjucks has no `merge`, `concat`, `slice`, `filter`, or `map` array filters — they will cause template render errors. Use the `.push()` pattern. See `CLAUDE-REFERENCE.md` ("Building govukTable rows dynamically" and "Grouping data by category in templates").
+Nunjucks has no `merge`, `concat`, `slice`, `filter`, or `map` array filters — they will cause template render errors. Use the `.push()` pattern. See "Building govukTable rows dynamically" and "Grouping data by category in templates" in this file.
 
 #### Number formatting
 Use `{{ value | numComma }}` for thousands separators. Defined in `app/filters.js`.
@@ -703,7 +691,7 @@ Use `lowercase-with-hyphens` for input `name` attributes (e.g. `full-name`, `dat
 The `govuk-caption-l` above an H1 describes the **subject** of the page (e.g. "Compliance year 2026"), not the regulator type or role. The exception is a persona-picker / regulator-index page whose entire job is to disambiguate regulator type. When mirroring a page from main, copy the caption verbatim.
 
 #### Tabbed list pages — render every panel
-Any tabbed page should render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels), so a static capture (e.g. a before/after screenshot) shows the full page and JS-off users can still reach every panel. Reference: `app/views/v3/certificates-of-compliance/main/includes/submissions-tabs.njk`.
+Any tabbed page should render every tab panel into the DOM (use `govuk-tabs__panel--hidden` for inactive panels), so a static capture (e.g. a before/after screenshot) shows the full page and JS-off users can still reach every panel. Reference: `app/views/v3/macros/coc-submissions-tabs/template.njk`.
 
 **Exception: the v4 allocation lists** (CSoC, registration, packaging data, approved people) use the `@defra/waste-regulator-components-fe` package's `wrcTabsList`, `wrcSortingColumnHeader` and pagination include. Each tab is a link to its own page, and only the active panel is rendered. The route reads `sort=column[direction]` and `page=N`, sorts the tab and passes one page of 20 rows: `serverTab` in `app/routes/v4/cdp-migration.js`, `sortAndPageTab` in `app/lib/v4/allocation-list-view.js` (certificates), both over `app/lib/v4/server-list.js`. The package's pagination template reads a page-level `pagination`; a `{% set %}` inside a macro does not reach it, so the route passes it.
 
@@ -716,10 +704,10 @@ Build tabs manually using `govuk-tabs` CSS classes if you need HTML (e.g. `govuk
 #### MoJ Frontend modules — one module per `data-module`
 Two MoJ Frontend modules cannot share a single `data-module` attribute. govuk-frontend's `createAll` uses exact-match selectors and both modules silently fail to attach. Wrap a sortable table in a separate `<div data-module="moj-multi-select">` if both behaviours are needed.
 
-Reference (working): `app/views/v3/certificates-of-compliance/allocation/includes/submissions-tabs--allocation.njk`. The pre-existing `allocation/assign.njk` pattern is **broken** — don't copy it.
+Reference (working): `app/views/v3/includes/allocation/_table-cells.njk`.
 
 #### SCSS — GOV.UK first
-Always use GOV.UK Design System classes, mixins, and utilities before writing custom CSS. Checklist: (1) GOV.UK utility class? (2) GOV.UK Sass mixin? (3) Combine existing classes? (4) Only then custom SCSS. Each version has its own SCSS file (e.g. `_v1.scss`) wrapped in `.v1 { ... }`. Utility class list and Sass mixin reference in `CLAUDE-REFERENCE.md`.
+Always use GOV.UK Design System classes, mixins, and utilities before writing custom CSS. Checklist: (1) GOV.UK utility class? (2) GOV.UK Sass mixin? (3) Combine existing classes? (4) Only then custom SCSS. Each version has its own SCSS file (e.g. `_v1.scss`) wrapped in `.v1 { ... }`. Utility class list and Sass mixin reference in this file.
 
 ### Component anti-patterns
 
@@ -734,7 +722,7 @@ Always use GOV.UK Design System classes, mixins, and utilities before writing cu
 - Errors: `govukErrorSummary` at page top + inline `errorMessage` on each field.
 
 #### Question page heading rules
-For single inputs, the label IS the heading (`isPageHeading: true` + `classes: "govuk-label--l"`). For radios/checkboxes, the legend IS the heading (`isPageHeading: true` + `classes: "govuk-fieldset__legend--l"`). See `CLAUDE-REFERENCE.md` for code examples.
+For single inputs, the label IS the heading (`isPageHeading: true` + `classes: "govuk-label--l"`). For radios/checkboxes, the legend IS the heading (`isPageHeading: true` + `classes: "govuk-fieldset__legend--l"`). Code examples in this file.
 
 ### Prototype UI defaults
 
@@ -755,4 +743,4 @@ For single inputs, the label IS the heading (`isPageHeading: true` + `classes: "
 - Reference data via `req.session.data`. Store temporary UI flags in session (check → display → clear).
 - `currentUser` object (team, role, teamLabel, roleLabel) is available in all templates.
 
-Full schema and form/notification conventions in `CLAUDE-REFERENCE.md`.
+Full schema and form/notification conventions in this file.

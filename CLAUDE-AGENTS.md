@@ -1,6 +1,6 @@
 # Claude AI Agents, Workflow, and Capture Reference
 
-Process-side detail extracted from CLAUDE.md so the main rules file stays light. Read this when you're about to spawn an agent, start a new version, open a PR, or produce a plan/report.
+Process-side detail extracted from CLAUDE.md so the main rules file stays light. Read this when you're about to spawn an agent, start a new version, or produce a plan/report.
 
 ---
 
@@ -15,11 +15,11 @@ app/docs/<topic>/<type>/
 ```
 
 - **Topic folders** (top-level): `shared`, `cdp-across-journeys`, `certificates-of-compliance`, `caseworking`, `design-patterns`. **Don't add a topic or type folder without asking the user** — a new folder is how the library sprawled.
-- **Type folders** (second level): use one that already exists in the topic (`overview`, `requirements`, `design-options`, `audits`, `flows`, `research`, `reference`, `guidance`, `plans`). The type no longer drives the index; it just keeps files tidy.
+- **Type folders** (second level): use one that already exists in the topic (`overview`, `requirements`, `design-options`, `audits`, `flows`, `research`, `reference`, `guidance`, `compliance-checks`, `problem-statements`, `product`, `patterns`). The type no longer drives the index; it just keeps files tidy.
 
 Each type folder can hold **`.md`** (rendered via the `marked` pipeline) and **`.html`** (self-contained artefacts, served raw). The `/docs` index scans the tree on every request, so a new file appears with no route change. Files prefixed with `_` (e.g. `app/docs/_template.html`) are hidden from the index. URL shape: `/docs/<topic>/<type>/<file>` (no extension). Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
 
-**How the index groups them.** One map decides everything: `DOCS_SECTIONS` in `app/routes.js` — six sections by the question people arrive with (Users, rules and how teams work · CDP move & improve · Allocation · Certificates of compliance · Caseworking · Design system and prototype how-to). `DOCS_FOLDERS` gives each folder a default section; a section's `docs` list claims a doc from another folder; each section is a tab on the index listing all its docs: its `key` list first, then everything else, each newest first by `artifact-date` (a markdown doc gives its date as `<!-- date: YYYY-MM-DD -->`). The tab row scrolls sideways, so a section can be added without the tabs wrapping; `/docs#<slug>` opens one. Folders stay as they are: the map is a display layer, so URLs never change when a doc is re-sectioned.
+**How the index groups them.** One map decides everything: `DOCS_SECTIONS` in `app/routes.js` — ten sections by the question people arrive with (Users, rules and how teams work · Across journeys · Registration · Packaging data · Approved and delegated people · Allocation · Certificates of compliance · Caseworking · Design system and prototype how-to · Decision records). `DOCS_FOLDERS` gives each folder a default section; a section's `docs` list claims a doc from another folder; each section is a card on the index listing all its docs: its `key` list first, then everything else, each newest first by `artifact-date` (a markdown doc gives its date as `<!-- date: YYYY-MM-DD -->`). `/docs#<slug>` opens one. Folders stay as they are: the map is a display layer, so URLs never change when a doc is re-sectioned.
 
 **Rules — keep the library small:**
 1. **Update before you create.** Before writing a doc, open the section's key docs and the area's running doc (the CDP requirements log, the area's design-options doc, the checklist, the requirements) and add to it. Start a new doc only for a genuinely new question.
@@ -57,7 +57,7 @@ Design options docs (`app/docs/<topic>/design-options/`) are **visual / UX / UI 
 
 Reference material, requirements, research notes, guidance — anything that's mostly prose and worth editing later — write as `.md` in the matching `app/docs/<topic>/<type>/` folder.
 
-**Stays Markdown outside the library, deliberately:** `CLAUDE.md`, `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` (loaded into context every turn) and `briefs/*.md` (one working brief per larger piece of work).
+**Stays Markdown outside the library, deliberately:** `CLAUDE.md` (loaded every turn), `CLAUDE-REFERENCE.md`, `CLAUDE-AGENTS.md` and `briefs/*.md` (one working brief per larger piece of work).
 
 **Don't make a deliverable for** short answers, quick edits, or direct questions — those stay as plain chat.
 
@@ -69,7 +69,7 @@ The library at `/docs` is called **"Notes and thinking"** — a place to write i
 
 - All docs + artefacts live under `app/docs/<topic>/<type>/` in the folders that already exist — no new topic or type folder without asking. Markdown is rendered via `marked`; self-contained `.html` artefacts are served raw. See `CLAUDE-AGENTS.md` "Notes and thinking library".
 - Served at `/docs/<topic>/<type>/<file>` (no extension). Inter-doc links should use this full path. Legacy `/artifacts` and flat `/docs/<file>` URLs 301-redirect into the tree.
-- **Keep it small.** One map, `DOCS_SECTIONS` in `app/routes.js`, places every doc in one of six sections. Update a running doc before creating one; delete what a new doc supersedes in the same commit (merged names go in `DOCS_RENAMED`); give every doc an `artifact-date` and a description. Full rules in `CLAUDE-AGENTS.md` "Notes and thinking library".
+- **Keep it small.** One map, `DOCS_SECTIONS` in `app/routes.js`, places every doc in one of ten sections. Update a running doc before creating one; delete what a new doc supersedes in the same commit (merged names go in `DOCS_RENAMED`); give every doc an `artifact-date` and a description. Full rules in `CLAUDE-AGENTS.md` "Notes and thinking library".
 - **Docs are for people, not for Claude.** Never read a library `.html` doc to get its facts. Read the file it is made from: the JSON model, Markdown, data or script (for example `app/docs/caseworking/flows/_models.json` for the journey maps, `scripts/generate-pain-points.js` for the pain points log, the catalogue JSON for scenarios and gaps). A doc with no source: `grep` it for the lines you need, never read it whole. To edit a doc, read only the part you change. Why: markup is about 73% of the library's HTML (measured 12 Dec 2026), so reading a whole doc costs 3 to 4 times the tokens of its words, and up to 30 times for a generated diagram.
 - **Always include inline source links** — link each insight or claim to where it specifically came from (exact file-spec section, research deck + observation number, or guidance page), not just a general "Sources" list. In provenance columns, distinguish grounded (file spec / GOV.UK guidance / research) from inferred, and flag inferences explicitly. Verify primary sources rather than assuming.
 
@@ -195,13 +195,13 @@ The script auto-generates `app/views/{version}/VERSION.md`. Never create a new v
 ### Maintaining version documentation
 
 - **After adding significant features** to a version, update `app/views/{version}/VERSION.md` (key pages, route files, data deps, folder structure).
-- VERSION.md is technical reference only (folder structure, routes, data deps) — design history is recorded via change records (see the Recording changes section in the main instructions and `/changes`).
+- VERSION.md is technical reference only (folder structure, routes, data deps) — design history is recorded via change records (see the Recording changes section below and `/changes`).
 
 ---
 
 ## Design history
 
-Design history is recorded via change records — see the Recording changes section in the main instructions and `/changes`.
+Design history is recorded via change records — see the Recording changes section below and `/changes`.
 
 ---
 
@@ -223,9 +223,9 @@ Use `--variant-name` suffix on filenames (e.g. `organisation--tabbed.njk`). See 
 
 ## Key principles
 
-- **CLAUDE.md** is the primary context file — it must always reflect the true state of the architecture, patterns, and conventions.
+- **CLAUDE.md** holds only the rules; detail lives in the two reference files.
 - **CLAUDE-REFERENCE.md** holds the patterns, components, schemas, and detailed worked examples.
-- **CLAUDE-AGENTS.md** (this file) holds the process — agents, workflow, captures, PRs.
+- **CLAUDE-AGENTS.md** (this file) holds the process — agents, workflow, captures.
 - **Briefs** (`briefs/`) hold the goal, evidence, scenarios, wording and plan for each larger piece of work — see "How we work: stages" in CLAUDE.md.
 - **Memory files** (`.claude/projects/*/memory/MEMORY.md`) persist lessons learned, gotchas, and quick-reference notes across sessions.
 - After any implementation + QA cycle, run the documentation review pass to keep all three in sync.
