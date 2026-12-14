@@ -7,8 +7,8 @@
     cert              the certificate
     obligationStatus  'met' or 'not-met'
     isMonitoring      true before it is submitted
-    showAssignedTo    true for the admin user: an Assigned to row while open,
-                      or once decided if someone holds it
+    showAssignedTo    true for the admin user: an Assigned to row while open
+                      or Accepted, or once Cancelled if someone holds it
     assignToMeUrl     optional: an Assign to me link on that row when unassigned
     unassignUrl       optional: an Unassign link on that row when assigned
     cancelledSnapshot true on a cancelled submission (/cancelled-submission):
@@ -118,9 +118,11 @@
 {% endif %}
 
 {# Who holds it (CS-10): admin user only, set by their page; a basic user sees only their own cases.
-   Once decided, only while someone holds it, and with no link: Unassign is on the list. #}
+   Once decided, with no Unassign link: Unassign is on the list. An Accepted case nobody holds
+   keeps Assign to me, so it can be taken to cancel (user, 14 Dec 2026). A Cancelled one shows
+   only while someone holds it. #}
 {% set _isDecided = cert.reviewStatus == 'Accepted' or cert.reviewStatus == 'Cancelled' %}
-{% if showAssignedTo and not isMonitoring and (cert.allocatedToName or not _isDecided) %}
+{% if showAssignedTo and not isMonitoring and (cert.allocatedToName or cert.reviewStatus != 'Cancelled') %}
   {# Screen readers also hear the organisation and certificate or statement,
      as the list's buttons do: "Assign to me Acme Ltd certificate". #}
   {% import "v4/includes/allocation/assigned-to.njk" as assignedTo with context %}

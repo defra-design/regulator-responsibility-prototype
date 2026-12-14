@@ -2122,7 +2122,8 @@ function registerM3AllocationRoutes (router) {
   // GET /admin-user/assign-case-to-me and /admin-user/unassign-case
   // ------------------------------------------
   // The links in the details page's Assigned to row. Links, so a GET: fine
-  // in a prototype. Open cases only; a stale link changes nothing.
+  // in a prototype. Open cases only, and Assign to me on an Accepted case so
+  // it can be taken to cancel (user, 14 Dec 2026); a stale link changes nothing.
   function detailAllocationRoute (path, change) {
     router.get(ROUTE_ROOT + '/' + ADMIN + '/' + path, function (req, res) {
       applyPersonaForJourney(req, 'team-lead')
@@ -2130,7 +2131,7 @@ function registerM3AllocationRoutes (router) {
       var orgId = String(req.query.orgId || '')
       var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
       if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
-      if (alloc.isActive(cert)) change(req, orgId)
+      if (alloc.isActive(cert) || (path === 'assign-case-to-me' && cert.reviewStatus === 'Accepted')) change(req, orgId)
       res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?orgId=' + encodeURIComponent(orgId))
     })
   }
