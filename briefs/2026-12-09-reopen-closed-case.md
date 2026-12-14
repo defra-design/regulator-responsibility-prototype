@@ -129,6 +129,8 @@ Already covered elsewhere, not repeated: `briefs/2026-11-26-case-management-mode
 - **Q5:** ~~yes, in this brief~~. Replaced at Approach (user, 14 Dec 2026, verbatim): "we dont neeed to do this for csoc or for registration as we already do this my emailing them - not need for further work". The cancel flows stay as they are.
 - **Q8:** yes. User, verbatim: "yes the original is the one to cancel. re=submissiona are just data submissions". So `cancellable` stays as it is: an Accepted re-submission does not stop the original being cancelled.
 - **Q9:** not asked; not blocking.
+- **CSoC keeps two rows** (user, 14 Dec 2026): one case on screen is for registration only. A cancelled certificate still shows as its own row beside the accepted one (case management brief R01, D7).
+- **History behind the flag** (user, 14 Dec 2026): "Fine behind the flag". Without `a21-previous-submissions`, a cancelled registration shows Cancelled, who, the date and the reason, and nothing says it was Granted first. The history comes when the flag comes off.
 
 ## 3. Approach
 
@@ -211,6 +213,29 @@ Built in `f6cf01c5`.
 | Transfer check page | Link beside the button, to the organisation page | Cancel | Existing: `app/views/v4/approved-persons/reject-application-check.content.md` |
 
 ## 5. Plan
+
+Registration only, v4. Drafted 14 Dec 2026, for the user to agree. Line numbers checked 14 Dec; check again before building.
+
+**Files that change**
+
+| # | Change | Files | Scenarios |
+|---|---|---|---|
+| P1 | Completed takes only what can be cancelled: a per-workflow `takeable(req, row)` option on `createAllocation`. Registration passes `cancellable()`. It gates the Completed checkbox (a row without it gets an empty cell, as CSoC's `noSelect`), the list POSTs (`knownRows`) and the Completed selection in `bulkPool`. A workflow without the option behaves as now | `app/lib/v4/allocation-layer.js` (`bulkPool` ~606, list POST checks ~779–789), `app/views/v4/includes/allocation/table-cells.njk` `rowLead` (~113), `app/routes/v4/cdp-migration.js` (`regAllocation` ~720) | S12, S13, S24 |
+| P2 | A held decided registration stays in Completed, naming its holder, not in a work tab: a per-workflow option, set by registration only. `tabFor` returns Completed for it, so the Back link and banner follow | `app/lib/v4/allocation-layer.js` (tab split ~631–653, `tabFor` ~1221) and `cdp-migration.js` | S7, S21, S22 |
+| P3 | S1: a held granted original whose re-submission has opened shows a new holder message variant in place of Cancel, with Unassign in its Assigned to row | `app/views/v4/includes/allocation/holder-message.njk` and `.content.md` (new key, `[Placeholder text]`), `app/views/v4/registration/registration-details.njk`, the registration-details route in `cdp-migration.js` (~2540) | S1 |
+| P4 | S25: the history keeps the seeded decision (Granted) when a later decision is stored, so it reads Submitted, Granted, Cancelled. In v4's history builder, not in `app/lib/state/` | `cdp-migration.js` `registrationActivity` (~2651) | S25 |
+| P5 | Tests: one for P1 and P2 (what Completed can take; a held decided registration's tab), one for P4 | new `tests/lib/v4-reopen-registration.test.js` | — |
+| P6 | Docs | `app/views/v4/VERSION.md` (allocation section, ~179) | — |
+
+**Must not change:** v3; `app/lib/state/` and `app/lib/data/` (a v4 cancellation still shows in v3); CSoC (the case management brief's); packaging data and approved people (no `takeable` or tab option, so they behave as now); the cancel flow and its pages; the details page's Assign to me and Unassign from 14 Dec; every existing word.
+
+**Proof**
+
+- `npm test` green, including the new tests.
+- Snapshot `before-reopen-closed-case` → `after-reopen-closed-case`. Expected to change: the registration list's Completed tab pages in each lane, where Refused, Cancelled and re-submission rows lose their checkbox. Nothing else; held and cancelled cases are not in a fresh session, so P2–P4 are walked, not snapshotted.
+- `node scripts/check-copy.js` passes; the only new words are the P3 placeholder.
+- Walk, with the flag on for S25: Done (search `R25EP0599503257`, Assign to me, Cancel, see Cancelled with who, date and reason, history Submitted, Granted, Cancelled); S1 on `R25EP1011121314` or `R25EP1718192021` (assign before the re-submission is open: **Assumption** that a seeded case can be set up for it, else set by session); S12 and S13 (no checkbox on a Refused row; a typed POST for it changes nothing); S7 (a held Granted original stays in Completed); S22 (Back link).
+- Open each changed page and give the user the URLs. `/assessments`: say which v4 registration and v4 allocation children turn stale.
 
 ## 6. Verification
 
