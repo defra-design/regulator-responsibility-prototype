@@ -118,10 +118,8 @@
 {% endif %}
 
 {# Who holds it (CS-10): admin user only, set by their page; a basic user sees only their own cases.
-   Once decided, with no Unassign link: Unassign is on the list. An Accepted case nobody holds
-   keeps Assign to me, so it can be taken to cancel (user, 14 Dec 2026). A Cancelled one shows
-   only while someone holds it. #}
-{% set _isDecided = cert.reviewStatus == 'Accepted' or cert.reviewStatus == 'Cancelled' %}
+   An Accepted case works as a Pending one: Assign to me and Unassign, so it can be taken to
+   cancel (user, 14 Dec 2026). A Cancelled one shows only while someone holds it, with no link. #}
 {% if showAssignedTo and not isMonitoring and (cert.allocatedToName or cert.reviewStatus != 'Cancelled') %}
   {# Screen readers also hear the organisation and certificate or statement,
      as the list's buttons do: "Assign to me Acme Ltd certificate". #}
@@ -131,7 +129,7 @@
     holderName: cert.allocatedToName,
     hiddenText: cert.orgName + " " + _document,
     assignToMeUrl: params.assignToMeUrl,
-    unassignUrl: params.unassignUrl if not _isDecided
+    unassignUrl: params.unassignUrl if cert.reviewStatus != 'Cancelled'
   }) }}
 {% endif %}
 
