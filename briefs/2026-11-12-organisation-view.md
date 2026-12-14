@@ -1,6 +1,6 @@
 ---
 title: Organisation view
-status: building
+status: done
 started: 2026-11-12
 area: v4 organisation view
 ---
@@ -338,3 +338,4 @@ Every piece of user-facing wording. Existing wording is quoted character for cha
   - S27 ✓ every row downloads (sample file per type).
   - Not walked: S1, S4, S6–S11, S15, S20, S22, S24 (000114 has comparison data, but no v4 submissions to compare from).
 - Commit: closed by the user, 13 Nov 2026.
+- Closed again (user, 14 Dec 2026). It was reopened on 16 Nov 2026 with no work recorded against it; no commit since names this brief. The page now sits under `/v4/explorations/`, which v4-wide work leaves out. Its change record: `04ae235a`.
