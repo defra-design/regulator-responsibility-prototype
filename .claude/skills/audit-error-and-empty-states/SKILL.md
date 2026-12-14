@@ -104,7 +104,7 @@ summary and the message by the field. Then run
 Copy the template page, keep its head, chrome and side navigation, and
 replace the content. The rules:
 
-- H1, then straight into the first table. There is no Summary, "What stands out",
+- H1, the "Copy to Mural" button, then straight into the first table. There is no Summary, "What stands out",
   "In production, not in v4" or "How this was made" section.
 - Sections in this order: Error states (one sub-table per area), Allocation,
   Empty states, In the code, not reached. Leave out a section with no rows,
@@ -133,6 +133,11 @@ replace the content. The rules:
   `<code>`).
 - Placeholder wording in the prototype (`[Placeholder text]`, `[Error message]`)
   shows in the screenshot as it is. Never fill it in or suggest wording.
+
+- Add the "Copy to Mural" button: `node <skill>/add-mural-button.js <page>`.
+  It puts the button under the H1 and inlines the shared export client. Each
+  table becomes its caption, then cards of 4 a row: the row's words above its
+  screenshot. Run it again after any change to the page.
 
 ## 6. List it and check it
 
