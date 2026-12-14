@@ -164,7 +164,27 @@ Drafted 14 Dec 2026. **Chosen (user, 14 Dec 2026):** 1A, 2A, 4 and 5 as recommen
 
 ## 4. Content
 
-Only the transfer stopgap so far (user, 11 Dec 2026).
+### Reopen and cancel, registration (14 Dec 2026)
+
+Each line is reused word for word from the named file, or is a placeholder. Nothing here is new wording written by Claude. CSoC wording is the case management brief's.
+
+| Page | Slot | Wording (exact) | Source |
+|---|---|---|---|
+| Registration details, a held granted original whose re-submission has opened (S1) | Message in place of the decision buttons | [Placeholder text] | Placeholder: a new variant in `app/views/v4/includes/allocation/holder-message.content.md` |
+| Registration details, same case (S1) | Assigned to row: holder and link | Assigned to / Unassign | Existing: `v4/includes/allocation/assigned-to.njk` and its words, unchanged |
+| Registration details, the Granted original after it is cancelled | Submission status row | Granted | Existing: the status value, as today |
+| Registration details, the cancellation record | Rows: who, when, why | {verb} by / {verb} date / Reason, with {verb} Cancelled | Existing: `app/views/v4/registration/registration-details.content.md` `submissionDetails.rows` |
+| Registration details, the cancellation record | Banner after cancelling | Registration has been cancelled / {orgName}'s registration has been cancelled / The organisation has been notified by email. | Existing: `registration-details.content.md` `banners.cancel` |
+| Registration list, Completed | The cancellation's own row: status tag | Cancelled | Existing: the status value, as today |
+| Registration list, Completed | Who cancelled it | Actioned by | Existing: `app/views/v4/includes/allocation/table-cells.content.md` `activity.actionedBy` |
+| Registration details, Submission history (feature flag only) | Cancelled event, with who and the reason | Cancelled registration / by {name} / Reason: {reason} | Existing: `registration-details.content.md` `historyFlag.activityEvents.cancelled`; `app/views/v4/includes/allocation/activity.content.md` `by`, `reason` |
+| Registration details, between the Granted original and its cancellation record | A way from one to the other | **Open (C1)** | See below |
+
+**C1, open.** How does a reader get from the Granted original to its cancellation record, and back? CSoC's precedent is a "View submission" link in its Submission history table (`certificate-details.content.md` `submissionHistory.viewSubmission`). Registration's history section shows only with the `a21-previous-submissions` flag on, so without the flag there is no way between them.
+
+### Transfer stopgap, approved people (user, 11 Dec 2026)
+
+Built in `f6cf01c5`.
 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
