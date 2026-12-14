@@ -31,9 +31,14 @@
    certificate or statement). Wording from the user, polished by the content
    designer and confirmed by the user, 3 Dec 2026. Only the admin user can
    assign (CLAUDE.md), so a basic user gets a placeholder for what to do. #}
-{% macro inset(holder, noun) %}
+{# heldNoAction: the holder's own case, decided, with nothing left to do,
+   such as a granted registration whose re-submission has opened (brief
+   2026-12-09-reopen-closed-case, S1). #}
+{% macro inset(holder, noun, heldNoAction) %}
   {% set _words = pageContent("v4/includes/allocation/holder-message") %}
-  {% if holder and not holder.canDecide %}
+  {% if heldNoAction %}
+    {{ govukInsetText({ text: _words.inset.heldNoAction }) }}
+  {% elif holder and not holder.canDecide %}
     {% if holder.allocatedToName %}
       {# Assigned to someone else. #}
       {{ govukInsetText({ text: _words.inset.assignedToOther | fill({ noun: noun, name: holder.allocatedToName }) }) }}

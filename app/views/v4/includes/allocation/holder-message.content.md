@@ -11,4 +11,7 @@ inset:
   unassignedAdmin: "[Placeholder text]"
   unassigned: "This {noun} is unassigned."
   basicUserPlaceholder: "[Placeholder text]"
+  # Held by you, but it can no longer be cancelled (brief
+  # 2026-12-09-reopen-closed-case, S1).
+  heldNoAction: "[Placeholder text]"
 ---

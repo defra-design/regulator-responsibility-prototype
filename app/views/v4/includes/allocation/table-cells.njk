@@ -109,9 +109,12 @@
   {% endif %}
 {% endmacro %}
 
-{# Leading row cells. #}
-{% macro rowLead(kind, tabId, id, label) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
-  {% if kind in ['unassigned', 'team', 'mine', 'completed'] %}
+{# Leading row cells. noSelect: a row that cannot be taken keeps an empty
+   cell, so the columns line up (brief 2026-12-09-reopen-closed-case, P1). #}
+{% macro rowLead(kind, tabId, id, label, noSelect) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
+  {% if kind in ['unassigned', 'team', 'mine', 'completed'] and noSelect %}
+    <td class="govuk-table__cell"></td>
+  {% elif kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <td class="govuk-table__cell">
       <div class="govuk-checkboxes__item govuk-checkboxes--small">
         <input class="govuk-checkboxes__input" type="checkbox" name="selected-orgs" id="select-{{ id }}-{{ tabId }}" value="{{ id }}">

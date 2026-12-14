@@ -180,7 +180,16 @@ case shows no Assigned to row). An accepted certificate's details page has
 Assign to me and Unassign, as a pending one does, so it can be found by search
 and taken to cancel (user, 14 Dec 2026). So does a granted original
 registration while it can be cancelled (no open re-submission); other decided
-registrations do not. Packaging data's details page does not: an
+registrations do not. Registration's Completed follows the same rule (brief
+`briefs/2026-12-09-reopen-closed-case.md`, 14 Dec 2026): only such a granted
+original, nobody holds, has a checkbox, and an assign posted for any other
+decided case changes nothing. A decided registration someone holds stays in
+Completed, naming its holder, as on CSoC's all users pages; its details page
+offers Unassign, and says so when it can no longer be cancelled. The
+allocation layer's `takeable` and `decidedStayInCompleted` options carry this;
+packaging data and approved people pass neither, so they keep the rule above.
+After a cancel, the submission history keeps the grant it follows.
+Packaging data's details page does not: an
 accepted submission cannot be cancelled (user, 11 Dec 2026). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's

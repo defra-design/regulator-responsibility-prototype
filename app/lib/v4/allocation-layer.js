@@ -264,6 +264,14 @@ function createAllocation (config) {
     return config.isActive ? config.isActive(row) : config.activeStatuses.indexOf(statusOf(row)) !== -1
   }
 
+  // Can this row be taken? Open work always. A decided case only when the
+  // section's takeable says so (registration: a granted original that can
+  // still be cancelled); a section without one takes any decided case
+  // (brief 2026-12-09-reopen-closed-case, P1).
+  function takeable (req, row) {
+    return isActive(row) || !config.takeable || config.takeable(req, row)
+  }
+
   // Session keys. A section with keys of its own already (certificates,
   // whose detail pages and cancel flow read them) passes its prefix.
   var prefix = config.keyPrefix || ('a21-' + config.key + '-')
@@ -616,7 +624,7 @@ function createAllocation (config) {
     // A selection from Completed is decided cases nobody holds, taken to be
     // cancelled (user, 2 Dec 2026).
     if (pending && pending.tab === 'completed' && pending.ids && pending.ids.length) {
-      return rows.filter(function (r) { return !isActive(r) && !r.allocatedTo && pending.ids.indexOf(r[config.idField]) !== -1 })
+      return rows.filter(function (r) { return !isActive(r) && !r.allocatedTo && takeable(req, r) && pending.ids.indexOf(r[config.idField]) !== -1 })
     }
     var pool = unallocatedPool(config.poolFilter ? config.poolFilter(req, rows) : rows)
     if (config.oldestFirst) pool = pool.slice().sort(config.oldestFirst)
@@ -635,13 +643,20 @@ function createAllocation (config) {
     // The tabs follow who holds the work, as on certificates (2 Nov 2026):
     // active work by holder, then what is done. A query stays active, with
     // whoever holds it. A done row sits with whoever decided it.
+    // decidedStayInCompleted: a held decided case stays in Completed, naming
+    // its holder, as CSoC all users (brief 2026-12-09-reopen-closed-case, P2).
+    // Only a case that can be taken, nobody holds, has a checkbox there (P1).
+    var keepDone = !!config.decidedStayInCompleted
     var done = rows.filter(function (r) { return !isActive(r) }).map(function (r) {
-      return Object.assign({}, r, { allocatedToName: r.actionedBy || r.allocatedToName })
+      return Object.assign({}, r, {
+        allocatedToName: keepDone && r.allocatedTo ? r.allocatedToName : (r.actionedBy || r.allocatedToName),
+        noSelect: !!config.takeable && (!!r.allocatedTo || !takeable(req, r))
+      })
     })
-    // A decided case someone has been assigned, to cancel it, sits in the
-    // work tabs like any held case, so it can be unassigned (user, 3 Dec 2026),
-    // and not in Completed: a row is in one tab at a time (user, 11 Dec 2026).
-    var held = byHolder(rows.filter(function (r) { return isActive(r) || !!r.allocatedTo }), user.id)
+    // Otherwise a decided case someone has been assigned, to cancel it, sits
+    // in the work tabs like any held case, so it can be unassigned (user, 3 Dec
+    // 2026), and not in Completed: a row is in one tab at a time (user, 11 Dec 2026).
+    var held = byHolder(rows.filter(function (r) { return isActive(r) || (!keepDone && !!r.allocatedTo) }), user.id)
     var mine = held.mine
 
     var locals = {
@@ -656,6 +671,7 @@ function createAllocation (config) {
       toActionTab: tab(mine),
       // The basic user's Completed holds only what they decided.
       completedTab: tab(done.filter(function (r) {
+        if (keepDone && r.allocatedTo) return admin || r.allocatedTo === user.id
         return admin ? !r.allocatedTo : r.allocatedTo !== user.id && r.allocatedToName === user.name
       }))
     }
@@ -780,10 +796,14 @@ function createAllocation (config) {
     if (dBase !== routeBase) guard(dBase)
 
     // The ticked ids this lane actually has: a stale or tampered form can
-    // post ids that do not exist, and they are dropped.
-    function knownSelection (req, value) {
+    // post ids that do not exist, and they are dropped. An assign also drops
+    // a decided case that cannot be taken (P1, S13); unassign keeps it, so
+    // its holder can let it go.
+    function knownSelection (req, value, assign) {
       var known = {}
-      ;(config.knownRows ? config.knownRows(req, value) : config.allRows(req)).forEach(function (r) { known[String(r[config.idField])] = true })
+      ;(config.knownRows ? config.knownRows(req, value) : config.allRows(req)).forEach(function (r) {
+        if (!assign || takeable(req, r)) known[String(r[config.idField])] = true
+      })
       return cleanSelection(req.body['selected-orgs']).filter(function (id) { return known[String(id)] })
     }
 
@@ -793,7 +813,9 @@ function createAllocation (config) {
     function sortSelection (req, value, userId) {
       var known = {}
       var all = {}
-      ;(config.knownRows ? config.knownRows(req, value) : config.allRows(req)).forEach(function (r) { known[String(r[config.idField])] = true })
+      ;(config.knownRows ? config.knownRows(req, value) : config.allRows(req)).forEach(function (r) {
+        if (takeable(req, r)) known[String(r[config.idField])] = true
+      })
       config.allRows(req).forEach(function (r) { all[String(r[config.idField])] = true })
       var bag = allocations(req)
       var out = { free: [], held: [], yours: [], decided: [], notFound: [] }
@@ -839,7 +861,7 @@ function createAllocation (config) {
         delete req.session.data[bulkKeys.PROPOSED]
         return res.redirect(settingsUrl(value))
       }
-      var selected = knownSelection(req, value)
+      var selected = knownSelection(req, value, true)
       var bag = allocations(req)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-caseworker', problem: 'empty' }
@@ -895,7 +917,7 @@ function createAllocation (config) {
         }
         return backToList(req, res, value, req.body.tab)
       }
-      var selected = knownSelection(req, value)
+      var selected = knownSelection(req, value, true)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-me', problem: 'empty' }
         return backToList(req, res, value, req.body.tab)
@@ -1228,6 +1250,7 @@ function createAllocation (config) {
   function tabFor (req, row) {
     var holder = stamp(req, [row])[0].allocatedTo
     var isMine = !!holder && holder === (req.session.data.currentUser || {}).id
+    if (config.decidedStayInCompleted && !isActive(row)) return 'completed'
     if (!isAdmin(req)) return isActive(row) || isMine ? 'to-action' : 'completed'
     if (!holder) return isActive(row) ? 'unassigned' : 'completed'
     return isMine ? 'mine' : 'team'

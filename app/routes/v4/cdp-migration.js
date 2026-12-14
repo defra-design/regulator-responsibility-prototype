@@ -756,9 +756,24 @@ var regAllocation = allocationLayer.createAllocation({
   afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) },
   onAllocate: function (req, ref, byName, toName) {
     recordCaseAllocation(req, REG_SESSION.ALLOCATION_EVENTS, getStatusOverrides(req), ref, byName, toName)
-  }
+  },
+  // Completed offers only a case that can be cancelled, and a held decided
+  // case stays there (brief 2026-12-09-reopen-closed-case, P1, P2).
+  takeable: function (req, row) { return cancellable(req, { record: row }) },
+  decidedStayInCompleted: true
 })
 listWordsOnWf(regAllocation, 'registration')
+
+// Cancel — a granted original only, as on the live service: one reason
+// page, then cancelled. A re-submission is never cancelled, only rejected.
+// Not while a re-submission is open: a re-submission only follows a Granted
+// or Refused original, so it is decided first.
+function cancellable (req, match) {
+  if (!match || match.record.isResubmission) return false
+  var row = withStatusOverrides([match.record], req)[0]
+  if ((row.displayStatus || row.registrationStatus) !== 'Granted') return false
+  return !withStatusOverrides(registrations.resubmissionRowsOf(match.record.refNumber), req).some(regAllocation.isActive)
+}
 
 // Allocation for packaging data, approved and delegated people, and
 // organisation details: one case per submission (or request), Pending is the
@@ -939,6 +954,8 @@ function withStatusOverrides (rows, req) {
         : row
     }
     return Object.assign({}, row, {
+      // The status before this session's decisions, for the history (S25).
+      dataStatus: row.dataStatus || row.registrationStatus,
       registrationStatus: registrations.tabStatusFor(override.status),
       displayStatus: override.status,
       displayStatusClass: REGISTRATION_TAG_CLASSES[override.status] || '',
@@ -2569,7 +2586,10 @@ function registerCdpMigrationRoutes (router) {
     if (!match || !inRegulatorPool(match.record.orgId)) return null
     var ref = match.record.refNumber
     // A granted original can still be cancelled, so it can be taken (user, 14 Dec 2026).
-    return { id: ref, row: withStatusOverrides([match.record], req)[0], takeable: cancellable(req, match), back: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, ref) }
+    // A held one can always be let go (S1): assigning a held case changes nothing.
+    var row = withStatusOverrides([match.record], req)[0]
+    var held = !!regAllocation.stamp(req, [row])[0].allocatedTo
+    return { id: ref, row: row, takeable: held || cancellable(req, match), back: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, ref) }
   }, REG_LIST_URL)
 
   router.get(BASE + '/registration/registration-details', function (req, res) {
@@ -2600,14 +2620,16 @@ function registerCdpMigrationRoutes (router) {
       // The Assigned to row: admin user, own nation, open case or a granted
       // original that can be cancelled, with Assign to me and Unassign, as
       // certificates (user, 14 Dec 2026). Any other decided case: only while
-      // someone holds it, and with no link: Unassign is on the list.
+      // someone holds it, with Unassign, as it has no checkbox in Completed (S1).
       showAssignedTo: allocationLayer.isAdmin(req) && (takeable || !!allocation.allocatedToName) && inRegulatorPool(submission.orgId),
       assignToMeUrl: takeable ? REG_DETAILS_BASE + '/assign-case-to-me' + regCaseQuery(req, ref) : null,
-      unassignUrl: takeable ? REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref) : null,
+      unassignUrl: takeable || allocation.allocatedToName ? REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref) : null,
       detailsBase: REG_DETAILS_BASE,
       listUrl: regListUrlFor(req, submission, match.typeLabel),
       decidable: isOpen,
       cancellable: cancellable(req, match),
+      // Held by you, decided, and it can no longer be cancelled (S1).
+      heldNoAction: allocation.isMine && !takeable,
       downloadUrl: c.downloadUrl,
       historyUrl: REG_DETAILS_BASE + '/historical-submissions' + regCaseQuery(req, ref),
       grantSuccess: grantSuccess,
@@ -2732,6 +2754,12 @@ function registerCdpMigrationRoutes (router) {
       var override = overrides[row.refNumber]
       var entries = (override && override.historyEntries) || []
       if (entries.length) {
+        // A registration decided in the data, then again here (a granted one
+        // cancelled, say), keeps its first decision (brief
+        // 2026-12-09-reopen-closed-case, S25). Only registration rows carry
+        // dataStatus, so packaging data is as before.
+        var first = row.dataStatus && seededDecision(row, row.dataStatus)
+        if (first) add(prefix + first.action.toLowerCase(), first)
         entries.forEach(function (e, i) { add(prefix + String(e.action).toLowerCase(), e, { seq: 2 * i + 1 }) })
       } else {
         var seeded = seededDecision(row, opts.statusOf ? opts.statusOf(row) : null)
@@ -2897,17 +2925,7 @@ function registerCdpMigrationRoutes (router) {
     res.redirect(detailsUrlFor(match.record.refNumber))
   })
 
-  // Cancel — a granted original only, as on the live service: one reason
-  // page, then cancelled. A re-submission is never cancelled, only rejected.
-  // Not while a re-submission is open: a re-submission only follows a Granted
-  // or Refused original, so it is decided first.
-  function cancellable (req, match) {
-    if (!match || match.record.isResubmission) return false
-    var row = withStatusOverrides([match.record], req)[0]
-    if ((row.displayStatus || row.registrationStatus) !== 'Granted') return false
-    return !withStatusOverrides(registrations.resubmissionRowsOf(match.record.refNumber), req).some(regAllocation.isActive)
-  }
-
+  // Cancel — a granted original only (cancellable, after regAllocation).
   router.get(BASE + '/registration/cancel-registration', function (req, res) {
     var match = findRegistrationByRef(req.query.ref)
     if (!match) return res.redirect(REG_LIST_URL)

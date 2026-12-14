@@ -1,6 +1,6 @@
 ---
 title: Opening a closed case to action
-status: draft
+status: done
 started: 2026-12-09
 area: v4 allocation, every workflow (registration, packaging data, approved people, CSoC)
 ---
@@ -216,6 +216,10 @@ Built in `f6cf01c5`.
 
 Registration only, v4. Drafted 14 Dec 2026, for the user to agree. Line numbers checked 14 Dec; check again before building.
 
+**Agreed:** user, 14 Dec 2026, verbatim: "continue", in reply to "Do you agree the reopen brief as written, so I can start the build?"
+
+**Built beyond the letter of the plan, same scenarios:** P3's Unassign link shows for any decided registration someone holds, not only S1, as such a case has no checkbox in Completed after P1 ("never stuck"). P4 also keeps a seeded Queried decision when the case is decided again in the session. `cancellable` moved, unchanged, from inside the routes function to module level, so `regAllocation` can use it.
+
 **Files that change**
 
 | # | Change | Files | Scenarios |
@@ -239,8 +243,19 @@ Registration only, v4. Drafted 14 Dec 2026, for the user to agree. Line numbers 
 
 ## 6. Verification
 
-- `npm test`:
-- Copy check:
-- Snapshot compare (pages changed vs expected):
-- Scenarios walked:
-- Commit:
+14 Dec 2026.
+
+- `npm test`: 37 suites, 811 tests pass, including the new `tests/lib/v4-reopen-registration.test.js` (6 tests: P1 checkbox and typed POST, P2 tab and holder, list Unassign, S25 history through registration's own routes, S1 through registration's own routes).
+- Copy check: runs on the staged diff at commit. The only new words are `inset.heldNoAction: "[Placeholder text]"` (section 4).
+- Snapshot compare `before-reopen-closed-case` → `after-reopen-closed-case`: 1,540 pages, 1 changed, `/`, whose "latest changes" list gained another session's change record (`v4-record-assign-and-unassign`). Not this build. The crawler does not reach the registration Completed tab, so P1 was walked instead.
+- Scenarios walked on http://localhost:3000, curl, fresh session:
+  - S12: Completed (large producers, page 1) has 20 rows, 4 with a checkbox, all Granted originals with no open re-submission. Refused, Cancelled, Accepted and Rejected re-submissions, and Granted rows with a Pending re-submission (`R25EP1011121314`, `R25EP1718192021`) have an empty cell. Pass.
+  - S13: POST assign-to-me for Refused `R25EP3210987654`: "Select a submission to assign", in no work tab. Pass.
+  - Done, S7, S22: `R25EP0599503257` Assign to me: "Submission assigned to you", Rachel Adams with Unassign, Cancel shows. It stays in Completed naming Rachel Adams, no checkbox, in no work tab. Back link `tab=completed` before and after. Cancel with "Test reason": banner "PLATINUM STAIRLIFTS LIMITED's registration has been cancelled", Submission status Cancelled, Cancelled by Rachel Adams, Cancelled date 14 December 2026 at 17:08, Reason Test reason. One Completed row, Cancelled. Pass.
+  - S25 (flag on): history reads Cancelled registration by Rachel Adams Reason: Test reason; Assigned to Rachel Adams; Granted registration by Thomas Ng; Registration submitted. Pass.
+  - S1: `R25EP1011121314` held by Rachel Adams through the session (the Assumption): the inset shows, with Unassign, no Cancel, no empty button group. Unassign clears it; Completed names Martin Sutherland again. Pass.
+  - Unchanged: packaging data Completed, 20 of 20 rows keep a checkbox. Approved people Completed had none before and has none now.
+  - Registration list load: 0.14 s for Completed and Unassigned.
+- Pre-existing, not changed: a decided registration nobody holds shows the `unassignedAdmin` inset (`[Placeholder text]`) on its details page.
+- `/assessments`: v4 registration and v4 allocation were already "changed since last assessed"; this adds to both.
+- Commit: this one.
