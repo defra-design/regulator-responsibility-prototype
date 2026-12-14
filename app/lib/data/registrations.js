@@ -23,7 +23,7 @@
 // and the lane). Each journey adds its own display fields on top.
 // ============================================
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('./current-shape').submissions
 
 var LANES = [
   { value: 'large-producer', label: 'Direct producers: Large', typeLabel: 'Large producer' },

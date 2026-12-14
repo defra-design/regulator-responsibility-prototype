@@ -82,7 +82,7 @@ router.use(function (req, res, next) {
 // old orgId as an alias in certificates.json (scripts/join-organisation-data.js).
 // Send any v3 link that still uses an old orgId to the same page with the new one,
 // so links in docs and change records keep working.
-const certificateAliases = require('../../data/certificates.json').aliases || {};
+const certificateAliases = require('../../lib/data/current-shape').certificates.aliases || {};
 router.use(function (req, res, next) {
   const id = req.query && req.query.orgId;
   if (req.method !== 'GET' || !id || !certificateAliases[id]) return next();

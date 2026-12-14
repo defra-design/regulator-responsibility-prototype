@@ -13,11 +13,10 @@
 // View page: /v3/caseworking/producer-view/version-1?orgId=...&section=...
 // ============================================
 
-const path = require('path');
-const fs = require('fs');
+const currentShape = require('../../lib/data/current-shape');
 const { getVersion } = require('../../utils/route-utils');
 
-const certificatesData = require('../../data/certificates.json');
+const certificatesData = require('../../lib/data/current-shape').certificates;
 const previousSubmissions = require('../../data/previous-submissions.json');
 const notesData = require('../../data/notes.json');
 const comparisonEngine = require('../../lib/data-comparison-engine');
@@ -27,9 +26,7 @@ const comparisonEngine = require('../../lib/data-comparison-engine');
  * rather than on flattened compliance scheme member entries.
  */
 function loadRawSubmissions () {
-  const dataPath = path.join(__dirname, '../../data/submissions.json');
-  const raw = fs.readFileSync(dataPath, 'utf8');
-  return JSON.parse(raw);
+  return currentShape.fresh('submissions');
 }
 
 /**

@@ -12,7 +12,7 @@
 
 var fs = require('fs')
 var path = require('path')
-var certificatesData = require('../../data/certificates.json')
+var certificatesData = require('../../lib/data/current-shape').certificates
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var reportWorkbook = require('../../lib/report-workbook')

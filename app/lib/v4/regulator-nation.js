@@ -7,22 +7,23 @@
 // Northern Ireland (team decision, 21 October 2026). Every v4 workflow's pool
 // is filtered to the signed-in regulator's nation through inRegulatorPool().
 //
-// The data has no nation field, so it is worked out from the organisation:
-// a Scottish or Northern Irish company number prefix first, then the postcode
-// area of the registered address. Anything else, or an organisation not in
-// organisations.json, is England.
+// The nation is stored on each organisation in organisations.json, as
+// Waste Organisations' businessCountry (brief 2026-12-13-production-data-shape).
+// It was filled from the rule this file used before: a Scottish or Northern
+// Irish company number prefix first, then the postcode area of the registered
+// address (tests/lib/production-shape.test.js keeps that rule). An
+// organisation not in organisations.json is England.
 
-var organisations = require('../../data/organisations.json').organisations
+var currentShape = require('../data/current-shape')
+var organisations = currentShape.organisations.organisations
+var stored = currentShape.raw.organisations.organisations
 
 var byOrgId = {}
 ;(Array.isArray(organisations) ? organisations : Object.values(organisations)).forEach(function (o) {
   byOrgId[String(o.orgId)] = o
 })
 
-var SCOTTISH_PREFIXES = ['SC', 'SO', 'SL']
-var NORTHERN_IRISH_PREFIXES = ['NI', 'NC', 'R0']
-var WELSH_AREAS = ['CF', 'LL', 'NP', 'SA', 'LD']
-var SCOTTISH_AREAS = ['AB', 'DD', 'DG', 'EH', 'FK', 'G', 'HS', 'IV', 'KA', 'KW', 'KY', 'ML', 'PA', 'PH', 'TD', 'ZE']
+var NATIONS = { 'GB-ENG': 'England', 'GB-WLS': 'Wales', 'GB-SCT': 'Scotland', 'GB-NIR': 'Northern Ireland' }
 
 function postcodeArea (org) {
   var postcode = String(org.registeredAddress || '').toUpperCase().match(/([A-Z]{1,2})\d[A-Z\d]? ?\d[A-Z]{2}\s*$/)
@@ -30,16 +31,8 @@ function postcodeArea (org) {
 }
 
 function nationOf (orgId) {
-  var org = byOrgId[String(orgId)]
-  if (!org) return 'England'
-  var prefix = String(org.companyNumber || '').toUpperCase().slice(0, 2)
-  if (SCOTTISH_PREFIXES.indexOf(prefix) !== -1) return 'Scotland'
-  if (NORTHERN_IRISH_PREFIXES.indexOf(prefix) !== -1) return 'Northern Ireland'
-  var area = postcodeArea(org)
-  if (area === 'BT') return 'Northern Ireland'
-  if (WELSH_AREAS.indexOf(area) !== -1) return 'Wales'
-  if (SCOTTISH_AREAS.indexOf(area) !== -1) return 'Scotland'
-  return 'England'
+  var org = stored[String(orgId)]
+  return (org && NATIONS[org.organisation.businessCountry]) || 'England'
 }
 
 // shortcut: v4's personas are all Environment Agency, so the pool is England;

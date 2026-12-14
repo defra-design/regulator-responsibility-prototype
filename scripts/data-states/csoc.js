@@ -14,7 +14,7 @@ const root = path.join(__dirname, '..', '..')
 const fs = require('fs')
 const mainCoc = require(path.join(root, 'app/routes/v3/main-coc.js'))
 const cocUtils = require(path.join(root, 'app/lib/coc-utils.js'))
-const raw = require(path.join(root, 'app/data/certificates.json')).certificates
+const raw = require(path.join(root, 'app/lib/data/current-shape.js')).certificates.certificates
 
 const SUBMISSION = ['Submitted', 'Not submitted']
 const REVIEW = ['Pending', 'Accepted', 'Cancelled', 'Not submitted']

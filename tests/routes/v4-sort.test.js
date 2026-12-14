@@ -2,7 +2,7 @@
 // time, organisation name A–Z only on an exact tie, in either direction.
 const { byKeyThenName } = require('../../app/routes/v4/certificates-of-compliance')
 const { newestFirst, toIsoDateTime } = require('../../app/routes/v4/cdp-migration')
-const submissions = require('../../app/data/submissions.json')
+const submissions = require('../../app/lib/data/current-shape').submissions
 
 const names = (rows, sort) => rows.slice().sort(sort).map(r => r.orgName)
 const rows = [

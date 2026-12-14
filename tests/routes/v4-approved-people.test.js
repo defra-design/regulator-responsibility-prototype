@@ -84,8 +84,8 @@ test('an organisation has one approved person: a pending one replaces the accept
 
 // The rows agree with the central data (user, 3 Dec 2026: "we aren't fudging anything").
 describe('approved people agree with the central data', () => {
-  const subs = require('../../app/data/submissions.json')
-  const orgs = require('../../app/data/organisations.json').organisations
+  const subs = require('../../app/lib/data/current-shape').submissions
+  const orgs = require('../../app/lib/data/current-shape').organisations.organisations
   const { enrolments } = require('../../app/lib/data/applications')
   const all = loadRequests(null, true)
   const isoOf = d => { const x = new Date(d); return isNaN(x) ? null : x.toISOString().slice(0, 10) }

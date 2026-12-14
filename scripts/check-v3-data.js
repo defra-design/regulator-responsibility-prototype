@@ -17,9 +17,10 @@
 const path = require('path')
 const DATA = path.join(__dirname, '..', 'app', 'data')
 
-const submissions = require(path.join(DATA, 'submissions.json'))
-const certificates = Object.values(require(path.join(DATA, 'certificates.json')).certificates)
-const organisations = require(path.join(DATA, 'organisations.json')).organisations
+const currentShape = require('../app/lib/data/current-shape')
+const submissions = currentShape.submissions
+const certificates = Object.values(currentShape.certificates.certificates)
+const organisations = currentShape.organisations.organisations
 const comparison = require(path.join(DATA, 'data-comparison-poc.json'))
 
 const summaryOnly = process.argv.includes('--summary')

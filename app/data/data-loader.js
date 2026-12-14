@@ -77,7 +77,8 @@ function loadSubmissions(version = null) {
     }
     
     try {
-      data = require(sharedPath);
+      // Stored in the production shape; the view gives today's records.
+      data = require('../lib/data/current-shape').submissions;
       if (version) {
         console.log(`✓ Using shared data for ${version} (version-specific file not found)`);
       }

@@ -27,7 +27,7 @@
 // Exports: registerRegistrationDetailsTabsRoutes
 // ============================================
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 var complianceData = require('../../data/compliance-checking.json')
 var dataComparison = require('../../lib/data-comparison-engine')
 

@@ -31,6 +31,8 @@
  * Usage: node scripts/resubmissions-own-rows.js [--dry-run]
  */
 
+require('./production-shape/guard')('scripts/resubmissions-own-rows.js')
+
 const fs = require('fs')
 const path = require('path')
 

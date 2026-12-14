@@ -19,7 +19,7 @@
 var teamConfig = require('../../data/team-config.json')
 var version = 'v3'
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 
 // Shared allocation view layer — the workflow's declared list shape, and the
 // helpers that turn it into the rows and workload the shared components

@@ -12,7 +12,7 @@
 // the same person would be listed twice.
 // ============================================
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('./current-shape').submissions
 // Organisations that have enrolled but not submitted yet (made up, 3 Dec
 // 2026). v4 reads them; v3 is kept as a record, so it does not.
 var enrolments = require('../../data/enrolments.json').enrolments

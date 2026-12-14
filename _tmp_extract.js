@@ -1,5 +1,5 @@
 const d = require("./app/data/prn-obligations.json");
-const s = require("./app/data/submissions.json");
+const s = require("./app/lib/data/current-shape").submissions;
 const typeMap = {};
 s.forEach(function(sub) {
   if (typeMap[sub.orgId] === undefined) typeMap[sub.orgId] = sub.typeLabel || "unknown";

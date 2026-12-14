@@ -28,7 +28,7 @@
 // Exports: registerRegistrationDetailsTasklistRoutes
 // ============================================
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 var complianceData = require('../../data/compliance-checking.json')
 var companiesHouse = require('../../lib/companies-house')
 var personValidator = require('../../lib/person-validator')

@@ -18,7 +18,7 @@
 
 var version = 'v3'
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 
 // Each module exports getCaseworkerActiveItems under its own object; alias on
 // require so the four can be composed here.

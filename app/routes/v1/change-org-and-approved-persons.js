@@ -5,8 +5,7 @@
 // approved person, removing them, and nominating a replacement.
 // ============================================
 
-const path = require('path');
-const fs = require('fs');
+const currentShape = require('../../lib/data/current-shape');
 const { getVersion } = require('../../utils/route-utils');
 
 /**
@@ -14,9 +13,7 @@ const { getVersion } = require('../../utils/route-utils');
  * We need the top-level orgs, not the flattened compliance scheme entries.
  */
 function loadRawSubmissions() {
-  const dataPath = path.join(__dirname, '../../data/submissions.json');
-  const raw = fs.readFileSync(dataPath, 'utf8');
-  return JSON.parse(raw);
+  return currentShape.fresh('submissions');
 }
 
 /**

@@ -26,7 +26,7 @@
 
 const fs = require('fs')
 const path = require('path')
-const submissions = require('../data/submissions.json')
+const submissions = require('./data/current-shape').submissions
 const hash = require('./data/certificates').previousYearsHash
 
 const FILES_DIR = path.join(__dirname, '../assets/submission-files')

@@ -11,6 +11,8 @@
 // Usage: node scripts/enrich-certificates-ch.js
 // ============================================
 
+require('./production-shape/guard')('scripts/enrich-certificates-ch.js')
+
 var fs = require('fs')
 var path = require('path')
 

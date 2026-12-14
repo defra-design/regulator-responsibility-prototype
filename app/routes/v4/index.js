@@ -49,7 +49,7 @@ router.use(function (req, res, next) {
 // Certificates that moved onto an organisation's registered orgId keep their
 // old orgId as an alias in certificates.json. Send a link that still uses an
 // old orgId to the same page with the new one.
-const certificateAliases = require('../../data/certificates.json').aliases || {}
+const certificateAliases = require('../../lib/data/current-shape').certificates.aliases || {}
 router.use(function (req, res, next) {
   const id = req.query && req.query.orgId
   if (req.method !== 'GET' || !id || !certificateAliases[id]) return next()

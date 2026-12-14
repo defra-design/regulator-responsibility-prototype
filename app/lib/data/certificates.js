@@ -9,7 +9,7 @@
 // all read the same rows instead of keeping their own copies.
 // ============================================
 
-var certificatesData = require('../../data/certificates.json')
+var certificatesData = require('./current-shape').certificates
 var cocUtils = require('../coc-utils')
 var dateUtils = require('../../utils/date-utils')
 var getObligationStatus = cocUtils.getObligationStatus

@@ -30,7 +30,6 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SUBMISSION_FILES = path.join(ROOT, 'app', 'assets', 'submission-files');
-const SUBMISSIONS = path.join(ROOT, 'app', 'data', 'submissions.json');
 const COMPLIANCE_CHECKING = path.join(ROOT, 'app', 'data', 'compliance-checking.json');
 const OUT = path.join(ROOT, 'app', 'data', 'data-comparison-poc.json');
 
@@ -96,7 +95,7 @@ function readPackagingBase () {
 // 2. Read distinct producers from submissions.json (real identities).
 // ---------------------------------------------------------------------------
 function readProducers () {
-  const all = JSON.parse(fs.readFileSync(SUBMISSIONS, 'utf8'));
+  const all = require('../app/lib/data/current-shape').submissions;
   const PRODUCER_TYPES = ['Compliance scheme', 'Large producer', 'Small producer'];
   const byOrg = {};
   all.forEach(function (s) {

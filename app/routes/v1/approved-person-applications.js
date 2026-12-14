@@ -10,8 +10,7 @@
 // - Rejecting applications with reasons
 // ============================================
 
-const fs = require('fs');
-const path = require('path');
+const currentShape = require('../../lib/data/current-shape');
 const { getVersion } = require('../../utils/route-utils');
 
 /**
@@ -44,8 +43,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
     delete req.session.data['justAcceptedApplicationId'];
     
     // Load submissions data from JSON file (now contains merged person data)
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Extract all approved person applications from submissions
     const allApplications = [];
@@ -162,8 +160,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
     const applicationId = req.query.id;
     
     // Load submissions data (now contains merged person data)
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Find the submission that contains this person application
     let application = null;
@@ -255,8 +252,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
     const applicationId = req.query.id;
     
     // Load submissions data (now contains merged person data)
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Find the submission that contains this person application
     let application = null;
@@ -306,8 +302,7 @@ function registerApprovedPersonApplicationsRoutes(router) {
     const reasonForRejection = req.body.reasonForRejection;
     
     // Load submissions data to get the person's name
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Find the submission that contains this person application
     let application = null;

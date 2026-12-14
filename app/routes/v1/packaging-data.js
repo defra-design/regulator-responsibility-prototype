@@ -8,8 +8,7 @@
 // - Sorting submissions (pending first, then by date)
 // ============================================
 
-const fs = require('fs');
-const path = require('path');
+const currentShape = require('../../lib/data/current-shape');
 const { getVersion, normaliseToArray } = require('../../utils/route-utils');
 
 /**
@@ -27,8 +26,7 @@ function registerPackagingDataRoutes(router) {
     const justAcceptedId = req.session.data && req.session.data['justAcceptedSubmissionId'];
     
     // Load submissions data from JSON file
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Clear accepted state when returning to list (rejection redirects to details page)
     delete req.session.data['justAcceptedSubmissionId'];
@@ -208,8 +206,7 @@ function registerPackagingDataRoutes(router) {
     }
     
     // Load submissions data from JSON file
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Find the specific submission by orgId or refNumber
     const submission = allSubmissions.find(sub => 
@@ -324,8 +321,7 @@ function registerPackagingDataRoutes(router) {
     }
     
     // Load submissions data from JSON file
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Find the specific submission by orgId or refNumber
     const submission = allSubmissions.find(sub => 
@@ -382,8 +378,7 @@ function registerPackagingDataRoutes(router) {
     }
     
     // Load submissions data from JSON file
-    const dataPath = path.join(__dirname, '../../data/submissions.json');
-    const allSubmissions = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    const allSubmissions = currentShape.fresh('submissions');
     
     // Find the specific submission by orgId or refNumber
     const submission = allSubmissions.find(sub => 

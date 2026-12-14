@@ -17,7 +17,7 @@
 var teamConfig = require('../../data/team-config.json')
 var version = 'v3'
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 
 // Data comparison POC engine — used only to decide whether a "Compare data"
 // button can be shown for this producer (deep-links out, never modifies state).

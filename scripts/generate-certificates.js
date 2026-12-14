@@ -10,6 +10,8 @@
 // Usage: node scripts/generate-certificates.js
 // ============================================
 
+require('./production-shape/guard')('scripts/generate-certificates.js')
+
 var fs = require('fs')
 var path = require('path')
 

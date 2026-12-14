@@ -80,7 +80,7 @@ async function certificates () {
 // The status tag a details page shows for the record.
 const tagged = (h, status) => new RegExp('govuk-tag[^"]*"[^>]*>\\s*' + status + '\\s*<').test(h)
 
-const submissions = require('../app/data/submissions.json')
+const submissions = require('../app/lib/data/current-shape').submissions
 const live = submissions.filter(r => r.registrationStatus !== 'Cancelled')
 
 async function packaging () {
@@ -142,7 +142,7 @@ async function sharedEverywhere () {
     !/Assigned to/.test(before) && /Assigned to Rachel Adams/.test(after))
 
   // Auto-accept: a cancel shows in main.
-  const certs = require('../app/data/certificates.json').certificates
+  const certs = require('../app/lib/data/current-shape').certificates.certificates
   const orgId = Object.values(certs).filter(c => c.reviewStatus === 'Pending' && c.type === 'direct-producer').map(c => c.orgId).sort()[5]
   await go('POST', '/v3/certificates-of-compliance/exploration/auto-accept/cancel-certificate-confirm', { orgId: orgId, 'cancel-reason': 'incorrect-signer' })
   r = await go('GET', MAIN + '/certificate-details?orgId=' + orgId)

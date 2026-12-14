@@ -16,7 +16,7 @@
 // Exports: registerAutoAcceptCocRoutes
 // ============================================
 
-var certificatesData = require('../../data/certificates.json')
+var certificatesData = require('../../lib/data/current-shape').certificates
 var cocUtils = require('../../lib/coc-utils')
 var dateUtils = require('../../utils/date-utils')
 var mainCoc = require('./main-coc')

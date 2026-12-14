@@ -23,9 +23,9 @@
 // Exports: registerCdpMigrationRoutes
 // ============================================
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 var accountUsers = require('../../data/account-users.json')
-var allOrganisations = require('../../data/organisations.json')
+var allOrganisations = require('../../lib/data/current-shape').organisations
 var allocationLayer = require('../../lib/v4/allocation-layer')
 var serverListLib = require('../../lib/v4/server-list')
 var serverList = serverListLib.serverList

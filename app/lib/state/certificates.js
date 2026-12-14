@@ -17,7 +17,7 @@
 // ============================================
 
 var CANCEL_REASON_TEMPLATES = require('../data/certificates').CANCEL_REASON_TEMPLATES
-var certificatesData = require('../../data/certificates.json')
+var certificatesData = require('../data/current-shape').certificates
 
 // The decision itself. Everything else held for a producer is left alone.
 var DECISION_FIELDS = ['reviewStatus', 'reviewedBy', 'actionDate', 'actionTime', 'resubmission', 'cancelReason', 'cancelNote', 'historyEntries']

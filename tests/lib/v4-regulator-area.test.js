@@ -2,7 +2,7 @@
 // every England producer maps to one of the EA's 10 areas (Q4: fix in mock
 // data), and producers in the other nations map to none.
 const { areaOf, nationOf, AREA_NAMES } = require('../../app/lib/v4/regulator-nation')
-let organisations = require('../../app/data/organisations.json').organisations
+let organisations = require('../../app/lib/data/current-shape').organisations.organisations
 organisations = Array.isArray(organisations) ? organisations : Object.values(organisations)
 
 describe('areaOf', () => {

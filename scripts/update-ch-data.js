@@ -11,6 +11,8 @@
 //
 // ============================================
 
+require('./production-shape/guard')('scripts/update-ch-data.js')
+
 const fs = require('fs')
 const path = require('path')
 

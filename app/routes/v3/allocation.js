@@ -11,8 +11,8 @@
 // createCsocAllocation
 // ============================================
 
-var certificatesData = require('../../data/certificates.json')
-var allSubmissions = require('../../data/submissions.json')
+var certificatesData = require('../../lib/data/current-shape').certificates
+var allSubmissions = require('../../lib/data/current-shape').submissions
 var cocUtils = require('../../lib/coc-utils')
 var cocReport = require('../../lib/coc-report')
 var teamConfig = require('../../data/team-config.json')

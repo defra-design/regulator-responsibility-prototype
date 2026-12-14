@@ -7,7 +7,7 @@
 // task-filters variant, which builds its list from the shared context below.
 // ============================================
 
-const certificatesData = require('../../data/certificates.json')
+const certificatesData = require('../../lib/data/current-shape').certificates
 var teamConfig = require('../../data/team-config.json')
 const { getObligationStatus, isAutoAcceptCandidate, getMaterialBreakdown, getObligationPercent } = require('../../lib/coc-utils')
 const { buildPagination } = require('../../lib/registration-filtering')

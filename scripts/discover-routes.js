@@ -88,7 +88,9 @@ function discoverData () {
     return { orgIds: [], refNumbers: [] }
   }
 
-  const submissions = JSON.parse(fs.readFileSync(submissionsPath, 'utf8'))
+  const file = JSON.parse(fs.readFileSync(submissionsPath, 'utf8'))
+  // Stored in the production shape: { _productionShape, submissions }.
+  const submissions = Array.isArray(file) ? file : file.submissions || []
   const orgIds = [...new Set(submissions.map(s => s.orgId).filter(Boolean))]
   const refNumbers = [...new Set(submissions.map(s => s.refNumber).filter(Boolean))]
 

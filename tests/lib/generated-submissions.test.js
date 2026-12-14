@@ -7,7 +7,7 @@
 const fs = require('fs')
 const path = require('path')
 const generated = require('../../app/lib/generated-submissions')
-const submissions = require('../../app/data/submissions.json')
+const submissions = require('../../app/lib/data/current-shape').submissions
 
 const FILES = path.join(__dirname, '../../app/assets/submission-files')
 const ids = generated.producerIds()

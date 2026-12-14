@@ -11,7 +11,7 @@
 // is never listed here as a packaging submission of its own.
 // ============================================
 
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('./current-shape').submissions
 
 var PRODUCER_TYPE_LABELS = ['Compliance scheme', 'Large producer', 'Small producer']
 

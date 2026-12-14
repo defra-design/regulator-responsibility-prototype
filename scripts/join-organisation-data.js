@@ -24,6 +24,8 @@
  * Usage: node scripts/join-organisation-data.js [--dry-run]
  */
 
+require('./production-shape/guard')('scripts/join-organisation-data.js')
+
 const fs = require('fs')
 const path = require('path')
 

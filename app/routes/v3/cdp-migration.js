@@ -23,9 +23,9 @@
 // ============================================
 
 var mainCoc = require('./main-coc')
-var allSubmissions = require('../../data/submissions.json')
+var allSubmissions = require('../../lib/data/current-shape').submissions
 var accountUsers = require('../../data/account-users.json')
-var allOrganisations = require('../../data/organisations.json')
+var allOrganisations = require('../../lib/data/current-shape').organisations
 
 var version = 'v3'
 var BASE = '/cdp-migration'
