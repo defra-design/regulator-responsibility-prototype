@@ -31,6 +31,64 @@ area: v4 allocation, every workflow (registration, packaging data, approved peop
 
 ## 2. Scenarios
 
+From `business-analyst`, 14 Dec 2026. Read from the code only; nothing was walked in the running prototype. "Prototype today" says what the code does now. Lens: IF in flight, LC lifecycle, WHO who and nation, ED edges, DS downstream.
+
+**Complexity: High.** The UI built on 14 Dec and the backend model disagree about a decided case, and Q1 decides about half the scenarios.
+
+| # | Scenario | Expected | Source | Lens | Prototype today |
+|---|---|---|---|---|---|
+| S1 | A granted original is held for cancelling, then the producer re-submits, so a re-submission is open | It can no longer be cancelled. The holder is told why and has a way out. **Assumption:** the holder keeps it until they unassign it | `cdp-migration.js` `cancellable`; CLAUDE-REFERENCE.md "Domain rules"; user, 14 Dec | IF, LC | **Gap.** The row stays, both links and Cancel go, no message. Unassign only on the list |
+| S2 | A holds an accepted certificate or granted registration; B opens it | B sees A's name and the holder message, cannot cancel. B can unassign A in one click, no confirmation | `allocation-layer.js` `registerDetailRoutes`; `briefs/2026-12-09-assign-to-me-on-details-pages.md`; `briefs/2026-12-02-action-only-assigned-cases.md` S4 | IF, WHO | Handled; one-click unassign is a known gap |
+| S3 | The case is unassigned or reassigned while the holder is part way through cancelling | Confirm is refused, nothing saved, held reason cleared; the page says who holds it | `briefs/2026-12-02-action-only-assigned-cases.md` S1, S3; `cdp-migration.js` `regMayDecide` | IF | Handled there. **Not checked** for a case taken from Completed (`certificates-of-compliance.js` `canCancel`) |
+| S4 | A certificate is held for cancelling; the producer re-submits, or someone else cancels it | No re-submission rule on certificates: cancel stays with the holder. If someone else cancels first, the holder's confirm is refused | `certificates-of-compliance.js` `canCancel`; `csoc-states.model.json` T4 | IF, LC | Handled by the status guard. **Not checked** for two tabs |
+| S5 | 31 January passes, or the year rolls over, while a certificate is held | Cancelling an accepted certificate stays allowed after the deadline. The page must not invite a new certificate that cannot follow | `certificates-of-compliance.js` comment "cancelling after the deadline is allowed"; CSA-S-171; Reg 41(2) | IF | **Not checked** on this path |
+| S6 | The case is off the Completed tab (registration keeps 12 months, certificates one year) | Found by search, taken from its details page. Search names the holder, no actions | User, 14 Dec; `briefs/2026-11-26-case-management-model.md` R11; CWM-02 | IF, ED | Handled once found. **Not checked** that search reaches every decided case |
+| S7 | The case is taken, then never cancelled or released | Stays in Assigned to me and in workload until unassigned; then back to Completed, not Unassigned | `allocation-layer.js` `tabFor`; user, 11 Dec | IF, DS | Tab handled. **Not checked** whether it should count as awaiting review in Team workload |
+| S8 | The holder cancels it | It is held by no one after. The record flips to Cancelled | `cdp-migration.js` cancel confirm; `certificates-of-compliance.js` cancel confirm; CSA-S-165 | IF, LC | Handled. **Gap against the backend:** one record flips in place; the backend wants a second record (Q1) |
+| S9 | A registration is cancelled: obligations, scheme, open packaging data | Producer leaves the register, obligations cancelled; open packaging data stays with its holders; a scheme administrator is told | CLAUDE-REFERENCE.md "Domain rules"; Reg 32(5); PP-12; VAL-S-037 | IF, DS | **Not checked** |
+| S10 | Reg 32(3): written notice, reasons, effective date no earlier than the appeal period or 5 working days | Cancellation may not be immediate | `epr-regs.md` Reg 32(3) | LC | **Gap if policy needs it** (Q5). The prototype cancels at once |
+| S11 | A granted original has an Accepted re-submission, which is now the current record | Should the original still be cancellable? | CLAUDE-REFERENCE.md "Domain rules" | IF, LC | **Unclear.** `cancellable` only checks for an open re-submission (Q8) |
+| S12 | The list's Completed offers Assign on every decided row; details only on cancellable ones | Refused, Rejected or Cancelled registrations, accepted packaging data and decided applications should not be assignable | VAL-S-071; CSA-S-149, CSA-S-150; `VERSION.md`; `briefs/2026-11-26-case-management-model.md` S8 | LC, ED | **Gap.** List POSTs and `bulkPool` take any decided row (Q3) |
+| S13 | A stale or typed POST assigns or unassigns a decided case that is not allowed | Refused, nothing changes | `briefs/2026-11-26-case-management-model.md` S7; R02 | IF, ED | **Gap** on list POSTs; details routes are guarded |
+| S14 | First release, all users | Everyone in their own nation sees Assign to me and Unassign on a case that can be cancelled, then Cancel once held | `briefs/2026-12-09-assign-to-me-on-details-pages.md` | WHO | Handled |
+| S15 | Future release, admin user and basic user | Only the admin user takes a closed case. A basic user sees no row. By design | CLAUDE.md "Allocation"; `VERSION.md` | WHO | Handled |
+| S16 | Another nation's case, opened by its address, then Assign to me | Not found | R13; `cdp-migration.js` registration find | WHO | Registration handled. CSoC: **Gap**, no nation check on its details routes |
+| S17 | Unknown id, or a decided case with no allocation entry | Unknown: not found. No entry: unassigned | `briefs/2026-11-26-case-management-model.md` S20, Q9 | ED | **Gap:** v4 has no not-found view yet |
+| S18 | A producer with two or more submissions, one decided one held | Only the clicked case moves | `allocation-layer.js` `save` | IF, ED | Handled for decided rows |
+| S19 | A held registration is decided in v3 (shared state) | The v4 holder's Cancel goes as the status moved | `VERSION.md`; `briefs/2026-11-26-case-management-model.md` S29 | IF, DS | Handled |
+| S20 | Activity log: taking a decided case, unassigning it, cancelling | A reader can tell "taken to cancel" from ordinary work; the cancellation has a reason on record | CWM-24; CA-14; `briefs/2026-12-11-record-assign-and-unassign.md` S4, S10 | DS | Certificates handled. Registration: **Gap** until that brief is built (Q4) |
+| S21 | Completed, search and details for a held closed case | In Assigned to me or Assigned to others, not Completed. Search and details name the holder. Status stays Granted or Accepted; no new status | User, 11 Dec; `VERSION.md`; memory "allocation is kept distinct from review status" | DS, LC | Handled (Q6) |
+| S22 | Back link and banner after Assign to me, Unassign and Cancel | Back link to the tab the case is now in; banner once; after Cancel the cancelled state | `allocation-layer.js` `tabFor`; VAL-S-072 | DS | Handled |
+| S23 | Excel export, Team workload, tab counts, regulator index | Counts move with the case; the export keeps its own shape, no Assigned to column | `briefs/2026-11-26-case-management-model.md` S28 | DS | **Not checked** |
+| S24 | Packaging data and approved people | No Assign on a decided case on details. A decided application is only transferred (stopgap) | User, 11 and 14 Dec | LC | Handled on details; the list still offers Assign on Completed (S12) |
+
+Already covered elsewhere, not repeated: `briefs/2026-11-26-case-management-model.md` S7–S13, S17–S21, S30 (this brief resolves its S8 and S9); `briefs/2026-12-02-action-only-assigned-cases.md`; `briefs/2026-12-09-assign-to-me-on-details-pages.md`; `briefs/2026-12-11-record-assign-and-unassign.md`; catalogue VAL-S-005, VAL-S-037, VAL-S-071 to 074, CSA-S-149, 150, 165, 168, 171.
+
+### Gotchas
+
+- Reopen, as built, is "assign a decided case", which the backend does not allow. There a cancellation after acceptance is a second, already-final record that nothing creates yet (audit R01, R02, both inferred). A holder for a cancellation may not exist at all.
+- Two different gates: the list's Completed lets you take any decided case; the details page only one that can be cancelled. Anything else taken from the list sits in Assigned to me with nothing to do.
+- S1 is a trap: take a granted registration to cancel, a re-submission opens, and the holder's links and Cancel go with no reason given.
+- `cancellable` means "no open re-submission", not "is the current record" (S11).
+- A held decided case leaves Completed, so it is no longer where someone looking in Completed expects it.
+- CSoC's details routes have no nation or admin check (S16).
+- A held decided case counts as an active hold in workload and Assigned to me, which is not the same as awaiting review (S7).
+- Reg 32(3): cancellation is not immediate in law; in the prototype it is.
+- Allocation is session state; the decision is in `app/lib/state/`, shared with v3. A cancellation record there would change v3: keep it in v4's case management wrapper.
+- CSoC is keyed by `orgId`, so a second record per certificate has no identity until case IDs land (T01, T02).
+
+### Questions
+
+1. **How does cancelling fit the backend?** (Blocking.) (A) Keep it as built: take the decided case, the same record flips to Cancelled. (B) Cancel on the decided case's page makes a separate, already-final cancellation record with reason and who; no take, no hold, so Assign to me would go from those pages. (C) Cancel makes a cancellation case held by its creator only while they fill the form. The analyst's likely answer is B (audit R01, R02); B needs an exception to "only the holder can action" (2 Dec).
+2. **Who can take and cancel?** First release: everyone in their nation. Future release: admin user only. Confirm this covers cancelling, and that a basic user who accepted a case cannot cancel it.
+3. **Which decided cases can be taken?** Only accepted certificates and cancellable granted registrations (as details does), or any decided case (as the list does)? If the first, the list's Completed Assign narrows (S12, S13).
+4. **What goes in the activity log?** A row for "taken" and one for "cancelled with reason", or only the cancellation? Wording is the content designer's.
+5. **Reg 32(3) (policy):** immediate cancellation, or a notice date and effective date, and the Reg 32(5) message to a scheme administrator?
+6. **Should a held closed case look different** on Completed, search or details, or just name the holder, as now?
+7. **A re-submission opens while a granted original is held (S1):** release it automatically, keep it held and say why, or leave it as now?
+8. **Policy:** can a granted original be cancelled when an Accepted re-submission is the current record (S11)?
+9. **Grey IT spreadsheets:** the EA DR tracker and small producer tracker are the only related ones, with no tab summary for reopen or cancel. Not blocking; add a summary if wanted.
+
 ## 3. Approach
 
 ## 4. Content
