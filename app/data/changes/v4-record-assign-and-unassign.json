@@ -1,0 +1,39 @@
+{
+  "slug": "v4-record-assign-and-unassign",
+  "title": "Record assign and unassign in the history of registration, packaging data and approved people",
+  "type": "change",
+  "categories": ["logic", "data"],
+  "date": "2026-12-14",
+  "wide": true,
+  "why": "Only certificates recorded who assigned a case, to whom and when. Registration, packaging data and approved people did not. Also, when a registration was assigned, a decided packaging submission of the same producer took the holder. It then left Completed: 322 became 321.\n\n**What changed**\n\n- Each assign or unassign adds one row to the case's history. The row names who did it and to whom.\n- When an assign moves the producer's other open cases with it, each of those cases gets its own row. This includes January to June packaging data.\n- A decided packaging submission stays held by no one, so it stays in Completed.\n- A transfer to another regulator adds a row to the organisation's history.\n- Rows from the same minute show newest first.\n- On registration and packaging data, the history shows only when the history feature flag is on.\n\n**Placeholder copy**\n\n- The transfer row's wording is \"[Body]\", followed by the regulator's name.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "needs": ["CWM-24"],
+  "pages": [
+    { "label": "Registration details (history flag on)", "url": "/v4/registration/registration-details?ref=R26EP2324252627&persona=all-users&a21-previous-submissions=on" },
+    { "label": "Packaging data details (history flag on)", "url": "/v4/packaging-data/submission-details?ref=R26EP2728293031-R1&persona=all-users&a21-previous-submissions=on" },
+    { "label": "Packaging data list", "url": "/v4/packaging-data/index?persona=all-users" },
+    { "label": "Organisation details (approved people)", "url": "/v4/manage-organisation/organisation-details?id=900185&view=new&persona=all-users" }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Registration history, after Assign to me then Unassign",
+      "before": "changes/v4-record-assign-and-unassign/before--registration-history.png",
+      "after": "changes/v4-record-assign-and-unassign/after--registration-history.png"
+    },
+    {
+      "label": "Packaging data history, after its producer's registration is assigned",
+      "before": "changes/v4-record-assign-and-unassign/before--packaging-data-history.png",
+      "after": "changes/v4-record-assign-and-unassign/after--packaging-data-history.png"
+    },
+    {
+      "label": "Packaging data tabs, after the same assign: Completed keeps its decided submission",
+      "before": "changes/v4-record-assign-and-unassign/before--packaging-data-completed-count.png",
+      "after": "changes/v4-record-assign-and-unassign/after--packaging-data-completed-count.png"
+    },
+    {
+      "label": "Organisation history, after an approved person application is assigned",
+      "before": "changes/v4-record-assign-and-unassign/before--approved-people-history.png",
+      "after": "changes/v4-record-assign-and-unassign/after--approved-people-history.png"
+    }
+  ]
+}

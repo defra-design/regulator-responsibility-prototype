@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T09:25:41.814Z",
+  "generatedAt": "2026-12-14T17:05:32.964Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
@@ -5029,6 +5029,125 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "Record assign and unassign on registration, packaging data and approved people",
+        "body": "Each case that moves gets one history row naming who assigned it, to whom\nand when, as certificates do: the case clicked and each of its producer's\nopen cases that moved with it, January to June packaging data included.\nDecided cases no longer take their producer's holder, so they stay in\nCompleted. A transfer to another regulator adds a row to the organisation's\nhistory. Rows from the same minute show newest first, decisions included.\n\nBrief: briefs/2026-12-11-record-assign-and-unassign.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T16:52:55Z",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "26fe79181dcd4608c81b7dba34d26c530f7e2554",
+            "shortSha": "26fe791",
+            "subject": "Record assign and unassign on registration, packaging data and approved people",
+            "isoDate": "2026-12-14T16:52:55Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/26fe79181dcd4608c81b7dba34d26c530f7e2554"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "CSoC all users: comment says the reopen design keeps Assign on Accepted",
+        "body": "Comment only; no behaviour change.",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T14:30:57Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "e8e19496c00af4bf36f23f55269a284aefee8c49",
+            "shortSha": "e8e1949",
+            "subject": "CSoC all users: comment says the reopen design keeps Assign on Accepted",
+            "isoDate": "2026-12-14T14:30:57Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e8e19496c00af4bf36f23f55269a284aefee8c49"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "CSoC all users: an old address of another nation's case is not found, not redirected",
+        "body": "Phase 1 verify found that ?orgId= for another nation's certificate redirected\nto its case id before the 404, which showed the case exists (S20). Verify\nresults recorded in the brief.\n\nBrief: briefs/2026-11-26-case-management-model.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T13:51:07Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "d3b9fa2ba1163f4a640c1fccd20fe0f2eaf85bb0",
+            "shortSha": "d3b9fa2",
+            "subject": "CSoC all users: an old address of another nation's case is not found, not redirected",
+            "isoDate": "2026-12-14T13:51:07Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d3b9fa2ba1163f4a640c1fccd20fe0f2eaf85bb0"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "CSoC all users: not-found, no-nation, partial bulk assign and a note limit",
+        "body": "An unknown or other-nation case id now gives a not-found page (404) and\nsaves nothing. A regulator with no nation gets a no-nation page (403).\nBulk assign assigns the free cases and lists the rest as failures, as the\nbackend does (R06). A case note over 4,000 characters is refused with\nthe text kept (R14). Admin and basic user explorations are unchanged.\n\nBrief: briefs/2026-11-26-case-management-model.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T13:39:34Z",
+        "fileCount": 15,
+        "commits": [
+          {
+            "sha": "7c6e9fe91bd90540ae50d8b3c3d1d036e3060a81",
+            "shortSha": "7c6e9fe",
+            "subject": "CSoC all users: not-found, no-nation, partial bulk assign and a note limit",
+            "isoDate": "2026-12-14T13:39:34Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7c6e9fe91bd90540ae50d8b3c3d1d036e3060a81"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "CSoC all users: nothing decided sits in a work tab",
+        "body": "A decided certificate someone holds stays in Completed. Completed keeps\na checkbox only on Accepted rows, so an Accepted certificate can still be\ntaken to cancel it until the reopen design lands. A stale post for a\ncancelled case is refused. The explorations keep their rules.\n\nSlice 2 of Phase 1 (D2, R02, S6-S8).\n\nBrief: briefs/2026-11-26-case-management-model.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T13:27:36Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "ad9a37981c2da9cb83f537760183692671aeec39",
+            "shortSha": "ad9a379",
+            "subject": "CSoC all users: nothing decided sits in a work tab",
+            "isoDate": "2026-12-14T13:27:36Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ad9a37981c2da9cb83f537760183692671aeec39"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "CSoC all users pages pick a case by its production case id",
+        "body": "Links, forms and checkboxes on the v4 CSoC all users pages carry the\ncase id from certificates.json's case wrapper. Inside, certificates stay\nkeyed by orgId: the all users routes translate on the way in. An old\n?orgId= case page address redirects. The explorations are unchanged.\n\nSlice 1 of Phase 1 (D5).\n\nBrief: briefs/2026-11-26-case-management-model.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T13:18:42Z",
+        "fileCount": 11,
+        "commits": [
+          {
+            "sha": "24a6eccb211e80793bfddd373c8583ce2b8843ac",
+            "shortSha": "24a6ecc",
+            "subject": "CSoC all users pages pick a case by its production case id",
+            "isoDate": "2026-12-14T13:18:42Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/24a6eccb211e80793bfddd373c8583ce2b8843ac"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 registration: a granted original that can be cancelled has Assign to me and Unassign on its details page",
+        "body": "As certificates: a regulator can find it by search and take it to cancel,\nthen undo that on the same page. Only while it can be cancelled, so not\nwhile a re-submission is open. Refused, cancelled and re-submissions are\nunchanged. The journey check now expects Assign to me before the assign.",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:42:03Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "8d7c7ff8211b93811faf02022247133ece366278",
+            "shortSha": "8d7c7ff",
+            "subject": "v4 registration: a granted original that can be cancelled has Assign to me and Unassign on its details page",
+            "isoDate": "2026-12-14T09:42:03Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8d7c7ff8211b93811faf02022247133ece366278"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Data: store certificates, organisations and submissions in the production shape",
         "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
         "date": "2026-12-14",
@@ -5415,125 +5534,6 @@
             "subject": "v4 approved people: the list drops the [Placeholder text] inset under the heading",
             "isoDate": "2026-12-09T15:43:56Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/269df5c30aa912ca218b441b173bf7881b002e76"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the list drops the Applications heading above the tabs",
-        "body": "Copy-from-user: chat, 9 Dec 2026 (\"remove Applications from /v4/approved-persons/index\")",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T15:39:41Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "122fa4c4fb27788b2fc9e0708a5991b2a559b19b",
-            "shortSha": "122fa4c",
-            "subject": "v4 approved people: the list drops the Applications heading above the tabs",
-            "isoDate": "2026-12-09T15:39:41Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/122fa4c4fb27788b2fc9e0708a5991b2a559b19b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the organisation link opens the new-applications view at the top of the page",
-        "body": "The view has no tabs, so the #approved-person anchor only scrolled the page down.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T15:37:47Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "f6c6ff157f15e2a61f5bc79a978441ecb59b9c9c",
-            "shortSha": "f6c6ff1",
-            "subject": "v4 approved people: the organisation link opens the new-applications view at the top of the page",
-            "isoDate": "2026-12-09T15:37:47Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f6c6ff157f15e2a61f5bc79a978441ecb59b9c9c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 CSoC: first release moves to /all-users/; the admin and basic user roles move to explorations",
-        "body": "First release lists and decides at /v4/certificates-of-compliance/all-users/.\nThe future role split runs at /v4/explorations/certificates-of-compliance/\nadmin-user/ and basic-user/: the same routes mounted twice on one session\nstate. Old /admin-user/ addresses redirect to /all-users/, old /basic-user/\nones to the exploration (301, or 308 for a form post). The address sets the\npersona, and a visit with no persona chosen is all-users. No wording changes.\n\nBrief: briefs/2026-12-09-v4-csoc-all-users.md",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T15:33:03Z",
-        "fileCount": 17,
-        "commits": [
-          {
-            "sha": "2041e8d7411964f185dfd00282dec21b1af73b1d",
-            "shortSha": "2041e8d",
-            "subject": "v4 CSoC: first release moves to /all-users/; the admin and basic user roles move to explorations",
-            "isoDate": "2026-12-09T15:33:03Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2041e8d7411964f185dfd00282dec21b1af73b1d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 CSoC Download report (Excel) drops the Assigned to column",
-        "body": "The column came from a team note on 18 Nov 2026 (CS-12), not a stakeholder\ndecision, so it comes out (user, 9 Dec 2026). The report now has the same\ncolumns as v3 main's. The CS-12 decision, the V4C-S-053 and V4C-S-054\nscenarios and v4 VERSION.md no longer list it as required.\n\nChecked: both producer types download; direct producers 430 rows,\ncompliance schemes 24, Date accepted then Accepted by. npm test passes.\n\nCopy-from-user: chat, 9 Dec 2026 — remove Assigned to from the Download report",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T15:18:24Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "9bdc4c9653ca8ff99015933636558b01b1a1fb47",
-            "shortSha": "9bdc4c9",
-            "subject": "v4 CSoC Download report (Excel) drops the Assigned to column",
-            "isoDate": "2026-12-09T15:18:24Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bdc4c9653ca8ff99015933636558b01b1a1fb47"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 details pages: one Assigned to row with Assign to me and Unassign, now on registration and packaging data too",
-        "body": "A shared macro (v4/includes/allocation/assigned-to.njk) adds the Assigned to\nrow to a details page's own summary list, and shows the one-time banner\nafter either link. CSoC certificate details and approved people (?view=new)\nmove onto it with no visible change. Registration details and packaging data\nsubmission details gain the row for open cases in the regulator's own\nnation. The allocation layer's registerDetailRoutes gives registration,\npackaging data and approved people their GET links, which work only for the\nadmin user and only on an open case. It replaces approved people's\nassign-application-to-me route.\n\nThe words move to one home, assigned-to.content.md. \"Application assigned to\nyou\" and \"Application unassigned\" are the user's words for approved people.\nA Scottish case and a decided case get no row, and a typed link changes\nnothing. A packaging query answered by a re-submission counts as decided.\n\nBrief: briefs/2026-12-09-assign-to-me-on-details-pages.md",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T15:05:10Z",
-        "fileCount": 14,
-        "commits": [
-          {
-            "sha": "264a2036e2f46a3baf16b92770df0a50e5b3ce0f",
-            "shortSha": "264a203",
-            "subject": "v4 details pages: one Assigned to row with Assign to me and Unassign, now on registration and packaging data too",
-            "isoDate": "2026-12-09T15:05:10Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/264a2036e2f46a3baf16b92770df0a50e5b3ce0f"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the new applications view drops the summary card and shows Submitted on, Assigned to and Assign to me, as certificate details does",
-        "body": "In ?view=new the person is a plain summary list: Application status, then\nName, then the rest. The organisation summary gains Submitted on, and for\nthe admin user while the application is pending, Assigned to with an\nAssign to me link (a new GET route, assign-application-to-me). The full\norganisation page keeps its cards and says Status.\n\nCopy-from-user: chat, 9 Dec 2026 (\"Name in the summary list\", \"submitted on and assigned to also on the page under registered nation\", \"Status should be application status\", \"add in the assign to me button\", aligning to /v4/certificates-of-compliance/admin-user/certificate-details). Submitted on, Assigned to, Unassigned and \"{date} at {time}\" are copied verbatim from certificate-details.content.md and includes/common.content.md; the link reuses table-cells.content.md's assignToMe.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T14:27:37Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "46e43adf7d2c540953960e43f46dede73cfb3e50",
-            "shortSha": "46e43ad",
-            "subject": "v4 approved people: the new applications view drops the summary card and shows Submitted on, Assigned to and Assign to me, as certificate details does",
-            "isoDate": "2026-12-09T14:27:37Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/46e43adf7d2c540953960e43f46dede73cfb3e50"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: Status comes before Application type, and more space above Application history",
-        "body": "",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T14:07:27Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "b1828f90d4541e097f5138599204a15f98fecf1e",
-            "shortSha": "b1828f9",
-            "subject": "v4 approved people: Status comes before Application type, and more space above Application history",
-            "isoDate": "2026-12-09T14:07:27Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b1828f90d4541e097f5138599204a15f98fecf1e"
           }
         ]
       }
