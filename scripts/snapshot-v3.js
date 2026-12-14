@@ -67,6 +67,8 @@ function normalise (html) {
   s = s.split(today).join('[today]')
   s = s.replace(/name="_csrf" value="[^"]*"/g, 'name="_csrf" value=""')
   s = s.replace(/\b\d{1,2}:\d{2}(am|pm)\b/gi, '[time]')
+  // A 24-hour time stamped today (approved people history) changes every run.
+  s = s.replace(/\[today\] at \d{1,2}:\d{2}\b/g, '[today] at [time]')
   return s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n')
 }
 
