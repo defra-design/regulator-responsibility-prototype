@@ -94,9 +94,14 @@ Already covered elsewhere, not repeated: `briefs/2026-11-26-case-management-mode
 - **Q1:** B. Cancelling an accepted certificate or granted registration makes a separate, final cancellation record (who, reason). The decided case stays final.
 - **Q3:** only decided cases that can be cancelled: accepted certificates, and granted originals with no open re-submission.
 - **Q6:** no. A held closed case shows only the holder's name, as now.
-- **Q7:** keep it held and say why, with Unassign. Applies only if taking a decided case stays (open question below).
+- **Q7:** keep it held and say why, with Unassign.
 - **Cancelled cases:** user, verbatim: "if a case has been cancelled, there is no further action and no need to assign".
-- **Open:** whether today's Assign to me and Unassign on an accepted certificate or granted registration stay, given B means nobody holds a decided case. Q2, Q4, Q5 and Q8 not yet asked.
+- **Today's links stay:** Assign to me and Unassign on an accepted certificate or a granted original that can be cancelled. A regulator takes the case, then cancels it, and cancelling makes its own record (Q1). User, verbatim: "keep todays links".
+- **Q2:** anyone, once they take it. Any regulator in the nation, not only the admin user, in first and future release, can take the case and then cancel it. Only the holder sees Cancel, as now. User, verbatim: "anyone can cancel".
+- **Q4:** two activity rows: one when someone takes the case, as any assign, and one when it is cancelled, with the reason. Wording is the content designer's: placeholders until then.
+- **Q5:** yes, in this brief. The registration cancel flow shows the Reg 32(3) notice, reasons and effective date, and the Reg 32(5) message to a scheme administrator.
+- **Q8:** yes. User, verbatim: "yes the original is the one to cancel. re=submissiona are just data submissions". So `cancellable` stays as it is: an Accepted re-submission does not stop the original being cancelled.
+- **Q9:** not asked; not blocking.
 
 ## 3. Approach
 
