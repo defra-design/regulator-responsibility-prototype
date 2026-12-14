@@ -136,7 +136,7 @@ test('each open item carries its source page, link, severity and its pill from t
   const f = run([reg, scen, a11y], files)
   const [r] = f.thing.children
   expect(r.items[0]).toMatchObject({ id: 'CS-01', title: 'T', detail: 'D', decide: 'Q?', href: 'r#cs-01', blocking: true, pill: { label: 'Not met', status: 'bad' } })
-  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Future release', status: 'neutral' } })
+  expect(r.items[1]).toMatchObject({ id: 'CS-02', blocking: false, pill: { label: 'Future release', status: 'info' } })
   expect(r.passes).toEqual({ label: 'Met', status: 'good', count: 1 })
   const [s] = f.way.children
   expect(s.items[0]).toMatchObject({ id: 'S-2', href: 's#S-2', blocking: true, severity: 'High', pill: { label: 'Not met', status: 'bad' } })

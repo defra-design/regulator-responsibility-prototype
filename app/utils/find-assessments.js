@@ -36,7 +36,7 @@ const PILLS = {
   'Open question': 'warn',
   'Left out on purpose: confirm': 'warn',
   'Design exploration': 'neutral',
-  'Future release': 'neutral',
+  'Future release': 'info',
   'No example data': 'neutral',
   'Removed': 'neutral',
   'Not applicable': 'neutral',
