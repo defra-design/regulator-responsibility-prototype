@@ -13,21 +13,46 @@ area: v4 allocation, every workflow (registration, packaging data, approved peop
 ## 1. Context and goal
 
 - **Problem and trigger:** A decided case is held by no one (`briefs/2026-12-02-action-only-assigned-cases.md`), and only the holder can action a case. So a case that is closed but still has an action, such as cancelling a granted registration or an accepted CSoC, has no clear way to be taken and actioned. While deciding where Assign to me shows on details pages, the user left completed cases off: "leave off completed cases as we need to create a brief around the concept of opening a closed case to action" (user, 9 Dec 2026, in `briefs/2026-12-09-assign-to-me-on-details-pages.md`).
-- **Who:** [to ask]
-- **User needs:** [to ask]
-- **Evidence:** User, 9 Dec 2026. [More to ask]
+- **Who:** regulators in their own nation (EA, SEPA, NRW, NIEA). First release: everyone, on the v4 all users pages. Future release: only the admin user takes a closed case; a basic user does not (user, 14 Dec 2026, Q2 and Approach Q4).
+- **User needs** (chosen by the user, 14 Dec 2026; quoted from `app/docs/caseworking/research/_user-needs.json`):
+  - CWM-10: "to be able to assign and unassign work " / "that I can do the work"
+  - CWM-25: "to easily view the details of a submission" / "that I have the information I need to accept or cancel it"
+  - CWM-24: "to see an audit trail of actions and comments" / "I take the case history in to consideration in future decisions"
+- **Evidence:** User, 9, 13 and 14 Dec 2026, below. Regulation 32 of the EPR regulations (`app/docs/shared/guidance/epr-regs.md`): a granted registration can be cancelled. No research or Grey IT spreadsheet covers reopening (Q9).
   - 13 Dec 2026: v4 now follows the case management backend (`briefs/2026-11-26-case-management-model.md`). In the backend a decided case is final: it cannot be assigned, unassigned or actioned, and a cancellation after acceptance is a second case of its own type, which nothing creates yet (`app/docs/cdp-across-journeys/audits/v4-against-production-code.md` R01, R02). The Completed tab will have no Assign actions for anything accepted. User, verbatim: "i think we need to explore how to re-open and cancel a case based on this".
-- **Outcomes:** [to ask]
-- **Done looks like:** [to ask]
-- **In scope:**
-- **Out of scope:** the Reg 32(3) notice and the Reg 32(5) message, for registration and CSoC: the regulator already sends these by email (user, 14 Dec 2026, Approach Q3).
-- **Constraints:** v4 only.
-- **Data:** [to ask]
+- **Outcomes** (chosen by the user, 14 Dec 2026):
+  - A regulator finds a decided case by search, takes it from its details page and cancels it, without the admin user's help.
+  - The cancellation shows as its own record beside the decision, with who, the reason and the date. The decision is not overwritten.
+  - A regulator never holds a closed case they cannot act on without being told why, and they can always unassign it.
+  - User, verbatim: "cancelled only applies to refgiatration and CSoC". Only registration and CSoC have a closed case that can be taken.
+- **Done looks like** (chosen by the user, 14 Dec 2026): in v4 all users, search for a granted registration and an accepted certificate, assign each to me, and cancel it. Each shows the decision plus a separate cancellation record. Completed offers Assign on nothing that cannot be cancelled.
+- **In scope:** v4 all users pages, registration and CSoC.
+  - Assign to me and Unassign on the details page of a closed case that can be cancelled (built 14 Dec: `82830e13`, `d37bd40b`, `8d7c7ff8`).
+  - Registration: only cases that can be cancelled can be taken from Completed, and a held decided registration stays in Completed, as CSoC already does (S7, S12, S13, S21).
+  - Registration: S1, a held granted original whose re-submission opens stays held, with a message and Unassign (Q7).
+  - Registration: the cancellation as its own record, in v4's read layer (Q1, Approach 2A).
+  - The "cancelled" activity row with its reason, for registration, unless `2026-12-11-record-assign-and-unassign` brings it first (Q4).
+- **Out of scope:**
+  - CSoC's cancellation record (case management brief D7) and the CSoC Completed rules (built there, `ad9a3798`): that brief owns them.
+  - The "taken" activity row: an ordinary assign row, owned by `2026-12-11-record-assign-and-unassign`.
+  - Packaging data and approved people: neither can be cancelled once decided (user, 14 Dec 2026). The approved people transfer stopgap (11 Dec decision) is already built (`f6cf01c5`).
+  - The admin user and basic user explorations: the all users pages only, as the case management brief.
+  - The Reg 32(3) notice and the Reg 32(5) message, for registration and CSoC: the regulator already sends these by email (user, 14 Dec 2026, Approach Q3).
+- **Constraints:** v4 only; v3 unchanged. Nothing in `app/lib/state/` or `app/lib/data/` changes, so a v4 cancellation still shows in v3 (`VERSION.md`). No new statuses. Follows the case management backend where it can; taking a decided case to cancel it is ahead of the backend (R01, R02) and goes to the architect with that brief's Q18.
+- **Data:** registration originals and re-submissions in `app/data/submissions.json`, with decisions as status overrides in session (`app/lib/state/`); CSoC in `app/data/certificates.json`. Who holds a case: `app/lib/v4/allocation-layer.js` (session). "Can be cancelled": `cancellable()` in `app/routes/v4/cdp-migration.js` (a Granted original with no open re-submission) and Accepted for CSoC. Samples: `R25EP0599503257` (Granted, can be cancelled); `R25EP1011121314` and `R25EP1718192021` (Granted with a Pending re-submission, for S1); CSoC orgId 103030 (Accepted).
 - **Decisions already made:** Completed cases show no Assigned to row on details pages until this brief decides otherwise (user, 9 Dec 2026). Changed for certificates and registration: a completed one someone holds shows the row, with no link. Packaging data keeps no row, as an accepted submission cannot be cancelled (user, 11 Dec 2026). As a stopgap, any user can transfer an approved person application to another regulator once it is auto accepted, without taking it first. One that needs manual checks can only be transferred while it is pending, as the checks can be done before accepting. New approved people are released first, and for now are treated as having no other applications, so what a transfer does to a pending delegated person is not covered. The transfer has a check page before it happens, and lands on the approved people list with the existing banner (user, 11 Dec 2026).
   - 14 Dec 2026: the details page of a closed case that can still be cancelled has Assign to me and Unassign in its Assigned to row, as a pending case does. This applies to an accepted certificate and to a granted original registration while it can be cancelled (no open re-submission). Cancelled certificates, refused and cancelled registrations, and re-submissions are unchanged. Packaging data and approved people are not applicable, as neither can be cancelled once decided. User, verbatim: "This is because users will need to search for a submission to then take action if the completed tab is long." and "in effect this is the UI for reopening a case to action". Commits `82830e13`, `d37bd40b`, `8d7c7ff8`. This replaces, for these cases, the 11 Dec rule of a row with no link. It is at odds with the 13 Dec backend evidence above (a decided case cannot be assigned or unassigned): this brief resolves that.
-- **Assumptions:**
+- **Assumptions:** **Assumption:** a held closed case counts in Team workload like any held case (S7, not checked). **Assumption:** the S1 holder keeps the case until they unassign it (Q7 says keep it held; nothing releases it).
 
-**Clarity:** [not yet scored]
+**Clarity** (14 Dec 2026):
+
+```
+Goal and outcomes   0.9 / 0.8  ✓
+Users and evidence  0.8 / 0.7  ✓ no research on reopening (Q9)
+Scope               0.8 / 0.7  ✓
+Data and rules      0.8 / 0.7  ✓
+Done                0.8 / 0.7  ✓
+```
 
 ## 2. Scenarios
 
