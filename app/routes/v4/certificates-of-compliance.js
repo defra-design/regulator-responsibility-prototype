@@ -78,20 +78,22 @@ var ADMIN = opts.admin || 'admin-user'
 // folder, which the exploration renders too. The admin list is all-users'.
 var VIEW = version + (opts.viewRoot || ROUTE_ROOT)
 var ADMIN_LIST = VIEW + '/all-users/certificates'
-// The all users pages pick a case by its production case id, in addresses,
-// forms and checkboxes (brief 2026-11-26-case-management-model.md, D5).
-// Inside, everything stays keyed by orgId; register() translates on the way in.
-var CASE_IDS = ADMIN === 'all-users'
+// The all users pages follow the case management model (brief
+// 2026-11-26-case-management-model.md, Phase 1). They pick a case by its
+// production case id, in addresses, forms and checkboxes (D5): inside,
+// everything stays keyed by orgId and register() translates on the way in.
+// Nothing decided sits in a work tab (R02). The explorations keep their rules.
+var CASE_MODEL = ADMIN === 'all-users'
 // The id a link or form carries for this certificate.
 function caseRef (orgId) {
-  return CASE_IDS ? { name: 'caseId', value: caseIds.caseIdFor(orgId) || '' } : { name: 'orgId', value: String(orgId) }
+  return CASE_MODEL ? { name: 'caseId', value: caseIds.caseIdFor(orgId) || '' } : { name: 'orgId', value: String(orgId) }
 }
 function caseQuery (orgId) {
   var ref = caseRef(orgId)
   return ref.name + '=' + encodeURIComponent(ref.value)
 }
 // The admin list's workflow: its links and checkboxes carry the case id.
-var LIST_WF = CASE_IDS ? Object.create(WF, { idField: { value: 'caseId' }, idParam: { value: 'caseId' } }) : WF
+var LIST_WF = CASE_MODEL ? Object.create(WF, { idField: { value: 'caseId' }, idParam: { value: 'caseId' } }) : WF
 // The case pages an old ?orgId= address is sent on from.
 var CASE_PAGES = /^\/[^/]+\/(certificate-details|accept-certificate|cancel-certificate|cancel-certificate-check|cancel-certificate-email-preview|cancelled-submission|email-cancelled|assign-case-to-me|unassign-case)$/
 
@@ -158,7 +160,10 @@ var alloc = allocationLayer.createAllocation({
   // Only certificates of the lane posted: a stale form cannot reach the other.
   knownRows: function (req, lane) {
     return enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).filter(function (c) {
-      return c.type === lane && (SHOW_NOT_SUBMITTED || isSubmitted(c))
+      return c.type === lane && (SHOW_NOT_SUBMITTED || isSubmitted(c)) &&
+        // A cancelled case is final (R02, S7). An Accepted one can still be
+        // taken to cancel it, until the reopen design lands (Q1).
+        (!CASE_MODEL || c.reviewStatus !== 'Cancelled')
     })
   },
   teamFor: function (req, lane) { return getTeamMembers(lane) },
@@ -1235,8 +1240,11 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   // A decided certificate someone has been assigned sits in the work tabs like
   // any held case, so it can be unassigned (user, 3 Dec 2026), and not in
   // Completed: a submission is in one tab at a time (user, 11 Dec 2026).
+  // The case management model has nothing decided in a work tab: a held
+  // decided certificate stays in Completed (R02, S6).
+  var decidedInWorkTabs = !CASE_MODEL
   var heldAccepted = allCerts.filter(function (c) {
-    return c.reviewStatus === 'Accepted' && !!c.allocatedTo
+    return decidedInWorkTabs && c.reviewStatus === 'Accepted' && !!c.allocatedTo
   }).map(function (cert) {
     return Object.assign({}, cert, deriveDisplayStatus(cert), { dateSortKey: cert.submittedAt || 'zzzz' })
   })
@@ -1249,7 +1257,7 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   allCerts.forEach(function (c) {
     if (c.reviewStatus === 'Cancelled' && c.allocatedTo) heldCancelled[c.orgId] = c
   })
-  var isHeldCancellation = function (row) { return row.isLatestCancellation && !!heldCancelled[row.orgId] }
+  var isHeldCancellation = function (row) { return decidedInWorkTabs && row.isLatestCancellation && !!heldCancelled[row.orgId] }
   var cancelledRow = function (row) {
     return Object.assign({}, row, {
       submissionDate: row.submittedDateIso,
@@ -1257,7 +1265,9 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
       displayStatusClass: 'govuk-tag--yellow',
       allocatedToName: row.by,
       // A cancelled submission's date carries no time.
-      dateSortKey: row.submittedDateIso || ''
+      dateSortKey: row.submittedDateIso || '',
+      // Final: no checkbox, so no Assign (R02, S8).
+      noSelect: CASE_MODEL
     }, cancellationFields(row))
   }
   var heldCancellations = cancellations.filter(isHeldCancellation).map(function (row) {
@@ -1286,7 +1296,7 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
   // Completed: every accepted certificate nobody holds, with whoever accepted
   // it, and every cancelled submission nobody holds, with whoever cancelled it.
   // One row per submission, newest first, tagged Accepted or Cancelled.
-  var completed = accepted.filter(function (cert) { return !cert.allocatedTo }).map(function (cert) {
+  var completed = accepted.filter(function (cert) { return !decidedInWorkTabs || !cert.allocatedTo }).map(function (cert) {
     return Object.assign({}, cert, deriveDisplayStatus(cert), {
       dateSortKey: cert.submittedAt || ''
     })
@@ -3331,7 +3341,7 @@ function buildCsocReport (req, res, next) {
 }
 
 function register (router) {
-  if (CASE_IDS) router.use(ROUTE_ROOT, translateCaseIds)
+  if (CASE_MODEL) router.use(ROUTE_ROOT, translateCaseIds)
   router.use(ROUTE_ROOT, function (req, res, next) { wallState(req); next() })
   router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
   // The shared allocation routes: assign, unassign, assign to me and assign
