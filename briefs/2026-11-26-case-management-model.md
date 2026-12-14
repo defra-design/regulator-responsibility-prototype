@@ -209,14 +209,19 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 | v4 not-found page | Body | [Body] | Placeholder |
 | v4 no-nation page (new) | H1 | [Heading] | Placeholder |
 | v4 no-nation page | Body | [Body] | Placeholder |
-| Prototype index (`app/views/index.njk`, "Allocation roles" links) | Link to the no-nation persona | [Link text] | Placeholder |
+| Prototype index (`app/views/index.njk:363-364`, "Allocation roles" links) | Link to the no-nation persona | [Link text] | Placeholder. The flag keeps the all users persona, so the account menu name does not change (D4). |
 | CSoC certificate details, note form | Label (unchanged) | Add a note | Existing: `app/views/v4/includes/allocation/activity.content.md:14` |
 | CSoC certificate details, note form | Empty error (unchanged) | Enter a note | Existing: `activity.content.md:15` |
-| CSoC certificate details, note form | Over-limit error (new) | [Error message] | Placeholder |
+| CSoC certificate details, note form | Over-limit error (new) | [Placeholder text] | Placeholder |
 | CSoC certificate details, note form | Character count message | GOV.UK Frontend's own `govukCharacterCount` default | Library default, not in this repo's files. **Assumption** that the default is used. |
 | CSoC list, after a bulk assign that partly succeeds | Success banner for the cases assigned (unchanged) | {count} {noun}{s} assigned to {memberName}{suffix} | Existing: `app/views/v4/includes/allocation/list-messages.content.md:11` |
 | CSoC list, after a bulk assign that partly succeeds | Error summary title (unchanged) | There is a problem | Existing: `list-messages.content.md:16` |
-| CSoC list, after a bulk assign that partly succeeds | Error for the cases that were not assigned (new) | [Error message] | Placeholder |
+| CSoC list, bulk assign, a case held by someone else (unchanged) | Error | This {noun} is already assigned{suffix} / These {noun}s are already assigned | Existing: `app/views/v4/includes/allocation/assign-error-text.content.md:19-21` |
+| CSoC list, bulk assign, a case already yours (unchanged) | Error | This {noun} is already assigned to you{suffix} / These {noun}s are already assigned to you | Existing: `assign-error-text.content.md:22-23` |
+| CSoC list, bulk assign, a case decided since the page loaded (new) | Error | [Placeholder text] | Placeholder |
+| CSoC list, bulk assign, a case not found (new) | Error | [Placeholder text] | Placeholder |
+
+When every case fails, only the error summary shows, with the rows above and no success banner (S14). CSoC banners say "submission": the CSoC workflow uses the shared default noun on purpose (`app/lib/v4/allocation-workflows.js:438-439`; `tabs-list.content.md:12`).
 
 No wording changes for: case ids in addresses (D5), no Assign on Completed (the button is not shown; its wording stays in the template), a decided case leaving the work tabs, and the cancellation row (D7), which uses the existing status tags (`app/views/v4/certificates-of-compliance/includes/status-tags.content.md`).
 
@@ -226,7 +231,11 @@ No wording changes for: case ids in addresses (D5), no Assign on Completed (the 
 |---|---|
 | None | |
 
-**Content designer check:** [To run on this section.]
+**Content designer check** (14 Dec 2026), the content designer's findings for the user to decide:
+- The reused lines match their files exactly.
+- v4 has no wording yet for not found, no nation, a character count or an over-limit error. Existing note limits are uneven and have no message: 500 (`registration/query-registration.njk:49`, `packaging-data/query-submission.njk:46`, `reject-submission.njk:50`), 400 (`registration/cancel-registration.njk:47`), 200 (`approved-persons/reject-application.njk:47`). The closest error pattern is `includes/search-term.content.md:6` "Enter at least 3 characters".
+- A precedent for a case that changed while the page was open: `distribute-review.content.md:33-34`.
+- Message placeholders use [Placeholder text], as `holder-message.content.md:8-13` does; applied above.
 
 ## 5. Plan
 
