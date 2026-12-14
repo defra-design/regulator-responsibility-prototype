@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>CSoC Iteration 2 requirements</title>
+  <meta name="description" content="Do CSoC Iteration 2 in the prototype and the production build meet the case allocation requirements and the Iteration 2 proposal?">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-12-14">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#what-was-checked">What was checked</a></li>
+              <li class="moj-side-navigation__item"><a href="#requirements">Case allocation requirements</a></li>
+              <li class="moj-side-navigation__item"><a href="#proposal">Iteration 2 proposal</a></li>
+              <li class="moj-side-navigation__item"><a href="#differences">Where production differs</a></li>
+              <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">CSoC Iteration 2 requirements</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Checked on 14 December 2026, against the case allocation iteration 1 requirements (CA-01 to CA-14) and the CSoC Iteration 2 proposal.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Iteration 2 (prototype)</strong> meets 9 of the 13 requirements. CA-06, CA-08 and CA-09 are left out on purpose: Iteration 2 is assign to self only (user, 14 December 2026). CA-07 works only for assigning to yourself.</li>
+              <li><strong>Production</strong> meets 4 of the 13 in full. It can assign and unassign your own cases, but it cannot assign to others or see the team's cases. A user cannot accept or cancel from a case.</li>
+              <li><strong>Production has two journeys that do not connect.</strong> The home page is still the old certificates list, where anyone can accept or cancel. The new case list (<code>/cases</code>) assigns and unassigns, but has no decisions and no link to it.</li>
+            </ul>
+          </section>
+
+          <section id="what-was-checked">
+            <h2 class="govuk-heading-l">What was checked</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">The two builds</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Build</th>
+                  <th scope="col" class="govuk-table__header">Where</th>
+                  <th scope="col" class="govuk-table__header">How</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Iteration 2 (prototype)</td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates">/v4/certificates-of-compliance/iteration-2/certificates</a></td>
+                  <td class="govuk-table__cell">Clicked through every tab, details page and action. Its 29 route tests pass</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Production</td>
+                  <td class="govuk-table__cell">The regulators front end (<code>waste-packaging-regulators-fe</code>), main at <code>7618fed</code>, run on a laptop</td>
+                  <td class="govuk-table__cell">Clicked through with the mock API and mock sign-in, and read the code. A mock cannot show what the backend does, so those rows say "Can't see"</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+            <p class="govuk-body">The production mock does not save an assignment. It reports "1 submission assigned to you" but the case stays unassigned. The front end sends the right request; the mock does not store it.</p>
+          </section>
+
+          <section id="requirements">
+            <h2 class="govuk-heading-l">Case allocation requirements</h2>
+            <p class="govuk-body">From "Requirements: Case allocation iteration 1" (business analysis, draft), single role. The full wording is in the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation">requirements log</a>.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Requirements against Iteration 2 and production</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Requirement</th>
+                  <th scope="col" class="govuk-table__header">Iteration 2</th>
+                  <th scope="col" class="govuk-table__header">Production</th>
+                  <th scope="col" class="govuk-table__header">What production does</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="CA-01">
+                  <th scope="row" class="govuk-table__header">CA-01</th>
+                  <td class="govuk-table__cell">View a list of all cases, assigned and unassigned</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Partial</strong></td>
+                  <td class="govuk-table__cell">Unassigned, Assigned to me and Completed work. Assigned to team is fixed at 0 in the code and never shows a table</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-02">
+                  <th scope="row" class="govuk-table__header">CA-02</th>
+                  <td class="govuk-table__cell">View the details of a case</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">The case page shows the submission, Assigned to and the current year history</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-03">
+                  <th scope="row" class="govuk-table__header">CA-03</th>
+                  <td class="govuk-table__cell">View who each case is assigned to on the case list</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Partial</strong></td>
+                  <td class="govuk-table__cell">The case page has an Assigned to row. The list has no Assigned to column, and the team tab is not built</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-04">
+                  <th scope="row" class="govuk-table__header">CA-04</th>
+                  <td class="govuk-table__cell">View cases that have been assigned to me</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Assigned to me tab</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-05">
+                  <th scope="row" class="govuk-table__header">CA-05</th>
+                  <td class="govuk-table__cell">Assign a case to myself</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Assign to me on the list, with an error when nothing is ticked. Not on the case page</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-06">
+                  <th scope="row" class="govuk-table__header">CA-06</th>
+                  <td class="govuk-table__cell">Assign a case to another user</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">The Assign button goes nowhere (<code>#todo</code>)</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-07">
+                  <th scope="row" class="govuk-table__header">CA-07</th>
+                  <td class="govuk-table__cell">Assign multiple cases to one user</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Partial</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Partial</strong></td>
+                  <td class="govuk-table__cell">Both: tick several rows, then Assign to me. Neither can give them to another user</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-08">
+                  <th scope="row" class="govuk-table__header">CA-08</th>
+                  <td class="govuk-table__cell">Assign multiple cases to multiple team members</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Not built</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-09">
+                  <th scope="row" class="govuk-table__header">CA-09</th>
+                  <td class="govuk-table__cell">View each team member's current workload when assigning cases</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Not built</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-10">
+                  <th scope="row" class="govuk-table__header">CA-10</th>
+                  <td class="govuk-table__cell">Unassign a case from myself</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Unassign on the list. Not on the case page</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-11">
+                  <th scope="row" class="govuk-table__header">CA-11</th>
+                  <td class="govuk-table__cell">Unassign a case from another user</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">The team tab is not built and the case page has no Unassign</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-12">
+                  <th scope="row" class="govuk-table__header">CA-12</th>
+                  <td class="govuk-table__cell">Make a decision on a case assigned to me</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">The case page has no Accept or Cancel. They exist only in the old certificates journey on the home page, which does not check who holds the case</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-13">
+                  <th scope="row" class="govuk-table__header">CA-13</th>
+                  <td class="govuk-table__cell"><s>Make a decision on any case, whether unassigned or assigned to someone else</s> (struck out)</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">The old journey still lets anyone decide any case: the struck-out rule</td>
+                </tr>
+                <tr class="govuk-table__row" id="CA-14">
+                  <th scope="row" class="govuk-table__header">CA-14</th>
+                  <td class="govuk-table__cell">Every assignment, unassignment and decision is recorded with the date and time, the user, their role and their regulator</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Partial</strong></td>
+                  <td class="govuk-table__cell">Can't see</td>
+                  <td class="govuk-table__cell">Iteration 2 records assign and unassign but does not show them, and role and regulator are a future release (user, 11 December 2026). Production reads the case history but shows none of it; the backend writes the record</td>
+                </tr>
+                <tr class="govuk-table__row" id="reassign">
+                  <th scope="row" class="govuk-table__header">Detail</th>
+                  <td class="govuk-table__cell">To reassign an assigned case, a user must first unassign it, then assign it to themselves</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Assigning a held case fails as already assigned. Read from the code: the mock has no case held by someone else</td>
+                </tr>
+                <tr class="govuk-table__row" id="question-1">
+                  <th scope="row" class="govuk-table__header">Question 1</th>
+                  <td class="govuk-table__cell">A cancelled case that is re-submitted goes to Unassigned, and the cancelled submission stays in Completed</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Can't see</td>
+                  <td class="govuk-table__cell">The Completed tab exists. There is no cancel in the case journey to test it with. Iteration 2 is met from its tests, not walked</td>
+                </tr>
+                <tr class="govuk-table__row" id="question-2">
+                  <th scope="row" class="govuk-table__header">Question 2</th>
+                  <td class="govuk-table__cell">Basic users search only their assigned cases</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">The search goes nowhere (<code>#todo</code>): any search gives the same rows. Iteration 2 has one role, so search covers the whole nation. Does the answer still apply with one role?</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="proposal">
+            <h2 class="govuk-heading-l">Iteration 2 proposal</h2>
+            <p class="govuk-body">What the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/case-management-phase-1-csoc-iteration-2-proposal">W&amp;CE Case Management Phase 1 (CSoC Iteration 2) proposal</a> asks for that the requirements above do not cover.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Proposal against Iteration 2 and production</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Proposal</th>
+                  <th scope="col" class="govuk-table__header">Iteration 2</th>
+                  <th scope="col" class="govuk-table__header">Production</th>
+                  <th scope="col" class="govuk-table__header">Notes</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A CSoC submission creates a case</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Each case has a case ID. Production reads cases from the case management API (mock)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Cases are scoped by nation</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell">Iteration 2: another nation's case is not found, and a user with no nation sees nothing. Production refuses a user with no nation</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">View the CSoC submission details</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A team leader assigns a case to a caseworker</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Iteration 2 is what is released, and team leader assigning comes later (user, 14 December 2026). Production's Assign goes nowhere</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Add notes against the case</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Notes are hidden in Iteration 2 (user, 14 December 2026). Not built in production</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Accept or cancel the submission</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Production has accept and cancel only in the old journey, which does not use the case</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Case history for the caseworker: created, assigned, note added, decision</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Iteration 2 records it but does not show it (user, 14 December 2026). Production reads it but does not show it</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">A decision is made only from Submitted, so no cancel after accept</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell">Can't see</td>
+                  <td class="govuk-table__cell">Iteration 2 keeps cancel after accept, ahead of the proposal (regulation; <code>briefs/2026-11-26-case-management-model.md</code>)</td>
+                </tr>
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">The audit list has no unassign action</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
+                  <td class="govuk-table__cell">Can't see</td>
+                  <td class="govuk-table__cell">Both builds have Unassign. Iteration 2 records it. CA-14 asks for it to be recorded</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="differences">
+            <h2 class="govuk-heading-l">Where production differs</h2>
+            <p class="govuk-body">Each needs a decision from the team. None is resolved here.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-table__caption--m">Differences between production and Iteration 2</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Difference</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="D1">
+                  <th scope="row" class="govuk-table__header">D1</th>
+                  <td class="govuk-table__cell">Two journeys that do not connect. The home page is the old certificates list, with Pending tabs, accept and cancel. The case list assigns and unassigns. Nothing links to the case list, and the old journey does not use the case</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                </tr>
+                <tr class="govuk-table__row" id="D2">
+                  <th scope="row" class="govuk-table__header">D2</th>
+                  <td class="govuk-table__cell">Production shows an Assign button, which goes nowhere. Iteration 2 has no Assign</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                </tr>
+                <tr class="govuk-table__row" id="D3">
+                  <th scope="row" class="govuk-table__header">D3</th>
+                  <td class="govuk-table__cell">Completed's Actioned by shows who the case is assigned to, not who decided. Iteration 2 leaves a decided case held by no one and shows who decided</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                </tr>
+                <tr class="govuk-table__row" id="D4">
+                  <th scope="row" class="govuk-table__header">D4</th>
+                  <td class="govuk-table__cell">Completed's Assign and Assign to me go nowhere. In Iteration 2, Assign to me on Completed is how a user takes an accepted certificate to cancel it</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                </tr>
+                <tr class="govuk-table__row" id="D5">
+                  <th scope="row" class="govuk-table__header">D5</th>
+                  <td class="govuk-table__cell">The production case page shows Previous years when there is data. Iteration 2 has no Previous years (user, 14 December 2026)</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section id="sources">
+            <h2 class="govuk-heading-l">Sources</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>"Requirements: Case allocation iteration 1" (business analysis, draft). Wording in the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation">requirements log</a>; status for every section in <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements">allocation roles and requirements</a></li>
+              <li><a class="govuk-link" href="/docs/cdp-across-journeys/requirements/case-management-phase-1-csoc-iteration-2-proposal">W&amp;CE Case Management Phase 1 (CSoC Iteration 2) proposal</a></li>
+              <li>What Iteration 2 leaves out, and why: <code>briefs/2026-12-14-stable-iterations.md</code> (user, 14 December 2026)</li>
+              <li>Production: <code>waste-packaging-regulators-fe</code>, main at <code>7618fed</code> (AMCR-715, Completed tab), with the mock API and mock sign-in</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
