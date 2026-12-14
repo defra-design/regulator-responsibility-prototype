@@ -57,10 +57,13 @@
      list-tabs.njk shows the same message inline. ── #}
 {% if assignError %}
   {% from "v4/includes/allocation/assign-error-text.njk" import assignErrorText %}
+  {# An assign that took some cases has one line per reason the rest failed (R06) #}
+  {% set _errorList = [] %}
+  {% for _part in (assignError.parts or [assignError]) %}
+    {% set _ = _errorList.push({ text: assignErrorText(_part, wf.copy, futureView), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }) %}
+  {% endfor %}
   {{ govukErrorSummary({
     titleText: _words.errorSummaryTitle,
-    errorList: [
-      { text: assignErrorText(assignError, wf.copy, futureView), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }
-    ]
+    errorList: _errorList
   }) }}
 {% endif %}

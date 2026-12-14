@@ -23,6 +23,10 @@
                      submission it was taken on
      commentError    shows the message by the note field; the summary is in
                      certificate-details.njk, at the top of the page
+                     ('tooLong' shows the over-limit message instead)
+     noteMaxLength   makes the note field a character count with this limit,
+                     where the backend sets one (CSoC all users, R14)
+     commentText     the note refused as too long, shown again in the field
      showNoteForm    false leaves out the add-note form (registration passes
                      notes through a query instead); shown by default
      wf.hideActivityHeading  leaves out the heading, where the page's own
@@ -42,6 +46,21 @@
 {% if showNoteForm !== false %}
 <form method="post" action="{{ addCommentUrl }}" novalidate>
   <input type="hidden" name="{{ wf.idParam or 'orgId' }}" value="{{ recordId }}">
+  {% set _noteError = (_words.note.tooLong if commentError == "tooLong" else _words.note.error) if commentError else null %}
+  {% if noteMaxLength %}
+  {{ govukCharacterCount({
+    name: "comment-text",
+    id: "comment-text",
+    maxlength: noteMaxLength,
+    value: commentText,
+    label: {
+      text: wf.noteLabel or _words.note.label,
+      classes: "govuk-label--s"
+    },
+    rows: 4,
+    errorMessage: { text: _noteError } if _noteError else null
+  }) }}
+  {% else %}
   {{ govukTextarea({
     name: "comment-text",
     id: "comment-text",
@@ -52,6 +71,7 @@
     rows: 4,
     errorMessage: { text: _words.note.error } if commentError else null
   }) }}
+  {% endif %}
   {{ govukButton({
     text: _words.note.button,
     classes: "govuk-button--secondary"

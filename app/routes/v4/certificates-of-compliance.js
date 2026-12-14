@@ -92,6 +92,13 @@ function caseQuery (orgId) {
   var ref = caseRef(orgId)
   return ref.name + '=' + encodeURIComponent(ref.value)
 }
+// A case that is not there, or is another nation's (enrichCertificates keeps
+// only the regulator's own), gets the one not-found page (D3, S18, S20). The
+// explorations keep sending it to the list.
+function caseNotFound (res, listUrl) {
+  if (!CASE_MODEL) return res.redirect(listUrl)
+  res.status(404).render(version + '/not-found', { version: version })
+}
 // The admin list's workflow: its links and checkboxes carry the case id.
 var LIST_WF = CASE_MODEL ? Object.create(WF, { idField: { value: 'caseId' }, idParam: { value: 'caseId' } }) : WF
 // The case pages an old ?orgId= address is sent on from.
@@ -108,6 +115,8 @@ var SESSION_KEYS = {
   SUCCESS_BANNER: KEY_PREFIX + 'allocation-success',
   ASSIGN_ERROR: KEY_PREFIX + 'assign-error',
   COMMENT_ERROR: KEY_PREFIX + 'comment-error',
+  // A note refused as too long, kept so the field shows it again (R14).
+  COMMENT_TEXT: KEY_PREFIX + 'comment-text',
   STATUS_OVERRIDES: STATUS_OVERRIDES_KEY,
   COMMENTS: KEY_PREFIX + 'case-comments',
   UNASSIGN_EVENTS: KEY_PREFIX + 'unassign-events',
@@ -177,6 +186,8 @@ var alloc = allocationLayer.createAllocation({
   },
   seed: function (req) { seedAllocationsIfEmpty(req) },
   enter: function (req) { applyPersonaForJourney(req, 'team-lead') },
+  // Assign takes the free cases and reports the rest (R06)
+  partialAssign: CASE_MODEL,
   onAllocate: function (req, orgId, byName, toName) { recordAllocationEvent(req, orgId, byName, toName) }
 })
 
@@ -327,7 +338,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
   function certFor (req, res, orgId, allowed) {
     var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {})
       .find(function (c) { return c.orgId === orgId })
-    if (!cert) { res.redirect(base + '/certificates'); return null }
+    if (!cert) { caseNotFound(res, base + '/certificates'); return null }
     if (allowed && !allowed(cert)) { res.redirect(detailsUrl(orgId)); return null }
     // Only the person a certificate is assigned to can accept or cancel it,
     // at every step (user, 2 Dec 2026). The details page says why.
@@ -765,10 +776,25 @@ function addCommentForUser (req, orgId, text, currentUser) {
 
 // Read-and-clear the one-time "empty note" error flag, set when a case note
 // is submitted blank. Returns true once after a failed submit, then resets.
+// true for a blank note, 'tooLong' for one over the limit (R14).
 function takeCommentError (req) {
   var flag = req.session.data[SESSION_KEYS.COMMENT_ERROR]
   delete req.session.data[SESSION_KEYS.COMMENT_ERROR]
-  return !!flag
+  return flag || false
+}
+
+function takeCommentText (req) {
+  var text = req.session.data[SESSION_KEYS.COMMENT_TEXT]
+  delete req.session.data[SESSION_KEYS.COMMENT_TEXT]
+  return text || ''
+}
+
+// The backend's case note limit (R14). Counted as the save stores it:
+// trimmed, and a line break the browser sends as two characters counts once,
+// as the character count does. How the backend counts is open (Q11).
+var NOTE_MAX_LENGTH = 4000
+function noteLength (text) {
+  return (text || '').trim().replace(/\r\n/g, '\n').length
 }
 
 // ============================================
@@ -2070,11 +2096,11 @@ function registerM3AllocationRoutes (router) {
 
     var cert = allCerts.find(function (c) { return c.orgId === orgId })
     if (!cert) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
+      return caseNotFound(res, '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
     }
     // Nothing submitted means no case to open.
     if (!SHOW_NOT_SUBMITTED && !isSubmitted(cert)) {
-      return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
+      return caseNotFound(res, '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
     }
 
     // The submission a cancellation leaves owing has no record of its own, so
@@ -2121,6 +2147,9 @@ function registerM3AllocationRoutes (router) {
       activity: buildActivityFor(req, orgId, cert, submissionUrlsFor(cert, journeyBaseFor(ADMIN))),
       activityLabels: activityLabelsFor(cert),
       commentError: takeCommentError(req),
+      commentText: takeCommentText(req),
+      // The character count and the limit show on all users only (R14).
+      noteMaxLength: CASE_MODEL ? NOTE_MAX_LENGTH : null,
       isTeamLead: true,
       addCommentUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/add-comment',
       journeyBase: '/' + version + ROUTE_ROOT + '/' + ADMIN,
@@ -2138,9 +2167,18 @@ function registerM3AllocationRoutes (router) {
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
     var detailsUrl = '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?' + caseQuery(orgId)
+    // A note on a case that is not there, or is another nation's, saves nothing (S17).
+    if (CASE_MODEL && !enrichCertificates({}).some(function (c) { return c.orgId === orgId && isSubmitted(c) })) {
+      return caseNotFound(res)
+    }
     if (!text || !text.trim()) {
       req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
       // To the top, where the error summary takes focus and links to the note.
+      return res.redirect(detailsUrl)
+    }
+    if (CASE_MODEL && noteLength(text) > NOTE_MAX_LENGTH) {
+      req.session.data[SESSION_KEYS.COMMENT_ERROR] = 'tooLong'
+      req.session.data[SESSION_KEYS.COMMENT_TEXT] = text
       return res.redirect(detailsUrl)
     }
     addCommentForUser(req, orgId, text, currentUser)
@@ -2159,7 +2197,7 @@ function registerM3AllocationRoutes (router) {
       seedAllocationsIfEmpty(req)
       var orgId = String(req.query.orgId || '')
       var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
-      if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
+      if (!cert) return caseNotFound(res, '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
       if (alloc.isActive(cert) || cert.reviewStatus === 'Accepted') change(req, orgId)
       res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?' + caseQuery(orgId))
     })
@@ -3341,7 +3379,7 @@ function buildCsocReport (req, res, next) {
 }
 
 function register (router) {
-  if (CASE_MODEL) router.use(ROUTE_ROOT, translateCaseIds)
+  if (CASE_MODEL) router.use(ROUTE_ROOT, noNation, translateCaseIds)
   router.use(ROUTE_ROOT, function (req, res, next) { wallState(req); next() })
   router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
   // The shared allocation routes: assign, unassign, assign to me and assign
@@ -3365,6 +3403,13 @@ function register (router) {
     get: function (path) { if (keep(path)) router.get.apply(router, arguments) },
     post: function (path) { if (keep(path)) router.post.apply(router, arguments) }
   })
+}
+
+// A user with no nation opens nothing: no list, count, search, assignment or
+// details (D4, S21). Checked before anything else.
+function noNation (req, res, next) {
+  if (!allocationLayer.hasNoNation(req)) return next()
+  res.status(403).render(version + '/no-nation', { version: version })
 }
 
 // D5 on the way in: a case id in the address, a form or a checkbox becomes the

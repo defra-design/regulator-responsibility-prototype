@@ -36,7 +36,7 @@
 // held in the session so the panel's own flows come back to it; the
 // regulator index clears it.
 //
-// Exports: PERSONAS, personaMiddleware, createAllocation, futureView,
+// Exports: PERSONAS, personaMiddleware, hasNoNation, createAllocation, futureView,
 // LIST_VIEW_KEY
 // ============================================
 
@@ -54,6 +54,10 @@ var pageContent = require('../page-content')
 
 var TEAM = 'compliance-schemes'
 var PERSONA_KEY = 'a21-persona'
+// A user with no nation, for testing (brief 2026-11-26-case-management-model.md,
+// D4, S21). ?persona=no-nation sets it and keeps the persona; any other
+// ?persona= clears it.
+var NO_NATION_KEY = 'a21-no-nation'
 
 // Their role and team words are in v4/includes/personas.content.md, added
 // when the persona signs in (personaMiddleware).
@@ -130,6 +134,8 @@ function cleanSelection (value) {
 function personaMiddleware (urlBase) {
   return function (req, res, next) {
     var data = req.session.data
+    if (req.query.persona === 'no-nation') data[NO_NATION_KEY] = true
+    else if (req.query.persona) delete data[NO_NATION_KEY]
     if (PERSONAS[req.query.persona]) data[PERSONA_KEY] = req.query.persona
     // The certificates pages carry the persona in their path, so the path
     // decides there: all-users is first release, admin-user and basic-user the
@@ -169,6 +175,10 @@ function personaMiddleware (urlBase) {
     }
     next()
   }
+}
+
+function hasNoNation (req) {
+  return !!req.session.data[NO_NATION_KEY]
 }
 
 function isAdmin (req) {
@@ -219,6 +229,11 @@ function futureView (req) {
 //                    taken by a producer here that nobody holds yet
 //   afterAssignTab   optional: the tab a confirmed assign to the team lands
 //                    on (default 'team')
+//   partialAssign    optional: Assign and Assign to me take the free cases of
+//                    a selection and say why each of the rest failed, as the
+//                    case management backend does (brief
+//                    2026-11-26-case-management-model.md, R06). Otherwise one
+//                    taken case refuses the whole selection.
 //   seedUnassignedRow optional: row => true for a row the seed leaves
 //                    unassigned, outside the seedUnassigned count
 //   seedUnassignedFamilies optional: producers (familyKeyOf values) the seed
@@ -734,6 +749,36 @@ function createAllocation (config) {
       return cleanSelection(req.body['selected-orgs']).filter(function (id) { return known[String(id)] })
     }
 
+    // R06: each ticked case, sorted by whether it can be taken. A case the
+    // lane no longer offers is decided since the page loaded if the section
+    // still has it, otherwise not found.
+    function sortSelection (req, value, userId) {
+      var known = {}
+      var all = {}
+      ;(config.knownRows ? config.knownRows(req, value) : config.allRows(req)).forEach(function (r) { known[String(r[config.idField])] = true })
+      config.allRows(req).forEach(function (r) { all[String(r[config.idField])] = true })
+      var bag = allocations(req)
+      var out = { free: [], held: [], yours: [], decided: [], notFound: [] }
+      cleanSelection(req.body['selected-orgs']).forEach(function (id) {
+        if (!known[String(id)]) out[all[String(id)] ? 'decided' : 'notFound'].push(id)
+        else if (!bag[id]) out.free.push(id)
+        else if (bag[id] === userId) out.yours.push(id)
+        else out.held.push(id)
+      })
+      return out
+    }
+
+    // One error line per reason, for the list's error summary. The first
+    // reason is also the message by the checkboxes.
+    function failures (action, sorted) {
+      var parts = []
+      ;[['held', 'held'], ['yours', 'yours'], ['decided', 'decided'], ['notFound', 'not-found']].forEach(function (pair) {
+        var n = sorted[pair[0]].length
+        if (n) parts.push({ action: action, problem: pair[1], count: n })
+      })
+      return parts.length ? Object.assign({}, parts[0], { parts: parts }) : null
+    }
+
     function backToList (req, res, value, tab) {
       res.redirect(listUrl(value, encodeURIComponent(tab || 'unassigned')))
     }
@@ -747,6 +792,19 @@ function createAllocation (config) {
     router.post(routeBase + '/assign-to-basic-user', function (req, res) {
       enter(req)
       var value = lane(req.body[subNavParam])
+      if (config.partialAssign) {
+        var sorted = sortSelection(req, value, (req.session.data.currentUser || {}).id)
+        var failed = failures('assign-caseworker', sorted)
+        if (!sorted.free.length) {
+          req.session.data[keys.ERROR] = failed || { action: 'assign-caseworker', problem: 'empty' }
+          return backToList(req, res, value, req.body.tab)
+        }
+        // The rest are reported beside the success banner once assigned.
+        req.session.data[keys.PENDING_ASSIGN] = { ids: sorted.free, lane: value, tab: req.body.tab, failed: failed }
+        delete req.session.data[bulkKeys.COUNTS]
+        delete req.session.data[bulkKeys.PROPOSED]
+        return res.redirect(settingsUrl(value))
+      }
       var selected = knownSelection(req, value)
       var bag = allocations(req)
       if (!selected.length) {
@@ -790,8 +848,20 @@ function createAllocation (config) {
       enter(req)
       var user = req.session.data.currentUser || {}
       var value = lane(req.body[subNavParam])
-      var selected = knownSelection(req, value)
       var bag = allocations(req)
+      if (config.partialAssign) {
+        var sorted = sortSelection(req, value, user.id)
+        var failed = failures('assign-me', sorted)
+        if (failed) req.session.data[keys.ERROR] = failed
+        else if (!sorted.free.length) req.session.data[keys.ERROR] = { action: 'assign-me', problem: 'empty' }
+        if (sorted.free.length) {
+          sorted.free.forEach(function (id) { bag[id] = user.id; record(req, id, user.name) })
+          save(req, bag, sorted.free)
+          req.session.data[keys.SUCCESS] = { type: 'self-assign', count: sorted.free.length }
+        }
+        return backToList(req, res, value, req.body.tab)
+      }
+      var selected = knownSelection(req, value)
       if (!selected.length) {
         req.session.data[keys.ERROR] = { action: 'assign-me', problem: 'empty' }
         return backToList(req, res, value, req.body.tab)
@@ -935,7 +1005,9 @@ function createAllocation (config) {
       // in another tab clears it, and Continue must not fall back to the
       // whole pool.
       var shown = String(req.body._selection || '').split(',').filter(Boolean)
-      if (shown.length) req.session.data[keys.PENDING_ASSIGN] = { ids: shown, lane: value, tab: req.body['_selection-tab'] || '' }
+      // R06: the cases that could not be taken still go beside the banner.
+      var stillFailed = (req.session.data[keys.PENDING_ASSIGN] || {}).failed
+      if (shown.length) req.session.data[keys.PENDING_ASSIGN] = { ids: shown, lane: value, tab: req.body['_selection-tab'] || '', failed: stillFailed }
       var members = assignable(req, value)
       var counts = {}
       var values = {}
@@ -1048,8 +1120,10 @@ function createAllocation (config) {
       // Everything went to the admin user themselves: show them Assigned to me.
       var selfId = (req.session.data.currentUser || {}).id
       if (target !== 'completed' && reconciled.plan.length && reconciled.plan.every(function (p) { return p.memberId === selfId })) target = 'mine'
+      var failed = (req.session.data[keys.PENDING_ASSIGN] || {}).failed
       clearBulk(req)
       req.session.data[keys.SUCCESS] = { type: 'distribute', count: reconciled.plan.length }
+      if (failed) req.session.data[keys.ERROR] = failed
       backToList(req, res, value, target)
     })
   }
@@ -1165,6 +1239,7 @@ module.exports = {
   PERSONAS: PERSONAS,
   personaMiddleware: personaMiddleware,
   isAdmin: isAdmin,
+  hasNoNation: hasNoNation,
   futureView: futureView,
   LIST_VIEW_KEY: LIST_VIEW_KEY,
   basicUsers: basicUsers,

@@ -13,6 +13,8 @@ heading: Submission history
 note:
   label: Add a note
   error: Enter a note
+  # A note over the 4,000-character limit, CSoC all users only (R14)
+  tooLong: "[Placeholder text]"
   button: Add note
   lead: Case note added
 assignedTo: "Assigned to {name}"

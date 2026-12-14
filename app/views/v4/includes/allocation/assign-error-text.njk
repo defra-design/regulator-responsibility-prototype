@@ -4,7 +4,9 @@
    need the text: the error summary (list-messages.njk) and the inline error
    by the checkboxes (list-tabs.njk).
 
-   assignError   { action, problem, count, reason }
+   assignError   { action, problem, count, reason }. Where assign takes the
+                 free cases of a selection (R06), problem is also held,
+                 yours, decided or not-found
    copy          wf.copy, for alreadyAssignedSuffix and noun ("submission",
                  or "application" on approved people)
    future        the page's futureView: the future iteration's wording
@@ -27,5 +29,11 @@
       {{- (_words.alreadyAssignedToYou.one if assignError.count == 1 else _words.alreadyAssignedToYou.many) | fill(_gaps) -}}
     {%- else -%}{{ _words.mustUnassign | fill(_gaps) }}
     {%- endif -%}
+  {%- elif assignError.problem == 'held' -%}
+    {{- (_words.alreadyAssigned.one if assignError.count == 1 else _words.alreadyAssigned.many) | fill(_gaps) -}}
+  {%- elif assignError.problem == 'yours' -%}
+    {{- (_words.alreadyAssignedToYou.one if assignError.count == 1 else _words.alreadyAssignedToYou.many) | fill(_gaps) -}}
+  {%- elif assignError.problem == 'decided' -%}{{ _words.decided | fill(_gaps) }}
+  {%- elif assignError.problem == 'not-found' -%}{{ _words.notFound | fill(_gaps) }}
   {%- endif -%}
 {%- endmacro %}

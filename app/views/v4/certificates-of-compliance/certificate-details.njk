@@ -64,7 +64,7 @@
       {{ govukErrorSummary({
         titleText: commonWords.errorSummaryTitle,
         errorList: [
-          { text: _activityWords.note.error, href: "#comment-text" }
+          { text: _activityWords.note.tooLong if commentError == "tooLong" else _activityWords.note.error, href: "#comment-text" }
         ]
       }) }}
     {% endif %}

@@ -1,0 +1,19 @@
+{% extends "layouts/" + version + ".njk" %}
+
+{# A case that does not exist and another nation's case look the same, so the
+   page reveals nothing about the case (brief 2026-11-26-case-management-model.md,
+   D3, S18, S20). Words: not-found.content.md. #}
+{% set words = pageContent("v4/not-found") %}
+
+{% block pageTitle %}
+  {{ words.heading }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+      <p class="govuk-body">{{ words.body }}</p>
+    </div>
+  </div>
+{% endblock %}

@@ -22,4 +22,8 @@ alreadyAssignedToYou:
   one: "This {noun} is already assigned to you{suffix}"
   many: "These {noun}s are already assigned to you"
 mustUnassign: "You must unassign a {noun} before you can assign it to yourself"
+# A ticked case that could not be taken, beside the cases that were (case
+# management model, R06)
+decided: "[Placeholder text]"
+notFound: "[Placeholder text]"
 ---
