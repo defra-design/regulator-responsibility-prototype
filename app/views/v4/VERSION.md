@@ -178,7 +178,9 @@ On certificates and registration, search and the details page then name who
 holds it (user, 11 Dec 2026; replaces the 9 Dec 2026 decision that a decided
 case shows no Assigned to row). An accepted certificate's details page has
 Assign to me and Unassign, as a pending one does, so it can be found by search
-and taken to cancel (user, 14 Dec 2026). Packaging data's details page does not: an
+and taken to cancel (user, 14 Dec 2026). So does a granted original
+registration while it can be cancelled (no open re-submission); other decided
+registrations do not. Packaging data's details page does not: an
 accepted submission cannot be cancelled (user, 11 Dec 2026). A basic user's Completed holds only what
 they decided. Every tab has a Submission status column. A queried
 registration is still work, held by whoever queried it. Registration's

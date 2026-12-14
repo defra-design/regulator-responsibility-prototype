@@ -138,8 +138,9 @@ async function sharedEverywhere () {
   const before = text((await go('GET', regPage)).html)
   await go('POST', '/v4/registration/assign-to-me', { 'selected-orgs': granted, tab: 'completed' })
   const after = text((await go('GET', regPage)).html)
-  expect('v4: a granted registration shows Assigned to only while someone holds it',
-    !/Assigned to/.test(before) && /Assigned to Rachel Adams/.test(after))
+  // It can still be cancelled, so it offers Assign to me, as a pending one does (user, 14 Dec 2026).
+  expect('v4: a granted registration offers Assign to me, then names who holds it',
+    /Assigned to Unassigned Assign to me/.test(before) && /Assigned to Rachel Adams/.test(after))
 
   // Auto-accept: a cancel shows in main.
   const certs = require('../app/lib/data/current-shape').certificates.certificates

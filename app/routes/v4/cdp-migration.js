@@ -2512,7 +2512,8 @@ function registerCdpMigrationRoutes (router) {
     var match = findRegistrationByRef(req.query.ref, req.query.size)
     if (!match || !inRegulatorPool(match.record.orgId)) return null
     var ref = match.record.refNumber
-    return { id: ref, row: withStatusOverrides([match.record], req)[0], back: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, ref) }
+    // A granted original can still be cancelled, so it can be taken (user, 14 Dec 2026).
+    return { id: ref, row: withStatusOverrides([match.record], req)[0], takeable: cancellable(req, match), back: REG_DETAILS_BASE + '/registration-details' + regCaseQuery(req, ref) }
   }, REG_LIST_URL)
 
   router.get(BASE + '/registration/registration-details', function (req, res) {
@@ -2534,16 +2535,19 @@ function registerCdpMigrationRoutes (router) {
 
     var allocation = regAllocation.detailLocals(req, ref)
     var isOpen = decidable(req, match)
+    // A granted original that can be cancelled works as an open case here.
+    var takeable = isOpen || cancellable(req, match)
 
     res.render(VIEW + '/registration/registration-details', {
       submission: submission,
       allocation: allocation,
-      // The Assigned to row: admin user, own nation, open case. Once decided,
-      // only while someone holds it (to cancel it, say), and with no link:
-      // Unassign is on the list (user, 11 Dec 2026).
-      showAssignedTo: allocationLayer.isAdmin(req) && (isOpen || !!allocation.allocatedToName) && inRegulatorPool(submission.orgId),
-      assignToMeUrl: REG_DETAILS_BASE + '/assign-case-to-me' + regCaseQuery(req, ref),
-      unassignUrl: isOpen ? REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref) : null,
+      // The Assigned to row: admin user, own nation, open case or a granted
+      // original that can be cancelled, with Assign to me and Unassign, as
+      // certificates (user, 14 Dec 2026). Any other decided case: only while
+      // someone holds it, and with no link: Unassign is on the list.
+      showAssignedTo: allocationLayer.isAdmin(req) && (takeable || !!allocation.allocatedToName) && inRegulatorPool(submission.orgId),
+      assignToMeUrl: takeable ? REG_DETAILS_BASE + '/assign-case-to-me' + regCaseQuery(req, ref) : null,
+      unassignUrl: takeable ? REG_DETAILS_BASE + '/unassign-case' + regCaseQuery(req, ref) : null,
       detailsBase: REG_DETAILS_BASE,
       listUrl: regListUrlFor(req, submission, match.typeLabel),
       decidable: isOpen,

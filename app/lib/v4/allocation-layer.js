@@ -1087,14 +1087,15 @@ function createAllocation (config) {
   // as CSoC's (brief 2026-12-09-assign-to-me-on-details-pages). Links, so a
   // GET: fine in a prototype. find(req) gives { id, row, back } for the case
   // in the query, or null when there is none or it is another nation's. Only
-  // the admin user, only an open case; a stale or refused click changes
+  // the admin user, only an open case or one find marks takeable (a decided
+  // case that can still be cancelled); a stale or refused click changes
   // nothing and shows no banner.
   function registerDetailRoutes (router, base, find, notFoundUrl) {
     function route (path, change, key) {
       router.get(base + path, function (req, res) {
         var c = find(req)
         if (!c) return res.redirect(notFoundUrl)
-        if (isAdmin(req) && isActive(c.row) && change(req, c.id)) req.session.data[key] = String(c.id)
+        if (isAdmin(req) && (isActive(c.row) || c.takeable) && change(req, c.id)) req.session.data[key] = String(c.id)
         res.redirect(c.back)
       })
     }
