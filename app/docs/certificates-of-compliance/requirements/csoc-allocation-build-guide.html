@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0c">
 
-  <title>CSoC allocation: build guide</title>
-  <meta name="description" content="The first release of allocation on the CSoC list: what changes from production, what each part must do, and the scenarios to cover.">
+  <title>CSoC allocation, Iteration 2: build guide</title>
+  <meta name="description" content="CSoC Iteration 2: assign to self on the CSoC list and certificate page. What changes from production, what each part must do, and the scenarios to cover.">
   <meta name="artifact-type" content="guide">
-  <meta name="artifact-date" content="2026-11-02">
+  <meta name="artifact-date" content="2026-12-14">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -58,6 +58,7 @@
 
     <a href="/docs" class="govuk-back-link">&larr; All notes</a>
 
+
     <main class="govuk-main-wrapper" id="main-content">
       <div class="govuk-grid-row">
 
@@ -68,8 +69,8 @@
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
               <li class="moj-side-navigation__item"><a href="#tabs">Split the list by who holds the work</a></li>
               <li class="moj-side-navigation__item"><a href="#columns">Show core case information only</a></li>
-              <li class="moj-side-navigation__item"><a href="#assign">Assign submissions from the list</a></li>
-              <li class="moj-side-navigation__item"><a href="#basic">Show basic users their own work</a></li>
+              <li class="moj-side-navigation__item"><a href="#assign">Let users assign submissions to themselves</a></li>
+              <li class="moj-side-navigation__item"><a href="#details">Show who holds a certificate on its page</a></li>
               <li class="moj-side-navigation__item"><a href="#code">Code</a></li>
               <li class="moj-side-navigation__item"><a href="#try-it">Try it in the prototype</a></li>
             </ol>
@@ -79,28 +80,30 @@
         <div class="govuk-grid-column-three-quarters">
 
           <span class="govuk-caption-l">CSoC</span>
-          <h1 class="govuk-heading-xl">CSoC allocation: build guide</h1>
+          <h1 class="govuk-heading-xl">CSoC allocation, Iteration 2: build guide</h1>
 
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
-            <p class="govuk-body">Four changes for the first release of allocation, for direct producers and compliance schemes. The admin user shares out work. A basic user works what they are given.</p>
-            <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-8">
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split the list by who holds the work</strong></a><br>The admin user's tabs become Unassigned, Assigned to me, Assigned to team and Completed.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The admin user's list and search stop showing Recycling obligations and Percentage met, and show Submission status and Assigned to.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Assign submissions from the list</strong></a><br>The admin user ticks rows and shares them between people in two steps.</li>
-              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#basic"><strong>Show basic users their own work</strong></a><br>A basic user sees only what is assigned to them, and what they decided.</li>
+            <p class="govuk-body">Four changes to the CSoC list and the certificate page, for direct producers and compliance schemes. Every regulator user has the same rights. They work only on their own nation's cases.</p>
+            <ol class="govuk-list govuk-list--number govuk-!-margin-bottom-4">
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#tabs"><strong>Split the list by who holds the work</strong></a><br>The tabs become Unassigned, Assigned to me, Assigned to others and Completed.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#columns"><strong>Show core case information only</strong></a><br>The list and search show who holds each case, not the obligation figures.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#assign"><strong>Let users assign submissions to themselves</strong></a><br>A user ticks rows and takes them, or gives them back.</li>
+              <li class="govuk-!-margin-bottom-4"><a class="govuk-link" href="#details"><strong>Show who holds a certificate on its page</strong></a><br>Only the person who holds a certificate can accept or cancel it.</li>
             </ol>
+            <p class="govuk-body govuk-!-margin-bottom-8">Assigning to someone else, bulk assign and the admin user and basic user roles are for a later release.</p>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-table__caption--m">Changes required</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Existing</th><th scope="col" class="govuk-table__header">Proposed</th></tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs: Pending, Accepted, Not submitted</td><td class="govuk-table__cell">Admin user: Unassigned, Assigned to me, Assigned to team, Completed. Basic user: To action, Completed</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Every row shows Recycling obligations and Percentage met, or Regulation 43 for schemes</td><td class="govuk-table__cell">The admin user sees Organisation name, Organisation ID, Date submitted, Submission status and Assigned to</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">No way to share out work</td><td class="govuk-table__cell">Select rows, select Assign, set how many each person gets, check and confirm</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A "Download list (CSV)" link in each tab</td><td class="govuk-table__cell">Removed. The "Download report (Excel)" button above the tabs is the only download</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Everyone sees every submission</td><td class="govuk-table__cell">A basic user sees their own work only</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Tabs: Pending, Accepted, Not submitted</td><td class="govuk-table__cell">Tabs: Unassigned, Assigned to me, Assigned to others, Completed</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Every row shows Recycling obligations and Percentage met, or Regulation 43 for schemes</td><td class="govuk-table__cell">Every row shows Organisation name, Organisation ID, Date submitted and Submission status. Assigned to others adds Assigned to. Completed adds Actioned by</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search results show the obligation figures</td><td class="govuk-table__cell">Search results show Submission status, Date submitted, Assigned to and Actioned by</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">No way to take work</td><td class="govuk-table__cell">Tick rows and select "Assign to me". Select "Unassign" to give them back</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The certificate page does not say who holds it</td><td class="govuk-table__cell">An "Assigned to" row, with "Assign to me" or "Unassign"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Anyone can accept or cancel</td><td class="govuk-table__cell">Only the person who holds the certificate can accept or cancel it</td></tr>
               </tbody>
             </table>
           </section>
@@ -110,7 +113,7 @@
           <section id="tabs">
             <h2 class="govuk-heading-l">1. Split the list by who holds the work</h2>
             <table class="govuk-table compare">
-              <caption class="govuk-table__caption govuk-visually-hidden">List page: before and after</caption>
+              <caption class="govuk-table__caption govuk-visually-hidden">List page</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                   <th scope="col" class="govuk-table__header">Existing</th>
@@ -120,11 +123,11 @@
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/live-list.png" alt="Production list with three tabs, Pending, Accepted and Not submitted, and a Download list (CSV) link in the Pending tab">
+                <img src="/public/images/docs/v4-csoc-allocation-build/live-list.png" alt="Production list with three tabs, Pending, Accepted and Not submitted, and Recycling obligations and Percentage met columns">
                 <figcaption>Tabs by submission status.</figcaption>
               </figure></td>
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-unassigned.png" alt="Prototype admin list with four tabs, Unassigned, Assigned to me, Assigned to team and Completed. The Unassigned tab is open with Assign and Assign to me buttons and a checkbox on each row">
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-unassigned.png" alt="Iteration 2 list with four tabs, Unassigned, Assigned to me, Assigned to others and Completed. Unassigned is open, with an Assign to me button and a checkbox on each row">
                 <figcaption>Tabs by who holds the work, Unassigned open.</figcaption>
               </figure></td>
                 </tr>
@@ -132,20 +135,16 @@
             </table>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Show four tabs to the admin user, each with its count: <strong>Unassigned</strong>, <strong>Assigned to team</strong>, <strong>Assigned to me</strong> and <strong>Completed</strong>.</li>
+              <li>Show four tabs, each with its count: <strong>Unassigned</strong>, <strong>Assigned to me</strong>, <strong>Assigned to others</strong> and <strong>Completed</strong>.</li>
+              <li>Show the same tabs for direct producers and compliance schemes.</li>
               <li>Open on Unassigned.</li>
-              <li>After Assign to me or Unassign, keep the admin user on the same tab.</li>
-              <li>Move the row to Assigned to me or to Unassigned.</li>
               <li>Show only pending submissions on the first three tabs.</li>
-              <li>Show accepted and cancelled submissions on Completed, with an Accepted or Cancelled tag and who decided each one.</li>
-              <li>Do not show Not submitted as a tab.</li>
-              <li>After a cancellation, show the new submission on Unassigned when it arrives. It is a new certificate, not a re-submission.</li>
-              <li>Unassigned: offer Assign and Assign to me.</li>
-              <li>Assigned to team and Assigned to me: offer Unassign.</li>
-              <li>Completed: offer no buttons or checkboxes.</li>
-              <li>Unassign returns rows to Unassigned without asking for a reason.</li>
-              <li>Log each unassign on case activity.</li>
-              <li>Select all selects every row on the tab, on every page.</li>
+              <li>Open the work tabs oldest first, and Completed newest first.</li>
+              <li>Show accepted and cancelled submissions on Completed, with an Accepted or Cancelled tag.</li>
+              <li>Show an accepted certificate that is later cancelled as one Cancelled row.</li>
+              <li>Do not show a Not submitted tab or a Cancelled tab.</li>
+              <li>Show an empty tab's text with no table and no buttons.</li>
+              <li>Keep the "Download report (Excel)" button above the tabs.</li>
             </ul>
             <h3 class="govuk-heading-m">Scenarios</h3>
             <table class="govuk-table">
@@ -154,33 +153,31 @@
                 <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What it shows</th></tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A submission arrives</td><td class="govuk-table__cell">On Unassigned, with no Assigned to column</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user assigns it to a basic user</td><td class="govuk-table__cell">Moves to Assigned to team, with their name</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user presses Assign to me</td><td class="govuk-table__cell">Moves to Assigned to me. Banner: "1 submission assigned to you"</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user unassigns a row already assigned</td><td class="govuk-table__cell">Back on Unassigned. Banner: "1 submission unassigned"</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Someone accepts or cancels it</td><td class="govuk-table__cell">Moves to Completed, tagged Accepted or Cancelled, with their name</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A producer's certificate is cancelled</td><td class="govuk-table__cell">Cancelled row on Completed. Nothing on the other tabs until the new certificate arrives</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Button pressed with nothing ticked</td><td class="govuk-table__cell">Error summary and inline error: "Select a submission to assign to a basic user", "Select a submission to unassign" or "Select a submission to assign to you"</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A tab is empty</td><td class="govuk-table__cell">Its empty text, for example "You have no submissions assigned to you."</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A submission arrives</td><td class="govuk-table__cell">On Unassigned</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A user assigns it to themselves</td><td class="govuk-table__cell">Moves to their Assigned to me, and to Assigned to others for everyone else</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The holder accepts or cancels it</td><td class="govuk-table__cell">Moves to Completed, tagged Accepted or Cancelled, with their name in Actioned by</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">An accepted certificate is cancelled</td><td class="govuk-table__cell">One Cancelled row on Completed</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The producer then submits again, and that is accepted</td><td class="govuk-table__cell">Two rows on Completed: the old submission, Cancelled, and the new one, Accepted</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A tab is empty</td><td class="govuk-table__cell">Its empty text: "No unassigned submissions.", "You have no submissions assigned to you.", "No submissions assigned to the team." or "No completed submissions."</td></tr>
               </tbody>
             </table>
             <table class="govuk-table compare">
-              <caption class="govuk-table__caption govuk-visually-hidden">Assigned to team and Completed tabs</caption>
+              <caption class="govuk-table__caption govuk-visually-hidden">Assigned to others and Completed tabs</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Assigned to team</th>
+                  <th scope="col" class="govuk-table__header">Assigned to others</th>
                   <th scope="col" class="govuk-table__header">Completed</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-team.png" alt="Assigned to team tab with a single Unassign button and the basic user named in Assigned to">
-                <figcaption>Assigned to team: Unassign only.</figcaption>
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-others.png" alt="Assigned to others tab with an Unassign button and the holder's name in the Assigned to column">
+                <figcaption>Assigned to others: Unassign, and who holds each one.</figcaption>
               </figure></td>
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-completed.png" alt="Completed tab with Accepted and Cancelled tags and the name of whoever decided each row, with no checkboxes or buttons">
-                <figcaption>Completed: read-only, with who decided each one.</figcaption>
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-completed.png" alt="Completed tab for compliance schemes with an Assign to me button. A Cancelled row has no checkbox. Accepted rows have one. Actioned by names who decided each row">
+                <figcaption>Completed: Assign to me on Accepted rows only.</figcaption>
               </figure></td>
                 </tr>
               </tbody>
@@ -192,68 +189,71 @@
           <section id="columns">
             <h2 class="govuk-heading-l">2. Show core case information only</h2>
             <figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-search.png" alt="Admin search results with Organisation name, Organisation ID, Submission status, Date submitted and Assigned to columns, and no action column">
-                <figcaption>Admin search: core columns and Assigned to, no actions.</figcaption>
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-search.png" alt="Search results for Veolia with Organisation name, Organisation ID, Submission status, Date submitted, Assigned to and Actioned by columns, and no checkboxes or buttons">
+                <figcaption>Search: who holds the case and who decided it, no actions.</figcaption>
               </figure>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>On the admin user's tabs, show Organisation name, Organisation ID, Date submitted, Submission status and Assigned to. On Unassigned and Assigned to me, leave out the Assigned to column.</li>
-              <li>Leave out Recycling obligations, Percentage met and Regulation 43. They stay on the submission page.</li>
-              <li>They are for reviewing a submission, not allocating it, and the APIs cannot supply them yet.</li>
-              <li>Give the admin user's search results the same information, plus Assigned to, with no assign or unassign actions.</li>
-              <li>Label the status column "Submission status" on the list and in search.</li>
-              <li>For a certificate not yet submitted, show "No data" in Date submitted.</li>
-              <li>On Completed, show who decided each one in Assigned to.</li>
+              <li>On every tab, show Organisation name, Organisation ID, Date submitted and Submission status.</li>
+              <li>On Assigned to others, add Assigned to: the name of the person who holds it.</li>
+              <li>On Completed, add Actioned by: the name of the person who accepted or cancelled it.</li>
+              <li>Leave out Recycling obligations, Percentage met and Regulation 43. They stay on the certificate page.</li>
+              <li>Show search results above the tabs, with Organisation name, Organisation ID, Submission status, Date submitted, Assigned to and Actioned by.</li>
+              <li>Show "Not applicable" in a column that does not apply, for example Assigned to on an accepted certificate.</li>
+              <li>Give search results no checkboxes and no buttons.</li>
+              <li>Find only the user's own nation's cases.</li>
             </ul>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Search scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What it shows</th></tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">One match</td><td class="govuk-table__cell">"1 result for "Veolia"." and a "Clear search" link</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">No match</td><td class="govuk-table__cell">"0 results for "zzzzqq"." and "Check the spelling, or search for part of the organisation name or ID."</td></tr>
+              </tbody>
+            </table>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="assign">
-            <h2 class="govuk-heading-l">3. Assign submissions from the list</h2>
+            <h2 class="govuk-heading-l">3. Let users assign submissions to themselves</h2>
             <table class="govuk-table compare">
-              <caption class="govuk-table__caption govuk-visually-hidden">Bulk assign: set the numbers, then review</caption>
+              <caption class="govuk-table__caption govuk-visually-hidden">Error and success messages</caption>
               <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Step 1</th>
-                  <th scope="col" class="govuk-table__header">Step 2</th>
+                  <th scope="col" class="govuk-table__header">Nothing ticked</th>
+                  <th scope="col" class="govuk-table__header">After Assign to me</th>
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-bulk-1.png" alt="Assign pending submissions page: 0 of 3 left to assign, a row per team member with their workload and a To assign box, and a Continue button">
-                <figcaption>Step 1: how many each person gets.</figcaption>
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-error.png" alt="Unassigned tab with the inline error Select a submission to assign above the Assign to me button">
+                <figcaption>Inline error. The error summary says the same.</figcaption>
               </figure></td>
                   <td class="govuk-table__cell"><figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-bulk-2.png" alt="Review what you are assigning page: James Cooper 2, Priya Patel 1, each with a Change link, and a Confirm button">
-                <figcaption>Step 2: check, then confirm.</figcaption>
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-banner.png" alt="Success banner reading 1 submission assigned to you">
+                <figcaption>Success banner, on the same tab.</figcaption>
               </figure></td>
                 </tr>
               </tbody>
             </table>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Select rows on Unassigned and select <strong>Assign</strong> to open bulk assign with those rows, and only those rows.</li>
-              <li>List every basic user in the regulator's own nation, then the admin user marked "(you)", each with their current workload.</li>
-              <li>Count down "left to assign" as numbers are typed.</li>
-              <li>Show an error if a count is not a whole number of 0 or more.</li>
-              <li>Show an error if every count is 0.</li>
-              <li>Show an error if the counts add up to more than the rows selected.</li>
-              <li>Show the split for review, with a Change link back to the numbers, kept as entered.</li>
-              <li>On Confirm, assign the rows.</li>
-              <li>Record each assignment in the case activity.</li>
-              <li>After Confirm, show Assigned to team with the banner "N submissions assigned".</li>
-              <li>If all rows went to the admin user, show Assigned to me instead.</li>
-              <li>If a row was assigned to someone else after the numbers were set, show a warning on the review.</li>
-              <li>Assign the rest.</li>
-              <li>If the admin user does not confirm, clear the selected rows and numbers.</li>
-              <li>If Assign is selected with a row already assigned, show: "This submission is already assigned."</li>
+              <li>Unassigned: a checkbox on each row, "Select all", and "Assign to me" as the main (green) button.</li>
+              <li>Assigned to me and Assigned to others: a checkbox on each row and "Unassign".</li>
+              <li>Completed: "Assign to me", with a checkbox on Accepted rows only. A user takes an accepted certificate so they can cancel it. The row stays on Completed.</li>
+              <li>Give Cancelled rows no checkbox.</li>
+              <li>Let any user unassign a case someone else holds. Ask for no reason and no confirmation.</li>
+              <li>After an action, stay on the same tab and producer type, and show a success banner.</li>
+              <li>Take the free rows when some ticked rows cannot be taken, and say why for the rest.</li>
+              <li>Read each button out in full to screen readers, for example "Assign to me selected unassigned submissions".</li>
+              <li>Keep a record of each assign and unassign. Iteration 2 does not show it.</li>
+              <li>Do not offer assigning to someone else, bulk assign or a workload panel.</li>
             </ul>
-            <figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-banner.png" alt="Admin list after Confirm with a success banner reading 3 submissions assigned and the Assigned to team tab open">
-                <figcaption>After Confirm: banner, and the tab the rows went to.</figcaption>
-              </figure>
             <h3 class="govuk-heading-m">Scenarios</h3>
             <table class="govuk-table">
               <caption class="govuk-table__caption govuk-visually-hidden">Assign scenarios</caption>
@@ -261,443 +261,420 @@
                 <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What it shows</th></tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Counts add up to the selection</td><td class="govuk-table__cell">Review, then Confirm assigns them all</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Counts add up to more than were selected</td><td class="govuk-table__cell">"You can only assign 3 submissions total"</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Every count is 0</td><td class="govuk-table__cell">"Assign at least one submission to a basic user"</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A count is not a whole number</td><td class="govuk-table__cell">"Enter a whole number of 0 or more for [name]", with the numbers kept</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A selected row was taken meanwhile</td><td class="govuk-table__cell">Warning on review: "1 submission has been assigned to someone else since you set the numbers, so 2 will be assigned."</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Everything went to the admin user</td><td class="govuk-table__cell">Lands on Assigned to me</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The admin user goes back to the list and starts again</td><td class="govuk-table__cell">Bulk assign opens with only the new rows and every count at 0</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">A ticked row no longer exists</td><td class="govuk-table__cell">It is left out. If none are left: "Select a submission to assign to a basic user"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me with rows ticked</td><td class="govuk-table__cell">"1 submission assigned to you" or "2 submissions assigned to you"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unassign with rows ticked</td><td class="govuk-table__cell">"1 submission unassigned" or "2 submissions unassigned"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me with nothing ticked</td><td class="govuk-table__cell">Error summary and inline error: "Select a submission to assign"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unassign with nothing ticked</td><td class="govuk-table__cell">Error summary and inline error: "Select a submission to unassign"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Someone else took a ticked row first</td><td class="govuk-table__cell">"This submission is already assigned." or "These submissions are already assigned"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A ticked row is already the user's</td><td class="govuk-table__cell">"This submission is already assigned to you."</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Someone else unassigned a ticked row first</td><td class="govuk-table__cell">"This submission is already unassigned"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Some ticked rows are free, some taken</td><td class="govuk-table__cell">The free rows are taken. The success banner and the error show together, for example "1 submission assigned to you" and "This submission is already assigned."</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A ticked Completed row was cancelled meanwhile</td><td class="govuk-table__cell">Not taken. Error: "[Placeholder text]"</td></tr>
               </tbody>
             </table>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
-          <section id="basic">
-            <h2 class="govuk-heading-l">4. Show basic users their own work</h2>
-            <figure class="shot">
-                <img src="/public/images/docs/v4-csoc-allocation-build/proto-basic.png" alt="Basic user list with a Download report (Excel) button, To action and Completed tabs, and Recycling obligations, Percentage met, Date submitted and Submission status columns">
-                <figcaption>Basic user: To action open, obligation columns kept.</figcaption>
-              </figure>
+          <section id="details">
+            <h2 class="govuk-heading-l">4. Show who holds a certificate on its page</h2>
+            <table class="govuk-table compare">
+              <caption class="govuk-table__caption govuk-visually-hidden">Certificate page</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Existing</th>
+                  <th scope="col" class="govuk-table__header">Proposed</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot">
+                <img src="/public/images/docs/v4-csoc-allocation-build/live-details.png" alt="Production certificate page with Recycling obligations, Submission status and Submitted on, and no Assigned to row">
+                <figcaption>No one is named as holding it.</figcaption>
+              </figure></td>
+                  <td class="govuk-table__cell"><figure class="shot">
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-details.png" alt="Iteration 2 certificate page with an Assigned to row naming Rachel Adams and an Unassign link">
+                <figcaption>Assigned to row, under Submitted on.</figcaption>
+              </figure></td>
+                </tr>
+              </tbody>
+            </table>
             <h3 class="govuk-heading-m">What it needs to do</h3>
             <ul class="govuk-list govuk-list--bullet">
-              <li>Show two tabs: <strong>To action</strong> (oldest first) and <strong>Completed</strong> (newest first).</li>
-              <li>Fill Completed from who decided, not from who it is assigned to.</li>
-              <li>Keep the figures the production list shows: Recycling obligations and Percentage met for direct producers, Regulation 43 for schemes.</li>
-              <li>Show no checkboxes, no allocation buttons and no unassigned work.</li>
-              <li>Limit search to their own work, including what they decided.</li>
-              <li>Show the same columns in search as on their list.</li>
-              <li>Show the Download report (Excel) button above the tabs.</li>
-              <li>A basic user can still open and decide any case they reach by its web address. Each decision is recorded with the name of the person who made it.</li>
+              <li>Add an "Assigned to" row under "Submitted on", with the holder's name, or "Unassigned".</li>
+              <li>Unassigned: an "Assign to me" link. Assigned to anyone: an "Unassign" link.</li>
+              <li>After either, stay on the page with a banner: "Submission assigned to you" or "Submission unassigned".</li>
+              <li>Show "Accept certificate" and "Cancel certificate" only to the person who holds it. For schemes, "Accept statement" and "Cancel statement".</li>
+              <li>Show an accepted certificate's holder "Cancel certificate" only.</li>
+              <li>Show everyone else an inset message instead of the buttons.</li>
+              <li>Check the holder again at every step of accept and cancel. If the case is no longer theirs, save nothing and show an error.</li>
+              <li>Keep the Current year section as it is.</li>
+              <li>Leave out Previous years and the case activity. They are not in Iteration 2.</li>
+              <li>The back link returns to the tab the user came from.</li>
+              <li>Accept, cancel and the cancelled certificate page stay as they are.</li>
             </ul>
+            <table class="govuk-table compare">
+              <caption class="govuk-table__caption govuk-visually-hidden">Actions for the holder and for everyone else</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Held by the user</th>
+                  <th scope="col" class="govuk-table__header">Held by someone else, or no one</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell"><figure class="shot">
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-details-actions.png" alt="Current year section, then Accept certificate and Cancel certificate buttons">
+                <figcaption>Accept and Cancel.</figcaption>
+              </figure></td>
+                  <td class="govuk-table__cell"><figure class="shot">
+                <img src="/public/images/docs/v4-csoc-allocation-build/it2-details-other.png" alt="Current year section, then an inset reading [Placeholder text] and no buttons">
+                <figcaption>An inset, no buttons. Its wording is still a placeholder.</figcaption>
+              </figure></td>
+                </tr>
+              </tbody>
+            </table>
+            <h3 class="govuk-heading-m">Scenarios</h3>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Certificate page scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">What it shows</th></tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unassigned</td><td class="govuk-table__cell">"Unassigned", an "Assign to me" link, and the inset "[Placeholder text]"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Held by the user, pending</td><td class="govuk-table__cell">Their name, "Unassign", "Accept certificate" and "Cancel certificate"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Held by the user, accepted</td><td class="govuk-table__cell">Their name, "Unassign" and "Cancel certificate"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Held by someone else</td><td class="govuk-table__cell">Their name, "Unassign", and the inset "[Placeholder text]"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Someone else takes it while the holder is accepting</td><td class="govuk-table__cell">Back on the certificate page. Error summary: "[Placeholder text]". Nothing saved</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Cancelled</td><td class="govuk-table__cell">The cancelled certificate page, with Cancelled by, Cancelled date and Reason for cancellation</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Another nation's case, or a case that does not exist</td><td class="govuk-table__cell">Not found page. Its wording is still "[Heading]" and "[Body]"</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">A user with no nation</td><td class="govuk-table__cell">No access page, on the list and every case. Its wording is still "[Heading]" and "[Body]"</td></tr>
+              </tbody>
+            </table>
           </section>
 
           <hr class="govuk-section-break govuk-section-break--xl">
 
           <section id="code">
             <h2 class="govuk-heading-l">Code</h2>
-            <p class="govuk-body">Code for the waste-packaging-regulators-fe repository, at commit <code>c387b78</code>, from the prototype on 2 November 2026. The copy is the prototype's, word for word.</p>
+            <p class="govuk-body">Code for the waste-packaging-regulators-fe repository, at commit <code>7618fed</code>, from the prototype on 14 December 2026. The copy is the prototype's, word for word.</p>
+
             <h3 class="govuk-heading-m">1. Split the list by who holds the work</h3>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/list/index.njk</code> (changed)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{# Admin user: the tabs follow who holds the work. Replaces Pending,
-   Accepted and Not submitted. Not submitted has no tab: nothing has arrived
-   to allocate. #}
-{% for tab in tabs %}
-  &lt;li class=&quot;govuk-tabs__list-item{% if activeTab == tab.id %} govuk-tabs__list-item--selected{% endif %}&quot;&gt;
-    &lt;a class=&quot;govuk-tabs__tab&quot; href=&quot;{{ localeUrl(&#x27;?type=&#x27; ~ organisationType ~ &#x27;&amp;tab=&#x27; ~ tab.id ~ &#x27;&amp;clearSort=true&#x27;) }}&quot; {% if activeTab == tab.id %} aria-current=&quot;page&quot; {% endif %}&gt;
-      {{ i18n.t(&#x27;allocationTabs.&#x27; ~ tab.key, { count: tab.count }) }}
-    &lt;/a&gt;
-  &lt;/li&gt;
-{% endfor %}
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 
-{# Above the tab panel include #}
-{% set tabCount = tabs | selectattr(&#x27;id&#x27;, &#x27;equalto&#x27;, activeTab) | first %}
-{% set tabSummaryText = i18n.t(&#x27;allocationTabSummary.&#x27; ~ tabCount.key, { count: tabCount.count }) %}</code></pre></div>
+{# Above the caption: the banner after Assign to me or Unassign #}
+{% if successBanner %}
+  {{ govukNotificationBanner({ type: "success", text: successBanner.text }) }}
+{% endif %}
+
+{# Replaces the Pending, Accepted and Not submitted tabs #}
+{{ wrcTabsList({
+  items: [
+    { text: tabLabels.unassigned, href: localeUrl('?type=' ~ organisationType ~ '&amp;tab=unassigned&amp;clearSort=true'), current: activeTab == 'unassigned' },
+    { text: tabLabels.mine,       href: localeUrl('?type=' ~ organisationType ~ '&amp;tab=mine&amp;clearSort=true'),       current: activeTab == 'mine' },
+    { text: tabLabels.team,       href: localeUrl('?type=' ~ organisationType ~ '&amp;tab=team&amp;clearSort=true'),       current: activeTab == 'team' },
+    { text: tabLabels.completed,  href: localeUrl('?type=' ~ organisationType ~ '&amp;tab=completed&amp;clearSort=true'),  current: activeTab == 'completed' }
+  ]
+}) }}
+{% set tabCount = tabCounts[activeTab] %}
+{% set tabSummaryText = i18n.t('tabSummary.' ~ activeTab, { count: tabCount }) %}
+{% set tabCaption = i18n.t('tabCaption.' ~ activeTab) %}
+{% set emptyTabMessage = i18n.t('emptyTab.' ~ activeTab) %}
+{% include "certificatesOfCompliance/partials/tab-panel.njk" %}</code></pre></div>
             </details>
-            <details class="govuk-details">
-              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/tab-panel.njk</code> (changed)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{% from &quot;govuk/components/button/macro.njk&quot; import govukButton %}
-{% from &quot;csrf-field/macro.njk&quot; import appCsrfField %}
 
-{# Wrap the table in the assign form. Which buttons a tab offers:
-     unassigned   Assign, Assign to me
-     team         Unassign
-     mine         Unassign
-     completed    none, and no checkbox column #}
-&lt;form method=&quot;post&quot; action=&quot;{{ localeUrl(routePrefix ~ &#x27;/assign&#x27;) }}&quot; novalidate&gt;
-  {{ appCsrfField(CSRFToken) }}
-  &lt;input type=&quot;hidden&quot; name=&quot;type&quot; value=&quot;{{ organisationType }}&quot;&gt;
-  &lt;input type=&quot;hidden&quot; name=&quot;tab&quot; value=&quot;{{ activeTab }}&quot;&gt;
-
-  {% if errors.selection %}
-    &lt;div class=&quot;govuk-form-group govuk-form-group--error&quot;&gt;
-      &lt;p class=&quot;govuk-error-message&quot; id=&quot;{{ activeTab }}-selection-error&quot;&gt;
-        &lt;span class=&quot;govuk-visually-hidden&quot;&gt;{{ t(locale, &#x27;common.errorPrefix&#x27;) }}&lt;/span&gt; {{ errors.selection.text }}
-      &lt;/p&gt;
-  {% endif %}
-
-  {% if items.length and activeTab != &#x27;completed&#x27; %}
-    &lt;div class=&quot;govuk-button-group govuk-!-margin-bottom-4&quot;&gt;
-      {% if activeTab == &#x27;unassigned&#x27; %}
-        {{ govukButton({
-          html: i18n.t(&#x27;allocationButtons.assign&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ i18n.t(&#x27;allocationButtons.object.unassigned&#x27;) ~ &#x27;&lt;/span&gt;&#x27;,
-          name: &quot;action&quot;, value: &quot;assign&quot;, preventDoubleClick: true
-        }) }}
-        {{ govukButton({
-          html: i18n.t(&#x27;allocationButtons.assign&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ i18n.t(&#x27;allocationButtons.object.unassigned&#x27;) ~ &#x27;&lt;/span&gt; &#x27; ~ i18n.t(&#x27;allocationButtons.toMe&#x27;),
-          name: &quot;action&quot;, value: &quot;assign-to-me&quot;, classes: &quot;govuk-button--secondary&quot;, preventDoubleClick: true
-        }) }}
-      {% else %}
-        {{ govukButton({
-          html: i18n.t(&#x27;allocationButtons.unassign&#x27;) ~ &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt; &#x27; ~ i18n.t(&#x27;allocationButtons.object.&#x27; ~ activeTab) ~ &#x27;&lt;/span&gt;&#x27;,
-          name: &quot;action&quot;, value: &quot;unassign&quot;, classes: &quot;govuk-button--secondary&quot;, preventDoubleClick: true
-        }) }}
-      {% endif %}
-    &lt;/div&gt;
-  {% endif %}
-
-  {# The table: in the header row, before Organisation name, when the tab is
-     not Completed. Select all selects every row on the tab, on every page. #}
-  {% if activeTab != &#x27;completed&#x27; %}
-    &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;
-      &lt;div class=&quot;govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox&quot;&gt;
-        &lt;input type=&quot;checkbox&quot; class=&quot;govuk-checkboxes__input&quot; id=&quot;select-all-{{ activeTab }}&quot;{% if errors.selection %} aria-describedby=&quot;{{ activeTab }}-selection-error&quot;{% endif %}&gt;
-        &lt;label class=&quot;govuk-label govuk-checkboxes__label&quot; for=&quot;select-all-{{ activeTab }}&quot;&gt;
-          &lt;span class=&quot;govuk-visually-hidden&quot;&gt;{{ i18n.t(&#x27;allocationButtons.selectAll&#x27;) }}&lt;/span&gt;
-        &lt;/label&gt;
-      &lt;/div&gt;
-    &lt;/th&gt;
-  {% endif %}
-
-  {# Columns after Organisation ID, replacing Recycling obligations and
-     Percentage met (Regulation 43 for schemes) #}
-  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;DateSubmitted&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.dateSubmitted&#x27;), defaultDirection: &#x27;asc&#x27;, locale: locale, i18n: i18n }) }}
-  {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;SubmissionStatus&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.submissionStatus&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
-  {% if activeTab not in [&#x27;unassigned&#x27;, &#x27;mine&#x27;] %}
-    {{ appSortingColumnHeader({ sort: sort, columnName: &#x27;AssignedTo&#x27;, columnLabel: t(locale, &#x27;certificatesOfCompliance.common.columns.assignedTo&#x27;), sortable: true, locale: locale, i18n: i18n }) }}
-  {% endif %}
-
-  {% if errors.selection %}
-    &lt;/div&gt;
-  {% endif %}
-&lt;/form&gt;</code></pre></div>
-            </details>
             <h3 class="govuk-heading-m">2. Show core case information only</h3>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/compliance-row.njk</code> (changed)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{# Admin user rows. The basic user keeps the existing obligation cells. #}
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Replaces the Recycling obligations and Percentage met / Regulation 43 cells.
+   The caller sets showSelect, showAssignedTo and showActionedBy. #}
 {% if showSelect %}
-  &lt;td class=&quot;govuk-table__cell&quot;&gt;
-    &lt;div class=&quot;govuk-checkboxes__item govuk-checkboxes--small&quot;&gt;
-      &lt;input class=&quot;govuk-checkboxes__input&quot; type=&quot;checkbox&quot; name=&quot;selected&quot; id=&quot;select-{{ item.organisationReferenceNumber }}&quot; value=&quot;{{ item.submissionId }}&quot;&gt;
-      &lt;label class=&quot;govuk-label govuk-checkboxes__label&quot; for=&quot;select-{{ item.organisationReferenceNumber }}&quot;&gt;
-        &lt;span class=&quot;govuk-visually-hidden&quot;&gt;{{ i18n.t(&#x27;allocationButtons.selectRow&#x27;, { organisationName: item.organisationName }) }}&lt;/span&gt;
-      &lt;/label&gt;
-    &lt;/div&gt;
+  &lt;td class="govuk-table__cell"&gt;
+    {% if item.selectable %}
+      &lt;div class="govuk-checkboxes__item govuk-checkboxes--small"&gt;
+        &lt;input class="govuk-checkboxes__input" type="checkbox" name="selected" id="select-{{ item.caseId }}" value="{{ item.caseId }}"&gt;
+        &lt;label class="govuk-label govuk-checkboxes__label" for="select-{{ item.caseId }}"&gt;
+          &lt;span class="govuk-visually-hidden"&gt;{{ i18n.t('allocation.selectRow', { organisationName: item.organisationName }) }}&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+    {% endif %}
   &lt;/td&gt;
 {% endif %}
 {# … organisation name and ID cells as now … #}
-{% if showObligations %}
-  {# existing Recycling obligations and Percentage met / Regulation 43 cells #}
-{% endif %}
-&lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.dateSubmitted }}&lt;/td&gt;
-&lt;td class=&quot;govuk-table__cell&quot;&gt;{{ appSubmissionStatusTag({ status: item.submissionStatus, locale: locale }) }}&lt;/td&gt;
+&lt;td class="govuk-table__cell"&gt;{{ item.dateSubmitted }}&lt;/td&gt;
+&lt;td class="govuk-table__cell"&gt;{{ wrcSubmissionStatusTag({ status: item.submissionStatus, locale: locale }) }}&lt;/td&gt;
 {% if showAssignedTo %}
-  &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ item.assignedToName or i18n.t(&#x27;allocation.unassigned&#x27;) }}&lt;/td&gt;
+  &lt;td class="govuk-table__cell"&gt;{{ item.assignedToName or i18n.t('allocation.notApplicable') }}&lt;/td&gt;
+{% endif %}
+{% if showActionedBy %}
+  &lt;td class="govuk-table__cell"&gt;{{ item.actionedByName or i18n.t('allocation.notApplicable') }}&lt;/td&gt;
 {% endif %}</code></pre></div>
             </details>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/search-results.njk</code> (changed)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{# Admin user search: Organisation name, Organisation ID, Submission status,
-   Date submitted, Assigned to. No obligation columns and no actions.
-   The basic user&#x27;s search shows the same content as their list:
-   Recycling obligations and Percentage met for direct producers, and
-   Regulation 43 only for compliance schemes. #}
-{% if isAdmin %}
-  &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.dateSubmitted&#x27;) }}&lt;/th&gt;
-  &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.assignedTo&#x27;) }}&lt;/th&gt;
-{% else %}
-  {% if organisationType == &#x27;compliance-schemes&#x27; %}
-    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.regulation43&#x27;) }}&lt;/th&gt;
-  {% else %}
-    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.recyclingObligations&#x27;) }}&lt;/th&gt;
-    &lt;th class=&quot;govuk-table__header&quot; scope=&quot;col&quot;&gt;{{ t(locale, &#x27;certificatesOfCompliance.common.columns.percentageMet&#x27;) }}&lt;/th&gt;
-  {% endif %}
-{% endif %}</code></pre></div>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# Header row: after Organisation ID, replacing Recycling obligations and
+   Percentage met / Regulation 43. No checkboxes or buttons. #}
+&lt;th class="govuk-table__header" scope="col"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.submissionStatus') }}&lt;/th&gt;
+&lt;th class="govuk-table__header" scope="col"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.dateSubmitted') }}&lt;/th&gt;
+&lt;th class="govuk-table__header" scope="col"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.assignedTo') }}&lt;/th&gt;
+&lt;th class="govuk-table__header" scope="col"&gt;{{ t(locale, 'certificatesOfCompliance.common.columns.actionedBy') }}&lt;/th&gt;
+
+{# Rows #}
+{% for item in searchItems %}
+  {% set showSelect = false %}
+  {% set showAssignedTo = true %}
+  {% set showActionedBy = true %}
+  {% include "certificatesOfCompliance/partials/compliance-row.njk" %}
+{% endfor %}</code></pre></div>
             </details>
-            <h3 class="govuk-heading-m">3. Assign submissions from the list</h3>
+
+            <h3 class="govuk-heading-m">3. Let users assign submissions to themselves</h3>
             <details class="govuk-details">
-              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/assign/index.njk</code> (new)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{% extends &#x27;layouts/page.njk&#x27; %}
-{% from &quot;govuk/components/button/macro.njk&quot; import govukButton %}
-{% from &quot;govuk/components/input/macro.njk&quot; import govukInput %}
-{% from &quot;govuk/components/error-summary/macro.njk&quot; import govukErrorSummary %}
-{% from &quot;csrf-field/macro.njk&quot; import appCsrfField %}
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/partials/tab-panel.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "wrc/components/csrf-field/macro.njk" import wrcCsrfField %}
 
-{% block content %}
-  &lt;div class=&quot;govuk-grid-row&quot;&gt;
-    &lt;div class=&quot;govuk-grid-column-two-thirds&quot;&gt;
-      {% if errors %}
-        {{ govukErrorSummary({ titleText: t(locale, &quot;common.errorSummary.title&quot;), errorList: errors.summary }) }}
-      {% endif %}
+{# Which button each tab offers:
+     unassigned   Assign to me (primary)
+     mine, team   Unassign (secondary)
+     completed    Assign to me (primary), Accepted rows only #}
+{% set isAssignTab = activeTab in ['unassigned', 'completed'] %}
 
-      &lt;h1 class=&quot;govuk-heading-l&quot;&gt;{{ i18n.t(&#x27;heading&#x27;) }}&lt;/h1&gt;
-      &lt;p class=&quot;govuk-body-l govuk-!-margin-bottom-6&quot;&gt;
-        {{ i18n.t(&#x27;leftToAssign&#x27;, { left: selectedCount, total: selectedCount }) }}
-      &lt;/p&gt;
+&lt;div class="govuk-tabs__panel" id="{{ activeTab }}"&gt;
+  &lt;p class="govuk-body-l govuk-!-margin-bottom-4"&gt;&lt;strong&gt;{{ tabCount }}&lt;/strong&gt; {{ tabSummaryText }}&lt;/p&gt;
 
-      &lt;form method=&quot;post&quot; novalidate&gt;
-        {{ appCsrfField(CSRFToken) }}
-        {# The rows selected on the list travel with the form, so Continue
-           always uses the selection this page showed. #}
-        {% for id in selectedIds %}
-          &lt;input type=&quot;hidden&quot; name=&quot;selected&quot; value=&quot;{{ id }}&quot;&gt;
-        {% endfor %}
+  {% if items.length &gt; 0 %}
+    &lt;form method="post" action="{{ localeUrl(routePrefix ~ ('/assign-to-me' if isAssignTab else '/unassign')) }}" novalidate&gt;
+      {{ wrcCsrfField(CSRFToken) }}
+      &lt;input type="hidden" name="type" value="{{ organisationType }}"&gt;
+      &lt;input type="hidden" name="tab" value="{{ activeTab }}"&gt;
 
-        &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; aria-label=&quot;{{ i18n.t(&#x27;tableCaption&#x27;) }}&quot; tabindex=&quot;0&quot;&gt;
-          &lt;table class=&quot;govuk-table&quot;&gt;
-            &lt;caption class=&quot;govuk-table__caption govuk-visually-hidden&quot;&gt;{{ i18n.t(&#x27;tableCaption&#x27;) }}&lt;/caption&gt;
-            &lt;thead class=&quot;govuk-table__head&quot;&gt;
-              &lt;tr class=&quot;govuk-table__row&quot;&gt;
-                &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header&quot;&gt;{{ i18n.t(&#x27;columns.member&#x27;) }}&lt;/th&gt;
-                &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;{{ i18n.t(&#x27;columns.workload&#x27;) }}&lt;/th&gt;
-                &lt;th scope=&quot;col&quot; class=&quot;govuk-table__header govuk-table__header--numeric&quot;&gt;{{ i18n.t(&#x27;columns.toAssign&#x27;) }}&lt;/th&gt;
+      &lt;div class="govuk-form-group{% if errors.selection %} govuk-form-group--error{% endif %}"&gt;
+        {% if errors.selection %}
+          &lt;p class="govuk-error-message" id="selection-error"&gt;
+            &lt;span class="govuk-visually-hidden"&gt;{{ t(locale, 'common.errorPrefix') }}&lt;/span&gt;{{ errors.selection.text }}
+          &lt;/p&gt;
+        {% endif %}
+
+        {{ govukButton({
+          html: i18n.t('allocation.' ~ ('assignToMe' if isAssignTab else 'unassign')) ~
+                '&lt;span class="govuk-visually-hidden"&gt; ' ~ i18n.t('allocation.buttonHidden.' ~ activeTab) ~ '&lt;/span&gt;',
+          classes: "govuk-!-margin-bottom-4" if isAssignTab else "govuk-button--secondary govuk-!-margin-bottom-4",
+          preventDoubleClick: true
+        }) }}
+
+        &lt;div class="moj-scrollable-pane" role="region" tabindex="0"&gt;
+          &lt;table class="govuk-table v3-compact-table"&gt;
+            &lt;caption class="govuk-table__caption govuk-visually-hidden"&gt;{{ tabCaption }}&lt;/caption&gt;
+            &lt;thead class="govuk-table__head"&gt;
+              &lt;tr class="govuk-table__row"&gt;
+                &lt;th scope="col" class="govuk-table__header"&gt;
+                  &lt;div class="govuk-checkboxes__item govuk-checkboxes--small"&gt;
+                    &lt;input type="checkbox" class="govuk-checkboxes__input" id="select-all"{% if errors.selection %} aria-describedby="selection-error"{% endif %}&gt;
+                    &lt;label class="govuk-label govuk-checkboxes__label" for="select-all"&gt;
+                      &lt;span class="govuk-visually-hidden"&gt;{{ i18n.t('allocation.selectAll') }}&lt;/span&gt;
+                    &lt;/label&gt;
+                  &lt;/div&gt;
+                &lt;/th&gt;
+                {# Organisation name and Organisation ID as now, then: #}
+                {{ wrcSortingColumnHeader({ sort: sort, columnName: 'DateSubmitted', columnLabel: t(locale, 'certificatesOfCompliance.common.columns.dateSubmitted'), defaultDirection: 'desc' if activeTab == 'completed' else 'asc', locale: locale, i18n: i18n }) }}
+                {{ wrcSortingColumnHeader({ sort: sort, columnName: 'SubmissionStatus', columnLabel: t(locale, 'certificatesOfCompliance.common.columns.submissionStatus'), sortable: true, locale: locale, i18n: i18n }) }}
+                {% if activeTab == 'team' %}
+                  {{ wrcSortingColumnHeader({ sort: sort, columnName: 'AssignedTo', columnLabel: t(locale, 'certificatesOfCompliance.common.columns.assignedTo'), sortable: true, locale: locale, i18n: i18n }) }}
+                {% elif activeTab == 'completed' %}
+                  {{ wrcSortingColumnHeader({ sort: sort, columnName: 'ActionedBy', columnLabel: t(locale, 'certificatesOfCompliance.common.columns.actionedBy'), sortable: true, locale: locale, i18n: i18n }) }}
+                {% endif %}
               &lt;/tr&gt;
             &lt;/thead&gt;
-            &lt;tbody class=&quot;govuk-table__body&quot;&gt;
-              {% for member in members %}
-                &lt;tr class=&quot;govuk-table__row&quot;&gt;
-                  &lt;td class=&quot;govuk-table__cell&quot;&gt;{{ member.name }}{% if member.isYou %} {{ i18n.t(&#x27;you&#x27;) }}{% endif %}&lt;/td&gt;
-                  &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;{{ member.workload }}&lt;/td&gt;
-                  &lt;td class=&quot;govuk-table__cell govuk-table__cell--numeric&quot;&gt;
-                    {{ govukInput({
-                      id: &quot;count-&quot; ~ member.id,
-                      name: &quot;count-&quot; ~ member.id,
-                      value: member.value,
-                      inputmode: &quot;numeric&quot;,
-                      spellcheck: false,
-                      classes: &quot;govuk-input--width-3&quot;,
-                      label: { text: i18n.t(&#x27;inputLabel&#x27;, { name: member.name }), classes: &quot;govuk-visually-hidden&quot; },
-                      errorMessage: errors.fields[member.id] if errors and errors.fields[member.id]
-                    }) }}
-                  &lt;/td&gt;
-                &lt;/tr&gt;
+            &lt;tbody class="govuk-table__body"&gt;
+              {% for item in items %}
+                {% set showSelect = true %}
+                {% set showAssignedTo = activeTab == 'team' %}
+                {% set showActionedBy = activeTab == 'completed' %}
+                {% include "certificatesOfCompliance/partials/compliance-row.njk" %}
               {% endfor %}
             &lt;/tbody&gt;
           &lt;/table&gt;
         &lt;/div&gt;
-
-        {{ govukButton({ text: t(locale, &quot;common.continue&quot;), preventDoubleClick: true }) }}
-      &lt;/form&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-{% endblock %}</code></pre></div>
-            </details>
-            <details class="govuk-details">
-              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/assign/review.njk</code> (new)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{% extends &#x27;layouts/page.njk&#x27; %}
-{% from &quot;govuk/components/button/macro.njk&quot; import govukButton %}
-{% from &quot;govuk/components/table/macro.njk&quot; import govukTable %}
-{% from &quot;govuk/components/warning-text/macro.njk&quot; import govukWarningText %}
-{% from &quot;csrf-field/macro.njk&quot; import appCsrfField %}
-
-{% block content %}
-  &lt;div class=&quot;govuk-grid-row&quot;&gt;
-    &lt;div class=&quot;govuk-grid-column-two-thirds&quot;&gt;
-      &lt;h1 class=&quot;govuk-heading-l&quot;&gt;{{ i18n.t(&#x27;heading&#x27;) }}&lt;/h1&gt;
-
-      {# Shown before Confirm when rows were taken since the numbers were set #}
-      {% if shortfall %}
-        {{ govukWarningText({ text: i18n.t(&#x27;shortfall&#x27;, { count: shortfall, total: total }) }) }}
-      {% endif %}
-
-      {# rows: [{ text: name }, { text: count, format: &quot;numeric&quot; },
-                { html: change link with visually hidden name }] #}
-      &lt;div class=&quot;moj-scrollable-pane&quot; role=&quot;region&quot; aria-label=&quot;{{ i18n.t(&#x27;tableCaption&#x27;) }}&quot; tabindex=&quot;0&quot;&gt;
-        {{ govukTable({
-          caption: i18n.t(&#x27;tableCaption&#x27;),
-          captionClasses: &quot;govuk-visually-hidden&quot;,
-          head: [
-            { text: i18n.t(&#x27;columns.member&#x27;) },
-            { text: i18n.t(&#x27;columns.beingAssigned&#x27;), format: &quot;numeric&quot; },
-            { html: &#x27;&lt;span class=&quot;govuk-visually-hidden&quot;&gt;&#x27; ~ i18n.t(&#x27;columns.actions&#x27;) ~ &#x27;&lt;/span&gt;&#x27; }
-          ],
-          rows: rows
-        }) }}
       &lt;/div&gt;
+    &lt;/form&gt;
+    {% include "wrc/components/pagination/template.njk" %}
+  {% else %}
+    &lt;p class="govuk-body"&gt;{{ emptyTabMessage }}&lt;/p&gt;
+  {% endif %}
+&lt;/div&gt;</code></pre></div>
+            </details>
 
-      &lt;form method=&quot;post&quot; novalidate&gt;
-        {{ appCsrfField(CSRFToken) }}
-        {{ govukButton({ text: i18n.t(&#x27;confirm&#x27;), preventDoubleClick: true }) }}
-      &lt;/form&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-{% endblock %}</code></pre></div>
-            </details>
-            <h3 class="govuk-heading-m">4. Show basic users their own work</h3>
+            <h3 class="govuk-heading-m">4. Show who holds a certificate on its page</h3>
             <details class="govuk-details">
-              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/list/index.njk</code> (changed)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>{# Basic user: their own work only, in two tabs. No checkboxes and no
-   allocation buttons. The obligation columns and the Download report (Excel)
-   button stay as the main list shows them. #}
-{% set tabs = [
-  { id: &#x27;to-action&#x27;, key: &#x27;toAction&#x27;, count: totalToAction },
-  { id: &#x27;completed&#x27;, key: &#x27;completed&#x27;, count: totalCompleted }
-] %}</code></pre></div>
+              <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/routes/certificatesOfCompliance/detail/index.njk</code> (changed)</span></summary>
+              <div class="govuk-details__text"><pre class="app-code"><code>{# In the first summary list, after Submitted on #}
+&lt;div class="govuk-summary-list__row"&gt;
+  &lt;dt class="govuk-summary-list__key"&gt;{{ i18n.t('summary.assignedTo') }}&lt;/dt&gt;
+  &lt;dd class="govuk-summary-list__value"&gt;
+    {% if assignedToName %}
+      {{ assignedToName }}
+    {% else %}
+      &lt;span class="govuk-hint"&gt;{{ i18n.t('summary.unassigned') }}&lt;/span&gt;
+    {% endif %}
+  &lt;/dd&gt;
+  &lt;dd class="govuk-summary-list__actions"&gt;
+    &lt;a class="govuk-link" href="{{ allocation.url }}"&gt;
+      {{- i18n.t('allocation.' ~ ('unassign' if assignedToName else 'assignToMe')) -}}
+      &lt;span class="govuk-visually-hidden"&gt; {{ companyName }} {{ complianceDocumentNoun }}&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/dd&gt;
+&lt;/div&gt;
+
+{# Replaces the button group at the end. The controller sets
+   actions.showAccept and actions.showCancel only for the holder. #}
+{% if actions.showAccept or actions.showCancel %}
+  &lt;div class="govuk-button-group"&gt;
+    {# Accept and Cancel buttons as now #}
+  &lt;/div&gt;
+{% else %}
+  &lt;div class="govuk-inset-text"&gt;{{ i18n.t('holder.notHolder') }}&lt;/div&gt;
+{% endif %}
+
+{# successBanner (already on the page) also carries the assign and unassign
+   banners: { heading: 'Success', text: 'Submission assigned to you' }.
+   errors (new) carries the refused accept or cancel:
+   { summary: [{ text: '[Placeholder text]' }] } #}</code></pre></div>
             </details>
+
             <h3 class="govuk-heading-m">Copy and view model</h3>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>src/server/locales/en.json and cy.json</code> (changed)</span></summary>
               <div class="govuk-details__text"><pre class="app-code"><code>// certificatesOfCompliance.common.columns — add (submissionStatus exists)
-&quot;assignedTo&quot;: &quot;Assigned to&quot;
+"assignedTo": "Assigned to",
+"actionedBy": "Actioned by"
+
+// certificatesOfCompliance.list — replace tabs, tabSummary and emptyTab
+"tabs": {
+  "unassigned": "Unassigned ({{count}})",
+  "mine": "Assigned to me ({{count}})",
+  "team": "Assigned to others ({{count}})",
+  "completed": "Completed ({{count}})"
+},
+"tabSummary": {
+  "unassigned_one": "unassigned submission",
+  "unassigned_other": "unassigned submissions",
+  "mine": "assigned to you",
+  "team_one": "submission assigned to the team",
+  "team_other": "submissions assigned to the team",
+  "completed_one": "completed submission",
+  "completed_other": "completed submissions"
+},
+"tabCaption": {
+  "unassigned": "Unassigned submissions",
+  "mine": "Assigned to you",
+  "team": "Submissions assigned to the team",
+  "completed": "Completed submissions"
+},
+"emptyTab": {
+  "unassigned": "No unassigned submissions.",
+  "mine": "You have no submissions assigned to you.",
+  "team": "No submissions assigned to the team.",
+  "completed": "No completed submissions."
+},
 
 // certificatesOfCompliance.list — add
-&quot;allocation&quot;: { &quot;unassigned&quot;: &quot;Unassigned&quot; },
-&quot;allocationTabs&quot;: {
-  &quot;unassigned&quot;: &quot;Unassigned ({{count}})&quot;,
-  &quot;team&quot;: &quot;Assigned to team ({{count}})&quot;,
-  &quot;mine&quot;: &quot;Assigned to me ({{count}})&quot;,
-  &quot;completed&quot;: &quot;Completed ({{count}})&quot;,
-  &quot;toAction&quot;: &quot;To action ({{count}})&quot;
+"allocation": {
+  "assignToMe": "Assign to me",
+  "unassign": "Unassign",
+  "buttonHidden": {
+    "unassigned": "selected unassigned submissions",
+    "mine": "selected submissions assigned to you",
+    "team": "selected submissions assigned to the team",
+    "completed": "selected completed submissions"
+  },
+  "selectAll": "Select all",
+  "selectRow": "Select {{organisationName}}",
+  "notApplicable": "Not applicable"
 },
-&quot;allocationTabSummary&quot;: {
-  &quot;unassigned_one&quot;: &quot;unassigned submission&quot;,
-  &quot;unassigned_other&quot;: &quot;unassigned submissions&quot;,
-  &quot;team_one&quot;: &quot;submission assigned to the team&quot;,
-  &quot;team_other&quot;: &quot;submissions assigned to the team&quot;,
-  &quot;mine&quot;: &quot;assigned to you&quot;,
-  &quot;completed_one&quot;: &quot;completed submission&quot;,
-  &quot;completed_other&quot;: &quot;completed submissions&quot;,
-  &quot;toAction_one&quot;: &quot;submission to action&quot;,
-  &quot;toAction_other&quot;: &quot;submissions to action&quot;
+"allocationErrors": {
+  "assignEmpty": "Select a submission to assign",
+  "unassignEmpty": "Select a submission to unassign",
+  "alreadyAssigned_one": "This submission is already assigned.",
+  "alreadyAssigned_other": "These submissions are already assigned",
+  "alreadyAssignedToYou_one": "This submission is already assigned to you.",
+  "alreadyAssignedToYou_other": "These submissions are already assigned to you",
+  "alreadyUnassigned_one": "This submission is already unassigned",
+  "alreadyUnassigned_other": "These submissions are already unassigned",
+  "notAvailable": "[Placeholder text]"
 },
-&quot;allocationTabCaption&quot;: {
-  &quot;unassigned&quot;: &quot;Unassigned submissions&quot;,
-  &quot;team&quot;: &quot;Submissions assigned to the team&quot;,
-  &quot;mine&quot;: &quot;Assigned to you&quot;,
-  &quot;completed&quot;: &quot;Completed submissions&quot;,
-  &quot;toAction&quot;: &quot;Active submissions&quot;
-},
-&quot;allocationEmptyTab&quot;: {
-  &quot;unassigned&quot;: &quot;No unassigned submissions.&quot;,
-  &quot;team&quot;: &quot;No submissions assigned to the team.&quot;,
-  &quot;mine&quot;: &quot;You have no submissions assigned to you.&quot;,
-  &quot;completed&quot;: &quot;No completed submissions.&quot;,
-  &quot;toAction&quot;: &quot;You have no submissions to action.&quot;
-},
-&quot;allocationButtons&quot;: {
-  &quot;assign&quot;: &quot;Assign&quot;,
-  &quot;toMe&quot;: &quot;to me&quot;,
-  &quot;unassign&quot;: &quot;Unassign&quot;,
-  &quot;selectAll&quot;: &quot;Select all&quot;,
-  &quot;selectRow&quot;: &quot;Select {{organisationName}}&quot;,
-  &quot;object&quot;: {
-    &quot;unassigned&quot;: &quot;selected unassigned submissions&quot;,
-    &quot;team&quot;: &quot;selected submissions assigned to the team&quot;,
-    &quot;mine&quot;: &quot;selected submissions assigned to you&quot;
-  }
-},
-&quot;allocationErrors&quot;: {
-  &quot;assignEmpty&quot;: &quot;Select a submission to assign to a basic user&quot;,
-  &quot;unassignEmpty&quot;: &quot;Select a submission to unassign&quot;,
-  &quot;assignToMeEmpty&quot;: &quot;Select a submission to assign to you&quot;,
-  &quot;alreadyUnassigned_one&quot;: &quot;This submission is already unassigned&quot;,
-  &quot;alreadyUnassigned_other&quot;: &quot;These submissions are already unassigned&quot;,
-  &quot;alreadyAssigned_one&quot;: &quot;This submission is already assigned.&quot;,
-  &quot;alreadyAssigned_other&quot;: &quot;These submissions are already assigned&quot;,
-  &quot;alreadyAssignedToYou_one&quot;: &quot;This submission is already assigned to you.&quot;,
-  &quot;alreadyAssignedToYou_other&quot;: &quot;These submissions are already assigned to you&quot;,
-  &quot;unassignFirst&quot;: &quot;You must unassign a submission before you can assign it to yourself&quot;
-},
-&quot;allocationBanners&quot;: {
-  &quot;assigned_one&quot;: &quot;{{count}} submission assigned&quot;,
-  &quot;assigned_other&quot;: &quot;{{count}} submissions assigned&quot;,
-  &quot;assignedToYou_one&quot;: &quot;{{count}} submission assigned to you&quot;,
-  &quot;assignedToYou_other&quot;: &quot;{{count}} submissions assigned to you&quot;,
-  &quot;unassigned_one&quot;: &quot;{{count}} submission unassigned&quot;,
-  &quot;unassigned_other&quot;: &quot;{{count}} submissions unassigned&quot;
+"allocationBanners": {
+  "assignedToYou_one": "{{count}} submission assigned to you",
+  "assignedToYou_other": "{{count}} submissions assigned to you",
+  "unassigned_one": "{{count}} submission unassigned",
+  "unassigned_other": "{{count}} submissions unassigned"
 }
 
-// certificatesOfCompliance.bulkAssign — new
-&quot;bulkAssign&quot;: {
-  &quot;pageTitle&quot;: &quot;Bulk assign submissions&quot;,
-  &quot;heading&quot;: &quot;Assign pending submissions&quot;,
-  &quot;leftToAssign&quot;: &quot;{{left}} of {{total}} left to assign&quot;,
-  &quot;tableCaption&quot;: &quot;Set submissions per team member&quot;,
-  &quot;columns&quot;: { &quot;member&quot;: &quot;Team member&quot;, &quot;workload&quot;: &quot;Workload&quot;, &quot;toAssign&quot;: &quot;To assign&quot; },
-  &quot;you&quot;: &quot;(you)&quot;,
-  &quot;inputLabel&quot;: &quot;Submissions to assign to {{name}}&quot;,
-  &quot;errors&quot;: {
-    &quot;notWholeNumber&quot;: &quot;Enter a whole number of 0 or more for {{name}}&quot;,
-    &quot;nothingAssigned&quot;: &quot;Assign at least one submission to a basic user&quot;,
-    &quot;tooMany_one&quot;: &quot;You can only assign {{count}} submission total&quot;,
-    &quot;tooMany_other&quot;: &quot;You can only assign {{count}} submissions total&quot;
-  },
-  &quot;allAssigned&quot;: { &quot;heading&quot;: &quot;All submissions are assigned&quot;, &quot;body&quot;: &quot;There are no unassigned submissions to distribute.&quot; }
-},
+// certificatesOfCompliance.detail.summary — add
+"assignedTo": "Assigned to",
+"unassigned": "Unassigned"
 
-// certificatesOfCompliance.bulkAssignReview — new
-&quot;bulkAssignReview&quot;: {
-  &quot;pageTitle&quot;: &quot;Review bulk assignment&quot;,
-  &quot;heading&quot;: &quot;Review what you are assigning&quot;,
-  &quot;tableCaption&quot;: &quot;Proposed bulk assignment&quot;,
-  &quot;columns&quot;: { &quot;member&quot;: &quot;Team member&quot;, &quot;beingAssigned&quot;: &quot;Being assigned&quot;, &quot;actions&quot;: &quot;Actions&quot; },
-  &quot;change&quot;: &quot;Change&quot;,
-  &quot;changeHidden&quot;: &quot;submissions to be assigned to {{name}}&quot;,
-  &quot;shortfall_one&quot;: &quot;{{count}} submission has been assigned to someone else since you set the numbers, so {{total}} will be assigned. Change the numbers if you need to.&quot;,
-  &quot;shortfall_other&quot;: &quot;{{count}} submissions have been assigned to someone else since you set the numbers, so {{total}} will be assigned. Change the numbers if you need to.&quot;,
-  &quot;confirm&quot;: &quot;Confirm&quot;
+// certificatesOfCompliance.detail — add
+"allocation": {
+  "assignToMe": "Assign to me",
+  "unassign": "Unassign",
+  "banner": {
+    "title": "Success",
+    "assigned": "Submission assigned to you",
+    "unassigned": "Submission unassigned"
+  }
+},
+"holder": {
+  "notHolder": "[Placeholder text]",
+  "refused": "[Placeholder text]"
 }</code></pre></div>
             </details>
             <details class="govuk-details">
               <summary class="govuk-details__summary"><span class="govuk-details__summary-text"><code>View model the templates read</code> (sample)</span></summary>
-              <div class="govuk-details__text"><pre class="app-code"><code>// list page, admin user, Unassigned tab
+              <div class="govuk-details__text"><pre class="app-code"><code>// list page, Unassigned tab
 {
-  isAdmin: true,
-  organisationType: &#x27;direct-producers&#x27;,
-  activeTab: &#x27;unassigned&#x27;,
-  tabs: [
-    { id: &#x27;unassigned&#x27;, key: &#x27;unassigned&#x27;, count: 244 },
-    { id: &#x27;mine&#x27;, key: &#x27;mine&#x27;, count: 5 },
-    { id: &#x27;team&#x27;, key: &#x27;team&#x27;, count: 60 },
-    { id: &#x27;completed&#x27;, key: &#x27;completed&#x27;, count: 56 }
-  ],
-  showSelect: true,
-  showAssignedTo: true,
-  showObligations: false,
+  organisationType: 'direct-producers',
+  activeTab: 'unassigned',
+  tabLabels: {
+    unassigned: 'Unassigned (244)',
+    mine: 'Assigned to me (5)',
+    team: 'Assigned to others (60)',
+    completed: 'Completed (56)'
+  },
+  tabCounts: { unassigned: 244, mine: 5, team: 60, completed: 56 },
   items: [
     {
-      submissionId: &#x27;csoc-100032-2026-1&#x27;,
-      organisationName: &#x27;COVESTRO UK LIMITED&#x27;,
-      organisationReferenceNumber: &#x27;100032&#x27;,
-      dateSubmitted: &#x27;15 December 2026&#x27;,
-      submissionStatus: &#x27;Pending&#x27;,
-      assignedToName: null
+      caseId: 'HD2Q1A84YJ4KHPGWR9ZK98BSCW',
+      organisationName: 'Offset Print &amp; Packaging Ltd',
+      organisationReferenceNumber: '101030',
+      dateSubmitted: '15 December 2026',
+      submissionStatus: 'Pending',
+      selectable: true,         // false on a Cancelled row
+      assignedToName: null,
+      actionedByName: null
     }
   ],
-  errors: null,          // or { selection: { text }, summary: [{ text, href: &#x27;#select-all-unassigned&#x27; }] }
-  successBanner: null    // or { text: &#x27;3 submissions assigned&#x27; }
+  errors: null,          // or { selection: { text }, summary: [{ text, href: '#select-all' }] }
+  successBanner: null    // or { text: '1 submission assigned to you' }
 }
 
-// bulk assign, step 1
+// certificate page, held by the user
 {
-  selectedIds: [&#x27;csoc-100032-2026-1&#x27;, &#x27;csoc-111491-2026-1&#x27;, &#x27;csoc-100844-2026-1&#x27;],
-  selectedCount: 3,
-  members: [
-    { id: &#x27;u-17&#x27;, name: &#x27;James Cooper&#x27;, workload: 7, value: 0, isYou: false },
-    { id: &#x27;u-01&#x27;, name: &#x27;Rachel Adams&#x27;, workload: 7, value: 0, isYou: true }
-  ],
-  errors: null           // or { summary: [...], fields: { &#x27;u-17&#x27;: { text } } }
+  companyName: 'Offset Print &amp; Packaging Ltd',
+  complianceDocumentNoun: 'certificate',
+  assignedToName: 'Rachel Adams',   // null when unassigned
+  allocation: { url: '/certificates-of-compliance/…/unassign' },
+  actions: { showAccept: true, showCancel: true }   // both false when not the holder
 }</code></pre></div>
             </details>
             <p class="govuk-body">In <code>cy.json</code>, add the keys with the value <code>"[Welsh translation needed]"</code>. Still to build:</p>
             <ul class="govuk-list govuk-list--bullet">
-              <li>a place to store who holds each case, and its record in the case activity</li>
-              <li>routes for assign, assign to me, unassign and both bulk assign steps</li>
-              <li>admin user and basic user roles</li>
+              <li>a place to store who holds each case, and the record of each assign and unassign</li>
+              <li>routes for assign to me and unassign, from the list and the certificate page</li>
+              <li>the holder check on accept and cancel</li>
+              <li>own nation only, the not found and no access pages</li>
               <li>server-side sorting and paging on the new columns</li>
             </ul>
           </section>
@@ -712,18 +689,21 @@
                 <tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Situation</th><th scope="col" class="govuk-table__header">Example</th></tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, Unassigned</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned">Direct producers, Unassigned</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, Assigned to team</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=team">Direct producers, Assigned to team</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, Completed</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=completed">Direct producers, Completed</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, an empty tab</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=compliance-scheme&amp;view=first-release&amp;tab=mine">Compliance schemes, Assigned to me</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Admin user, search</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;mvp-coc-search=Veolia">Search for Veolia</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Bulk assign</td><td class="govuk-table__cell">Select rows on <a class="govuk-link" href="/v4/certificates-of-compliance/admin-user/certificates?producer-type=direct-producer&amp;view=first-release&amp;tab=unassigned">Unassigned</a> and select Assign</td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Basic user, own work</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=direct-producer">Sarah Sheridan's list</a></td></tr>
-                <tr class="govuk-table__row"><td class="govuk-table__cell">Basic user, compliance schemes</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/basic-user/certificates?producer-type=compliance-scheme">Sarah Sheridan's scheme list</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Unassigned</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates?producer-type=direct-producer&amp;tab=unassigned">Direct producers, Unassigned</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Assigned to me</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates?producer-type=direct-producer&amp;tab=mine">Direct producers, Assigned to me</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Assigned to others</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates?producer-type=direct-producer&amp;tab=team">Direct producers, Assigned to others</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Completed, with a Cancelled row</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates?producer-type=compliance-scheme&amp;tab=completed">Compliance schemes, Completed</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">An empty tab</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates?producer-type=compliance-scheme&amp;tab=mine">Compliance schemes, Assigned to me</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Search</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificates?producer-type=direct-producer&amp;mvp-coc-search=Veolia">Search for Veolia</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, unassigned</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificate-details?caseId=XQKGEWEXJX1HNCJBTPKVS5X8WE">GYMAX LIMITED</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, held by the user</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificate-details?caseId=NNWJFS7440EHKC2ZV7AWFTDAMH">CLEARSPRING LIMITED</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, held by someone else</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificate-details?caseId=H5AH3P01K0P7FN47DE94T5AJ3D">Brokk UK Limited</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, accepted</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/certificate-details?caseId=HJFWVZV4PJAJGZ23ASNGBHAZBM">FOUR CROSSES NURSERY LTD</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Certificate, cancelled</td><td class="govuk-table__cell"><a class="govuk-link" href="/v4/certificates-of-compliance/iteration-2/cancelled-submission?caseId=CEPE7YJSYVQ00WQZK95D3XN9R5&amp;cancellation=0">Canon Europa NV</a></td></tr>
               </tbody>
             </table>
-            <p class="govuk-body">Production screenshots: September 2026. Prototype screenshots: 2 November 2026, with made-up data. The prototype switches users by web address and keeps assignments only for the current browser session. The build must store assignments shared by everyone.</p>
-            <p class="govuk-body">See the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc">scenarios and gaps</a>.</p>
+            <p class="govuk-body">Production screenshots: September 2026. Prototype screenshots: 14 December 2026, with made-up data. The prototype keeps assignments only for the current browser session, and shares them with the other v4 CSoC pages. The build must store assignments shared by everyone.</p>
+            <p class="govuk-body">The scenarios and gaps and the rest of the evidence are on the <a class="govuk-link" href="/assessments/v4-allocation">allocation assessment</a>.</p>
           </section>
 
         </div>
