@@ -171,7 +171,8 @@ var alloc = allocationLayer.createAllocation({
     return enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).filter(function (c) {
       return c.type === lane && (SHOW_NOT_SUBMITTED || isSubmitted(c)) &&
         // A cancelled case is final (R02, S7). An Accepted one can still be
-        // taken to cancel it, until the reopen design lands (Q1).
+        // taken to cancel it: the reopen design keeps this (user, 14 Dec 2026,
+        // briefs/2026-12-09-reopen-closed-case.md).
         (!CASE_MODEL || c.reviewStatus !== 'Cancelled')
     })
   },
