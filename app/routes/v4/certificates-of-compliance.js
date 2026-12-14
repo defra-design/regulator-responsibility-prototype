@@ -77,13 +77,20 @@ var ADMIN = opts.admin || 'admin-user'
 // Where the shared details, accept and cancel templates sit: first release's
 // folder, which the exploration renders too. The admin list is all-users'.
 var VIEW = version + (opts.viewRoot || ROUTE_ROOT)
-var ADMIN_LIST = VIEW + '/all-users/certificates'
+// A stable iteration (briefs/2026-12-14-stable-iterations.md): the all users
+// journey under its own folder, with its own list and details templates, no
+// assign to others, no Previous years, and no home page feature flags.
+var STABLE = !!opts.stable
+var ADMIN_LIST = VIEW + (STABLE ? '/' + ADMIN : '/all-users') + '/certificates'
+// Its words are the all users list's, so a wording change reaches both (Q1).
+var ADMIN_LIST_WORDS = VIEW + '/all-users/certificates'
+var DETAILS_VIEW = VIEW + (STABLE ? '/' + ADMIN : '') + '/certificate-details'
 // The all users pages follow the case management model (brief
 // 2026-11-26-case-management-model.md, Phase 1). They pick a case by its
 // production case id, in addresses, forms and checkboxes (D5): inside,
 // everything stays keyed by orgId and register() translates on the way in.
 // Nothing decided sits in a work tab (R02). The explorations keep their rules.
-var CASE_MODEL = ADMIN === 'all-users'
+var CASE_MODEL = ADMIN === 'all-users' || STABLE
 // The id a link or form carries for this certificate.
 function caseRef (orgId) {
   return CASE_MODEL ? { name: 'caseId', value: caseIds.caseIdFor(orgId) || '' } : { name: 'orgId', value: String(orgId) }
@@ -477,7 +484,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
   // A Previous years link: the certificate or statement as the producer saw
   // it. v4's own copy of main's page (CSOC-02). A bad address (unknown
   // organisation, a year with no certificate) returns to this journey.
-  router.get(path + '/producer-certificate', function (req, res) {
+  if (!STABLE) router.get(path + '/producer-certificate', function (req, res) {
     var orgId = req.query.orgId
     var year = parseInt(req.query.year, 10)
     var cert = certFor(req, res, orgId)
@@ -496,7 +503,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var data = cancelledSubmissionLocals(alloc.stamp(req, [cert])[0], req.query.cancellation, submissionUrlsFor(cert, base))
     if (!data) return res.redirect(detailsUrl(cert.orgId))
-    res.render(view + '/certificate-details', locals(data.cert, Object.assign(data, { cancelledSnapshot: true })))
+    res.render(persona === ADMIN ? DETAILS_VIEW : view + '/certificate-details', locals(data.cert, Object.assign(data, { cancelledSnapshot: true })))
   })
 
   // The cancellation email sent to the producer. v4's own copy of main's page
@@ -1965,8 +1972,8 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    var adminWords = pageContent.load(ADMIN_LIST)
-    var cancelledTabOn = req.session.data['a21-cancelled-tab'] === 'on'
+    var adminWords = pageContent.load(ADMIN_LIST_WORDS)
+    var cancelledTabOn = !STABLE && req.session.data['a21-cancelled-tab'] === 'on'
     if (cancelledTabOn) {
       var mineTabWords = WF.tabs.find(function (t) { return t.id === 'mine' })
       var teamTabWords = WF.tabs.find(function (t) { return t.id === 'team' })
@@ -2005,7 +2012,7 @@ function registerM3AllocationRoutes (router) {
     // First release has no allocation panel. ?view=future shows it, as the
     // future option, until ?view=first-release: the one view every v4
     // section's admin list shares.
-    var futureView = allocationLayer.futureView(req)
+    var futureView = !STABLE && allocationLayer.futureView(req)
 
     res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: activeTab,
@@ -2124,7 +2131,7 @@ function registerM3AllocationRoutes (router) {
     var unassignSuccess = req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS] === orgId
     if (unassignSuccess) delete req.session.data[SESSION_KEYS.UNASSIGN_SUCCESS]
 
-    res.render(VIEW + '/certificate-details', {
+    res.render(DETAILS_VIEW, {
       // Current year's rows, as main builds them; the activity below reads
       // the raw history.
       cert: Object.assign({}, cert, { submissionHistory: buildCurrentYearHistory(cert, null, submissionUrlsFor(cert, journeyBaseFor(ADMIN))) }),
@@ -2155,7 +2162,7 @@ function registerM3AllocationRoutes (router) {
       addCommentUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/add-comment',
       journeyBase: '/' + version + ROUTE_ROOT + '/' + ADMIN,
       // The back link returns to the tab the list was last on.
-      activeTab: validTab(req.query.tab) || req.session.data[SESSION_KEYS.TAB] || 'unassigned',
+      activeTab: validTab(req.query.tab) || (STABLE ? validTab(req.session.data[SESSION_KEYS.TAB]) : req.session.data[SESSION_KEYS.TAB]) || 'unassigned',
       version: version
     })
   })
@@ -3380,9 +3387,16 @@ function buildCsocReport (req, res, next) {
 }
 
 function register (router) {
-  if (CASE_MODEL) router.use(ROUTE_ROOT, noNation, translateCaseIds)
-  router.use(ROUTE_ROOT, function (req, res, next) { wallState(req); next() })
-  router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
+  // A stable iteration sits under the same root as all users, whose mount
+  // already runs these for every address there; twice would loop (S19).
+  if (STABLE) {
+    // Its pages read none of the home page feature flags (S7).
+    router.use(ROUTE_ROOT + '/' + ADMIN, function (req, res, next) { res.locals.ignoreFlags = true; next() })
+  } else {
+    if (CASE_MODEL) router.use(ROUTE_ROOT, noNation, translateCaseIds)
+    router.use(ROUTE_ROOT, function (req, res, next) { wallState(req); next() })
+    router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
+  }
   // The shared allocation routes: assign, unassign, assign to me and assign
   // by count under the admin user's path, bulk assign under the journey's.
   // Assigned tab (Cancelled tab flag on): each table's Unassign acts on that table's ticked
@@ -3397,7 +3411,14 @@ function register (router) {
     })
     next()
   })
-  alloc.register(router, ROUTE_ROOT + '/' + ADMIN, ROUTE_ROOT)
+  // A stable iteration assigns to self only: the routes that assign to
+  // someone else are not registered, so their addresses are not found (S16).
+  var ASSIGN_OTHERS = /\/(assign-to-basic-user|assign-count|distribute-settings|distribute-review)$/
+  alloc.register(STABLE ? {
+    use: router.use.bind(router),
+    get: function (path) { if (!ASSIGN_OTHERS.test(path)) router.get.apply(router, arguments) },
+    post: function (path) { if (!ASSIGN_OTHERS.test(path)) router.post.apply(router, arguments) }
+  } : router, ROUTE_ROOT + '/' + ADMIN, ROUTE_ROOT)
   if (!opts.routeFilter) return registerM3AllocationRoutes(router)
   function keep (path) { return [].concat(path).some(opts.routeFilter) }
   registerM3AllocationRoutes({

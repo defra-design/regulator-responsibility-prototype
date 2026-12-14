@@ -140,8 +140,9 @@ function personaMiddleware (urlBase) {
     // The certificates pages carry the persona in their path, so the path
     // decides there: all-users is first release, admin-user and basic-user the
     // exploration (briefs/2026-12-09-v4-csoc-all-users.md).
-    var inPath = req.path.match(/\/certificates-of-compliance\/(all-users|admin-user|basic-user)(\/|$)/)
-    if (inPath) data[PERSONA_KEY] = inPath[1]
+    var inPath = req.path.match(/\/certificates-of-compliance\/(all-users|admin-user|basic-user|iteration-2)(\/|$)/)
+    // CSoC Iteration 2, the stable version, is all users (briefs/2026-12-14-stable-iterations.md)
+    if (inPath) data[PERSONA_KEY] = inPath[1] === 'iteration-2' ? 'all-users' : inPath[1]
     // So do registration, packaging data and approved people: first release
     // (and approved people's details in manage-organisation) is all-users, the
     // exploration names its role (briefs/2026-12-09-v4-reg-packaging-all-users.md)

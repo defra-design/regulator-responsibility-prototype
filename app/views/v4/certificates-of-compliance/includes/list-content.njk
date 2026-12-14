@@ -76,14 +76,16 @@
       {# ── Submissions tabs — multi-select assigns to a basic user.
            "Assign" is the primary action; "Assign to me" and "Unassign" sit
            beside it as secondary buttons. ── #}
-      <form method="post" action="{{ journeyBase }}/assign-to-basic-user" novalidate>
+      {# selfAssignOnly (a stable iteration): no Assign to someone else, so
+         Assign to me is the primary action and the form's default. #}
+      <form method="post" action="{{ journeyBase }}/{{ 'assign-to-me' if selfAssignOnly else 'assign-to-basic-user' }}" novalidate>
         <input type="hidden" name="{{ wf.subNav.param }}" value="{{ subNavValue }}">
         {% set multiSelect = true %}
-        {% set actionButtonText = _panelWords.assign %}
+        {% set actionButtonText = _words.assignToMe if selfAssignOnly else _panelWords.assign %}
         {% set actionButtonSecondary = false %}
         {% set secondaryButtonText = _words.unassign %}
         {% set secondaryButtonFormAction = journeyBase + "/unassign" %}
-        {% set tertiaryButtonText = _words.assignToMe %}
+        {% set tertiaryButtonText = false if selfAssignOnly else _words.assignToMe %}
         {% set tertiaryButtonFormAction = journeyBase + "/assign-to-me" %}
         {% set selectableWhen = 'all' %}
         {% set showSelectAll = true %}

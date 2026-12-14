@@ -2067,9 +2067,11 @@ function registerCdpMigrationRoutes (router) {
   // Mounted twice, on one session state (briefs/2026-12-09-v4-csoc-all-users.md):
   // first release as all-users, and the future admin user and basic user as an
   // exploration. Both render the templates in certificates-of-compliance/.
-  function csocMount (routeRoot, admin, folders, personaFor) {
-    var pattern = new RegExp('^' + routeRoot + '/(' + folders + '|distribute-settings|distribute-review)(/|$)')
+  function csocMount (routeRoot, admin, folders, personaFor, stable) {
+    // A stable iteration has no bulk assign, so not the journey root's distribute screens
+    var pattern = new RegExp('^' + routeRoot + '/(' + folders + (stable ? '' : '|distribute-settings|distribute-review') + ')(/|$)')
     return csocAllocation.createCsocAllocation({
+      stable: stable,
       routeRoot: routeRoot,
       viewRoot: BASE + '/certificates-of-compliance',
       admin: admin,
@@ -2099,6 +2101,10 @@ function registerCdpMigrationRoutes (router) {
   var csocExplore = csocMount(BASE + '/explorations/certificates-of-compliance', 'admin-user', 'admin-user|basic-user',
     function (key) { return key === 'team-lead' ? 'admin-user' : 'basic-user' })
   csocExplore.register(router)
+  // CSoC Iteration 2, the stable version for build: all users, assign to self
+  // only, no Previous years, no feature flags (briefs/2026-12-14-stable-iterations.md).
+  // Registered after all users, whose root guards it relies on.
+  csocMount(BASE + '/certificates-of-compliance', 'iteration-2', 'iteration-2', function () { return 'all-users' }, true).register(router)
 
   // Design explorations live under /v4/explorations/, apart from release
   // work (briefs/2026-11-13-v4-explorations-folder.md). Their old paths

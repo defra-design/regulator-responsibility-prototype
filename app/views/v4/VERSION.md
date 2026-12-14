@@ -48,6 +48,24 @@ release page links to them. The old paths (`/v4/regulator-index--*`,
 `/v4/organisation-view/…`) redirect. Brief:
 `briefs/2026-11-13-v4-explorations-folder.md`.
 
+## Stable versions for build (14 Dec 2026)
+
+The home page's Caseworking in CDP card lists stable iterations for each
+journey, above the design exploration. Only CSoC has one so far: Iteration 2,
+at `/v4/certificates-of-compliance/iteration-2/certificates`. It is the all
+users CSoC, mounted a second time by `csocMount(…, 'iteration-2', …, true)` in
+`cdp-migration.js` with `stable: true`. It shares the all users session, data,
+words and route code, so fixes and wording changes reach it; new features do
+not. It leaves out assign to others (those addresses and `producer-certificate`
+are not found), Previous years and activity on certificate details (empty
+blocks in `iteration-2/certificate-details.njk`), and every home page feature
+flag (`res.locals.ignoreFlags`). Its own templates are in
+`certificates-of-compliance/iteration-2/`. The details page extends the shared
+`certificate-details.njk`, so a new feature added there must sit in a named
+block that `iteration-2/certificate-details.njk` empties, or it reaches
+Iteration 2. Test: `tests/routes/v4-csoc-iteration-2.test.js`.
+Brief: `briefs/2026-12-14-stable-iterations.md`.
+
 ## What v4 owns, and what it shares with v3
 
 v4 runs without any v3 route, template, style or allocation code. Editing

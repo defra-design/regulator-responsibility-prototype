@@ -342,6 +342,12 @@
             variantsLabel: "Index page",
             body: "Baseline the existing system in CDP whilst enabling caseworking with the ability to allocate cases.",
             featureFlags: true,
+            stableVersions: [
+              { summaryText: "CSoC", links: [
+                { text: "Iteration 2", href: "/v4/certificates-of-compliance/iteration-2/certificates" }
+              ] },
+              { summaryText: "Registration", links: [] }
+            ],
             linkGroups: [
               { heading: "First release", links: [
                 { text: "Open prototype", href: "/v4/regulator-index?persona=all-users&view=first-release" }
@@ -522,6 +528,29 @@
                     <ul class="govuk-list govuk-!-margin-bottom-0">
                       <li><a href="/screen-wall/v4-csoc" class="govuk-link">CSoC</a></li>
                     </ul>
+                  {% endif %}
+
+                  {# Stable versions for build: one details per journey, its
+                     iterations inside (briefs/2026-12-14-stable-iterations.md) #}
+                  {% if option.stableVersions %}
+                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Stable versions for build</h5>
+                    {% for journey in option.stableVersions %}
+                      {% set journeyHtml %}
+                        {% if journey.links.length %}
+                          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                            {% for item in journey.links %}
+                              <li><a href="{{ item.href }}" class="govuk-link">{{ item.text }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      {% endset %}
+                      {{ govukDetails({
+                        summaryText: journey.summaryText,
+                        html: journeyHtml,
+                        classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
+                      }) }}
+                    {% endfor %}
                   {% endif %}
 
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}

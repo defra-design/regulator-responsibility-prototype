@@ -196,7 +196,8 @@
     {# Current year: not on a cancelled submission (its history lives on the
        current one), and not when the Activity section (flag
        a21-previous-submissions) replaces it further down (user, 17 Nov 2026). #}
-    {% set _submissionHistoryOn = data['a21-previous-submissions'] == 'on' %}
+    {# A stable iteration reads no feature flags (ignoreFlags, from its route) #}
+    {% set _submissionHistoryOn = data['a21-previous-submissions'] == 'on' and not ignoreFlags %}
     {% if not _submissionHistoryOn and cert.reviewStatus != 'Cancelled' and not snapshot %}
       <hr class="govuk-section-break govuk-section-break--l">
 
@@ -204,6 +205,8 @@
       {{ detailsSubmissionHistory({ words: words, cert: cert }) }}
     {% endif %}
 
+    {# Blocks a stable iteration leaves empty (iteration-2/certificate-details.njk) #}
+    {% block previousYears %}
     {% if not snapshot %}
     <hr class="govuk-section-break govuk-section-break--l">
 
@@ -215,9 +218,11 @@
       isStatement: cert.type == "compliance-scheme"
     }) }}
     {% endif %}
+    {% endblock %}
 
     {# Activity: system events and case notes, each submission event linking
        to the submission it was taken on. Flag a21-previous-submissions. #}
+    {% block activity %}
     {% if _submissionHistoryOn and not snapshot %}
       <hr class="govuk-section-break govuk-section-break--l">
       {% set showViewColumn = true %}
@@ -226,6 +231,7 @@
       {% set wf = { idParam: caseRef.name if caseRef else "orgId" } %}
       {% include "v4/includes/allocation/activity.njk" %}
     {% endif %}
+    {% endblock %}
 
     {# Accept and Cancel, at the bottom so regulators read everything first.
        The sticky-footer variant (stickyFooter) pins them instead. #}
