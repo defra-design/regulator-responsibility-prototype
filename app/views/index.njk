@@ -521,15 +521,6 @@
                     <div class="index__toast" role="status" aria-live="polite"></div>
                   {% endif %}
 
-                  {# One link per screen wall area; the wall is served only locally (app/lib/screen-wall.js) #}
-                  {% if option.featureFlags and screenWall %}
-                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Screen wall</h5>
-                    <ul class="govuk-list govuk-!-margin-bottom-0">
-                      <li><a href="/screen-wall/v4-csoc" class="govuk-link">CSoC</a></li>
-                    </ul>
-                  {% endif %}
-
                   {# Stable versions for build: one details per journey, its
                      iterations inside (briefs/2026-12-14-stable-iterations.md) #}
                   {% if option.stableVersions %}
@@ -551,6 +542,15 @@
                         classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
                       }) }}
                     {% endfor %}
+                  {% endif %}
+
+                  {# One link per screen wall area; the wall is served only locally (app/lib/screen-wall.js) #}
+                  {% if option.featureFlags and screenWall %}
+                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Screen wall</h5>
+                    <ul class="govuk-list govuk-!-margin-bottom-0">
+                      <li><a href="/screen-wall/v4-csoc" class="govuk-link">CSoC</a></li>
+                    </ul>
                   {% endif %}
 
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}
