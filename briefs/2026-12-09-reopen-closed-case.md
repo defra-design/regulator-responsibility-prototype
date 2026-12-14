@@ -89,6 +89,15 @@ Already covered elsewhere, not repeated: `briefs/2026-11-26-case-management-mode
 8. **Policy:** can a granted original be cancelled when an Accepted re-submission is the current record (S11)?
 9. **Grey IT spreadsheets:** the EA DR tracker and small producer tracker are the only related ones, with no tab summary for reopen or cancel. Not blocking; add a summary if wanted.
 
+### Answers (user, 14 Dec 2026)
+
+- **Q1:** B. Cancelling an accepted certificate or granted registration makes a separate, final cancellation record (who, reason). The decided case stays final.
+- **Q3:** only decided cases that can be cancelled: accepted certificates, and granted originals with no open re-submission.
+- **Q6:** no. A held closed case shows only the holder's name, as now.
+- **Q7:** keep it held and say why, with Unassign. Applies only if taking a decided case stays (open question below).
+- **Cancelled cases:** user, verbatim: "if a case has been cancelled, there is no further action and no need to assign".
+- **Open:** whether today's Assign to me and Unassign on an accepted certificate or granted registration stay, given B means nobody holds a decided case. Q2, Q4, Q5 and Q8 not yet asked.
+
 ## 3. Approach
 
 ## 4. Content
