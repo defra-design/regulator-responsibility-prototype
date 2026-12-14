@@ -76,7 +76,7 @@ area: v4 CSoC, Phase 1 (CSoC Iteration 2). Registration, packaging data and appr
   - 14 Dec 2026, from the Phase 1 proposal (user's choices): the brief covers Phase 1, CSoC only; registration, packaging data and approved people are later iterations. Cancel after accept stays in the prototype, ahead of the proposal. The proposal is saved in the repo.
 - **Assumptions:**
 
-**Clarity:** (14 Dec 2026, Phase 1) Scope 0.9 / 0.8 (CSoC only) · Users 0.6 / 0.6 (who assigns, Q16) · Data and rules 0.7 / 0.7 (cancel after accept ahead of the proposal, Q18; unassign, Q17). Earlier scores (13 Dec 2026): Goal and outcomes 0.8 / 0.8 · Users and evidence 0.7 / 0.7 (user need IDs not given) · Scope 0.8 / 0.7 (R03, T01, T02 to confirm) · Data and rules 0.7 / 0.7 (cancellation record is an Assumption) · Done 0.7 / 0.7 (cancellation part waits on the reopen brief).
+**Clarity:** (14 Dec 2026, Phase 1) Scope 0.9 / 0.8 (CSoC only) · Users 0.8 / 0.8 (Q16 answered) · Data and rules 0.7 / 0.7 (cancel after accept ahead of the proposal, Q18, with the architect). Earlier scores (13 Dec 2026): Goal and outcomes 0.8 / 0.8 · Users and evidence 0.7 / 0.7 (user need IDs not given) · Scope 0.8 / 0.7 (R03, T01, T02 to confirm) · Data and rules 0.7 / 0.7 (cancellation record is an Assumption) · Done 0.7 / 0.7 (cancellation part waits on the reopen brief).
 
 ## 2. Scenarios
 
@@ -170,10 +170,10 @@ From the `business-analyst` agent, 13 Dec 2026. R, G, N and T IDs are rows in th
 From the Phase 1 proposal (14 Dec 2026):
 
 16. **User and team.** Who assigns? The proposal says a team leader assigns a case to a caseworker. The brief says everyone has the same rights in the first release (G05, N05). The prototype keeps the admin user and the basic user. Does Phase 1 follow the proposal, so only the admin user assigns? **Answer (user, 14 Dec 2026):** Phase 1 is built on the all users pages, where everyone has the same rights; the admin user and basic user explorations are left as they are.
-17. **Architect.** The proposal audits `assigned` but not unassign. Does Phase 1 support Unassign, and is it audited? This affects S4, S14 and `2026-12-11-record-assign-and-unassign`.
+17. **Architect.** The proposal audits `assigned` but not unassign. Does Phase 1 support Unassign, and is it audited? This affects S4, S14 and `2026-12-11-record-assign-and-unassign`. **Answer (user, 14 Dec 2026):** keep Unassign on open CSoC cases, as built. It goes to the architect as a request for an unassign action and its audit entry.
 18. **Architect (request).** The proposal has no transition from `ACCEPTED`, so an accepted CSoC cannot be cancelled. The regulations require it (user, 26 Nov 2026). The prototype keeps cancel after accept, ahead of the proposal (user, 14 Dec 2026). How does the backend support it? This replaces the second half of Q11. The proposal does confirm that a cancel needs a reason.
-19. **User.** The proposal confirms notes and the case timeline in Phase 1. The brief keeps case history behind the `a21-previous-submissions` flag. For CSoC in Phase 1, does the flag come off?
-20. **User.** Build order: Q13 started with the family removal (R05), which is now a later iteration. What is the Phase 1 order? The CSoC slices under Approach are a suggestion.
+19. **User.** The proposal confirms notes and the case timeline in Phase 1. The brief keeps case history behind the `a21-previous-submissions` flag. For CSoC in Phase 1, does the flag come off? **Answer (user, 14 Dec 2026, verbatim):** "keep the box a feature flag for now - it will get released once we release approved people workfllows". So the note box and the activity history stay behind `a21-previous-submissions` on CSoC. The note limit (R14) is built in Phase 1 but shows only with the flag on.
+20. **User.** Build order: Q13 started with the family removal (R05), which is now a later iteration. What is the Phase 1 order? The CSoC slices under Approach are a suggestion. **Answer (user, 14 Dec 2026):** case IDs first, because D2 needs them on CSoC. The order is under Approach.
 
 ## 3. Approach
 
@@ -195,7 +195,7 @@ From a Plan agent's read of the code (14 Dec 2026). Line numbers are from that r
 
 **Build slices** (each its own commit): 1. D1, D2 and the Completed rules (R02, S7). 2. D5. 3. D6. 4. D3, D4, R06 and R14, once section 4 has their wording. 5. D7, after `2026-12-11-record-assign-and-unassign`.
 
-**Phase 1 slices, CSoC only (suggested, Q20):** 1. D2 and the Completed rules (R02, S7). 2. D5. 3. D3, D4, R06 and R14, once section 4 has their wording. 4. D7, after `2026-12-11-record-assign-and-unassign` and Q17. D1 and D6 wait for a later iteration.
+**Phase 1 slices, CSoC only (user, 14 Dec 2026, Q20):** 1. D5. 2. D2 and the Completed rules (R02, S7). 3. D3, D4, R06 and R14, once section 4 has their wording. 4. D7, after `2026-12-11-record-assign-and-unassign`. D1 and D6 wait for a later iteration.
 
 **Found in the code:** R03 on CSoC needs D5 first, because a new certificate after a cancellation has the same orgId. S13's producers have three rows each (a `-Cn` record beside a later submission); `-C2` and `-C5` are Not submitted.
 
