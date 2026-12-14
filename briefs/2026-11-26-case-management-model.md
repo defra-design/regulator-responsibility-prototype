@@ -1,6 +1,6 @@
 ---
 title: Update v4 to the case management model
-status: draft
+status: agreed
 started: 2026-11-26
 area: v4 CSoC, Phase 1 (CSoC Iteration 2). Registration, packaging data and approved people are later iterations.
 ---
@@ -171,9 +171,11 @@ From the Phase 1 proposal (14 Dec 2026):
 
 16. **User and team.** Who assigns? The proposal says a team leader assigns a case to a caseworker. The brief says everyone has the same rights in the first release (G05, N05). The prototype keeps the admin user and the basic user. Does Phase 1 follow the proposal, so only the admin user assigns? **Answer (user, 14 Dec 2026):** Phase 1 is built on the all users pages, where everyone has the same rights; the admin user and basic user explorations are left as they are.
 17. **Architect.** The proposal audits `assigned` but not unassign. Does Phase 1 support Unassign, and is it audited? This affects S4, S14 and `2026-12-11-record-assign-and-unassign`. **Answer (user, 14 Dec 2026):** keep Unassign on open CSoC cases, as built. It goes to the architect as a request for an unassign action and its audit entry.
-18. **Architect (request).** The proposal has no transition from `ACCEPTED`, so an accepted CSoC cannot be cancelled. The regulations require it (user, 26 Nov 2026). The prototype keeps cancel after accept, ahead of the proposal (user, 14 Dec 2026). How does the backend support it? This replaces the second half of Q11. The proposal does confirm that a cancel needs a reason.
+18. **Architect (request).** The proposal has no transition from `ACCEPTED`, so an accepted CSoC cannot be cancelled. The regulations require it (user, 26 Nov 2026). The prototype keeps cancel after accept, ahead of the proposal (user, 14 Dec 2026). How does the backend support it? This replaces the second half of Q11. The proposal does confirm that a cancel needs a reason. **Deferred (user, 14 Dec 2026):** with the architect; the prototype keeps cancel after accept in the meantime.
 19. **User.** The proposal confirms notes and the case timeline in Phase 1. The brief keeps case history behind the `a21-previous-submissions` flag. For CSoC in Phase 1, does the flag come off? **Answer (user, 14 Dec 2026, typing corrected at the user's request):** "Keep the box behind a feature flag for now. It will be released once we release the approved people workflows." So the note box and the activity history stay behind `a21-previous-submissions` on CSoC. The note limit (R14) is built in Phase 1 but shows only with the flag on. Clarified (user, 14 Dec 2026, typing corrected at the user's request): "Yes, I agree with the limit. It's just that the feature isn't being released yet, so when it is released I'll remove the flag." So the limit is agreed; the flag is only about release timing, and the user removes it at release.
-20. **User.** Build order: Q13 started with the family removal (R05), which is now a later iteration. What is the Phase 1 order? The CSoC slices under Approach are a suggestion. **Answer (user, 14 Dec 2026):** case IDs first, because D2 needs them on CSoC. The order is under Approach.
+20. **User.** Build order: Q13 started with the family removal (R05), which is now a later iteration. What is the Phase 1 order? The CSoC slices under Approach are a suggestion. **Answer (user, 14 Dec 2026):** case IDs first, because D2 needs them on CSoC. The order is under Approach. Confirmed (user, 14 Dec 2026): case IDs first, built by the session that wrote sections 3 to 5.
+
+**Agreed (user, 14 Dec 2026):** the brief, for Phase 1 (CSoC, all users pages). Q11 and Q18 stay with the architect; Q14 is filled by placeholders in section 4.
 
 ## 3. Approach
 
