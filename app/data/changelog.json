@@ -1,9 +1,26 @@
 {
-  "generatedAt": "2026-12-11T16:39:54.989Z",
+  "generatedAt": "2026-12-14T09:25:41.814Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Remove two includes nothing renders",
@@ -496,26 +513,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
           }
         ]
-      },
-      {
-        "slug": "tables-small-text-until-tablet",
-        "title": "style(v3): 14px table text below the tablet breakpoint",
-        "body": "Why caseworkers split-screen the service on a laptop, which drops the\nwindow below the tablet breakpoint, and the dense list tables need to\nstay readable there. Every v3 table now carries the GOV.UK modifier\ngovuk-table--small-text-until-tablet. GOV.UK Frontend v6 has no 14 step\non its type scale, so the official modifier only reaches 16px; one\nv3-scoped rule tightens it to 14px. The compact-table 16px rule now\napplies from tablet up only, so it no longer blocks the modifier.\nDesktop sizes are unchanged.",
-        "date": "2026-10-08",
-        "isoDate": "2026-10-08T10:30:06+01:00",
-        "fileCount": 126,
-        "commits": [
-          {
-            "sha": "7aed78a13f1c5d5b537259889969baeb1b0d7d08",
-            "shortSha": "7aed78a",
-            "subject": "style(v3): 14px table text below the tablet breakpoint",
-            "isoDate": "2026-10-08T10:30:06+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7aed78a13f1c5d5b537259889969baeb1b0d7d08"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "docs: delete the docs archive and the links to it",
@@ -1099,26 +1116,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/baf6a2e6418929058d4ad27a6d5f37da16b70ab5"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "refactor(views): lift the five detail fragments to v3 alongside their body",
-        "body": "detail-body.njk moved up to v3/includes in the previous commit but kept\nreaching down into main/includes for the five fragments it renders —\ndetail-status-block, detail-materials, detail-submission-history,\ndetail-previous-certificates and detail-action-buttons. A file at v3 level\ndepending on files at feature level means those five have v3 reach too, so they\nmove to sit beside it. 5 files move, 25 include lines across 10 caller files are\nrewritten, and nothing at v3 level now depends on main/.\n\nVerifying this one needed more care than the other moves, because four of the\nfive render conditionally. detail-submission-history wraps its table in\n{% if cert.submissionHistory %} with a \"No data\" fallback, so the records first\ntried exercised the empty branch and the fragment looked unreached. Certificates\ncarrying history (orgId 100167, 100245) render the table. The baseline set is\n14 URLs chosen so every one of the five is provably exercised: status-block on\n14, materials on 12, submission-history on 2, previous-certificates on 9,\naction-buttons on 10.\n\nCorrects an overstatement in the plan doc on the way. detail-materials is\nincluded from v3/caseworking/historical-certificates, which was given as proof\nits reach was already v3. The include line is real, so the path has to be\nmaintained — but that page renders none of it today: its list comes back with\nno rows and the detail page shows no materials table for any organisation or\nyear tried. The doc now says the reach is structural rather than demonstrated,\nand flags the empty caseworking list as a separate thing to look at.\n\nAlso records two hand-copies the move could not touch, because neither points\nat the shared file: exploration/auto-accept/includes/ keeps its own copies of\nfour of the five, and allocation/includes/detail-action-buttons.njk duplicates\nthe markup with no include at all. A hand-copy is invisible to a path rewrite,\nso it cannot fail loudly — it just stops matching. Both belong to the\nconsolidation step, not to a move.\n\nNo visual change: all 14 URLs render byte-identical HTML whitespace-normalised\nacross main, four allocation personas, two exploration folders, caseworking and\ncdp-migration option 2.\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T19:42:40+01:00",
-        "fileCount": 16,
-        "commits": [
-          {
-            "sha": "898c9062633542f7e679605eebb3b6f94973fb6b",
-            "shortSha": "898c906",
-            "subject": "refactor(views): lift the five detail fragments to v3 alongside their body",
-            "isoDate": "2026-09-17T19:42:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/898c9062633542f7e679605eebb3b6f94973fb6b"
-          }
-        ]
       }
     ],
     "coc-auto-accept": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
@@ -1617,6 +1634,23 @@
     "coc-notifications": [
       {
         "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "style(coc): Accepted CSoC tags are green, matching Met, in v3 and v4",
         "body": "The team asked to keep green for Accepted CSoCs, as changing the colour\nwould confuse users. Every CSoC \"Accepted\" tag in v3 (main, allocation,\nauto-accept, notifications, caseworking dashboard) and v4 goes from\ngovuk-tag--teal to govuk-tag--green. Met stays green.\n\nRegistration re-submission, enrolment and org-view \"Accepted\" tags are\nnot CSoCs and stay teal.",
         "date": "2026-11-09",
@@ -1924,6 +1958,23 @@
       }
     ],
     "caseworking-compliance-workflows": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "chore(coc): archive the certificates of compliance exploration",
@@ -2451,26 +2502,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dcf47d4d1d80ad76b740c4bb27bb8d8e1a809200"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "Compliance checking: evidence data for packaging checks (pom-*)",
-        "body": "",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T08:48:19+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "60c426a398330907497a2ffe7d589c3ab4ca9ff2",
-            "shortSha": "60c426a",
-            "subject": "Compliance checking: evidence data for packaging checks (pom-*)",
-            "isoDate": "2026-07-10T08:48:19+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/60c426a398330907497a2ffe7d589c3ab4ca9ff2"
-          }
-        ]
       }
     ],
     "caseworking-submission-allocation": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "docs: delete the docs archive and the links to it",
@@ -3143,23 +3194,6 @@
             "subject": "fix for team lead banners",
             "isoDate": "2026-07-15T16:30:20+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1949ba074600fc7578d80ab2169e044294aa12f6"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Use teal tag for Accepted status across the prototype",
-        "body": "Swap every 'Accepted' status tag from blue/green to govuk-tag--teal, and\ndefine .govuk-tag--teal globally in application.scss (GOV.UK ships this teal\nas 'turquoise'; aliased and styled with the same shade/tint method as the\nbuilt-in tag colours). Covers main, allocation, auto-accept, notifications,\nexploration and the enrolment/packaging/org-view POCs. Filter and select\ncontrols labelled 'Accepted' are untouched — they are not tags.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T12:27:00+01:00",
-        "fileCount": 31,
-        "commits": [
-          {
-            "sha": "06ab58dea6289cc556d8804338f4fe9491cfe7f4",
-            "shortSha": "06ab58d",
-            "subject": "Use teal tag for Accepted status across the prototype",
-            "isoDate": "2026-07-10T12:27:00+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/06ab58dea6289cc556d8804338f4fe9491cfe7f4"
           }
         ]
       }
@@ -4476,6 +4510,23 @@
     "cdp-migration-option-2": [
       {
         "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "docs(user-needs): load the November 2026 log, with ACC, FEE and DAT needs",
         "body": "The log grows from 49 to 68 needs and adds three activities: accounts\nand approved persons (ACC), fees and payments (FEE), and data access and\nreporting (DAT). Nine needs were renumbered (MON-04, MON-05, INV-03 to\nINV-08, NFR-03). Each keeps its prototype status under its new ID, and\ncrosswalk.october2026 maps old to new. The 19 new needs, including the\nones now under a reused ID, are Not assessed.\n\nLive docs, journey maps, audits, scenarios, two v3 template comments\nand the open briefs now cite the new IDs. Change records, done briefs\nand archived docs keep the IDs they were written with. CLAUDE.md and\nCLAUDE-REFERENCE.md list the new prefixes.",
         "date": "2026-11-24",
@@ -4973,26 +5024,94 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bb4b03e4803a6acac87765dc518cf17063cc03b"
           }
         ]
-      },
-      {
-        "slug": "option-2-packaging-data-decision-corrections",
-        "title": "fix(cdp-migration): show an inset and real errors on the option 2 packaging data decision",
-        "body": "Why the cannot-resubmit line rendered as a warning, with a black icon and\nbold text, where the live service shows a plain grey-bar inset. It states a\nconsequence of the submission's state rather than warning the reader off an\naction. The wording is unchanged; only the component around it is. The accept\nand reject forms also failed with bracketed placeholder errors, which are now\nreal messages carried word for word from the CDP packaging data route and\norg-single-view-poc, so nothing here is invented.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-22",
-        "isoDate": "2026-09-22T11:15:22+01:00",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "189dcb60f94c15971f0d67e457493b99220fcb68",
-            "shortSha": "189dcb6",
-            "subject": "fix(cdp-migration): show an inset and real errors on the option 2 packaging data decision",
-            "isoDate": "2026-09-22T11:15:22+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/189dcb60f94c15971f0d67e457493b99220fcb68"
-          }
-        ]
       }
     ],
     "cdp-migration-option-2-1": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 certificates: an accepted certificate's details page has Unassign, as a pending one does",
+        "body": "Whoever takes an accepted certificate to cancel can now undo it on the\nsame page, without going back to the list. A cancelled certificate is\nunchanged: its row shows only while someone holds it, with no link.",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:19:23Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "d37bd40bd0add6ecb0d5fdde0ad2f418b6a8b7c3",
+            "shortSha": "d37bd40",
+            "subject": "v4 certificates: an accepted certificate's details page has Unassign, as a pending one does",
+            "isoDate": "2026-12-14T09:19:23Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d37bd40bd0add6ecb0d5fdde0ad2f418b6a8b7c3"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 certificates: an accepted certificate nobody holds shows Assign to me on its details page",
+        "body": "So a regulator can find an accepted certificate by search and take it to\ncancel, without scrolling a long Completed tab. Same link as a pending\ncase. A cancelled one still shows the row only while someone holds it, and\na decided case still has no Unassign link. The reopen brief\n(briefs/2026-12-09-reopen-closed-case.md) revisits this.",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T08:48:28Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "82830e139f34cb0328e64af04f3289eb00cee5b3",
+            "shortSha": "82830e1",
+            "subject": "v4 certificates: an accepted certificate nobody holds shows Assign to me on its details page",
+            "isoDate": "2026-12-14T08:48:28Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/82830e139f34cb0328e64af04f3289eb00cee5b3"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 registration: a completed registration someone holds now names them on its page, and in search when cancelled",
+        "body": "Same rule as certificates (0e41ff55). Someone can take a completed\nregistration, to cancel a granted one for example, but its page had no\nAssigned to row and search said Not applicable on a cancelled one. The row\nhas no link: Unassign stays on the list. Packaging data is unchanged, as an\naccepted submission cannot be cancelled.",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T17:17:21Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "9d3d042b544cd4981f77319eea2622504b0c5e61",
+            "shortSha": "9d3d042",
+            "subject": "v4 registration: a completed registration someone holds now names them on its page, and in search when cancelled",
+            "isoDate": "2026-12-11T17:17:21Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9d3d042b544cd4981f77319eea2622504b0c5e61"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 certificates: a completed certificate someone holds now names them, in search and on its page",
+        "body": "Search said Not applicable and the details page had no Assigned to row,\neven after someone took the certificate from Completed. Both now name the\nholder, on the producer's current submission only. Actioned by is\nunchanged. The details row has no link: Unassign stays on the list.\n\nReplaces, for certificates, the 9 Dec 2026 decision that a completed case\nshows no Assigned to row.",
+        "date": "2026-12-11",
+        "isoDate": "2026-12-11T16:41:54Z",
+        "fileCount": 7,
+        "commits": [
+          {
+            "sha": "0e41ff551ad7f33a8448bea094ea9422f4bb3b37",
+            "shortSha": "0e41ff5",
+            "subject": "v4 certificates: a completed certificate someone holds now names them, in search and on its page",
+            "isoDate": "2026-12-11T16:41:54Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0e41ff551ad7f33a8448bea094ea9422f4bb3b37"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "v4 approved people: search the applications by organisation name or ID",
@@ -5415,91 +5534,6 @@
             "subject": "v4 approved people: Status comes before Application type, and more space above Application history",
             "isoDate": "2026-12-09T14:07:27Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/b1828f90d4541e097f5138599204a15f98fecf1e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 Defra footer words move into the chrome words file; v4 words brief closes",
-        "body": "v4 pages read the footer's email, phone number, hours and link labels from\nv4/includes/chrome.content.md (user, 9 Dec 2026); v3 keeps them in\nlayouts/main.njk. VERSION.md gains the rule that every v4 word lives in a\nwords file. Every page unchanged against HEAD, in normal and edit mode.\n\nBrief: briefs/2026-12-08-all-v4-words-in-words-files.md",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T14:06:41Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "86354ad186222ddae6f61587162e2f4ed295d223",
-            "shortSha": "86354ad",
-            "subject": "v4 Defra footer words move into the chrome words file; v4 words brief closes",
-            "isoDate": "2026-12-09T14:06:41Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/86354ad186222ddae6f61587162e2f4ed295d223"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the new applications view has no tabs, and each card says its application type",
-        "body": "New applications are only ever for an approved person, so ?view=new shows\nthe approved person panel on its own. The delegated people tab is gone\nfrom this view: its cards were people already accepted, never an\napplication on the list. The full organisation page keeps its 4 tabs.\n\nCopy-from-user: chat, 9 Dec 2026 (\"set application type as approved person in the summary card\")",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T14:05:23Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "db0da83ca5d11decca49711dc0f4ee10a7eaa2eb",
-            "shortSha": "db0da83",
-            "subject": "v4 approved people: the new applications view has no tabs, and each card says its application type",
-            "isoDate": "2026-12-09T14:05:23Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/db0da83ca5d11decca49711dc0f4ee10a7eaa2eb"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: rejecting goes through a check page, as CSoC cancelling does",
-        "body": "The reject page's button is now Continue. The chosen reason is kept per\napplication and shown on a new check page with Organisation, the\napplicant and the reason (with Change), an inset, a green confirm button\nand Cancel. Confirming makes the decision exactly as before. The same\nguards run on every step; a second Confirm opens the organisation page\nwithout a refusal. The rejected banner is a placeholder for now.\n\nBrief: briefs/2026-12-09-reject-application-check-answers.md",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T13:50:30Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "0c89f46ae001f60bac8d3b308ca2eb6af5a5c6ba",
-            "shortSha": "0c89f46",
-            "subject": "v4 approved people: rejecting goes through a check page, as CSoC cancelling does",
-            "isoDate": "2026-12-09T13:50:30Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0c89f46ae001f60bac8d3b308ca2eb6af5a5c6ba"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the Completed tab's notice is a placeholder",
-        "body": "It will say how long an application stays in the tab. The link to the\norganisation details page goes with the old wording.\n\nCopy-from-user: chat, 9 Dec 2026 (\"remove Showing applications from the last 12 months ... include a placeholder which describes how long data stays in this tab for\")",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T13:23:44Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "1649c56e9d5bbe1bd2d9e1b59d082c7e5cec743a",
-            "shortSha": "1649c56",
-            "subject": "v4 approved people: the Completed tab's notice is a placeholder",
-            "isoDate": "2026-12-09T13:23:44Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1649c56e9d5bbe1bd2d9e1b59d082c7e5cec743a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: a placeholder message replaces the Verify manually tag",
-        "body": "Everything not auto accepted needs verifying by hand, so one message\nunder the heading says so on the work tabs (not Completed), in place of\na tag on each Companies House row and card.\n\nCopy-from-user: chat, 9 Dec 2026 (\"remove the verify manually tag and have a message at the top ... have it as placeholder for now\")",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T13:21:37Z",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "524bfabe2072e8e65f39eb431a118dd80b093f06",
-            "shortSha": "524bfab",
-            "subject": "v4 approved people: a placeholder message replaces the Verify manually tag",
-            "isoDate": "2026-12-09T13:21:37Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/524bfabe2072e8e65f39eb431a118dd80b093f06"
           }
         ]
       }
@@ -6162,6 +6196,23 @@
     "direct-registrants-compliance-checks": [
       {
         "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "docs: delete the docs archive and the links to it",
         "body": "Delete the 59 archived docs in app/docs/*/archive/ and the six topic\nfolders that only held an archive. Move the three research docs still\ncited by live docs (Grey IT feature gaps, data comparison evidence base,\nspreadsheet landscape analysis) to caseworking/research/, where their\nlinks already pointed. Move the v4 CSoC register data beside its doc in\ncertificates-of-compliance/audits/.\n\nUnwrap links to deleted docs and keep their text. The journey map and CSoC\nstate model are regenerated from their models; the journey map generator\nnow shows a source label without a link when its doc is gone. Remove the\ntwo archived accessibility children from /assessments. Remove pointers\nto the archive from CLAUDE-REFERENCE and two skills. CLAUDE-AGENTS now\nsays superseded docs are deleted, not archived.",
         "date": "2026-12-02",
@@ -6514,6 +6565,23 @@
       }
     ],
     "caseworking-data-comparison": [
+      {
+        "slug": null,
+        "title": "Data: store certificates, organisations and submissions in the production shape",
+        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
+        "date": "2026-12-14",
+        "isoDate": "2026-12-14T09:24:43Z",
+        "fileCount": 50,
+        "commits": [
+          {
+            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
+            "shortSha": "c7ac8f0",
+            "subject": "Data: store certificates, organisations and submissions in the production shape",
+            "isoDate": "2026-12-14T09:24:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "feat(data): every producer has its own registration and packaging data files",

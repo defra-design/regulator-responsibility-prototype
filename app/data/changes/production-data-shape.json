@@ -1,0 +1,38 @@
+{
+  "slug": "production-data-shape",
+  "title": "Store the prototype's data in the same shape as production",
+  "type": "change",
+  "categories": [
+    "data"
+  ],
+  "date": "2026-12-14",
+  "summary": "The mock data behind the certificates, organisations and submissions now uses the field names and values of the production services. Every page looks and works the same.",
+  "why": "The prototype stored its data with its own field names and values. Engineers build from the production services. So each talk about data needed a translation first. Now the stored data uses the same shape and values as production. Data that production does not have yet is kept in a separate part, marked as not in production. This shows clearly what aligns and what is new.\n\n**What changed**\n\n- Each certificate of compliance has four parts that match a production service: the case, the declaration, the organisation and the people.\n- Each organisation has the production organisation fields. This includes an ID in the production format and its nation as a country code.\n- Registration, packaging data and approved people submissions keep all their fields. Each also gets a case in the production shape.\n- A certificate that was never submitted has no case and no declaration, as in production.\n\n**Why it helps**\n\n- Designers and engineers use the same field names and values, for example a case state of SUBMITTED, ACCEPTED or CANCELLED.\n- The part marked as not in production is a list of what production must add to support the design.\n- New mock data can be checked against the production services.\n\n**What did not change**\n\n- Every page, list, filter and download shows the same data as before. All 1,537 v3 and v4 pages were compared, and none changed.\n- No data is lost. Organisation IDs and submission references do not change.",
+  "businessRules": "### The parts of a certificate record\n\n| Part | Production service | Examples of fields |\n|---|---|---|\n| `case` | Case management | `stateId` (SUBMITTED, ACCEPTED, CANCELLED), `nation`, `producerType`, `timeline` |\n| `declaration` | Waste Obligations | `obligationYear`, `obligations` per material with Met or NotMet, `isRegulation43Compliant` |\n| `organisation` | Waste Organisations | `id` (a UUID), `referenceNumber` (the organisation ID the prototype shows), `businessCountry` (GB-ENG, GB-SCT, GB-WLS, GB-NIR) |\n| `persons` | Account API | `firstName`, `lastName`, `jobTitle`, `telephoneNumber`, `serviceRole` |\n| `notInProduction` | None: prototype only | the material name \"Paper / Card\", type labels, the signer's role and date, earlier submissions |\n\n### Rules\n\n- A certificate that was never submitted has only `organisation` and `notInProduction`.\n- An organisation has the same UUID in every data file.\n- A v4 regulator's nation comes from the organisation's `businessCountry`. It gives the same nation as the old rule for every organisation.\n- Some values in `notInProduction` are empty (`cancelReason`, `actionTime`, `cancelNote`). Production has these fields. They are kept there only to tell an empty value from a missing one.\n\n### Where to find it\n\n- Each data file starts with a note (`_productionShape`). It names the production code each part comes from, how IDs and dates are made, and the assumptions.\n- The full plan, scenarios and checks are in the brief `briefs/2026-12-13-production-data-shape.md`.",
+  "milestones": [
+    "cdp-migration-option-2-1"
+  ],
+  "pagesHeading": "Pages that read this data (they look the same)",
+  "pages": [
+    {
+      "label": "v4 certificates of compliance",
+      "url": "/v4/certificates-of-compliance/all-users/certificates"
+    },
+    {
+      "label": "v4 certificate details",
+      "url": "/v4/certificates-of-compliance/all-users/certificate-details?orgId=100167"
+    },
+    {
+      "label": "v4 registration details",
+      "url": "/v4/registration/registration-details?ref=R26EP4033701777"
+    },
+    {
+      "label": "v4 packaging data details",
+      "url": "/v4/packaging-data/submission-details?ref=R26EP1224436521"
+    },
+    {
+      "label": "v4 approved people",
+      "url": "/v4/approved-persons"
+    }
+  ]
+}
