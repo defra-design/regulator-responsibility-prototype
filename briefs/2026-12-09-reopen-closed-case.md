@@ -22,15 +22,15 @@ area: v4 allocation, every workflow (registration, packaging data, approved peop
   - 13 Dec 2026: v4 now follows the case management backend (`briefs/2026-11-26-case-management-model.md`). In the backend a decided case is final: it cannot be assigned, unassigned or actioned, and a cancellation after acceptance is a second case of its own type, which nothing creates yet (`app/docs/cdp-across-journeys/audits/v4-against-production-code.md` R01, R02). The Completed tab will have no Assign actions for anything accepted. User, verbatim: "i think we need to explore how to re-open and cancel a case based on this".
 - **Outcomes** (chosen by the user, 14 Dec 2026):
   - A regulator finds a decided case by search, takes it from its details page and cancels it, without the admin user's help.
-  - The cancellation shows as its own record beside the decision, with who, the reason and the date. The decision is not overwritten.
+  - A cancelled registration shows as one case whose final state is Cancelled, with who, the reason and the date, and its submission history shows it was Granted first. The backend may record the cancellation as a separate record; the regulator does not see two cases. User, verbatim (14 Dec 2026): "this is fine on the backend but in reality the user ants to see the granted state is now cancelled. we record the state changes in the submision history. its congusing to show it as granted then cancelled as 2 different cases. so its fine for backend to record as 2 different things, but front end it needs to be clear that the user has cancelled and the final state is cnacelled with a history of it being granted".
   - A regulator never holds a closed case they cannot act on without being told why, and they can always unassign it.
   - User, verbatim: "cancelled only applies to refgiatration and CSoC". Only registration and CSoC have a closed case that can be taken.
-- **Done looks like** (chosen by the user, 14 Dec 2026): in v4 all users, search for a granted registration and an accepted certificate, assign each to me, and cancel it. Each shows the decision plus a separate cancellation record. Completed offers Assign on nothing that cannot be cancelled.
+- **Done looks like** (chosen by the user, 14 Dec 2026): in v4 all users, search for a granted registration and an accepted certificate, assign each to me, and cancel it. Each then shows as Cancelled, with who, the reason and the date, and its submission history shows the decision and then the cancellation. Completed offers Assign on nothing that cannot be cancelled.
 - **In scope:** v4 all users pages, registration and CSoC.
   - Assign to me and Unassign on the details page of a closed case that can be cancelled (built 14 Dec: `82830e13`, `d37bd40b`, `8d7c7ff8`).
   - Registration: only cases that can be cancelled can be taken from Completed, and a held decided registration stays in Completed, as CSoC already does (S7, S12, S13, S21).
   - Registration: S1, a held granted original whose re-submission opens stays held, with a message and Unassign (Q7).
-  - Registration: the cancellation as its own record, in v4's read layer (Q1, Approach 2A).
+  - Registration: a cancelled registration is one case, final state Cancelled, with Granted then Cancelled in its submission history (Q1, refined 14 Dec 2026).
   - The "cancelled" activity row with its reason, for registration, unless `2026-12-11-record-assign-and-unassign` brings it first (Q4).
 - **Out of scope:**
   - CSoC's cancellation record (case management brief D7) and the CSoC Completed rules (built there, `ad9a3798`): that brief owns them.
@@ -86,6 +86,7 @@ From `business-analyst`, 14 Dec 2026. Read from the code only; nothing was walke
 | S22 | Back link and banner after Assign to me, Unassign and Cancel | Back link to the tab the case is now in; banner once; after Cancel the cancelled state | `allocation-layer.js` `tabFor`; VAL-S-072 | DS | Banner handled. CSoC all users, walked 14 Dec by `?caseId=`: the Back link goes to the last list tab the session saw, Unassigned when there is none, not to Completed. This predates the 14 Dec links |
 | S23 | Excel export, Team workload, tab counts, regulator index | Counts move with the case; the export keeps its own shape, no Assigned to column | `briefs/2026-11-26-case-management-model.md` S28 | DS | **Not checked** |
 | S24 | Packaging data and approved people | No Assign on a decided case on details. A decided application is only transferred (stopgap) | User, 11 and 14 Dec | LC | Handled on details; the list still offers Assign on Completed (S12) |
+| S25 | A granted registration is cancelled; its submission history is read (flag on) | History shows Submitted, then Granted, then Cancelled with who and the reason (C1, user, 14 Dec 2026) | `cdp-migration.js` `registrationActivity`; `app/lib/state/decisions.js` line 69 | DS, LC | **Gap**, walked 14 Dec on `R25EP0599503257`: after the cancel the history shows "Registration submitted" and "Cancelled registration … Reason: Test reason", and "Granted registration by Thomas Ng" is gone. The seeded Granted event is used only when no decision is stored, so the cancel replaces it |
 
 Already covered elsewhere, not repeated: `briefs/2026-11-26-case-management-model.md` S7–S13, S17–S21, S30 (this brief resolves its S8 and S9); `briefs/2026-12-02-action-only-assigned-cases.md`; `briefs/2026-12-09-assign-to-me-on-details-pages.md`; `briefs/2026-12-11-record-assign-and-unassign.md`; catalogue VAL-S-005, VAL-S-037, VAL-S-071 to 074, CSA-S-149, 150, 165, 168, 171.
 
@@ -117,6 +118,7 @@ Already covered elsewhere, not repeated: `briefs/2026-11-26-case-management-mode
 ### Answers (user, 14 Dec 2026)
 
 - **Q1:** B. Cancelling an accepted certificate or granted registration makes a separate, final cancellation record (who, reason). The decided case stays final.
+  - **Refined at Content (user, 14 Dec 2026):** that is the backend. On screen a registration is one case: final state Cancelled, with a history of it being Granted. User, verbatim (14 Dec 2026): "this is fine on the backend but in reality the user ants to see the granted state is now cancelled. we record the state changes in the submision history. its congusing to show it as granted then cancelled as 2 different cases. so its fine for backend to record as 2 different things, but front end it needs to be clear that the user has cancelled and the final state is cnacelled with a history of it being granted".
 - **Q3:** only decided cases that can be cancelled: accepted certificates, and granted originals with no open re-submission.
 - **Q6:** no. A held closed case shows only the holder's name, as now.
 - **Q7:** keep it held and say why, with Unassign.
@@ -152,6 +154,7 @@ Drafted 14 Dec 2026. **Chosen (user, 14 Dec 2026):** 1A, 2A, 4 and 5 as recommen
    - B. Design now, build with registration's later iteration: this brief stops at an agreed design for registration.
    - C. This brief builds everything, including CSoC's D7, and the case management brief points here.
 2. **A registration cancellation as its own record (Q1 B)**
+   - **Superseded at Content (user, 14 Dec 2026, Q1 refined):** on screen there is one case, final state Cancelled, so no second record is shown. This is what the prototype does today; the history shows Granted then Cancelled.
    - A. Read layer, as D7 for CSoC. Cancel still writes Cancelled to the shared state, so v3 sees it as now (`VERSION.md`: "A grant, accept or cancel in v4 shows in v3"). v4 shows the Granted original as it was, plus a Cancelled record with who, reason and date. Nothing in `app/lib/state/` or `app/lib/data/` changes. **Recommended.**
    - B. A stored record in the shape of the 10 `-Cn` rows in `app/data/submissions.json`, kept in v4's session. The shared state is not written, so v3 no longer sees a v4 cancellation.
 3. **Dropped (user, 14 Dec 2026, Q5).** The Reg 32(3) and 32(5) cancel flow (registration only; wording all placeholders; no date picker)
@@ -172,26 +175,23 @@ Each line is reused word for word from the named file, or is a placeholder. Noth
 |---|---|---|---|
 | Registration details, a held granted original whose re-submission has opened (S1) | Message in place of the decision buttons | [Placeholder text] | Placeholder: a new variant in `app/views/v4/includes/allocation/holder-message.content.md` |
 | Registration details, same case (S1) | Assigned to row: holder and link | Assigned to / Unassign | Existing: `app/views/v4/includes/allocation/assigned-to.content.md` `assignedTo`, `unassign`, unchanged |
-| Registration details, the Granted original after it is cancelled | Submission status row | Granted | Existing: the status value, as today |
-| Registration details, the cancellation record | Rows: who, when, why | {verb} by / {verb} date / Reason, with {verb} Cancelled | Existing: `app/views/v4/registration/registration-details.content.md` `submissionDetails.rows` |
-| Registration details, the cancellation record | Browser tab title | **Open (C2)** | Existing for the original: `registration-details.content.md` `pageTitle`, "{orgName} - Registration submission details - GOV.UK". CSoC has its own: `certificate-details.content.md` `cancelledPageTitle` |
-| Registration details, the cancellation record | Banner after cancelling | Registration has been cancelled / {orgName}'s registration has been cancelled / The organisation has been notified by email. | Existing: `registration-details.content.md` `banners.cancel` |
-| Registration list, Completed | The cancellation's own row: status tag | Cancelled | Existing: the status value, as today (its colour is keyed in `app/routes/v4/cdp-migration.js` line 119; no words file) |
+| Registration details, a cancelled registration | Submission status row | Cancelled | Existing: the status value, as today |
+| Registration details, a cancelled registration | Rows: who, when, why | {verb} by / {verb} date / Reason, with {verb} Cancelled | Existing: `app/views/v4/registration/registration-details.content.md` `submissionDetails.rows` |
+| Registration details, a cancelled registration | Browser tab title | {orgName} - Registration submission details - GOV.UK | Existing: `registration-details.content.md` `pageTitle` (C2, user, 14 Dec 2026: "Same as details page") |
+| Registration details, the same case, after cancelling | Banner | Registration has been cancelled / {orgName}'s registration has been cancelled / The organisation has been notified by email. | Existing: `registration-details.content.md` `banners.cancel` |
+| Registration list, Completed | The case's one row: status tag | Cancelled | Existing: the status value, as today (its colour is keyed in `app/routes/v4/cdp-migration.js` line 119; no words file) |
 | Registration list, Completed | Who cancelled it | Actioned by | Existing: `app/views/v4/includes/allocation/table-cells.content.md` `columns.actionedBy` |
-| Registration details, Submission history (feature flag only) | Cancelled event, with who and the reason | Cancelled registration / by {name} / Reason: {reason} | Existing: `registration-details.content.md` `historyFlag.activityEvents.cancelled`; `app/views/v4/includes/allocation/activity.content.md` `by`, `reason` |
-| Registration details, between the Granted original and its cancellation record | A way from one to the other | **Open (C1)** | See below |
+| Registration details, Submission history (feature flag only) | Granted event, then the cancelled event with who and the reason | Granted registration / Cancelled registration / by {name} / Reason: {reason} | Existing: `registration-details.content.md` `historyFlag.activityEvents.granted`, `.cancelled`; `app/views/v4/includes/allocation/activity.content.md` `by`, `reason` |
 
-**C2, open.** The cancellation record's browser tab title: reuse the details page's, or a placeholder of its own, as CSoC has.
-
-**C1, open.** How does a reader get from the Granted original to its cancellation record, and back? CSoC's precedent is a "View submission" link in its Submission history table (`certificate-details.content.md` `submissionHistory.viewSubmission`). Registration's history section shows only with the `a21-previous-submissions` flag on, so without the flag there is no way between them. The shared `activity.content.md` `viewSubmission` is "View submission from {date} (opens in new tab)"; CSoC's is "View submission" with no new-tab words.
+**C1, answered (user, 14 Dec 2026):** one case, so no link between two records. The regulator lands on the registration they cancelled, now Cancelled; its submission history shows it was Granted and is now Cancelled. User, verbatim: "they land on the oriignal which is now cancelled. submission history shows it eas granted and now canclled". The submission history shows only with the `a21-previous-submissions` flag on (open: see Plan).
 
 **Content designer's findings** (14 Dec 2026; for the user to decide, not decisions):
 
 1. The reason row is "Reason" on registration (`registration-details.content.md` line 72) and "Reason for cancellation" on CSoC (`certificate-details.content.md` line 71). "Cancelled by" and "Cancelled date" match.
 2. The cancel banner differs from CSoC's: "Registration has been cancelled" / "The organisation has been notified by email." against "{Document} cancelled" / "{Document} has been cancelled and an email sent to the {producer}." The registration title's noun also differs from its other banners, which say "Submission has been…".
-3. The cancel route lands on the original's details page (`cdp-migration.js` around line 2876). With the original kept Granted, "Registration has been cancelled" there clashes with the status. The banner belongs on the cancellation record, or the route lands there (Plan).
+3. *(Resolved by C1.)* The cancel route lands on the original's details page (`cdp-migration.js` around line 2876). With the original kept Granted, "Registration has been cancelled" there clashes with the status. The banner belongs on the cancellation record, or the route lands there (Plan).
 4. Without the flag, the reason shows only on the cancellation record, not in a history. "Reason: {reason}" in the history differs from CSoC's "Reason" column.
-5. C1: choose between the shared "View submission from {date} (opens in new tab)" and CSoC's "View submission"; the new-tab words fit only if the link opens a new tab.
+5. *(Moot: no link, C1.)* C1: choose between the shared "View submission from {date} (opens in new tab)" and CSoC's "View submission"; the new-tab words fit only if the link opens a new tab.
 
 ### Transfer stopgap, approved people (user, 11 Dec 2026)
 
