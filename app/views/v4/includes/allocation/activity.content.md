@@ -49,4 +49,6 @@ approvedPeopleEvents:
   autoApproved: "[Body]"
   removed: "[Body]"
   notified: "[Body]"
+  # An organisation transferred to another regulator, then its name
+  transferred: "[Body]"
 ---

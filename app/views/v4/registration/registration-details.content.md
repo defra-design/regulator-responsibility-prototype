@@ -132,5 +132,7 @@ historyFlag:
     resubmission-queried: Queried re-submission
     resubmission-accepted: Accepted re-submission
     resubmission-rejected: Rejected re-submission
+    # An unassign from the case (brief 2026-12-11-record-assign-and-unassign)
+    unassigned: Unassigned
 # ── END feature flag: Showing previous submissions on the current submission ──
 ---

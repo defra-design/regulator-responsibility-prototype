@@ -1,6 +1,6 @@
 ---
 title: Record assign and unassign on every v4 section
-status: agreed
+status: done
 started: 2026-12-11
 area: v4 allocation on registration, packaging data and approved people
 ---
@@ -121,10 +121,22 @@ Every piece of user-facing wording this change adds, changes or removes. Claude 
 
 ## 6. Verification
 
-Filled in during the Verify step.
+Verified 14 December 2026, in a subagent and then again after one fix.
 
-- `npm test`:
-- Copy check:
-- Snapshot compare (pages changed vs expected):
-- Scenarios walked:
-- Commit:
+- `npm test`: 36 suites, 805 tests pass. That includes 4 new tests for recording, one of which covers cases with no stored entry.
+- Copy check: `node scripts/check-copy.js` passes (exit 0).
+- Snapshot compare (`before-record-assign-and-unassign` → `after-record-assign-and-unassign`): 1,540 pages, 6 changed, 0 new. The brief expected none. All 6 are `/v4/approved-persons/assign-case-to-me?id=app-9501` to `app-9506`. The crawler follows that GET link, which assigns the case and opens the organisation page. That page now shows one new row, "Assigned to Rachel Adams by Rachel Adams". So the change comes from this work, as built. The row's time is in 24-hour form ("16:50"), which the snapshot does not mask, so these 6 pages will show as changed on every later compare. No other page changed, including v3 and `/v4/explorations/`.
+- Scenarios walked (curl, all users persona, history flag on):
+  - Pass: S1, S2, S3, S4, S9, S12, S13, S14, S15, S16, S17, and approved people from both the list and the details links. Certificates are unchanged: the certificates routes file has no diff, and `record()` makes the same call there as before.
+  - S5 and S6 failed on the first walk. `allocations()` gave every case with no stored entry its producer's holder, decided cases included. `assignFamilies` then compared after that fill-in, so nothing moved: no row, and the decided submission left Completed.
+  - Fix: `allocations()` fills in open cases only, and `assignFamilies` compares the stored entries. On the re-walk, R26EP2728293031-R1's packaging gets one row, the Rejected R26EP2728293031 gets none and stays held by no one, packaging Completed stays at 322 and registration Completed at 324.
+  - The same fix means a decided registration (a Granted original, say) no longer takes its producer's holder. To cancel it, an admin user first assigns it, as `save()` already expects. This is what the plan's "stop giving decided cases a holder (S6)" requires.
+  - S7: not walkable, because no producer has two open cases in one list. It passes in a simulation on the real layer: both cases end with the first person, one row each.
+  - S8: July to December packaging passes, and registration does not move. The January to June half is checked in code only, because no producer has both open.
+  - S10: grant, the packaging data accept and the approved people accept each give one decision row and no "Unassigned" row. Refuse, cancel, reject and re-submission decisions were not walked.
+  - S11: not walkable, because a re-submission cannot be made to arrive in the UI. Covered by a unit test.
+- Questions raised by the walk, not changed:
+  - Assigning a Granted original (allowed, so it can be cancelled) adds an "Assigned" row after "Granted".
+  - An assign made from `/v4/explorations/` organisation view (`organisation-view.js:420`) now writes rows into the sections' histories. Its pages look the same.
+  - Approved people assign rows sort by local time to the minute, but transfer rows sort by UTC to the second. In summer time, or within one minute, the order could be wrong. Nothing shows it today.
+- Stale on `/assessments`: v4 allocation (CA-14, its scenarios and accessibility), as the plan says. Not re-assessed here.

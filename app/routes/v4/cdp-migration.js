@@ -662,7 +662,28 @@ var REG_SESSION = {
   GRANT_SUCCESS: 'a21r-grant-success',
   QUERY_SUCCESS: 'a21r-query-success',
   REFUSE_SUCCESS: 'a21r-refuse-success',
-  CANCEL_SUCCESS: 'a21r-cancel-success'
+  CANCEL_SUCCESS: 'a21r-cancel-success',
+  ALLOCATION_EVENTS: 'a21r-allocation-events'
+}
+
+// One assign or unassign on a registration or packaging data case's history,
+// kept in the session (brief 2026-12-11-record-assign-and-unassign). Dated as
+// a decision is (app/lib/state/decisions.js), so the two sort together; seq
+// orders events and decisions that share a minute (S12).
+function recordCaseAllocation (req, storeKey, overrides, ref, byName, toName) {
+  var bag = req.session.data[storeKey] || {}
+  var list = bag[ref] = bag[ref] || []
+  var now = new Date()
+  var decided = ((overrides[ref] || {}).historyEntries || []).length
+  list.push({
+    type: toName ? 'assigned' : 'unassigned',
+    to: toName || '',
+    by: byName || pageContent.load('v4/includes/allocation/activity').unknownUser,
+    date: now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+    time: now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+    seq: 2 * decided + list.length / 1000
+  })
+  req.session.data[storeKey] = bag
 }
 
 var REG_LIST_URL = '/' + version + BASE + '/registration/index'
@@ -732,7 +753,10 @@ var regAllocation = allocationLayer.createAllocation({
   // re-submissions show in Assigned to me (user, 12 Nov 2026).
   seedFamilyHolders: { 171819: ADMIN_USER_ID, 717273: ADMIN_USER_ID },
   // The producer's packaging data goes with its registration.
-  afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) }
+  afterSave: function (req, owners) { pdAllocation.assignFamilies(req, owners) },
+  onAllocate: function (req, ref, byName, toName) {
+    recordCaseAllocation(req, REG_SESSION.ALLOCATION_EVENTS, getStatusOverrides(req), ref, byName, toName)
+  }
 })
 listWordsOnWf(regAllocation, 'registration')
 
@@ -784,7 +808,10 @@ var pdAllocation = allocationLayer.createAllocation({
   // As registration's: these producers' re-submissions arrive Unassigned.
   seedUnassignedFamilies: ['272829', '686970'],
   // As registration's: Sun Europa and Euro Packaging for Assigned to me.
-  seedFamilyHolders: { 900117: ADMIN_USER_ID, 565758: ADMIN_USER_ID }
+  seedFamilyHolders: { 900117: ADMIN_USER_ID, 565758: ADMIN_USER_ID },
+  onAllocate: function (req, ref, byName, toName) {
+    recordCaseAllocation(req, PD_SESSION.ALLOCATION_EVENTS, getPackagingOverrides(req), ref, byName, toName)
+  }
 })
 listWordsOnWf(pdAllocation, 'packagingData')
 
@@ -822,7 +849,27 @@ var apAllocation = allocationLayer.createAllocation({
   subNavParam: null,
   // Page 1 holds new applications only (briefs/2026-12-07-approved-people-three-pages.md).
   allRows: function (req) { return loadRequests(req, false, 'new') },
-  rowsFor: function (req) { return loadRequests(req, false, 'new') }
+  rowsFor: function (req) { return loadRequests(req, false, 'new') },
+  // On the organisation's history, which apHistoryFor reads (brief
+  // 2026-12-11-record-assign-and-unassign). seq orders it against a decision
+  // in the same minute (S12).
+  onAllocate: function (req, id, byName, toName) {
+    var row = loadRequests(req, false, 'new').filter(function (r) { return r.id === id })[0]
+    if (!row) return
+    var orgId = row.record.orgId
+    var now = new Date()
+    var date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    var time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+    var decided = ((getApplicationOverrides(req)[id] || {}).historyEntries || []).length
+    var earlier = ((req.session.data[AP_SESSION.HISTORY] || {})[orgId] || []).length
+    recordApEvent(req, orgId, {
+      event: toName ? 'assigned' : 'unassigned',
+      to: toName || '',
+      by: byName || undefined,
+      sortKey: toIsoDateTime(date, time),
+      seq: 2 * decided + earlier / 1000
+    })
+  }
 })
 listWordsOnWf(apAllocation, 'approvedPersons')
 
@@ -985,7 +1032,8 @@ var PD_SESSION = {
   STATUS_OVERRIDES: decisions.STORES.packaging,
   ACCEPT_SUCCESS: 'a21p-accept-success',
   REJECT_SUCCESS: 'a21p-reject-success',
-  QUERY_SUCCESS: 'a21p-query-success'
+  QUERY_SUCCESS: 'a21p-query-success',
+  ALLOCATION_EVENTS: 'a21p-allocation-events'
 }
 
 var PD_LIST_URL = '/' + version + BASE + '/packaging-data/index'
@@ -1281,7 +1329,8 @@ function apActivityLabels () {
   return Object.assign({}, allocationWorkflows.approvedPersonsActivityLabels(), {
     autoApproved: activityWords.approvedPeopleEvents.autoApproved,
     removed: activityWords.approvedPeopleEvents.removed,
-    notified: activityWords.approvedPeopleEvents.notified
+    notified: activityWords.approvedPeopleEvents.notified,
+    transferred: activityWords.approvedPeopleEvents.transferred
   })
 }
 
@@ -1800,6 +1849,7 @@ function recordApEvent (req, orgId, event) {
   var now = new Date()
   // Kept in the session, so read raw (load).
   var activityWords = pageContent.load('v4/includes/allocation/activity')
+  if (event.by === undefined) delete event.by
   ;(bag[orgId] = bag[orgId] || []).push(Object.assign({
     kind: 'system',
     by: user.name || user.roleLabel || activityWords.currentUser,
@@ -1850,15 +1900,21 @@ function apHistoryFor (req, orgId) {
       items.push({ kind: 'system', event: 'removed', detail: p.name, by: p.removal.by, reason: p.removal.reason, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) })
       items.push({ kind: 'system', event: 'notified', detail: p.name, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) + 'b' })
     }
-    ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry) {
-      items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time) })
+    ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry, i) {
+      items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time), seq: 2 * i + 1 })
     })
   })
   ;((req.session.data[AP_SESSION.HISTORY] || {})[orgId] || []).forEach(function (e) { items.push(e) })
   ;((req.session.data[AP_SESSION.NOTES] || {})[orgId] || []).forEach(function (n) {
     items.push({ kind: 'note', author: n.author, text: n.text, timestamp: n.timestamp, sortKey: n.timestamp })
   })
-  return items.sort(function (a, b) { return a.sortKey < b.sortKey ? 1 : (a.sortKey > b.sortKey ? -1 : 0) })
+  return items.sort(function (a, b) { return a.sortKey < b.sortKey ? 1 : (a.sortKey > b.sortKey ? -1 : sameMinute(a, b)) })
+}
+
+// Two history rows in the same minute: the later of an assign or unassign
+// and a decision first, when both carry seq (S12).
+function sameMinute (a, b) {
+  return a.seq != null && b.seq != null ? b.seq - a.seq : 0
 }
 
 // Nominating without removing anyone: the nominee joins the page as a pending
@@ -2558,7 +2614,10 @@ function registerCdpMigrationRoutes (router) {
       querySuccess: querySuccess,
       refuseSuccess: refuseSuccess,
       cancelSuccess: cancelSuccess,
-      activity: registrationActivity(req, historyFamily, submission.refNumber, { notesKey: registrationNotesKey(submission.refNumber) }),
+      activity: registrationActivity(req, historyFamily, submission.refNumber, {
+        notesKey: registrationNotesKey(submission.refNumber),
+        events: req.session.data[REG_SESSION.ALLOCATION_EVENTS]
+      }),
       addCommentUrl: REG_DETAILS_BASE + '/add-note',
       commentError: takeCaseNoteError(req, registrationNotesKey(submission.refNumber)),
       activityLabels: registrationActivityLabels(),
@@ -2654,8 +2713,8 @@ function registerCdpMigrationRoutes (router) {
     var urlFor = opts.urlFor || detailsUrlFor
     var items = []
     var viewUrl = null
-    function add (event, e) {
-      items.push({
+    function add (event, e, extra) {
+      items.push(Object.assign({
         viewUrl: viewUrl,
         kind: 'system',
         event: event,
@@ -2664,7 +2723,7 @@ function registerCdpMigrationRoutes (router) {
         dateText: e.date || '',
         timeText: displayTime(e.time),
         sortTime: new Date((e.date || '') + ' ' + (e.time || '')).getTime() || 0
-      })
+      }, extra))
     }
     rows.forEach(function (row) {
       viewUrl = row.refNumber === currentRef ? null : urlFor(row.refNumber)
@@ -2673,14 +2732,18 @@ function registerCdpMigrationRoutes (router) {
       var override = overrides[row.refNumber]
       var entries = (override && override.historyEntries) || []
       if (entries.length) {
-        entries.forEach(function (e) { add(prefix + String(e.action).toLowerCase(), e) })
+        entries.forEach(function (e, i) { add(prefix + String(e.action).toLowerCase(), e, { seq: 2 * i + 1 }) })
       } else {
         var seeded = seededDecision(row, opts.statusOf ? opts.statusOf(row) : null)
         if (seeded) add(prefix + seeded.action.toLowerCase(), seeded)
       }
+      // Assigns and unassigns in this session, never in historyEntries (S14).
+      ;((opts.events || {})[row.refNumber] || []).forEach(function (e) {
+        add(e.type, e, { viewUrl: null, to: e.to, seq: e.seq })
+      })
     })
     if (opts.notesKey) items = items.concat(caseNoteItems(req, opts.notesKey))
-    return items.sort(function (a, b) { return b.sortTime - a.sortTime })
+    return items.sort(function (a, b) { return (b.sortTime - a.sortTime) || sameMinute(a, b) })
   }
 
   // "13:20:54" as GOV.UK time: 1:20pm, or 9am on the hour.
@@ -3301,6 +3364,7 @@ function registerCdpMigrationRoutes (router) {
     var stored = transferAnswers(req)[request.id]
     if (!stored) return res.redirect(transferUrlFor(request.id))
     delete transferAnswers(req)[request.id]
+    recordApEvent(req, request.record.orgId, { event: 'transferred', detail: regulatorFor(stored.regulator).name, reason: stored.reason })
 
     var transfers = req.session.data[AP_SESSION.TRANSFERS] || {}
     transfers[request.record.orgId] = stored
@@ -3561,7 +3625,8 @@ function registerCdpMigrationRoutes (router) {
         overrides: getPackagingOverrides(req),
         statusOf: function (r) { return r.packagingStatus },
         urlFor: pdDetailsUrlFor,
-        notesKey: 'packaging:' + ref
+        notesKey: 'packaging:' + ref,
+        events: req.session.data[PD_SESSION.ALLOCATION_EVENTS]
       }),
       addCommentUrl: PD_DETAILS_BASE + '/add-note',
       commentError: takeCaseNoteError(req, 'packaging:' + ref),

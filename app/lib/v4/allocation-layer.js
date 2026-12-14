@@ -436,8 +436,9 @@ function createAllocation (config) {
     return map
   }
 
-  // A row with no entry yet (a new re-submission, say) takes its producer's
-  // holder. An empty string is a deliberate unassign, so it is left alone.
+  // An open row with no entry yet (a new re-submission, say) takes its
+  // producer's holder; a decided one stays held by no one (S6). An empty
+  // string is a deliberate unassign, so it is left alone.
   function allocations (req) {
     seed(req)
     var bag = req.session.data[keys.ALLOCATIONS] || {}
@@ -447,7 +448,10 @@ function createAllocation (config) {
       families(req).forEach(function (ids, key) {
         var owner = familyOwner(req, bag, ids, key, byId) || outside[key]
         if (!owner) return
-        ids.forEach(function (id) { if (!(id in bag)) bag[id] = owner })
+        ids.forEach(function (id) {
+          var row = byId[String(id)]
+          if (!(id in bag) && row && isActive(row)) bag[id] = owner
+        })
       })
     }
     return bag
@@ -458,6 +462,7 @@ function createAllocation (config) {
   // else; the producer's decided cases stay held by no one.
   function save (req, bag, changed) {
     if (config.familyKeyOf) {
+      var before = Object.assign({}, bag)
       var fam = families(req)
       var byId = rowsById(req)
       var keyOf = {}
@@ -479,10 +484,33 @@ function createAllocation (config) {
       })
       req.session.data[keys.LAST_HOLDERS] = last
       req.session.data[keys.ALLOCATIONS] = bag
+      // One row per case, naming who holds it at the end: each case clicked,
+      // and each of its producer's cases that moved with it (brief
+      // 2026-12-11-record-assign-and-unassign, S5, S7).
+      var moved = {}
+      changed.forEach(function (id) { moved[id] = true })
+      Object.keys(bag).forEach(function (id) { if ((bag[id] || '') !== (before[id] || '')) moved[id] = true })
+      Object.keys(moved).forEach(function (id) { emit(req, id, bag[id]) })
       if (config.afterSave) config.afterSave(req, owners)
       return
     }
     req.session.data[keys.ALLOCATIONS] = bag
+  }
+
+  // What an assign or unassign records (onAllocate), naming the case's
+  // holder: '' or none is an unassign.
+  function emit (req, id, holderId) {
+    if (!config.onAllocate) return
+    var user = req.session.data.currentUser || {}
+    var toName = holderId ? (holderId === user.id ? user.name : nameOf(holderId)) || holderId : undefined
+    config.onAllocate(req, id, user.name, toName)
+  }
+
+  // A route's record of one case. A section that moves a producer's cases
+  // together records in save() instead, from the final state.
+  function record (req, id, toName) {
+    if (config.familyKeyOf || !config.onAllocate) return
+    config.onAllocate(req, id, (req.session.data.currentUser || {}).name, toName)
   }
 
   // A final decision (grant, refuse, accept, reject, cancel) leaves that case
@@ -519,11 +547,21 @@ function createAllocation (config) {
   }
 
   // Give each producer in `owners` to its holder ('' releases it).
+  // Decided cases stay held by no one (S6).
   function assignFamilies (req, owners) {
-    var bag = allocations(req)
+    // The stored entries, before allocations() fills in the new owner, so a
+    // case with no entry yet still counts as moved (S5).
+    seed(req)
+    var bag = req.session.data[keys.ALLOCATIONS] || {}
+    var byId = rowsById(req)
     families(req).forEach(function (ids, key) {
       if (!(key in owners)) return
-      ids.forEach(function (id) { bag[id] = owners[key] })
+      ids.forEach(function (id) {
+        var row = byId[String(id)]
+        if (!row || !isActive(row) || (bag[id] || '') === (owners[key] || '')) return
+        bag[id] = owners[key]
+        emit(req, id, bag[id])
+      })
     })
     req.session.data[keys.ALLOCATIONS] = bag
   }
@@ -781,10 +819,6 @@ function createAllocation (config) {
 
     function backToList (req, res, value, tab) {
       res.redirect(listUrl(value, encodeURIComponent(tab || 'unassigned')))
-    }
-
-    function record (req, id, toName) {
-      if (config.onAllocate) config.onAllocate(req, id, (req.session.data.currentUser || {}).name, toName)
     }
 
     // Assign: remember the selection, then into bulk assign with the
@@ -1142,7 +1176,7 @@ function createAllocation (config) {
     var bag = allocations(req)
     if (bag[id]) return false
     bag[id] = userId
-    if (config.onAllocate) config.onAllocate(req, id, (req.session.data.currentUser || {}).name, nameOf(userId))
+    record(req, id, nameOf(userId))
     save(req, bag, [id])
     return true
   }
@@ -1152,7 +1186,7 @@ function createAllocation (config) {
     var bag = allocations(req)
     if (!bag[id]) return false
     bag[id] = ''
-    if (config.onAllocate) config.onAllocate(req, id, (req.session.data.currentUser || {}).name)
+    record(req, id)
     save(req, bag, [id])
     return true
   }

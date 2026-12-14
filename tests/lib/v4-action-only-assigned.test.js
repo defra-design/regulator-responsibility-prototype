@@ -160,3 +160,83 @@ test('details-page Assign to me and Unassign change only an open case, for the a
   hit('/unassign-case', 'A')
   expect(alloc.detailLocals(req, 'A').unassignSuccess).toBe(false)
 })
+
+// Brief 2026-12-11-record-assign-and-unassign: a section that moves a
+// producer's cases together records one row per case that moved, naming who
+// holds it at the end; a decided case gets no holder and no row; reading the
+// allocations records nothing (S3, S5, S6, S11).
+describe('recording assign and unassign', () => {
+  function recording () {
+    const s = setup()
+    const events = []
+    const pd = [
+      { ref: 'P', orgId: '1', status: 'Pending', name: 'A' },
+      { ref: 'P-done', orgId: '1', status: 'Accepted', name: 'A' }
+    ]
+    const make = (key, rows, extra) => layer.createAllocation(Object.assign({
+      key,
+      urlBase: '/v4/' + key,
+      listPage: 'index',
+      idField: 'ref',
+      rowLabelField: 'name',
+      statusField: 'status',
+      poolStatus: 'Pending',
+      activeStatuses: ['Pending', 'Queried'],
+      workloadColumns: [],
+      familyKeyOf: row => row.orgId,
+      seed: () => {},
+      allRows: () => rows,
+      rowsFor: () => rows,
+      onAllocate: (req, id, by, to) => events.push([key, id, to || 'unassigned', by])
+    }, extra))
+    let alloc
+    // As the routes do: packaging takes its producers from registration.
+    const pdAlloc = make('pd', pd, { familyOwners: req => alloc.ownersByFamily(req) })
+    alloc = make('test', s.rows, { afterSave: (req, owners) => pdAlloc.assignFamilies(req, owners) })
+    return Object.assign(s, { alloc, events, pdBag: () => s.req.session.data['a21-pd-allocations'] })
+  }
+
+  test('assign records each open case that moved, here and in the other process, and not a decided one', () => {
+    const { alloc, req, events, pdBag } = recording()
+    req.session.data['a21-test-allocations'] = { A: '', 'A-R1': '', B: '' }
+    req.session.data['a21-pd-allocations'] = { P: '', 'P-done': '' }
+    expect(alloc.assignOne(req, 'A', 'me')).toBe(true)
+    expect(events).toEqual([
+      ['test', 'A', 'Me', 'Me'],
+      ['test', 'A-R1', 'Me', 'Me'],
+      ['pd', 'P', 'Me', 'Me']
+    ])
+    expect(pdBag()['P-done']).toBe('')
+  })
+
+  test('a case with no stored entry still records, and a decided one stays held by no one', () => {
+    const { alloc, req, events, pdBag } = recording()
+    req.session.data['a21-test-allocations'] = { A: '', 'A-R1': '', B: '' }
+    req.session.data['a21-pd-allocations'] = {}
+    expect(alloc.assignOne(req, 'A', 'me')).toBe(true)
+    expect(events).toContainEqual(['pd', 'P', 'Me', 'Me'])
+    expect(events.filter(e => e[1] === 'P-done')).toEqual([])
+    expect(pdBag()['P-done'] || '').toBe('')
+    expect(pdBag().P).toBe('me')
+  })
+
+  test('unassign records each case that was held', () => {
+    const { alloc, req, events } = recording()
+    req.session.data['a21-test-allocations'] = { A: 'me', 'A-R1': 'me', B: '' }
+    req.session.data['a21-pd-allocations'] = { P: 'me', 'P-done': '' }
+    expect(alloc.unassignOne(req, 'A')).toBe(true)
+    expect(events).toEqual([
+      ['test', 'A', 'unassigned', 'Me'],
+      ['test', 'A-R1', 'unassigned', 'Me'],
+      ['pd', 'P', 'unassigned', 'Me']
+    ])
+  })
+
+  test('a re-submission taking its producer\'s holder on a read records nothing', () => {
+    const { alloc, req, rows, events } = recording()
+    req.session.data['a21-test-allocations'] = { A: 'me', B: '' }
+    alloc.stamp(req, rows)
+    expect(req.session.data['a21-test-allocations']['A-R1']).toBe('me')
+    expect(events).toEqual([])
+  })
+})
