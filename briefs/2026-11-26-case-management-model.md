@@ -151,13 +151,24 @@ From the `business-analyst` agent, 13 Dec 2026. R, G, N and T IDs are rows in th
 
 ## 3. Approach
 
-- **Existing component or pattern to reuse:**
-- **Reuse across journeys or keep isolated:**
+From a Plan agent's read of the code (14 Dec 2026). Line numbers are from that read; check them again before building.
 
-| Option | What it means | Recommended | Chosen |
+- **Existing component or pattern to reuse:** `govukCharacterCount` for the note limit (`activity.njk:44-53`); the list messages include, which already shows success and error together (`list-messages.njk:21, 58`), for bulk assign; the address alias middleware (`app/routes/v4/index.js:48-56`) for redirects from old addresses; `buildCancellationRows` (`coc-utils.js:671-712`) for the cancellation record. v4 has no not-found page, and the components package has none: a new v4 template extending `layouts/v4.njk`, with placeholder wording. v3's error pages are not reused.
+- **Reuse across journeys or keep isolated:** v4 only, shared across CSoC, registration, packaging data and approved people. Nothing in `app/lib/state/` or `app/lib/data/` changes, so v3 is not affected.
+
+| # | Decision | Options | Chosen |
 |---|---|---|---|
-| A | | | |
-| B | | | |
+| D1 | Producer-level allocation (R05) | A delete it; B drop only the config; C keep it behind a flag | **C, keep behind a flag, off by default** (user, 14 Dec 2026), so it can come back as the future enhancement. With the flag off, whether the admin user's Assigned to me keeps registration and packaging sample rows (seeded per case) is open for the plan. The 5 tests that check producer-level allocation (`tests/lib/v4-action-only-assigned.test.js`) run with the flag on, or change with the user's agreement. |
+| D2 | Assignee after a decision (R03) | A the allocation keeps active holders only, history from `actionedBy` and `reviewedBy`; B a v4 key keeps the last assignee | **A** (recommended). The shared release (`app/lib/state/certificates.js:116-124`, also called by v3) would remove a kept holder anyway. Nothing decided sits in a work tab; Completed has no Assign except Granted and Accepted (Q1). |
+| D3 | Not found (R13, S17-S20) | A lookups return nothing for another nation, and one helper renders a v4 not-found page; B middleware that parses ids | **A** (recommended). CSoC is already filtered by nation; only its redirect changes. |
+| D4 | No nation (S21) | A a session flag set by `?persona=no-nation`, checked first; B a nation per user inside the pool check | **A** (recommended). There is no user switcher: personas are `?persona=` links on the index (`app/views/index.njk:363-364`), and the page address resets the persona (`allocation-layer.js:137-145`). |
+| D5 | Case IDs (T01, T02) | A translate at the edge: checkboxes and addresses carry the case id, everything inside stays keyed as now; B re-key the v4 allocation; C production paths | **A, with the production case id (ULID) in every section** (user, 14 Dec 2026). Old addresses redirect. Most v4 details addresses change in the snapshot. |
+| D6 | New file on an open case (S2) | A one row per open case, the newest file shown, the older file linked; B two rows with the holder copied | **A** (recommended). The case keeps its status: a Queried case stays Queried (user, 14 Dec 2026). Registration has no sample of this (every re-submission follows a decision), so the second file is modelled on the case. Packaging samples: `R26EP7845704704`, `R25EP7071727374`. |
+| D7 | Cancellation record (R01, S13) | A worked out in v4's read layer, no stored change; B a new wrapper in `submissions.json` | **A** (recommended). v3 keeps reading the `-Cn` records as Cancelled. |
+
+**Build slices** (each its own commit): 1. D1, D2 and the Completed rules (R02, S7). 2. D5. 3. D6. 4. D3, D4, R06 and R14, once section 4 has their wording. 5. D7, after `2026-12-11-record-assign-and-unassign`.
+
+**Found in the code:** R03 on CSoC needs D5 first, because a new certificate after a cancellation has the same orgId. S13's producers have three rows each (a `-Cn` record beside a later submission); `-C2` and `-C5` are Not submitted.
 
 ## 4. Content
 
