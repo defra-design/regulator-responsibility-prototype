@@ -33,6 +33,7 @@ var listView = require('../../lib/v4/allocation-list-view')
 var allocationLayer = require('../../lib/v4/allocation-layer')
 var searchTermRules = require('../../lib/v4/search-term')
 var certificateState = require('../../lib/state/certificates')
+var caseIds = require('../../lib/v4/csoc-case-ids')
 var WF = workflows.certificates
 // The relevant year the list page is scoped to ("2026 relevant year" in the
 // caption). Used to name export files.
@@ -77,6 +78,22 @@ var ADMIN = opts.admin || 'admin-user'
 // folder, which the exploration renders too. The admin list is all-users'.
 var VIEW = version + (opts.viewRoot || ROUTE_ROOT)
 var ADMIN_LIST = VIEW + '/all-users/certificates'
+// The all users pages pick a case by its production case id, in addresses,
+// forms and checkboxes (brief 2026-11-26-case-management-model.md, D5).
+// Inside, everything stays keyed by orgId; register() translates on the way in.
+var CASE_IDS = ADMIN === 'all-users'
+// The id a link or form carries for this certificate.
+function caseRef (orgId) {
+  return CASE_IDS ? { name: 'caseId', value: caseIds.caseIdFor(orgId) || '' } : { name: 'orgId', value: String(orgId) }
+}
+function caseQuery (orgId) {
+  var ref = caseRef(orgId)
+  return ref.name + '=' + encodeURIComponent(ref.value)
+}
+// The admin list's workflow: its links and checkboxes carry the case id.
+var LIST_WF = CASE_IDS ? Object.create(WF, { idField: { value: 'caseId' }, idParam: { value: 'caseId' } }) : WF
+// The case pages an old ?orgId= address is sent on from.
+var CASE_PAGES = /^\/[^/]+\/(certificate-details|accept-certificate|cancel-certificate|cancel-certificate-check|cancel-certificate-email-preview|cancelled-submission|email-cancelled|assign-case-to-me|unassign-case)$/
 
 var SESSION_KEYS = {
   ALLOCATIONS: KEY_PREFIX + 'allocations',
@@ -297,7 +314,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
   var view = VIEW
 
   function detailsUrl (orgId) {
-    return base + '/certificate-details?orgId=' + encodeURIComponent(orgId)
+    return base + '/certificate-details?' + caseQuery(orgId)
   }
 
   // The record with this session's decisions applied, or null once it has
@@ -318,7 +335,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
   }
 
   function locals (cert, extra) {
-    return Object.assign({ cert: cert, orgId: cert.orgId, journeyBase: base, version: version }, extra || {})
+    return Object.assign({ cert: cert, orgId: cert.orgId, caseRef: caseRef(cert.orgId), journeyBase: base, version: version }, extra || {})
   }
 
   function reasonLocals (cert, reasonKey) {
@@ -397,7 +414,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
       return res.render(view + '/cancel-certificate', locals(cert, cancelErrors(cert)))
     }
     req.session.data[SESSION_KEYS.CANCEL_REASON] = { orgId: orgId, reason: reason }
-    res.redirect(base + '/cancel-certificate-check?orgId=' + encodeURIComponent(orgId))
+    res.redirect(base + '/cancel-certificate-check?' + caseQuery(orgId))
   })
 
   router.get(path + '/cancel-certificate-check', function (req, res) {
@@ -406,7 +423,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     // No reason chosen for this producer yet, so ask for one.
     var reasonKey = heldCancelReason(req, cert)
-    if (!reasonKey) return res.redirect(base + '/cancel-certificate?orgId=' + encodeURIComponent(cert.orgId))
+    if (!reasonKey) return res.redirect(base + '/cancel-certificate?' + caseQuery(cert.orgId))
     res.render(view + '/cancel-certificate-check', reasonLocals(cert, reasonKey))
   })
 
@@ -427,7 +444,7 @@ function registerDecisionRoutes (router, persona, personaKey, allocationKey) {
     if (!cert) return
     var reasonKey = req.body['cancel-reason']
     if (!CANCEL_REASON_TEMPLATES[reasonKey]) {
-      return res.redirect(base + '/cancel-certificate?orgId=' + encodeURIComponent(orgId))
+      return res.redirect(base + '/cancel-certificate?' + caseQuery(orgId))
     }
     if (saveFails(req, orgId)) return res.redirect(detailsUrl(orgId))
     certificateState.cancel(req, SESSION_KEYS.STATUS_OVERRIDES, orgId, cancelTemplateFor(reasonKey, cert), _nextEventMs(req, orgId))
@@ -1014,6 +1031,7 @@ var buildEventLog = require('../../lib/data/certificates').buildEventLog
 var reportWorkbook = require('../../lib/report-workbook')
 function enrichCertificates (overrides) {
   return enrichAllCertificates(overrides).filter(function (c) { return inRegulatorPool(c.orgId) })
+    .map(function (c) { return Object.assign({}, c, { caseId: caseIds.caseIdFor(c.orgId) }) })
 }
 
 // ============================================
@@ -1637,9 +1655,9 @@ function journeyBaseFor (persona) {
 
 function submissionUrlsFor (cert, journeyBase) {
   return {
-    detailsUrl: journeyBase + '/certificate-details?orgId=' + encodeURIComponent(cert.orgId),
+    detailsUrl: journeyBase + '/certificate-details?' + caseQuery(cert.orgId),
     // v4's own copy of main's page (CSOC-02), under the persona's journey.
-    snapshotUrl: journeyBase + '/cancelled-submission?orgId=' + encodeURIComponent(cert.orgId)
+    snapshotUrl: journeyBase + '/cancelled-submission?' + caseQuery(cert.orgId)
   }
 }
 
@@ -1931,7 +1949,7 @@ function registerM3AllocationRoutes (router) {
       data.cancellationsTab = { data: data.unheldCancellations, count: data.unheldCancellations.length }
     }
 
-    var listLocals = listView.buildListLocals(WF, data, {
+    var listLocals = listView.buildListLocals(LIST_WF, data, {
       tabSpecs: cancelledTabOn ? cancelledTabSpecs(adminWords.cancelledTabFlag) : null,
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
@@ -2082,8 +2100,9 @@ function registerM3AllocationRoutes (router) {
       assignSuccess: assignSuccess,
       unassignSuccess: unassignSuccess,
       // The Assign to me and Unassign links in the Assigned to row.
-      assignToMeUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/assign-case-to-me?orgId=' + encodeURIComponent(orgId),
-      unassignUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/unassign-case?orgId=' + encodeURIComponent(orgId),
+      assignToMeUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/assign-case-to-me?' + caseQuery(orgId),
+      unassignUrl: '/' + version + ROUTE_ROOT + '/' + ADMIN + '/unassign-case?' + caseQuery(orgId),
+      caseRef: caseRef(orgId),
       // Only the person it is assigned to can action it (user, 2 Dec 2026).
       holder: alloc.detailLocals(req, orgId),
       previousCertificates: buildPreviousCertificates(cert),
@@ -2108,7 +2127,7 @@ function registerM3AllocationRoutes (router) {
     var orgId = req.body.orgId
     var text = req.body['comment-text']
     var currentUser = req.session.data['currentUser'] || {}
-    var detailsUrl = '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?orgId=' + encodeURIComponent(orgId)
+    var detailsUrl = '/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?' + caseQuery(orgId)
     if (!text || !text.trim()) {
       req.session.data[SESSION_KEYS.COMMENT_ERROR] = true
       // To the top, where the error summary takes focus and links to the note.
@@ -2132,7 +2151,7 @@ function registerM3AllocationRoutes (router) {
       var cert = enrichCertificates(req.session.data[SESSION_KEYS.STATUS_OVERRIDES] || {}).find(function (c) { return c.orgId === orgId })
       if (!cert) return res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificates')
       if (alloc.isActive(cert) || cert.reviewStatus === 'Accepted') change(req, orgId)
-      res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?orgId=' + encodeURIComponent(orgId))
+      res.redirect('/' + version + ROUTE_ROOT + '/' + ADMIN + '/certificate-details?' + caseQuery(orgId))
     })
   }
   detailAllocationRoute('assign-case-to-me', function (req, orgId) {
@@ -3312,6 +3331,7 @@ function buildCsocReport (req, res, next) {
 }
 
 function register (router) {
+  if (CASE_IDS) router.use(ROUTE_ROOT, translateCaseIds)
   router.use(ROUTE_ROOT, function (req, res, next) { wallState(req); next() })
   router.get(ROUTE_ROOT + '/export-all', buildCsocReport)
   // The shared allocation routes: assign, unassign, assign to me and assign
@@ -3335,6 +3355,38 @@ function register (router) {
     get: function (path) { if (keep(path)) router.get.apply(router, arguments) },
     post: function (path) { if (keep(path)) router.post.apply(router, arguments) }
   })
+}
+
+// D5 on the way in: a case id in the address, a form or a checkbox becomes the
+// orgId every route here reads. An unknown case id becomes an orgId nothing
+// has, so the page treats it as not found. An old ?orgId= address of a case
+// page is sent on to its case id address.
+function translateCaseIds (req, res, next) {
+  var url = new URL(req.url, 'http://localhost')
+  var q = url.searchParams
+  if ((req.method === 'GET' || req.method === 'HEAD') && q.has('orgId') && !q.has('caseId') && CASE_PAGES.test(url.pathname)) {
+    var caseId = caseIds.caseIdFor(q.get('orgId'))
+    if (caseId) {
+      q.set('caseId', caseId)
+      q.delete('orgId')
+      return res.redirect(301, req.baseUrl + url.pathname + url.search)
+    }
+  }
+  if (q.has('caseId')) {
+    q.set('orgId', caseIds.orgIdFor(q.get('caseId')) || '')
+    q.delete('caseId')
+    // req.query is read from req.url on every use (Express 5), so rewrite it.
+    req.url = url.pathname + url.search
+  }
+  var body = req.body
+  if (body && body.caseId !== undefined) {
+    body.orgId = caseIds.orgIdFor(body.caseId) || ''
+    delete body.caseId
+  }
+  if (body && body['selected-orgs'] !== undefined) {
+    body['selected-orgs'] = [].concat(body['selected-orgs']).map(function (id) { return caseIds.orgIdFor(id) || id })
+  }
+  next()
 }
 
 // The admin user's Unassigned and assigned (to me + to others) tab counts,

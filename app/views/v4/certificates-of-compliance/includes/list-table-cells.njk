@@ -149,8 +149,9 @@
              (selectable == 'mine' and _isMine)
            ) %}
         {# data-org-id lets app-table-download read the current sort order
-           straight off the DOM rather than scraping cell text. #}
-        <tr class="govuk-table__row"{% if wf.rowIdAttr %} data-org-id="{{ row[wf.idField] }}"{% endif %}>
+           straight off the DOM rather than scraping cell text. Always the
+           orgId, which the download reads, even where rows are picked by case id. #}
+        <tr class="govuk-table__row"{% if wf.rowIdAttr %} data-org-id="{{ row.orgId }}"{% endif %}>
           {% if _showSelectCol %}
             <td class="govuk-table__cell">
               {% if _rowSelectable %}

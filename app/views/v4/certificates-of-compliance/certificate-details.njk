@@ -221,7 +221,9 @@
     {% if _submissionHistoryOn and not snapshot %}
       <hr class="govuk-section-break govuk-section-break--l">
       {% set showViewColumn = true %}
-      {% set recordId = cert.orgId %}
+      {% set recordId = caseRef.value if caseRef else cert.orgId %}
+      {# The note form's hidden id field is named after the id it carries (D5) #}
+      {% set wf = { idParam: caseRef.name if caseRef else "orgId" } %}
       {% include "v4/includes/allocation/activity.njk" %}
     {% endif %}
 
@@ -237,7 +239,8 @@
           isMonitoring: isMonitoring,
           holder: holder,
           holderMessage: holderMessage,
-          journeyBase: journeyBase
+          journeyBase: journeyBase,
+          caseRef: caseRef
         }) }}
       {% endif %}
     {% endif %}
@@ -245,7 +248,7 @@
     {# Prototype helper: a link to the email sent to the organisation #}
     {% if cert.reviewStatus == 'Cancelled' and not snapshot %}
       <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0">
-        <a href="{{ journeyBase + '/email-cancelled' if journeyBase else '/v3/certificates-of-compliance/main/email-cancelled' }}?orgId={{ cert.orgId }}" class="govuk-link">{{ words.actions.emailLink | fill({ orgName: cert.orgName or "" }) }}</a>
+        <a href="{{ journeyBase + '/email-cancelled' if journeyBase else '/v3/certificates-of-compliance/main/email-cancelled' }}?{{ caseRef.name if caseRef else 'orgId' }}={{ caseRef.value if caseRef else cert.orgId }}" class="govuk-link">{{ words.actions.emailLink | fill({ orgName: cert.orgName or "" }) }}</a>
       </p>
     {% endif %}
 
@@ -264,6 +267,7 @@
         holder: holder,
         holderMessage: holderMessage,
         journeyBase: journeyBase,
+        caseRef: caseRef,
         secondaryClass: "govuk-button--inverse"
       }) }}
     </div>

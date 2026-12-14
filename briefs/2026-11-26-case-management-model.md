@@ -1,6 +1,6 @@
 ---
 title: Update v4 to the case management model
-status: agreed
+status: building
 started: 2026-11-26
 area: v4 CSoC, Phase 1 (CSoC Iteration 2). Registration, packaging data and approved people are later iterations.
 ---
@@ -248,6 +248,7 @@ Phase 1: v4 CSoC, all users pages. Line numbers from the Plan agent (14 Dec 2026
   - `app/lib/v4/allocation-layer.js`: a decided certificate never in a work tab (`:591, 605-607, 1120-1125`); the selection guard (`knownSelection`, `:731-735`); `notFoundUrl` (`:1093-1097`) to not-found; the no-nation session flag in `personaMiddleware` (`:130-170`).
   - `app/lib/v4/allocation-workflows.js` (`:152-160`): Completed has no Assign, except an Accepted certificate (interim, Q1).
   - `app/routes/v4/index.js` (`:48-56` pattern): old `?orgId=` certificate addresses redirect to the case id address.
+  - Built for D5 (slice 1, 14 Dec 2026), files the plan implied but did not name: the redirect sits in `app/routes/v4/certificates-of-compliance.js`, not `index.js`, so it reaches only the all users pages; new `app/lib/v4/csoc-case-ids.js` (case id ↔ orgId from `certificates.json`'s case wrapper) and its test; the CSoC templates that carry the id: `certificate-details.njk`, `accept-certificate.njk`, `cancel-certificate.njk`, `cancel-certificate-check.njk`, `email-cancelled.njk`, `includes/list-table-cells.njk` and `macros/details-accept-and-cancel-buttons/template.njk`. Each falls back to `orgId`, so the explorations render as before. The Previous years links stay on `orgId` and year: they open past years' certificates, not this case.
   - New: `app/views/v4/not-found.njk` and `app/views/v4/no-nation.njk`, each with a `.content.md`, extending `layouts/v4.njk`.
   - `app/views/v4/includes/allocation/activity.njk` and `activity.content.md`: `govukCharacterCount` and the over-limit error, switched on by a workflow setting that only CSoC sets in Phase 1, so registration, packaging data and approved people do not change.
   - `app/views/v4/includes/allocation/list-messages.njk`: shows the success banner and the error together (already supported, `:21, 58`).
@@ -265,6 +266,7 @@ Phase 1: v4 CSoC, all users pages. Line numbers from the Plan agent (14 Dec 2026
 
 Filled in during the Verify step.
 
+- Slice 1, D5 (14 Dec 2026): `npm test` 34 suites, 782 tests passed. Copy check passed. Snapshot compare `before-case-management-model` → `after-case-management-slice-1`: 1,537 pages, 3 changed (the all users list: default, Pending tab, Unassigned direct producers), only id values; the 60 all users case pages moved from `?orgId=` to `?caseId=` and match the old pages apart from the id. No v3 or exploration page changed. Walked: list links and checkboxes carry the case id; details, assign to me, accept, assign an Accepted certificate and cancel it, the email page, bulk assign (the ticked case reaches the assign screen); an old `?orgId=` address redirects (301); an unknown case id goes to the list as before (not-found is slice 3).
 - `npm test`:
 - Copy check:
 - Snapshot compare (pages changed vs expected):

@@ -4,6 +4,8 @@
    the persona root, so the links stay inside that journey. Main sets nothing. #}
 {% set journeyBase = journeyBase or "/v3/certificates-of-compliance/main" %}
 {% set words = pageContent("v4/certificates-of-compliance/cancel-certificate-check") %}
+{# The id this case's links and forms carry: the case id on the all users pages (D5), else the orgId #}
+{% set _ref = caseRef or { name: "orgId", value: orgId } %}
 {% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 {# Who submitted decides the word in the gap: certificate or statement #}
 {% set who = commonWords.complianceScheme if cert.type == "compliance-scheme" else commonWords.producer %}
@@ -15,7 +17,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: commonWords.back,
-    href: journeyBase + "/cancel-certificate?orgId=" + orgId
+    href: journeyBase + "/cancel-certificate?" + _ref.name + "=" + _ref.value
   }) }}
 {% endblock %}
 
@@ -25,7 +27,7 @@
       <h1 class="govuk-heading-l">{{ words.heading }}</h1>
 
       {% set emailLinkHtml %}
-        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-email-preview?orgId={{ orgId }}" target="_blank" rel="noreferrer noopener">{{ words.summary.emailLink }}</a>
+        <a class="govuk-link" href="{{ journeyBase }}/cancel-certificate-email-preview?{{ _ref.name }}={{ _ref.value }}" target="_blank" rel="noreferrer noopener">{{ words.summary.emailLink }}</a>
       {% endset %}
 
       {{ govukSummaryList({
@@ -40,7 +42,7 @@
             actions: {
               items: [
                 {
-                  href: journeyBase + "/cancel-certificate?orgId=" + orgId,
+                  href: journeyBase + "/cancel-certificate?" + _ref.name + "=" + _ref.value,
                   text: words.summary.change,
                   visuallyHiddenText: words.summary.changeHidden
                 }
@@ -55,7 +57,7 @@
       }) }}
 
       <form method="post" action="cancel-certificate-confirm">
-        <input type="hidden" name="orgId" value="{{ orgId }}">
+        <input type="hidden" name="{{ _ref.name }}" value="{{ _ref.value }}">
         <input type="hidden" name="cancel-reason" value="{{ reasonKey }}">
 
         {{ govukInsetText({

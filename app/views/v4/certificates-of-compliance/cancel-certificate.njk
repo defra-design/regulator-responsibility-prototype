@@ -4,6 +4,8 @@
    the persona root, so the links stay inside that journey. Main sets nothing. #}
 {% set journeyBase = journeyBase or "/v3/certificates-of-compliance/main" %}
 {% set words = pageContent("v4/certificates-of-compliance/cancel-certificate") %}
+{# The id this case's links and forms carry: the case id on the all users pages (D5), else the orgId #}
+{% set _ref = caseRef or { name: "orgId", value: orgId } %}
 {% set commonWords = pageContent("v4/certificates-of-compliance/includes/common") %}
 {# Who submitted decides the words in the gaps: certificate or statement #}
 {% set who = commonWords.complianceScheme if cert.type == "compliance-scheme" else commonWords.producer %}
@@ -16,7 +18,7 @@
 {% block beforeContent %}
   {{ govukBackLink({
     text: commonWords.back,
-    href: journeyBase + "/certificate-details?orgId=" + orgId
+    href: journeyBase + "/certificate-details?" + _ref.name + "=" + _ref.value
   }) }}
 {% endblock %}
 
@@ -32,7 +34,7 @@
       {% endif %}
 
       <form method="post" action="cancel-certificate">
-        <input type="hidden" name="orgId" value="{{ orgId }}">
+        <input type="hidden" name="{{ _ref.name }}" value="{{ _ref.value }}">
 
         {{ govukRadios({
           name: "cancel-reason",

@@ -14,6 +14,8 @@
     holderMessage   holder-message.njk, imported by the page with context
                     (it reads the persona from the page)
     journeyBase     the persona's root, for the accept and cancel pages
+    caseRef         optional { name, value }: the id the links carry (D5);
+                    the orgId by default
     secondaryClass  optional class for Cancel (default secondary)
 #}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -27,6 +29,7 @@
 {% set secondaryClass = secondaryClass or 'govuk-button--secondary' %}
 {# Main by default; the allocation journeys set journeyBase to the persona root. #}
 {% set _base = journeyBase or "/v3/certificates-of-compliance/main" %}
+{% set _ref = params.caseRef or { name: "orgId", value: cert.orgId } %}
 {# Only the person the certificate is assigned to can accept or cancel it
    (holder.canDecide, user 2 Dec 2026). Anyone else sees a message. Pages
    without allocation pass no holder and keep their buttons. #}
@@ -37,12 +40,12 @@
     <div class="govuk-button-group">
       {{ govukButton({
         text: words.actions.accept | fill(who),
-        href: _base + "/accept-certificate?orgId=" + cert.orgId
+        href: _base + "/accept-certificate?" + _ref.name + "=" + _ref.value
       }) }}
       {{ govukButton({
         text: words.actions.cancel | fill(who),
         classes: secondaryClass,
-        href: _base + "/cancel-certificate?orgId=" + cert.orgId
+        href: _base + "/cancel-certificate?" + _ref.name + "=" + _ref.value
       }) }}
     </div>
   {% elif cert.reviewStatus == 'Accepted' %}
@@ -50,7 +53,7 @@
       {{ govukButton({
         text: words.actions.cancel | fill(who),
         classes: secondaryClass,
-        href: _base + "/cancel-certificate?orgId=" + cert.orgId
+        href: _base + "/cancel-certificate?" + _ref.name + "=" + _ref.value
       }) }}
     </div>
   {% endif %}
