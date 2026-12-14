@@ -38,6 +38,7 @@ One set of pills for every doc that rates something: assessments and their child
 | <strong class="status status--neutral">Future release</strong> | Comes after the first release, or later work not yet placed (user, 19 Nov 2026: Later and Future release "do the same") | Not blocking |
 | <strong class="status status--neutral">No example data</strong> | The prototype has no record to show the case | Not blocking |
 | <strong class="status status--neutral">Removed</strong> | No longer applies: the feature was removed | Good to know |
+| <strong class="status status--neutral">Not applicable</strong> | A requirement struck out of the agreed set, so it is not checked (user, 14 Dec 2026) | Good to know |
 | <strong class="status status--info">Changed on purpose</strong> | Different from today by a team decision | Good to know |
 | <strong class="status status--info">Resolved</strong> | A finding the team has decided, with the decision | Good to know |
 

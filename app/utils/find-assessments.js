@@ -39,6 +39,7 @@ const PILLS = {
   'Future release': 'neutral',
   'No example data': 'neutral',
   'Removed': 'neutral',
+  'Not applicable': 'neutral',
   'Changed on purpose': 'info',
   'Resolved': 'info'
 }
