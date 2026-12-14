@@ -193,13 +193,15 @@ From a Plan agent's read of the code (14 Dec 2026). Line numbers are from that r
 | D4 | No nation (S21) | A a session flag set by `?persona=no-nation`, checked first; B a nation per user inside the pool check | **A** (recommended). There is no user switcher: personas are `?persona=` links on the index (`app/views/index.njk:363-364`), and the page address resets the persona (`allocation-layer.js:137-145`). |
 | D5 | Case IDs (T01, T02) | A translate at the edge: checkboxes and addresses carry the case id, everything inside stays keyed as now; B re-key the v4 allocation; C production paths | **A, with the production case id (ULID) in every section** (user, 14 Dec 2026). Old addresses redirect. Most v4 details addresses change in the snapshot. |
 | D6 | New file on an open case (S2) | A one row per open case, the newest file shown, the older file linked; B two rows with the holder copied | **A** (recommended). The case keeps its status: a Queried case stays Queried (user, 14 Dec 2026). Registration has no sample of this (every re-submission follows a decision), so the second file is modelled on the case. Packaging samples: `R26EP7845704704`, `R25EP7071727374`. |
-| D7 | Cancellation record (R01, S13) | A worked out in v4's read layer, no stored change; B a new wrapper in `submissions.json` | **A** (recommended). v3 keeps reading the `-Cn` records as Cancelled. |
+| D7 | Cancellation record (R01, S13) | A worked out in v4's read layer, no stored change; B a new wrapper in `submissions.json` | **A** (recommended). v3 keeps reading the `-Cn` records as Cancelled. **Superseded (user, 14 Dec 2026):** not built; see the correction under Closed. |
 
 **Build slices** (each its own commit): 1. D1, D2 and the Completed rules (R02, S7). 2. D5. 3. D6. 4. D3, D4, R06 and R14, once section 4 has their wording. 5. D7, after `2026-12-11-record-assign-and-unassign`.
 
 **Phase 1 slices, CSoC only (user, 14 Dec 2026, Q20):** 1. D5. 2. D2 and the Completed rules (R02, S7). 3. D3, D4, R06 and R14, once section 4 has their wording. 4. D7, after `2026-12-11-record-assign-and-unassign`. D1 and D6 wait for a later iteration.
 
 **Closed (user, 14 Dec 2026):** Phase 1 closes with slices 1–3 built. Slice 4 (D7, the cancellation row: S10, S11 and S12's cancellation record) is follow-on work, after `2026-12-11-record-assign-and-unassign` is agreed.
+
+**Corrected (user, 14 Dec 2026): slice 4 is dropped.** User, verbatim: "an accepted submission which is then cancelled is 2 cases in the backend but not front end. we show the accepted as now cancelled once irs been cancelled. submission hisotry shows the state change but this isnt shown on iteration 2". So the front end shows one row, the accepted certificate now tagged Cancelled, as v4 does today. The two cases are a backend detail. The submission history shows the change from Accepted to Cancelled, but CSoC Iteration 2 does not show that history. This replaces the expected results of S10, S11 and S12 for the cancellation record, and line 47's "its own row beside the accepted one". Nothing changes in the prototype.
 
 **Found in the code:** R03 on CSoC needs D5 first, because a new certificate after a cancellation has the same orgId. S13's producers have three rows each (a `-Cn` record beside a later submission); `-C2` and `-C5` are Not submitted.
 
