@@ -71,6 +71,12 @@ describe('not found (D3)', () => {
     expect(data['test-case-comments']).toBeUndefined()
   })
 
+  test("an old orgId address redirects for an own-nation case, not for another nation's", async () => {
+    expect((await get(ALL + '/certificate-details?orgId=' + pending[0])).status).toBe(301)
+    const res = await get(ALL + '/certificate-details?orgId=' + welsh)
+    expect([res.status, await res.text()]).toEqual([404, 'v4/not-found.njk'])
+  })
+
   test('the exploration still sends an unknown case to the list', async () => {
     const res = await get('/explorations/certificates-of-compliance/admin-user/certificate-details?orgId=NOPE')
     expect(res.status).toBe(302)

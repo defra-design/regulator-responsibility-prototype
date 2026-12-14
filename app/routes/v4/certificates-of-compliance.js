@@ -3421,7 +3421,8 @@ function translateCaseIds (req, res, next) {
   var q = url.searchParams
   if ((req.method === 'GET' || req.method === 'HEAD') && q.has('orgId') && !q.has('caseId') && CASE_PAGES.test(url.pathname)) {
     var caseId = caseIds.caseIdFor(q.get('orgId'))
-    if (caseId) {
+    // Another nation's case is not redirected, so the old address does not show it exists (S20).
+    if (caseId && inRegulatorPool(q.get('orgId'))) {
       q.set('caseId', caseId)
       q.delete('orgId')
       return res.redirect(301, req.baseUrl + url.pathname + url.search)
