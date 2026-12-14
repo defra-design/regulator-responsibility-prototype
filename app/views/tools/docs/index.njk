@@ -54,14 +54,27 @@
         <section class="app-docs-card" id="{{ slug }}" aria-labelledby="{{ slug }}-heading">
           <h2 class="govuk-heading-m" id="{{ slug }}-heading">{{ title }}</h2>
           {% if description %}<p class="govuk-body-s">{{ description }}</p>{% endif %}
-          {% if keyDocs.length %}{{ docLinks(keyDocs) }}{% endif %}
-          {% if groups %}
-            {% for group in groups %}
+          {# A card's assessment docs go in one details at the end (user, 14 Dec 2026),
+             so the rest of the card is shorter. #}
+          {% set assessmentDocs = [] %}
+          {% set keyShown = [] %}
+          {% for doc in keyDocs %}{% if assessmentChildren[doc.href] %}{% set _ = assessmentDocs.push(doc) %}{% else %}{% set _ = keyShown.push(doc) %}{% endif %}{% endfor %}
+          {% for doc in moreDocs %}{% if assessmentChildren[doc.href] %}{% set _ = assessmentDocs.push(doc) %}{% endif %}{% endfor %}
+          {% if keyShown.length %}{{ docLinks(keyShown) }}{% endif %}
+          {% for group in (groups or [{ title: null, docs: moreDocs }]) %}
+            {% set groupShown = [] %}
+            {% for doc in group.docs %}{% if not assessmentChildren[doc.href] %}{% set _ = groupShown.push(doc) %}{% endif %}{% endfor %}
+            {% if groupShown.length %}
               {% if group.title %}<h3 class="govuk-heading-s">{{ group.title }}</h3>{% endif %}
-              {{ docLinks(group.docs) }}
-            {% endfor %}
-          {% elif moreDocs.length %}
-            {{ docLinks(moreDocs) }}
+              {{ docLinks(groupShown) }}
+            {% endif %}
+          {% endfor %}
+          {% if assessmentDocs.length %}
+            {{ govukDetails({
+              summaryText: "Assessment docs (" ~ assessmentDocs.length ~ ")",
+              html: docLinks(assessmentDocs),
+              classes: "govuk-!-margin-bottom-0"
+            }) }}
           {% endif %}
         </section>
       {% endmacro %}
