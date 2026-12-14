@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0c0c">
 
   <title>CSoC Iteration 2 requirements</title>
-  <meta name="description" content="Do CSoC Iteration 2 in the prototype and the production build meet the case allocation requirements and the Iteration 2 proposal?">
+  <meta name="description" content="Do CSoC Iteration 2 in the prototype and the production build meet the case allocation requirements?">
   <meta name="artifact-type" content="audit">
   <meta name="artifact-date" content="2026-12-14">
 
@@ -44,7 +44,6 @@
               <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
               <li class="moj-side-navigation__item"><a href="#what-was-checked">What was checked</a></li>
               <li class="moj-side-navigation__item"><a href="#requirements">Case allocation requirements</a></li>
-              <li class="moj-side-navigation__item"><a href="#proposal">Iteration 2 proposal</a></li>
               <li class="moj-side-navigation__item"><a href="#differences">Where production differs</a></li>
               <li class="moj-side-navigation__item"><a href="#sources">Sources</a></li>
             </ol>
@@ -57,7 +56,7 @@
 
           <section id="summary">
             <h2 class="govuk-heading-l">Summary</h2>
-            <p class="govuk-body">Checked on 14 December 2026, against the case allocation iteration 1 requirements (CA-01 to CA-14) and the CSoC Iteration 2 proposal.</p>
+            <p class="govuk-body">Checked on 14 December 2026, against the case allocation iteration 1 requirements (CA-01 to CA-14).</p>
             <ul class="govuk-list govuk-list--bullet">
               <li><strong>Iteration 2 (prototype)</strong> meets 8 of the 13 requirements. CA-06, CA-08 and CA-09 are left out on purpose: Iteration 2 is assign to self only (user, 14 December 2026). CA-07 works only for assigning to yourself.</li>
               <li><strong>Production</strong> meets 4 of the 13 in full. It can assign and unassign your own cases, but it cannot assign to others or see the team's cases. A user cannot accept or cancel from a case.</li>
@@ -220,80 +219,6 @@
             </div>
           </section>
 
-          <section id="proposal">
-            <h2 class="govuk-heading-l">Iteration 2 proposal</h2>
-            <p class="govuk-body">What the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/case-management-phase-1-csoc-iteration-2-proposal">W&amp;CE Case Management Phase 1 (CSoC Iteration 2) proposal</a> asks for that the requirements above do not cover.</p>
-            <div class="moj-scrollable-pane" role="region" tabindex="0">
-            <table class="govuk-table">
-              <caption class="govuk-table__caption govuk-table__caption--m">Proposal against Iteration 2 and production</caption>
-              <thead class="govuk-table__head">
-                <tr class="govuk-table__row">
-                  <th scope="col" class="govuk-table__header">Proposal</th>
-                  <th scope="col" class="govuk-table__header">Iteration 2</th>
-                  <th scope="col" class="govuk-table__header">Production</th>
-                  <th scope="col" class="govuk-table__header">Notes</th>
-                </tr>
-              </thead>
-              <tbody class="govuk-table__body">
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">A CSoC submission creates a case</td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell">Each case has a case ID. Production reads cases from the case management API (mock)</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Cases are scoped by nation</td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell">Iteration 2: another nation's case is not found, and a user with no nation sees nothing. Production refuses a user with no nation</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">View the CSoC submission details</td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell"></td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">A team leader assigns a case to a caseworker</td>
-                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Iteration 2 is what is released, and team leader assigning comes later (user, 14 December 2026). Production's Assign goes nowhere</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Add notes against the case</td>
-                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Notes are hidden in Iteration 2 (user, 14 December 2026). Not built in production</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Accept or cancel the submission</td>
-                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Production has accept and cancel only in the old journey, which does not use the case</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">Case history for the caseworker: created, assigned, note added, decision</td>
-                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
-                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
-                  <td class="govuk-table__cell">Iteration 2 records it but does not show it (user, 14 December 2026). Production reads it but does not show it</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">A decision is made only from Submitted, so no cancel after accept</td>
-                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
-                  <td class="govuk-table__cell">Can't see</td>
-                  <td class="govuk-table__cell">Iteration 2 keeps cancel after accept, ahead of the proposal (regulation; <code>briefs/2026-11-26-case-management-model.md</code>)</td>
-                </tr>
-                <tr class="govuk-table__row">
-                  <td class="govuk-table__cell">The audit list has no unassign action</td>
-                  <td class="govuk-table__cell"><strong class="status status--info">Changed on purpose</strong></td>
-                  <td class="govuk-table__cell">Can't see</td>
-                  <td class="govuk-table__cell">Both builds have Unassign. Iteration 2 records it. CA-14 asks for it to be recorded</td>
-                </tr>
-              </tbody>
-            </table>
-            </div>
-          </section>
-
           <section id="differences">
             <h2 class="govuk-heading-l">Where production differs</h2>
             <p class="govuk-body">Each needs a decision from the team. None is resolved here.</p>
@@ -342,7 +267,6 @@
             <h2 class="govuk-heading-l">Sources</h2>
             <ul class="govuk-list govuk-list--bullet">
               <li>"Requirements: Case allocation iteration 1" (business analysis, draft). Wording in the <a class="govuk-link" href="/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation">requirements log</a>; status for every section in <a class="govuk-link" href="/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements#requirements">allocation roles and requirements</a></li>
-              <li><a class="govuk-link" href="/docs/cdp-across-journeys/requirements/case-management-phase-1-csoc-iteration-2-proposal">W&amp;CE Case Management Phase 1 (CSoC Iteration 2) proposal</a></li>
               <li>What Iteration 2 leaves out, and why: <code>briefs/2026-12-14-stable-iterations.md</code> (user, 14 December 2026)</li>
               <li>Production: <code>waste-packaging-regulators-fe</code>, main at <code>7618fed</code> (AMCR-715, Completed tab), with the mock API and mock sign-in</li>
             </ul>
