@@ -1,6 +1,6 @@
 ---
 title: Update v4 to the case management model
-status: building
+status: done
 started: 2026-11-26
 area: v4 CSoC, Phase 1 (CSoC Iteration 2). Registration, packaging data and approved people are later iterations.
 ---
@@ -20,7 +20,7 @@ area: v4 CSoC, Phase 1 (CSoC Iteration 2). Registration, packaging data and appr
   - **Scope (user, 14 Dec 2026, verbatim):** "UPdate the brief based on this first proposal as this is what we are building". The proposal is "W&CE Case Management - Phase 1 (CSoC Iteration 2)(Proposal)", a Confluence page. Verbatim copy: `app/docs/cdp-across-journeys/requirements/case-management-phase-1-csoc-iteration-2-proposal.md`. The user chose (14 Dec 2026) that this brief now covers **Phase 1, CSoC only**. Registration, packaging data and approved people move to Out of scope as later iterations. Nothing below is deleted: each item is marked Phase 1 or later.
   - Trigger (12 Dec 2026): the audit "v4 against the production code", `app/docs/cdp-across-journeys/audits/v4-against-production-code.md` (served at `/docs/cdp-across-journeys/audits/v4-against-production-code`). It is a running doc kept in another session: this brief links to its row IDs and does not copy its text.
 - **Who:** regulators working on v4 cases in their own nation. In the first release everyone has the same rights (team decision, 3 Nov 2026; the backend checks nothing beyond nation, audit G05). The admin user and basic user split is a future release (audit N05). The Phase 1 proposal says "A case can be assigned to a caseworker by a team leader" (Confirmed requirements). This clashes with "everyone has the same rights in the first release": Q16.
-- **User needs:** [IDs from the user needs log (/docs/caseworking/research/regulator-user-needs), current IDs only, e.g. CWM-04]
+- **User needs:** CWM-04, CWM-07, CWM-08, CWM-24 (user, 14 Dec 2026)
 - **Evidence:** "W&CE Case Management — HL Solution Overview (WIP)" v0.3, 24 Nov 2026 (solutions architect; not in the repo). The four review reports of 26 Nov 2026 (case and task model; allocation and dashboard; notes, decisions and audit; planned work) are summarised below and in the related briefs. [More to add. Mark anything without a source **Assumption**.]
   - The audit "v4 against the production code" (12 Dec 2026), `app/docs/cdp-across-journeys/audits/v4-against-production-code.md`. It checked the front end `waste-packaging-regulators-fe` at `7618fed` and the backend `waste-regulator-case-management` at `54bb02d` (both 11 Dec 2026) against the prototype at `fec6a5f0`. Its limits: nobody ran the front end or the backend; the backend's decision records were not read; nothing in it is signed off; the architect has not confirmed its "What the code answers" section. Rows it marks "(inferred)" are treated as **Assumption** here: R01, R03, R04, R05, R12, R16, N02, N06, G14.
   - The Phase 1 proposal (copy above). Its "CSoC Iteration 2 - Confirmed requirements" section is confirmed scope; its "Proposed solution" and "Data design" sections are the proposed design. What it gives this brief:
@@ -198,6 +198,8 @@ From a Plan agent's read of the code (14 Dec 2026). Line numbers are from that r
 **Build slices** (each its own commit): 1. D1, D2 and the Completed rules (R02, S7). 2. D5. 3. D6. 4. D3, D4, R06 and R14, once section 4 has their wording. 5. D7, after `2026-12-11-record-assign-and-unassign`.
 
 **Phase 1 slices, CSoC only (user, 14 Dec 2026, Q20):** 1. D5. 2. D2 and the Completed rules (R02, S7). 3. D3, D4, R06 and R14, once section 4 has their wording. 4. D7, after `2026-12-11-record-assign-and-unassign`. D1 and D6 wait for a later iteration.
+
+**Closed (user, 14 Dec 2026):** Phase 1 closes with slices 1–3 built. Slice 4 (D7, the cancellation row: S10, S11 and S12's cancellation record) is follow-on work, after `2026-12-11-record-assign-and-unassign` is agreed.
 
 **Found in the code:** R03 on CSoC needs D5 first, because a new certificate after a cancellation has the same orgId. S13's producers have three rows each (a `-Cn` record beside a later submission); `-C2` and `-C5` are Not submitted.
 
