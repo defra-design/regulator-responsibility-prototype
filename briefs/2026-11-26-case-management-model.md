@@ -52,7 +52,7 @@ area: v4 CSoC, Phase 1 (CSoC Iteration 2). Registration, packaging data and appr
 - **Done looks like (Phase 1):** In v4 CSoC, a new certificate sits in Unassigned, Completed shows no Assign except on an Accepted CSoC (interim), a decided certificate is never in a work tab, an accepted certificate that is cancelled shows two rows, another nation's certificate is not found, and a note stops at 4,000 characters.
 - **Done looks like (later iterations, kept from 13 Dec):** a new registration or packaging re-submission sits in Unassigned, assigning a registration leaves the producer's packaging data where it was, and Completed shows no Assign except on a Granted registration (interim).
 - **Reopen and cancel:** with no Assign on a decided case, how someone reopens and cancels an accepted case still has to be explored. User, verbatim: "i think we need to explore how to re-open and cancel a case based on this" (13 Dec 2026). That exploration belongs to `briefs/2026-12-09-reopen-closed-case.md`, which this brief depends on for the cancellation outcome. Backend limits it must fit: a decided case is final, and a cancellation after acceptance is a second case of its own type that nothing creates yet (R01, R02).
-- **In scope (Phase 1, CSoC, user, 14 Dec 2026):** v4 CSoC only, all users and basic user pages. From the proposal: a case for each CSoC submission; assign (manual only); notes; accept or cancel; nation scoping; a completed case view. From the audit, for CSoC: R01 and R02 (with the interim Assign on an Accepted CSoC), R03, R06, R13, R14, T01 and T02. R07–R11 as below. Cancel after accept stays, ahead of the proposal (Q18).
+- **In scope (Phase 1, CSoC, user, 14 Dec 2026):** v4 CSoC only, the all users pages (`/v4/certificates-of-compliance/all-users/`). User, verbatim: "dont worry about admin and basic user. gola here is to focus on all user." (14 Dec 2026). The admin user and basic user explorations are not built or checked; shared code may still reach them. From the proposal: a case for each CSoC submission; assign (manual only); notes; accept or cancel; nation scoping; a completed case view. From the audit, for CSoC: R01 and R02 (with the interim Assign on an Accepted CSoC), R03, R06, R13, R14, T01 and T02. R07–R11 as below. Cancel after accept stays, ahead of the proposal (Q18).
 - **Earlier scope, now for later iterations unless it is CSoC** (kept as written). Requirements the user has given so far (26 Nov 2026):
   - A re-submission belongs to the same case as the original submission; every submission stays on record.
   - Assignment is for each case and each task. Registration, packaging data and CSoC are separate cases. H1 packaging links to registration and is assigned automatically to whoever holds the registration case.
@@ -169,7 +169,7 @@ From the `business-analyst` agent, 13 Dec 2026. R, G, N and T IDs are rows in th
 
 From the Phase 1 proposal (14 Dec 2026):
 
-16. **User and team.** Who assigns? The proposal says a team leader assigns a case to a caseworker. The brief says everyone has the same rights in the first release (G05, N05). The prototype keeps the admin user and the basic user. Does Phase 1 follow the proposal, so only the admin user assigns?
+16. **User and team.** Who assigns? The proposal says a team leader assigns a case to a caseworker. The brief says everyone has the same rights in the first release (G05, N05). The prototype keeps the admin user and the basic user. Does Phase 1 follow the proposal, so only the admin user assigns? **Answer (user, 14 Dec 2026):** Phase 1 is built on the all users pages, where everyone has the same rights; the admin user and basic user explorations are left as they are.
 17. **Architect.** The proposal audits `assigned` but not unassign. Does Phase 1 support Unassign, and is it audited? This affects S4, S14 and `2026-12-11-record-assign-and-unassign`.
 18. **Architect (request).** The proposal has no transition from `ACCEPTED`, so an accepted CSoC cannot be cancelled. The regulations require it (user, 26 Nov 2026). The prototype keeps cancel after accept, ahead of the proposal (user, 14 Dec 2026). How does the backend support it? This replaces the second half of Q11. The proposal does confirm that a cancel needs a reason.
 19. **User.** The proposal confirms notes and the case timeline in Phase 1. The brief keeps case history behind the `a21-previous-submissions` flag. For CSoC in Phase 1, does the flag come off?
@@ -201,29 +201,54 @@ From a Plan agent's read of the code (14 Dec 2026). Line numbers are from that r
 
 ## 4. Content
 
-Every piece of user-facing wording this change adds, changes or removes. Claude never writes wording: each row is reused verbatim from an existing file, pasted by the user, or a placeholder.
+Every piece of user-facing wording this change adds, changes or removes. Claude never writes wording: each row is reused verbatim from an existing file, pasted by the user, or a placeholder. Phase 1: v4 CSoC, all users pages.
 
 | Page | Slot | Wording (exact) | Source |
 |---|---|---|---|
-| | [H1, label, hint, button, error, column…] | | [Existing: file:line · User, date · Placeholder] |
+| v4 not-found page (new; CSoC details, accept and cancel for another nation's or an unknown certificate) | H1 | [Heading] | Placeholder |
+| v4 not-found page | Body | [Body] | Placeholder |
+| v4 no-nation page (new) | H1 | [Heading] | Placeholder |
+| v4 no-nation page | Body | [Body] | Placeholder |
+| Prototype index (`app/views/index.njk`, "Allocation roles" links) | Link to the no-nation persona | [Link text] | Placeholder |
+| CSoC certificate details, note form | Label (unchanged) | Add a note | Existing: `app/views/v4/includes/allocation/activity.content.md:14` |
+| CSoC certificate details, note form | Empty error (unchanged) | Enter a note | Existing: `activity.content.md:15` |
+| CSoC certificate details, note form | Over-limit error (new) | [Error message] | Placeholder |
+| CSoC certificate details, note form | Character count message | GOV.UK Frontend's own `govukCharacterCount` default | Library default, not in this repo's files. **Assumption** that the default is used. |
+| CSoC list, after a bulk assign that partly succeeds | Success banner for the cases assigned (unchanged) | {count} {noun}{s} assigned to {memberName}{suffix} | Existing: `app/views/v4/includes/allocation/list-messages.content.md:11` |
+| CSoC list, after a bulk assign that partly succeeds | Error summary title (unchanged) | There is a problem | Existing: `list-messages.content.md:16` |
+| CSoC list, after a bulk assign that partly succeeds | Error for the cases that were not assigned (new) | [Error message] | Placeholder |
+
+No wording changes for: case ids in addresses (D5), no Assign on Completed (the button is not shown; its wording stays in the template), a decided case leaving the work tabs, and the cancellation row (D7), which uses the existing status tags (`app/views/v4/certificates-of-compliance/includes/status-tags.content.md`).
 
 **Wording to remove**
 
 | Page | Wording (exact) |
 |---|---|
-| | |
+| None | |
 
-**Content designer check:** [consistency findings for the user to decide]
+**Content designer check:** [To run on this section.]
 
 ## 5. Plan
 
+Phase 1: v4 CSoC, all users pages. Line numbers from the Plan agent (14 Dec 2026); check them again before building.
+
 - **Pages and files that change:**
-- **Must not change:**
+  - `app/routes/v4/certificates-of-compliance.js`: certificate lookups render the not-found page instead of redirecting to the list (`:305-318, 2034-2050`); case id in checkboxes and addresses (D5); bulk assign acts on the free cases and reports the rest (R06); note POST checks 4,000 characters, line breaks counted as one, and keeps the typed text (R14).
+  - `app/lib/v4/allocation-layer.js`: a decided certificate never in a work tab (`:591, 605-607, 1120-1125`); the selection guard (`knownSelection`, `:731-735`); `notFoundUrl` (`:1093-1097`) to not-found; the no-nation session flag in `personaMiddleware` (`:130-170`).
+  - `app/lib/v4/allocation-workflows.js` (`:152-160`): Completed has no Assign, except an Accepted certificate (interim, Q1).
+  - `app/routes/v4/index.js` (`:48-56` pattern): old `?orgId=` certificate addresses redirect to the case id address.
+  - New: `app/views/v4/not-found.njk` and `app/views/v4/no-nation.njk`, each with a `.content.md`, extending `layouts/v4.njk`.
+  - `app/views/v4/includes/allocation/activity.njk` and `activity.content.md`: `govukCharacterCount` and the over-limit error, switched on by a workflow setting that only CSoC sets in Phase 1, so registration, packaging data and approved people do not change.
+  - `app/views/v4/includes/allocation/list-messages.njk`: shows the success banner and the error together (already supported, `:21, 58`).
+  - D7: the cancellation row is worked out in v4's read layer, using `buildCancellationRows` (`app/lib/coc-utils.js:671-712`) through a v4 option, without changing its behaviour for v3.
+  - `app/views/index.njk`: one link for the no-nation persona.
+  - Tests: new tests for not-found by nation, the no-nation state, the note limit, a partly successful bulk assign, old-address redirects, and no decided certificate in a work tab.
+- **Must not change:** v3 (every v3 page unchanged in the snapshot); `app/lib/state/`, `app/lib/data/` and the data files; v4 registration, packaging data and approved people (later iterations); the admin user and basic user CSoC explorations are not checked (user, 14 Dec 2026); `explorations/` and `current-service/`.
 - **How we check it:**
   - `npm test` passes
-  - Pages expected to change in the snapshot compare:
-  - Pages to open:
-  - Scenarios to walk:
+  - Pages expected to change in the snapshot compare: the v4 CSoC all users list (every tab) and certificate details, accept and cancel pages (addresses move to the case id), the prototype index. Nothing else.
+  - Pages to open: `/v4/certificates-of-compliance/all-users/certificates` (Unassigned, work tabs, Completed); a pending, an accepted and a cancelled-after-acceptance certificate (`100167`); another nation's certificate; an unknown reference; the no-nation persona; the note form over 4,000 characters; a bulk assign with one case already taken.
+  - Scenarios to walk: the Phase 1 scenarios (S1 CSoC part, S6–S12, S14–S16, S18, S20–S24, S25 CSoC routes, S26–S32 CSoC parts), as the all users persona.
 
 ## 6. Verification
 
