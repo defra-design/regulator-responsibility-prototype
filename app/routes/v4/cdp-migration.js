@@ -663,7 +663,9 @@ var REG_SESSION = {
   QUERY_SUCCESS: 'a21r-query-success',
   REFUSE_SUCCESS: 'a21r-refuse-success',
   CANCEL_SUCCESS: 'a21r-cancel-success',
-  ALLOCATION_EVENTS: 'a21r-allocation-events'
+  ALLOCATION_EVENTS: 'a21r-allocation-events',
+  // The list tab last open, so the details page's Back returns to it, as on certificates.
+  LIST_TAB: 'a21r-list-tab'
 }
 
 // One assign or unassign on a registration or packaging data case's history,
@@ -1050,7 +1052,9 @@ var PD_SESSION = {
   ACCEPT_SUCCESS: 'a21p-accept-success',
   REJECT_SUCCESS: 'a21p-reject-success',
   QUERY_SUCCESS: 'a21p-query-success',
-  ALLOCATION_EVENTS: 'a21p-allocation-events'
+  ALLOCATION_EVENTS: 'a21p-allocation-events',
+  // The list tab last open, so the details page's Back returns to it, as on certificates.
+  LIST_TAB: 'a21p-list-tab'
 }
 
 var PD_LIST_URL = '/' + version + BASE + '/packaging-data/index'
@@ -1213,7 +1217,9 @@ var AP_SESSION = {
   REJECT_REASONS: 'a21a-reject-reasons',
   // The regulator and reason chosen on the transfer page, per application,
   // until they are confirmed on its check page (user, 11 Dec 2026).
-  TRANSFER_ANSWERS: 'a21a-transfer-answers'
+  TRANSFER_ANSWERS: 'a21a-transfer-answers',
+  // The list tab last open, so the organisation page's Back returns to it, as on certificates.
+  LIST_TAB: 'a21a-list-tab'
 }
 
 // The regulators an application can be transferred to, from the signed-in
@@ -2424,6 +2430,7 @@ function registerCdpMigrationRoutes (router) {
     var alloc = allocationListLocals(regAllocation, req, scoped.filter(function (r) {
       return REGISTRATION_TAB_STATUSES.indexOf(r.registrationStatus) !== -1
     }), producerType, sort, newestFirst('submittedAt', 'orgName', true))
+    req.session.data[REG_SESSION.LIST_TAB] = alloc.activeTab
 
     res.render(VIEW + '/registration/index', Object.assign(alloc,
       serverTab(alloc, req, REG_SORT_COLUMNS, function (r) { return r.orgName }, 'producer-type=' + encodeURIComponent(producerType) + '&'), {
@@ -2807,7 +2814,7 @@ function registerCdpMigrationRoutes (router) {
     var lane = typeLabel === 'Compliance scheme'
       ? 'compliance-scheme-' + (req.query.size === 'small' ? 'small' : 'large')
       : (typeLabel === 'Small producer' ? 'small-producer' : 'large-producer')
-    return REG_LIST_URL + '?producer-type=' + lane + '&tab=' + regAllocation.tabFor(req, row)
+    return REG_LIST_URL + '?producer-type=' + lane + '&tab=' + (req.session.data[REG_SESSION.LIST_TAB] || regAllocation.tabFor(req, row))
   }
 
   // Grant, query and refuse only while the submission is work: Pending or
@@ -2988,6 +2995,7 @@ function registerCdpMigrationRoutes (router) {
     delete req.session.data[AP_SESSION.TRANSFER_SUCCESS]
 
     var locals = allocationListLocals(apAllocation, req, requests, null, sort, newestFirst('applicationAt', 'organisation', true))
+    req.session.data[AP_SESSION.LIST_TAB] = locals.activeTab
     // Nobody decided an auto-approved application, so it is in no one's own
     // Completed: the basic user sees them there too (user, 3 Dec 2026, Q2).
     // Mutated in place: the persona's tabs already point at this object.
@@ -3448,6 +3456,7 @@ function registerCdpMigrationRoutes (router) {
       : null
 
     var pdLocals = allocationListLocals(pdAllocation, req, scoped.filter(function (r) { return PD_TAB_STATUSES.indexOf(r.packagingStatus) !== -1 }), producerType, sort, newestFirst('submittedAt', 'orgName', true))
+    req.session.data[PD_SESSION.LIST_TAB] = pdLocals.activeTab
     res.render(VIEW + '/packaging-data/index', Object.assign(pdLocals,
       serverTab(pdLocals, req, PD_SORT_COLUMNS, function (r) { return r.orgName }, 'producer-type=' + encodeURIComponent(producerType) + '&'), {
       // The report follows the sort on screen (packaging-data/export-all).
@@ -3642,7 +3651,8 @@ function registerCdpMigrationRoutes (router) {
       assignToMeUrl: PD_DETAILS_BASE + '/assign-case-to-me?ref=' + encodeURIComponent(ref),
       unassignUrl: PD_DETAILS_BASE + '/unassign-case?ref=' + encodeURIComponent(ref),
       detailsBase: PD_DETAILS_BASE,
-      listUrl: pdListUrlFor(req, submission),
+      // Back returns to the tab last open; the decision redirects still use the case's own tab.
+      listUrl: PD_LIST_URL + '?producer-type=' + (submission.lane || pdLaneOf(submission)) + '&tab=' + (req.session.data[PD_SESSION.LIST_TAB] || pdAllocation.tabFor(req, submission)),
       downloadUrl: c.downloadUrl,
       historyUrl: PD_DETAILS_BASE + '/historical-submissions?ref=' + encodeURIComponent(ref),
       // Who took each action and when, as on registration.
@@ -3961,7 +3971,7 @@ function registerCdpMigrationRoutes (router) {
     var record = recordForOrganisation(organisation.orgId)
 
     res.render(VIEW + '/manage-organisation/organisation-details',
-      moView('organisation-details', AP_LIST_URL, {
+      moView('organisation-details', AP_LIST_URL + (req.session.data[AP_SESSION.LIST_TAB] ? '?tab=' + encodeURIComponent(req.session.data[AP_SESSION.LIST_TAB]) : ''), {
         organisation: withLiveType(organisation),
         registeredNation: (record && record.registeredNation) || null,
         // The record's organisationType (Companies House Company, Sole
