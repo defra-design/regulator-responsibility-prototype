@@ -1,7 +1,7 @@
 // Capture every state in a states file as a viewport screenshot, one fresh
 // browser session each, with the state outlined in pink and centred.
 // Usage: node capture.js <states.js> <out-dir> [id,id,...]
-// Writes <out-dir>/<id>.png and <out-dir>/_results.json ({ ok, url, text }).
+// Writes <out-dir>/<id>.png, <id>--sr.png (screen reader text shown) and <out-dir>/_results.json ({ ok, url, text }).
 const { chromium } = require('playwright')
 const fs = require('fs')
 const path = require('path')
@@ -25,6 +25,9 @@ const h = {
   errorText: p => p.locator('.govuk-error-summary__list').first(),
   emptyIn: (p, t) => ({ hl: [textIn(p, t)], text: textIn(p, t) })
 }
+// Reveals text a screen reader reads but the eye does not see (GOV.UK's
+// visually hidden classes) and aria-labels, inserted as .app-sr-reveal.
+const SR_CSS = 'html body .govuk-visually-hidden, html body .govuk-visually-hidden-focusable, html body .app-sr-reveal { position: static !important; display: inline !important; width: auto !important; height: auto !important; margin: 0 2px !important; padding: 0 4px !important; overflow: visible !important; clip: auto !important; clip-path: none !important; white-space: normal !important; border: 0 !important; background: #d53880 !important; color: #fff !important; font-weight: 700 !important }'
 const S = []
 require(path.resolve(statesFile))(h, (id, run) => S.push({ id, run }))
 
@@ -53,31 +56,39 @@ require(path.resolve(statesFile))(h, (id, run) => S.push({ id, run }))
       const text = (await r.text.innerText()).trim()
       for (const l of hl) await l.evaluate(e => { e.style.outline = '5px solid #d53880'; e.style.outlineOffset = '6px' })
       await p.evaluate(() => document.activeElement && document.activeElement.blur())
-      await hl[0].evaluate(e => e.scrollIntoView({ block: 'center' }))
-      // An outline below the window (an inline error far below its summary)
-      // gets its own window-sized shot, stacked under the first. Each shot
-      // starts below the one before, so nothing shows twice; a grey band marks
-      // where page was left out.
-      const vh = 900
-      const docH = await p.evaluate(() => document.documentElement.scrollHeight)
-      const shots = [{ y: await p.evaluate(() => scrollY), h: vh }]
-      for (const l of hl.slice(1)) {
-        const last = shots[shots.length - 1]
-        // Inside an outlined form group, the error message is the part that must show.
-        const r = await l.evaluate(e => { const b = (e.querySelector('.govuk-error-message') || e).getBoundingClientRect(); return { top: b.top + scrollY, bottom: b.bottom + scrollY } })
-        if (r.bottom + 12 <= last.y + last.h) continue
-        const y = Math.max(last.y + last.h, Math.round((r.top + r.bottom) / 2 - vh / 2))
-        shots.push({ y, h: Math.min(vh, docH - y), gap: y > last.y + last.h })
+      const shoot = async (file) => {
+        await hl[0].evaluate(e => e.scrollIntoView({ block: 'center' }))
+        // An outline below the window (an inline error far below its summary)
+        // gets its own window-sized shot, stacked under the first. Each shot
+        // starts below the one before, so nothing shows twice; a grey band marks
+        // where page was left out.
+        const vh = 900
+        const docH = await p.evaluate(() => document.documentElement.scrollHeight)
+        const shots = [{ y: await p.evaluate(() => scrollY), h: vh }]
+        for (const l of hl.slice(1)) {
+          const last = shots[shots.length - 1]
+          // Inside an outlined form group, the error message is the part that must show.
+          const r = await l.evaluate(e => { const b = (e.querySelector('.govuk-error-message') || e).getBoundingClientRect(); return { top: b.top + scrollY, bottom: b.bottom + scrollY } })
+          if (r.bottom + 12 <= last.y + last.h) continue
+          const y = Math.max(last.y + last.h, Math.round((r.top + r.bottom) / 2 - vh / 2))
+          shots.push({ y, h: Math.min(vh, docH - y), gap: y > last.y + last.h })
+        }
+        if (shots.length === 1) await p.screenshot({ path: path.join(OUT, file) })
+        else {
+          const imgs = []
+          for (const sh of shots) imgs.push({ ...sh, b: await p.screenshot({ fullPage: true, clip: { x: 0, y: sh.y, width: 1280, height: sh.h } }) })
+          const sp = await ctx.newPage()
+          await sp.setContent('<body style="margin:0;background:#b1b4b6">' + imgs.map(i => '<img style="display:block;margin-top:' + (i.gap ? 40 : 0) + 'px" src="data:image/png;base64,' + i.b.toString('base64') + '">').join('') + '</body>')
+          await sp.locator('body').screenshot({ path: path.join(OUT, file) })
+          console.log('     ', file, 'stacked', shots.length, 'shots')
+        }
       }
-      if (shots.length === 1) await p.screenshot({ path: path.join(OUT, s.id + '.png') })
-      else {
-        const imgs = []
-        for (const sh of shots) imgs.push({ ...sh, b: await p.screenshot({ fullPage: true, clip: { x: 0, y: sh.y, width: 1280, height: sh.h } }) })
-        const sp = await ctx.newPage()
-        await sp.setContent('<body style="margin:0;background:#b1b4b6">' + imgs.map(i => '<img style="display:block;margin-top:' + (i.gap ? 40 : 0) + 'px" src="data:image/png;base64,' + i.b.toString('base64') + '">').join('') + '</body>')
-        await sp.locator('body').screenshot({ path: path.join(OUT, s.id + '.png') })
-        console.log('     ', s.id, 'stacked', shots.length, 'shots')
-      }
+      await shoot(s.id + '.png')
+      // Second shot: what a screen reader also hears. Visually hidden text and
+      // aria-labels show in place, white on pink. The page shows it with a toggle.
+      await p.addStyleTag({ content: SR_CSS })
+      await p.evaluate(() => document.querySelectorAll('body [aria-label]').forEach(e => { const t = document.createElement('span'); t.className = 'app-sr-reveal'; t.textContent = e.getAttribute('aria-label'); e.after(t) }))
+      await shoot(s.id + '--sr.png')
       results[s.id] = { ok: true, url: p.url().replace(ROOT, ''), text }
       console.log('ok  ', s.id, '|', text.replace(/\s+/g, ' ').slice(0, 100))
     } catch (e) {

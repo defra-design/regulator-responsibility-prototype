@@ -10,6 +10,9 @@ errorMessage: "[Error message]"
 errorHidden: "Error:"
 # Shown when no one matches
 noMatch: Check the spelling, or search for part of the name.
+# Read out by screen readers only, when a search matches people.
+# {n} is how many people match
+matchCount: "[Placeholder text]"
 # The search adds or takes away this at the start of the browser tab
 # title when it shows its error. Keep it the same as the page's own
 # "Error: ", in its words file

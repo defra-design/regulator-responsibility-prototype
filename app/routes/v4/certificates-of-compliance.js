@@ -2018,8 +2018,6 @@ function registerM3AllocationRoutes (router) {
       activeTab: activeTab,
       pagination: pagination,
       tabSearchQuery: searchQuery(req),
-      // Assigned tab: an error links to the select-all of the table it came from.
-      assignErrorAnchor: /^team-(mine|others)$/.test(req.query.tab || '') ? req.query.tab : null,
       futureView: futureView,
       currentUserId: currentUser.id,
       producerType: producerType,

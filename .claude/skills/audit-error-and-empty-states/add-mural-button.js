@@ -14,6 +14,8 @@ const client = fs.readFileSync(path.join(__dirname, '..', '_shared', 'doc-export
 
 const BUTTON = '<!-- mural-button -->\n          <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy to Mural</button>\n'
 
+const SR_TOGGLE = '          <!-- sr-toggle -->\n          <div class="govuk-form-group" data-sr-toggle hidden>\n            <div class="govuk-checkboxes govuk-checkboxes--small">\n              <div class="govuk-checkboxes__item">\n                <input class="govuk-checkboxes__input" id="show-sr-text" type="checkbox">\n                <label class="govuk-label govuk-checkboxes__label" for="show-sr-text">Show screen reader text</label>\n              </div>\n            </div>\n          </div>\n'
+
 // Runs in the browser. Kept as a function so it is written out as code.
 function reader () {
   var M = window.DocExport.mural
@@ -85,6 +87,24 @@ function reader () {
   var btn = document.querySelector('[data-mural-all]')
   var cached = null
   M.wireButton(btn, function () { return cached || (cached = build()) }, document.querySelector('main h1').textContent.trim())
+
+  // "Show screen reader text" swaps each screenshot for its <id>--sr.png twin.
+  var srBox = document.getElementById('show-sr-text')
+  if (srBox) {
+    srBox.closest('[data-sr-toggle]').hidden = false
+    srBox.addEventListener('change', function () {
+      cached = null
+      document.querySelectorAll('main td a > img').forEach(function (img) {
+        var src = img.getAttribute('src').replace(/--sr\.png$/, '.png')
+        var plain = src
+        if (srBox.checked) src = src.replace(/\.png$/, '--sr.png')
+        // A state with no --sr shot yet keeps its plain screenshot.
+        img.onerror = function () { img.onerror = null; img.setAttribute('src', plain); img.parentNode.setAttribute('href', plain) }
+        img.setAttribute('src', src)
+        img.parentNode.setAttribute('href', src)
+      })
+    })
+  }
 }
 
 const SCRIPT = '<!-- mural:start -->\n  <script>\n' + client + '\n  </script>\n  <script>\n  (' + reader.toString() + ')()\n  </script>\n  <!-- mural:end -->\n'
@@ -94,6 +114,9 @@ if (!html.includes('<!-- mural-button -->')) {
   html = html.replace(/(<h1 class="govuk-heading-xl">[^<]*<\/h1>\n)/, '$1          ' + BUTTON)
   if (!html.includes('<!-- mural-button -->')) { console.error('No H1 found to put the button under'); process.exit(1) }
 }
+// The screen reader toggle, only once capture.js has made the --sr shots.
+const hasSr = [...html.matchAll(/<img src="\/public\/images\/([^"]+)\.png"/g)].some(m => fs.existsSync(path.join(__dirname, '..', '..', '..', 'app', 'assets', 'images', m[1] + '--sr.png')))
+if (hasSr && !html.includes('<!-- sr-toggle -->')) html = html.replace(BUTTON, BUTTON + SR_TOGGLE)
 html = html.replace('</body>', SCRIPT + '</body>')
 fs.writeFileSync(file, html)
 console.log('Copy to Mural added to ' + file)

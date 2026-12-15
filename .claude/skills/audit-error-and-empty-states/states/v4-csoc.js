@@ -8,8 +8,9 @@ const B = '/v4/certificates-of-compliance'
 const list = (persona, type, tab, extra = '') => `${B}/${persona}-user/certificates?producer-type=${type}&tab=${tab}${extra}`
 const firstOrg = async (p, persona, type, tab) => {
   await go(p, list(persona, type, tab))
-  const href = await p.locator('main a[href*="certificate-details?orgId="]').first().getAttribute('href')
-  return href.match(/orgId=(\d+)/)[1]
+  // Rows link by caseId; returns the link's query, such as caseId=…
+  const href = await p.locator('main a[href*="certificate-details?"]').first().getAttribute('href')
+  return href.split('?')[1]
 }
 const panel = p => p.locator('.govuk-tabs__panel').first()
 const assignBtn = p => panel(p).locator('button.govuk-button:not(.govuk-button--secondary)').filter({ hasText: /^\s*Assign/ }).first()
@@ -23,17 +24,17 @@ const tickValues = async (p, vals) => { for (const v of vals) await panel(p).loc
 // ── Decision and form errors ──
 add('accept-no-choice', async (p) => {
   const org = await firstOrg(p, 'admin', 'direct-producer', 'mine')
-  await go(p, `${B}/admin-user/accept-certificate?orgId=${org}`); await cont(p).click()
+  await go(p, `${B}/admin-user/accept-certificate?${org}`); await cont(p).click()
   return { hl: errorLocs(p), text: p.locator('.govuk-error-summary__list') }
 })
 add('cancel-certificate-no-reason', async (p) => {
   const org = await firstOrg(p, 'admin', 'direct-producer', 'mine')
-  await go(p, `${B}/admin-user/cancel-certificate?orgId=${org}`); await cont(p).click()
+  await go(p, `${B}/admin-user/cancel-certificate?${org}`); await cont(p).click()
   return { hl: errorLocs(p), text: p.locator('.govuk-error-summary__list') }
 })
 add('cancel-statement-no-reason', async (p) => {
   const org = await firstOrg(p, 'basic', 'compliance-scheme', 'to-action')
-  await go(p, `${B}/basic-user/cancel-certificate?orgId=${org}`); await cont(p).click()
+  await go(p, `${B}/basic-user/cancel-certificate?${org}`); await cont(p).click()
   return { hl: errorLocs(p), text: p.locator('.govuk-error-summary__list') }
 })
 add('search-empty', async (p) => {
@@ -48,14 +49,14 @@ add('search-too-short', async (p) => {
 })
 add('note-empty', async (p) => {
   const org = await firstOrg(p, 'admin', 'direct-producer', 'mine')
-  await go(p, `${B}/admin-user/certificate-details?orgId=${org}&a21-previous-submissions=on`)
+  await go(p, `${B}/admin-user/certificate-details?${org}&a21-previous-submissions=on`)
   await p.locator('main').getByRole('button', { name: 'Add note' }).click()
   return { hl: [p.locator('.govuk-error-summary').first(), p.locator('main .govuk-form-group--error').first()], text: p.locator('.govuk-error-summary__list') }
 })
 add('decision-not-saved', async (p) => {
   await go(p, list('admin', 'direct-producer', 'mine', '&v4-save-fails=yes'))
   const org = await firstOrg(p, 'admin', 'direct-producer', 'mine')
-  await go(p, `${B}/admin-user/accept-certificate?orgId=${org}`)
+  await go(p, `${B}/admin-user/accept-certificate?${org}`)
   await p.locator('main input[type="radio"][value="yes"]').check(); await cont(p).click()
   return { hl: [p.locator('.govuk-error-summary').first()], text: p.locator('.govuk-error-summary__list') }
 })
@@ -106,7 +107,7 @@ add('distribute-stale', async (p, ctx) => {
   // Someone takes one of them without opening the list (opening it clears the selection).
   await ctx.request.post(ROOT + B + '/all-users/assign-to-me', { form: { 'selected-orgs': vals[0], tab: 'unassigned', 'producer-type': 'compliance-scheme' }, maxRedirects: 0 })
   await p.locator('main').getByRole('button', { name: 'Confirm' }).click()
-  const t = p.locator('main .govuk-warning-text').first(); return { hl: [t], text: t }
+  return { hl: [p.locator('.govuk-error-summary').first()], text: p.locator('.govuk-error-summary__list') }
 })
 add('people-search-none', async (p) => {
   await toDistribute(p); await p.locator('#people-search-input').fill('zzzz')
@@ -146,7 +147,7 @@ add('distribute-review-nothing', async (p) => { await go(p, `${B}/distribute-rev
 add('list-cell-not-applicable', async (p) => { await go(p, list('admin', 'direct-producer', 'completed')); const t = p.locator('main td').filter({ hasText: /^\s*Not applicable\s*$/ }).first(); return { hl: [t], text: t } })
 add('list-cell-no-data', async (p) => { await go(p, list('admin', 'direct-producer', 'unassigned')); const t = p.locator('main td').filter({ hasText: /^\s*No data\s*$/ }).first(); return { hl: [t], text: t } })
 add('cancelled-table-no-data', async (p) => { await go(p, list('admin', 'direct-producer', 'cancelled', '&a21-cancelled-tab=on')); const t = p.locator('main td').filter({ hasText: /^\s*No data\s*$/ }).first(); return { hl: [t], text: t } })
-const details = (persona, org) => `${B}/${persona}-user/certificate-details?orgId=${org}`
+const details = (persona, org) => `${B}/${persona}-user/certificate-details?${/=/.test(org) ? org : 'orgId=' + org}`
 add('details-no-history', async (p) => { await go(p, details('admin', '106635')); const t = textIn(p, 'No previous submissions'); return { hl: [t], text: t } })
 add('details-company-no-data', async (p) => { await go(p, details('admin', '106635')); const row = p.locator('main .govuk-summary-list__row').filter({ hasText: 'Company number' }).first(); return { hl: [row], text: row.locator('dd').first() } })
 add('details-history-reason-na', async (p) => { await go(p, details('admin', '100632')); const t = p.locator('main td').filter({ hasText: /^\s*Not applicable\s*$/ }).first(); return { hl: [t], text: t } })

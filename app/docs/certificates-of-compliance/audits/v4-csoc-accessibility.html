@@ -9,7 +9,7 @@
   <title>v4 CSoC accessibility check</title>
   <meta name="description" content="WCAG 2.2 AA check of reviewing and deciding a v4 certificate or statement: what was tested, what failed, what was fixed.">
   <meta name="artifact-type" content="audit">
-  <meta name="artifact-date" content="2026-12-09">
+  <meta name="artifact-date" content="2026-12-15">
 
   <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
   <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
@@ -70,13 +70,13 @@
           <span class="govuk-caption-l">CSoC</span>
           <h1 class="govuk-heading-xl">v4 CSoC accessibility check</h1>
 
-          <p class="govuk-body">No WCAG 2.2 AA failures are open for reviewing and deciding a v4 certificate or statement. The 2 failures found on 8 December 2026, at <code>10e7a5d5</code>, were fixed the same day: duplicate checkbox ids on the Completed tab, and hidden text between the visible words of Assign to me. Re-checked on 9 December 2026 at <code>bdf01569</code> (with other work not yet committed in the tree), after the first release moved to <code>/v4/certificates-of-compliance/all-users/</code> and the Assigned to row moved into a shared macro: both fixes still hold, and there are no new failures. One risk is still open. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-csoc">v4 CSoC</a>.</p>
+          <p class="govuk-body">No WCAG 2.2 AA failures are open for reviewing and deciding a v4 certificate or statement. The 2 failures found on 8 December 2026, at <code>10e7a5d5</code>, were fixed the same day: duplicate checkbox ids on the Completed tab, and hidden text between the visible words of Assign to me. Re-checked on 9 December 2026 at <code>bdf01569</code> (with other work not yet committed in the tree), after the first release moved to <code>/v4/certificates-of-compliance/all-users/</code> and the Assigned to row moved into a shared macro: both fixes still hold, and there are no new failures. On 15 December 2026, at <code>2d6ec7fd</code> (with other work not yet committed in the tree), a check of the text screen readers read out across 66 states of the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-error-and-empty-states">error and empty states audit</a>. It fixed the Assign error&rsquo;s link (<a class="govuk-link" href="#a11y-11">A11Y-11</a>) and the decision banners (<a class="govuk-link" href="#a11y-15">A11Y-15</a>), and found 3 risks, all about words. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-csoc">v4 CSoC</a>.</p>
 
           <p class="govuk-body">
             <strong class="status status--bad">Not met</strong>&nbsp;0
-            <strong class="status status--warn">Risk</strong>&nbsp;1
-            <strong class="status status--good">Met</strong>&nbsp;9
-            <strong class="status status--info">Resolved</strong>&nbsp;4
+            <strong class="status status--warn">Risk</strong>&nbsp;3
+            <strong class="status status--good">Met</strong>&nbsp;10
+            <strong class="status status--info">Resolved</strong>&nbsp;6
           </p>
 
           <section id="resolve">
@@ -98,11 +98,23 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row" id="a11y-11">
-                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-11">A11Y-11</a></td>
-                  <td class="govuk-table__cell"><strong>2.4.7 Focus Visible (AA), 3.3.1 Error Identification (A).</strong> Assign with nothing ticked: the error summary takes focus, and its link moves focus to the table&rsquo;s select-all checkbox. But the page scrolls the checkbox and the inline error just out of view above the screen, so a sighted keyboard user sees neither. The select-all checkbox is not linked to the inline error, so a screen reader does not read the error when it lands there. Not a regression: the summary linked to the select-all checkbox on 20 November too; that check left allocation out.</td>
+                <tr class="govuk-table__row" id="a11y-16">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-16">A11Y-16</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.3 Status Messages (AA).</strong> The people search on the distribute settings page hides the rows that do not match as you type. A screen reader was told only when nothing matched, not how many people matched.</td>
                   <td class="govuk-table__cell"><strong class="status status--warn">Risk</strong></td>
-                  <td class="govuk-table__cell">Add <code>aria-describedby="&lt;tab&gt;-selection-error"</code> to the select-all checkbox when the error shows (<code>includes/list-table-cells.njk</code> line 125). And point the summary link at the inline error, <code>#&lt;tab&gt;-selection-error</code>, so the page scrolls to the message with the buttons and table below it (<code>v4/includes/allocation/list-messages.njk</code> line 63). Tried by changing the page in the browser only: the message and select-all then show at the top of the screen, and the next Tab reaches Assign. Re-tested 9 Dec 2026 on <code>all-users/certificates</code>: unchanged. The summary link still goes to <code>#select-all-unassigned</code>; after it, the checkbox sits 29px above the screen and the inline error 154px above, and the checkbox has no <code>aria-describedby</code>.</td>
+                  <td class="govuk-table__cell">Fixed on 15 December, apart from the words: a hidden line inside the search&rsquo;s existing <code>aria-live="polite"</code> area now gets the number of matches (<code>v4/includes/allocation/people-search.njk</code>, words key <code>matchCount</code> in <code>people-search.content.md</code>). Re-tested: &ldquo;abi&rdquo; fills the line (1 row shown), &ldquo;zzzz&rdquo; and an empty box empty it. Its words are &ldquo;[Placeholder text]&rdquo;, so a screen reader reads out the placeholder until the content designer writes them, with <code>{n}</code> for the number.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-17">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-17">A11Y-17</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.6 Headings and Labels (AA), 4.1.2 Name, Role, Value (A).</strong> Screen readers read out placeholder words: the language navigation on every v4 page is named &ldquo;[Label]&rdquo;; the people search error is &ldquo;[Error message]&rdquo;; the decision refused error, the who can act insets and the inset after Accept say &ldquo;[Placeholder text]&rdquo;. All but &ldquo;[Label]&rdquo; are also on the screen.</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Risk</strong></td>
+                  <td class="govuk-table__cell">For the content designer to write before build. <code>v4/includes/defra-internal-frontend.content.md</code> line 15 (&ldquo;[Label]&rdquo;); the others are in each page&rsquo;s words file.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-18">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-18">A11Y-18</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.6 Headings and Labels (AA).</strong> On the Assigned to others tab, the hidden table caption and the hidden end of the buttons&rsquo; names say &ldquo;assigned to the team&rdquo;. The tab on the screen says &ldquo;Assigned to others&rdquo;, so a screen reader user hears a different group from the one a sighted user sees.</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Risk</strong></td>
+                  <td class="govuk-table__cell">For the content designer: <code>v4/includes/allocation/tabs-list.content.md</code> lines 31 to 34. Not changed: it is wording.</td>
                 </tr>
               </tbody>
             </table>
@@ -121,6 +133,18 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-11">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-11">A11Y-11</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.7 Focus Visible (AA), 3.3.1 Error Identification (A).</strong> Assign with nothing ticked: the error summary&rsquo;s link moved focus to the table&rsquo;s select-all checkbox, but the page scrolled the checkbox and the inline error just out of view above the screen. The checkbox was not linked to the inline error, so a screen reader did not read the error there. The same on every v4 list with select at least one errors. Not a regression.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed on 15 December, in the shared code, so every v4 list has it: the summary links to the inline error, <code>#&lt;tab&gt;-selection-error</code> (<code>v4/includes/allocation/list-messages.njk</code>), and while the error shows the select-all checkbox has <code>aria-describedby</code> with that id (<code>includes/list-table-cells.njk</code>, <code>v4/includes/allocation/table-cells.njk</code>). Re-tested on the CSoC list (Assign and Unassign with nothing ticked, and with the Cancelled tab flag, where both select-all checkboxes on the Assigned tab point to the error), CSoC Iteration 2, registration, packaging data and approved people: the link lands with the message at the top of the screen, every <code>aria-describedby</code> points to an id that exists, and the next Tab reaches Assign.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-15">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-15">A11Y-15</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.3 Status Messages (AA).</strong> After Accept, and after Confirm and send on a cancellation, certificate details showed its banner as a plain information banner. It did not take focus and was not announced, so a screen reader user heard the page from the top and was not told the decision was saved.</td>
+                  <td class="govuk-table__cell"><strong class="status status--info">Resolved</strong></td>
+                  <td class="govuk-table__cell">Fixed on 15 December: both banners have <code>role="alert"</code>, so GOV.UK Frontend focuses them when the page loads (<code>certificate-details.njk</code>), as the Assign to me and Unassign banners already did. Their look and words did not change. Re-tested by accepting a certificate and by cancelling one: each banner has <code>role="alert"</code> and has focus.</td>
+                </tr>
                 <tr class="govuk-table__row" id="a11y-10">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-10">A11Y-10</a></td>
                   <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> The admin user&rsquo;s Completed tab: when an organisation has two completed submissions on one page, both checkboxes get the same id. The second checkbox has no accessible name, and the first is named twice (&ldquo;Select Beyondly Select Beyondly&rdquo;). Seen on compliance schemes page 1 (Beyondly, 454647) and direct producers page 3 (100105, 100167). axe returned it as incomplete (<code>duplicate-id-aria</code>, <code>form-field-multiple-labels</code>). New since 20 November: the Completed tab had no checkboxes then (they came with <code>879dca40</code>, 3 December).</td>
@@ -193,6 +217,12 @@
                   <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
                   <td class="govuk-table__cell"></td>
                 </tr>
+                <tr class="govuk-table__row" id="a11y-19">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-19">A11Y-19</a></td>
+                  <td class="govuk-table__cell"><strong>1.1.1 Non-text Content, 1.3.1 Info and Relationships, 2.4.4 Link Purpose (In Context), 3.3.1 Error Identification.</strong> 15 Dec 2026: the hidden text and accessible names on 66 states, error and empty states included. Every inline error starts with a hidden &ldquo;Error:&rdquo;, and every error page&rsquo;s title starts &ldquo;Error:&rdquo;, the people search&rsquo;s too. Change, View and Assign links and buttons name what they act on in hidden text. Tabs and sub navigation mark the open one with <code>aria-current="page"</code>; sort headers have <code>aria-sort</code>. The distribute count errors are linked to their fields. The crown&rsquo;s empty <code>alt</code> is right: it is decoration. axe: no violations on any of the 66; its incomplete results were contrast only, measured in <a class="govuk-link" href="#a11y-07">A11Y-07</a>.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
                 <tr class="govuk-table__row" id="a11y-14">
                   <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-14">A11Y-14</a></td>
                   <td class="govuk-table__cell"><strong>2.4.3 Focus Order, 2.4.4 Link Purpose (In Context).</strong> New since 20 November: Assign to me and Unassign on certificate details. Each link names the organisation in hidden text. The &ldquo;Submission assigned to you&rdquo; and &ldquo;Submission unassigned&rdquo; banners are success banners, announced as alerts and given focus when the page loads. Re-tested 9 Dec 2026, from the shared <code>assigned-to.njk</code>: both banners have <code>role="alert"</code> and take focus.</td>
@@ -215,10 +245,13 @@
                 </tr>
               </thead>
               <tbody class="govuk-table__body">
-                <tr class="govuk-table__row"><td class="govuk-table__cell">The materials and submission history tables on certificate details, and both on the cancelled submission, have no caption. Each is named by the heading above it, so this is the project&rsquo;s rule (a caption on every table), not a WCAG failure.</td><td class="govuk-table__cell"><code>macros/details-recycling-obligations</code>, <code>macros/details-submission-history</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The materials (Recycling obligations, and the Glass recycling obligation breakdown) and submission history tables on certificate details, and both on the cancelled submission, have no caption. Each is named by the heading above it, so this is the project&rsquo;s rule (a caption on every table), not a WCAG failure.</td><td class="govuk-table__cell"><code>macros/details-recycling-obligations</code>, <code>macros/details-submission-history</code></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">The cancellation email and its preview have no h1: they show an email, not a service page.</td><td class="govuk-table__cell"><code>email-cancelled.njk</code>, <code>cancel-certificate-email-preview.njk</code></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Done, 9 Dec 2026: each tab and page of both lists now has its own title, such as &ldquo;Unassigned (page 2 of 13) &ndash; Certificates and statements of compliance &mdash; pEPR &ndash; GOV.UK&rdquo; (wording chosen by the user). In the first release the admin user&rsquo;s title no longer says &ldquo;Admin user&rdquo;. A sort order is not in the title: it reorders the same page.</td><td class="govuk-table__cell"><code>all-users/certificates.njk</code>, <code>explorations/certificates-of-compliance/basic-user/certificates.njk</code></td></tr>
                 <tr class="govuk-table__row"><td class="govuk-table__cell">Done, 9 Dec 2026: the refused banner, brought back on 9 Dec for a case reassigned while someone is working on it, is now an error summary (user, 9 Dec 2026). It takes focus when certificate details loads and is announced, and the page title starts &ldquo;Error:&rdquo;. Its wording is still a placeholder. Registration, packaging data and approved people show the same error summary.</td><td class="govuk-table__cell"><code>certificate-details.njk</code> (the refused error)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">With the Cancelled tab flag, the Assigned tab has two &ldquo;Select all&rdquo; checkboxes, one per section, with the same name. Each sits in its own table with a caption, so the table gives the context.</td><td class="govuk-table__cell"><code>includes/list-tabs.njk</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The cancelled table repeats an organisation&rsquo;s link text when it has more than one cancelled row. The row gives each link its context, so 2.4.4 is met.</td><td class="govuk-table__cell"><code>includes/list-table-cells.njk</code></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The cancellation email, loaded straight from its address, has an empty part in its title (&ldquo;&ndash; &ndash;&rdquo;).</td><td class="govuk-table__cell"><code>email-cancelled.njk</code></td></tr>
               </tbody>
             </table>
           </section>
@@ -226,6 +259,7 @@
           <section id="tested">
             <h2 class="govuk-heading-l">What was tested</h2>
             <ul class="govuk-list govuk-list--bullet">
+              <li>15 Dec 2026: the text screen readers read out (hidden text, <code>aria-label</code>, <code>aria-describedby</code>, live regions, <code>alt</code>, titles), with axe, on the 66 states of the <a class="govuk-link" href="/docs/certificates-of-compliance/audits/v4-csoc-error-and-empty-states">error and empty states audit</a> at 1280px. That audit now has a &ldquo;Show screen reader text&rdquo; option: it shows each screenshot with the hidden text and <code>aria-label</code>s in place, but not <code>aria-describedby</code>, live regions, <code>aria-sort</code> or <code>aria-current</code>. The fixes were re-tested in the browser: the Assign and Unassign errors on every v4 list, accept, cancel, and the people search.</li>
               <li>9 Dec 2026, at <code>/v4/certificates-of-compliance/all-users/</code> (first release; the admin user and basic user are now an exploration at <code>/v4/explorations/certificates-of-compliance/</code>): every tab of both lists, every Completed page, searches with results, with none and empty, Assign with nothing ticked, certificate details in each allocation state and decided, Assign to me and Unassign from the keyboard, accept and cancel with their errors, the cancelled submission, and bulk assign to its review and the review&rsquo;s error. At 1280px, and the lists and certificate details at 320px. In a fresh browser session on this computer.</li>
               <li>8 Dec 2026, as the admin user: every tab of the certificates list (Unassigned, Assigned to me, Assigned to others, Completed) for direct producers and compliance schemes, page 2, a sorted list, and a search that finds one organisation (with the Actioned by column), one that finds none, and an empty search. Certificate details for a pending certificate, a pending statement, an accepted certificate and a cancelled certificate; the cancelled submission; Assign to me and Unassign with their banners; Assign with nothing ticked; accept; cancel; the check page; the email preview; the cancellation email; and a previous year&rsquo;s certificate.</li>
               <li>8 Dec 2026, as the basic user: the certificates list (To action, Completed, compliance schemes) and certificate details. The basic user is now an exploration and was not re-tested on 9 Dec.</li>
@@ -239,7 +273,7 @@
               <li>The shared Defra header (its account link points to &ldquo;#&rdquo;, which axe could not decide on) belongs to every page, not this feature.</li>
               <li>The prototype&rsquo;s own &ldquo;Content markdown&rdquo; link and &ldquo;Edit content markdown&rdquo; button sit too close together at 320px (2.5.8 Target Size). They are prototype tools on every v4 page, not part of the service (<code>layouts/v4.njk</code> lines 46 and 51).</li>
               <li>The feature flag for a separate Cancelled tab (<code>a21-cancelled-tab=on</code>) and the future view (<code>?view=future</code>).</li>
-              <li>Allocation on the same lists, apart from the Assign error, the Completed tab&rsquo;s checkboxes and the Assign to me buttons: see v4 allocation&rsquo;s own checks.</li>
+              <li>Allocation on the same lists, apart from the select at least one errors, the Completed tab&rsquo;s checkboxes and the Assign to me buttons: see v4 allocation&rsquo;s own checks.</li>
             </ul>
           </section>
 

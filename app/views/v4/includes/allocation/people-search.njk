@@ -48,6 +48,7 @@
   </div>
   <div aria-live="polite">
     <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>{{ _words.noMatch }}</p>
+    <p class="govuk-visually-hidden" data-people-search-count></p>
   </div>
 </div>
 <script>
@@ -57,6 +58,7 @@
     if (!root) return
     var input = root.querySelector('#people-search-input')
     var empty = root.querySelector('[data-people-search-empty]')
+    var count = root.querySelector('[data-people-search-count]')
     var error = root.querySelector('[data-people-search-error]')
     var group = root.querySelector('.govuk-form-group')
     // GOV.UK puts the message between the label and the input; beforeInput
@@ -96,6 +98,8 @@
         if (match) shown++
       })
       empty.hidden = shown > 0
+      // The live region reads how many match, as the list narrows.
+      count.textContent = q && shown ? {{ _words.matchCount | dump | safe }}.replace('{n}', shown) : ''
     }
     // Search with nothing typed: the GOV.UK inline error, until they type.
     function showError (on) {

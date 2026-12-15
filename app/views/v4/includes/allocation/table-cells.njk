@@ -72,7 +72,7 @@
   {% if kind in ['unassigned', 'team', 'mine', 'completed'] %}
     <th class="govuk-table__header" scope="col" id="select-{{ tabId }}-select-all" style="width: 40px;">
       <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
-        <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tabId }}">
+        <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tabId }}"{% if allocError and tabId == activeTab %} aria-describedby="{{ tabId }}-selection-error"{% endif %}>
         <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tabId }}">
           <span class="govuk-visually-hidden">{{ _words.selectAll }}</span>
         </label>

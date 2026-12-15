@@ -53,14 +53,14 @@
 {% endif %}
 
 {# ── Action errors — nothing selected, or a case in the wrong state ────
-     The summary links to the select-all checkbox on the open tab, where
-     list-tabs.njk shows the same message inline. ── #}
+     The summary links to the same message inline on the open tab, above its
+     buttons; the select-all checkbox is described by it. ── #}
 {% if assignError %}
   {% from "v4/includes/allocation/assign-error-text.njk" import assignErrorText %}
   {# An assign that took some cases has one line per reason the rest failed (R06) #}
   {% set _errorList = [] %}
   {% for _part in (assignError.parts or [assignError]) %}
-    {% set _ = _errorList.push({ text: assignErrorText(_part, wf.copy, futureView), href: "#select-all-" + (assignErrorAnchor or activeTab or "pending") }) %}
+    {% set _ = _errorList.push({ text: assignErrorText(_part, wf.copy, futureView), href: "#" + (activeTab or "pending") + "-selection-error" }) %}
   {% endfor %}
   {{ govukErrorSummary({
     titleText: _words.errorSummaryTitle,

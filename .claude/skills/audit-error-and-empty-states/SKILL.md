@@ -88,7 +88,10 @@ It opens a fresh 1280×900 session for each state. It outlines the state in pink
 and saves `<id>.png`. An error state outlines both the error summary and the
 inline error by the field (`errorLocs`). When the inline error is below the
 window, it adds a second window-height shot under the first, starting where the
-first ends, so nothing shows twice. A grey band marks page that was left out. A state that fails gets one more go in a fresh session.
+first ends, so nothing shows twice. A grey band marks page that was left out.
+It then saves a second shot, `<id>--sr.png`, in which every visually hidden
+text and aria-label shows in place, white on pink: what a screen reader also
+reads out. A state that fails gets one more go in a fresh session.
 `_results.json` keeps each state's address and words. Delete that file
 before you commit.
 
@@ -135,7 +138,10 @@ replace the content. The rules:
   shows in the screenshot as it is. Never fill it in or suggest wording.
 
 - Add the "Copy to Mural" button: `node <skill>/add-mural-button.js <page>`.
-  It puts the button under the H1 and inlines the shared export client. Each
+  It puts the button under the H1 and inlines the shared export client. When
+  `--sr.png` shots exist, it also adds a "Show screen reader text" checkbox
+  that swaps every screenshot for its `--sr` twin (a row with no twin keeps
+  its plain shot). Each
   table becomes its caption, then cards of 4 a row: the row's words above its
   screenshot. Run it again after any change to the page.
 

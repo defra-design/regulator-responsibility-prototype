@@ -58,6 +58,15 @@
           <h1 class="govuk-heading-xl">v4 CSoC error and empty states</h1>
           <!-- mural-button -->
           <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy to Mural</button>
+          <!-- sr-toggle -->
+          <div class="govuk-form-group" data-sr-toggle hidden>
+            <div class="govuk-checkboxes govuk-checkboxes--small">
+              <div class="govuk-checkboxes__item">
+                <input class="govuk-checkboxes__input" id="show-sr-text" type="checkbox">
+                <label class="govuk-label govuk-checkboxes__label" for="show-sr-text">Show screen reader text</label>
+              </div>
+            </div>
+          </div>
           <section id="errors">
             <h2 class="govuk-heading-l">Error states</h2>
             <section id="form-errors">
@@ -503,6 +512,24 @@
   var btn = document.querySelector('[data-mural-all]')
   var cached = null
   M.wireButton(btn, function () { return cached || (cached = build()) }, document.querySelector('main h1').textContent.trim())
+
+  // "Show screen reader text" swaps each screenshot for its <id>--sr.png twin.
+  var srBox = document.getElementById('show-sr-text')
+  if (srBox) {
+    srBox.closest('[data-sr-toggle]').hidden = false
+    srBox.addEventListener('change', function () {
+      cached = null
+      document.querySelectorAll('main td a > img').forEach(function (img) {
+        var src = img.getAttribute('src').replace(/--sr\.png$/, '.png')
+        var plain = src
+        if (srBox.checked) src = src.replace(/\.png$/, '--sr.png')
+        // A state with no --sr shot yet keeps its plain screenshot.
+        img.onerror = function () { img.onerror = null; img.setAttribute('src', plain); img.parentNode.setAttribute('href', plain) }
+        img.setAttribute('src', src)
+        img.parentNode.setAttribute('href', src)
+      })
+    })
+  }
 })()
   </script>
   <!-- mural:end -->

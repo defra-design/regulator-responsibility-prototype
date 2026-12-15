@@ -89,7 +89,7 @@
    beneath the active list.
    ----- #}
 {% macro renderRowsTable (tab, captionText, multiSelect, showSelectAll, selectable,
-                          detailBasePath, currentUserId, wf) %}
+                          detailBasePath, currentUserId, wf, errorId) %}
   {% set _words = pageContent("v4/certificates-of-compliance/includes/list-table-cells") %}
   {% set _sortDir = tab.sortDir or 'ascending' %}
   {# Only render the checkbox column when this panel actually allows selection —
@@ -122,7 +122,7 @@
                row is already the current user's. #}
             {% if showSelectAll and (selectable == 'all' or selectable == 'mine') %}
               <div class="govuk-checkboxes__item govuk-checkboxes--small moj-multi-select__checkbox">
-                <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tab.id }}">
+                <input type="checkbox" class="govuk-checkboxes__input v4-table-select-all" id="select-all-{{ tab.id }}"{% if errorId %} aria-describedby="{{ errorId }}"{% endif %}>
                 <label class="govuk-label govuk-checkboxes__label" for="select-all-{{ tab.id }}">
                   <span class="govuk-visually-hidden">{{ _words.selectAll }}</span>
                 </label>

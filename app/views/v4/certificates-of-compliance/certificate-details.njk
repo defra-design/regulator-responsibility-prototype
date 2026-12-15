@@ -92,7 +92,8 @@
       {{ assignedTo.banner({ assignSuccess: assignSuccess, unassignSuccess: unassignSuccess, variant: "submission" }) }}
     {% endif %}
 
-    {# One-time banners after the accept or cancel action #}
+    {# One-time banners after the accept or cancel action. role alert: GOV.UK
+       focuses the banner, so a screen reader reads the outcome. #}
     {% if acceptSuccess and not snapshot %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -103,7 +104,8 @@
             html: acceptBannerHtml,
             titleText: words.banners.acceptBanner.title | fill(who),
             titleHeadingLevel: 3,
-            classes: ""
+            classes: "",
+            role: "alert"
           }) }}
         </div>
       </div>
@@ -116,7 +118,8 @@
           {{ govukNotificationBanner({
             html: cancelBannerHtml,
             titleText: words.banners.cancelBanner.title | fill(who),
-            classes: "v4-notification-banner--grey"
+            classes: "v4-notification-banner--grey",
+            role: "alert"
           }) }}
         </div>
       </div>
