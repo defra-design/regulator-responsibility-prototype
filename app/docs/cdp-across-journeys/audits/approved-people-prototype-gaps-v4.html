@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>Approved people prototype gaps: v4</title>
+  <meta name="description" content="Every scenario for deciding a new approved person application in v4, whether the prototype handles it, and what is missing.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-12-15">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <style>
+    .app-doc, .app-doc * { font-family: arial, sans-serif; }
+    .govuk-table__head .govuk-table__row { background: #f3f2f1; }
+    .govuk-table__header, .govuk-table__cell { padding-left: 10px; }
+    .app-muted { color: #505a5f; }
+    .app-scroll { overflow-x: auto; }
+    .app-catalogue td:first-child { white-space: nowrap; }
+    .govuk-table__row:target { background: #fff7bf; }
+    @media print {
+      .defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer { display: none; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Notes and thinking</strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <a href="/docs" class="govuk-back-link">&larr; All notes</a>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#summary">Summary</a></li>
+              <li class="moj-side-navigation__item"><a href="#resolve">To resolve</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-blocking">Not blocking</a></li>
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Approved people</span>
+          <h1 class="govuk-heading-xl">Approved people prototype gaps: v4</h1>
+
+          <section id="summary">
+            <h2 class="govuk-heading-l">Summary</h2>
+            <p class="govuk-body">Whether deciding a new approved person application in v4 is ready for development: the <a class="govuk-link" href="/v4/approved-persons/index">list</a> and its search, the organisation page it opens, accept, reject, transfer, the banners and the history, for applications verified on Companies House (auto accepted), entered by hand, and not on Companies House. The current service pages are out of scope.</p>
+            <p class="govuk-body"><strong>Scenarios.</strong> 74 scenarios: 42 work and 32 are gaps. 3 are high severity: entered by hand, pending (S044), auto acceptance in the first release (S063), asking for evidence when an organisation is not on companies house (S064). 12 are medium.</p>
+            <p class="govuk-body"><strong>Placeholders.</strong> Banners, the holder message, the check pages, the reject errors and several history rows are still placeholders, waiting for content design. They are not listed as gaps.</p>
+            <p class="govuk-body"><strong>Not checked.</strong> Two regulators at once: each prototype session keeps its own decisions. The receiving regulator after a transfer. Screen readers and keyboard: see the feature's <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-approved-people-accessibility">accessibility check</a>.</p>
+            <p class="govuk-body">
+              <strong class="status status--bad">Not met</strong>&nbsp;9
+              <strong class="status status--warn">Open question</strong>&nbsp;19
+              <strong class="status status--neutral">No example data</strong>&nbsp;4
+              <strong class="status status--good">Met</strong>&nbsp;42
+            </p>
+            <h3 class="govuk-heading-m">How the list was made</h3>
+            <ol class="govuk-list govuk-list--number">
+              <li>Started from the <a class="govuk-link" href="/docs/cdp-across-journeys/audits/cdp-option-2-1-approved-people-side-by-side">approved people findings register</a> (AP-01 to AP-38, 15 December 2026), turning each finding that describes behaviour into a scenario.</li>
+              <li>Added the scenarios in the briefs for Companies House verification (3 December 2026) and approved people in three pages (7 December 2026), the BA requirements for new enrolments (10 December 2026), and the columns, statuses and counts of the EA Enrolment Tracker.</li>
+              <li>Linked to the <a class="govuk-link" href="/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people">allocation prototype gaps</a> for assign, assign to me, unassign and races on the list, and re-tested only what is particular to approved people.</li>
+              <li>Tested each one in the running prototype, in fresh sessions, as the first release, which gives every regulator the same functionality. Another regulator was played by assigning to them; each session keeps its own decisions.</li>
+            </ol>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="resolve">
+            <h2 class="govuk-heading-l">To resolve</h2>
+            <div class="app-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">To resolve</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Severity</th>
+                  <th scope="col" class="govuk-table__header">Decide</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-044">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-044">S044</a></td>
+                  <td class="govuk-table__cell">Entered by hand, pending<br><span class="govuk-body-s app-muted">An application entered by hand looks the same as one that could be checked, so a regulator may accept details nobody matched with Companies House.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">High</td>
+                  <td class="govuk-table__cell">Should a regulator see that an application was entered by hand and not checked with Companies House?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-063">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-063">S063</a></td>
+                  <td class="govuk-table__cell">Auto acceptance in the first release<br><span class="govuk-body-s app-muted">Accepting has legal effect. v4 decides verified applications with no person; the newer BA requirement says auto acceptance is out of scope.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">High</td>
+                  <td class="govuk-table__cell">Does the first release auto accept verified applications?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-064">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-064">S064</a></td>
+                  <td class="govuk-table__cell">Asking for evidence when an organisation is not on Companies House<br><span class="govuk-body-s app-muted">Partnerships, sole traders, overseas companies, joint ventures and mutual societies can only be accepted or rejected, so a producer gets a rejection where EA today sends a query.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">High</td>
+                  <td class="govuk-table__cell">How does a regulator ask for and keep evidence for an organisation not on Companies House?</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="not-blocking">
+            <h2 class="govuk-heading-l">Not blocking</h2>
+            <div class="app-scroll">
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Not blocking</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Severity</th>
+                  <th scope="col" class="govuk-table__header">Decide</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-034">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-034">S034</a></td>
+                  <td class="govuk-table__cell">What this regulator sees after a transfer<br><span class="govuk-body-s app-muted">After a transfer the organisation page shows a person with no application and nothing clear about where it went; the receiving regulator's view cannot be shown.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">After a transfer, what should this regulator see, and does the registered nation change?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-035">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-035">S035</a></td>
+                  <td class="govuk-table__cell">Transferring an auto accepted application<br><span class="govuk-body-s app-muted">Anyone can transfer an auto accepted application, but the BA requirement says a decided enrolment cannot be transferred. The stopgap and the requirement disagree.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Can an auto accepted application be transferred?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-036">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-036">S036</a></td>
+                  <td class="govuk-table__cell">A compliance scheme's application<br><span class="govuk-body-s app-muted">Nothing tells a compliance scheme from a direct producer, and a scheme can be transferred, which the current service does not allow.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">How should a compliance scheme's application be marked, and can it be transferred?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-040">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-040">S040</a></td>
+                  <td class="govuk-table__cell">Actions are dated after the submission<br><span class="govuk-body-s app-muted">The newest example application can be submitted later today than the time it is assigned and decided, so its history reads in an impossible order.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Keep example submission times in the past when their dates move to today.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-042">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-042">S042</a></td>
+                  <td class="govuk-table__cell">What an auto accepted person's page says about the check<br><span class="govuk-body-s app-muted">The page shows the job title the applicant typed, not the Companies House role the check matched, and the check date only as a placeholder row.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Should the page show the Companies House role that verified the person, and when it was checked?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-048">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-048">S048</a></td>
+                  <td class="govuk-table__cell">On Companies House but not verified because the check was down<br><span class="govuk-body-s app-muted">The BA names three check results, the prototype has two kinds of unverified application, and no example of the check being down.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Is &quot;API down&quot; its own check result, or the same as entered by hand?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-051">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-051">S051</a></td>
+                  <td class="govuk-table__cell">A person removed after acceptance<br><span class="govuk-body-s app-muted">Two recorded rules disagree: the 3 December rule keeps a removed person on the list as Removed; a 9 December change, recorded only in the prototype, takes them off the list and search.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Should a person removed after acceptance stay on the list and in search, marked Removed?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-059">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-059">S059</a></td>
+                  <td class="govuk-table__cell">The producer withdraws while a regulator holds the application<br><span class="govuk-body-s app-muted">A withdrawal can only be recorded as a rejection, while EA counts withdrawals on their own.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">When a producer withdraws, what happens to the application, and is it a rejection?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-065">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-065">S065</a></td>
+                  <td class="govuk-table__cell">The fixed rejection reasons<br><span class="govuk-body-s app-muted">The reasons are not confirmed, and one is about a delegate, which this page never decides.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">Are the 8 rejection reasons the agreed set for new approved person applications?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-066">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-066">S066</a></td>
+                  <td class="govuk-table__cell">Notifications, and a send or save that fails<br><span class="govuk-body-s app-muted">Nobody can see what a regulator sees when a notification or a save fails.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">How is a failed notification recorded and re-sent?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-067">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-067">S067</a></td>
+                  <td class="govuk-table__cell">Reporting on applications<br><span class="govuk-body-s app-muted">No reporting: the counts EA keeps in its tracker have no home.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">What reporting do regulators need for approved people?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-070">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-070">S070</a></td>
+                  <td class="govuk-table__cell">What a regulator needs to decide<br><span class="govuk-body-s app-muted">The information needed to decide is still to be confirmed.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Medium</td>
+                  <td class="govuk-table__cell">What information do regulators need to decide an application?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-006">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-006">S006</a></td>
+                  <td class="govuk-table__cell">The Assigned to others tab says what it holds<br><span class="govuk-body-s app-muted">The tab name and the words under it describe different things: the tab says others, the caption and empty message say the team.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Should the caption and empty message on Assigned to others match the tab name?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-008">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-008">S008</a></td>
+                  <td class="govuk-table__cell">Completed shows only the last 12 months<br><span class="govuk-body-s app-muted">Completed leaves out applications older than 12 months and nothing says so, so a regulator may think an older decision is missing.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Should Completed keep a 12-month window, and should the tab say so?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-012">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-012">S012</a></td>
+                  <td class="govuk-table__cell">A broad search with many results<br><span class="govuk-body-s app-muted">A broad search shows every result on one long page, unlike the tabs, which show 20 a page.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Page the search results as the tabs are.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-013">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-013">S013</a></td>
+                  <td class="govuk-table__cell">Actioned by on a pending search result<br><span class="govuk-body-s app-muted">A pending result says Actioned by Not applicable, although someone will action it.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Use the agreed wording for a value still to come on pending results.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-020">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-020">S020</a></td>
+                  <td class="govuk-table__cell">Back from the organisation page<br><span class="govuk-body-s app-muted">A regulator who opened a decided application from Completed, or from a search, goes back to Unassigned and loses their place.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Send the back link to the tab or search the page was opened from.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-025">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-025">S025</a></td>
+                  <td class="govuk-table__cell">Should accepting ask &quot;Are you sure&quot; at all?<br><span class="govuk-body-s app-muted">Accepting asks for confirmation, but no decision records why, and the current service does not ask.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Should accepting an application ask for confirmation?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-027">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-027">S027</a></td>
+                  <td class="govuk-table__cell">A reason in Other longer than 200 characters<br><span class="govuk-body-s app-muted">The page promises a 200-character limit but accepts a longer reason, which then goes into the email to the applicant.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Stop a reason over the limit with an error, or change the limit the page states.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-032">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-032">S032</a></td>
+                  <td class="govuk-table__cell">A transfer reason longer than 200 characters<br><span class="govuk-body-s app-muted">The page promises a 200-character limit but accepts a longer reason.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Stop a reason over the limit with an error, or change the limit the page states.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-039">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-039">S039</a></td>
+                  <td class="govuk-table__cell">Dates in the history read the same way<br><span class="govuk-body-s app-muted">The history writes dates two ways in one table, and some rows have no time.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Write every history date the same way.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-041">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-041">S041</a></td>
+                  <td class="govuk-table__cell">Whose history the page shows<br><span class="govuk-body-s app-muted">The history mixes in other people's applications that this page does not show, where the BA asks for each enrolment's history.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Should the history show only this application, or the whole organisation?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-047">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-047">S047</a></td>
+                  <td class="govuk-table__cell">Entered by hand, accepted or rejected<br><span class="govuk-body-s app-muted">No record shows a decided entered-by-hand application on arrival; the only way to see one uses up the only pending example.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Add a decided entered-by-hand example.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-049">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-049">S049</a></td>
+                  <td class="govuk-table__cell">An application at an organisation in another nation<br><span class="govuk-body-s app-muted">No application in the data belongs to another nation, so nobody can see the list leave it out.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Add an application at an organisation in another nation.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-050">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-050">S050</a></td>
+                  <td class="govuk-table__cell">Assigned to others has work in it<br><span class="govuk-body-s app-muted">Assigned to others is empty at the start, so the tab cannot be seen as a regulator would see it without assigning first.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Seed an application held by another regulator.</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-062">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-062">S062</a></td>
+                  <td class="govuk-table__cell">A new application for an organisation that already has an approved person<br><span class="govuk-body-s app-muted">Nothing shows what happens if a new application arrives for an organisation that already has an approved person.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Does the Submit side stop a new application where the organisation already has an approved person?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-069">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-069">S069</a></td>
+                  <td class="govuk-table__cell">A target time to decide<br><span class="govuk-body-s app-muted">A 28-day target is recorded, and EA tracks a due date for each application, but nothing in v4 shows time left.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Should the list show how long is left to decide each application?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-071">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-071">S071</a></td>
+                  <td class="govuk-table__cell">Live data<br><span class="govuk-body-s app-muted">Nobody can check from the prototype whether the list is live.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Does the list show live data?</td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-072">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#V4AP-S-072">S072</a></td>
+                  <td class="govuk-table__cell">Welsh<br><span class="govuk-body-s app-muted">There is no Welsh version.</span></td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Open question</strong></td>
+                  <td class="govuk-table__cell">Low</td>
+                  <td class="govuk-table__cell">Does the first release need a Welsh version?</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </section>
+
+          <hr class="govuk-section-break govuk-section-break--xl">
+
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
+            <p class="govuk-body">Grouped by journey. Example links open a record that shows the scenario.</p>
+            <h3 class="govuk-heading-m" id="j-the-list">The list</h3>
+            <p class="govuk-body">8 scenarios, 6 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">The list scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-001">
+                  <td class="govuk-table__cell">S001</td>
+                  <td class="govuk-table__cell">A regulator opens the list and sees the work split by who holds it</td>
+                  <td class="govuk-table__cell">Four tabs, Unassigned, Assigned to me, Assigned to others and Completed, each with a count. In the first release every regulator has the same tabs and actions.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index">Open example<span class="govuk-visually-hidden"> for S001</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-002">
+                  <td class="govuk-table__cell">S002</td>
+                  <td class="govuk-table__cell">The list holds only new approved person applications</td>
+                  <td class="govuk-table__cell">Organisation, Organisation ID, Organisation type and Date submitted. No Application type column. Changes of approved person and delegated people are not on this list.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index">Open example<span class="govuk-visually-hidden"> for S002</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-003">
+                  <td class="govuk-table__cell">S003</td>
+                  <td class="govuk-table__cell">Work tabs open oldest first, Completed newest first</td>
+                  <td class="govuk-table__cell">Unassigned, Assigned to me and Assigned to others open with the oldest date submitted first; Completed with the newest first. Every column sorts.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index">Open example<span class="govuk-visually-hidden"> for S003</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-004">
+                  <td class="govuk-table__cell">S004</td>
+                  <td class="govuk-table__cell">Completed lists every decided application with who actioned it</td>
+                  <td class="govuk-table__cell">Accepted, Rejected and Auto accepted, with Application status and Actioned by. Auto accepted says Not applicable in Actioned by. 20 a page. No tick boxes or Assign buttons.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?tab=completed">Open example<span class="govuk-visually-hidden"> for S004</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-005">
+                  <td class="govuk-table__cell">S005</td>
+                  <td class="govuk-table__cell">An auto accepted application goes straight to Completed</td>
+                  <td class="govuk-table__cell">It is never in Unassigned, Assigned to me or Assigned to others, and nobody is asked to assign it.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?tab=completed">Open example<span class="govuk-visually-hidden"> for S005</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-007">
+                  <td class="govuk-table__cell">S007</td>
+                  <td class="govuk-table__cell">Assign, Assign to me and Unassign on the list</td>
+                  <td class="govuk-table__cell">Tick applications, then Assign (choose people, check, confirm), Assign to me, or Unassign. The list says how many moved and each tab updates.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index">Open example<span class="govuk-visually-hidden"> for S007</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-search">Search</h3>
+            <p class="govuk-body">6 scenarios, 4 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Search scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-009">
+                  <td class="govuk-table__cell">S009</td>
+                  <td class="govuk-table__cell">Search by organisation name or ID</td>
+                  <td class="govuk-table__cell">Every matching application across every tab, older than 12 months too, with Application status, Date submitted, Assigned to and Actioned by. No allocation actions on the results.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?reg-search=comply">Open example<span class="govuk-visually-hidden"> for S009</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-010">
+                  <td class="govuk-table__cell">S010</td>
+                  <td class="govuk-table__cell">An empty search, or one under 3 characters</td>
+                  <td class="govuk-table__cell">An error summary and a message by the field; the tabs still show below.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?reg-search=ab">Open example<span class="govuk-visually-hidden"> for S010</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-011">
+                  <td class="govuk-table__cell">S011</td>
+                  <td class="govuk-table__cell">A search with no match</td>
+                  <td class="govuk-table__cell">Says there are no results, with a way to clear the search.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?reg-search=zzzzqqq">Open example<span class="govuk-visually-hidden"> for S011</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-014">
+                  <td class="govuk-table__cell">S014</td>
+                  <td class="govuk-table__cell">A transferred organisation leaves the search</td>
+                  <td class="govuk-table__cell">Once transferred, its application is not found by this regulator's search.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/index?reg-search=900182">Open example<span class="govuk-visually-hidden"> for S014</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-organisation-page">Organisation page</h3>
+            <p class="govuk-body">7 scenarios, 6 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Organisation page scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-015">
+                  <td class="govuk-table__cell">S015</td>
+                  <td class="govuk-table__cell">The organisation page opened from the list</td>
+                  <td class="govuk-table__cell">Organisation ID, type, registered address, Companies House number with a link to the register, registered nation, then the application (Submitted on, Assigned to, status, name, type, role, telephone, email), the warning about rejecting, and the history. No tabs. Back goes to the list.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900186&amp;view=new">Open example<span class="govuk-visually-hidden"> for S015</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-016">
+                  <td class="govuk-table__cell">S016</td>
+                  <td class="govuk-table__cell">An organisation not on Companies House</td>
+                  <td class="govuk-table__cell">Its organisation type shows (Sole Trader, Partnership, Overseas Company, Mutual Society, Joint Venture) and the Companies House number says Not applicable, with no register link.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900181&amp;view=new">Open example<span class="govuk-visually-hidden"> for S016</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-017">
+                  <td class="govuk-table__cell">S017</td>
+                  <td class="govuk-table__cell">An application nobody holds</td>
+                  <td class="govuk-table__cell">Assigned to says Unassigned with Assign to me. No Accept, Reject or Transfer; a message says why. Assign to me shows a success banner once, then Accept, Reject and Transfer.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900186&amp;view=new">Open example<span class="govuk-visually-hidden"> for S017</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-018">
+                  <td class="govuk-table__cell">S018</td>
+                  <td class="govuk-table__cell">An application someone else holds</td>
+                  <td class="govuk-table__cell">Assigned to names the holder, with Unassign. No Accept, Reject or Transfer.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900185&amp;view=new">Open example<span class="govuk-visually-hidden"> for S018</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-019">
+                  <td class="govuk-table__cell">S019</td>
+                  <td class="govuk-table__cell">A decided application</td>
+                  <td class="govuk-table__cell">Status, who decided it and when, and for a rejection the reason. No Assigned to row, no buttons, no Transfer link.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900188&amp;view=new">Open example<span class="govuk-visually-hidden"> for S019</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-021">
+                  <td class="govuk-table__cell">S021</td>
+                  <td class="govuk-table__cell">Two banners at once on the organisation page</td>
+                  <td class="govuk-table__cell">After an action the page shows one banner: the one for the action just taken.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900183&amp;view=new">Open example<span class="govuk-visually-hidden"> for S021</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-accept">Accept</h3>
+            <p class="govuk-body">4 scenarios, 3 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Accept scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-022">
+                  <td class="govuk-table__cell">S022</td>
+                  <td class="govuk-table__cell">Accept asks yes or no first</td>
+                  <td class="govuk-table__cell">Accept opens &quot;Are you sure you want to accept {name}'s application?&quot; with Yes and No. Neither chosen: an error. No returns to the organisation page with nothing changed.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/accept-application?id=app-9506">Open example<span class="govuk-visually-hidden"> for S022</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-023">
+                  <td class="govuk-table__cell">S023</td>
+                  <td class="govuk-table__cell">Yes accepts the application</td>
+                  <td class="govuk-table__cell">A success banner; status Accepted with Accepted by and date; history rows for the decision and the notification; held by no one; on Completed with the regulator in Actioned by. Transfer is gone.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900186&amp;view=new">Open example<span class="govuk-visually-hidden"> for S023</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-024">
+                  <td class="govuk-table__cell">S024</td>
+                  <td class="govuk-table__cell">Accepting an application that is already decided</td>
+                  <td class="govuk-table__cell">Nothing changes; the page says the action could not be done.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/accept-application?id=app-9506">Open example<span class="govuk-visually-hidden"> for S024</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-reject">Reject</h3>
+            <p class="govuk-body">4 scenarios, 3 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Reject scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-026">
+                  <td class="govuk-table__cell">S026</td>
+                  <td class="govuk-table__cell">Reject asks for a reason</td>
+                  <td class="govuk-table__cell">The 8 fixed reasons, then Other with a box. Nothing chosen: an error. Other with an empty box: an error by the box.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/reject-application?id=app-9501">Open example<span class="govuk-visually-hidden"> for S026</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-028">
+                  <td class="govuk-table__cell">S028</td>
+                  <td class="govuk-table__cell">Check the reason, change it, then confirm</td>
+                  <td class="govuk-table__cell">The check page shows the organisation, the person and the reason. Change keeps the choice. Cancel returns to the organisation page. Confirm rejects: banner, status Rejected with who, when and the reason, history rows, and the application moves to Completed.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/reject-application-check?id=app-9501">Open example<span class="govuk-visually-hidden"> for S028</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-029">
+                  <td class="govuk-table__cell">S029</td>
+                  <td class="govuk-table__cell">Confirm pressed twice, or Back after rejecting</td>
+                  <td class="govuk-table__cell">Nothing is saved twice; the regulator lands on the decided application.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/reject-application-check?id=app-9501">Open example<span class="govuk-visually-hidden"> for S029</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-transfer">Transfer</h3>
+            <p class="govuk-body">7 scenarios, 3 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Transfer scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-030">
+                  <td class="govuk-table__cell">S030</td>
+                  <td class="govuk-table__cell">Only the holder can transfer a pending application</td>
+                  <td class="govuk-table__cell">No Transfer link until the regulator holds it; the transfer address returns to the organisation page. Once held, the link shows on the Registered nation row.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900182&amp;view=new">Open example<span class="govuk-visually-hidden"> for S030</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-031">
+                  <td class="govuk-table__cell">S031</td>
+                  <td class="govuk-table__cell">Transfer asks which regulator and why</td>
+                  <td class="govuk-table__cell">The other three regulators, each with its own reason box. No regulator: an error. A regulator with no reason: an error by its box.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/transfer-organisation?id=app-9502">Open example<span class="govuk-visually-hidden"> for S031</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-033">
+                  <td class="govuk-table__cell">S033</td>
+                  <td class="govuk-table__cell">Check, change and confirm a transfer</td>
+                  <td class="govuk-table__cell">The check page shows the regulator and the reason; Change keeps both. Confirm returns to the list with a banner; the application leaves every tab and the search; a history row records it.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/transfer-organisation-check?id=app-9502">Open example<span class="govuk-visually-hidden"> for S033</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-history-and-notes">History and notes</h3>
+            <p class="govuk-body">6 scenarios, 2 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">History and notes scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-037">
+                  <td class="govuk-table__cell">S037</td>
+                  <td class="govuk-table__cell">The history records every action with who and when</td>
+                  <td class="govuk-table__cell">Submission, auto acceptance, assignment and unassignment, decision with its reason, notification, transfer with its reason, and notes, newest first.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900186&amp;view=new">Open example<span class="govuk-visually-hidden"> for S037</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-038">
+                  <td class="govuk-table__cell">S038</td>
+                  <td class="govuk-table__cell">Add a note, and an empty note</td>
+                  <td class="govuk-table__cell">An empty note shows an error; a note is added with the regulator's name.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900143&amp;view=new">Open example<span class="govuk-visually-hidden"> for S038</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-data-states">Data states</h3>
+            <p class="govuk-body">10 scenarios, 4 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Data states scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-043">
+                  <td class="govuk-table__cell">S043</td>
+                  <td class="govuk-table__cell">Verified on Companies House, auto accepted</td>
+                  <td class="govuk-table__cell">Auto accepted with &quot;Verified on Companies House&quot;, in Completed, Actioned by Not applicable, no Assigned to row, no Accept or Reject.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900143&amp;view=new">Open example<span class="govuk-visually-hidden"> for S043</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-045">
+                  <td class="govuk-table__cell">S045</td>
+                  <td class="govuk-table__cell">Not on Companies House, pending</td>
+                  <td class="govuk-table__cell">Each of the five organisation types shows its type, Companies House Not applicable, and needs a person to decide.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900183&amp;view=new">Open example<span class="govuk-visually-hidden"> for S045</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-046">
+                  <td class="govuk-table__cell">S046</td>
+                  <td class="govuk-table__cell">Not on Companies House, accepted or rejected</td>
+                  <td class="govuk-table__cell">Decided applications show their status, decider and, for a rejection, the reason, on Completed and the organisation page.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900188&amp;view=new">Open example<span class="govuk-visually-hidden"> for S046</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-052">
+                  <td class="govuk-table__cell">S052</td>
+                  <td class="govuk-table__cell">A limited liability partnership</td>
+                  <td class="govuk-table__cell">Follows the verified path like a company: Member is a qualifying role.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900131&amp;view=new">Open example<span class="govuk-visually-hidden"> for S052</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-permissions-and-nation">Permissions and nation</h3>
+            <p class="govuk-body">3 scenarios, 3 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Permissions and nation scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-053">
+                  <td class="govuk-table__cell">S053</td>
+                  <td class="govuk-table__cell">Another nation's organisation page</td>
+                  <td class="govuk-table__cell">It does not open for this regulator.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=100594&amp;view=new">Open example<span class="govuk-visually-hidden"> for S053</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-054">
+                  <td class="govuk-table__cell">S054</td>
+                  <td class="govuk-table__cell">A missing or wrong reference on any page</td>
+                  <td class="govuk-table__cell">Back to the list, or the organisation search for an organisation page, with nothing saved.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/accept-application?id=nope">Open example<span class="govuk-visually-hidden"> for S054</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-055">
+                  <td class="govuk-table__cell">S055</td>
+                  <td class="govuk-table__cell">A decision from someone who does not hold the application</td>
+                  <td class="govuk-table__cell">Refused, nothing saved, and the organisation page says why.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/reject-application?id=app-9501">Open example<span class="govuk-visually-hidden"> for S055</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-while-a-regulator-holds-it">While a regulator holds it</h3>
+            <p class="govuk-body">7 scenarios, 5 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">While a regulator holds it scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-056">
+                  <td class="govuk-table__cell">S056</td>
+                  <td class="govuk-table__cell">The application is unassigned while the holder is rejecting it</td>
+                  <td class="govuk-table__cell">The holder's Confirm is refused, nothing is saved, and the page says why.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/reject-application-check?id=app-9504">Open example<span class="govuk-visually-hidden"> for S056</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-057">
+                  <td class="govuk-table__cell">S057</td>
+                  <td class="govuk-table__cell">Someone else takes the application while its page is open</td>
+                  <td class="govuk-table__cell">Assign to me from the old page changes nothing and shows the real holder.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><span class="app-empty-state">None</span></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-058">
+                  <td class="govuk-table__cell">S058</td>
+                  <td class="govuk-table__cell">Another regulator decides it while the page is open</td>
+                  <td class="govuk-table__cell">A decision from the old page is refused and nothing is saved twice.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/approved-persons/accept-application?id=app-9506">Open example<span class="govuk-visually-hidden"> for S058</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-060">
+                  <td class="govuk-table__cell">S060</td>
+                  <td class="govuk-table__cell">The approved person is removed on the current service while the application is pending</td>
+                  <td class="govuk-table__cell">The application leaves the list's open work and stays on record on the organisation page.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><span class="app-empty-state">None</span></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-061">
+                  <td class="govuk-table__cell">S061</td>
+                  <td class="govuk-table__cell">Companies House changes after auto acceptance</td>
+                  <td class="govuk-table__cell">Nothing changes by itself: the check is made once at submission and shown with its date.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900143&amp;view=new">Open example<span class="govuk-visually-hidden"> for S061</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-rules-and-open-questions">Rules and open questions</h3>
+            <p class="govuk-body">11 scenarios, 2 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Rules and open questions scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-068">
+                  <td class="govuk-table__cell">S068</td>
+                  <td class="govuk-table__cell">Re-opening a decided application</td>
+                  <td class="govuk-table__cell">A decided application cannot be re-opened: no Assign to me and no actions.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/manage-organisation/organisation-details?id=900188&amp;view=new">Open example<span class="govuk-visually-hidden"> for S068</span></a></td>
+                </tr>
+                <tr class="govuk-table__row" id="V4AP-S-073">
+                  <td class="govuk-table__cell">S073</td>
+                  <td class="govuk-table__cell">A misspelt or shortened name</td>
+                  <td class="govuk-table__cell">Cannot reach the regulator: the producer picks the name from Companies House.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><span class="app-empty-state">None</span></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 class="govuk-heading-m" id="j-future-release-basic-user">Future release: basic user</h3>
+            <p class="govuk-body">1 scenario, 1 working.</p>
+            <div class="app-scroll">
+            <table class="govuk-table app-catalogue">
+              <caption class="govuk-table__caption govuk-visually-hidden">Future release: basic user scenarios</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Situation</th>
+                  <th scope="col" class="govuk-table__header">What should happen</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Example</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="V4AP-S-074">
+                  <td class="govuk-table__cell">S074</td>
+                  <td class="govuk-table__cell">A caseworker sees only their own caseload</td>
+                  <td class="govuk-table__cell">To action and Completed, with no allocation controls.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"><a class="govuk-link" href="/v4/explorations/approved-persons/basic-user/index">Open example<span class="govuk-visually-hidden"> for S074</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+          </section>
+
+          <p class="govuk-body-s">Checked against the prototype on 15 December 2026. The full list, with steps and sources for each scenario, is in <code>app/docs/cdp-across-journeys/audits/_v4-approved-people-scenarios.json</code>.</p>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /artifacts listing. Keep these accurate. -->
+  <title>v4 approved people accessibility check</title>
+  <meta name="description" content="WCAG 2.2 AA check of the v4 new approved person applications list, the organisation page it opens, and accepting, rejecting and transferring an application.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-12-15">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <!--
+    No <style> block. The reading styles (measure, tables, spacing, screenshots
+    with .app-doc-figure or figure.shot, .option-card, section breaks, .status pills, print) live in _docs.scss and apply to
+    every doc. Add page CSS only for something no other doc needs.
+  -->
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!--
+    Leave this marker in place and do not paste a header or footer into this
+    file. app/lib/docs-chrome.js swaps the marker for the Defra header and
+    service navigation when the doc is served, and adds the footer at the end
+    of the body. It renders app/views/includes/defra-chrome/*.njk — the same
+    files the prototype's own pages use, so the chrome can only change in one
+    place. A doc with no marker is treated as a fragment and left alone.
+  -->
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#resolve">To resolve</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-blocking">Not blocking</a></li>
+              <li class="moj-side-navigation__item"><a href="#good-to-know">Good to know</a></li>
+              <li class="moj-side-navigation__item"><a href="#worth-doing">Worth doing</a></li>
+              <li class="moj-side-navigation__item"><a href="#tested">What was tested</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <span class="govuk-caption-l">Approved people</span>
+          <h1 class="govuk-heading-xl">v4 approved people accessibility check</h1>
+
+          <p class="govuk-body">New approved person applications do not yet meet WCAG 2.2 AA. Two failures are open, both on placeholder words: the two check pages (reject and transfer) have &ldquo;[Heading]&rdquo; as their page title and h1, and several controls the regulator must use are named with placeholders. Both need words from content design; neither needs a code change. Three risks are open. The list, the search, the organisation page, accept and the forms&rsquo; error states have no other known failures. Checked on 15 December 2026, at <code>2d6ec7fd</code> (with other work not yet committed in the tree). Nothing was fixed in this pass. It is the accessibility check for <a class="govuk-link" href="/assessments/v4-approved-people">v4 approved people</a>. The allocation parts the list shares with the other v4 lists are in the <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility">v4 allocation accessibility check</a>, which this check links to rather than repeats.</p>
+
+          <p class="govuk-body">
+            <strong class="status status--bad">Not met</strong>&nbsp;2
+            <strong class="status status--warn">Risk</strong>&nbsp;3
+            <strong class="status status--good">Met</strong>&nbsp;8
+            <strong class="status status--info">Resolved</strong>&nbsp;0
+          </p>
+
+          <section id="resolve">
+            <h2 class="govuk-heading-l">To resolve</h2>
+            <p class="govuk-body">Each fix changes wording, so each needs words from the content designer. No wording is suggested here.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">To resolve</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Fix</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-01">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-01">A11Y-01</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.2 Page Titled (A), 2.4.6 Headings and Labels (AA).</strong> The reject check page&rsquo;s title is &ldquo;[Heading] - Ashworth Crafts - GOV.UK&rdquo; and its h1 is &ldquo;[Heading]&rdquo;. The transfer check page&rsquo;s are &ldquo;[Heading] - HAPPY PLANTS LIMITED - GOV.UK&rdquo; and &ldquo;[Heading]&rdquo;. Neither says what the page is or that it is the last step before a decision, so someone using a screen reader, or moving between browser tabs, cannot tell the two apart or know what the button will do. The same failure as <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#a11y-02">A11Y-02 in the v4 allocation check</a>, fixed there by writing the words.</td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Words for <code>pageTitle</code> and <code>heading</code> in <code>v4/approved-persons/reject-application-check.content.md</code> lines 8 and 10, and <code>v4/approved-persons/transfer-organisation-check.content.md</code> lines 8 and 10 (shown by each page&rsquo;s <code>.njk</code> at lines 19 and 32). Changes wording: yes. No code change.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-02">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-02">A11Y-02</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.6 Headings and Labels (AA), 2.4.4 Link Purpose (In Context) (A).</strong> Controls the regulator must use to decide are named with placeholders, so their names do not say what they do. On both check pages the button that rejects or transfers is &ldquo;[Button label]&rdquo;; the rows are labelled &ldquo;[Label]&rdquo; (the person and the reason on reject, the regulator and the reason on transfer); and each Change link is &ldquo;Change [Hidden text]&rdquo;. On the transfer check page the two Change links have the same name and their rows the same label, so neither the link nor its row says which answer it changes. On the reject page the ninth option is &ldquo;[Radio 9]&rdquo; and the box it opens is labelled &ldquo;[Label]&rdquo;, so a screen reader user does not know what the option is or what to type.</td>
+                  <td class="govuk-table__cell"><strong class="status status--bad">Not met</strong></td>
+                  <td class="govuk-table__cell">Words for: <code>reject-application-check.content.md</code> lines 14 and 15 (row labels), 18 (Change hidden text), 20 (button); <code>transfer-organisation-check.content.md</code> lines 14 and 15 (row labels), 18 and 19 (each Change link&rsquo;s hidden text, which must differ), 20 (button); <code>reject-application.content.md</code> lines 28 (the Other option) and 30 (its box&rsquo;s label). All in <code>v4/approved-persons/</code>. Changes wording: yes. No code change.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="not-blocking">
+            <h2 class="govuk-heading-l">Not blocking</h2>
+            <p class="govuk-body">Risks: not a confirmed WCAG failure without a screen reader or user test.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Not blocking</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Fix</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-03">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-03">A11Y-03</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.3 Status Messages (AA), 2.4.3 Focus Order (A).</strong> After Reject, the organisation page shows its banner as an information banner: <code>role=&quot;region&quot;</code>, and focus stays at the top of the page. Every other banner in this journey (after accept, assign, unassign and transfer) has <code>role=&quot;alert&quot;</code> and takes focus, so it is read out. A screen reader user who rejects is not told the outcome unless they read on past the header. The page reloads, so this is not a confirmed 4.1.3 failure.</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Risk</strong></td>
+                  <td class="govuk-table__cell">Add <code>role: &quot;alert&quot;</code> to the rejected banner&rsquo;s <code>govukNotificationBanner</code> in <code>v4/manage-organisation/organisation-details.njk</code> lines 152 to 156. GOV.UK Frontend then focuses it on load, as it does a success banner. The blue colour stays. Changes wording: no.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-04">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-04">A11Y-04</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.2 Name, Role, Value (A).</strong> axe reports <code>aria-allowed-attr</code> on the reject page (the Other option, 1 radio) and the transfer page (all 3 regulator radios), in every state: <code>aria-expanded</code> is not allowed on a radio. Each is a radio that reveals a box. The attribute is set by GOV.UK Frontend&rsquo;s own radios script (<code>govuk-frontend/dist/govuk/components/radios/radios.mjs</code> line 64), not by the prototype: with JavaScript off the page has no <code>aria-expanded</code>. It is stock <code>govukRadios</code> conditional reveal, used as the Design System shows it.</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Risk</strong></td>
+                  <td class="govuk-table__cell">No change in the prototype. If the built service uses the same component, check it with a screen reader there, and raise it with the GOV.UK Design System if it is confirmed.</td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-05">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-05">A11Y-05</a></td>
+                  <td class="govuk-table__cell"><strong>2.4.7 Focus Visible (AA), 3.3.1 Error Identification (A).</strong> The same finding as <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#a11y-03">A11Y-03 in the v4 allocation check</a>, from the shared allocation include. After Assign, Assign to me or Unassign with nothing ticked, the error summary&rsquo;s link moves focus to the select-all checkbox, which has no <code>aria-describedby</code>, so a screen reader does not read the error there. On this list, at 1280 by 900 on Unassigned, the checkbox stays in view but the inline error ends at the top edge of the screen or just above it (measured at 0px and at 31px above in two runs), so a sighted keyboard user may not see the message. Completed no longer has checkboxes (user, 10 Dec 2026), so the out-of-view case the allocation check measured on Completed does not arise here.</td>
+                  <td class="govuk-table__cell"><strong class="status status--warn">Risk</strong></td>
+                  <td class="govuk-table__cell">The fix given in the allocation check&rsquo;s A11Y-03 (<code>v4/includes/allocation/list-messages.njk</code> and <code>v4/includes/allocation/table-cells.njk</code>). Changes wording: no.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="good-to-know">
+            <h2 class="govuk-heading-l">Good to know</h2>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Good to know</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">ID</th>
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Status</th>
+                  <th scope="col" class="govuk-table__header">Decision</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row" id="a11y-06">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-06">A11Y-06</a></td>
+                  <td class="govuk-table__cell"><strong>Automated check (axe, WCAG 2.2 A and AA rules).</strong> 55 page states at 1280px and 35 at 320px: every tab of the list for all users and both explorations, Completed page 2, a sorted list, searches with results, with none, empty and too short, each &ldquo;nothing ticked&rdquo; error, the list after bulk assign, Assign to me, Unassign and transfer, bulk assign&rsquo;s first step, its error, its people search and its check page, the organisation page in five states, and every step of accept, reject and transfer with their errors. No violations in the feature&rsquo;s own content, apart from <a class="govuk-link" href="#a11y-04">A11Y-04</a>. At 320px axe flagged only <code>target-size</code> on the prototype&rsquo;s own content editing links: see &ldquo;Not tested&rdquo;. axe could not decide on contrast in the tables, because of the scroll area&rsquo;s shadow: measured in <a class="govuk-link" href="#a11y-10">A11Y-10</a>.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-07">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-07">A11Y-07</a></td>
+                  <td class="govuk-table__cell"><strong>2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.4.1 Bypass Blocks, 2.4.3 Focus Order, 2.4.7 Focus Visible.</strong> Tabbed from the top to the footer on the list (Unassigned, Assigned to me, Assigned to others, Completed, search results, after transfer), the basic user&rsquo;s To action, bulk assign (103 stops) and its check page, the organisation page in each state, and each step of accept, reject and transfer. The first stop is the skip link; every control is reached in visual order; nothing traps focus; no positive <code>tabindex</code>; no stop was hidden off the screen (2.4.11). Focus was measured, not assumed: the scroll area, sort headers, tabs, row links and page links gain the GOV.UK yellow and black focus style, the search box a yellow outline with a black inner line, and checkboxes a yellow ring. Operated from the keyboard alone: Assign to me on the organisation page (Enter), accept (Space on Yes, Enter on Continue, then focus moves to the success banner), and reject (arrow keys to the last option open its box, Tab moves into it, Enter on Continue submits).</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-08">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-08">A11Y-08</a></td>
+                  <td class="govuk-table__cell"><strong>3.3.1 Error Identification, 3.3.3 Error Suggestion.</strong> Search with nothing typed and with 2 characters (all users, basic user, admin user exploration); accept with no answer; reject with no reason, and with Other and no words; transfer with no regulator, and with a regulator and no reason; an empty case note on the organisation page; Assign, Assign to me and Unassign with nothing ticked; bulk assign&rsquo;s Continue with no numbers, and its people search with nothing typed. Each shows an error summary that takes focus when the page loads, the same message by the field, and links that move focus to a field that exists and is in view: the search box, the first radio, the box under Other, the regulator&rsquo;s reason box, the case note box, the first number. Text fields are described by their error; radio errors are on the fieldset. Accept, reject, transfer and the search error start the page title with &ldquo;Error: &rdquo;. Where the allocation error&rsquo;s link lands: <a class="govuk-link" href="#a11y-05">A11Y-05</a>. Placeholder messages and the missing &ldquo;Error: &rdquo; elsewhere: see &ldquo;Worth doing&rdquo;.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-09">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-09">A11Y-09</a></td>
+                  <td class="govuk-table__cell"><strong>1.3.1 Info and Relationships, 2.4.2 Page Titled, 4.1.2 Name, Role, Value.</strong> One h1 on every page, and no skipped heading levels. The list, the organisation page and accept have titles that say what the page is (check pages: <a class="govuk-link" href="#a11y-01">A11Y-01</a>). Accept, reject and transfer use the question as the h1 legend. Every table (list tabs, search results, bulk assign, application history) has a caption, header cells with scope, and sits in a scroll area that is a focusable region. The tabs are links in a list, the open one marked as current; sort headers are links with <code>aria-sort</code> on the sorted column; page links are in a navigation. The search result count and &ldquo;no results&rdquo; text come with the page load, so they need no live region.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-10">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-10">A11Y-10</a></td>
+                  <td class="govuk-table__cell"><strong>1.4.3 Contrast (Minimum), 1.4.1 Use of Colour.</strong> Measured, not judged: table text and summary list text 19.59:1; row links, sort headers and the Companies House link 6.08:1; unselected tabs 17.65:1; &ldquo;Not applicable&rdquo; 9.03:1; Accepted and Auto accepted tags 9.23:1; Rejected tag 9.01:1; the Search button 5.35:1. None below 4.5:1. Every status is a tag with words. The green tick after &ldquo;Verified on Companies House&rdquo; is hidden from screen readers and the words carry its meaning.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-11">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-11">A11Y-11</a></td>
+                  <td class="govuk-table__cell"><strong>1.4.10 Reflow (AA).</strong> 35 states at 320px wide, including every list tab, search, the errors, bulk assign, the organisation page and each form and check page: no sideways page scroll. The Completed table (769px wide) scrolls in its own area.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-12">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-12">A11Y-12</a></td>
+                  <td class="govuk-table__cell"><strong>4.1.3 Status Messages, 2.4.3 Focus Order.</strong> The success banners on the list after bulk assign, Assign to me, Unassign and transfer, and on the organisation page after Assign to me and after accept, have <code>role=&quot;alert&quot;</code> and take focus when the page loads. The rejected banner does not: <a class="govuk-link" href="#a11y-03">A11Y-03</a>.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+                <tr class="govuk-table__row" id="a11y-13">
+                  <td class="govuk-table__cell"><a class="govuk-link" href="#a11y-13">A11Y-13</a></td>
+                  <td class="govuk-table__cell"><strong>2.5.3 Label in Name (A), 2.4.4 Link Purpose.</strong> Every link and button in the content was checked: each name contains its visible words, and apart from the page links each starts with them. Accept and Reject on the organisation page add the person after the visible word (&ldquo;Accept Laura Bennett&rdquo;, &ldquo;Reject Tom Ashworth&rdquo;). The list&rsquo;s Assign and Assign to me buttons, and the Assigned to row&rsquo;s links, keep the fix from <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#a11y-01">the allocation check&rsquo;s A11Y-01</a>. Each row&rsquo;s checkbox is named for its organisation. Page links are stock GOV.UK pagination: &ldquo;1&rdquo; is named &ldquo;Page 1&rdquo;, which contains the visible word, so 2.5.3 is still met. Change links on the check pages: <a class="govuk-link" href="#a11y-02">A11Y-02</a>.</td>
+                  <td class="govuk-table__cell"><strong class="status status--good">Met</strong></td>
+                  <td class="govuk-table__cell"></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="worth-doing">
+            <h2 class="govuk-heading-l">Worth doing</h2>
+            <p class="govuk-body">Not WCAG failures as the pages stand. Each placeholder is shown in the right place and announced; built with this wording, each would fail 2.4.6 or 3.3.3, so each needs words before build.</p>
+            <table class="govuk-table">
+              <caption class="govuk-table__caption govuk-visually-hidden">Worth doing</caption>
+              <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                  <th scope="col" class="govuk-table__header">Item</th>
+                  <th scope="col" class="govuk-table__header">Where</th>
+                </tr>
+              </thead>
+              <tbody class="govuk-table__body">
+                <tr class="govuk-table__row"><td class="govuk-table__cell">Both reject error messages are &ldquo;[Error message]&rdquo;, so neither says what went wrong or how to fix it (3.3.1, 3.3.3). Changes wording: yes.</td><td class="govuk-table__cell"><code>v4/approved-persons/reject-application.content.md</code> lines 39 and 40</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The banners after accept and reject read &ldquo;[Title]&rdquo;, &ldquo;[Heading]&rdquo; and &ldquo;[Body]&rdquo;. They take focus (accept) and are the only sign the decision worked. Changes wording: yes.</td><td class="govuk-table__cell"><code>v4/manage-organisation/organisation-details.content.md</code> lines 55 to 57 (accepted) and 60 to 62 (rejected)</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">The reject check page&rsquo;s inset text is &ldquo;[Placeholder text]&rdquo;. Changes wording: yes.</td><td class="govuk-table__cell"><code>v4/approved-persons/reject-application-check.content.md</code> line 19</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">On the organisation page, an application the regulator does not hold shows an inset that says &ldquo;[Placeholder text]&rdquo; where it should say why there is no Accept or Reject. And the application history shows &ldquo;[Body]&rdquo; for auto accepted, notified and transferred events. The allocation check lists the holder message&rsquo;s other placeholders. Changes wording: yes.</td><td class="govuk-table__cell"><code>v4/includes/allocation/holder-message.content.md</code> lines 10 and 11; <code>v4/includes/allocation/activity.content.md</code> lines 49 to 53; <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#worth-doing">allocation check, Worth doing</a></td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">After an allocation error on the list, and after an empty case note on the organisation page, the page title does not start with &ldquo;Error: &rdquo;. The error summary still takes focus and is announced. Already in the <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#worth-doing">allocation check&rsquo;s Worth doing</a>; the list&rsquo;s line has moved. Changes wording: no on the list (<code>errorPrefix</code> is in <code>index.content.md</code>); yes on the organisation page, whose words file has no <code>errorPrefix</code> key, so the prefix would be new wording there.</td><td class="govuk-table__cell"><code>v4/approved-persons/index.njk</code> line 24 (adds it only for a search error), <code>v4/manage-organisation/organisation-details.njk</code> line 53</td></tr>
+                <tr class="govuk-table__row"><td class="govuk-table__cell">In the new applications view, the organisation&rsquo;s details and the application&rsquo;s details are two summary lists split only by a section break, with no heading between them. A screen reader user moving by heading goes from the h1 to &ldquo;Application history&rdquo; and cannot jump to the application. Adding a heading changes wording.</td><td class="govuk-table__cell"><code>v4/manage-organisation/organisation-details.njk</code> lines 264 and 384 to 389</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="tested">
+            <h2 class="govuk-heading-l">What was tested</h2>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>15 Dec 2026, <code>/v4/approved-persons/index</code> (first release, all users: the admin user&rsquo;s person, Rachel Adams): Unassigned, Assigned to me and Assigned to others both empty and populated, Completed pages 1 and 2, a sorted list. Search with results (one, and many on Completed), with none, empty and too short.</li>
+              <li>The same list in the explorations: <code>/v4/explorations/approved-persons/basic-user/index</code> (Sarah Sheridan): To action empty and with two applications assigned to her, Completed, search with results, with none and empty. <code>/v4/explorations/approved-persons/admin-user/index</code>: every tab and the search.</li>
+              <li>Allocation from this list: Assign, Assign to me and Unassign with nothing ticked; bulk assign (first step, its error, the people search with nothing typed and with no match, the check page, Confirm) and the list after it; Assign to me and Unassign with their banners.</li>
+              <li>The organisation page (<code>/v4/manage-organisation/organisation-details?id=&hellip;&amp;view=new</code>): verified and auto accepted (900143 HAPPY PLANTS LIMITED); not verified, a Companies House company entered by hand (900186 Brightwater Bottling Ltd), unassigned and after Assign to me; not on Companies House (900181 Ashworth Crafts, a sole trader); held by someone else (900185 Harbourside Packaging Joint Venture); an empty case note.</li>
+              <li><code>accept-application</code> and its error, then the accepted banner (900186). <code>reject-application</code> with both errors, <code>reject-application-check</code>, then the rejected banner (900181). <code>transfer-organisation</code> with both errors, <code>transfer-organisation-check</code>, then the list&rsquo;s transferred banner (900143).</li>
+              <li>At 1280px and 320px wide, with the keyboard, in fresh browser sessions on this computer. Forms were submitted on this computer only; decisions live in the session and no committed data changed.</li>
+            </ul>
+            <h3 class="govuk-heading-m">Not tested</h3>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>No screen reader or other assistive technology was used, and no disabled users tested it. Automated and manual checks find only part of what those find.</li>
+              <li>400% zoom was checked as 320px reflow only. Text-only resizing to 200% was not checked.</li>
+              <li>The allocation errors that need two browser tabs (someone else took a case first, already held, already unassigned), the bulk assign check page&rsquo;s error, and the organisation page&rsquo;s refused error were not run again: see <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#a11y-08">the allocation check&rsquo;s A11Y-08</a>.</li>
+              <li>The organisation page always runs as all users (<code>app/views/v4/VERSION.md</code>), so it was not run separately for the basic user, whose rows open the same page.</li>
+              <li>Transferring a pending application held by the regulator: only the auto accepted one was transferred.</li>
+              <li>Keyboard operation was tested on search, Assign to me, accept and reject. Transfer, the check pages&rsquo; buttons, bulk assign, Unassign and Assign on the list were reached with the keyboard but operated with the mouse.</li>
+              <li>Out of scope: changes of approved person, delegated people, removing and nominating, and everything under <code>/v4/current-service/</code>.</li>
+              <li>The shared Defra header and the prototype&rsquo;s own &ldquo;Content markdown&rdquo; and &ldquo;Edit content markdown&rdquo; tools (2.5.8 Target Size at 320px, <code>layouts/v4.njk</code> lines 54 and 60), as the <a class="govuk-link" href="/docs/cdp-across-journeys/audits/v4-allocation-accessibility#tested">allocation check</a> says: on every v4 page, not part of this feature.</li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

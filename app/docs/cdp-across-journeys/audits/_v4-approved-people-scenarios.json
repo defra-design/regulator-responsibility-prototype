@@ -1,0 +1,1411 @@
+{
+  "generated": "2026-12-15",
+  "doc": {
+    "layout": "assessment",
+    "title": "Approved people prototype gaps: v4",
+    "description": "Every scenario for deciding a new approved person application in v4, whether the prototype handles it, and what is missing.",
+    "caption": "Approved people",
+    "heading": "Approved people prototype gaps: v4",
+    "slug": "approved-people-prototype-gaps-v4",
+    "idPrefix": "V4AP-",
+    "summary": [
+      "Whether deciding a new approved person application in v4 is ready for development: the <a class=\"govuk-link\" href=\"/v4/approved-persons/index\">list</a> and its search, the organisation page it opens, accept, reject, transfer, the banners and the history, for applications verified on Companies House (auto accepted), entered by hand, and not on Companies House. The current service pages are out of scope.",
+      "<strong>Scenarios.</strong> 74 scenarios: 42 work and 32 are gaps. 3 are high severity: entered by hand, pending (S044), auto acceptance in the first release (S063), asking for evidence when an organisation is not on companies house (S064). 12 are medium.",
+      "<strong>Placeholders.</strong> Banners, the holder message, the check pages, the reject errors and several history rows are still placeholders, waiting for content design. They are not listed as gaps.",
+      "<strong>Not checked.</strong> Two regulators at once: each prototype session keeps its own decisions. The receiving regulator after a transfer. Screen readers and keyboard: see the feature's <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/audits/v4-approved-people-accessibility\">accessibility check</a>."
+    ],
+    "method": [
+      "Started from the <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/audits/cdp-option-2-1-approved-people-side-by-side\">approved people findings register</a> (AP-01 to AP-38, 15 December 2026), turning each finding that describes behaviour into a scenario.",
+      "Added the scenarios in the briefs for Companies House verification (3 December 2026) and approved people in three pages (7 December 2026), the BA requirements for new enrolments (10 December 2026), and the columns, statuses and counts of the EA Enrolment Tracker.",
+      "Linked to the <a class=\"govuk-link\" href=\"/docs/cdp-across-journeys/audits/allocation-prototype-gaps-registration-packaging-approved-people\">allocation prototype gaps</a> for assign, assign to me, unassign and races on the list, and re-tested only what is particular to approved people.",
+      "Tested each one in the running prototype, in fresh sessions, as the first release, which gives every regulator the same functionality. Another regulator was played by assigning to them; each session keeps its own decisions."
+    ],
+    "footnote": "Checked against the prototype on 15 December 2026.",
+    "chrome": {
+      "slot": "<!-- docs-chrome -->",
+      "phaseTag": "Notes and thinking",
+      "backLink": {
+        "href": "/docs",
+        "text": "All notes"
+      },
+      "printHide": ".defra-internal-header, .govuk-service-navigation, .govuk-phase-banner, .govuk-back-link, .defra-internal-footer"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "V4AP-S-001",
+      "journey": "The list",
+      "situation": "A regulator opens the list and sees the work split by who holds it",
+      "expected": "Four tabs, Unassigned, Assigned to me, Assigned to others and Completed, each with a count. In the first release every regulator has the same tabs and actions.",
+      "source": "register finding AP-07; BA requirements, Approved person new enrolments, 10 December 2026, BR-01; allocation prototype gaps VAL-S-001 and VAL-S-078",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "Fresh session, signed in as Rachel Adams: Unassigned (6), Assigned to me (0), Assigned to others (0), Completed (59). Unassigned opens first."
+    },
+    {
+      "id": "V4AP-S-002",
+      "journey": "The list",
+      "situation": "The list holds only new approved person applications",
+      "expected": "Organisation, Organisation ID, Organisation type and Date submitted. No Application type column. Changes of approved person and delegated people are not on this list.",
+      "source": "register finding AP-15; BA requirements, Approved person new enrolments, 10 December 2026, FR-02; user, 7 December 2026 (brief, approved people in three pages, question 7)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "rules",
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "Unassigned shows those four columns. All six rows are new approved person applications: five not on Companies House and one entered by hand."
+    },
+    {
+      "id": "V4AP-S-003",
+      "journey": "The list",
+      "situation": "Work tabs open oldest first, Completed newest first",
+      "expected": "Unassigned, Assigned to me and Assigned to others open with the oldest date submitted first; Completed with the newest first. Every column sorts.",
+      "source": "register finding AP-12; user need CWM-13; team decision, 3 November 2026 (v4 oldest first)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "Unassigned runs 18 November to 15 December 2026. Completed starts with the newest date submitted. Sort links on every column."
+    },
+    {
+      "id": "V4AP-S-004",
+      "journey": "The list",
+      "situation": "Completed lists every decided application with who actioned it",
+      "expected": "Accepted, Rejected and Auto accepted, with Application status and Actioned by. Auto accepted says Not applicable in Actioned by. 20 a page. No tick boxes or Assign buttons.",
+      "source": "register finding AP-07; allocation prototype gaps VAL-S-018 and VAL-S-020",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?tab=completed",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?tab=completed",
+      "observed": "59 applications over 3 pages. Auto accepted rows say Not applicable; decided not on Companies House rows name Sarah Sheridan or James Cooper. No tick boxes."
+    },
+    {
+      "id": "V4AP-S-005",
+      "journey": "The list",
+      "situation": "An auto accepted application goes straight to Completed",
+      "expected": "It is never in Unassigned, Assigned to me or Assigned to others, and nobody is asked to assign it.",
+      "source": "User, 3 December 2026 (brief, Companies House verification: auto accepted goes to Completed, not its own tab)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/index?tab=completed",
+      "lenses": [
+        "state-x-page",
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?tab=completed",
+      "observed": "None of the 6 Unassigned rows is verified. HAPPY PLANTS LIMITED (900143) and Comply Direct (484950) show as Auto accepted only, in Completed or search."
+    },
+    {
+      "id": "V4AP-S-006",
+      "journey": "The list",
+      "situation": "The Assigned to others tab says what it holds",
+      "expected": "The caption and the empty message describe the same thing as the tab name.",
+      "source": "register finding AP-12; tab renamed from Assigned to team, 8 December 2026",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?tab=team",
+      "lenses": [
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?tab=team",
+      "observed": "The tab is Assigned to others, but its caption reads \"0 applications assigned to the team\" and its empty message \"No applications assigned to the team.\"",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "The tab name and the words under it describe different things: the tab says others, the caption and empty message say the team.",
+        "source": "register finding AP-12",
+        "suggestedFix": "Content designer to decide the caption and empty message for this tab.",
+        "question": "Should the caption and empty message on Assigned to others match the tab name?"
+      }
+    },
+    {
+      "id": "V4AP-S-007",
+      "journey": "The list",
+      "situation": "Assign, Assign to me and Unassign on the list",
+      "expected": "Tick applications, then Assign (choose people, check, confirm), Assign to me, or Unassign. The list says how many moved and each tab updates.",
+      "source": "register finding AP-08; BA requirements, Approved person new enrolments, 10 December 2026, FR-10, FR-11, FR-13; allocation prototype gaps VAL-S-022, VAL-S-028 and VAL-S-029",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "Covered by the allocation catalogue (11 December 2026). Re-checked one path: Assign gave Harbourside Packaging Joint Venture to James Cooper, the list said \"1 application assigned\", and Assigned to others (1) showed an Assigned to column."
+    },
+    {
+      "id": "V4AP-S-008",
+      "journey": "The list",
+      "situation": "Completed shows only the last 12 months",
+      "expected": "A regulator can tell that older decided applications are not on the tab, and where to find them.",
+      "source": "register finding AP-37; v4 lists' 12-month window (team decision, 3 November 2026, recorded only in the prototype)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/index?tab=completed",
+      "lenses": [
+        "rules",
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?tab=completed",
+      "observed": "Completed has 59. Search finds Comply Direct (484950), auto accepted on 21 September 2025, which is not on it. Nothing on the tab says it is limited to 12 months.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "Completed leaves out applications older than 12 months and nothing says so, so a regulator may think an older decision is missing.",
+        "source": "register finding AP-37",
+        "suggestedFix": "Decide whether the window stays, and if it does, say so on the tab.",
+        "question": "Should Completed keep a 12-month window, and should the tab say so?"
+      }
+    },
+    {
+      "id": "V4AP-S-009",
+      "journey": "Search",
+      "situation": "Search by organisation name or ID",
+      "expected": "Every matching application across every tab, older than 12 months too, with Application status, Date submitted, Assigned to and Actioned by. No allocation actions on the results.",
+      "source": "register finding AP-03; BA requirements, Approved person new enrolments, 10 December 2026, FR-03; user, 11 December 2026",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?reg-search=comply",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?reg-search=comply",
+      "observed": "\"comply\" gives 2 results (Comply Direct, Comply with Clarity), both Auto accepted from September 2025. \"484950\" and \"900186\" each give 1. No tick boxes on the results."
+    },
+    {
+      "id": "V4AP-S-010",
+      "journey": "Search",
+      "situation": "An empty search, or one under 3 characters",
+      "expected": "An error summary and a message by the field; the tabs still show below.",
+      "source": "register finding AP-03 (ADP-06)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?reg-search=ab",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?reg-search=ab",
+      "observed": "Empty: \"Enter an organisation name or ID\". Two characters: \"Enter at least 3 characters\". Both with an error summary and the message by the field."
+    },
+    {
+      "id": "V4AP-S-011",
+      "journey": "Search",
+      "situation": "A search with no match",
+      "expected": "Says there are no results, with a way to clear the search.",
+      "source": "register finding AP-03; allocation prototype gaps VAL-S-051",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?reg-search=zzzzqqq",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?reg-search=zzzzqqq",
+      "observed": "\"0 results for zzzzqqq\", Clear search, and \"Check the spelling, or search for part of the organisation name or ID.\""
+    },
+    {
+      "id": "V4AP-S-012",
+      "journey": "Search",
+      "situation": "A broad search with many results",
+      "expected": "Results are paged, like the tabs, so a long list stays usable.",
+      "source": "Project design rules: lists show 15 to 25 rows a page; the tabs page at 20",
+      "sourceKind": "inferred",
+      "exampleUrl": "/v4/approved-persons/index?reg-search=LIMITED",
+      "lenses": [
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?reg-search=LIMITED",
+      "observed": "\"LIMITED\" gives 69 results, all on one page, with no paging.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "low",
+        "gap": "A broad search shows every result on one long page, unlike the tabs, which show 20 a page.",
+        "source": "Project design rules (15 to 25 rows a page)",
+        "suggestedFix": "Page the search results as the tabs are."
+      }
+    },
+    {
+      "id": "V4AP-S-013",
+      "journey": "Search",
+      "situation": "Actioned by on a pending search result",
+      "expected": "A pending application has no decider yet, so Actioned by uses the team's wording for a value still to come.",
+      "source": "Team decision, 2 November 2026: the empty-state wording depends on whether a value will come",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/index?reg-search=900186",
+      "lenses": [
+        "rules",
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?reg-search=900186",
+      "observed": "Brightwater Bottling Ltd, Pending: Actioned by says \"Not applicable\", the wording for a value that never comes.",
+      "gap": {
+        "type": "contradicts-rule",
+        "severity": "low",
+        "gap": "A pending result says Actioned by Not applicable, although someone will action it.",
+        "source": "Team decision, 2 November 2026 (empty states)",
+        "suggestedFix": "Use the agreed wording for a value still to come on pending results."
+      }
+    },
+    {
+      "id": "V4AP-S-014",
+      "journey": "Search",
+      "situation": "A transferred organisation leaves the search",
+      "expected": "Once transferred, its application is not found by this regulator's search.",
+      "source": "BA requirements, Approved person new enrolments, 10 December 2026, FR-20; brief, Companies House verification, S15",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?reg-search=900182",
+      "lenses": [
+        "in-flight"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?reg-search=900182",
+      "observed": "After transferring Fenwick & Dale (900182) to SEPA, and HAPPY PLANTS LIMITED (900143, auto accepted) to NRW, each search gives 0 results."
+    },
+    {
+      "id": "V4AP-S-015",
+      "journey": "Organisation page",
+      "situation": "The organisation page opened from the list",
+      "expected": "Organisation ID, type, registered address, Companies House number with a link to the register, registered nation, then the application (Submitted on, Assigned to, status, name, type, role, telephone, email), the warning about rejecting, and the history. No tabs. Back goes to the list.",
+      "source": "register finding AP-06; user need INV-02; user, 9 December 2026",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "Brightwater Bottling Ltd shows each of these rows, the three-paragraph warning about rejecting, and Application history with Add a note. Back link to the list."
+    },
+    {
+      "id": "V4AP-S-016",
+      "journey": "Organisation page",
+      "situation": "An organisation not on Companies House",
+      "expected": "Its organisation type shows (Sole Trader, Partnership, Overseas Company, Mutual Society, Joint Venture) and the Companies House number says Not applicable, with no register link.",
+      "source": "User, 3 and 9 December 2026 (brief, Companies House verification, S12); register finding AP-06",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900181&view=new",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900181&view=new",
+      "observed": "Ashworth Crafts: Sole Trader, Companies House number Not applicable. Fenwick & Dale: Partnership. Nordhavn Emballage ApS: Overseas Company. No register link on any."
+    },
+    {
+      "id": "V4AP-S-017",
+      "journey": "Organisation page",
+      "situation": "An application nobody holds",
+      "expected": "Assigned to says Unassigned with Assign to me. No Accept, Reject or Transfer; a message says why. Assign to me shows a success banner once, then Accept, Reject and Transfer.",
+      "source": "register finding AP-01 and AP-27; BA requirements, Approved person new enrolments, 10 December 2026, FR-12; allocation prototype gaps VAL-S-063 and VAL-S-073",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "state-x-page",
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "Brightwater Bottling Ltd: Unassigned, Assign to me, a holder message (\"[Placeholder text]\"), no buttons. After Assign to me: \"Application assigned to you\", Assigned to Rachel Adams with Unassign, Accept, Reject and the Transfer link."
+    },
+    {
+      "id": "V4AP-S-018",
+      "journey": "Organisation page",
+      "situation": "An application someone else holds",
+      "expected": "Assigned to names the holder, with Unassign. No Accept, Reject or Transfer.",
+      "source": "register finding AP-01 and AP-27; user, 2 December 2026 (only the holder decides)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900185&view=new",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900185&view=new",
+      "observed": "Harbourside Packaging Joint Venture, assigned to James Cooper: his name and Unassign, the holder message, no buttons, no Transfer link. Unassign shows \"Application unassigned\" and Assign to me."
+    },
+    {
+      "id": "V4AP-S-019",
+      "journey": "Organisation page",
+      "situation": "A decided application",
+      "expected": "Status, who decided it and when, and for a rejection the reason. No Assigned to row, no buttons, no Transfer link.",
+      "source": "register finding AP-27; BA requirements, Approved person new enrolments, 10 December 2026, FR-16, FR-17, FR-21; allocation prototype gaps VAL-S-074",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "observed": "Morgan & Rees (900188): Rejected, Rejected by James Cooper, date and time, Reason for rejection. No Assigned to row, buttons or Transfer link."
+    },
+    {
+      "id": "V4AP-S-020",
+      "journey": "Organisation page",
+      "situation": "Back from the organisation page",
+      "expected": "Back returns to where the regulator came from: the tab the application sits in, or the search.",
+      "source": "v4 version notes: a details page's back link returns to the tab the row now sits in; certificate details does so (checked 15 December 2026)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "observed": "The back link always opens the list on Unassigned, also when the page was opened from Completed or from search results.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "low",
+        "gap": "A regulator who opened a decided application from Completed, or from a search, goes back to Unassigned and loses their place.",
+        "source": "v4 version notes (back link); certificate details",
+        "suggestedFix": "Send the back link to the tab or search the page was opened from."
+      }
+    },
+    {
+      "id": "V4AP-S-021",
+      "journey": "Organisation page",
+      "situation": "Two banners at once on the organisation page",
+      "expected": "After an action the page shows one banner: the one for the action just taken.",
+      "source": "Register run, 15 December 2026 (seen by the register agent)",
+      "sourceKind": "inferred",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900183&view=new",
+      "lenses": [
+        "edges",
+        "in-flight"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900183&view=new",
+      "observed": "Clicking through (Assign to me, then Accept, each page loading in turn) showed one banner each time. Two banners showed only when the page after Assign to me was never loaded before Accept was sent.",
+      "notAGap": "Only a request sent without loading the page in between reaches it: every real click loads the organisation page, which shows and clears the first banner."
+    },
+    {
+      "id": "V4AP-S-022",
+      "journey": "Accept",
+      "situation": "Accept asks yes or no first",
+      "expected": "Accept opens \"Are you sure you want to accept {name}'s application?\" with Yes and No. Neither chosen: an error. No returns to the organisation page with nothing changed.",
+      "source": "register finding AP-28; one decision pattern across v4 (prototype review, 4 November 2026)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/accept-application?id=app-9506",
+      "lenses": [
+        "journeys",
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/accept-application?id=app-9506",
+      "observed": "Neither: \"Select yes or no\" in the summary and by the radios, page title starts \"Error:\". No: back on the organisation page, still Pending."
+    },
+    {
+      "id": "V4AP-S-023",
+      "journey": "Accept",
+      "situation": "Yes accepts the application",
+      "expected": "A success banner; status Accepted with Accepted by and date; history rows for the decision and the notification; held by no one; on Completed with the regulator in Actioned by. Transfer is gone.",
+      "source": "register finding AP-27; BA requirements, Approved person new enrolments, 10 December 2026, FR-14, FR-17, FR-22; allocation prototype gaps VAL-S-047 and VAL-S-065",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "Brightwater Bottling Ltd: banner (placeholders), Accepted, Accepted by Rachel Adams with date and time, history rows for the notification and the acceptance, no Assigned to row, no Transfer. Completed (60) lists it first, Actioned by Rachel Adams."
+    },
+    {
+      "id": "V4AP-S-024",
+      "journey": "Accept",
+      "situation": "Accepting an application that is already decided",
+      "expected": "Nothing changes; the page says the action could not be done.",
+      "source": "BA requirements, Approved person new enrolments, 10 December 2026, FR-16; register finding AP-27",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/accept-application?id=app-9506",
+      "lenses": [
+        "edges",
+        "in-flight"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/accept-application?id=app-9506",
+      "observed": "Opening Accept again, or sending Yes again, returned to the organisation page with an error summary (\"[Placeholder text]\"), still Accepted, no new history row."
+    },
+    {
+      "id": "V4AP-S-025",
+      "journey": "Accept",
+      "situation": "Should accepting ask \"Are you sure\" at all?",
+      "expected": "The team agrees whether accept asks for confirmation, since the current service accepts in one click.",
+      "source": "register finding AP-28 (ADP-19, ADP-43)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/accept-application?id=app-9506",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/accept-application?id=app-9506",
+      "observed": "The yes or no page came from a prototype review that made v4's decision journeys alike. No team decision is recorded.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "Accepting asks for confirmation, but no decision records why, and the current service does not ask.",
+        "source": "register finding AP-28",
+        "suggestedFix": "Record a decision either way.",
+        "question": "Should accepting an application ask for confirmation?"
+      }
+    },
+    {
+      "id": "V4AP-S-026",
+      "journey": "Reject",
+      "situation": "Reject asks for a reason",
+      "expected": "The 8 fixed reasons, then Other with a box. Nothing chosen: an error. Other with an empty box: an error by the box.",
+      "source": "register finding AP-26; BA requirements, Approved person new enrolments, 10 December 2026, FR-15; user, 3 December 2026 (8 fixed reasons plus Other)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/reject-application?id=app-9501",
+      "lenses": [
+        "journeys",
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application?id=app-9501",
+      "observed": "Ashworth Crafts: 8 reasons and Other (\"[Radio 9]\") with a box. Nothing chosen, and Other with an empty box, each show an error summary (\"[Error message]\")."
+    },
+    {
+      "id": "V4AP-S-027",
+      "journey": "Reject",
+      "situation": "A reason in Other longer than 200 characters",
+      "expected": "The page says \"You can enter up to 200 characters\", so a longer reason is stopped with an error.",
+      "source": "The reject page's own hint; current service limit of 200 characters (register finding AP-26, ADP-31)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/reject-application?id=app-9501",
+      "lenses": [
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application?id=app-9501",
+      "observed": "A 250-character reason went straight to the check page and could be confirmed. Only the count under the box warns; nothing stops it.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "low",
+        "gap": "The page promises a 200-character limit but accepts a longer reason, which then goes into the email to the applicant.",
+        "source": "The reject page's hint; register finding AP-26",
+        "suggestedFix": "Stop a reason over the limit with an error, or change the limit the page states."
+      }
+    },
+    {
+      "id": "V4AP-S-028",
+      "journey": "Reject",
+      "situation": "Check the reason, change it, then confirm",
+      "expected": "The check page shows the organisation, the person and the reason. Change keeps the choice. Cancel returns to the organisation page. Confirm rejects: banner, status Rejected with who, when and the reason, history rows, and the application moves to Completed.",
+      "source": "Brief, reject application check answers (9 December 2026); BA requirements, Approved person new enrolments, 10 December 2026, FR-17, FR-23",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/reject-application-check?id=app-9501",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application-check?id=app-9501",
+      "observed": "Change reopened the reasons with Other still chosen. After confirming: banner (placeholders), Rejected by Rachel Adams, the reason, history rows for the notification and the rejection with its reason. Completed listed Ashworth Crafts as Rejected by Rachel Adams."
+    },
+    {
+      "id": "V4AP-S-029",
+      "journey": "Reject",
+      "situation": "Confirm pressed twice, or Back after rejecting",
+      "expected": "Nothing is saved twice; the regulator lands on the decided application.",
+      "source": "Brief, reject application check answers (gotcha 1)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/reject-application-check?id=app-9501",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application-check?id=app-9501",
+      "observed": "A second Confirm opened the organisation page with no change and no new history row. Back to the check page opened the organisation page with an error summary (\"[Placeholder text]\")."
+    },
+    {
+      "id": "V4AP-S-030",
+      "journey": "Transfer",
+      "situation": "Only the holder can transfer a pending application",
+      "expected": "No Transfer link until the regulator holds it; the transfer address returns to the organisation page. Once held, the link shows on the Registered nation row.",
+      "source": "register finding AP-09; BA requirements, Approved person new enrolments, 10 December 2026, FR-18; user, 11 December 2026; allocation prototype gaps VAL-S-070",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900182&view=new",
+      "lenses": [
+        "state-x-page",
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900182&view=new",
+      "observed": "Fenwick & Dale: no link while unassigned, and the transfer address returned with an error summary. After Assign to me the link showed and the page opened."
+    },
+    {
+      "id": "V4AP-S-031",
+      "journey": "Transfer",
+      "situation": "Transfer asks which regulator and why",
+      "expected": "The other three regulators, each with its own reason box. No regulator: an error. A regulator with no reason: an error by its box.",
+      "source": "register finding AP-09; BA requirements, Approved person new enrolments, 10 December 2026, FR-19",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/transfer-organisation?id=app-9502",
+      "lenses": [
+        "journeys",
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/transfer-organisation?id=app-9502",
+      "observed": "NIEA, SEPA and NRW. \"Select which regulator to transfer this application to\"; with SEPA and no reason, \"Enter why you're transferring this application\"."
+    },
+    {
+      "id": "V4AP-S-032",
+      "journey": "Transfer",
+      "situation": "A transfer reason longer than 200 characters",
+      "expected": "The page says \"You can enter up to 200 characters\", so a longer reason is stopped with an error.",
+      "source": "The transfer page's own hint",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/transfer-organisation?id=app-9502",
+      "lenses": [
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/transfer-organisation?id=app-9502",
+      "observed": "A 250-character reason went straight to the check page and could be confirmed.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "low",
+        "gap": "The page promises a 200-character limit but accepts a longer reason.",
+        "source": "The transfer page's hint",
+        "suggestedFix": "Stop a reason over the limit with an error, or change the limit the page states."
+      }
+    },
+    {
+      "id": "V4AP-S-033",
+      "journey": "Transfer",
+      "situation": "Check, change and confirm a transfer",
+      "expected": "The check page shows the regulator and the reason; Change keeps both. Confirm returns to the list with a banner; the application leaves every tab and the search; a history row records it.",
+      "source": "register finding AP-09; BA requirements, Approved person new enrolments, 10 December 2026, FR-20; user, 11 December 2026 (check page, as reject)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/transfer-organisation-check?id=app-9502",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/transfer-organisation-check?id=app-9502",
+      "observed": "Change reopened with NRW and its reason kept. Confirm: \"You've transferred Fenwick & Dale to the Scottish Environment Protection Agency (SEPA)\", Unassigned went from 6 to 5, search found nothing, history row (placeholder) with the reason. Auto accepted HAPPY PLANTS LIMITED left Completed (59 to 58)."
+    },
+    {
+      "id": "V4AP-S-034",
+      "journey": "Transfer",
+      "situation": "What this regulator sees after a transfer",
+      "expected": "The team has agreed what the organisation page shows once its application has gone to another regulator, and what an old link to it does.",
+      "source": "register finding AP-22; BA requirements, Approved person new enrolments, 10 December 2026, FR-20 and open questions Q3 to Q6",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900182&view=new",
+      "lenses": [
+        "in-flight",
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900182&view=new",
+      "observed": "Fenwick & Dale still opens, with Registered nation England, the person's name and contact details, but no Submitted on and no application status. Only a placeholder history row says it was transferred. Old Accept, Reject, Transfer and Assign to me links open the list with no message.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "After a transfer the organisation page shows a person with no application and nothing clear about where it went; the receiving regulator's view cannot be shown.",
+        "source": "register finding AP-22; BA open questions Q3 to Q6",
+        "suggestedFix": "Agree what a transferred organisation shows, then show it.",
+        "question": "After a transfer, what should this regulator see, and does the registered nation change?"
+      }
+    },
+    {
+      "id": "V4AP-S-035",
+      "journey": "Transfer",
+      "situation": "Transferring an auto accepted application",
+      "expected": "Matches the rule that a decided enrolment cannot be transferred, or the team records why it differs.",
+      "source": "register finding AP-21; BA requirements, Approved person new enrolments, 10 December 2026, FR-21 and TBC-03; user, 11 December 2026 (transfer stopgap)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "observed": "HAPPY PLANTS LIMITED (auto accepted) shows the Transfer link to everyone, and the transfer completes. IRSAP UK LIMITED (900101), whose person was removed, also shows it.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "Anyone can transfer an auto accepted application, but the BA requirement says a decided enrolment cannot be transferred. The stopgap and the requirement disagree.",
+        "source": "register finding AP-21; FR-21; TBC-03",
+        "suggestedFix": "Business to confirm the FR-21 rule; then keep or remove the link on auto accepted applications.",
+        "question": "Can an auto accepted application be transferred?"
+      }
+    },
+    {
+      "id": "V4AP-S-036",
+      "journey": "Transfer",
+      "situation": "A compliance scheme's application",
+      "expected": "Regulators can tell a compliance scheme from a direct producer, and the scheme gets the actions the team agrees.",
+      "source": "register finding AP-23; BA requirements, Approved person new enrolments, 10 December 2026, FR-04; current service hides the nation and transfer for a scheme (ADP-12)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=484950&view=new",
+      "lenses": [
+        "rules",
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=484950&view=new",
+      "observed": "Comply Direct (484950), auto accepted: Organisation type Companies House Company, Registered nation England and the Transfer link. Nothing says it is a compliance scheme.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "Nothing tells a compliance scheme from a direct producer, and a scheme can be transferred, which the current service does not allow.",
+        "source": "register finding AP-23; FR-04; ADP-12",
+        "suggestedFix": "Decide how a scheme is shown and whether it can be transferred.",
+        "question": "How should a compliance scheme's application be marked, and can it be transferred?"
+      }
+    },
+    {
+      "id": "V4AP-S-037",
+      "journey": "History and notes",
+      "situation": "The history records every action with who and when",
+      "expected": "Submission, auto acceptance, assignment and unassignment, decision with its reason, notification, transfer with its reason, and notes, newest first.",
+      "source": "register finding AP-02; BA requirements, Approved person new enrolments, 10 December 2026, FR-05, FR-06",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "Brightwater Bottling Ltd after assign and accept: submitted, assigned (to and by), accepted (by), notified. Fenwick & Dale: transferred with the reason. Notification and transfer rows are placeholders."
+    },
+    {
+      "id": "V4AP-S-038",
+      "journey": "History and notes",
+      "situation": "Add a note, and an empty note",
+      "expected": "An empty note shows an error; a note is added with the regulator's name.",
+      "source": "BA requirements, Approved person new enrolments, 10 December 2026, FR-07",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "lenses": [
+        "journeys",
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "observed": "Empty: \"Enter a note\" in a summary and by the field. A note: \"Case note added by Rachel Adams\" with its text."
+    },
+    {
+      "id": "V4AP-S-039",
+      "journey": "History and notes",
+      "situation": "Dates in the history read the same way",
+      "expected": "Every history row writes its date the same way, with a time where there is one.",
+      "source": "GOV.UK style guide, dates; register run, 15 December 2026 (seen by the register agent)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900101&view=new",
+      "lenses": [
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900101&view=new",
+      "observed": "Rows mix \"15 Dec 2026\" (submissions, auto acceptance) and \"15 December 2026\" (assignments, decisions, transfers). IRSAP UK LIMITED mixes \"17 Apr 2026\" and \"28 April 2026\". The auto acceptance and note rows have no time.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "low",
+        "gap": "The history writes dates two ways in one table, and some rows have no time.",
+        "source": "GOV.UK style guide, dates",
+        "suggestedFix": "Write every history date the same way."
+      }
+    },
+    {
+      "id": "V4AP-S-040",
+      "journey": "History and notes",
+      "situation": "Actions are dated after the submission",
+      "expected": "An assignment or a decision is never dated before the application was submitted.",
+      "source": "Register run, 15 December 2026 (seen by the register agent)",
+      "sourceKind": "inferred",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "state-x-page",
+        "edges"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "At 08:40 on 15 December 2026, Brightwater Bottling Ltd says Submitted on 15 December 2026 at 08:56. Its assignment (08:39) and acceptance (08:40) sit below the submission and are dated before it. The example's date moves to today but keeps its time.",
+      "gap": {
+        "type": "contradicts-rule",
+        "severity": "medium",
+        "gap": "The newest example application can be submitted later today than the time it is assigned and decided, so its history reads in an impossible order.",
+        "source": "Register run, 15 December 2026",
+        "suggestedFix": "Keep example submission times in the past when their dates move to today."
+      }
+    },
+    {
+      "id": "V4AP-S-041",
+      "journey": "History and notes",
+      "situation": "Whose history the page shows",
+      "expected": "The history is the application's, as the BA requirement says, or the team agrees it is the organisation's.",
+      "source": "register finding AP-02; BA requirements, Approved person new enrolments, 10 December 2026, FR-06 (an enrolment's history)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=484950&view=new",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=484950&view=new",
+      "observed": "The history is the organisation's: Comply Direct lists a pending application from another person, dated 23 November 2026, that the page does not show, and an acceptance from January 2025. Hackney Gelato Limited lists another person's acceptance.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "The history mixes in other people's applications that this page does not show, where the BA asks for each enrolment's history.",
+        "source": "register finding AP-02; FR-06",
+        "suggestedFix": "Agree whose history the page shows.",
+        "question": "Should the history show only this application, or the whole organisation?"
+      }
+    },
+    {
+      "id": "V4AP-S-042",
+      "journey": "History and notes",
+      "situation": "What an auto accepted person's page says about the check",
+      "expected": "The Companies House role that verified them, and the date of the check, as the user's rule says.",
+      "source": "register finding AP-35; user, 3 December 2026 (brief, Companies House verification, question 3 and gotchas)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900133&view=new",
+      "lenses": [
+        "rules",
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900133&view=new",
+      "observed": "Hackney Gelato Limited: Auto accepted, \"Verified on Companies House\", and Company role Chief Executive, the applicant's own job title and not one of the roles that qualify. The auto acceptance history row is a placeholder on the submission date, with no time.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "The page shows the job title the applicant typed, not the Companies House role the check matched, and the check date only as a placeholder row.",
+        "source": "register finding AP-35",
+        "suggestedFix": "Decide which role and date the page shows for an auto accepted person.",
+        "question": "Should the page show the Companies House role that verified the person, and when it was checked?"
+      }
+    },
+    {
+      "id": "V4AP-S-043",
+      "journey": "Data states",
+      "situation": "Verified on Companies House, auto accepted",
+      "expected": "Auto accepted with \"Verified on Companies House\", in Completed, Actioned by Not applicable, no Assigned to row, no Accept or Reject.",
+      "source": "User, 3 December 2026 (Companies House verification rules); register finding AP-20",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "observed": "HAPPY PLANTS LIMITED (900143) and Hackney Gelato Limited (900133) show this. 104 verified applications in the data, all auto accepted."
+    },
+    {
+      "id": "V4AP-S-044",
+      "journey": "Data states",
+      "situation": "Entered by hand, pending",
+      "expected": "A regulator can see the details were entered by hand and not checked with Companies House, as the BA requirement asks for every enrolment.",
+      "source": "register finding AP-17; BA requirements, Approved person new enrolments, 10 December 2026, BR-03, FR-09; user, 9 December 2026 (everything is unverified unless auto accepted; marker removed)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "state-x-page",
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "Brightwater Bottling Ltd (900186), the only example: the list says Companies House Company; the page shows the Companies House number, the register link and Pending. Nothing says it was not checked.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "high",
+        "gap": "An application entered by hand looks the same as one that could be checked, so a regulator may accept details nobody matched with Companies House.",
+        "source": "register finding AP-17; FR-09 against user, 9 December 2026",
+        "suggestedFix": "Agree whether the check result shows on every application, then show it.",
+        "question": "Should a regulator see that an application was entered by hand and not checked with Companies House?"
+      }
+    },
+    {
+      "id": "V4AP-S-045",
+      "journey": "Data states",
+      "situation": "Not on Companies House, pending",
+      "expected": "Each of the five organisation types shows its type, Companies House Not applicable, and needs a person to decide.",
+      "source": "User, 3 December 2026 (organisations not on Companies House are always reviewed); user need ACC-11",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900183&view=new",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900183&view=new",
+      "observed": "Sole Trader 900181, Partnership 900182, Overseas Company 900183, Mutual Society 900184, Joint Venture 900185: each Pending in Unassigned with its type."
+    },
+    {
+      "id": "V4AP-S-046",
+      "journey": "Data states",
+      "situation": "Not on Companies House, accepted or rejected",
+      "expected": "Decided applications show their status, decider and, for a rejection, the reason, on Completed and the organisation page.",
+      "source": "register finding AP-27",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "observed": "Accepted 900189, 900190, 900191 and Rejected 900187, 900188, each on Completed with Sarah Sheridan or James Cooper."
+    },
+    {
+      "id": "V4AP-S-047",
+      "journey": "Data states",
+      "situation": "Entered by hand, accepted or rejected",
+      "expected": "A decided entered-by-hand application can be opened to see how it reads.",
+      "source": "register finding AP-18",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "gap",
+      "observed": "The data has one entered-by-hand application, pending. None is accepted or rejected on arrival. Deciding Brightwater Bottling Ltd in a session shows how it reads, but then no pending example is left.",
+      "gap": {
+        "type": "no-example-data",
+        "severity": "low",
+        "gap": "No record shows a decided entered-by-hand application on arrival; the only way to see one uses up the only pending example.",
+        "source": "register finding AP-18",
+        "suggestedFix": "Add a decided entered-by-hand example."
+      }
+    },
+    {
+      "id": "V4AP-S-048",
+      "journey": "Data states",
+      "situation": "On Companies House but not verified because the check was down",
+      "expected": "The BA's three routes are each shown: verified, check down, and entered by hand.",
+      "source": "register finding AP-18; BA requirements, Approved person new enrolments, 10 December 2026, FR-08, FR-09; brief, Companies House verification, S10",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "state-x-page",
+        "rules"
+      ],
+      "result": "gap",
+      "observed": "There is no \"API down\" result. The prototype treats entered by hand as standing for the check being down; the BA lists them as separate routes.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "The BA names three check results, the prototype has two kinds of unverified application, and no example of the check being down.",
+        "source": "register finding AP-18; FR-09",
+        "suggestedFix": "Agree whether check down is its own result; if it is, add an example.",
+        "question": "Is \"API down\" its own check result, or the same as entered by hand?"
+      }
+    },
+    {
+      "id": "V4AP-S-049",
+      "journey": "Data states",
+      "situation": "An application at an organisation in another nation",
+      "expected": "It never reaches this regulator's list, search or organisation page; if an organisation moves nation while pending, it leaves at once.",
+      "source": "register finding AP-11 and AP-14; BA requirements, Approved person new enrolments, 10 December 2026, FR-01; brief, Companies House verification, S15",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "state-x-page",
+        "in-flight"
+      ],
+      "result": "gap",
+      "observed": "Every new application in the data is at an English organisation, so the list's own nation filter cannot be seen at work. A Scottish organisation's page does not open.",
+      "gap": {
+        "type": "no-example-data",
+        "severity": "low",
+        "gap": "No application in the data belongs to another nation, so nobody can see the list leave it out.",
+        "source": "register finding AP-11",
+        "suggestedFix": "Add an application at an organisation in another nation."
+      }
+    },
+    {
+      "id": "V4AP-S-050",
+      "journey": "Data states",
+      "situation": "Assigned to others has work in it",
+      "expected": "On arrival, Assigned to others shows applications held by other regulators, as it will in use.",
+      "source": "Register run, 15 December 2026 (data gaps)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index?tab=team",
+      "lenses": [
+        "state-x-page"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index?tab=team",
+      "observed": "Fresh session: Assigned to others (0) and \"No applications assigned to the team.\" It fills only after someone assigns one in the session.",
+      "gap": {
+        "type": "no-example-data",
+        "severity": "low",
+        "gap": "Assigned to others is empty at the start, so the tab cannot be seen as a regulator would see it without assigning first.",
+        "source": "Register run, 15 December 2026",
+        "suggestedFix": "Seed an application held by another regulator."
+      }
+    },
+    {
+      "id": "V4AP-S-051",
+      "journey": "Data states",
+      "situation": "A person removed after acceptance",
+      "expected": "The list shows them with a grey Removed status, as the user's 3 December rule says, or one agreed rule replaces it.",
+      "source": "register finding AP-38; user, 3 December 2026; prototype change, 9 December 2026 (a removed person is not a list item)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900101&view=new",
+      "lenses": [
+        "state-x-page",
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900101&view=new",
+      "observed": "IRSAP UK LIMITED (900101) is not on the list, and searching its name or ID finds nothing. Its page says \"No approved person found.\", its history has the auto acceptance and the removal with the reason (placeholder rows), and it still offers Transfer.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "Two recorded rules disagree: the 3 December rule keeps a removed person on the list as Removed; a 9 December change, recorded only in the prototype, takes them off the list and search.",
+        "source": "register finding AP-38; user, 3 December 2026; prototype, 9 December 2026",
+        "suggestedFix": "Agree which rule stands, and update the other record.",
+        "question": "Should a person removed after acceptance stay on the list and in search, marked Removed?"
+      }
+    },
+    {
+      "id": "V4AP-S-052",
+      "journey": "Data states",
+      "situation": "A limited liability partnership",
+      "expected": "Follows the verified path like a company: Member is a qualifying role.",
+      "source": "register finding AP-31; user, 3 December 2026 (more company types)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900131&view=new",
+      "lenses": [
+        "rules",
+        "state-x-page"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900131&view=new",
+      "observed": "Splendid Hospitality Group LLP (900131): Auto accepted, \"Verified on Companies House\".",
+      "notAGap": "The EA tracker sends an LLP a declaration form today; the user decided on 3 December 2026 that LLPs follow the verified path."
+    },
+    {
+      "id": "V4AP-S-053",
+      "journey": "Permissions and nation",
+      "situation": "Another nation's organisation page",
+      "expected": "It does not open for this regulator.",
+      "source": "register finding AP-14; BA requirements, Approved person new enrolments, 10 December 2026, FR-01; team decision, 3 November 2026",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=100594&view=new",
+      "lenses": [
+        "rules",
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=100594&view=new",
+      "observed": "A Scottish organisation's page opens \"What is the name or ID of the organisation you want to manage?\" instead, with no message. Only a typed address reaches it."
+    },
+    {
+      "id": "V4AP-S-054",
+      "journey": "Permissions and nation",
+      "situation": "A missing or wrong reference on any page",
+      "expected": "Back to the list, or the organisation search for an organisation page, with nothing saved.",
+      "source": "Brief, Companies House verification, S30; brief, approved people in three pages, S30",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/accept-application?id=nope",
+      "lenses": [
+        "edges"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/accept-application?id=nope",
+      "observed": "Accept, reject, reject check, transfer, transfer check, Assign to me, Unassign and the old details address each open the list. A wrong organisation ID opens the organisation search."
+    },
+    {
+      "id": "V4AP-S-055",
+      "journey": "Permissions and nation",
+      "situation": "A decision from someone who does not hold the application",
+      "expected": "Refused, nothing saved, and the organisation page says why.",
+      "source": "BA requirements, Approved person new enrolments, 10 December 2026, FR-14; user, 2 December 2026; allocation prototype gaps VAL-S-068",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/reject-application?id=app-9501",
+      "lenses": [
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application?id=app-9501",
+      "observed": "Accept, reject and transfer on an application nobody holds each returned to the organisation page with an error summary (\"[Placeholder text]\") and no change."
+    },
+    {
+      "id": "V4AP-S-056",
+      "journey": "While a regulator holds it",
+      "situation": "The application is unassigned while the holder is rejecting it",
+      "expected": "The holder's Confirm is refused, nothing is saved, and the page says why.",
+      "source": "User, 9 December 2026 (refused decisions); allocation prototype gaps VAL-S-068",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/approved-persons/reject-application-check?id=app-9504",
+      "lenses": [
+        "in-flight"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application-check?id=app-9504",
+      "observed": "Wessex Growers Co-operative Society Limited: reason chosen, then Unassign, then Confirm: error summary, still Pending, history shows only the assign and unassign."
+    },
+    {
+      "id": "V4AP-S-057",
+      "journey": "While a regulator holds it",
+      "situation": "Someone else takes the application while its page is open",
+      "expected": "Assign to me from the old page changes nothing and shows the real holder.",
+      "source": "Allocation prototype gaps VAL-S-069 and VAL-S-077",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "in-flight"
+      ],
+      "result": "pass",
+      "observed": "Covered by the allocation catalogue (11 December 2026); not re-tested here."
+    },
+    {
+      "id": "V4AP-S-058",
+      "journey": "While a regulator holds it",
+      "situation": "Another regulator decides it while the page is open",
+      "expected": "A decision from the old page is refused and nothing is saved twice.",
+      "source": "BA requirements, Approved person new enrolments, 10 December 2026, FR-16; brief, Companies House verification, S16 and S17",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/accept-application?id=app-9506",
+      "lenses": [
+        "in-flight"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/accept-application?id=app-9506",
+      "observed": "Tested as a stale page in one session: after accepting, sending Accept again was refused with no change. Each prototype session keeps its own decisions, so two regulators never see each other's work."
+    },
+    {
+      "id": "V4AP-S-059",
+      "journey": "While a regulator holds it",
+      "situation": "The producer withdraws while a regulator holds the application",
+      "expected": "The team agrees what a withdrawal does to the application, its status and the counts.",
+      "source": "EA Enrolment Tracker (Stats tab counts withdrawals apart from rejections; Reference tab has the reason \"The application has been withdrawn.\"); register finding AP-25",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "in-flight",
+        "rules"
+      ],
+      "result": "gap",
+      "observed": "There is no withdrawal. The only route is to reject with the reason \"The application has been withdrawn.\", which records a rejection and notifies the applicant.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "A withdrawal can only be recorded as a rejection, while EA counts withdrawals on their own.",
+        "source": "EA Enrolment Tracker, Stats and Reference tabs",
+        "suggestedFix": "Decide how a withdrawal reaches the regulator and how it is recorded.",
+        "question": "When a producer withdraws, what happens to the application, and is it a rejection?"
+      }
+    },
+    {
+      "id": "V4AP-S-060",
+      "journey": "While a regulator holds it",
+      "situation": "The approved person is removed on the current service while the application is pending",
+      "expected": "The application leaves the list's open work and stays on record on the organisation page.",
+      "source": "Brief, approved people in three pages, S5 and its check on 7 December 2026; prototype, 9 December 2026 (a removed person is not a list item)",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "in-flight"
+      ],
+      "result": "pass",
+      "observed": "Not re-tested here: removing is on the current service page, out of this check's scope. The current service page offers Remove on a pending approved person, and the brief's check found the application then leaves Unassigned. Whether it shows Removed is V4AP-S-051."
+    },
+    {
+      "id": "V4AP-S-061",
+      "journey": "While a regulator holds it",
+      "situation": "Companies House changes after auto acceptance",
+      "expected": "Nothing changes by itself: the check is made once at submission and shown with its date.",
+      "source": "User, 3 December 2026 (brief, Companies House verification, question 3)",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "lenses": [
+        "in-flight",
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "observed": "Auto accepted applications keep their status; the history shows the auto acceptance on the submission date."
+    },
+    {
+      "id": "V4AP-S-062",
+      "journey": "While a regulator holds it",
+      "situation": "A new application for an organisation that already has an approved person",
+      "expected": "The team knows whether the Submit side prevents it, and what the list shows if not.",
+      "source": "register finding AP-34; BA requirements, Approved person new enrolments, 10 December 2026, open question Q2; user, 3 December 2026 (one approved person per organisation)",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "in-flight",
+        "rules"
+      ],
+      "result": "gap",
+      "observed": "Every new application in the data is for an organisation with no approved person.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "Nothing shows what happens if a new application arrives for an organisation that already has an approved person.",
+        "source": "register finding AP-34; BA Q2",
+        "suggestedFix": "Developers on the Submit side to answer BA Q2.",
+        "question": "Does the Submit side stop a new application where the organisation already has an approved person?"
+      }
+    },
+    {
+      "id": "V4AP-S-063",
+      "journey": "Rules and open questions",
+      "situation": "Auto acceptance in the first release",
+      "expected": "The first release does what the newest agreed requirement says, or the team records why it differs.",
+      "source": "register finding AP-20; BA requirements, Approved person new enrolments, 10 December 2026, Scope, Out of scope; user, 3 December 2026; EA Enrolment Tracker, Checks and Stats tabs",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900143&view=new",
+      "observed": "v4 auto accepts 104 verified applications. The BA requirements of 10 December list auto acceptance as out of scope for this increment.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "high",
+        "gap": "Accepting has legal effect. v4 decides verified applications with no person; the newer BA requirement says auto acceptance is out of scope.",
+        "source": "register finding AP-20",
+        "suggestedFix": "Business to decide before build; then keep or remove auto acceptance.",
+        "question": "Does the first release auto accept verified applications?"
+      }
+    },
+    {
+      "id": "V4AP-S-064",
+      "journey": "Rules and open questions",
+      "situation": "Asking for evidence when an organisation is not on Companies House",
+      "expected": "A regulator can ask the producer for evidence, hold the application while waiting, and keep what comes back, instead of rejecting.",
+      "source": "register finding AP-19; user needs ACC-11, CWM-27, NFR-03; pain points PP-26, PP-51, PP-55; EA Enrolment Tracker, Assessment tab (Query, Date query sent) and Queries and Decisions Log",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900182&view=new",
+      "lenses": [
+        "rules",
+        "journeys"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900182&view=new",
+      "observed": "The page offers only Accept, Reject and Add a note. There is no query and no place for evidence. No decision leaves this out.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "high",
+        "gap": "Partnerships, sole traders, overseas companies, joint ventures and mutual societies can only be accepted or rejected, so a producer gets a rejection where EA today sends a query.",
+        "source": "register finding AP-19; PP-26; PP-55",
+        "suggestedFix": "Decide whether a query belongs in the first release, and how evidence is kept.",
+        "question": "How does a regulator ask for and keep evidence for an organisation not on Companies House?"
+      }
+    },
+    {
+      "id": "V4AP-S-065",
+      "journey": "Rules and open questions",
+      "situation": "The fixed rejection reasons",
+      "expected": "The 8 reasons are the agreed set, and each fits a new approved person application.",
+      "source": "register finding AP-26; BA requirements, Approved person new enrolments, 10 December 2026, TBC-02; EA Enrolment Tracker, Reference tab",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/reject-application?id=app-9501",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/reject-application?id=app-9501",
+      "observed": "The 8 reasons are EA's, word for word. One names \"the nominated Delegate\", on a page that only decides approved persons.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "The reasons are not confirmed, and one is about a delegate, which this page never decides.",
+        "source": "register finding AP-26; TBC-02",
+        "suggestedFix": "Business to confirm the set for new approved person applications.",
+        "question": "Are the 8 rejection reasons the agreed set for new approved person applications?"
+      }
+    },
+    {
+      "id": "V4AP-S-066",
+      "journey": "Rules and open questions",
+      "situation": "Notifications, and a send or save that fails",
+      "expected": "Each accept or reject notifies the applicant; a failed send is recorded and can be re-sent.",
+      "source": "register finding AP-24; BA requirements, Approved person new enrolments, 10 December 2026, BR-07, FR-22 to FR-24; user need ENG-04",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "rules",
+        "edges"
+      ],
+      "result": "gap",
+      "observed": "Accept and reject add a notified history row (placeholder). The prototype cannot show a failed send or a failed save. Auto acceptance sends nothing, by decision (user, 9 December 2026).",
+      "gap": {
+        "type": "no-example-data",
+        "severity": "medium",
+        "gap": "Nobody can see what a regulator sees when a notification or a save fails.",
+        "source": "register finding AP-24; FR-24",
+        "suggestedFix": "Developers to agree the GOV.UK Notify set-up, then show the failed state.",
+        "question": "How is a failed notification recorded and re-sent?"
+      }
+    },
+    {
+      "id": "V4AP-S-067",
+      "journey": "Rules and open questions",
+      "situation": "Reporting on applications",
+      "expected": "Regulators can see the counts EA tracks each month: received, approved, auto approved, manually approved, rejected, withdrawn, assessed and queried.",
+      "source": "register finding AP-25; BA requirements, Approved person new enrolments, 10 December 2026, BR-08 and TBC-04; EA Enrolment Tracker, Stats tab; user need DAT-02",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "Only the count on each tab.",
+      "gap": {
+        "type": "behaviour-missing",
+        "severity": "medium",
+        "gap": "No reporting: the counts EA keeps in its tracker have no home.",
+        "source": "register finding AP-25; BR-08",
+        "suggestedFix": "Refine reporting with regulators, as BR-08 says.",
+        "question": "What reporting do regulators need for approved people?"
+      }
+    },
+    {
+      "id": "V4AP-S-068",
+      "journey": "Rules and open questions",
+      "situation": "Re-opening a decided application",
+      "expected": "A decided application cannot be re-opened: no Assign to me and no actions.",
+      "source": "register finding AP-29; user, 14 December 2026 (brief, opening a closed case to action: approved people cannot be cancelled once decided); BA requirements, Approved person new enrolments, 10 December 2026, TBC-05",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "lenses": [
+        "rules"
+      ],
+      "result": "pass",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900188&view=new",
+      "observed": "Morgan & Rees (900188), Rejected: no Assigned to row, no Assign to me, no actions. Removing an accepted person is on the current service page.",
+      "notAGap": "The user decided on 14 December 2026 that approved people cannot be re-opened once decided. BA TBC-05 is still formally open with business."
+    },
+    {
+      "id": "V4AP-S-069",
+      "journey": "Rules and open questions",
+      "situation": "A target time to decide",
+      "expected": "Regulators can see how long is left against the target, as EA's Due Date does.",
+      "source": "register finding AP-32; EA Enrolment Tracker, Assessment tab (Due Date); v4 version notes: regulators decide within 28 days (user, 4 December 2026); user needs CWM-11, CWM-14",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "The list shows Date submitted, oldest first, and nothing about time left against the 28 days.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "A 28-day target is recorded, and EA tracks a due date for each application, but nothing in v4 shows time left.",
+        "source": "register finding AP-32",
+        "suggestedFix": "Decide whether the list shows time left.",
+        "question": "Should the list show how long is left to decide each application?"
+      }
+    },
+    {
+      "id": "V4AP-S-070",
+      "journey": "Rules and open questions",
+      "situation": "What a regulator needs to decide",
+      "expected": "The page shows the information the team agrees regulators need.",
+      "source": "register finding AP-33; BA requirements, Approved person new enrolments, 10 December 2026, TBC-01; EA Enrolment Tracker, Assessment tab",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/manage-organisation/organisation-details?id=900186&view=new",
+      "observed": "The page shows the fields in V4AP-S-015. EA also records the registered office country, the person's role and whether their name appears on Companies House.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "medium",
+        "gap": "The information needed to decide is still to be confirmed.",
+        "source": "register finding AP-33; TBC-01",
+        "suggestedFix": "Business, with EA caseworkers, to answer TBC-01.",
+        "question": "What information do regulators need to decide an application?"
+      }
+    },
+    {
+      "id": "V4AP-S-071",
+      "journey": "Rules and open questions",
+      "situation": "Live data",
+      "expected": "The list shows applications as they arrive, not a copy days old.",
+      "source": "register finding AP-16; user need NFR-01; pain point PP-45",
+      "sourceKind": "grounded",
+      "exampleUrl": null,
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "observed": "The prototype cannot show where its data comes from.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "Nobody can check from the prototype whether the list is live.",
+        "source": "register finding AP-16",
+        "suggestedFix": "Technical architect to confirm.",
+        "question": "Does the list show live data?"
+      }
+    },
+    {
+      "id": "V4AP-S-072",
+      "journey": "Rules and open questions",
+      "situation": "Welsh",
+      "expected": "The pages are available in Welsh, as the current service is.",
+      "source": "register finding AP-36 (ADP-39)",
+      "sourceKind": "grounded",
+      "exampleUrl": "/v4/approved-persons/index",
+      "lenses": [
+        "rules"
+      ],
+      "result": "gap",
+      "checkedUrl": "http://localhost:3000/v4/approved-persons/index",
+      "observed": "Cymraeg shows in the header but goes nowhere, and there is no Welsh content. The same is true of every v4 area.",
+      "gap": {
+        "type": "rule-unclear",
+        "severity": "low",
+        "gap": "There is no Welsh version.",
+        "source": "register finding AP-36",
+        "suggestedFix": "Decide whether the first release needs Welsh.",
+        "question": "Does the first release need a Welsh version?"
+      }
+    },
+    {
+      "id": "V4AP-S-073",
+      "journey": "Rules and open questions",
+      "situation": "A misspelt or shortened name",
+      "expected": "Cannot reach the regulator: the producer picks the name from Companies House.",
+      "source": "register finding AP-30; user, 3 December 2026",
+      "sourceKind": "team-decision",
+      "exampleUrl": null,
+      "lenses": [
+        "rules"
+      ],
+      "result": "pass",
+      "observed": "No case to test: the front end offers only Companies House names. An entered-by-hand application is not checked (V4AP-S-044)."
+    },
+    {
+      "id": "V4AP-S-074",
+      "journey": "Future release: basic user",
+      "situation": "A caseworker sees only their own caseload",
+      "expected": "To action and Completed, with no allocation controls.",
+      "source": "register finding AP-04; team decision, 3 November 2026; allocation prototype gaps VAL-S-038 and VAL-S-053",
+      "sourceKind": "team-decision",
+      "exampleUrl": "/v4/explorations/approved-persons/basic-user/index",
+      "lenses": [
+        "journeys"
+      ],
+      "result": "pass",
+      "observed": "In the basic user exploration; covered by the allocation catalogue (11 December 2026), not re-tested here. A team workload view is also a future release (register finding AP-05)."
+    }
+  ]
+}

@@ -10,12 +10,12 @@
     {
       "id": "filters",
       "title": "Filters and search",
-      "note": "The current service's Filter options panel has two groups: organisation name and application type (approved person or delegated person). CDP re-platform has a search box and the holder tabs.",
+      "note": "The current service's Filter options panel has two groups: organisation name and application type (approved person or delegated person). CDP re-platform has a search by organisation name or ID and the holder tabs.",
       "pairs": [
         {
           "id": "filter-name",
           "title": "Organisation name",
-          "note": "Current: the Organisation name filter narrows the applications list. CDP re-platform: the search finds any organisation, with or without an application.",
+          "note": "Current: the Organisation name filter narrows the applications list. CDP re-platform: the search lists the matching applications on this page, across every tab. Screenshot from before 11 December 2026.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/current-service--list-searched.png",
             "alt": "The current service's applications list with LIMITED in the Organisation name filter, listing matching applications.",
@@ -24,14 +24,14 @@
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-filter-search-name.png",
             "alt": "CDP re-platform's search for Limited: 335 results, a table of organisations with organisation name and ID only. Nothing says which have an application waiting.",
-            "url": "/v4/approved-persons/index?reg-search=Limited&persona=admin-user",
+            "url": "/v4/approved-persons/index?reg-search=Limited",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "question",
-              "text": "Do regulators need to search for applications? Search finds any organisation, so a regulator can remove or nominate someone, but the results do not show applications (APP-Q02).",
-              "source": "Requirements log APP-Q02 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons); team discussion, 16 November 2026; ~/Desktop/rwd-dev9-screens/03-applications/01-browse/05-list-searched.png (lists applications)",
+              "text": "Do regulators need to search for applications? Since 11 December 2026 the list's search finds applications by organisation name or ID (APP-Q02, FR-03).",
+              "source": "Requirements log APP-Q02; user need CWM-02 (requirements log (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons)); BA requirement FR-03 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-04, ADP-06, ADP-35; rwd-dev9 capture 03-applications/01-browse/05-list-searched, 28 September 2026 (lists applications); user, 11 December 2026 (/changes/v4-approved-people-search); brief 2026-12-07, approved people in three pages, question 5; prototype checked 15 December 2026 (/v4/approved-persons/index?reg-search=Limited)",
               "sourceKind": "team-decision",
               "finding": "AP-03"
             }
@@ -40,7 +40,7 @@
         {
           "id": "filter-type",
           "title": "Application type",
-          "note": "CDP re-platform has no filter. The Application type column shows New or Change. No user need asks for a person-type filter.",
+          "note": "CDP re-platform has no filter: the list holds only new approved person applications (user, 7 December 2026). No user need asks for a person-type filter.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/current-service--list-delegated-person.png",
             "alt": "The current service's applications list filtered to Application type: Delegated person.",
@@ -49,7 +49,7 @@
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
             "alt": "CDP re-platform's Unassigned tab, with Applications and Application type columns and no type filter.",
-            "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
+            "url": "/v4/approved-persons/index?tab=unassigned",
             "persona": "Admin user"
           },
           "flags": []
@@ -58,13 +58,13 @@
     },
     {
       "id": "applications",
-      "title": "Applications list, admin user",
-      "note": "The current service's Manage applications for approved and delegated people list. In CDP re-platform the admin user's list tabs by who holds the work, and a basic user sees only their own.",
+      "title": "Applications list",
+      "note": "The current service's Manage applications for approved and delegated people list. In CDP re-platform the list holds new approved person applications only, in tabs by who holds the work; in the first release every regulator sees the same list. Screenshots from before December 2026.",
       "pairs": [
         {
           "id": "admin-unassigned",
-          "title": "Unassigned tab, admin user",
-          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. CDP re-platform adds a search for any organisation and tabs by who holds the work, with one row per request, oldest first.",
+          "title": "Unassigned tab",
+          "note": "The current list is one table of pending applications behind a filter panel, one row per person, oldest first, 20 to a page. CDP re-platform has a search for applications and tabs by who holds the work, oldest first.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
             "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
@@ -73,49 +73,49 @@
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-unassigned.png",
             "alt": "CDP re-platform's Manage applications page for the admin user, Rachel Adams. Under the organisation search is a Download report (CSV) button and three tabs: Unassigned (5), Assigned to me (0) and Assigned to team (25). Unassigned shows the unassigned applications with Assign and Assign to me buttons above a table with a tick box per row and columns for organisation, organisation ID, date submitted, applications (Single or Multiple) and application type. There is no status column.",
-            "url": "/v4/approved-persons/index?persona=admin-user#unassigned",
+            "url": "/v4/approved-persons/index?tab=unassigned",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
-              "text": "The admin user sees three tabs: Unassigned, Assigned to me, Assigned to team. Every application is pending, so there is no Completed tab or status column.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)",
+              "text": "The list has four tabs: Unassigned, Assigned to me, Assigned to others and Completed.",
+              "source": "BA requirement BR-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); Allocation roles and requirements TL-01, TL-02; user needs CWM-16, CWM-23; user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification: \"auto approved tab should be completed\"); brief 2026-12-09, first release as all-users; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-03, ADP-07; prototype checked 15 December 2026 (/v4/approved-persons/index?tab=completed)",
               "sourceKind": "grounded",
               "finding": "AP-07"
             },
             {
               "type": "meets",
-              "text": "Tick applications, select Assign, choose how many each person gets, then confirm. Assign to me takes them straight away; Unassign returns them.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)",
+              "text": "Tick applications, select Assign, choose how many each person gets, then confirm. Assign to me takes them straight away; Unassign returns them. Checked 15 December 2026: Assign opens the people with their workload, then Check what you are assigning, then the list says how many were assigned and the application is on Assigned to others with an Assigned to column. BA Q1 asks whether bulk assignment is needed; CWM-07 asks for it.",
+              "source": "Allocation roles and requirements TL-06 to TL-09, TL-12; user needs CWM-04, CWM-10, CWM-07, CWM-08; BA requirements BR-04, FR-10, FR-11, FR-13 and open question Q1 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); /changes/allocation-tabs-by-holder-across-v4; prototype checked 15 December 2026",
               "sourceKind": "grounded",
               "finding": "AP-08"
             },
             {
               "type": "meets",
-              "text": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13). Completed opens newest first.",
-              "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json",
+              "text": "Every work tab (Unassigned, Assigned to me, Assigned to others, and To action in the basic user's exploration) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13).",
+              "source": "Team decision, 3 November 2026; user needs CWM-12, CWM-13; \"Assigned to team\" renamed \"Assigned to others\" (prototype, 8 December 2026); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-09; prototype checked 15 December 2026",
               "sourceKind": "team-decision",
               "finding": "AP-12"
             },
             {
               "type": "meets",
-              "text": "The Application type column shows New or Change, which the current service does not show. The Organisation ID column follows the name.",
-              "source": "RPD regulators' pain points PP-07",
+              "text": "The list holds only new approved person applications, so each is a new nomination; changes and delegated people are on separate pages.",
+              "source": "RPD regulators' pain points PP-07; user need ACC-05; BA requirement FR-02 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); brief 2026-12-07, approved people in three pages, question 7; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-03, ADP-05; prototype checked 15 December 2026",
               "sourceKind": "grounded",
               "finding": "AP-15"
             },
             {
               "type": "meets",
-              "text": "The queue shows only producers this regulator regulates. The current Environment Agency list also shows producers from other nations, such as a Glasgow company.",
-              "source": "RPD regulators' pain points PP-10; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)",
+              "text": "The queue shows only producers this regulator regulates.",
+              "source": "RPD regulators' pain points PP-10; user need ACC-07; BA requirement FR-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); team decision: regulator pools hold only their own nation (21 October 2026); prototype checked 15 December 2026",
               "sourceKind": "team-decision",
               "finding": "AP-11"
             },
             {
-              "type": "meets",
-              "text": "The queue shows live data. Today the team lead works from a Power BI copy, 2 to 3 days old.",
-              "source": "User needs log NFR-01; project-where-teams-pull-new-submissions",
+              "type": "question",
+              "text": "Does the CDP list show live data? Today the team lead works from a Power BI copy, 2 to 3 days old. The prototype cannot show where its data comes from, so this is a question, not a Met. Who answers: the technical architect.",
+              "source": "User needs log NFR-01; RPD pain point PP-45; approved people come from Power BI today (team discussion, project notes \"where teams pull new submissions\")",
               "sourceKind": "team-decision",
               "finding": "AP-16"
             }
@@ -123,8 +123,8 @@
         },
         {
           "id": "admin-team",
-          "title": "Assigned to team tab, admin user",
-          "note": "Every pending request someone holds, with who holds it. The admin user can only unassign from here.",
+          "title": "Assigned to others tab",
+          "note": "Every pending application someone else holds, with who holds it. From here it can only be unassigned.",
           "current": {
             "src": "/public/images/docs/cdp-option-2-approved-persons-gaps/before--current-service.png",
             "alt": "The current service's Applications for approved and delegated people page, under the caption Environment Agency and a Back to home link. A Filter options panel holds an organisation name text box and Application type checkboxes for Approved person and Delegated person, above Apply filters and Clear filters. Below it a table of twenty rows with columns Organisation, Application date, Type and Action. Every row is an approved person, dated 14 to 29 November 2025, oldest first, each with a View link. Pagination runs to 255 pages.",
@@ -133,14 +133,14 @@
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--admin-assigned-to-team.png",
             "alt": "The same page on the Assigned to team tab, with an Unassign button above a table with a tick box per row and columns for organisation, organisation ID, date submitted, applications, application type and assigned to, which names the basic user who holds each request.",
-            "url": "/v4/approved-persons/index?persona=admin-user#team",
+            "url": "/v4/approved-persons/index?tab=team",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "future",
-              "text": "A future release adds a team workload view for the team lead. In the first release, Assigned to team shows who holds each application.",
-              "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "text": "A future release adds a team workload view for the team lead. In the first release, Assigned to others shows who holds each application.",
+              "source": "Allocation roles and requirements TL-05 (/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements); user needs CWM-15 and CWM-17; team decision 2 November 2026; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
               "sourceKind": "team-decision",
               "finding": "AP-05"
             }
@@ -164,21 +164,21 @@
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--basic-to-action.png",
             "alt": "CDP re-platform's Manage applications page for the basic user, Sarah Sheridan. Two tabs, To action (5) and Completed (54). To action says 5 applications to action above a table, oldest first, with columns for organisation, organisation ID, date submitted, applications, application type and application status. There are no tick boxes or allocation buttons.",
-            "url": "/v4/approved-persons/index?persona=basic-user",
+            "url": "/v4/explorations/approved-persons/basic-user/index",
             "persona": "Basic user"
           },
           "flags": [
             {
               "type": "future",
               "text": "In a future release, a caseworker sees only their own caseload, split into To action and Completed.",
-              "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation.",
+              "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation. Brief 2026-12-09, v4 registration, packaging data and approved people first release as all-users.",
               "sourceKind": "team-decision",
               "finding": "AP-04"
             }
           ]
         }
       ],
-      "note": "Future release, with the team lead and caseworker roles: in the first release everyone gets the same list. "
+      "note": "Future release, with the team lead and caseworker roles: in the first release everyone gets the same list. The basic user's view is in the explorations."
     },
     {
       "id": "decide",
@@ -197,14 +197,14 @@
           "proposed": {
             "src": "/public/images/docs/cdp-option-2-1-approved-people-side-by-side/option-2-1--org-single-delegated.png",
             "alt": "CDP re-platform's organisation page for Target Components Ltd as the admin user, with the same summary list and four tabs. The Approved person tab shows the organisation's accepted approved person with a Remove link; the pending delegated person is in the Delegated persons tab, whose label carries a red notification badge reading 1.",
-            "url": "/v4/manage-organisation/organisation-details?id=900107&persona=admin-user",
+            "url": "/v4/manage-organisation/organisation-details?id=900107",
             "persona": "Admin user"
           },
           "flags": [
             {
               "type": "meets",
               "text": "Tabs with applications waiting to be accepted or rejected show a red count badge, even from another tab.",
-              "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
+              "source": "Prototype: notification badge on the full organisation page's tabs, built 3 November 2026; MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)",
               "sourceKind": "grounded",
               "finding": "AP-13"
             }
@@ -216,105 +216,159 @@
   "findings": [
     {
       "id": "AP-01",
-      "group": "gap",
-      "title": "Should the organisation page show who each pending application is assigned to?",
-      "detail": "One option is an Assigned to row (ALC-Q06).",
+      "group": "meets",
+      "title": "The organisation page shows who holds a pending application, in an Assigned to row with Assign to me or Unassign.",
+      "detail": "Unassigned with Assign to me, then the holder's name with Unassign. Someone who does not hold it sees the row and no Accept or Reject. As on CSoC certificate details (CS-10).",
       "raisedBy": [
         "ALC-Q06",
-        "CWM-16"
+        "CWM-16",
+        "FR-12"
       ],
-      "source": "Requirements log ALC-Q06 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); user need CWM-16; team discussion, 16 November 2026; CSoC answered it with an Assigned to row, team decision 18 November 2026 (CS-10); user, 19 November 2026",
-      "decide": "Add an Assigned to row for each pending application on the organisation page, as on CSoC certificate details (CS-10)."
+      "source": "Requirements log ALC-Q06; BA requirement FR-12 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user need CWM-16; CSoC answered it with an Assigned to row, team decision 18 November 2026 (CS-10); user, 19 November 2026; prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=900186&view=new)"
     },
     {
       "id": "AP-02",
       "group": "question",
-      "title": "How do regulators see completed actions, and who actioned them?",
-      "detail": "The organisation page does not show earlier applications or who decided them. Assignments are not recorded (CA-14, ALC-Q05).",
+      "title": "How do regulators see completed applications, and who actioned them?",
+      "detail": "Evidence, 15 December 2026. The Completed tab is back, with Application status (Accepted, Rejected or Auto accepted) and Actioned by (a name, or Not applicable when auto accepted); search finds older applications. The organisation page's Application history lists the submission, the auto acceptance, assignments (since 14 December), decisions with the reason, transfers and notes, each with who and when. It is per organisation, not per application (FR-06). The requirements log's notes, checked 10 December, still say assignments and transfers are not recorded. The 12-month window: AP-37. Removed people: AP-38. To decide: does this answer APP-Q01?",
       "raisedBy": [
+        "APP-Q01",
         "CA-14",
-        "ALC-Q05"
+        "ALC-Q05",
+        "BR-02",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "CWM-23",
+        "ACC-13",
+        "PP-58",
+        "CWM-03",
+        "CWM-19",
+        "CWM-24",
+        "CWM-26",
+        "INV-05",
+        "PP-28"
       ],
-      "source": "CDP re-platform requirements log APP-Q01; Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs); Team discussion, 16 November 2026; Requirements log ALC-Q05 and CA-14 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#allocation); team discussion, 16 November 2026"
+      "source": "Requirements log APP-Q01, ALC-Q05 and CA-14 (requirements log (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons)); BA requirements BR-02, FR-05 to FR-07 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user needs ACC-13, CWM-03, CWM-19, CWM-23, CWM-24, CWM-26, INV-05; RPD pain points PP-28, PP-58; auto accepted applications on the Completed tab: user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification, Approach); EA Enrolment Tracker (Grey IT spreadsheet), Assessment tab, columns EA Decision, EA Decision Date, Assessor and Rejection Reason; prototype checked 15 December 2026 (/v4/approved-persons/index?tab=completed)",
+      "resolution": {
+        "decision": "Void: answered. The Completed tab and the history answer it. Close the finding.",
+        "by": "User",
+        "date": "15 Dec 2026"
+      }
     },
     {
       "id": "AP-03",
       "group": "question",
       "title": "Do regulators need to search for applications?",
-      "detail": "Search finds any organisation, so a regulator can remove or nominate someone, but the results do not show applications (APP-Q02).",
-      "raisedBy": [],
-      "source": "Requirements log APP-Q02 (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons); team discussion, 16 November 2026; ~/Desktop/rwd-dev9-screens/03-applications/01-browse/05-list-searched.png (lists applications)"
+      "detail": "Evidence, 15 December 2026. The list now has a search by organisation name or ID (user, 11 December 2026, replacing the 7 December \"no search\" decision). It lists every matching application on this page, across every tab and older than 12 months, with Application status, Date submitted, Assigned to and Actioned by. An empty search or one under 3 characters shows an error; no match says so, and Clear search empties it (ADP-06). The search for any organisation, to remove or nominate someone, moved to the current service page (brief 2026-12-07, question 5). The current service searches by organisation name only (ADP-04) and says nothing when no organisation matches (ADP-35). BA FR-03 asks for this; the requirements log, checked 10 December, still says the list has no search. To decide: does this answer APP-Q02 and FR-03?",
+      "raisedBy": [
+        "APP-Q02",
+        "FR-03",
+        "ADP-04",
+        "ADP-35",
+        "CWM-02",
+        "ADP-06"
+      ],
+      "source": "Requirements log APP-Q02; user need CWM-02 (requirements log (/docs/cdp-across-journeys/requirements/cdp-option-2-1-requirements-log#approved-persons)); BA requirement FR-03 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-04, ADP-06, ADP-35; rwd-dev9 capture 03-applications/01-browse/05-list-searched, 28 September 2026 (lists applications); user, 11 December 2026 (/changes/v4-approved-people-search); brief 2026-12-07, approved people in three pages, question 5; prototype checked 15 December 2026 (/v4/approved-persons/index?reg-search=Limited)"
     },
     {
       "id": "AP-04",
       "group": "later",
       "later": "future",
       "title": "In a future release, a caseworker sees only their own caseload, split into To action and Completed.",
-      "detail": "",
+      "detail": "In the first release every regulator gets the same list. The basic user's To action and Completed are in the explorations (/v4/explorations/approved-persons/basic-user/index).",
       "raisedBy": [
         "CWM-20",
         "CWM-21",
         "CWM-23"
       ],
-      "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+      "source": "User needs log CWM-20, CWM-21, CWM-23; Allocation requirements CW-01, CW-03; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation. Brief 2026-12-09, v4 registration, packaging data and approved people first release as all-users."
     },
     {
       "id": "AP-05",
       "group": "later",
       "later": "future",
       "title": "A future release adds a team workload view for the team lead.",
-      "detail": "In the first release, Assigned to team shows who holds each application.",
+      "detail": "In the first release, Assigned to others shows who holds each application.",
       "raisedBy": [
         "CWM-15",
         "CWM-17"
       ],
-      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-05; user needs CWM-15 and CWM-17 in app/docs/caseworking/research/_user-needs.json; team decision 2 November 2026 (app/views/v4/VERSION.md); Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
+      "source": "Allocation roles and requirements TL-05 (/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements); user needs CWM-15 and CWM-17; team decision 2 November 2026; Future release: team lead and caseworker roles (team decision 3 November 2026). First release: every role gets the same functionality and the simple initial allocation."
     },
     {
       "id": "AP-06",
       "group": "meets",
-      "title": "One organisation page holds the company details, every person in its four tabs, and each pending application on the person it belongs to.",
-      "detail": "",
+      "title": "The organisation page opened from the list shows the company details, the application and its history on one page.",
+      "detail": "Organisation type, registered address, Companies House number with a link to the register (Not applicable when the organisation is not a Companies House company), registered nation, then the application: status, application type, name, company role, telephone and email, the current service's warning about rejecting, and Application history with notes. This view has no tabs (9 December 2026); the full organisation page keeps its four tabs for changes and delegated people. The current service shows the same organisation fields and card (ADP-11, ADP-14, ADP-18, ADP-47). The organisation name on the list opens it (ADP-10). The address includes the town, which the current service leaves out (ADP-49). Every page in the journey has a back link, and the list's goes to home (ADP-16, ADP-38).",
       "raisedBy": [
-        "INV-02"
+        "INV-02",
+        "ADP-11",
+        "ADP-14",
+        "ADP-18",
+        "ADP-47",
+        "CWM-05",
+        "CWM-25",
+        "INV-06",
+        "ADP-10",
+        "ADP-16",
+        "ADP-38",
+        "ADP-49"
       ],
-      "source": "User needs log INV-02; Manage people design options, option B"
+      "source": "User needs INV-02, INV-06, CWM-05, CWM-25; Manage people design options, option B; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-10, ADP-11, ADP-14, ADP-16, ADP-18, ADP-38, ADP-47, ADP-49; user, 9 December 2026 (application type in the summary card); prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=900181&view=new)"
     },
     {
       "id": "AP-07",
       "group": "meets",
-      "title": "The admin user sees three tabs: Unassigned, Assigned to me, Assigned to team.",
-      "detail": "Every application is pending, so there is no Completed tab or status column.",
+      "title": "The list has four tabs: Unassigned, Assigned to me, Assigned to others and Completed.",
+      "detail": "First release: every regulator sees the same four tabs. Completed holds accepted, rejected and auto accepted applications, with Application status and Actioned by, 20 to a page, and no tick boxes or Assign buttons. Auto accepted applications go straight to Completed, not a tab of their own (user, 3 December 2026). Replaces the 16 November finding, which said there was no Completed tab.",
       "raisedBy": [
-        "CWM-16"
+        "CWM-16",
+        "CWM-23",
+        "BR-01",
+        "ADP-03",
+        "ADP-07"
       ],
-      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-01, TL-02; user need CWM-16 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4); Team decision, 16 November 2026: the admin user's approved people list is open work only (app/routes/v4/cdp-migration.js apAllocation adminOmitTabs)"
+      "source": "BA requirement BR-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); Allocation roles and requirements TL-01, TL-02; user needs CWM-16, CWM-23; user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification: \"auto approved tab should be completed\"); brief 2026-12-09, first release as all-users; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-03, ADP-07; prototype checked 15 December 2026 (/v4/approved-persons/index?tab=completed)"
     },
     {
       "id": "AP-08",
       "group": "meets",
       "title": "Tick applications, select Assign, choose how many each person gets, then confirm.",
-      "detail": "Assign to me takes them straight away; Unassign returns them.",
+      "detail": "Assign to me takes them straight away; Unassign returns them. Checked 15 December 2026: Assign opens the people with their workload, then Check what you are assigning, then the list says how many were assigned and the application is on Assigned to others with an Assigned to column. BA Q1 asks whether bulk assignment is needed; CWM-07 asks for it.",
       "raisedBy": [
         "CWM-04",
         "CWM-07",
-        "CWM-08"
+        "CWM-08",
+        "BR-04",
+        "FR-10",
+        "FR-11",
+        "FR-13",
+        "BA Q1",
+        "CWM-10"
       ],
-      "source": "app/docs/certificates-of-compliance/requirements/allocation-roles-and-requirements.html TL-06 to TL-09, TL-12; user needs CWM-04, CWM-07, CWM-08 in app/docs/caseworking/research/_user-needs.json; Prototype: /v4 lists, tabs by who holds the work, built 3 November 2026 (app/views/v4/VERSION.md; /changes/allocation-tabs-by-holder-across-v4)"
+      "source": "Allocation roles and requirements TL-06 to TL-09, TL-12; user needs CWM-04, CWM-10, CWM-07, CWM-08; BA requirements BR-04, FR-10, FR-11, FR-13 and open question Q1 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); /changes/allocation-tabs-by-holder-across-v4; prototype checked 15 December 2026"
     },
     {
       "id": "AP-09",
       "group": "meets",
-      "title": "Transfer to another environmental regulator is a link on the registered nation row.",
-      "detail": "",
-      "raisedBy": [],
-      "source": "Current-service screen 03-applications/05-transfer/01-choose-regulator"
+      "title": "Transfer to another environmental regulator is a link on the registered nation row, with a reason and a check page.",
+      "detail": "Shown to the person holding a pending application; anyone else sees no link. The page offers NIEA, SEPA and NRW, and a regulator and a reason are both required. A check page follows (its wording is placeholders), then the list with a banner, and a row in the organisation's history. With no regulator chosen the error says \"Select which regulator to transfer this application to\"; the current service says \"Select which agency you want to transfer this application to\" (ADP-33). Transferring an auto accepted application: AP-21. What happens after a transfer: AP-22.",
+      "raisedBy": [
+        "BR-06",
+        "FR-18",
+        "FR-19",
+        "ADP-24",
+        "ADP-25",
+        "ADP-33"
+      ],
+      "source": "Current-service screen 03-applications/05-transfer/01-choose-regulator; BA requirements BR-06, FR-18, FR-19 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-24, ADP-25, ADP-33; check page: user, 11 December 2026 (brief 2026-12-09, opening a closed case to action, Transfer stopgap); prototype checked 15 December 2026"
     },
     {
       "id": "AP-10",
       "group": "meets",
       "title": "A new approved person can be nominated without removing anyone, from the organisation page, once nobody holds or is applying for the role.",
-      "detail": "",
+      "detail": "Not rechecked on 15 December 2026: outside this audit's scope. Since 7 December 2026 the new applications view only decides new applications; removing and nominating are on the current service page (brief 2026-12-07, approved people in three pages, question 5).",
       "raisedBy": [],
       "source": "Manage people design options, option B"
     },
@@ -322,54 +376,358 @@
       "id": "AP-11",
       "group": "meets",
       "title": "The queue shows only producers this regulator regulates.",
-      "detail": "The current Environment Agency list also shows producers from other nations, such as a Glasgow company.",
-      "raisedBy": [],
-      "source": "RPD regulators' pain points PP-10; team decision: regulator pools hold only their own nation (project-v4-regulator-nation-pools)"
+      "detail": "The current Environment Agency list also shows producers from other nations, such as a Glasgow company. Proof, 15 December 2026: a Scottish organisation's page does not open (AP-14). Every application in the example data is at an English organisation, so the list's own filter cannot be seen at work: a data gap.",
+      "raisedBy": [
+        "ACC-07",
+        "FR-01",
+        "PP-10"
+      ],
+      "source": "RPD regulators' pain points PP-10; user need ACC-07; BA requirement FR-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); team decision: regulator pools hold only their own nation (21 October 2026); prototype checked 15 December 2026"
     },
     {
       "id": "AP-12",
       "group": "meets",
-      "title": "Every work tab (Unassigned, Assigned to me, Assigned to team, To action) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13).",
-      "detail": "Completed opens newest first.",
+      "title": "Every work tab (Unassigned, Assigned to me, Assigned to others, and To action in the basic user's exploration) opens oldest first, so the oldest work is assigned and worked first (user need CWM-13).",
+      "detail": "Completed opens newest first. Every column sorts; the current service has no sort (ADP-09). The tab is named Assigned to others, but its caption and empty message still say the team: \"0 applications assigned to the team\" and \"No applications assigned to the team.\"",
       "raisedBy": [
-        "CWM-13"
+        "CWM-13",
+        "ADP-09",
+        "CWM-12"
       ],
-      "source": "Team decision, 3 November 2026; prototype allocationListLocals in app/routes/v4/cdp-migration.js; user need CWM-13 in app/docs/caseworking/research/_user-needs.json"
+      "source": "Team decision, 3 November 2026; user needs CWM-12, CWM-13; \"Assigned to team\" renamed \"Assigned to others\" (prototype, 8 December 2026); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-09; prototype checked 15 December 2026"
     },
     {
       "id": "AP-13",
       "group": "meets",
       "title": "Tabs with applications waiting to be accepted or rejected show a red count badge, even from another tab.",
-      "detail": "",
+      "detail": "Not rechecked on 15 December 2026: the new applications view has no tabs (9 December 2026). The badge is on the full organisation page, used for changes and delegated people.",
       "raisedBy": [],
-      "source": "Prototype: notification badge on the organisation page tabs, built 3 November 2026 (app/views/v4/manage-organisation/organisation-details.njk); MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)"
+      "source": "Prototype: notification badge on the full organisation page's tabs, built 3 November 2026; MoJ Design System notification badge (https://design-patterns.service.justice.gov.uk/components/notification-badge/)"
     },
     {
       "id": "AP-14",
       "group": "meets",
-      "title": "Search finds only organisations in the regulator's nation.",
-      "detail": "Confirm what happens when a user opens another nation's organisation.",
-      "raisedBy": [],
-      "source": "RPD regulators' pain points PP-10; Prototype: organisation search limited to the regulator's nation, built 3 November 2026 (app/lib/v4/regulator-nation.js; team decision 3 November 2026)"
+      "title": "The organisation page opens only for organisations in the regulator's nation, and the list's search finds only this nation's applications.",
+      "detail": "Checked 15 December 2026: a Scottish organisation's address opens \"What is the name or ID of the organisation you want to manage?\", with no message saying why. An organisation transferred to another regulator still opens, with Registered nation England (AP-22).",
+      "raisedBy": [
+        "ACC-07",
+        "FR-01",
+        "PP-10"
+      ],
+      "source": "RPD regulators' pain points PP-10; user need ACC-07; BA requirement FR-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); team decision 3 November 2026: organisation search limited to the regulator's nation; prototype checked 15 December 2026"
     },
     {
       "id": "AP-15",
       "group": "meets",
-      "title": "The Application type column shows New or Change, which the current service does not show.",
-      "detail": "The Organisation ID column follows the name.",
-      "raisedBy": [],
-      "source": "RPD regulators' pain points PP-07"
+      "title": "The list holds only new approved person applications, so each is a new nomination; changes and delegated people are on separate pages.",
+      "detail": "The Application type column was removed (user, 7 December 2026). The Organisation ID column follows the name. The current service lists approved and delegated people together, with a type filter (ADP-03, ADP-05).",
+      "raisedBy": [
+        "ACC-05",
+        "FR-02",
+        "PP-07",
+        "ADP-05"
+      ],
+      "source": "RPD regulators' pain points PP-07; user need ACC-05; BA requirement FR-02 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); brief 2026-12-07, approved people in three pages, question 7; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-03, ADP-05; prototype checked 15 December 2026"
     },
     {
       "id": "AP-16",
-      "group": "meets",
-      "title": "The queue shows live data.",
-      "detail": "Today the team lead works from a Power BI copy, 2 to 3 days old.",
+      "group": "question",
+      "title": "Does the CDP list show live data?",
+      "detail": "Today the team lead works from a Power BI copy, 2 to 3 days old. The prototype cannot show where its data comes from, so this is a question, not a Met. Who answers: the technical architect.",
       "raisedBy": [
-        "NFR-01"
+        "NFR-01",
+        "PP-45"
       ],
-      "source": "User needs log NFR-01; project-where-teams-pull-new-submissions"
+      "source": "User needs log NFR-01; RPD pain point PP-45; approved people come from Power BI today (team discussion, project notes \"where teams pull new submissions\")"
+    },
+    {
+      "id": "AP-17",
+      "group": "dropped",
+      "title": "A not verified application looks like any other pending application: nothing shows that its details were entered by hand and not checked with Companies House.",
+      "detail": "Checked 15 December 2026 on the one example, Brightwater Bottling Ltd (900186): the list says Companies House Company, and the organisation page shows the Companies House number, View on Companies House register and Pending. The check tags exist but no page shows them; the Verify manually tag was removed on 9 December. Only verified applications show the check result, as Auto accepted with \"Verified on Companies House\". BA FR-09 asks for the check result on every enrolment.",
+      "raisedBy": [
+        "BR-03",
+        "FR-09",
+        "ACC-01",
+        "PP-01"
+      ],
+      "decide": "Confirm that a not verified application needs no marker, or show the check result as FR-09 asks.",
+      "source": "BA requirements BR-03, FR-09 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user, 9 December 2026: everything is unverified unless auto accepted; the Verify manually tag, then its placeholder message, removed the same day (brief 2026-12-03, approved people Companies House verification); brief 2026-12-03, approved people Companies House verification, scenario S10 (reason shown); user need ACC-01; RPD pain point PP-01; prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=900186&view=new)"
+    },
+    {
+      "id": "AP-18",
+      "group": "gap",
+      "title": "There is no \"API down\" check result, and only one example entered by hand.",
+      "detail": "BA FR-09 names three routes: checked with Companies House (verified); API down (on Companies House but not verified); details entered manually (not checked against Companies House). Each new application holds one of verified, not on Companies House, or entered by hand, and entered by hand stands for the API being down. Example data, 15 December 2026: one entered by hand, pending; none accepted or rejected; no API down result.",
+      "raisedBy": [
+        "BR-03",
+        "FR-08",
+        "FR-09"
+      ],
+      "decide": "Decide whether API down is a result of its own and how it shows, and whether the example data needs each kind.",
+      "source": "BA requirements BR-03, FR-08, FR-09 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); brief 2026-12-03, approved people Companies House verification, scenario S10 (entries made by hand when the API was down, 1 example only); prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-19",
+      "group": "gap",
+      "title": "For an organisation not on Companies House, there is no way in the service to ask for, or keep, the evidence that the approved person is right.",
+      "detail": "Partnerships, sole traders, overseas companies, joint ventures and mutual societies show their organisation type and need a person's review, with Accept, Reject or Add a note. EA today sends a declaration form or a query email and holds the application, chases after about two weeks, then rejects (PP-55). It records Query and Date query sent for each enrolment. Its log also covers a nomination as a non-Companies House company that appears to be on Companies House, and an unclear legal entity. Regulators say they can only accept or reject an Approved Person request, so producers get a rejection when there is only a query (PP-26). No decision leaves this out.",
+      "raisedBy": [
+        "ACC-11",
+        "PP-55",
+        "CWM-27",
+        "PP-26",
+        "NFR-03",
+        "PP-51"
+      ],
+      "decide": "Decide whether the first release needs a request for evidence, a held status or a recorded query, or whether this stays outside the service.",
+      "source": "User needs ACC-11, CWM-27, NFR-03; RPD pain points PP-26, PP-51, PP-55 (observation, 19 November 2026); EA Enrolment Tracker (Grey IT spreadsheet), Queries and Decisions Log rows LLP, Joint Ventre legal entity, Partnerships or Sole Traders, Overseas companies (When they dont appear on Co house), Mutual Societies, Nomination as a non-Companies House company when it appears that they are on Companies House, and Unclear what the legal entity is; Assessment tab, columns Query and Date query sent; prototype checked 15 December 2026 (organisations 900181 to 900185)"
+    },
+    {
+      "id": "AP-20",
+      "group": "question",
+      "title": "Does the first release auto accept verified applications?",
+      "detail": "v4 auto accepts a new application when the company is active on Companies House and the person is a Director, Company secretary, Partner or Member there (user, 3 December 2026). The BA requirements of 10 December list auto accept as out of scope for this increment. Accepting has legal effect: the user accepted auto acceptance against that rule on 3 December. EA already auto approves in its tracker (Auto-assessment \"Approve\" or \"For Review\"; Stats counts \"Number auto-approved\" and \"Number manually approved\"). The newer requirement and the earlier decision disagree. Who answers: business, before build.",
+      "raisedBy": [
+        "ACC-01",
+        "PP-01"
+      ],
+      "source": "Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements), Scope, Out of scope; user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification, question 1); EA Enrolment Tracker (Grey IT spreadsheet), Checks and Stats tabs; user need ACC-01; RPD pain point PP-01"
+    },
+    {
+      "id": "AP-21",
+      "group": "dropped",
+      "title": "Anyone can transfer an auto accepted application, but BA FR-21 says a decided enrolment cannot be transferred.",
+      "detail": "An auto accepted application is held by no one, so the link shows to every user, as a stopgap. One that needs manual checks is transferred only while it is pending, by its holder. TBC-03 asks business to confirm the FR-21 rule.",
+      "raisedBy": [
+        "FR-21",
+        "TBC-03"
+      ],
+      "decide": "Confirm the stopgap stands against FR-21 and TBC-03.",
+      "source": "BA requirement FR-21 and TBC-03 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user, 11 December 2026 (brief 2026-12-09, opening a closed case to action, Transfer stopgap); prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=900143&view=new)"
+    },
+    {
+      "id": "AP-22",
+      "group": "question",
+      "title": "What happens to an application after it is transferred?",
+      "detail": "It leaves this regulator's lists, and a row goes in the organisation's history. The organisation page still opens with Registered nation England, so the nation does not change. The prototype cannot show the receiving regulator; the current service shows them an Important banner saying where it came from, and the Transfer Comments (ADP-13, ADP-26). BA's open questions: does a transfer change the registered nation (Q3); can it be transferred back (Q4); does the receiving regulator get a notification (Q5); should transfer move out of this journey to the organisation (Q6). Who answers: business, with developers for Q3.",
+      "raisedBy": [
+        "FR-20",
+        "BA Q3",
+        "BA Q4",
+        "BA Q5",
+        "BA Q6",
+        "ADP-13",
+        "ADP-26"
+      ],
+      "source": "BA requirement FR-20 and open questions Q3 to Q6 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-13, ADP-26; prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-23",
+      "group": "question",
+      "title": "Nothing tells a compliance scheme from a direct producer, and a compliance scheme gets the Transfer link.",
+      "detail": "The Organisation type column and row show the company type, such as Companies House Company, Sole Trader or Partnership, as the live enrolment page does (user, 3 December 2026). Four auto accepted applications in the example data are compliance schemes, such as Comply Direct (484950): its page says Companies House Company and shows Registered nation England with Transfer to another environmental regulator. The current service hides both for a compliance scheme (ADP-12). BA FR-04 (10 December) asks regulators to tell direct producers from compliance schemes.",
+      "raisedBy": [
+        "FR-04",
+        "ADP-12",
+        "NFR-03"
+      ],
+      "source": "BA requirement FR-04 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification: organisation type as the live enrolment request page); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-12; user need NFR-03; prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=484950&view=new)"
+    },
+    {
+      "id": "AP-24",
+      "group": "question",
+      "title": "How are notifications to the applicant, and failed sends or saves, handled?",
+      "detail": "Accepting or rejecting adds a notified row to the history, and shows a banner; both are placeholders. Auto acceptance sends nothing: the producer's own pages say it (user, 9 December 2026). The current service emails before it accepts and stops if the email fails, but confirms a rejection whose emails failed (ADP-27, ADP-29, ADP-41). After a rejection it returns to the list with a banner (ADP-22), titled Accepted or Success (ADP-46); a failed save shows \"Update failed\" or the error page, or nothing (ADP-34, ADP-40, ADP-42). The prototype cannot show a failed send or save. FR-24 asks to record each send and find failures to re-send. Who answers: developers, with the GOV.UK Notify set-up.",
+      "raisedBy": [
+        "BR-07",
+        "FR-22",
+        "FR-23",
+        "FR-24",
+        "ADP-22",
+        "ADP-27",
+        "ADP-29",
+        "ADP-34",
+        "ADP-40",
+        "ADP-41",
+        "ADP-42",
+        "ENG-04",
+        "ADP-46"
+      ],
+      "source": "BA requirements BR-07, FR-22 to FR-24 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user need ENG-04; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-22, ADP-27, ADP-46, ADP-29, ADP-34, ADP-40 to ADP-42; user, 9 December 2026 (no notification on auto acceptance; brief 2026-12-03, approved people Companies House verification); prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-25",
+      "group": "gap",
+      "title": "There is no reporting for approved people, only the count on each tab.",
+      "detail": "EA's tracker counts, each month, applications received, approved, auto-approved, manually approved, rejected, withdrawn, manually assessed and queried. BR-08 says reporting needs more refining; TBC-04 asks whether the AI team has requirements.",
+      "raisedBy": [
+        "BR-08",
+        "TBC-04",
+        "DAT-02",
+        "PP-43"
+      ],
+      "decide": "Decide what reporting the first release needs.",
+      "source": "BA requirement BR-08 and TBC-04 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); EA Enrolment Tracker (Grey IT spreadsheet), Stats tab; prototype checked 15 December 2026; user need DAT-02; RPD pain point PP-43"
+    },
+    {
+      "id": "AP-26",
+      "group": "question",
+      "title": "Are the 8 fixed rejection reasons the agreed set?",
+      "detail": "Reject offers the 8 reasons from EA's tracker, word for word, then \"[Radio 9]\" with a text box (Other, user, 3 December 2026), then a check page whose wording is placeholders. One reason names \"the nominated Delegate\", on a page that only decides approved persons. With nothing chosen the error is \"[Error message]\". The current service asks for free text of up to 200 characters (ADP-21, ADP-31, ADP-32). The hint \"We use this information in an email to {name}\" names the applicant, as the current service does (ADP-44). TBC-02 asks business to confirm the reasons.",
+      "raisedBy": [
+        "TBC-02",
+        "BR-05",
+        "FR-15",
+        "ADP-21",
+        "ADP-31",
+        "ADP-32",
+        "ADP-44"
+      ],
+      "source": "BA requirement FR-15 and TBC-02 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); EA Enrolment Tracker (Grey IT spreadsheet), Reference tab (8 rejection reasons); user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification, question 6); live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-21, ADP-31, ADP-32, ADP-44; prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-27",
+      "group": "meets",
+      "title": "Only the person holding an application can accept or reject it, and a decided application cannot be decided again.",
+      "detail": "Someone who does not hold it sees no buttons. After a decision the page shows the status, who and when, and for a rejection the reason, and the application moves to Completed. People are recorded by name, not a regulator ID (FR-17). The current service lets any regulator decide (ADP-37).",
+      "raisedBy": [
+        "BR-05",
+        "FR-14",
+        "FR-16",
+        "FR-17",
+        "ADP-37"
+      ],
+      "source": "BA requirements BR-05, FR-14, FR-16, FR-17 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); only the holder decides: user, 2 December 2026; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-37; prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-28",
+      "group": "question",
+      "title": "Should accepting ask \"Are you sure\" first?",
+      "detail": "Accept opens \"Are you sure you want to accept {name}'s application?\" with Yes and No, and \"Select yes or no\" if neither is chosen. The current service accepts in one click (ADP-19, ADP-43). The yes or no page came from a prototype review that made v4's decision journeys alike; no team decision is recorded (prototype only).",
+      "raisedBy": [
+        "FR-14",
+        "ADP-19",
+        "ADP-43"
+      ],
+      "source": "live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-19, ADP-43; prototype only: one decision pattern across registration, packaging data and approved people (v4 buttons and links review, 4 November 2026); prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-29",
+      "group": "question",
+      "title": "Can a decided application be re-opened?",
+      "detail": "Today no: a decided application has no Assign to me and no actions, and approved people cannot be cancelled once decided (user, 14 December 2026). Removing an accepted person is on the current service page. TBC-05 asks business.",
+      "raisedBy": [
+        "TBC-05"
+      ],
+      "source": "BA TBC-05 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user, 14 December 2026 (brief 2026-12-09, opening a closed case to action, Out of scope); brief 2026-12-07, approved people in three pages, question 5"
+    },
+    {
+      "id": "AP-30",
+      "group": "decided",
+      "title": "A misspelt, shortened or middle name cannot reach the regulator: the producer picks the name from Companies House.",
+      "detail": "EA today rejects a misspelt name or a middle name used as a first name, and accepts an obvious short form. In the new service \"no match\" cannot happen, because the front end offers only names on Companies House (user, 3 December 2026). An application entered by hand is not checked (AP-17).",
+      "raisedBy": [
+        "ACC-01",
+        "PP-01"
+      ],
+      "source": "EA Enrolment Tracker (Grey IT spreadsheet), Queries and Decisions Log rows Name spelt incorrectly, Apparent use of middle name as first name, and Shortened names; user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification); Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements), Assumptions (applicants who fail the Companies House match do not reach the regulator service); RPD pain point PP-01"
+    },
+    {
+      "id": "AP-31",
+      "group": "dropped",
+      "title": "A limited liability partnership is auto accepted like a company, where EA today asks it for a declaration form.",
+      "detail": "LLPs are on Companies House, so they follow the verified path, and Member is one of the roles that qualify (user, 3 December 2026). EA's log sends an LLP a form created by legal, for evidence that the person is the approved person. The example data has one: Splendid Hospitality Group LLP (900131), auto accepted, Company role Company Secretary.",
+      "raisedBy": [
+        "PP-55",
+        "NFR-03"
+      ],
+      "decide": "Confirm that an LLP is auto accepted when the person is a Member on Companies House.",
+      "source": "User, 3 December 2026 (brief 2026-12-03, approved people Companies House verification, More company types); EA Enrolment Tracker (Grey IT spreadsheet), Queries and Decisions Log row LLP; RPD pain point PP-55; user need NFR-03; prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-32",
+      "group": "question",
+      "title": "Is there a target time to decide an application?",
+      "detail": "EA's tracker gives each enrolment a Due Date, and EA rejects after about two weeks without the evidence it asked for (PP-55). The list shows Date submitted, oldest first, and nothing about time left. No requirement sets a target; CWM-11 and CWM-14 ask to prioritise work.",
+      "raisedBy": [
+        "CWM-13",
+        "PP-55",
+        "CWM-11",
+        "CWM-14"
+      ],
+      "source": "EA Enrolment Tracker (Grey IT spreadsheet), Assessment tab, Due Date column; RPD pain point PP-55; user needs CWM-11, CWM-13, CWM-14; prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-33",
+      "group": "question",
+      "title": "What information do regulators need to decide an application?",
+      "detail": "BA TBC-01 is still to confirm. The page shows the fields in AP-06. EA's tracker also records Registered Office Country, AP Role and Director Name Appears for each enrolment. Who answers: business, with EA caseworkers.",
+      "raisedBy": [
+        "TBC-01",
+        "ACC-01",
+        "INV-02"
+      ],
+      "source": "BA TBC-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); EA Enrolment Tracker (Grey IT spreadsheet), Assessment tab; user needs ACC-01, INV-02"
+    },
+    {
+      "id": "AP-34",
+      "group": "question",
+      "title": "What if a new application arrives for an organisation that already has an approved person?",
+      "detail": "BA Q2 asks whether the Submit side prevents it. An organisation has one approved person (user, 3 December 2026), and every new application in the example data is for an organisation with none. The BA assumes this increment is for new accounts only. Who answers: developers on the Submit side. Regulators note that the regulations allow more than one Approved Person (PP-05).",
+      "raisedBy": [
+        "BA Q2",
+        "PP-05"
+      ],
+      "source": "BA open question Q2 and Assumptions in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user, 3 December 2026 (brief 2026-12-03, approved people Companies House verification: one approved person per organisation); RPD pain point PP-05"
+    },
+    {
+      "id": "AP-35",
+      "group": "question",
+      "title": "An auto accepted person's page shows their job title, not the Companies House role that verified them, nor when it was checked.",
+      "detail": "Auto acceptance needs the person to be a Director, Company secretary, Partner or Member on Companies House, checked once at submission, with the date shown (user, 3 December 2026). The page shows Auto accepted, \"Verified on Companies House\" and Company role, which is the applicant's own job title, as on the current service (ADP-47). For example Hackney Gelato Limited (900133) shows Company role Chief Executive. The history has an auto acceptance row with placeholder text on the submission date.",
+      "raisedBy": [
+        "BR-03",
+        "FR-09",
+        "ACC-01",
+        "ADP-47"
+      ],
+      "source": "User, 3 December 2026 (brief 2026-12-03, approved people Companies House verification, question 3, and Scenarios, Gotchas: match on the role Companies House holds, not the role the applicant claims); BA requirements BR-03, FR-09 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); user need ACC-01; live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-47; prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=900133&view=new)"
+    },
+    {
+      "id": "AP-36",
+      "group": "question",
+      "title": "No Welsh version.",
+      "detail": "The current service is in English and Welsh, with a language switch (ADP-39). CDP re-platform shows Cymraeg in the header, but it links nowhere and there is no Welsh content. The same gap is on every v4 area.",
+      "raisedBy": [
+        "ADP-39"
+      ],
+      "decide": "Confirm Welsh content is in the build plan.",
+      "source": "live regulator service requirements, Approved and delegated people, code at 7edbd5b3 (/docs/cdp-across-journeys/requirements/live-regulator-service-requirements), ADP-39; prototype checked 15 December 2026"
+    },
+    {
+      "id": "AP-37",
+      "group": "question",
+      "title": "Completed lists only the last 12 months, and nothing on the page says so.",
+      "detail": "The window runs on the date submitted. On 15 December 2026 Completed had 59 applications; search found auto accepted ones from 2025 that are not on it, and the basic user's exploration, which has no window, lists 105. The notice \"Showing applications from the last 12 months. Find historical applications on the organisation details page.\" was removed on 10 December. The window is the v4 lists' rule (team decision, 3 November 2026, recorded only in the prototype).",
+      "raisedBy": [
+        "CWM-23",
+        "BR-01"
+      ],
+      "source": "Prototype only: v4 lists' Completed window (team decision, 3 November 2026); notice wording from brief 2026-12-03, approved people Companies House verification, Content; user need CWM-23; BA requirement BR-01 in Approved person new enrolments: requirements, from Business Analysis, 10 December 2026 (/docs/cdp-across-journeys/requirements/approved-person-enrolment-requirements); prototype checked 15 December 2026 (/v4/approved-persons/index?tab=completed)"
+    },
+    {
+      "id": "AP-38",
+      "group": "question",
+      "title": "A person removed after acceptance disappears from the list and its search.",
+      "detail": "The user's rule of 3 December 2026 says a person removed after acceptance shows a grey Removed tag in the list's status column. Since 9 December a removed person is not on the list or in search; there is no recorded decision for that change. Removing is on the current service page. The organisation page keeps the record: for IRSAP UK LIMITED (900101) it says \"No approved person found.\" and its history has the auto acceptance and the removal with its reason, both as placeholder rows. That page still offers Transfer to another environmental regulator.",
+      "raisedBy": [
+        "ACC-13",
+        "PP-58",
+        "CWM-23"
+      ],
+      "source": "User, 3 December 2026 (brief 2026-12-03, approved people Companies House verification: removed shows Removed in the same column as accepted or verified); prototype only, 9 December 2026 (a removed person is not a list item); brief 2026-12-07, question 5; user needs ACC-13, CWM-23; RPD pain point PP-58; prototype checked 15 December 2026 (/v4/manage-organisation/organisation-details?id=900101&view=new)"
     }
   ],
-  "date": "2026-11-19"
+  "date": "2026-12-15"
 }
