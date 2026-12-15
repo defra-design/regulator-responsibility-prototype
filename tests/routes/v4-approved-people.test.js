@@ -51,8 +51,8 @@ test('search finds new applications by part of the name or ID, in any case, and 
   expect(searchApplications(list, '')).toEqual([])
 })
 
-test('reject offers the EA tracker\'s 8 fixed reasons', () => {
-  expect(REJECTION_REASONS).toHaveLength(8)
+test('reject offers 7 of the EA tracker\'s fixed reasons, not the Delegate one', () => {
+  expect(REJECTION_REASONS).toHaveLength(7)
 })
 
 test('the organisation page reads every application, so the cap never splits an organisation', () => {
@@ -119,13 +119,16 @@ describe('approved people agree with the central data', () => {
 
 test('rejections and removals in the data carry who, when and a fixed reason', () => {
   const all = loadRequests(null, true)
+  // The Delegate reason is not on the reject page (delegated people are decided
+  // on the current service), but delegated people in the data were rejected with it.
+  const delegateReason = 'We are unable to approve the nominated Delegate because we have not been provided with evidence required to establish that they satisfy this role.'
   const texts = REJECTION_REASONS.map(r => r.text)
   const rejected = all.filter(r => r.applicationStatus === 'Rejected')
   expect(rejected.some(r => r.requestType === 'New')).toBe(true)
   expect(rejected.some(r => r.requestType === 'Change' && r.person.type === 'Approved person')).toBe(true)
   rejected.forEach(r => {
     expect(r.actionedBy).toBeTruthy()
-    expect(texts).toContain(r.person.actionReason)
+    expect(r.person.type === 'Delegated person' ? texts.concat(delegateReason) : texts).toContain(r.person.actionReason)
   })
   all.filter(r => r.person.removal).forEach(r => {
     expect(r.displayStatus).toBe('Removed')

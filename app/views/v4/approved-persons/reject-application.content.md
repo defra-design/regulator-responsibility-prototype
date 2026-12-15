@@ -11,7 +11,8 @@ pageTitle: "Reject application - {orgName} - GOV.UK"
 back: Back
 errorSummaryTitle: There is a problem
 legend: "Why are you rejecting {name}'s application?"
-# The 8 fixed reasons, the EA Enrolment Tracker's, word for word. The reason
+# 7 of the EA Enrolment Tracker's 8 fixed reasons, word for word (the Delegate
+# reason is left out: delegated people are not decided here). The reason
 # chosen is kept with the decision as it is written here. Read by
 # app/routes/v4/cdp-migration.js
 reasons:
@@ -21,9 +22,8 @@ reasons:
   reason-4: We are unable to approve the nominated Approved Person as the name submitted does not match that of any Director or the Company Secretary listed on Companies House.
   reason-5: We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role.
   reason-6: We are unable to approve the nominated Approved Person because we have not been provided with evidence required to establish that they satisfy this role.
-  reason-7: We are unable to approve the nominated Delegate because we have not been provided with evidence required to establish that they satisfy this role.
   reason-8: The application has been submitted to the incorrect National Regulator.
-# The last option, after the 8 fixed reasons
+# The last option, after the fixed reasons
 other:
   option: Other
   # The box that shows when the last option is chosen

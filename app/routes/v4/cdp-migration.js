@@ -1237,7 +1237,7 @@ function transferRegulators () {
   })
 }
 
-// The EA Enrolment Tracker's 8 rejection reasons, word for word (its
+// 7 of the EA Enrolment Tracker's 8 rejection reasons, word for word (its
 // Reference tab), then Other with the regulator's own words (user, 3 Dec 2026).
 // In approved-persons/reject-application.content.md. read: pageContent.load
 // for the reason kept with the decision.
@@ -3185,7 +3185,7 @@ function registerCdpMigrationRoutes (router) {
     }, extra || {}))
   }
 
-  // A reason is required: one of the 8 fixed reasons, or Other with its own
+  // A reason is required: one of the fixed reasons, or Other with its own
   // words (user, 3 Dec 2026). The reason is kept as its text, so the card and
   // the history show it as written.
   router.post(BASE + '/approved-persons/reject-application', function (req, res) {
