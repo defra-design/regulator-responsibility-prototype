@@ -56,9 +56,8 @@ banners:
     heading: Application has been accepted.
   # Once, after the regulator rejects an application
   rejected:
-    title: "[Title]"
-    heading: "[Heading]"
-    body: "[Body]"
+    title: Application rejected
+    body: Application has been cancelled and an email sent to the producer.
   # Fills {personType} in the accepted heading
   personType:
     approved: an approved person

@@ -140,17 +140,15 @@
     {% elif rejectedPerson %}
       <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-          {% set personTypeText = words.banners.personType.approved if rejectedPerson.type == "Approved person" else words.banners.personType.delegated %}
+          {# Grey, as the CSoC cancelled banner (certificate-details.njk) #}
           {% set rejectBannerHtml %}
-            <h3 class="govuk-notification-banner__heading">
-              {{ words.banners.rejected.heading | fill({ name: rejectedPerson.name, personType: personTypeText, orgName: organisation.orgName }) }}
-            </h3>
             <p class="govuk-body">{{ words.banners.rejected.body }}</p>
           {% endset %}
           {{ govukNotificationBanner({
             html: rejectBannerHtml,
-            type: "information",
-            titleText: words.banners.rejected.title
+            titleText: words.banners.rejected.title,
+            classes: "v4-notification-banner--grey",
+            role: "alert"
           }) }}
         </div>
       </div>
