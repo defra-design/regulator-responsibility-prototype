@@ -36,12 +36,17 @@
    2026-12-09-reopen-closed-case, S1). #}
 {% macro inset(holder, noun, heldNoAction) %}
   {% set _words = pageContent("v4/includes/allocation/holder-message") %}
+  {# Off for user research (user, 15 Dec 2026): an unassigned case shows no
+     message in place of the buttons. Set to true to bring it back. #}
+  {% set _showUnassigned = false %}
   {% if heldNoAction %}
     {{ govukInsetText({ text: _words.inset.heldNoAction }) }}
   {% elif holder and not holder.canDecide %}
     {% if holder.allocatedToName %}
       {# Assigned to someone else. #}
       {{ govukInsetText({ text: _words.inset.assignedToOther | fill({ noun: noun, name: holder.allocatedToName }) }) }}
+    {% elif not _showUnassigned %}
+      {# Unassigned, message turned off: no buttons and no message. #}
     {% elif a21 and a21.isAdmin %}
       {# Unassigned, admin user. #}
       {{ govukInsetText({ text: _words.inset.unassignedAdmin | fill({ noun: noun }) }) }}
