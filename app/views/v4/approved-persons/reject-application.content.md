@@ -27,7 +27,7 @@ reasons:
 other:
   option: Other
   # The box that shows when the last option is chosen
-  label: "[Label]"
+  label: Details of the reason
   hint: "We use this information in an email to {name}"
 # Goes on to the check page
 continue: Continue
