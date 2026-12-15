@@ -16,7 +16,7 @@ note:
   # A note over the 4,000-character limit, CSoC all users only (R14)
   tooLong: "[Placeholder text]"
   button: Add note
-  lead: Case note added
+  lead: Note added
 assignedTo: "Assigned to {name}"
 by: "by {name}"
 reason: "Reason: {reason}"
