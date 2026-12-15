@@ -59,7 +59,7 @@ var PERSONA_KEY = 'a21-persona'
 // ?persona= clears it.
 var NO_NATION_KEY = 'a21-no-nation'
 
-// Their role and team words are in v4/includes/personas.content.md, added
+// Their role and team words are in v4/includes/chrome/personas.content.md, added
 // when the persona signs in (personaMiddleware).
 var PERSONAS = {
   'admin-user': {
@@ -101,7 +101,7 @@ function pickerOrder (people, you) {
 
 // A persona's teamLabel and roleLabel. all-users is the admin user.
 function personaLabels (persona) {
-  var words = pageContent.lookup('v4/includes/personas', 'personas', persona === 'all-users' ? 'admin-user' : persona, pageContent.load)
+  var words = pageContent.lookup('v4/includes/chrome/personas', 'personas', persona === 'all-users' ? 'admin-user' : persona, pageContent.load)
   return { teamLabel: words.teamLabel, roleLabel: words.roleLabel }
 }
 

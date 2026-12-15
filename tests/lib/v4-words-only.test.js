@@ -434,11 +434,11 @@ test('every word the defra-internal-frontend package asks for has its v4 words',
 
 // ---- The chrome's words on v4 pages ----------------------------------------
 
-// layouts/v4.njk and lib/navigation.js read v4/includes/chrome.content.md on a
+// layouts/v4.njk and lib/navigation.js read v4/includes/chrome/chrome.content.md on a
 // v4 page; v3 keeps the words written in navigation.js.
 test('every chrome word v4 asks for has its v4 words', () => {
   const { buildAccountNavigation } = require('../../app/lib/navigation')
-  const chrome = pageContent.load('v4/includes/chrome')
+  const chrome = pageContent.load('v4/includes/chrome/chrome')
   const layout = fs.readFileSync(path.join(ROOT, 'app/views/layouts/v4.njk'), 'utf8')
   const asked = [...layout.matchAll(/_chromeWords\.([\w.]+)/g)].map(m => m[1])
   expect(asked.length).toBeGreaterThan(0)

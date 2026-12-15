@@ -10,7 +10,7 @@
    Expects: areaFilter, areaChosen, areaNames, pagePath, activeTab,
    producerType
    ============================================================ #}
-{% if areaFilter %}{% set _words = pageContent("v4/includes/area-filter") %}
+{% if areaFilter %}{% set _words = pageContent("v4/includes/allocation/area-filter") %}
   {% set areaItems = [{ value: "", text: _words.allAreas, selected: not areaChosen }] %}
   {% for name in areaNames %}
     {% set _ = areaItems.push({ value: name, text: name, selected: areaChosen == name }) %}

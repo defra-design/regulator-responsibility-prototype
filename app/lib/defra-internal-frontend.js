@@ -34,7 +34,7 @@ function v4Words (key) {
   if (key.startsWith(STATUS_KEY)) {
     return pageContent.pageContent('v4/certificates-of-compliance/includes/status-tags').submissionStatus[V4_STATUS[key.slice(STATUS_KEY.length)]]
   }
-  return key.split('.').reduce((words, k) => words && words[k], pageContent.pageContent('v4/includes/defra-internal-frontend'))
+  return key.split('.').reduce((words, k) => words && words[k], pageContent.pageContent('v4/includes/chrome/defra-internal-frontend'))
 }
 
 // An unknown key gives an empty string, never the key itself on the page.

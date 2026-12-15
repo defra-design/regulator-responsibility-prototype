@@ -14,10 +14,10 @@
     {% set _hasPageScenario = true %}
   {% endif %}
 {% endif %}
-{# The chrome's words on v4 pages (v4/includes/chrome.content.md): the service
+{# The chrome's words on v4 pages (v4/includes/chrome/chrome.content.md): the service
    name and the prototype tag here, the account menu in lib/navigation.js.
    layouts/main.njk shows them; v3 keeps its own words. #}
-{% set _chromeWords = pageContent("v4/includes/chrome") %}
+{% set _chromeWords = pageContent("v4/includes/chrome/chrome") %}
 {% set serviceName = _chromeWords.serviceName %}
 {# Shown in the header by layouts/main.njk, in place of the old phase banner. #}
 {% set prototypeTag = _chromeWords.prototypeTag | fill({ version: version }) %}

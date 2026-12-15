@@ -1787,7 +1787,7 @@ function buildSearchVars (req, scopedCerts, journeyBase, hideUnassigned) {
 // PERSONAS — three regulator personas the iter2 journeys auto-apply on entry
 // ============================================
 
-// Each persona's role and team words are in v4/includes/personas.content.md,
+// Each persona's role and team words are in v4/includes/chrome/personas.content.md,
 // under `words`, added when the persona is applied (personaUser).
 var PERSONAS = {
   'team-lead': {
@@ -1856,7 +1856,7 @@ var PERSONAS = {
 // The persona's user, with its role and team words. Kept in the session, so
 // read raw (load), and a new object each time, so PERSONAS never changes.
 function personaUser (persona) {
-  var words = pageContent.lookup('v4/includes/personas', 'personas', persona.words, pageContent.load)
+  var words = pageContent.lookup('v4/includes/chrome/personas', 'personas', persona.words, pageContent.load)
   return Object.assign({}, persona.currentUser, { teamLabel: words.teamLabel, roleLabel: words.roleLabel })
 }
 

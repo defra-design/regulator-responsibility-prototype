@@ -91,9 +91,9 @@ function buildNavigation (req, version) { // eslint-disable-line no-unused-vars
  */
 function buildAccountNavigation (currentUser) {
   const name = (currentUser && currentUser.userName) || 'Syed Raza'
-  // v4 reads its words from v4/includes/chrome.content.md, on each request;
+  // v4 reads its words from v4/includes/chrome/chrome.content.md, on each request;
   // v3 keeps the words written here.
-  const v4 = pageContent.isV4() && pageContent.pageContent('v4/includes/chrome').accountNavigation
+  const v4 = pageContent.isV4() && pageContent.pageContent('v4/includes/chrome/chrome').accountNavigation
 
   return [
     { text: name, visuallyHiddenText: v4 ? v4.signedInAs : 'Signed in as ' },

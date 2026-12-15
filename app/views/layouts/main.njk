@@ -118,7 +118,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
   {% if brand == "defra-internal-docs" %}
     {% include "includes/defra-chrome/docs-footer.njk" %}
   {% elif brand == "defra-internal" %}
-    {# v4 reads these words from v4/includes/chrome.content.md (layouts/v4.njk sets _chromeWords); v3 keeps them here. #}{% set _footerWords = _chromeWords.footer if _chromeWords else {
+    {# v4 reads these words from v4/includes/chrome/chrome.content.md (layouts/v4.njk sets _chromeWords); v3 keeps them here. #}{% set _footerWords = _chromeWords.footer if _chromeWords else {
       email: "eprcustomerservice@defra.gov.uk",
       telephone: "0300 060 0002",
       hours: "Monday to Friday, 8am to 6pm",

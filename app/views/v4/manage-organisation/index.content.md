@@ -1,7 +1,7 @@
 ---
 # Words on "What is the name or ID of the organisation you want to manage?"
 # (index.njk), the search that starts manage organisation. The error for a
-# search that is too short is in v4/includes/search-term.content.md.
+# search that is too short is in v4/includes/search/search-term.content.md.
 section: Page title, back link, question, button and error title
 # Before the browser tab title when the page shows an error
 errorPrefix: "Error: "

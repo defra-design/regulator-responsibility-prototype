@@ -9,7 +9,7 @@ var MIN_LENGTH = 3
 module.exports = {
   // The error words, read on each use so an edit shows on the next page load.
   get minLengthText () {
-    var searchWords = pageContent.pageContent('v4/includes/search-term')
+    var searchWords = pageContent.pageContent('v4/includes/search/search-term')
     return searchWords.minLength
   },
   tooShort: function (term) {

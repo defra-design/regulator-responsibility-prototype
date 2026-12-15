@@ -74,8 +74,10 @@ anything in the left column changes v4 only.
 | v4's own | Where |
 |----------|-------|
 | Pages | `app/views/v4/` |
-| Layout and chrome includes | `app/views/layouts/v4.njk`, `app/views/v4/includes/` |
-| Shared allocation components (panel, messages, activity, assign and distribute screens) | `app/views/v4/includes/allocation/` |
+| Layout and chrome includes. `before-content`, `footer` and `changelog-modal` stay at the root of `includes/`, as every version's layout finds them at `version ~ "/includes/…"` | `app/views/layouts/v4.njk`, `app/views/v4/includes/` |
+| Chrome words read by the layout and `app/lib` (service name and footer, `defra-internal-frontend` components, personas) | `app/views/v4/includes/chrome/` |
+| Search: the hand-built search box's icon button and the search too short error | `app/views/v4/includes/search/` |
+| Shared allocation components (panel, messages, activity, assign and distribute screens, Filter by area) | `app/views/v4/includes/allocation/` |
 | Certificates and statements of compliance: includes and macros only those pages use, named after the page they serve (`details-…`, `list-…`). The details page (`certificate-details.njk`, both personas) lists its sections as macros; the cancelled submission (`/cancelled-submission`) is the same page in a cancelled state (`cancelledSnapshot`), not a page of its own. Each page has one words file with a group per section; words the same element repeats across pages live once in `includes/common.content.md` | `app/views/v4/certificates-of-compliance/includes/`, `app/views/v4/certificates-of-compliance/macros/` |
 | Submission history page, used by registration and packaging data, with its table macro | `app/views/v4/submission-history/` |
 | Includes or macros shared by more than one area | `app/views/v4/includes/`, `app/views/v4/macros/` (none yet) |
