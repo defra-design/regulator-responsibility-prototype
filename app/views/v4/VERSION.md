@@ -228,8 +228,9 @@ certificate details, and the Submission history page and rows below (merged
 16 Nov 2026; `a21-submission-history` is gone). The future allocation view is not a
 flag: the card's Future iteration buttons open it. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
 `a21-transfer` (`on`, off by default, or `?a21-transfer=on`) shows the
-approved people organisation page's transfer link: transfer to another
-regulator is a future release (user, 15 Dec 2026).
+approved people organisation page's transfer link, and the transfer pages,
+for every new application, whoever holds it: transfer to another regulator
+is a future release (user, 15 Dec 2026).
 
 **Each producer's own files (19 Nov 2026).** The Download links on
 registration and packaging data details, and on every Submission history row,

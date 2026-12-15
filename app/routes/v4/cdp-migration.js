@@ -3051,11 +3051,11 @@ function registerCdpMigrationRoutes (router) {
     return true
   }
 
-  // Who may transfer: any user once it is auto accepted, whatever else the
-  // organisation has pending. One that needs manual checks is transferred
-  // while pending, by whoever holds it, never after (user, 11 Dec 2026).
+  // Who may transfer: any user, on any new approved person application, and
+  // only behind the a21-transfer flag, as transfer is a future release (user,
+  // 15 Dec 2026; replaces the 11 Dec holder-only rule).
   function canTransfer (request, req) {
-    return request.autoApproved || apAllocation.holds(req, request.id)
+    return req.session.data['a21-transfer'] === 'on' && request.requestType === 'New'
   }
 
   // Once no one on the request is pending, it is decided: held by no one.
@@ -3921,10 +3921,8 @@ function registerCdpMigrationRoutes (router) {
     // Each applicant's application, with whether this user can decide it
     // (allocation) and whether it waits on the request's approved person.
     var requests = loadRequests(req, true).filter(function (r) { return r.submissionId === organisation.orgId })
-    // The first application, or the auto-accepted one wherever it sits.
-    var transferable = requests.filter(function (r, i) {
-      return (i === 0 || r.autoApproved) && canTransfer(r, req)
-    })[0]
+    // The first new application: transfer moves the whole organisation.
+    var transferable = requests.filter(function (r) { return canTransfer(r, req) })[0]
     var applicationsById = {}
     var decisionRefused = false
     var assignSuccess = false
@@ -3983,8 +3981,7 @@ function registerCdpMigrationRoutes (router) {
         // Once, after Assign to me or Unassign in the Assigned to row.
         assignSuccess: assignSuccess,
         unassignSuccess: unassignSuccess,
-        // Transfer is a future release: only behind the a21-transfer flag (user, 15 Dec 2026).
-        transferId: transferable && req.session.data['a21-transfer'] === 'on' ? transferable.id : null,
+        transferId: transferable ? transferable.id : null,
         addressLines: addressLinesFor(organisation.registeredAddress),
         people: people,
         nomination: nomination,
