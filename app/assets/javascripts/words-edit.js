@@ -123,6 +123,8 @@
   // Some links lay a ::after over their words (GOV.UK tabs), so the click
   // lands on the link: then look for words under the pointer.
   function wordsAt (e) {
+    // A label passes its click on to its radio or checkbox: never words
+    if (e.target.matches && e.target.matches('input')) return null
     var el = e.target.closest && e.target.closest('[data-words-id]')
     if (el || !e.clientX) return el
     return document.elementsFromPoint(e.clientX, e.clientY).map(function (n) { return n.closest('[data-words-id]') }).filter(Boolean)[0] || null
@@ -130,6 +132,12 @@
   document.addEventListener('click', function (e) {
     var el = wordsAt(e)
     if (!el || panel.contains(el) || panel.contains(e.target)) return
+    // A second click on the same words in a button, link or label uses it as
+    // normal, so a form can still be sent to reach its error messages
+    if (!panel.hidden && el === returnFocus && el.closest('a, button, label, summary')) {
+      panel.hidden = true
+      return
+    }
     e.preventDefault()
     e.stopPropagation()
     openPanel(el)
