@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <title>v4 approved people error and empty states</title>
+  <meta name="description" content="Every error state, empty state and who-can-act message on the v4 new approved person applications pages: where it appears, what triggers it and a screenshot of each, with the states the mock data never reaches.">
+  <meta name="artifact-type" content="audit">
+  <meta name="artifact-date" content="2026-12-15">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <nav class="moj-side-navigation" aria-label="Contents">
+            <p class="moj-side-navigation__title">Contents</p>
+            <ol class="moj-side-navigation__list">
+              <li class="moj-side-navigation__item"><a href="#errors">Error states</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#form-errors">Forms and decisions</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#allocation-errors">Assigning from the list</a></li>
+              <li class="moj-side-navigation__item moj-side-navigation__item--sub"><a href="#assign-errors">Assign applications pages</a></li>
+              <li class="moj-side-navigation__item"><a href="#who-can-act">Allocation</a></li>
+              <li class="moj-side-navigation__item"><a href="#empty-states">Empty states</a></li>
+              <li class="moj-side-navigation__item"><a href="#not-reached">In the code, not reached</a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="govuk-grid-column-three-quarters">
+
+          <h1 class="govuk-heading-xl">v4 approved people error and empty states</h1>
+          <!-- mural-button -->
+          <button type="button" class="govuk-button govuk-button--secondary" data-mural-all>Copy to Mural</button>
+          <!-- sr-toggle -->
+          <div class="govuk-form-group" data-sr-toggle hidden>
+            <div class="govuk-checkboxes govuk-checkboxes--small">
+              <div class="govuk-checkboxes__item">
+                <input class="govuk-checkboxes__input" id="show-sr-text" type="checkbox">
+                <label class="govuk-label govuk-checkboxes__label" for="show-sr-text">Show screen reader text</label>
+              </div>
+            </div>
+          </div>
+          <section id="errors">
+            <h2 class="govuk-heading-l">Error states</h2>
+            <div id="form-errors">
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Forms and decisions: 8 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Accept application</td><td class="govuk-table__cell">Continue without choosing Yes or No.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/accept-no-choice.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/accept-no-choice.png" width="640" alt="Accept application showing Select yes or no, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Reject application (choose reason)</td><td class="govuk-table__cell">Continue without choosing a reason.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/reject-no-reason.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/reject-no-reason.png" width="640" alt="Reject application (choose reason) showing [Error message], outlined"></a><p class="govuk-body-s govuk-!-margin-top-2">Placeholder wording.</p></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Reject application (choose reason)</td><td class="govuk-table__cell">Choose the last option and leave its box empty.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/reject-other-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/reject-other-empty.png" width="640" alt="Reject application (choose reason) showing [Error message], outlined"></a><p class="govuk-body-s govuk-!-margin-top-2">Placeholder wording.</p></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Transfer organisation</td><td class="govuk-table__cell">Continue without choosing a regulator.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/transfer-no-regulator.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/transfer-no-regulator.png" width="640" alt="Transfer organisation showing Select which regulator to transfer this application to, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Transfer organisation</td><td class="govuk-table__cell">Choose a regulator and leave its reason box empty.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/transfer-no-reason.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/transfer-no-reason.png" width="640" alt="Transfer organisation showing Enter why you’re transferring this application, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">View new approved person applications (list)</td><td class="govuk-table__cell">Search with the box empty.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/search-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/search-empty.png" width="640" alt="View new approved person applications (list) showing Enter an organisation name or ID, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">View new approved person applications (list)</td><td class="govuk-table__cell">Search with 1 or 2 characters.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/search-too-short.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/search-too-short.png" width="640" alt="View new approved person applications (list) showing Enter at least 3 characters, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Organisation page (new applications)</td><td class="govuk-table__cell">Add note with the box empty.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/note-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/note-empty.png" width="640" alt="Organisation page (new applications) showing Enter a note, outlined"></a></td></tr></tbody></table></div>
+            </div>
+            <div id="allocation-errors">
+              <h3 class="govuk-heading-m">Assigning from the list</h3>
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Assigning from the list: 10 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Assign with nothing ticked.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/assign-none.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/assign-none.png" width="640" alt="List showing Select a application to assign, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me with nothing ticked.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/assign-to-me-none.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/assign-to-me-none.png" width="640" alt="List showing Select a application to assign, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Unassign with nothing ticked.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/unassign-none.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/unassign-none.png" width="640" alt="List showing Select a application to unassign, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign, but someone else took the ticked application first.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/assign-stale-one.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/assign-stale-one.png" width="640" alt="List showing This application is already assigned., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign, but someone else took 2 or more of the ticked applications first.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/assign-stale-many.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/assign-stale-many.png" width="640" alt="List showing These applications are already assigned, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me on an application they already hold.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/to-me-already-mine-one.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/to-me-already-mine-one.png" width="640" alt="List showing This application is already assigned to you., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me on 2 or more applications they already hold.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/to-me-already-mine-many.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/to-me-already-mine-many.png" width="640" alt="List showing These applications are already assigned to you, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign to me on an application someone else holds.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/to-me-held-by-other.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/to-me-held-by-other.png" width="640" alt="List showing You must unassign a application before you can assign it to yourself, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Unassign on an application that is already unassigned.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/unassign-stale-one.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/unassign-stale-one.png" width="640" alt="List showing This application is already unassigned, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Unassign on 2 or more applications that are already unassigned.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/unassign-stale-many.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/unassign-stale-many.png" width="640" alt="List showing These applications are already unassigned, outlined"></a></td></tr></tbody></table></div>
+            </div>
+            <div id="assign-errors">
+              <h3 class="govuk-heading-m">Assign applications pages</h3>
+              <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Assign applications pages: 5 error states</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Assign applications</td><td class="govuk-table__cell">Continue with every count blank or 0.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-none.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-none.png" width="640" alt="Assign applications showing Assign one or more applications, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign applications</td><td class="govuk-table__cell">A count is not a whole number, for example 2.5.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-not-whole.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-not-whole.png" width="640" alt="Assign applications showing Enter a whole number of 0 or more for Abigail Hughes, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign applications</td><td class="govuk-table__cell">The counts add up to more than the applications ticked.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-too-many.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-too-many.png" width="640" alt="Assign applications showing You have assigned 2 too many applications, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign applications</td><td class="govuk-table__cell">People search with the box empty.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/people-search-error.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/people-search-error.png" width="640" alt="Assign applications showing [Error message], outlined"></a><p class="govuk-body-s govuk-!-margin-top-2">Placeholder wording.</p></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Check what you are assigning</td><td class="govuk-table__cell">Someone else takes a ticked application before Confirm.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-stale.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-stale.png" width="640" alt="Check what you are assigning showing 1 application has been assigned to someone else since you set the numbers, so 1 will be assigned. Change the numbers if you need to., outlined"></a></td></tr></tbody></table></div>
+            </div>
+          </section>
+          <section id="who-can-act">
+            <h2 class="govuk-heading-l">Allocation: Who works on an application</h2>
+            <p class="govuk-body">Anyone can open an application, but only the person it is assigned to can accept, reject or transfer it. An auto accepted application can be transferred by anyone.</p>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Allocation: 3 messages</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">Organisation page (new applications)</td><td class="govuk-table__cell">They open accept, reject or transfer without holding the application, for example after someone unassigns it. Their decision does not save.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/decision-refused.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/decision-refused.png" width="640" alt="Organisation page (new applications) showing [Placeholder text], outlined"></a><p class="govuk-body-s govuk-!-margin-top-2">Placeholder wording.</p></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Organisation page (new applications)</td><td class="govuk-table__cell">The application is unassigned.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/holder-admin-unassigned.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/holder-admin-unassigned.png" width="640" alt="Organisation page (new applications) showing [Placeholder text], outlined"></a><p class="govuk-body-s govuk-!-margin-top-2">Placeholder wording.</p></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Organisation page (new applications)</td><td class="govuk-table__cell">The application is assigned to someone else.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/holder-admin-other.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/holder-admin-other.png" width="640" alt="Organisation page (new applications) showing [Placeholder text], outlined"></a><p class="govuk-body-s govuk-!-margin-top-2">Placeholder wording.</p></td></tr></tbody></table></div>
+          </section>
+          <section id="empty-states">
+            <h2 class="govuk-heading-l">Empty states</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Empty states: 11 captured</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Page</th><th scope="col" class="govuk-table__header">When it happens</th><th scope="col" class="govuk-table__header govuk-!-width-one-half">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">List: Unassigned tab</td><td class="govuk-table__cell">Every application is assigned.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/unassigned-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/unassigned-empty.png" width="640" alt="List: Unassigned tab showing No unassigned applications., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Assigned to me tab</td><td class="govuk-table__cell">They hold no applications.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/mine-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/mine-empty.png" width="640" alt="List: Assigned to me tab showing You have no applications assigned to you., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Assigned to others tab</td><td class="govuk-table__cell">Nobody else holds an application.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/team-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/team-empty.png" width="640" alt="List: Assigned to others tab showing No applications assigned to the team., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: To action tab (basic user)</td><td class="govuk-table__cell">They hold no applications. Role split exploration only.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/to-action-empty.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/to-action-empty.png" width="640" alt="List: To action tab (basic user) showing You have no applications to action., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: search results</td><td class="govuk-table__cell">A search finds nothing.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/search-no-results.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/search-no-results.png" width="640" alt="List: search results showing Check the spelling, or search for part of the organisation name or ID., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: search results</td><td class="govuk-table__cell">A search finds a decided or auto accepted application.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/search-results-na.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/search-results-na.png" width="640" alt="List: search results showing Not applicable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">List: Completed tab</td><td class="govuk-table__cell">An application was auto accepted, so nobody actioned it.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/completed-actioned-by-na.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/completed-actioned-by-na.png" width="640" alt="List: Completed tab showing Not applicable, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign applications</td><td class="govuk-table__cell">No unassigned applications. Only reached by typing the address.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-nothing-to-distribute.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-nothing-to-distribute.png" width="640" alt="Assign applications showing There are no unassigned applications to distribute., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Assign applications: people search</td><td class="govuk-table__cell">The people search finds nobody.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/people-search-none.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/people-search-none.png" width="640" alt="Assign applications: people search showing Check the spelling, or search for part of the name., outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Check what you are assigning</td><td class="govuk-table__cell">No counts set yet. Only reached by typing the address.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-review-nothing.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/distribute-review-nothing.png" width="640" alt="Check what you are assigning showing Nothing to assign yet, outlined"></a></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Organisation page (new applications)</td><td class="govuk-table__cell">The organisation is not a Companies House company.</td><td class="govuk-table__cell"><a class="govuk-link" href="/public/images/docs/v4-approved-people-error-and-empty-states/org-ch-not-applicable.png"><img src="/public/images/docs/v4-approved-people-error-and-empty-states/org-ch-not-applicable.png" width="640" alt="Organisation page (new applications) showing Not applicable, outlined"></a></td></tr></tbody></table></div>
+          </section>
+          <section id="not-reached">
+            <h2 class="govuk-heading-l">In the code, not reached</h2>
+            <div class="moj-scrollable-pane" role="region" tabindex="0"><table class="govuk-table"><caption class="govuk-table__caption govuk-table__caption--s govuk-!-margin-bottom-4">Not reached: 8</caption><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">What it says</th><th scope="col" class="govuk-table__header">Where</th><th scope="col" class="govuk-table__header">Why it was not reached</th><th scope="col" class="govuk-table__header">Words from</th><th scope="col" class="govuk-table__header">Screenshot</th></tr></thead><tbody class="govuk-table__body"><tr class="govuk-table__row"><td class="govuk-table__cell">No completed applications.</td><td class="govuk-table__cell">List: Completed tab</td><td class="govuk-table__cell">The mock data always has auto accepted applications in Completed, for both users.</td><td class="govuk-table__cell"><code>tabs-list.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">This application is unassigned.<br>[Placeholder text]</td><td class="govuk-table__cell">Organisation page (new applications), basic user</td><td class="govuk-table__cell">The organisation page always opens as the first release’s user, whatever persona the list was in, so the basic user’s message cannot show.</td><td class="govuk-table__cell"><code>holder-message.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">You must accept or reject the approved person first.</td><td class="govuk-table__cell">Organisation page (new applications)</td><td class="govuk-table__cell">Shown on a delegated person. The new applications view shows only approved person applications.</td><td class="govuk-table__cell"><code>organisation-details.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Not provided</td><td class="govuk-table__cell">List: Organisation type cell; Organisation page (new applications): any row</td><td class="govuk-table__cell">No application in the mock data is missing these.</td><td class="govuk-table__cell"><code>applications-tabs.content.md, organisation-details.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Not available</td><td class="govuk-table__cell">Organisation page (new applications): Companies House number</td><td class="govuk-table__cell">Every Companies House company in the mock data has a number.</td><td class="govuk-table__cell"><code>organisation-details.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">No data</td><td class="govuk-table__cell">Organisation page (new applications): Application history</td><td class="govuk-table__cell">Every application has its “Application submitted” entry.</td><td class="govuk-table__cell"><code>activity.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">[Placeholder text]</td><td class="govuk-table__cell">List: after Assign or Assign to me, beside the cases that were taken</td><td class="govuk-table__cell">Approved people does not take part of a selection; only certificates do.</td><td class="govuk-table__cell"><code>assign-error-text.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr><tr class="govuk-table__row"><td class="govuk-table__cell">Enter how many applications to assign<br>Enter a number of 1 or more</td><td class="govuk-table__cell">Assign by count</td><td class="govuk-table__cell">No page in v4 links to it.</td><td class="govuk-table__cell"><code>assign-count.content.md</code></td><td class="govuk-table__cell"><strong class="status status--neutral">No example data</strong></td></tr></tbody></table></div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+<!-- mural:start -->
+  <script>
+/*
+ * doc-export-client.js — the browser side of "Download as PNG" and
+ * "Copy to Mural", shared by the diagram skills.
+ * Each builder inlines this file into the page it writes (the docs are
+ * self-contained), so a fix here reaches a doc the next time it is built.
+ *
+ * Exposes window.DocExport:
+ *   downloadSvgAsPng(svgEl, { filename, maxScale, css })
+ *   mural.text / shape / photo / arrow — one Mural widget each
+ *   mural.inArea(widgets, now)   — wrap them all in one Mural area
+ *   mural.setIds({ owner, muralId, canvasLink }) — the provenance IDs a paste carries
+ *   mural.decodeImage / cropAndScale / toDataUri
+ *   mural.wireButton(btn, buildHtml, plainText)
+ */
+(function () {
+  // ---- Download as PNG ----
+  // Serialise with explicit scaled pixel dimensions so every browser
+  // rasterises the SVG (and the screenshots inside it) at full resolution.
+  // Screenshots are files served beside the doc; an SVG drawn as an image
+  // can't load files, so each one is read into a data URI first (same origin,
+  // so the canvas never taints).
+  var MAX_SIDE = 32000 // browsers reject canvases beyond ~32767px per side
+  var MAX_AREA = 100e6 // and very large areas, depending on the browser
+
+  function downloadSvgAsPng (svgEl, opts) {
+    var w = svgEl.viewBox.baseVal.width
+    var h = svgEl.viewBox.baseVal.height
+    var scale = Math.min(opts.maxScale || 2, MAX_SIDE / w, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)))
+    var cw = Math.round(w * scale)
+    var ch = Math.round(h * scale)
+    var clone = svgEl.cloneNode(true)
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    clone.setAttribute('width', cw)
+    clone.setAttribute('height', ch)
+    if (opts.css) {
+      var style = document.createElementNS('http://www.w3.org/2000/svg', 'style')
+      style.textContent = opts.css
+      clone.insertBefore(style, clone.firstChild)
+    }
+    var img = new Image()
+    // one image at a time, to keep memory flat
+    return Array.prototype.reduce.call(clone.querySelectorAll('image'), function (chain, el) {
+      return chain.then(function () {
+        return toDataUri(el.getAttribute('href')).then(function (uri) { el.setAttribute('href', uri) })
+      })
+    }, Promise.resolve()).then(function () {
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone))
+      return img.decode()
+    }).then(function () {
+      var canvas = document.createElement('canvas')
+      canvas.width = cw
+      canvas.height = ch
+      var ctx = canvas.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, cw, ch)
+      ctx.drawImage(img, 0, 0, cw, ch)
+      canvas.toBlob(function (blob) {
+        var a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = opts.filename
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        setTimeout(function () { URL.revokeObjectURL(a.href) }, 5000)
+      }, 'image/png')
+    })
+  }
+
+  // ---- Copy to Mural ----
+  // Writes Mural's own clipboard format (reverse-engineered 9 Jul 2026 by
+  // copying a mixed selection out of Mural and inspecting the clipboard):
+  // text/html containing <murally hiddenContent="mly://<base64 widget JSON>">.
+  // Verified by pasting a synthesized payload into a live board: text
+  // widgets arrive editable, arrows arrive bound to their widgets via
+  // startRefId/endRefId, and PhotoWidgets render from data-URI photoURLs.
+  // The arrowHEAD renders at the START end, so startRefId = the target.
+  // Mural does not crop a PhotoWidget: send the image already cut to the
+  // frame's shape, or it is squashed to fit.
+  //
+  // Provenance a real Mural copy carries. Empty strings paste fine; a
+  // project sets its own with the `mural` setting, and a page can swap them
+  // with setIds(). (They are not secrets: muralId and canvasLink appear in
+  // every board URL.)
+  var MURAL_OWNER = 'uc5ab6691c4958a0886fb5970'
+  var MURAL_SOURCE_ID = 'coredefra2548.1782737732912'
+  var MURAL_SOURCE_LINK = 'https://app.mural.co/t/coredefra2548/m/coredefra2548/1782737732912/23b26e2d7b17617f5d6b3601d2e054cd1263e0a1'
+
+  function setIds (ids) {
+    if ('owner' in ids) MURAL_OWNER = ids.owner
+    if ('muralId' in ids) MURAL_SOURCE_ID = ids.muralId
+    if ('canvasLink' in ids) MURAL_SOURCE_LINK = ids.canvasLink
+  }
+
+  function baseProps (now) {
+    return {
+      appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false,
+      hideOwner: false, instruction: '', lastContentEdited: null, lastContentEditedBy: null,
+      lastUpdate: now, lastUpdateBy: MURAL_OWNER, lastUpdateWithAI: null, lastUpdateWithAIBy: null,
+      locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null
+    }
+  }
+
+  function esc (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+
+  function widget (type, o, props) {
+    return {
+      height: o.h, id: o.id, invisible: false, owner: MURAL_OWNER, rotation: 0,
+      stackingOrder: o.order, type: type, width: o.w, x: o.x, y: o.y, properties: props
+    }
+  }
+
+  // A text box. lines: [{ text, bold }], one <div> each. textType must be
+  // 'stickyNote' — only a live paste proves another value works.
+  function text (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = o.align || 'left'; props.fontSize = o.size
+    props.backgroundColor = o.bg || 'rgba(255,255,255,0)'; props.textType = 'stickyNote'
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = '<html v="1">' + o.lines.map(function (l) {
+      return '<div>' + (l.bold ? '<b><span>' + esc(l.text) + '</span></b>' : '<span>' + esc(l.text) + '</span>') + '</div>'
+    }).join('') + '</html>'
+    props.link = null; props.borderColor = o.border || null; props.borderThickness = o.thick || 0
+    props.cornerRadius = 0; props.fixedWidth = true; props.padding = null; props.shadow = false
+    return widget('murally.widget.TextWidget', o, props)
+  }
+
+  // An empty rectangle outline, as copied from a board (30 Sep 2026). Unlike
+  // an empty text box, Mural keeps the height it is given.
+  function shape (o) {
+    var props = baseProps(o.now)
+    props.fontFamily = 'proxima-nova'; props.textAlign = 'center'; props.fontSize = 24; props.color = ''
+    props.bold = false; props.italic = false; props.strike = false; props.underline = false
+    props.text = ''; props.htmlText = '<html v="1"><div><br></div></html>'
+    props.background = o.bg || 'rgba(255,255,255,0)'
+    props.shapeType = 'rectangle'; props.strokeSize = o.thick; props.strokeColor = o.border
+    props.strokeStyle = 'solid'; props.verticalAlign = 'middle'
+    return widget('murally.widget.ShapeWidget', o, props)
+  }
+
+  // A screenshot. image: { uri, w, h } — already cut to the frame's shape.
+  function photo (o) {
+    var props = baseProps(o.now)
+    props.aspectRatio = o.w / o.h
+    props.border = true; props.contentPrivate = false; props.footer = ''
+    props.link = null; props.mask = null
+    props.naturalHeight = o.image.h; props.naturalWidth = o.image.w
+    props.photoURL = o.image.uri
+    props.privateImage = false; props.scanning = false; props.showCaption = true
+    props.tags = []; props.thumbURL = ''
+    return widget('murally.widget.PhotoWidget', o, props)
+  }
+
+  // An arrow bound to two widgets. points: board px, TARGET end first, as
+  // Mural draws it. The caller lays out the orthogonal elbows. Solid
+  // arrowhead on the target, solid circle on the source; tip counts the tips.
+  // An unfixed bound arrow is re-routed by Mural around the widgets it joins;
+  // fixed keeps the elbows given, so it draws over them and stays bound
+  // (live paste test, 30 Sep 2026).
+  function arrow (o) {
+    var xs = o.points.map(function (p) { return p.x })
+    var ys = o.points.map(function (p) { return p.y })
+    var bx = Math.min.apply(null, xs); var by = Math.min.apply(null, ys)
+    var props = baseProps(o.now)
+    props.title = o.label || ''
+    props.arrowType = 2
+    props.startRefId = o.toId
+    props.endRefId = o.fromId
+    props.startTipType = 'arrow-solid'; props.endTipType = 'circle-solid'
+    props.tip = 2
+    props.points = o.points.map(function (p) { return { x: p.x - bx, y: p.y - by } })
+    props.stackable = true
+    props.strategy = { fixed: !!o.fixed, type: 'orthogonal' }
+    props.strokeColor = o.color
+    props.strokeStyle = o.dashed ? 'dashed' : 'solid'
+    props.strokeWidth = 3
+    return widget('murally.widget.arrow', {
+      id: o.id, order: o.order, x: bx, y: by,
+      w: Math.max(1, Math.max.apply(null, xs) - bx), h: Math.max(1, Math.max.apply(null, ys) - by)
+    }, props)
+  }
+
+  // Put every widget inside one Mural area (a ClusterWidget), styled as a
+  // user set one up by hand: light grey, black border. Copied from a real
+  // area (28 Sep 2026): children carry parentId = the area's id. That copy
+  // had the area at 0,0, so it can't show whether children are placed on
+  // the board or relative to the area — the area goes at 0,0 here too, which
+  // makes both readings the same.
+  var AREA_PAD = 120
+
+  function inArea (widgets, now) {
+    var minX = Infinity; var minY = Infinity; var maxX = -Infinity; var maxY = -Infinity
+    widgets.forEach(function (w) {
+      minX = Math.min(minX, w.x); minY = Math.min(minY, w.y)
+      maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height)
+    })
+    var id = 'area-' + now
+    var dx = AREA_PAD - minX; var dy = AREA_PAD - minY
+    widgets.forEach(function (w) {
+      w.x += dx; w.y += dy
+      w.properties.parentId = id
+    })
+    var props = baseProps(now)
+    props.strokeColor = '#000000'; props.strokeWidth = 3; props.strokeStyle = 'solid'
+    props.background = '#f7f7f7'
+    props.showTitle = false; props.titleFontSize = 36; props.layout = 'free'; props.group = false
+    return [widget('murally.widget.ClusterWidget', {
+      id: id, order: 0, x: 0, y: 0, w: maxX - minX + AREA_PAD * 2, h: maxY - minY + AREA_PAD * 2
+    }, props)].concat(widgets)
+  }
+
+  function clipboardHtml (widgets) {
+    var payload = {
+      canvasLink: MURAL_SOURCE_LINK, isAleActivated: false, isTemplate: false, labels: [],
+      muralId: MURAL_SOURCE_ID, tags: [], widgets: widgets, zone: 'eu'
+    }
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '')
+    return "<meta charset='utf-8'>" + '<murally hiddenContent="mly://' + b64 + '"></murally>'
+  }
+
+  // A screenshot file as a data URI — Mural can't fetch the prototype's
+  // files. Redrawn on a canvas: same origin, so it never taints.
+  function toDataUri (href) {
+    if (/^data:/.test(href)) return Promise.resolve(href)
+    return decodeImage(href, 0).then(function (img) {
+      var c = document.createElement('canvas')
+      c.width = img.naturalWidth; c.height = img.naturalHeight
+      c.getContext('2d').drawImage(img, 0, 0)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0
+      return uri
+    })
+  }
+
+  // Decoding several 2560px-wide retina screenshots at once can fail with
+  // EncodingError under memory pressure — decode with a retry, and callers
+  // process images one at a time rather than in parallel.
+  function decodeImage (href, attempt) {
+    var img = new Image()
+    img.src = href
+    return img.decode().then(function () { return img }).catch(function (err) {
+      if (attempt >= 2) throw err
+      return new Promise(function (resolve) { setTimeout(resolve, 400) })
+        .then(function () { return decodeImage(href, (attempt || 0) + 1) })
+    })
+  }
+
+  // Cut a screenshot to the frame's shape (from the top, as the SVG clip
+  // does) and downscale it to maxW for payload size.
+  function cropAndScale (href, frameW, frameH, maxW) {
+    return decodeImage(href, 0).then(function (img) {
+      var srcW = img.naturalWidth
+      var srcH = Math.min(img.naturalHeight, Math.round(srcW * (frameH / frameW)))
+      if (srcW <= maxW && srcH >= img.naturalHeight) {
+        return toDataUri(href).then(function (uri) { return { uri: uri, w: srcW, h: img.naturalHeight } })
+      }
+      var w = Math.min(srcW, maxW)
+      var h = Math.round(srcH * (w / srcW))
+      var c = document.createElement('canvas')
+      c.width = w; c.height = h
+      var ctx = c.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(img, 0, 0, srcW, srcH, 0, 0, w, h)
+      var uri = c.toDataURL('image/png')
+      c.width = 0; c.height = 0 // release canvas memory before the next image
+      return { uri: uri, w: w, h: h }
+    })
+  }
+
+  // buildHtml() returns a promise of the clipboard HTML (cache it there).
+  function wireButton (btn, buildHtml, plainText) {
+    var original = btn.textContent
+    btn.addEventListener('click', function () {
+      btn.textContent = 'Preparing…'
+      buildHtml().then(function (html) {
+        return navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plainText], { type: 'text/plain' })
+        })])
+      }).then(function () {
+        btn.textContent = 'Copied — paste into Mural'
+        setTimeout(function () { btn.textContent = original }, 4000)
+      }).catch(function (err) {
+        btn.textContent = 'Copy failed — click again'
+        console.error('Copy to Mural failed:', err)
+        setTimeout(function () { btn.textContent = original }, 4000)
+      })
+    })
+  }
+
+  window.DocExport = {
+    downloadSvgAsPng: downloadSvgAsPng,
+    mural: {
+      setIds: setIds, text: text, shape: shape, photo: photo, arrow: arrow, inArea: inArea, clipboardHtml: clipboardHtml,
+      decodeImage: decodeImage, cropAndScale: cropAndScale, toDataUri: toDataUri, wireButton: wireButton
+    }
+  }
+})()
+
+  </script>
+  <script>
+  (function reader () {
+  var M = window.DocExport.mural
+  var CARD_W = 640
+  var GAP = 80
+  var PER_ROW = 4
+  var NO_SHOT_H = 200
+  // Screenshots are 1280px wide; very tall ones are sent a little smaller, never cropped.
+  var MAX_SHOT_PIXELS = 1280 * 12000
+
+  function build () {
+    var now = Date.now()
+    var widgets = []
+    var n = 0
+    function nid () { n++; return 'audit-' + now + '-' + n }
+    var rowW = PER_ROW * CARD_W + (PER_ROW - 1) * GAP
+    var y = 0
+    var h1 = document.querySelector('main h1')
+    widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: rowW, h: 90, size: 64, lines: [{ text: h1.textContent.trim(), bold: true }] }))
+    y += 160
+    var queue = Promise.resolve()
+    document.querySelectorAll('main table').forEach(function (table) {
+      var caption = table.querySelector('caption')
+      var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'))
+      queue = queue.then(function () {
+        widgets.push(M.text({ id: nid(), order: n, now: now, x: 0, y: y, w: rowW, h: 60, size: 40, lines: [{ text: caption ? caption.textContent.trim() : '', bold: true }] }))
+        y += 100
+      })
+      for (var i = 0; i < rows.length; i += PER_ROW) {
+        (function (chunk) {
+          queue = queue.then(function () {
+            var tallest = 0
+            return chunk.reduce(function (p, tr, col) {
+              return p.then(function () {
+                var x = col * (CARD_W + GAP)
+                var cells = Array.prototype.slice.call(tr.children)
+                // A screenshot cell's own words (a feature flag note) come too; an image has no text.
+                var words = cells.map(function (td) { return td.textContent.replace(/\s+/g, ' ').trim() }).filter(Boolean)
+                var lines = words.map(function (t, k) { return { text: t, bold: k === 0 } })
+                var textH = 40 + 30 * lines.length
+                widgets.push(M.text({ id: nid(), order: n, now: now, x: x, y: y, w: CARD_W, h: textH, size: 20, lines: lines }))
+                var img = tr.querySelector('img')
+                if (!img) { tallest = Math.max(tallest, textH); return }
+                return M.decodeImage(img.getAttribute('src'), 0).then(function (im) {
+                  var frameH = Math.round(CARD_W * im.naturalHeight / im.naturalWidth)
+                  var scale = Math.min(1, Math.sqrt(MAX_SHOT_PIXELS / (im.naturalWidth * im.naturalHeight)))
+                  var w = Math.round(im.naturalWidth * scale); var h = Math.round(im.naturalHeight * scale)
+                  var c = document.createElement('canvas')
+                  c.width = w; c.height = h
+                  var ctx = c.getContext('2d')
+                  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
+                  ctx.drawImage(im, 0, 0, w, h)
+                  // JPEG: PNG data for a whole page of screenshots is too big to paste.
+                  var image = { uri: c.toDataURL('image/jpeg', 0.85), w: w, h: h }
+                  c.width = 0; c.height = 0
+                  widgets.push(M.photo({ id: nid(), order: n, now: now, x: x, y: y + textH + 10, w: CARD_W, h: frameH, image: image }))
+                  tallest = Math.max(tallest, textH + 10 + frameH)
+                })
+              })
+            }, Promise.resolve()).then(function () { y += (tallest || NO_SHOT_H) + GAP })
+          })
+        })(rows.slice(i, i + PER_ROW))
+      }
+      queue = queue.then(function () { y += 80 })
+    })
+    return queue.then(function () { return M.clipboardHtml(M.inArea(widgets, now)) })
+  }
+
+  var btn = document.querySelector('[data-mural-all]')
+  var cached = null
+  M.wireButton(btn, function () { return cached || (cached = build()) }, document.querySelector('main h1').textContent.trim())
+
+  // "Show screen reader text" swaps each screenshot for its <id>--sr.png twin.
+  var srBox = document.getElementById('show-sr-text')
+  if (srBox) {
+    srBox.closest('[data-sr-toggle]').hidden = false
+    srBox.addEventListener('change', function () {
+      cached = null
+      document.querySelectorAll('main td a > img').forEach(function (img) {
+        var src = img.getAttribute('src').replace(/--sr\.png$/, '.png')
+        var plain = src
+        if (srBox.checked) src = src.replace(/\.png$/, '--sr.png')
+        // A state with no --sr shot yet keeps its plain screenshot.
+        img.onerror = function () { img.onerror = null; img.setAttribute('src', plain); img.parentNode.setAttribute('href', plain) }
+        img.setAttribute('src', src)
+        img.parentNode.setAttribute('href', src)
+      })
+    })
+  }
+})()
+  </script>
+  <!-- mural:end -->
+</body>
+</html>
