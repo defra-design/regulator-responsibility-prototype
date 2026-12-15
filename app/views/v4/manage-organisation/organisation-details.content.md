@@ -52,21 +52,12 @@ banners:
     body: The nomination is awaiting verification.
   # Once, after the regulator accepts an application
   accepted:
-<<<<<<< Updated upstream
-    title: "Application accepted"
+    title: Application accepted
     body: Application has been accepted.
   # Once, after the regulator rejects an application
   rejected:
-    title: "Application rejected"
-    body: "Application has been cancelled and an email sent to the producer.""
-=======
-    title: "Application accepted"
-    body: "Application has been accepted."
-  # Once, after the regulator rejects an application
-  rejected:
-    title: "Application rejected"
-    body: "Application has been rejected."
->>>>>>> Stashed changes
+    title: Application rejected
+    body: Application has been rejected and an email sent to the producer.
   # Fills {personType} in the accepted heading
   personType:
     approved: an approved person
