@@ -154,7 +154,8 @@ function finish (html, reach) {
 }
 
 function middleware (req, res, next) {
-  if (!allowed() || !atThisComputer(req) || req.method !== 'GET' || !req.path.startsWith('/v4/')) return next()
+  // POST too: error messages show only on the page a failed form POST renders
+  if (!allowed() || !atThisComputer(req) || !['GET', 'POST'].includes(req.method) || !req.path.startsWith('/v4/')) return next()
   const on = Boolean(req.session && req.session.data && req.session.data[SESSION_KEY] === 'on')
   // The switch, in the v4 footer beside the link to the words view
   res.locals.wordsEdit = { on, returnTo: req.originalUrl }
