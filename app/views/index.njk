@@ -549,15 +549,6 @@
                     {% endfor %}
                   {% endif %}
 
-                  {# One link per screen wall area; the wall is served only locally (app/lib/screen-wall.js) #}
-                  {% if option.featureFlags and screenWall %}
-                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Screen wall</h5>
-                    <ul class="govuk-list govuk-!-margin-bottom-0">
-                      <li><a href="/screen-wall/v4-csoc" class="govuk-link">CSoC</a></li>
-                    </ul>
-                  {% endif %}
-
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}
                   {# The admin and basic user roles are exploration now, under Allocation roles (user, 9 Dec 2026). #}
                   {% if _contexts.length %}

@@ -29,12 +29,7 @@ function check (value, where, file) {
 
 function load (name) {
   if (log && !log.includes(name)) log.push(name)
-  // A screen wall card (app/lib/screen-wall.js) notes every words file it
-  // reads, and a variant card reads <name>~<copy>.content.md where there is one
-  const card = request.getStore()
-  if (card && card.used && !card.used.includes(name)) card.used.push(name)
-  const variant = card && card.copy ? fileFor(name + '~' + card.copy) : null
-  const file = variant && fs.existsSync(variant) ? variant : fileFor(name)
+  const file = fileFor(name)
   const mtime = fs.statSync(file).mtimeMs
   const hit = cache.get(file)
   if (hit && hit.mtime === mtime) return hit.words
@@ -115,8 +110,7 @@ function fill (words, values) {
 const request = new AsyncLocalStorage()
 // words-edit.js sets `editing` on the same store.
 function middleware (req, res, next) {
-  const copy = req.wallCard && /^[a-z]+$/.test(req.query._copy || '') ? req.query._copy : null
-  request.run({ v4: req.path.startsWith('/v4/'), editing: false, used: req.wallCard ? [] : null, copy }, next)
+  request.run({ v4: req.path.startsWith('/v4/'), editing: false }, next)
 }
 const isV4 = () => Boolean((request.getStore() || {}).v4)
 const store = () => request.getStore()
