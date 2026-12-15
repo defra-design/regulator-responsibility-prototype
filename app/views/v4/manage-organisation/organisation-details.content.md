@@ -52,12 +52,21 @@ banners:
     body: The nomination is awaiting verification.
   # Once, after the regulator accepts an application
   accepted:
-    title: Application accepted
-    heading: Application has been accepted.
+<<<<<<< Updated upstream
+    title: "Application accepted"
+    body: Application has been accepted.
   # Once, after the regulator rejects an application
   rejected:
-    title: Application rejected
-    body: Application has been cancelled and an email sent to the producer.
+    title: "Application rejected"
+    body: "Application has been cancelled and an email sent to the producer.""
+=======
+    title: "Application accepted"
+    body: "Application has been accepted."
+  # Once, after the regulator rejects an application
+  rejected:
+    title: "Application rejected"
+    body: "Application has been rejected."
+>>>>>>> Stashed changes
   # Fills {personType} in the accepted heading
   personType:
     approved: an approved person
@@ -143,8 +152,8 @@ person:
   # On a pending approved person, above the buttons
   rejectWarning:
     cannotSubmit: If you reject the approved person, the organisation will not be able to submit data.
-    deletion: It could also result in the deletion of an entire organisation if the request is coming from a CSO with Compliance Schemes in different Nations.
-    checkFirst: Before Rejecting, please check with regulators in all impacted Nations so that they are aware of this application.
+    deletion: ""
+    checkFirst: "Check with other nation regulators before rejecting as it could delete the organisation if the application is from a scheme in a different nation.  "
   # The word for the case in the message when someone else holds it
   holderNoun: application
   # The buttons, each followed by the person's name as hidden text
