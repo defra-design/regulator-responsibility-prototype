@@ -52,9 +52,8 @@ banners:
     body: The nomination is awaiting verification.
   # Once, after the regulator accepts an application
   accepted:
-    title: "[Title]"
-    heading: "[Heading]"
-    body: "[Body]"
+    title: Application accepted
+    heading: Application has been accepted.
   # Once, after the regulator rejects an application
   rejected:
     title: "[Title]"
