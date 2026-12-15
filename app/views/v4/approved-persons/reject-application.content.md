@@ -25,7 +25,7 @@ reasons:
   reason-8: The application has been submitted to the incorrect National Regulator.
 # The last option, after the 8 fixed reasons
 other:
-  option: "[Radio 9]"
+  option: Other
   # The box that shows when the last option is chosen
   label: "[Label]"
   hint: "We use this information in an email to {name}"
