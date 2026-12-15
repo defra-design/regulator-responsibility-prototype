@@ -3,7 +3,7 @@
   "description": "The first CDP release has three pages for approved people. Page 1 covers new applications in the new service. Pages 2 and 3 cover the current service.",
   "topic": "cdp-across-journeys",
   "slug": "cdp-user-flows-new-approved-people-applications",
-  "date": "2026-12-09",
+  "date": "2026-12-15",
   "tileWidth": 550,
   "scenarios": [
     {
@@ -13,7 +13,7 @@
       "steps": [
         {
           "id": "a-list",
-          "url": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+          "url": "/v4/approved-persons/index?tab=unassigned",
           "label": "Unassigned",
           "setup": [
             {
@@ -83,7 +83,7 @@
       "steps": [
         {
           "id": "e-list",
-          "url": "/v4/approved-persons/index?persona=admin-user&tab=completed",
+          "url": "/v4/approved-persons/index?tab=completed",
           "label": "Completed",
           "next": [
             {
@@ -107,7 +107,7 @@
       "steps": [
         {
           "id": "k-list",
-          "url": "/v4/approved-persons/index?persona=admin-user&tab=unassigned&page=2",
+          "url": "/v4/approved-persons/index?tab=unassigned&page=2",
           "label": "Unassigned, page 2",
           "setup": [
             {
@@ -185,7 +185,7 @@
       "steps": [
         {
           "id": "c-list",
-          "url": "/v4/approved-persons/index?persona=admin-user&tab=unassigned",
+          "url": "/v4/approved-persons/index?tab=unassigned",
           "label": "Unassigned",
           "setup": [
             {
@@ -265,6 +265,104 @@
           "id": "c-done",
           "label": "Rejected, with a banner",
           "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "Search for an application",
+      "steps": [
+        {
+          "id": "s-list",
+          "url": "/v4/approved-persons/index?tab=unassigned",
+          "label": "Unassigned",
+          "setup": [
+            {
+              "fill": [
+                "input[name=\"reg-search\"]",
+                "Fenwick"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main form[method=\"get\"] button:has-text(\"Search\")",
+              "label": "Search"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "s-results",
+          "url": "/v4/approved-persons/index",
+          "label": "Search results",
+          "next": [
+            {
+              "click": "main table a[href*=\"id=900182\"]",
+              "label": "Organisation name"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "s-org",
+          "label": "Organisation page",
+          "maxHeight": 1800
+        }
+      ]
+    },
+    {
+      "group": "Page 1: new approved person applications",
+      "name": "Take an application, then unassign it",
+      "steps": [
+        {
+          "id": "u-list",
+          "url": "/v4/approved-persons/index?tab=unassigned",
+          "label": "Unassigned",
+          "setup": [
+            {
+              "check": "#select-app-9503-unassigned"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Assign to me selected unassigned applications\"s]",
+              "label": "Assign to me"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "u-assigned",
+          "label": "Assigned to you, with a banner",
+          "next": [
+            {
+              "click": "a.govuk-tabs__tab[href=\"?tab=mine\"]",
+              "label": "Assigned to me"
+            }
+          ],
+          "maxHeight": 1300
+        },
+        {
+          "id": "u-mine",
+          "url": "/v4/approved-persons/index?tab=mine",
+          "label": "Assigned to me",
+          "setup": [
+            {
+              "check": "#select-app-9503-mine"
+            }
+          ],
+          "next": [
+            {
+              "click": "role=button[name=\"Unassign selected applications assigned to you\"s]",
+              "label": "Unassign"
+            }
+          ]
+        },
+        {
+          "id": "u-done",
+          "label": "Assigned to me, with a banner",
+          "maxHeight": 1300
         }
       ]
     },
