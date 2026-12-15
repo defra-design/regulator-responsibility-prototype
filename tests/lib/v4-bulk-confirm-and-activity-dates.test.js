@@ -75,5 +75,6 @@ test('a decision is dated no earlier than the notBefore it is given', () => {
   certificateState.accept(req, 'store', '100032', later)
   const entry = req.session.data.store['100032'].historyEntries[0]
   expect(new Date(req.session.data.store['100032'].actionDate).getTime()).toBe(later)
-  expect(new Date(entry.date) > new Date('15 December 2026')).toBe(true)
+  // The history keeps the day only, so compare days, not a fixed date.
+  expect(new Date(entry.date).getTime()).toBeGreaterThanOrEqual(new Date(new Date(later).toDateString()).getTime())
 })
