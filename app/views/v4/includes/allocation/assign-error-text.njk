@@ -14,9 +14,11 @@
 {% macro assignErrorText (assignError, copy, future) -%}
   {%- set _words = pageContent("v4/includes/allocation/assign-error-text") -%}
   {%- set _n = copy.noun or _words.noun -%}
-  {%- set _gaps = { noun: _n, suffix: copy.alreadyAssignedSuffix } -%}
+  {#- [^a-z]* skips the invisible edit-mode marks before the noun -#}
+  {%- set _a = _words.article.vowel if r/^[^a-z]*[aeiou]/i.test(_n) else _words.article.consonant -%}
+  {%- set _gaps = { noun: _n, a: _a, suffix: copy.alreadyAssignedSuffix } -%}
   {%- if assignError.problem == 'empty' -%}
-    {%- if assignError.action == 'assign-caseworker' -%}{{ (_words.empty.assignCaseworker if future else _words.empty.assignFirstRelease) | fill(_gaps) }}
+    {%- if assignError.action == 'assign-caseworker' -%}{{ (_words.empty.assignCaseworker if future else _words.empty.assignAllUsers) | fill(_gaps) }}
     {%- elif assignError.action == 'unassign' -%}{{ _words.empty.unassign | fill(_gaps) }}
     {%- else -%}{{ _words.empty.assignToMe | fill(_gaps) }}
     {%- endif -%}
