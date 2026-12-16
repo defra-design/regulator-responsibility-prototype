@@ -22,6 +22,9 @@ const { registerCdpMigrationRoutes } = require('./cdp-migration')
 // persona switch (?persona=admin-user|basic-user) replaces it; see
 // app/lib/v4/allocation-layer.js.
 router.use(function (req, res, next) {
+  // Pages come from the session, so the browser's Back must fetch them again
+  // rather than show a stale copy (assign, then Back, showed the old list).
+  res.set('Cache-Control', 'no-store')
   if (!req.session.data['currentUser']) {
     req.session.data['currentUser'] = {
       id: 'cs-cw-01',
