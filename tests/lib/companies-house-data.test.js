@@ -4,7 +4,7 @@
 // To refresh after Companies House changes: run the script's fetch, then rewrite --write.
 
 const view = require('../../app/lib/data/current-shape')
-const { namesMatch, mapRole } = require('../../app/lib/person-validator')
+const { validatePerson } = require('../../app/lib/person-validator')
 const ch = require('../../app/data/companies-house.json').companies
 const enrolments = require('../../app/data/enrolments.json').enrolments
 
@@ -45,17 +45,22 @@ test('every organisation number is in companies-house.json', () => {
   expect(orgs.filter(o => o.companyNumber && !ch[o.companyNumber]).map(o => o.orgId)).toEqual([])
 })
 
-test('every accepted approved person is a current officer of their company, in that role', () => {
+test('every accepted approved person is a current officer of their company, in that role, as the pages check it', () => {
   const wrong = []
   records.forEach(s => (s.persons || []).forEach(p => {
     if (p.type !== 'Approved person' || p.applicationStatus !== 'Accepted' || !s.companiesHouseNumber || EXCEPTIONS[p.id]) return
     const c = ch[s.companiesHouseNumber]
-    const roles = c && c.officers ? c.officers.filter(o => !o.resigned_on && namesMatch(p.name, o.name)).map(o => o.officer_role) : []
-    const ok = roles.length && ['active', 'open'].includes(c.profile.company_status) &&
-      (roles.includes(mapRole(p.role)) || (p.role === 'Member' && roles.some(r => r.startsWith('llp-'))) || (p.role === 'Partner' && roles.some(r => r.includes('partner'))))
-    if (!ok) wrong.push(p.id + ' ' + p.name + ' (' + p.role + ') at ' + s.orgId + ' ' + s.companiesHouseNumber)
+    const active = c && c.profile && ['active', 'open'].includes(c.profile.company_status)
+    // Same officers, in Companies House order, as app/lib/companies-house.js gives the pages.
+    const officers = active ? c.officers.filter(o => !o.resigned_on).map(o => ({ name: o.name, role: o.officer_role })) : []
+    if (validatePerson(p, officers).status !== 'green') wrong.push(p.id + ' ' + p.name + ' (' + p.role + ') at ' + s.orgId + ' ' + s.companiesHouseNumber)
   }))
   expect([...new Set(wrong)]).toEqual([])
+})
+
+test('no auto-approved person is an exception (user, 16 Dec 2026)', () => {
+  const verified = require('../../app/data/v4-companies-house-checks.json').new
+  expect(Object.keys(EXCEPTIONS).filter(id => verified[id] && verified[id].check === 'verified')).toEqual([])
 })
 
 test('every organisation name is its Companies House name (case, punctuation and Ltd/Limited aside)', () => {

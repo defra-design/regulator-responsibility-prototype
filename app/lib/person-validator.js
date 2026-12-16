@@ -51,7 +51,8 @@ const ROLE_MAP = {
   'head of compliance': 'director',
   'senior manager': 'director',
   'owner': 'director',
-  'proprietor': 'director'
+  'proprietor': 'director',
+  'member': 'llp-member'
 }
 
 // ============================================
@@ -259,7 +260,9 @@ function validatePerson (person, officers) {
   // Name matched -- check role
   const mappedRole = mapRole(person.role)
 
-  if (mappedRole && mappedRole === matchedOfficer.role) {
+  // An LLP's designated members are members too.
+  const sameRole = mappedRole === matchedOfficer.role || (mappedRole === 'llp-member' && matchedOfficer.role === 'llp-designated-member')
+  if (mappedRole && sameRole) {
     return {
       personId: person.id,
       personName: person.name,

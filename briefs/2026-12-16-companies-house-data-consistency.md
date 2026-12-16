@@ -143,3 +143,17 @@ Not needed: data only. No template wording is added, changed or removed. Names, 
 **Verification:**
 - `npm test`: 835 pass, 2 fail in `tests/lib/companies-house.test.js`. Both pinned the old made-up mock officers of 02837918 (5 officers; every name "SURNAME, Forename"). The real record has 10 current officers, one a company. Waiting for the user.
 - Snapshot compare: 1592 pages, 634 changed, 3 went from 500 to 200, 93 not reached and 89 new (lists sorted by name now lead the crawl to other records). A word-level check of every changed page: all changed words come from the data change, except on 55 list, allocation and detail pages, where the rows shown or the seeded allocation moved. The v3 and v4 seeds sort by organisation name, so the 38 renames move a few seeded assignments (for example v4 registration Unassigned 30 → 31).
+- The user agreed to update the 2 old mock tests: 02837918 now expects 10 officers, and the name format check skips company officers and allows hyphenated surnames.
+
+**After the first commit (802f3289), 16 Dec 2026:**
+- 27 delegated people (32 records) shared a name with their organisation's approved person and had been renamed. That was out of scope, so their names are back as they were, and the script now skips delegated people.
+- A person with two Companies House roles now takes the role from their first entry in Companies House order, as the validator does. 20 people changed role only.
+- LLP members: the validator now maps the role "Member" to an LLP member, and a designated member matches it (user chose "Map Member"). 3 new tests.
+- 3 auto-approved people had no current officer match: app-9196, app-20108 and app-9182 (user: "Not auto-approved"). They are out of `v4-companies-house-checks.json`, so v4 now shows them as change of approved person applications. A new test checks no auto-approved person is an exception.
+- Northpak (app-20333) keeps the name TLJC TM LTD (user: "Keep TLJC TM LTD").
+- The data test now runs the real validator: every accepted approved person outside the 18 exceptions is green against active companies.
+- `npm test`: 841 pass across 40 suites. `node scripts/check-copy.js`: no output.
+- Pages:
+  - v3 live lookup, `/v3/compliance-checks/registration-details--task-list?orgId=900143`: Alan Porter, HAPPY PLANTS LIMITED, green tag.
+  - v4 CSoC: the 22 renamed signers are all on "Not submitted" CSoCs, so no case page shows them. Renamed organisations do show, for example PAPERPAK LIMITED on `/v4/certificates-of-compliance/all-users/certificate-details?caseId=133VVMBMX03016DK508B21S00W`.
+- Not done: a search of docs and change records for each old name. `org-single-view-poc.json` and `account-users.json` were left as they are. The fetch keeps only the first 100 officers of each company.

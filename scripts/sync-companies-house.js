@@ -134,7 +134,7 @@ function renameIn (record, from, to) {
       if (v === from.name) o[k] = to.name
       else if (from.email && v === from.email) o[k] = newEmail(from.email, from.name, to.name)
       else if (v && typeof v === 'object') {
-        if (v.type === 'Admin user' || v.type === 'Basic user') continue
+        if (v.type === 'Admin user' || v.type === 'Basic user' || v.type === 'Delegated person') continue // out of scope
         if (v.name === from.name) {
           if (v.email) v.email = newEmail(v.email, from.name, to.name)
           if ('role' in v) v.role = to.role
@@ -195,9 +195,11 @@ function rewrite (write) {
       report.noAllowedOfficer.push(p.id + ' ' + s.orgId + ' ' + s.orgName + ' ' + s.companiesHouseNumber)
       return
     }
+    // The validator reads the first entry in Companies House order, so the role comes from that entry.
+    const firstEntry = name => c.officers.find(x => !x.resigned_on && namesMatch(name, x.name))
     const match = officers.find(o => namesMatch(p.name, o.name))
     if (match) {
-      const role = ROLE_LABEL[match.officer_role]
+      const role = ROLE_LABEL[firstEntry(p.name).officer_role] || ROLE_LABEL[match.officer_role]
       const name = p.name.trim().replace(/\s+/g, ' ')
       decided[key] = p.role === role && p.name === name ? false : { name, role }
       if (decided[key]) report.roleOnly++; else report.alreadyRight++
@@ -206,7 +208,7 @@ function rewrite (write) {
     // Next officer not yet given to another person at this organisation.
     const taken = Object.keys(decided).filter(k => k.startsWith(s.orgId + '|') && decided[k]).map(k => decided[k].name)
     const o = officers.find(x => !taken.includes(personName(x.name))) || officers[0]
-    decided[key] = { name: personName(o.name), role: ROLE_LABEL[o.officer_role] }
+    decided[key] = { name: personName(o.name), role: ROLE_LABEL[firstEntry(personName(o.name)).officer_role] || ROLE_LABEL[o.officer_role] }
     report.renamed++
   }))
 

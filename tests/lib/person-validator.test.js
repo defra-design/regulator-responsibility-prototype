@@ -208,6 +208,23 @@ describe('namesMatch', () => {
   })
 })
 
+describe('LLP members', () => {
+  test('a Member matches an LLP designated member', () => {
+    const result = validatePerson({ id: 'p1', name: 'Stephen Gillies', type: 'Approved person', role: 'Member' }, [{ name: 'GILLIES, Stephen', role: 'llp-designated-member' }])
+    expect(result.status).toBe('green')
+  })
+
+  test('a Member matches an LLP member', () => {
+    const result = validatePerson({ id: 'p1', name: 'Stephen Gillies', type: 'Approved person', role: 'Member' }, [{ name: 'GILLIES, Stephen', role: 'llp-member' }])
+    expect(result.status).toBe('green')
+  })
+
+  test('a Member does NOT match a director', () => {
+    const result = validatePerson({ id: 'p1', name: 'Stephen Gillies', type: 'Approved person', role: 'Member' }, [{ name: 'GILLIES, Stephen', role: 'director' }])
+    expect(result.status).toBe('amber')
+  })
+})
+
 // ============================================
 // mapRole (CHVAL-02)
 // ============================================
