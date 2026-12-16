@@ -31,6 +31,7 @@ var workflows = require('../../lib/v4/allocation-workflows')
 var workloadLib = require('../../lib/v4/allocation-workload')
 var listView = require('../../lib/v4/allocation-list-view')
 var allocationLayer = require('../../lib/v4/allocation-layer')
+var featureFlags = require('../../lib/v4/feature-flags')
 var searchTermRules = require('../../lib/v4/search-term')
 var certificateState = require('../../lib/state/certificates')
 var caseIds = require('../../lib/v4/csoc-case-ids')
@@ -91,6 +92,10 @@ var DETAILS_VIEW = VIEW + (STABLE ? '/' + ADMIN : '') + '/certificate-details'
 // everything stays keyed by orgId and register() translates on the way in.
 // Nothing decided sits in a work tab (R02). The explorations keep their rules.
 var CASE_MODEL = ADMIN === 'all-users' || STABLE
+// First release follows the home page grid's CSoC column for Team workload and
+// assign to others; the exploration's future admin user keeps ?view=future,
+// and a stable iteration reads no flags (briefs/2026-12-15-feature-flag-grid.md).
+var GRID = ADMIN === 'all-users' && !STABLE
 // The id a link or form carries for this certificate.
 function caseRef (orgId) {
   return CASE_MODEL ? { name: 'caseId', value: caseIds.caseIdFor(orgId) || '' } : { name: 'orgId', value: String(orgId) }
@@ -151,6 +156,7 @@ certificateState.registerAllocationBags(STATUS_OVERRIDES_KEY, [SESSION_KEYS.ALLO
 // journey's own, so the detail pages and the cancel flow read the same bag.
 var alloc = allocationLayer.createAllocation({
   key: 'csoc',
+  grid: GRID,
   keyPrefix: KEY_PREFIX,
   urlBase: '/' + version + ROUTE_ROOT + '/' + ADMIN,
   distributeUrlBase: '/' + version + ROUTE_ROOT,
@@ -295,7 +301,7 @@ function validTab (tab, cancelledTabOn) {
   return LIST_TAB_IDS.indexOf(tab) !== -1 || tab === 'cancelled' ? tab : null
 }
 
-// Feature flag (?a21-cancelled-tab=on, or the home page's feature flags):
+// Feature flag (?a21-cancelled-tab=on, or the home page grid's CSoC cell):
 // Completed becomes Accepted, and cancellations get their own tab with main's
 // columns. So five tabs fit at 960, Assigned to me and Assigned to others merge
 // into one Assigned tab of two tables, Assigned to me then Assigned to others,
@@ -1934,7 +1940,7 @@ function registerM3AllocationRoutes (router) {
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
     var adminWords = pageContent.load(ADMIN_LIST_WORDS)
-    var cancelledTabOn = !STABLE && req.session.data['a21-cancelled-tab'] === 'on'
+    var cancelledTabOn = !STABLE && featureFlags.isOn(req.session.data, 'cancelled-tab', 'csoc')
     if (cancelledTabOn) {
       var mineTabWords = WF.tabs.find(function (t) { return t.id === 'mine' })
       var teamTabWords = WF.tabs.find(function (t) { return t.id === 'team' })
@@ -1973,13 +1979,14 @@ function registerM3AllocationRoutes (router) {
     // First release has no allocation panel. ?view=future shows it, as the
     // future option, until ?view=first-release: the one view every v4
     // section's admin list shares.
-    var futureView = !STABLE && allocationLayer.futureView(req)
+    var futureView = GRID ? featureFlags.isOn(req.session.data, 'team-workload', 'csoc') : !STABLE && allocationLayer.futureView(req)
 
     res.render(viewName, Object.assign(data, search, listLocals, {
       activeTab: activeTab,
       pagination: pagination,
       tabSearchQuery: searchQuery(req),
       futureView: futureView,
+      selfAssignOnly: GRID && !featureFlags.isOn(req.session.data, 'assign-others', 'csoc'),
       currentUserId: currentUser.id,
       producerType: producerType,
       directProducerCount: directProducerCount,

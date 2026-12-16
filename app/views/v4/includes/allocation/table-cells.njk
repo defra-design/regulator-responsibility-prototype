@@ -37,7 +37,11 @@
    "applications"). #}
 {% macro buttons(kind, tabId, actionBase, captionText, noun) %}{% set _words = pageContent("v4/includes/allocation/table-cells") %}
   {% set _hidden = '<span class="govuk-visually-hidden">' + (_words.buttons.hidden | fill({ rows: ((_words.buttons.mine | fill({ nouns: noun or _words.buttons.nouns })) if kind == 'mine' else (captionText | lower)) })) + '</span>' %}
-  {% if kind == 'unassigned' or kind == 'completed' %}
+  {# selfAssignOnly (assign to others off on the home page grid): Assign to
+     me is the only assign, and the primary button, as CSoC Iteration 2 #}
+  {% if (kind == 'unassigned' or kind == 'completed') and selfAssignOnly %}
+    {{ govukButton({ html: _words.buttons.assignToMe | fill({ hidden: _hidden }), name: "tab", value: tabId, classes: "govuk-!-margin-bottom-4", attributes: { formaction: actionBase + "/assign-to-me" } }) }}
+  {% elif kind == 'unassigned' or kind == 'completed' %}
     <div class="govuk-button-group govuk-!-margin-bottom-4">
       {{ govukButton({ html: _words.buttons.assign | fill({ hidden: _hidden }), name: "tab", value: tabId }) }}
       {{ govukButton({ html: _words.buttons.assignToMe | fill({ hidden: _hidden }), name: "tab", value: tabId, classes: "govuk-button--secondary", attributes: { formaction: actionBase + "/assign-to-me" } }) }}

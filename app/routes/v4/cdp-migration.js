@@ -27,6 +27,7 @@ var allSubmissions = require('../../lib/data/current-shape').submissions
 var accountUsers = require('../../data/account-users.json')
 var allOrganisations = require('../../lib/data/current-shape').organisations
 var allocationLayer = require('../../lib/v4/allocation-layer')
+var featureFlags = require('../../lib/v4/feature-flags')
 var serverListLib = require('../../lib/v4/server-list')
 var serverList = serverListLib.serverList
 var allocationWorkflows = require('../../lib/v4/allocation-workflows')
@@ -263,15 +264,12 @@ function ownSearch (req, rows) {
 }
 
 // Previous submissions under each re-submission (brief
-// 2026-11-11-v4-resubmission-tree-rows), behind a feature toggle: off by
-// default, so the lists keep their Submission type column. ?resubmissions=tree
-// switches it on and ?resubmissions=column off, for the session, as
-// ?view=future does.
-var RESUBMISSION_VIEW_KEY = 'a21-resubmission-view'
-function resubmissionTree (req) {
-  var value = req.query.resubmissions
-  if (value === 'tree' || value === 'column') req.session.data[RESUBMISSION_VIEW_KEY] = value
-  return req.session.data[RESUBMISSION_VIEW_KEY] === 'tree'
+// 2026-11-11-v4-resubmission-tree-rows), behind the home page grid's tree view
+// row, per workflow: off by default, so the lists keep their Submission type
+// column. ?resubmissions=tree and =column still switch it
+// (app/lib/v4/feature-flags.js).
+function resubmissionTree (req, wf) {
+  return featureFlags.isOn(req.session.data, 'tree-view', wf)
 }
 
 // Filtering submissions by area (brief 2026-11-19-allocation-by-region): a
@@ -280,25 +278,26 @@ function resubmissionTree (req) {
 // stores the form's a21-area), so it stays across tabs, sort, pages, lanes
 // and both lists until All areas is chosen. Rows always carry their `area`;
 // the templates show it only when the flag is on.
-var AREA_FLAG_KEY = 'a21-area-filter'
+// The flag is the grid's area filter row, per workflow; the chosen area is
+// one key both workflows share (S33).
 var AREA_KEY = 'a21-area'
-function areaFilterOn (req) {
-  return req.session.data[AREA_FLAG_KEY] === 'on' && allocationLayer.isAdmin(req)
+function areaFilterOn (req, wf) {
+  return featureFlags.isOn(req.session.data, 'area-filter', wf) && allocationLayer.isAdmin(req)
 }
-function chosenArea (req) {
+function chosenArea (req, wf) {
   var value = req.session.data[AREA_KEY]
-  return areaFilterOn(req) && regulatorNation.AREA_NAMES.indexOf(value) !== -1 ? value : ''
+  return areaFilterOn(req, wf) && regulatorNation.AREA_NAMES.indexOf(value) !== -1 ? value : ''
 }
 function withArea (rows) {
   return rows.map(function (r) { return Object.assign({}, r, { area: regulatorNation.areaOf(r.orgId) }) })
 }
 // Only the chosen area's rows, or every row when none is chosen.
-function inChosenArea (req, rows) {
-  var area = chosenArea(req)
+function inChosenArea (req, rows, wf) {
+  var area = chosenArea(req, wf)
   return area ? rows.filter(function (r) { return regulatorNation.areaOf(r.orgId) === area }) : rows
 }
-function areaLocals (req) {
-  return { areaFilter: areaFilterOn(req), areaChosen: chosenArea(req), areaNames: regulatorNation.AREA_NAMES }
+function areaLocals (req, wf) {
+  return { areaFilter: areaFilterOn(req, wf), areaChosen: chosenArea(req, wf), areaNames: regulatorNation.AREA_NAMES }
 }
 
 // Each re-submission's previous submissions: the earlier submissions in its
@@ -721,6 +720,7 @@ function listWordsOnWf (allocation, list) {
 // records, so they are neither allocated nor counted.
 var regAllocation = allocationLayer.createAllocation({
   key: 'registration',
+  grid: true,
   urlBase: '/' + version + BASE + '/registration',
   listPage: 'index',
   idField: 'refNumber',
@@ -744,7 +744,7 @@ var regAllocation = allocationLayer.createAllocation({
   allRows: function (req) { return withStatusOverrides(allRegistrations(), req) },
   rowsFor: function (req, lane) { return withStatusOverrides(scopedRegistrations(lane), req) },
   // Bulk assign draws only from the chosen area (brief S7).
-  poolFilter: inChosenArea,
+  poolFilter: function (req, rows) { return inChosenArea(req, rows, 'registration') },
   // Allocated by producer: a query or re-submission stays with whoever holds
   // the producer. Cancellations are records, not work, so they stay out.
   familyKeyOf: function (row) { return row.registrationStatus === 'Cancelled' ? null : row.orgId },
@@ -792,6 +792,7 @@ var PD_WORKLOAD = reviewWorkload('packagingData')
 
 var pdAllocation = allocationLayer.createAllocation({
   key: 'packaging-data',
+  grid: true,
   urlBase: '/' + version + BASE + '/packaging-data',
   listPage: 'index',
   idField: 'refNumber',
@@ -812,7 +813,7 @@ var pdAllocation = allocationLayer.createAllocation({
     return withPackagingOverrides(loadPackagingData().filter(function (s) { return s.lane === lane }), req)
   },
   // Bulk assign draws only from the chosen area (brief S7).
-  poolFilter: inChosenArea,
+  poolFilter: function (req, rows) { return inChosenArea(req, rows, 'packaging-data') },
   // Allocated by producer. January to June (H1) goes to whoever holds the
   // registration, so the basic user has both in their queue. July to
   // December (H2) is assigned on its own, so its producer key is separate
@@ -834,6 +835,7 @@ listWordsOnWf(pdAllocation, 'packagingData')
 
 var apAllocation = allocationLayer.createAllocation({
   key: 'approved-persons',
+  grid: true,
   urlBase: '/' + version + BASE + '/approved-persons',
   listPage: 'index',
   idField: 'id',
@@ -2199,19 +2201,11 @@ function registerCdpMigrationRoutes (router) {
     next()
   })
 
-  // Feature flags on the home page's Caseworking in CDP card: each checkbox
-  // writes the session key its URL toggle already uses, so the links and the
-  // form agree. Back to the card, outside v4, so no version in the redirect.
+  // The feature flag grid on the home page's Caseworking in CDP card: every
+  // cell and page width (app/lib/v4/feature-flags.js). Back to the card,
+  // outside v4, so no version in the redirect.
   router.post(BASE + '/feature-flags', function (req, res) {
-    var flags = [].concat(req.body['feature-flags'] || []).filter(function (v) { return v !== '_unchecked' })
-    req.session.data['a21-page-width'] = flags.indexOf('page-width') > -1 ? 'wide' : 'standard'
-    req.session.data[RESUBMISSION_VIEW_KEY] = flags.indexOf('previous-submissions') > -1 ? 'tree' : 'column'
-    req.session.data['a21-cancelled-tab'] = flags.indexOf('cancelled-tab') > -1 ? 'on' : 'off'
-    req.session.data['a21-previous-submissions'] = flags.indexOf('previous-submissions-details') > -1 ? 'on' : 'off'
-    req.session.data[AREA_FLAG_KEY] = flags.indexOf('area-filter') > -1 ? 'on' : 'off'
-    req.session.data['a21-transfer'] = flags.indexOf('transfer') > -1 ? 'on' : 'off'
-    // Off clears the chosen area, so turning it on again starts with All areas.
-    if (req.session.data[AREA_FLAG_KEY] === 'off') delete req.session.data[AREA_KEY]
+    featureFlags.save(req.session.data, req.body)
     res.redirect('/?tab=caseworking&section=cdp-migration')
   })
 
@@ -2414,10 +2408,10 @@ function registerCdpMigrationRoutes (router) {
     // Decisions taken on the details page move the row between tabs; the
     // allocation stamp says who holds each one.
     // Filtered to the chosen area before the tabs are counted (brief S3, S4).
-    var scoped = withArea(inChosenArea(req, regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req))))
+    var scoped = withArea(inChosenArea(req, regAllocation.stamp(req, withStatusOverrides(scopedRegistrations(producerType), req)), 'registration'))
     var sort = newestFirst('submittedAt', 'orgName')
     var searchTerm = String(req.query['reg-search'] || '').trim()
-    var tree = resubmissionTree(req)
+    var tree = resubmissionTree(req, 'registration')
     var everyRegistration = withStatusOverrides(allRegistrations(), req)
     if (tree) scoped = withPreviousSubmissions(scoped, everyRegistration, registrationHref)
 
@@ -2452,7 +2446,7 @@ function registerCdpMigrationRoutes (router) {
       ))))),
       resubmissionTree: tree,
       version: version
-    }, areaLocals(req)))
+    }, areaLocals(req, 'registration')))
   })
 
   // ------------------------------------------
@@ -2502,7 +2496,7 @@ function registerCdpMigrationRoutes (router) {
       { label: regReportWords.report.columns.email, value: function (r) { return r.email } }
     ]
     // Every area is in the file, each row with its own (brief S17).
-    if (areaFilterOn(req)) columns.splice(5, 0, { label: regReportWords.areaFlag.reportArea, value: function (r) { return r.area } })
+    if (areaFilterOn(req, 'registration')) columns.splice(5, 0, { label: regReportWords.areaFlag.reportArea, value: function (r) { return r.area } })
 
     var downloadedOn = new Date()
     var titleDate = downloadedOn.toLocaleDateString('en-GB', {
@@ -2656,7 +2650,7 @@ function registerCdpMigrationRoutes (router) {
       commentError: takeCaseNoteError(req, registrationNotesKey(submission.refNumber)),
       activityLabels: registrationActivityLabels(),
       // The Area row, from the organisation's address as the lists use (brief S11).
-      area: areaFilterOn(req) ? regulatorNation.areaOf(submission.orgId) : null,
+      area: areaFilterOn(req, 'registration') ? regulatorNation.areaOf(submission.orgId) : null,
       version: version
     })
   })
@@ -3053,7 +3047,7 @@ function registerCdpMigrationRoutes (router) {
   // only behind the a21-transfer flag, as transfer is a future release (user,
   // 15 Dec 2026; replaces the 11 Dec holder-only rule).
   function canTransfer (request, req) {
-    return req.session.data['a21-transfer'] === 'on' && request.requestType === 'New'
+    return featureFlags.isOn(req.session.data, 'transfer', 'approved-persons') && request.requestType === 'New'
   }
 
   // Once no one on the request is pending, it is decided: held by no one.
@@ -3430,9 +3424,9 @@ function registerCdpMigrationRoutes (router) {
     var scoped = withArea(inChosenArea(req, pdAllocation.stamp(req, withPackagingOverrides(
       loadPackagingData().filter(function (s) { return s.lane === producerType }),
       req
-    ))))
+    )), 'packaging-data'))
     var sort = newestFirst('submittedAt', 'orgName')
-    var tree = resubmissionTree(req)
+    var tree = resubmissionTree(req, 'packaging-data')
     var everyPackaging = withPackagingOverrides(loadPackagingData(), req)
     if (tree) scoped = withPreviousSubmissions(scoped, everyPackaging, packagingHref)
 
@@ -3470,7 +3464,7 @@ function registerCdpMigrationRoutes (router) {
         .map(function (s) { return Object.assign({}, s, { laneLabel: pdLaneLabel(s.lane) }) })),
       resubmissionTree: tree,
       version: version
-    }, areaLocals(req)))
+    }, areaLocals(req, 'packaging-data')))
   })
 
   // ------------------------------------------
@@ -3516,7 +3510,7 @@ function registerCdpMigrationRoutes (router) {
       { label: pdReportWords.report.columns.email, value: function (r) { return r.email } }
     ]
     // Every area is in the file, each row with its own (brief S17).
-    if (areaFilterOn(req)) columns.splice(5, 0, { label: pdReportWords.areaFlag.reportArea, value: function (r) { return r.area } })
+    if (areaFilterOn(req, 'packaging-data')) columns.splice(5, 0, { label: pdReportWords.areaFlag.reportArea, value: function (r) { return r.area } })
 
     var downloadedOn = new Date()
     var titleDate = downloadedOn.toLocaleDateString('en-GB', {
@@ -3666,7 +3660,7 @@ function registerCdpMigrationRoutes (router) {
       rejectSuccess: rejectSuccess,
       querySuccess: querySuccess,
       // The Area row, from the organisation's address as the lists use (brief S11).
-      area: areaFilterOn(req) ? regulatorNation.areaOf(submission.orgId) : null,
+      area: areaFilterOn(req, 'packaging-data') ? regulatorNation.areaOf(submission.orgId) : null,
       version: version
     })
   })

@@ -217,22 +217,32 @@ Completed keeps the Re-submission status column the old Refused and
 Cancelled tabs had, for both personas. Search shows Assigned to but no
 allocation actions, and a basic user's search finds only their own cases.
 
-**Feature flags on the home page (12 Nov 2026).** A compact checkbox form on
-the Caseworking in CDP card, held in the session. `POST /v4/feature-flags`
-writes the session keys the URL toggles use: `a21-page-width` (`wide` puts
-every v4 page, chrome included, at 1280 pixels through `app-page--wide` in
-`layouts/v4.njk`; off, every page is 960) and `a21-resubmission-view` (previous
-submissions, below). Both off by default. `a21-previous-submissions` (`on`, off by
-default; "Showing previous submissions on the current submission", or
-`?a21-previous-submissions=on`) is one flag for submission history: the
-timeline, case notes included, on registration, packaging data and
-certificate details, and the Submission history page and rows below (merged
-16 Nov 2026; `a21-submission-history` is gone). The future allocation view is not a
-flag: the card's Future iteration buttons open it. Brief: `briefs/2026-11-11-v4-list-pages-1280-width.md`.
-`a21-transfer` (`on`, off by default, or `?a21-transfer=on`) shows the
-approved people organisation page's transfer link, and the transfer pages,
-for every new application, whoever holds it: transfer to another regulator
-is a future release (user, 15 Dec 2026).
+**Feature flag grid on the home page (16 Dec 2026).** On the Caseworking in
+CDP card, a table with a row per feature and a column per workflow (CSoC,
+registration, packaging data, approved people). Each tick is its own session
+key, `ff-<row>-<workflow>`, `on` or `off`; missing is off, so a fresh session
+has every feature off and assign to me only. The rows, and the workflows each
+is built on, are in `app/data/v4-feature-flags.json`; `app/lib/v4/feature-flags.js`
+reads a cell (`isOn`, and `ffOn(row, workflow)` in templates), saves the form
+(`POST /v4/feature-flags`, every cell written) and maps the old URL switches,
+which still work and set every workflow their row reaches:
+`?a21-previous-submissions=on|off` (history and historical submissions),
+`?resubmissions=tree|column` (tree view), `?a21-cancelled-tab`,
+`?a21-area-filter`, `?a21-transfer`, and `?view=future` (assign to others and
+Team workload on everywhere; `?view=first-release` changes nothing). A grid key
+in the same URL wins. Rows: assign to others (the Assign button, the people
+picker, bulk assign and assign by count; off, those addresses go back to the
+list), Team workload (the panel), area filter, application or submission
+history (`activity.njk`, case notes included; approved people's Application
+history too), historical submissions (the Submission history row; its page
+still opens by URL), tree view, cancelled tab, transfer. The chosen area
+`a21-area` is shared by registration and packaging data and forgotten only
+when both are off. Copy link builds a home page URL with every cell and the
+page width. `a21-page-width` (`wide` puts every v4 page, chrome included, at
+1280 pixels through `app-page--wide` in `layouts/v4.njk`; off, 960) stays one
+setting for all of v4. CSoC Iteration 2 ignores the grid, and the CSoC
+exploration's admin user keeps `?view=future`. Brief:
+`briefs/2026-12-15-feature-flag-grid.md`.
 
 **Each producer's own files (19 Nov 2026).** The Download links on
 registration and packaging data details, and on every Submission history row,
