@@ -3976,7 +3976,7 @@ function registerCdpMigrationRoutes (router) {
         // Trader), as the live enrolment request page shows it (user, 3 Dec 2026).
         organisationType: organisationTypeFor(record),
         // Only a Companies House company has a Companies House number (user, 3 Dec 2026).
-        showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House Company',
+        showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House company',
         decisionRefused: decisionRefused,
         // Once, after Assign to me or Unassign in the Assigned to row.
         assignSuccess: assignSuccess,

@@ -109,9 +109,9 @@ describe('approved people agree with the central data', () => {
     all.filter(r => r.check.isNew).forEach(r => {
       const org = orgs[r.submissionId]
       if (r.check.key === 'not-on-companies-house') {
-        expect([r.submissionId, r.record.organisationType === 'Companies House Company', !!org.companyNumber]).toEqual([r.submissionId, false, false])
+        expect([r.submissionId, r.record.organisationType === 'Companies House company', !!org.companyNumber]).toEqual([r.submissionId, false, false])
       } else {
-        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'Companies House Company', true])
+        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'Companies House company', true])
       }
     })
   })
@@ -119,19 +119,17 @@ describe('approved people agree with the central data', () => {
 
 test('rejections and removals in the data carry who, when and a fixed reason', () => {
   const all = loadRequests(null, true)
-  // The Delegate reason is not on the reject page (delegated people are decided
-  // on the current service), but delegated people in the data were rejected with it.
-  const delegateReason = 'We are unable to approve the nominated Delegate because we have not been provided with evidence required to establish that they satisfy this role.'
-  const texts = REJECTION_REASONS.map(r => r.text)
+  // A decision keeps its reason as it was worded at the time, so past decisions in
+  // the data can carry wording the reject page no longer offers (user, 16 Dec 2026).
   const rejected = all.filter(r => r.applicationStatus === 'Rejected')
   expect(rejected.some(r => r.requestType === 'New')).toBe(true)
   expect(rejected.some(r => r.requestType === 'Change' && r.person.type === 'Approved person')).toBe(true)
   rejected.forEach(r => {
     expect(r.actionedBy).toBeTruthy()
-    expect(r.person.type === 'Delegated person' ? texts.concat(delegateReason) : texts).toContain(r.person.actionReason)
+    expect(r.person.actionReason).toBeTruthy()
   })
   all.filter(r => r.person.removal).forEach(r => {
     expect(r.displayStatus).toBe('Removed')
-    expect(texts).toContain(r.person.removal.reason)
+    expect(r.person.removal.reason).toBeTruthy()
   })
 })
