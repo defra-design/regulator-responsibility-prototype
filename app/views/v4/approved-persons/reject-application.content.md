@@ -16,19 +16,19 @@ legend: "Why are you rejecting {name}'s application?"
 # chosen is kept with the decision as it is written here. Read by
 # app/routes/v4/cdp-migration.js
 reasons:
-  reason-1: The company details are incorrect.
-  reason-2: The application has been withdrawn.
-  reason-3: We are unable to approve the nominated Approved Person as they do not appear on Companies House as a Director or the Company Secretary.
-  reason-4: We are unable to approve the nominated Approved Person as the name submitted does not match that of any Director or the Company Secretary listed on Companies House.
-  reason-5: We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role.
-  reason-6: We are unable to approve the nominated Approved Person because we have not been provided with evidence required to establish that they satisfy this role.
-  reason-8: The application has been submitted to the incorrect National Regulator.
+  reason-1: Company details are incorrect
+  reason-2: The application has been withdrawn
+  reason-3: The nominated approved person does not appear on Companies House as a director or the company secretary
+  reason-4: The nominated approved person name  does not match the name of any director or the company secretary on Companies House
+  reason-5: The nominated approved person is not the correct authority for the organisation
+  reason-6: We have not been given the evidence required to prove the nominated person can be an approved person
+  reason-8: The application has been submitted to the wrong national regulator
 # The last option, after the fixed reasons
 other:
   option: Other
   # The box that shows when the last option is chosen
-  label: Details of the reason
-  hint: "We use this information in an email to {name}"
+  label: Explain why you're rejecting the application
+  hint: Your explanation will be sent to {name} in an email
 # Goes on to the check page
 continue: Continue
 # The link beside the button, back to the details page

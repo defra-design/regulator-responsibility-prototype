@@ -12,7 +12,7 @@
 #   {label}   the organisation or person on the row
 section: Buttons, select boxes and allocation columns
 buttons:
-  assign: "Assign{hidden}"
+  assign: Assign{hidden}
   assignToMe: "Assign to me{hidden}"
   unassign: "Unassign{hidden}"
   # Read out by screen readers only, after the button's words

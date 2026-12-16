@@ -23,19 +23,19 @@ adminTabs:
     emptyText: "No unassigned {noun}s."
   mine:
     label: Assigned to me
-    summaryText: assigned to you
-    captionText: Assigned to you
-    emptyText: "You have no {noun}s assigned to you."
+    summaryText: "{noun}{n_s} assigned to you"
+    captionText: "{Noun}s assigned to you"
+    emptyText: "No {noun}s assigned to you."
   team:
     label: Assigned to others
-    summaryText: "{noun}{n_s} assigned to the team"
-    captionText: "{Noun}s assigned to the team"
-    buttonObject: "{noun}s assigned to the team"
-    emptyText: "No {noun}s assigned to the team."
+    summaryText: "{noun}{n_s} assigned to others"
+    captionText: "{Noun}s assigned to others"
+    buttonObject: "{noun}s assigned to others"
+    emptyText: "No {noun}s assigned to others."
 ownWorkTabs:
   to-action:
     label: To action
     summaryText: "{noun}{n_s} to action"
     captionText: "Active {noun}s"
-    emptyText: "You have no {noun}s to action."
+    emptyText: "No {noun}s to action."
 ---
