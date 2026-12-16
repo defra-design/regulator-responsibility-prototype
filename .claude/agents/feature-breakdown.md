@@ -1,6 +1,6 @@
 ---
 name: feature-breakdown
-description: Breaks a new workflow, page or change into the features and building blocks it needs. For each one, it says whether it already exists in the prototype or a component library (reuse as is, extend) or is new. It then stack-ranks them in dependency order, so product and engineering can see what needs doing and in what order. Use at the start of a piece of work, at stage 3 (Approach) of a brief, or when the user says "break this down", "what features does this need", "what do we need to build", "what already exists for this", "what is new here", "stack rank", "feature breakdown", "building blocks", or "what are the parts of this page". It works at two levels. Micro is a feature added to a page that exists, or new behaviour on something that exists. Macro is the core building blocks of a new page or journey. Returns a ranked table and a Mermaid diagram of the user's journey, showing what is new or changed for the user, for the brief's Approach section or for chat. When the request is unclear, it returns clarifying questions for the caller to ask the user, plus the rows that hold whatever the answers are. Read only.
+description: Breaks a new workflow, page or change into the features and building blocks it needs. For each one, it says whether it already exists in the prototype or a component library (reuse as is, extend) or is new. It then stack-ranks them in dependency order, so product and engineering can see what needs doing and in what order. Use at the start of a piece of work, at stage 3 (Approach) of a brief, or when the user says "break this down", "what features does this need", "what do we need to build", "what already exists for this", "what is new here", "stack rank", "feature breakdown", "building blocks", or "what are the parts of this page". It works at two levels. Micro is a feature added to a page that exists, or new behaviour on something that exists. Macro is the core building blocks of a new page or journey. Returns a ranked table and a Mermaid diagram of the user's journey, showing what is new or changed for the user and the components each step uses, for the brief's Approach section or for chat. When the request is unclear, it returns clarifying questions for the caller to ask the user, plus the rows that hold whatever the answers are. Read only.
 tools: Read, Glob, Grep
 model: sonnet
 ---
@@ -134,27 +134,40 @@ Stakeholders read the diagram first, so it shows the change as the user meets it
 - End on what the user came to do, even when it happens outside the service, such as "Pastes them into FAME".
 - **Macro:** group the steps by stage of the task, each a `subgraph` titled in the user's words, such as "Assigning work". Keep each title to 3 words or fewer, because Mermaid cuts off a title wider than its column. The pages are in "Pages and building blocks".
 
-**What goes wrong, or another way in:** a step off the main line, joined by a dotted arrow with a short label: `S3 -.->|if nothing is ticked| E1`. Use 2 at most, from the scenarios. These take IDs E1, E2. Their label is like a step's, with no number: `E1["New<br>Is told to tick something first"]`.
+**What goes wrong, or another way in:** a step off the main line, joined by a dotted arrow with a short label: `S3 -.->|if nothing is ticked| E1`. Use 2 at most, from the scenarios. These take IDs E1, E2. Their label is like a step's, without "Step" and a number: `E1["<b>New</b><br>Is told to tick something first<hr>Error summary · Reuse"]`.
 
-**Node label:** the step number and what it is for the user, then a line break, then what the user does or sees in plain words, 12 words or fewer: `S2["2 · New<br>Ticks the applications to check"]`. A label describes what the user does or sees. It never proposes wording for the screen. Use a heading, label or column name only when the user has already given it, verbatim. Never use F-IDs, file paths, code names or values. Never put `"`, `(`, `)`, `[` or `]` in a label or a `subgraph` title.
+**Node label:** three parts, in GOV.UK style.
+1. In bold, "Step", the number, and what it is for the user: `<b>Step 2 · Changed</b>`.
+2. After `<br>`: what the user does or sees, in plain words, 12 words or fewer, with no line breaks of your own (Mermaid wraps it).
+3. After `<hr>`: the components the step uses, one per line with `<br>` between, each with what it is for the component itself, not for the feature: `Checkboxes · Extend`. Reuse when a library or the prototype already has it and it is used as it is, even inside a new feature: a GOV.UK Button, Textarea or Inset text is Reuse. Extend when an existing one needs a change. New only when nothing exists. Name each one as its library names it: the GOV.UK Design System, MoJ Frontend or the waste regulator components docs, such as "Error summary", "Sub navigation" or "Notification banner". Name a part no library has in plain words, such as "Copy button · New". Take them from the rows that make the step. At most 4: beyond that, add "and 2 more". A step with no component of its own, such as one outside the service, has no `<hr>` part.
 
-**What it is for the user,** compared with the page today. This is not the row's class: a page built from "Reuse as is" parts is still New to the user.
+`S2["<b>Step 2 · Changed</b><br>Ticks the applications to check<hr>Checkboxes · Extend<br>Error summary · Reuse"]`
+
+A label describes what the user does or sees. It never proposes wording for the screen. Use a heading, label or column name only when the user has already given it, verbatim. Never use F-IDs, file paths, macro names or values. Never put `"`, `(`, `)`, `[` or `]` in a label or a `subgraph` title. The only HTML is `<b>`, `<br>` and `<hr>`.
+
+**What it is for the user,** compared with the page today. This is not the row's class: a page built from "Reuse as is" parts is still New to the user. The components show the class.
 - **New:** the user could not do or see this before.
 - **Changed:** the user did this before, and now it looks or works differently.
 - **No change:** the user does this today, in the same way.
 - **Outside the service:** done in another app or off screen.
 
+**Style:** put this line first in the block, before `flowchart LR`, so the diagram looks the same on GitHub and in `/docs`:
+
+```
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"arial","fontSize":"16px","primaryTextColor":"#0b0c0c","lineColor":"#0b0c0c","clusterBkg":"#f3f2f1","clusterBorder":"#b1b4b6","edgeLabelBackground":"#ffffff"},"flowchart":{"nodeSpacing":40,"rankSpacing":50,"padding":16}}}%%
+```
+
 **Colour** with these exact `classDef` lines, from the GOV.UK palette. Apply them with `class S2,S3 new`. The words in every label mean colour is never the only signal.
 
 ```
-classDef new fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
-classDef changed fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
-classDef same fill:#ffffff,stroke:#505a5f,color:#0b0c0c
-classDef outside fill:#f3f2f1,stroke:#505a5f,color:#0b0c0c,stroke-dasharray:4 3
-classDef person fill:#1d70b8,stroke:#1d70b8,color:#ffffff
+classDef new fill:#dbd5e9,stroke:#3d2375,color:#0b0c0c,stroke-width:3px
+classDef changed fill:#fff7bf,stroke:#594d00,color:#0b0c0c,stroke-width:3px
+classDef same fill:#ffffff,stroke:#0b0c0c,color:#0b0c0c,stroke-width:2px
+classDef outside fill:#f3f2f1,stroke:#505a5f,color:#0b0c0c,stroke-width:2px,stroke-dasharray:6 4
+classDef person fill:#1d70b8,stroke:#1d70b8,color:#ffffff,font-weight:bold
 ```
 
-**Legend:** one line under the diagram: "Purple: new for the user. Yellow: changed. White: no change. Grey, dashed: outside the service. Dotted arrows: what happens if something goes wrong, or another way in."
+**Legend:** one line under the diagram: "Purple, thick border: new for the user. Yellow, thick border: changed. White: no change. Grey, dashed: outside the service. Dotted arrows: what happens if something goes wrong, or another way in. Under the line in each step: the components it uses, and whether each is reused as is, extended or new."
 
 **Steps and features:** under the legend, list which rows make each step: "Step 2: F4, F7". Then one line for the rows the user never sees, such as a flag, a route or a rule: "Behind the scenes: F1, F2, F3". Every row from the table appears once in this list.
 
