@@ -7,17 +7,17 @@
 section: Page title, back link, rows, button and cancel link
 pageTitle: "[Heading] - {orgName} - GOV.UK"
 back: Back
-heading: "[Heading]"
+heading: Confirm and send rejection email
 summary:
   organisation: Organisation
   # The person applying
-  name: "[Label]"
-  reason: "[Label]"
+  name: Name
+  reason: Reason
   change: Change
   # Hidden after Change: only screen readers hear it
   changeHidden: "[Hidden text]"
-inset: "[Placeholder text]"
-button: "[Button label]"
+inset: "When you confirm and send, we'll reject the application and email the person who submitted it. "
+button: Confirm and send
 # The link beside the button, back to the organisation page
 cancel: Cancel
 ---
