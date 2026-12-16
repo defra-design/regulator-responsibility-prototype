@@ -125,7 +125,14 @@ function parseSubmittedName (name) {
 function namesMatch (submittedName, chOfficerName) {
   const sub = parseSubmittedName(submittedName)
   const ch = parseChName(chOfficerName)
-  return sub.forename === ch.forename && sub.surname === ch.surname
+  if (sub.forename === ch.forename && sub.surname === ch.surname) return true
+  // A surname of several words ("VAN DANZIG, Paul", or extra spaces as some
+  // Companies House records have): the submitted name ends with all of them.
+  const surnameWords = ch.surname.split(/\s+/).filter(Boolean)
+  if (surnameWords.length < 2 || typeof submittedName !== 'string') return false
+  const words = submittedName.trim().toLowerCase().split(/\s+/).filter(w => !TITLES.includes(w) && !SUFFIXES.includes(w))
+  return words.length > surnameWords.length && words[0] === ch.forename &&
+    words.slice(-surnameWords.length).join(' ') === surnameWords.join(' ')
 }
 
 // ============================================

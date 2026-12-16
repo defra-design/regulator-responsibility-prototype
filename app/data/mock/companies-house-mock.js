@@ -12,6 +12,10 @@
 // Officer names use Companies House format: "SURNAME, Forename"
 // Company names are ALL CAPS as returned by the real API.
 //
+// app/data/companies-house.json (fetched from the live API by
+// scripts/sync-companies-house.js) is read first; the entries below are used
+// only for numbers it does not hold.
+//
 // Exports: getMockCompanyProfile, getMockCompanyOfficers
 //
 // ============================================
@@ -2731,8 +2735,12 @@ const mockCompanies = {
  * @param {string} companyNumber - 8-character company number
  * @returns {object|null} Raw profile object or null if not found
  */
+// The central file from the live API comes first; mockCompanies fills the gaps.
+const central = require('../companies-house.json').companies
+const lookUp = number => (central[number] && !central[number].notFound ? central[number] : mockCompanies[number])
+
 function getMockCompanyProfile (companyNumber) {
-  const company = mockCompanies[companyNumber]
+  const company = lookUp(companyNumber)
   if (!company) return null
   return company.profile
 }
@@ -2744,7 +2752,7 @@ function getMockCompanyProfile (companyNumber) {
  * @returns {object|null} Raw officers response or null if not found
  */
 function getMockCompanyOfficers (companyNumber) {
-  const company = mockCompanies[companyNumber]
+  const company = lookUp(companyNumber)
   if (!company) return null
   return {
     items: company.officers,

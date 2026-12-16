@@ -194,6 +194,18 @@ describe('namesMatch', () => {
   test('case insensitive: "graham king" matches "KING, GRAHAM"', () => {
     expect(namesMatch('graham king', 'KING, GRAHAM')).toBe(true)
   })
+
+  test('surname of two words: "Paul Van Danzig" matches "VAN DANZIG, Paul Barry"', () => {
+    expect(namesMatch('Paul Van Danzig', 'VAN DANZIG, Paul Barry')).toBe(true)
+  })
+
+  test('extra spaces in a Companies House surname: "Kenny Adeoje Adeoje" matches "ADEOJE   ADEOJE, Kenny"', () => {
+    expect(namesMatch('Kenny Adeoje Adeoje', 'ADEOJE   ADEOJE, Kenny')).toBe(true)
+  })
+
+  test('"Paul Danzig" does NOT match "VAN DANZIG, Paul"', () => {
+    expect(namesMatch('Paul Danzig', 'VAN DANZIG, Paul')).toBe(false)
+  })
 })
 
 // ============================================
