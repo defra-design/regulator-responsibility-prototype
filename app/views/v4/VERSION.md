@@ -233,6 +233,15 @@ flag: the card's Future iteration buttons open it. Brief: `briefs/2026-11-11-v4-
 approved people organisation page's transfer link, and the transfer pages,
 for every new application, whoever holds it: transfer to another regulator
 is a future release (user, 15 Dec 2026).
+`a21-auto-accept` (`on`, off by default, or `?a21-auto-accept=on`) is
+iteration 2's auto-accept (Confluence v26 BR-13). Off is iteration 1, what
+developers build: every new application is decided by a person, the 20 newest
+verified applications at organisations with no delegated people
+(`pendingWhenAutoAcceptOff` in `app/data/v4-companies-house-checks.json`) wait
+in Unassigned, and the other verified ones were accepted by a caseworker. On:
+verified applications are Auto accepted, as before. One flag per iteration 2
+item, not one iteration switch, in case delivery plans change (user, 16 Dec
+2026). Brief: `briefs/2026-12-16-approved-people-auto-accept-flag.md`.
 
 **Each producer's own files (19 Nov 2026).** The Download links on
 registration and packaging data details, and on every Submission history row,

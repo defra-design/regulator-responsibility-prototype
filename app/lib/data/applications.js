@@ -84,6 +84,7 @@ module.exports = {
   APPLICATION_TYPE_LABELS: APPLICATION_TYPE_LABELS,
   orderedRecords: orderedRecords,
   getApplicants: getApplicants,
+  recentPending: recentPending,
   enrolments: enrolments,
   findApplicationRecord: findApplicationRecord
 }
