@@ -1,6 +1,6 @@
 ---
 name: feature-breakdown
-description: Breaks a new workflow, page or change into the features and building blocks it needs. For each one, it says whether it already exists in the prototype or a component library (reuse as is, extend) or is new. It then stack-ranks them in dependency order, so product and engineering can see what needs doing and in what order. Use at the start of a piece of work, at stage 3 (Approach) of a brief, or when the user says "break this down", "what features does this need", "what do we need to build", "what already exists for this", "what is new here", "stack rank", "feature breakdown", "building blocks", or "what are the parts of this page". It works at two levels. Micro is a feature added to a page that exists, or new behaviour on something that exists. Macro is the core building blocks of a new page or journey. Returns a ranked table for the brief's Approach section or for chat. When the request is unclear, it returns clarifying questions for the caller to ask the user, plus the rows that hold whatever the answers are. Read only.
+description: Breaks a new workflow, page or change into the features and building blocks it needs. For each one, it says whether it already exists in the prototype or a component library (reuse as is, extend) or is new. It then stack-ranks them in dependency order, so product and engineering can see what needs doing and in what order. Use at the start of a piece of work, at stage 3 (Approach) of a brief, or when the user says "break this down", "what features does this need", "what do we need to build", "what already exists for this", "what is new here", "stack rank", "feature breakdown", "building blocks", or "what are the parts of this page". It works at two levels. Micro is a feature added to a page that exists, or new behaviour on something that exists. Macro is the core building blocks of a new page or journey. Returns a ranked table and Mermaid diagrams (where each part sits, and the build order) for the brief's Approach section or for chat. When the request is unclear, it returns clarifying questions for the caller to ask the user, plus the rows that hold whatever the answers are. Read only.
 tools: Read, Glob, Grep
 model: sonnet
 ---
@@ -115,11 +115,38 @@ Apply these steps in order, so anyone who reruns the ranking gets the same resul
 2. **Layers.** A row that depends on nothing in the list is layer 1. Otherwise, a row's layer is one more than the highest layer it depends on. Lower layers rank first. A row never ranks above a row it depends on.
 3. **Within a layer: New, then Extend existing, then Reuse as is.** New work has the most unknowns, so it starts first. Extend comes next, because it changes a part that others already use.
 4. **Then user-need weight:** the number of distinct current need IDs that the brief, a refinement pack or the requirements log links to this feature. A need the brief links to the whole change counts for every row that serves it. Show a need you matched yourself as "suggested: CWM-xx". It counts 0. Do not weight needs in any other way.
-5. **Then journey order:** the order in which the user meets the feature.
+5. **Then journey order:** the order in which the user meets the feature. A shared rule with no page takes the place of the first page it serves.
 
 If two rows depend on each other, they **must ship together**. Work out their layer as if they were one row. Give them consecutive ranks, and list them under "Must ship together".
 
-Give each row a one-line reason that names the step that decided it. For example: "Layer 1: the list reads this field", or "Layer 2, New, 2 needs".
+When the ranking is done, number the IDs in rank order, so F1 is rank 1. Give each row a one-line reason that names the step that decided it. For example: "Layer 1: the list reads this field", or "Layer 2, New, 2 needs".
+
+## 5. Draw the diagrams
+
+Stakeholders read the diagrams first, so they must stand on their own. Return each one as a Mermaid `flowchart` block in the report. You are read only, so never write them to a file. Briefs and `app/docs/` Markdown render Mermaid as it is.
+
+**Node label:** ID, the plain words from the Feature cell (at most 6 words), and the class as one word, New, Extend or Reuse: `F5["F5 · Copy request · New"]`. IDs follow rank, so the ID is the rank. No file paths, code names or values. Never put `"`, `(`, `)`, `[` or `]` inside a label or a `subgraph` title. Keep each `subgraph` title to 4 words or fewer, because Mermaid cuts off a title wider than its column. Context nodes take IDs C1, C2 and so on, with no class word.
+
+**Micro: one diagram, "What changes".** `flowchart LR`. One `subgraph` for the page that changes, holding its features from the table. Put features that sit on another page (a home page flag) or on no page (a route, a helper) in a second `subgraph`, "Elsewhere". A solid arrow goes from the row that comes first to the row that needs it: `F1 --> F5`. Add each other page or route from "Also uses this" as a context node, joined to the part it shares with a dotted arrow: `F6 -.->|also used by| C1`. If there would be more than 20 arrows, draw the macro diagrams instead and say why.
+
+**Macro: two diagrams, with no arrows.** At this size, arrows turn into a tangle. The Stack rank table holds every dependency.
+1. **"Where it sits":** one `subgraph` column for each page, in the order the user meets them. Put "Shared rules, no page" as the first column, if there is one. Each column holds that page's features. Name each context page from "Also uses this" as a grey node in a last column, "Shares a part".
+2. **"Build order":** one `subgraph` column for each layer from step 4, titled "Layer 1: first", "Layer 2" and so on, to "Layer N: last". Each column holds that layer's features, in rank order. No context nodes.
+
+Mermaid draws unlinked columns right to left. So use `flowchart TB`, give no `direction` inside a subgraph, draw no link between subgraphs, and **declare the columns last first**. Put `%% Columns are declared last first, so they read left to right.` as the first line after `flowchart TB`.
+
+**Colour by class**, with these exact `classDef` lines, the GOV.UK tag colours. Apply them with `class F1,F5 new`. The class word in every label means colour is never the only signal.
+
+```
+classDef new fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
+classDef extend fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
+classDef reuse fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
+classDef context fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-dasharray:4 3
+```
+
+**Legend:** one line under each diagram: "Purple: New. Yellow: Extend existing. Green: Reuse as is. Grey, dashed: other pages that share a part." For micro, add: "An arrow points from what comes first to what needs it."
+
+The diagrams and the Stack rank table must agree: the same IDs and classes, and in "Build order" the same layers.
 
 ## Output
 
@@ -138,14 +165,21 @@ Keep it to the questions that change the breakdown, usually 1 to 5. Put facts be
 
 Otherwise, return the following. For micro, leave out "Pages and building blocks" and the "Page / block" column. Leave out any section that would say only "None".
 
-```
+````
 ## Level
 [Micro or Macro]: [one line why]
 
 ## Build first
-- Layer 1: [plain words: what it is, and what it unblocks]
+- Layer 1: [plain words: what it is, and what it unblocks, with its IDs. No file paths or code names: they are in the table.]
 - Layer 2: [...]
 - [Any open question that would remove rows, with the IDs it removes.]
+
+## Diagram
+[Micro: "What changes". Macro: "Where it sits", then "Build order". Each as its own block.]
+```mermaid
+[The flowchart from step 5]
+```
+[Legend line.]
 
 ## Pages and building blocks
 [Macro only.]
@@ -189,6 +223,6 @@ The Feature cell has no code names or values. They go in "Reuse or extend from".
 
 ## Sources read
 - [Each file read and each place searched, with what it gave: the sibling, the files and macros cited, the need IDs found, or "nothing for this". A source you could not find is listed as not found.]
-```
+````
 
-A full report is not finished if it has no "Sources read", has a row with no "Depends on" entry, or has a Reuse or Extend row with no file or macro cited.
+A full report is not finished if it has no "Sources read", has no diagram, has a diagram node that is not in the table, has a row with no "Depends on" entry, or has a Reuse or Extend row with no file or macro cited.
