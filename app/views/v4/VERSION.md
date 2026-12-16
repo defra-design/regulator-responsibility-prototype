@@ -389,7 +389,8 @@ Since 3 Dec 2026 (brief `2026-12-03-approved-people-companies-house-verification
   basic users. Half the delegated people are consultants (Employee of
   organisation No).
 - **Rejecting** needs one of the EA tracker's 8 fixed reasons or Other.
-  Accepting or rejecting records that the applicant was notified. Rejecting or
+  Application history shows the decision once, with no separate notified row
+  (user, 16 Dec 2026). Rejecting or
   removing the approved person makes the organisation's delegated people basic
   users. Removing an auto-approved person asks why.
 - **Search** (user, 11 Dec 2026). The list's search works as certificates'

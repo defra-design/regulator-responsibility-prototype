@@ -48,7 +48,6 @@ approvedPeopleEvents:
   # app/routes/v4/cdp-migration.js
   autoApproved: "[Body]"
   removed: "[Body]"
-  notified: "[Body]"
   # An organisation transferred to another regulator, then its name
   transferred: "[Body]"
 ---

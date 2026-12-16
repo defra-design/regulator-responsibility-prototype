@@ -1352,7 +1352,6 @@ function apActivityLabels () {
   return Object.assign({}, allocationWorkflows.approvedPersonsActivityLabels(), {
     autoApproved: activityWords.approvedPeopleEvents.autoApproved,
     removed: activityWords.approvedPeopleEvents.removed,
-    notified: activityWords.approvedPeopleEvents.notified,
     transferred: activityWords.approvedPeopleEvents.transferred
   })
 }
@@ -1849,7 +1848,6 @@ function completeRemoval (req) {
     var reason = req.session.data[AP_SESSION.REMOVE_REASON] || null
     var name = req.session.data[ORG_SESSION.SELECTED_PERSON_NAME] || ''
     recordApEvent(req, orgId, { event: 'removed', detail: name, reason: reason })
-    if (reason) recordApEvent(req, orgId, { event: 'notified', detail: name })
     demoteDelegates(req, orgId)
   }
   delete req.session.data[AP_SESSION.REMOVE_REASON]
@@ -1916,18 +1914,18 @@ function apHistoryFor (req, orgId) {
     } else if (p.applicationStatus === 'Accepted' || p.applicationStatus === 'Rejected') {
       var seeded = p.decision || seededDecision({ refNumber: p.id, date: date }, p.applicationStatus)
       if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, reason: seeded.reason, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
-      if (p.decision) items.push({ kind: 'system', event: 'notified', detail: p.name, dateText: p.decision.date, timeText: p.decision.time, sortKey: sortKey(p.decision.date, p.decision.time) + 'b' })
     }
     // Removed after acceptance, from the data: on record as a session removal is.
     if (p.removal) {
       items.push({ kind: 'system', event: 'removed', detail: p.name, by: p.removal.by, reason: p.removal.reason, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) })
-      items.push({ kind: 'system', event: 'notified', detail: p.name, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) + 'b' })
     }
     ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry, i) {
       items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time), seq: 2 * i + 1 })
     })
   })
-  ;((req.session.data[AP_SESSION.HISTORY] || {})[orgId] || []).forEach(function (e) { items.push(e) })
+  // No separate notified row: it repeated the decision or removal (user, 16 Dec 2026).
+  // Filtered, as current-service.js and older sessions still record one.
+  ;((req.session.data[AP_SESSION.HISTORY] || {})[orgId] || []).forEach(function (e) { if (e.event !== 'notified') items.push(e) })
   ;((req.session.data[AP_SESSION.NOTES] || {})[orgId] || []).forEach(function (n) {
     items.push({ kind: 'note', author: n.author, text: n.text, timestamp: n.timestamp, sortKey: n.timestamp })
   })
@@ -3135,7 +3133,6 @@ function registerCdpMigrationRoutes (router) {
     if (choice === 'no') return res.redirect(apDetailsUrlFor(personId))
 
     applyApplicationOverride(req, personId, 'Accepted')
-    recordApEvent(req, record.orgId, { event: 'notified', detail: person.name })
     releaseIfDecided(personId, req)
     req.session.data[AP_SESSION.ACCEPT_SUCCESS] = personId
     res.redirect(apDetailsUrlFor(personId))
@@ -3266,7 +3263,6 @@ function registerCdpMigrationRoutes (router) {
     delete store[personId]
 
     applyApplicationOverride(req, personId, 'Rejected', reasonText)
-    recordApEvent(req, record.orgId, { event: 'notified', detail: person.name })
     // Rejecting the approved person leaves the organisation with none unless
     // an accepted one stays (a rejected change): only then do the delegated
     // people become basic users (Q5).
