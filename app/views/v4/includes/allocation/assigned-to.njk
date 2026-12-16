@@ -18,6 +18,8 @@
                     "statement"
      assignToMeUrl  optional: the Assign to me link
      unassignUrl    optional: the Unassign link
+                    Both links replace the history entry (application.js),
+                    so browser Back leaves the page in one press.
      at             optional: the row's position; the end when not given
 
    banner(params) shows the banner once.
@@ -30,10 +32,10 @@
   {% set _valueHtml %}{% if params.holderName %}{{ params.holderName }}{% else %}<span class="govuk-hint">{{ _words.unassigned }}</span>{% endif %}{% endset %}
   {% set _action = [] %}
   {% if params.holderName and params.unassignUrl %}
-    {% set _action = [{ href: params.unassignUrl, text: _words.unassign, visuallyHiddenText: params.hiddenText }] %}
+    {% set _action = [{ href: params.unassignUrl, text: _words.unassign, visuallyHiddenText: params.hiddenText, attributes: { 'data-replace-history': '' } }] %}
   {% elif not params.holderName and params.assignToMeUrl %}
     {% set _hidden = '<span class="govuk-visually-hidden"> ' + (params.hiddenText | escape) + '</span>' %}
-    {% set _action = [{ href: params.assignToMeUrl, html: _words.assignToMe | fill({ hidden: _hidden }) | safe }] %}
+    {% set _action = [{ href: params.assignToMeUrl, html: _words.assignToMe | fill({ hidden: _hidden }) | safe, attributes: { 'data-replace-history': '' } }] %}
   {% endif %}
   {% set _row = {
     key: { text: _words.assignedTo },

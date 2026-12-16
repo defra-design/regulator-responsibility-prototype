@@ -994,4 +994,16 @@ window.GOVUKPrototypeKit.documentReady(() => {
     pane.setAttribute('aria-labelledby', label.id)
   })
 
+  // --------------------------------------------
+  // Links that act on the page and come back to it (v4 Assign to me,
+  // Unassign) replace the history entry, so browser Back leaves the page
+  // in one press. Without JavaScript they are ordinary links.
+  // --------------------------------------------
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-replace-history]')
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    window.location.replace(link.href)
+  })
+
 })
