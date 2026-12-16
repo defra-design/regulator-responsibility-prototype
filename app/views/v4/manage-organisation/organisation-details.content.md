@@ -138,8 +138,8 @@ person:
   # line under it
   autoAccepted: Auto accepted
   verified: Verified on Companies House
-  # Under the status instead, when the person is on Companies House but
-  # the check could not verify them
+  # Under the status instead, for a Companies House company the check could
+  # not verify, so it was not auto accepted. Stays once it is decided.
   notVerified: Not verified on Companies House
   # On a delegated person waiting for the approved person to be decided
   heldBack: You must accept or reject the approved person first.

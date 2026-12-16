@@ -330,8 +330,11 @@
             {% if app %}
               {% set autoApproved = app.check and app.check.key == "verified" and app.status == "Accepted" %}
               {% set statusText = words.person.autoAccepted if autoApproved else app.status %}
-              {# Why it was auto approved, on a new line (user, 4 Dec 2026). On
-                 Companies House but not verified says so the same way (user, 16 Dec 2026). #}
+              {# Why it was auto approved, on a new line (user, 4 Dec 2026).
+                 A Companies House company the check could not verify, so not
+                 auto accepted (check entered-by-hand), says so the same way,
+                 whatever its status: it stays once accepted or rejected (user,
+                 16 Dec 2026). #}
               {% set statusHtml %}<strong class="govuk-tag {{ app.displayStatusClass }}">{{ statusText }}</strong>{% if autoApproved %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.verified }}<span class="v4-verified-tick" aria-hidden="true"></span></p>{% elif app.check and app.check.key == "entered-by-hand" %}<p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">{{ words.person.notVerified }}<span class="v4-not-verified-icon" aria-hidden="true"></span></p>{% endif %}{% endset %}
               {% set _ = personRows.push({ key: { text: words.person.rows.applicationStatus if newOnly else words.person.rows.status }, value: { html: statusHtml } }) %}
               {# Status first, then the type (user, 9 Dec 2026). #}

@@ -2527,24 +2527,19 @@ body:has(.v4-sticky-actions) {
     background: govuk-colour("green") url("/plugin-assets/%40ministryofjustice%2Ffrontend/moj/assets/images/icon-progress-tick.svg") no-repeat center / 12px 10px;
   }
 
-  // After "Not verified on Companies House" (user, 16 Dec 2026): the tick's
-  // circle, GOV.UK blue, with a question mark. Neither GOV.UK nor MoJ
-  // Frontend has a question mark icon. Decorative: the sentence says it.
+  // After "Not verified on Companies House" (user, 16 Dec 2026): MoJ
+  // Frontend's information icon, GOV.UK blue, the tick's size. The SVG has
+  // no colour, so it is a mask over the blue. Decorative: the sentence says it.
   .v4-not-verified-icon {
-    @include govuk-font($size: 16, $weight: bold, $line-height: 20px);
+    $icon: url("/plugin-assets/%40ministryofjustice%2Ffrontend/moj/assets/images/icon-alert-information.svg");
     display: inline-block;
     width: 20px;
     height: 20px;
     margin-left: govuk-spacing(1);
     vertical-align: text-bottom;
-    border-radius: 50%;
-    background: govuk-colour("blue");
-    color: govuk-colour("white");
-    text-align: center;
-
-    &::after {
-      content: "?";
-    }
+    background-color: govuk-colour("blue");
+    -webkit-mask: $icon no-repeat center / contain;
+    mask: $icon no-repeat center / contain;
   }
 }
 
