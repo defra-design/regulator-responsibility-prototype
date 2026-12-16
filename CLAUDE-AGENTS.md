@@ -92,7 +92,7 @@ Claude must spawn these agents automatically on the listed triggers — do not w
 ### Build-on-request agents (spawn on intent, not on file changes)
 
 - **`business-analyst`** — at stage 2 (Scenarios) of every brief, and when the user asks what could go wrong or what the edge cases are. Lists the scenarios, gotchas and questions, led by what changes while a regulator holds the case, so they are found before the build, not in ready-for-build. If the change is unclear it returns only clarifying questions: ask the user them and run it again with the answers (sonnet, sequential, read only).
-- **`feature-breakdown`** — at the start of a piece of work, when the user asks to break a workflow, page or change into its features ("break this down", "what do we need to build", "stack rank", "building blocks"). Works at micro level (a feature on an existing page) or macro level (journey, then pages, then building blocks, then features). It classes each feature as Reuse as is, Extend existing or New, citing `file:line` or the macro. It ranks them in dependency order, with no estimates. The ranked table goes to the caller for the brief's section 3 (Approach) or chat. If the request is unclear it returns clarifying questions plus the rows that hold either way (sonnet, sequential, read only).
+- **`feature-breakdown`** — at stage 3 (Approach) of every brief, at the start of a piece of work, and when the user asks to break a workflow, page or change into its features ("break this down", "what do we need to build", "stack rank", "building blocks"). Works at micro level (a feature on an existing page) or macro level (journey, then pages, then building blocks, then features). It classes each feature as Reuse as is, Extend existing or New, citing `file:line` or the macro. It ranks them in dependency order, with no estimates. The ranked table goes to the caller for the brief's section 3 (Approach) or chat. If the request is unclear it returns clarifying questions plus the rows that hold either way (sonnet, sequential, read only).
 - **`archiver`** — when the user wants to retire a page or experiment (sonnet, sequential).
 - **`tech-architect`** — when restructuring code or auditing data models (sequential).
 
@@ -125,6 +125,7 @@ If the user's prompt or your own changes match any trigger above, spawn the agen
 The stages are in CLAUDE.md, "How we work: stages". Agents slot in:
 
 2. **Scenarios** — `business-analyst` lists the scenarios, gotchas and questions.
+3. **Approach** — `feature-breakdown` lists the features and building blocks, marks each reused, extended or new, and ranks them in dependency order.
 4. **Content** — `content-designer` checks the brief's Content table for consistency; findings go to the user.
 7. **Verify** — the post-change reviewers above, then `qa-reviewer` walks the brief's scenarios, then `doc-reviewer`.
 

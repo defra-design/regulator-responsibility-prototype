@@ -35,7 +35,7 @@ If you believe content needs to change to complete a task, STOP and ask first. W
 
 1. **Context and goal** — ask what problem it solves, for whom, and what done looks like. Link the user need IDs and the evidence (research, requirements, regulations). Also outcomes, scope, constraints and data; move on only when the brief skill's clarity gate passes or the user says so. Mark anything without a source **Assumption**.
 2. **Scenarios** — what it must handle, including empty, error and permission states and what can change while a regulator holds the case, each with its source. `business-analyst` lists them and the questions they raise. These become the checks, and seed ready-for-build.
-3. **Approach** — find the existing component first, offer 2–3 options with a recommendation; the user chooses.
+3. **Approach** — `feature-breakdown` lists the features, marks each reused, extended or new, and ranks them in dependency order. Find the existing component first, offer 2–3 options with a recommendation; the user chooses.
 4. **Content** — list every piece of wording the change adds, changes or removes. Each is reused verbatim from a named file, pasted by the user, or a `[Placeholder]`. **Never write or reword copy yourself.** `content-designer` checks the list for consistency with existing wording; list its findings once as the content designer's work, never as decisions or blockers.
 5. **Plan** — files and pages that change, what must not change, and the proof. The user agrees the brief before any build.
 6. **Build** — only what the plan lists. Need to touch anything else → stop, ask, update the brief.
