@@ -134,9 +134,10 @@ person:
     actionedBy: "{verb} by"
     actionedDate: "{verb} date"
     rejectionReason: Reason for rejection
-  # The status, when the application was approved automatically, and the
-  # line under it
+  # The status, when the application was approved automatically
   autoAccepted: Auto accepted
+  # Under the status of an application verified at Companies House, whatever
+  # its status
   verified: Verified on Companies House
   # Under the status instead, for a Companies House company the check could
   # not verify, so it was not auto accepted. Stays once it is decided.

@@ -1353,6 +1353,7 @@ function apActivityLabels () {
   var activityWords = pageContent.pageContent('v4/includes/allocation/activity')
   return Object.assign({}, allocationWorkflows.approvedPersonsActivityLabels(), {
     autoApproved: activityWords.approvedPeopleEvents.autoApproved,
+    companiesHouseVerified: activityWords.approvedPeopleEvents.companiesHouseVerified,
     removed: activityWords.approvedPeopleEvents.removed,
     transferred: activityWords.approvedPeopleEvents.transferred
   })
@@ -1910,19 +1911,26 @@ function apHistoryFor (req, orgId) {
     var date = p.applicationDate || a.record.date
     var check = chCheckFor(p, a.record, tagWords)
     items.push({ kind: 'system', event: 'submitted', detail: p.name, dateText: date, timeText: p.applicationTime, sortKey: sortKey(date, p.applicationTime) })
-    // No separate check row: it repeated the submission row (user, 3 Dec 2026).
+    // The Companies House outcome from submission, whoever decides it
+    // (Confluence v26 BR-03; brings back the row dropped on 3 Dec 2026).
+    if (check.key === 'verified') {
+      items.push({ kind: 'system', event: 'companiesHouseVerified', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'a' })
+    }
+    // notified: the producer was told, on the decision row (FR-22 to FR-24,
+    // user 16 Dec 2026). Every notification shows as sent.
     if (check.key === 'verified' && p.applicationStatus === 'Accepted') {
-      items.push({ kind: 'system', event: 'autoApproved', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
+      items.push({ kind: 'system', event: 'autoApproved', detail: p.name, notified: true, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
     } else if (p.applicationStatus === 'Accepted' || p.applicationStatus === 'Rejected') {
       var seeded = p.decision || seededDecision({ refNumber: p.id, date: date }, p.applicationStatus)
-      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, reason: seeded.reason, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
+      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, reason: seeded.reason, notified: true, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
     }
     // Removed after acceptance, from the data: on record as a session removal is.
     if (p.removal) {
       items.push({ kind: 'system', event: 'removed', detail: p.name, by: p.removal.by, reason: p.removal.reason, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) })
     }
     ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry, i) {
-      items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time), seq: 2 * i + 1 })
+      var event = String(entry.action).toLowerCase()
+      items.push({ kind: 'system', event: event, detail: p.name, by: entry.by, reason: entry.reason, notified: event === 'accepted' || event === 'rejected', dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time), seq: 2 * i + 1 })
     })
   })
   // No separate notified row: it repeated the decision or removal (user, 16 Dec 2026).
@@ -2980,7 +2988,8 @@ function registerCdpMigrationRoutes (router) {
     organisation: function (r) { return String(r.organisation || '').toLowerCase() },
     organisationId: function (r) { return String(r.submissionId || '') },
     organisationType: function (r) { return String(r.check.organisationType || '').toLowerCase() },
-    dateSubmitted: function (r) { return r.applicationAt || '' }
+    dateSubmitted: function (r) { return r.applicationAt || '' },
+    companiesHouseCheck: function (r) { return r.check.sortValue }
   }, ALLOCATION_SORT_COLUMNS)
 
   // One row per request, not per person. Newest first: regulators find a

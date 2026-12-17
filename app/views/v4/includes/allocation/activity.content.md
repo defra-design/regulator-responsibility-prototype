@@ -50,4 +50,9 @@ approvedPeopleEvents:
   removed: "[Body]"
   # An organisation transferred to another regulator, then its name
   transferred: "[Body]"
+  # A verified new application's Companies House outcome, at submission
+  companiesHouseVerified: "[Body]"
+  # On an accepted, rejected or auto approved event, under it: the producer
+  # was notified. Read by activity.njk
+  notified: "[Body]"
 ---
