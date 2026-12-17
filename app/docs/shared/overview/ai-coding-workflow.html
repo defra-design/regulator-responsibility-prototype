@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+
+  <!-- Index metadata — read by the /docs listing. Keep these accurate. -->
+  <title>Our AI coding workflow</title>
+  <meta name="description" content="One-page workflow diagram: how we go from Confluence context to designs, checks, documentation and production with an AI coding assistant.">
+  <meta name="artifact-type" content="flow-map">
+  <meta name="artifact-date" content="2026-12-17">
+
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="icon" sizes="any" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="mask-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-mask.svg" color="#0b0c0c">
+  <link rel="apple-touch-icon" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/govuk-icon-180.png">
+
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+
+  <!-- Diagram only: capability map style, as app/docs/caseworking/product/_casework-model-diagram.html -->
+  <style>
+    .wf, .wf * { font-family: arial, sans-serif; }
+    .wf { max-width: 960px; }
+    .app-doc .wf ol { list-style: none; margin: 0; padding: 0; }
+    .app-doc .wf li { margin: 0; }
+    .wf .phase { border: 3px solid #b1b4b6; background: #ffffff; padding: 16px 18px 18px; }
+    .wf .phase__label { font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 14px; color: #0b0c0c; }
+    .wf .row { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 10px; }
+    @media (max-width: 40em) { .wf .row { grid-template-columns: 1fr; } }
+    .wf .step { background: #d2e2f1; border: 2px solid #1d70b8; padding: 12px 14px; font-size: 16px; line-height: 1.35; color: #0b0c0c; }
+    .wf .step__title { display: block; font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .wf .step__tool { display: inline-block; margin-top: 10px; padding: 2px 8px; background: #ffffff; border: 1px solid #1d70b8; font-size: 14px; font-weight: 700; color: #1d70b8; }
+    .wf .step__tool { margin-right: 4px; }
+    .wf-key { max-width: 960px; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 20px; font-size: 16px; color: #0b0c0c; }
+    .wf-key, .wf-key * { font-family: arial, sans-serif; }
+    .wf .step--if { background: #ffffff; border-style: dashed; }
+    .wf .step__num { display: block; font-size: 14px; letter-spacing: .05em; color: #1d70b8; margin-bottom: 4px; }
+    .wf .step__tag { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #505a5f; }
+    .wf .needs { display: flex; justify-content: center; padding: 10px 8px; }
+    .wf .arrow { position: relative; width: 3px; height: 32px; background: #0b0c0c; }
+    .wf .arrow::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 9px solid #0b0c0c; }
+  </style>
+</head>
+<body class="govuk-template__body app-doc">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+  <!-- docs-chrome -->
+
+  <div class="govuk-width-container">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">
+          Notes and thinking
+        </strong>
+        <span class="govuk-phase-banner__text"></span>
+      </p>
+    </div>
+
+    <main class="govuk-main-wrapper" id="main-content">
+      <h1 class="govuk-heading-xl">Our AI coding workflow</h1>
+
+      <div class="wf-key"><span><strong>Skill:</strong> a saved set of steps Claude follows</span><span><strong>Agent:</strong> a specialist helper Claude starts for one job</span><span><strong>Connector:</strong> a link that lets Claude read another tool</span><span><strong>Dashed card:</strong> only when needed</span></div>
+
+      <div class="wf">
+        <div class="phase">
+          <p class="phase__label">Understand</p>
+          <ol class="row" style="--cols: 2">
+            <li class="step"><span class="step__num">1</span><strong class="step__title">Get context from Confluence: UR and requirements</strong>Claude reads the user research and requirements pages straight from Confluence.<br><span class="step__tool">Confluence connector</span></li>
+            <li class="step"><span class="step__num">2</span><strong class="step__title">Write a brief</strong>Claude asks what problem we are solving, for whom and what done looks like, then writes it into one brief we agree before building.<br><span class="step__tool">brief skill</span></li>
+          </ol>
+        </div>
+        <div class="needs" aria-hidden="true"><span class="arrow"></span></div>
+        <div class="phase">
+          <p class="phase__label">Check</p>
+          <ol class="row" style="--cols: 3">
+            <li class="step"><span class="step__num">3</span><strong class="step__title">Check research</strong>Claude links the work to our user needs (for example CWM-04) and RPD pain points, and marks anything without a source as an assumption.<br><span class="step__tool">User needs and pain points library</span></li>
+            <li class="step"><span class="step__num">4</span><strong class="step__title">Check scenarios</strong>Lists what the design must handle: empty, error and permission states, and what can change while a regulator holds the case.<br><span class="step__tool">business-analyst agent</span></li>
+            <li class="step"><span class="step__num">5</span><strong class="step__title">Check design options</strong>Finds the components we already have, then gives 2 or 3 options with a recommendation. We choose.<br><span class="step__tool">feature-breakdown agent</span></li>
+          </ol>
+        </div>
+        <div class="needs" aria-hidden="true"><span class="arrow"></span></div>
+        <div class="phase">
+          <p class="phase__label">Build</p>
+          <ol class="row" style="--cols: 3">
+            <li class="step"><span class="step__num">6</span><strong class="step__title">Build designs</strong>Claude builds the pages in the prototype with Defra, GOV.UK and MoJ components. Reviewer agents check design and content on every change.<br><span class="step__tool">Claude Code</span><span class="step__tool">GOV.UK Prototype Kit</span></li>
+            <li class="step"><span class="step__num">7</span><strong class="step__title">Assess to ensure all requirements and edge cases are met</strong>Tests every scenario in the running prototype, checks requirements, user needs and accessibility, and lists the gaps at /assessments.<br><span class="step__tool">assess skill</span></li>
+            <li class="step step--if"><span class="step__num">8</span><strong class="step__title">Build feature flags</strong><span class="step__tag">If needed</span>Turns a feature on or off for each workflow from the prototype home page, so we can show the first release and future releases.<br><span class="step__tool">Feature flag grid</span></li>
+          </ol>
+        </div>
+        <div class="needs" aria-hidden="true"><span class="arrow"></span></div>
+        <div class="phase">
+          <p class="phase__label">Share and ship</p>
+          <ol class="row" style="--cols: 2">
+            <li class="step"><span class="step__num">9</span><strong class="step__title">Add documentation to Confluence</strong>Turns screenshots, journeys and decisions into pages ready to import into Confluence.<br><span class="step__tool">confluence-snapshot skill</span><span class="step__tool">record-a-decision skill</span></li>
+            <li class="step step--if"><span class="step__num">10</span><strong class="step__title">Build it into production</strong><span class="step__tag">If small design feature</span>Small changes go straight into the live service code, following the build guide.<br><span class="step__tool">Claude Code</span></li>
+          </ol>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
