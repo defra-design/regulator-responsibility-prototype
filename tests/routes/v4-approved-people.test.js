@@ -1,6 +1,6 @@
 // v4 approved people, one row per application with a Companies House check
 // (brief 2026-12-03-approved-people-companies-house-verification).
-const { loadRequests, searchApplications, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS } = require('../../app/routes/v4/cdp-migration')
+const { loadRequests, searchApplications, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS, COMPANIES_HOUSE_TYPES } = require('../../app/routes/v4/cdp-migration')
 const checks = require('../../app/data/v4-companies-house-checks.json').new
 
 const rows = loadRequests(null)
@@ -109,9 +109,9 @@ describe('approved people agree with the central data', () => {
     all.filter(r => r.check.isNew).forEach(r => {
       const org = orgs[r.submissionId]
       if (r.check.key === 'not-on-companies-house') {
-        expect([r.submissionId, r.record.organisationType === 'Companies House company', !!org.companyNumber]).toEqual([r.submissionId, false, false])
+        expect([r.submissionId, COMPANIES_HOUSE_TYPES.includes(r.record.organisationType), !!org.companyNumber]).toEqual([r.submissionId, false, false])
       } else {
-        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'Companies House company', true])
+        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'UK limited company', true])
       }
     })
   })

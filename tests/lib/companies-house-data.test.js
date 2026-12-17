@@ -7,6 +7,7 @@ const view = require('../../app/lib/data/current-shape')
 const { validatePerson } = require('../../app/lib/person-validator')
 const ch = require('../../app/data/companies-house.json').companies
 const enrolments = require('../../app/data/enrolments.json').enrolments
+const { COMPANIES_HOUSE_TYPES } = require('../../app/routes/v4/cdp-migration')
 
 // Kept as they are (user, 16 Dec 2026; brief S4): the company is not active,
 // or has no officer who is a person, so no officer can be the approved person.
@@ -33,9 +34,9 @@ const EXCEPTIONS = {
 
 const records = view.fresh('submissions').concat(enrolments)
 
-test('every Companies House company has a Companies House number', () => {
+test('every Companies House type has a Companies House number', () => {
   const missing = records
-    .filter(s => s.organisationType === 'Companies House company' && !s.companiesHouseNumber)
+    .filter(s => COMPANIES_HOUSE_TYPES.includes(s.organisationType) && !s.companiesHouseNumber)
     .map(s => s.orgId + ' ' + s.orgName)
   expect([...new Set(missing)]).toEqual([])
 })
