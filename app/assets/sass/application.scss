@@ -232,6 +232,17 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
         padding-left: 36px;
     }
 
+    // Grid cells: each box sits level with an N/A, top and left (user, 17 Dec 2026).
+    td .govuk-checkboxes__label::before {
+        top: 1px;
+        left: -10px;
+    }
+
+    td .govuk-checkboxes__label::after {
+        top: 6px;
+        left: -6px;
+    }
+
     // The docs pill (.app-pills .status), outlined: no fill, border in its text colour (user, 17 Dec 2026).
     .status {
         background: none;
