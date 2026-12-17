@@ -1,9 +1,60 @@
 {
-  "generatedAt": "2026-12-14T21:00:04.106Z",
+  "generatedAt": "2026-12-17T13:56:15.727Z",
   "since": "6 months ago",
   "githubRepo": "https://github.com/defra-design/regulator-responsibility-prototype",
   "milestones": {
     "coc-iteration-1": [
+      {
+        "slug": null,
+        "title": "Keep delegated people's names and match LLP members to Companies House",
+        "body": "Delegated people who shared a name with their approved person were\nrenamed by mistake; their names are back. Roles follow the first\nCompanies House entry, \"Member\" maps to an LLP member, and the 3\nauto-approved people with no officer match are no longer verified.\n\nBrief: briefs/2026-12-16-companies-house-data-consistency.md",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T16:40:44Z",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "85cd8b30c9c74f93575f8cdbd1af3d6d538d6f1b",
+            "shortSha": "85cd8b3",
+            "subject": "Keep delegated people's names and match LLP members to Companies House",
+            "isoDate": "2026-12-16T16:40:44Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/85cd8b30c9c74f93575f8cdbd1af3d6d538d6f1b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Match approved people and organisation names to Companies House",
+        "body": "Every accepted approved person at a Companies House company is now a\ncurrent officer of it, with that officer's name and role. Organisation\nnames that differed from Companies House take its name. The live data\nis stored once, in app/data/companies-house.json, and the mock reads it.\n\n- scripts/sync-companies-house.js fetches the data and rewrites the\n  people through the production shape.\n- Canon Europa NV gets FC012104. Conglom International and Under Armour\n  Europe are overseas companies.\n- The validator now matches surnames of two words or with extra spaces.\n- A test keeps people and names in step, with the user's exceptions.\n\nBrief: briefs/2026-12-16-companies-house-data-consistency.md",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T16:20:10Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "802f32891bc101421a088b14a36a4bd26a39f304",
+            "shortSha": "802f328",
+            "subject": "Match approved people and organisation names to Companies House",
+            "isoDate": "2026-12-16T16:20:10Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/802f32891bc101421a088b14a36a4bd26a39f304"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "A bunch of approved person content",
+        "body": "",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T17:49:47Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "9a31ad188cdcdc56a030cece0c5cec16703ea554",
+            "shortSha": "9a31ad1",
+            "subject": "A bunch of approved person content",
+            "isoDate": "2026-12-15T17:49:47Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9a31ad188cdcdc56a030cece0c5cec16703ea554"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Data: store certificates, organisations and submissions in the production shape",
@@ -462,60 +513,26 @@
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/45d35def816594672d8b10cb36473308a562d15c"
           }
         ]
-      },
-      {
-        "slug": null,
-        "title": "fix(coc-main): rename actioned columns to accepted and leave not-submitted cells blank in the all-data download",
-        "body": "Date actioned and Actioned by only ever hold an acceptance on the submission\nthe producer is on, so they are headed Date accepted and Accepted by. Not\nsubmitted rows leave Date submitted, Date accepted and Accepted by empty\nrather than saying Not applicable.",
-        "date": "2026-10-14",
-        "isoDate": "2026-10-14T13:54:44+01:00",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "e9a853ef2018690f8da3131da0d02fed2151f50e",
-            "shortSha": "e9a853e",
-            "subject": "fix(coc-main): rename actioned columns to accepted and leave not-submitted cells blank in the all-data download",
-            "isoDate": "2026-10-14T13:54:44+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e9a853ef2018690f8da3131da0d02fed2151f50e"
-          }
-        ]
-      },
-      {
-        "slug": "moj-scrollable-pane-tables",
-        "title": "refactor(v3): MoJ scrollable pane around every table",
-        "body": "Why the prototype had its own overflow wrapper, v3-table-scroll, plus\na second copy for the report chart and a script that made each one\nfocusable only while it overflowed. MoJ Frontend v11 ships a scrollable\npane that does the same job with scroll shadows and the Design System\nfocus state, so the custom styles are gone and every v3 table, in a tab\npanel or not, now sits in the MoJ pane with role=\"region\" and\ntabindex=\"0\" as its guidance requires. The one script left names each\npane from its caption with aria-labelledby, which MoJ also requires and\nwhich cannot be done in markup without inventing labels. The visually\nhidden dashboard table is the only one not wrapped.",
-        "date": "2026-10-08",
-        "isoDate": "2026-10-08T10:41:53+01:00",
-        "fileCount": 127,
-        "commits": [
-          {
-            "sha": "de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c",
-            "shortSha": "de4664c",
-            "subject": "refactor(v3): MoJ scrollable pane around every table",
-            "isoDate": "2026-10-08T10:41:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/de4664c1752fcbeb6b71b18ebf5e2a7cf318fa3c"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
-        "body": "This reverts commit 7aed78a13f1c5d5b537259889969baeb1b0d7d08.",
-        "date": "2026-10-08",
-        "isoDate": "2026-10-08T10:36:10+01:00",
-        "fileCount": 126,
-        "commits": [
-          {
-            "sha": "4663e57ac86a42fa18c50146c2431c96f443f4e4",
-            "shortSha": "4663e57",
-            "subject": "Revert \"style(v3): 14px table text below the tablet breakpoint\"",
-            "isoDate": "2026-10-08T10:36:10+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4663e57ac86a42fa18c50146c2431c96f443f4e4"
-          }
-        ]
       }
     ],
     "coc-iteration-2": [
+      {
+        "slug": null,
+        "title": "Match approved people and organisation names to Companies House",
+        "body": "Every accepted approved person at a Companies House company is now a\ncurrent officer of it, with that officer's name and role. Organisation\nnames that differed from Companies House take its name. The live data\nis stored once, in app/data/companies-house.json, and the mock reads it.\n\n- scripts/sync-companies-house.js fetches the data and rewrites the\n  people through the production shape.\n- Canon Europa NV gets FC012104. Conglom International and Under Armour\n  Europe are overseas companies.\n- The validator now matches surnames of two words or with extra spaces.\n- A test keeps people and names in step, with the user's exceptions.\n\nBrief: briefs/2026-12-16-companies-house-data-consistency.md",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T16:20:10Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "802f32891bc101421a088b14a36a4bd26a39f304",
+            "shortSha": "802f328",
+            "subject": "Match approved people and organisation names to Companies House",
+            "isoDate": "2026-12-16T16:20:10Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/802f32891bc101421a088b14a36a4bd26a39f304"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Data: store certificates, organisations and submissions in the production shape",
@@ -1083,37 +1100,6 @@
             "subject": "fix(coc-schemes): show Regulation 43 only once a statement is submitted",
             "isoDate": "2026-09-24T11:42:11+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5d96fb17ed35c85527b4e589e5539080ba59d295"
-          }
-        ]
-      },
-      {
-        "slug": "shared-allocation-for-caseworking-journeys",
-        "title": "refactor(allocation): count every workload table through one function",
-        "body": "Why the certificates list kept its own copy of the workload count, so the\nfigures on the busiest page in the prototype were computed separately from the\nfour lists that already share the count.\n\nA certificate's figures are not a single status — they are read from the\nsubmission and the review together, and a cancellation counts as a submission\nthe producer still owes. Those tests move into the workflow config as a\npredicate per column, alongside the active-caseload predicate behind the\nheaviest-first sort, so the shared function serves them without knowing\nanything about certificates.\n\nThe count also takes a status field from the caller now, so a workflow whose\nrecords carry their own status field needs no remapping.\n\nVerified against the live page before and after: the direct producer workload\ntotals read 4 not submitted, 65 pending and 8 accepted either way, and the\ncompliance scheme view 1, 5 and 1, with the admin user's own row unchanged.\n\n\nClaude-Session: https://claude.ai/code/session_01NrvQM2Y9b8BNBUPLHoc8ZX",
-        "date": "2026-09-17",
-        "isoDate": "2026-09-17T21:29:40+01:00",
-        "fileCount": 80,
-        "commits": [
-          {
-            "sha": "406af7d495e69e964dd545230c41dc3c639f96cc",
-            "shortSha": "406af7d",
-            "subject": "refactor(allocation): count every workload table through one function",
-            "isoDate": "2026-09-17T21:29:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/406af7d495e69e964dd545230c41dc3c639f96cc"
-          },
-          {
-            "sha": "750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6",
-            "shortSha": "750e02b",
-            "subject": "change(caseworking): show what kind of work each person is carrying",
-            "isoDate": "2026-09-17T21:26:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/750e02bf91b2e41e8c56cf0ba7fb6ecbac054dc6"
-          },
-          {
-            "sha": "baf6a2e6418929058d4ad27a6d5f37da16b70ab5",
-            "shortSha": "baf6a2e",
-            "subject": "refactor(allocation): declare the caseworking journeys' list shape in config",
-            "isoDate": "2026-09-17T21:26:11+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/baf6a2e6418929058d4ad27a6d5f37da16b70ab5"
           }
         ]
       }
@@ -1960,6 +1946,40 @@
     "caseworking-compliance-workflows": [
       {
         "slug": null,
+        "title": "Keep delegated people's names and match LLP members to Companies House",
+        "body": "Delegated people who shared a name with their approved person were\nrenamed by mistake; their names are back. Roles follow the first\nCompanies House entry, \"Member\" maps to an LLP member, and the 3\nauto-approved people with no officer match are no longer verified.\n\nBrief: briefs/2026-12-16-companies-house-data-consistency.md",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T16:40:44Z",
+        "fileCount": 8,
+        "commits": [
+          {
+            "sha": "85cd8b30c9c74f93575f8cdbd1af3d6d538d6f1b",
+            "shortSha": "85cd8b3",
+            "subject": "Keep delegated people's names and match LLP members to Companies House",
+            "isoDate": "2026-12-16T16:40:44Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/85cd8b30c9c74f93575f8cdbd1af3d6d538d6f1b"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Match approved people and organisation names to Companies House",
+        "body": "Every accepted approved person at a Companies House company is now a\ncurrent officer of it, with that officer's name and role. Organisation\nnames that differed from Companies House take its name. The live data\nis stored once, in app/data/companies-house.json, and the mock reads it.\n\n- scripts/sync-companies-house.js fetches the data and rewrites the\n  people through the production shape.\n- Canon Europa NV gets FC012104. Conglom International and Under Armour\n  Europe are overseas companies.\n- The validator now matches surnames of two words or with extra spaces.\n- A test keeps people and names in step, with the user's exceptions.\n\nBrief: briefs/2026-12-16-companies-house-data-consistency.md",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T16:20:10Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "802f32891bc101421a088b14a36a4bd26a39f304",
+            "shortSha": "802f328",
+            "subject": "Match approved people and organisation names to Companies House",
+            "isoDate": "2026-12-16T16:20:10Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/802f32891bc101421a088b14a36a4bd26a39f304"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Data: store certificates, organisations and submissions in the production shape",
         "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
         "date": "2026-12-14",
@@ -2466,40 +2486,6 @@
             "subject": "Compliance checking: evidence-first check detail for automated checks",
             "isoDate": "2026-07-10T09:54:39+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/90beb8888b176d371e73e12ff0e91e7b404038c8"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Compliance checking: strengthen row evidence per planner review",
-        "body": "pom-09 shows all 13 household rows so the unrated Cork row reads against\nthe rated ones; pom-05 gains the Other/Unknown secondary row; one row per\nfunction on h1-03/h1-06/pom-03/pom-06; household rows on reg-25.",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T09:21:40+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "ba1522c34f3da101c18834ab243ed24656071b78",
-            "shortSha": "ba1522c",
-            "subject": "Compliance checking: strengthen row evidence per planner review",
-            "isoDate": "2026-07-10T09:21:40+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ba1522c34f3da101c18834ab243ed24656071b78"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Compliance checking: resolve check evidence in the check-detail route",
-        "body": "",
-        "date": "2026-07-10",
-        "isoDate": "2026-07-10T08:58:51+01:00",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "dcf47d4d1d80ad76b740c4bb27bb8d8e1a809200",
-            "shortSha": "dcf47d4",
-            "subject": "Compliance checking: resolve check evidence in the check-detail route",
-            "isoDate": "2026-07-10T08:58:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dcf47d4d1d80ad76b740c4bb27bb8d8e1a809200"
           }
         ]
       }
@@ -5029,6 +5015,499 @@
     "cdp-migration-option-2-1": [
       {
         "slug": null,
+        "title": "Approved person applications use the 9 organisation types",
+        "body": "Organisation type in submissions.json and enrolments.json now uses the\ntypes from the producer service's \"Select your organisation type\" page.\nCompanies House company becomes UK limited company, or Limited liability\npartnership (OC numbers) or Overseas organisation registered with\nCompanies House (FC/BR numbers). Overseas company becomes Overseas\norganisation established in the UK; joint venture and mutual society\nbecome Other; one pending joint venture (900185) becomes a Charity.\n\nThe Companies House number row shows for the four Companies House types.\n\nCopy-from-user: screenshot of \"Select your organisation type\", chat 17 Dec 2026",
+        "date": "2026-12-17",
+        "isoDate": "2026-12-17T13:47:38Z",
+        "fileCount": 6,
+        "commits": [
+          {
+            "sha": "918539cd1a15f034faa23a468889a395070ef1ab",
+            "shortSha": "918539c",
+            "subject": "Approved person applications use the 9 organisation types",
+            "isoDate": "2026-12-17T13:47:38Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/918539cd1a15f034faa23a468889a395070ef1ab"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: not verified icon is the MoJ alert's information icon",
+        "body": "The MoJ alert component's information variant draws an \"i\" inline in\nits template. Its path replaces the upside-down \"!\".",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T10:21:07Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "7537b4b47b97b6f87b3185f13cd1f85ef2443152",
+            "shortSha": "7537b4b",
+            "subject": "v4 approved people: not verified icon is the MoJ alert's information icon",
+            "isoDate": "2026-12-16T10:21:07Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7537b4b47b97b6f87b3185f13cd1f85ef2443152"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: not verified icon shows an i, not a !",
+        "body": "MoJ's information icon is a \"!\". Turned upside down, it reads as an\n\"i\". GOV.UK and MoJ Frontend have no \"i\" icon.",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T10:19:13Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "849e4710fbc40654953ffa6ca8cfabad2864e997",
+            "shortSha": "849e471",
+            "subject": "v4 approved people: not verified icon shows an i, not a !",
+            "isoDate": "2026-12-16T10:19:13Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/849e4710fbc40654953ffa6ca8cfabad2864e997"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: not verified line uses MoJ's information icon",
+        "body": "The drawn question mark becomes MoJ Frontend's information icon, in\nGOV.UK blue at the tick's size. The comments now say when the line\nshows: a Companies House company the check could not verify, so not\nauto accepted, at any status, so it stays once accepted.",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T10:17:17Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "e11b1c1165fb8f92f6cb421fa9e184e859046839",
+            "shortSha": "e11b1c1",
+            "subject": "v4 approved people: not verified line uses MoJ's information icon",
+            "isoDate": "2026-12-16T10:17:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e11b1c1165fb8f92f6cb421fa9e184e859046839"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: say when an application is not verified on Companies House",
+        "body": "An application on Companies House that the check could not verify\n(entered by hand) now says so under its status, the same way an\nauto-accepted one says it was verified, with a blue question mark\ninstead of the green tick. Neither GOV.UK nor MoJ Frontend has a\nquestion mark icon, so it is drawn as the tick is.\n\nCopy-from-user: chat, 16 Dec 2026 (\"Not verified on Companies House\")",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T10:13:38Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "0f3ad71f818468ce0940ce9650f87b86d111b9aa",
+            "shortSha": "0f3ad71",
+            "subject": "v4 approved people: say when an application is not verified on Companies House",
+            "isoDate": "2026-12-16T10:13:38Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0f3ad71f818468ce0940ce9650f87b86d111b9aa"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 details pages: Assign to me and Unassign no longer add a history entry",
+        "body": "Both links reload the same details page, so browser Back needed two\npresses to leave it. They now replace the history entry, so one Back\nreturns to the list. Without JavaScript they stay ordinary links. Covers\nevery page using assigned-to.njk: CSoC, registration, packaging data and\napproved people.",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T10:11:50Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "18f9645ffae11a8f7f6b5b12b01ae78d920bef6d",
+            "shortSha": "18f9645",
+            "subject": "v4 details pages: Assign to me and Unassign no longer add a history entry",
+            "isoDate": "2026-12-16T10:11:50Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/18f9645ffae11a8f7f6b5b12b01ae78d920bef6d"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4: browser Back shows the list as it is now, not a stale copy",
+        "body": "Assigning a case from its details page, then pressing the browser's Back\nbutton, showed the list as it was before: the case still in Unassigned\nand Assigned to me at 0 until a refresh. v4 pages are built from the\nsession, so they now send Cache-Control: no-store and Back fetches them\nagain.",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T10:06:56Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "d73df45025249af7cc2e005027e02b5af0567b05",
+            "shortSha": "d73df45",
+            "subject": "v4: browser Back shows the list as it is now, not a stale copy",
+            "isoDate": "2026-12-16T10:06:56Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d73df45025249af7cc2e005027e02b5af0567b05"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: application history shows each decision once",
+        "body": "Accepting, rejecting or removing someone added a second \"notified\"\nrow, labelled [Body], straight after the decision, so it read as a\nduplicate. The decision or removal row is now the only event. Notified\nrows that current-service.js or an older session still records are\nfiltered out when the history is read.",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T09:34:52Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "1184e6026801f60b6d966831e1cd25adf2f55fd2",
+            "shortSha": "1184e60",
+            "subject": "v4 approved people: application history shows each decision once",
+            "isoDate": "2026-12-16T09:34:52Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1184e6026801f60b6d966831e1cd25adf2f55fd2"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "rejection email page",
+        "body": "",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T09:31:18Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "c582d83116ff81661bb3630db04b602aa0c78368",
+            "shortSha": "c582d83",
+            "subject": "rejection email page",
+            "isoDate": "2026-12-16T09:31:18Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c582d83116ff81661bb3630db04b602aa0c78368"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: Companies House number shows again, and the accepted banner has its body",
+        "body": "The data now spells the type \"Companies House company\", so the check\nthat shows the Companies House number never matched and every\norganisation showed \"Not applicable\". The accepted banner read\nbanners.accepted.heading, which no longer exists; it uses the title and\nbody. Past rejections keep the reason wording of their time, so the test\nchecks a reason is there, not that the reject page still offers it.",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T09:30:38Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "603c7d95d95dcbac663de58bb424fa66b573f0d4",
+            "shortSha": "603c7d9",
+            "subject": "v4 approved people: Companies House number shows again, and the accepted banner has its body",
+            "isoDate": "2026-12-16T09:30:38Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/603c7d95d95dcbac663de58bb424fa66b573f0d4"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "banner fix",
+        "body": "",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T09:24:15Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "083e5efefcba1713b9ba96dde1601b646915c218",
+            "shortSha": "083e5ef",
+            "subject": "banner fix",
+            "isoDate": "2026-12-16T09:24:15Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/083e5efefcba1713b9ba96dde1601b646915c218"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Update reject-application.content.md",
+        "body": "",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T19:07:03Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "414b8303e494be8bf85b3216743c62e85947f4f6",
+            "shortSha": "414b830",
+            "subject": "Update reject-application.content.md",
+            "isoDate": "2026-12-15T19:07:03Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/414b8303e494be8bf85b3216743c62e85947f4f6"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "reasons",
+        "body": "",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T19:06:24Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "2878c7bf8028ce6586c911c01334f7c2eea3d4c1",
+            "shortSha": "2878c7b",
+            "subject": "reasons",
+            "isoDate": "2026-12-15T19:06:24Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2878c7bf8028ce6586c911c01334f7c2eea3d4c1"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "banners",
+        "body": "",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T18:10:17Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "aa6295df581a8840e567243ddf223d160dded876",
+            "shortSha": "aa6295d",
+            "subject": "banners",
+            "isoDate": "2026-12-15T18:10:17Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/aa6295df581a8840e567243ddf223d160dded876"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "Remove the screen wall",
+        "body": "The local-only screen wall (/screen-wall/v4-csoc) is not useful for this\nproject. Removed its lib, views, scripts, styles, card data, test, export\nscript and change record, and its hooks in routes.js, page-content.js,\nthe home page and the v4 CSoC routes.\n\nCopy-from-user: user asked in chat to remove the screen wall and all its code, 15 Dec 2026",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T18:10:09Z",
+        "fileCount": 18,
+        "commits": [
+          {
+            "sha": "4970f3a49ec1017bd1f6d8c70baa02d0cc194117",
+            "shortSha": "4970f3a",
+            "subject": "Remove the screen wall",
+            "isoDate": "2026-12-15T18:10:09Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/4970f3a49ec1017bd1f6d8c70baa02d0cc194117"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "A bunch of approved person content",
+        "body": "",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T17:49:47Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "9a31ad188cdcdc56a030cece0c5cec16703ea554",
+            "shortSha": "9a31ad1",
+            "subject": "A bunch of approved person content",
+            "isoDate": "2026-12-15T17:49:47Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9a31ad188cdcdc56a030cece0c5cec16703ea554"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: take the Delegate reason off the reject page",
+        "body": "Delegated people are decided on the current service, so the reject page\noffers 7 of the EA tracker's 8 reasons. The two delegated people rejected\nwith it in the data keep their reason; the data test allows it for them.\n\nCopy-from-user: chat, 15 Dec 2026 (remove the nominated Delegate radio option)",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T17:38:16Z",
+        "fileCount": 4,
+        "commits": [
+          {
+            "sha": "1f6ceaf2937c1c518efd0249ddcfcfd79d5747c7",
+            "shortSha": "1f6ceaf",
+            "subject": "v4 approved people: take the Delegate reason off the reject page",
+            "isoDate": "2026-12-15T17:38:16Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1f6ceaf2937c1c518efd0249ddcfcfd79d5747c7"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: accepted banner text in paragraph style",
+        "body": "Matches the rejected banner, which already uses govuk-body.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T17:13:51Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "c9c6defc192ee3ef5ee6f4ac9c18cfd3fe9ad874",
+            "shortSha": "c9c6def",
+            "subject": "v4 approved people: accepted banner text in paragraph style",
+            "isoDate": "2026-12-15T17:13:51Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c9c6defc192ee3ef5ee6f4ac9c18cfd3fe9ad874"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 includes: group search, chrome words and the area filter into folders",
+        "body": "search/ holds the search button and the search too short words, chrome/\nthe words the layout and app/lib read (chrome, defra-internal-frontend,\npersonas), and the area filter moves into allocation/. before-content,\nfooter and changelog-modal stay at the root: every version's layout finds\nthem at version ~ \"/includes/…\". Files moved byte for byte; references\nupdated. Snapshot compare: 1592 pages, 0 changed.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T16:40:53Z",
+        "fileCount": 23,
+        "commits": [
+          {
+            "sha": "116453cd8bb127f883a3c329d88c2331ed3983f5",
+            "shortSha": "116453c",
+            "subject": "v4 includes: group search, chrome words and the area filter into folders",
+            "isoDate": "2026-12-15T16:40:53Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/116453cd8bb127f883a3c329d88c2331ed3983f5"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 allocation: a or an before the noun in assign errors; key renamed assignAllUsers",
+        "body": "The assign errors said \"a\" before every noun, so approved people read\n\"Select a application\". An {a} gap now gives \"an\" before a noun that\nstarts with a vowel. The words \"a\" and \"an\" are in the words file. The\nkey assignFirstRelease is renamed assignAllUsers.\n\nCopy-from-user: chat, 15 Dec 2026 (\"Select an application\", \"Select a submission\"; a and an by noun)",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T16:34:21Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "7bb7e5b15b7853907bac5f8862298df86a940c25",
+            "shortSha": "7bb7e5b",
+            "subject": "v4 allocation: a or an before the noun in assign errors; key renamed assignAllUsers",
+            "isoDate": "2026-12-15T16:34:21Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7bb7e5b15b7853907bac5f8862298df86a940c25"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: grey banner when an application is rejected",
+        "body": "Styled as the CSoC cancelled banner.\n\nCopy-from-user: chat, 15 Dec 2026",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T14:26:15Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "d11447d319b839a5e80d06d7d93ba0edd5efe983",
+            "shortSha": "d11447d",
+            "subject": "v4 approved people: grey banner when an application is rejected",
+            "isoDate": "2026-12-15T14:26:15Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d11447d319b839a5e80d06d7d93ba0edd5efe983"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: success banner when an application is accepted",
+        "body": "Copy-from-user: chat, 15 Dec 2026",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T14:23:16Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "209ed5d7e6afeeec849e394f4bce5105a2a29f72",
+            "shortSha": "209ed5d",
+            "subject": "v4 approved people: success banner when an application is accepted",
+            "isoDate": "2026-12-15T14:23:16Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/209ed5d7e6afeeec849e394f4bce5105a2a29f72"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: label the Other reason box on reject",
+        "body": "Copy-from-user: chat, 15 Dec 2026 (chose the content designer's recommended label)",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T13:47:52Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "71b8ee0865f5524e535e85b7f06151dd2f3b9d33",
+            "shortSha": "71b8ee0",
+            "subject": "v4 approved people: label the Other reason box on reject",
+            "isoDate": "2026-12-15T13:47:52Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/71b8ee0865f5524e535e85b7f06151dd2f3b9d33"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: the last reject reason is Other",
+        "body": "Copy-from-user: chat, 15 Dec 2026 (\"[Radio 9] to Other\")",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T13:28:52Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "259af0811332c132029ab78b200aa6ff80c8cbd3",
+            "shortSha": "259af08",
+            "subject": "v4 approved people: the last reject reason is Other",
+            "isoDate": "2026-12-15T13:28:52Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/259af0811332c132029ab78b200aa6ff80c8cbd3"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: the transfer flag covers every new application",
+        "body": "With \"Transfer to a regulator\" on, any user can transfer any new approved\nperson application, whoever it is assigned to. This replaces the 11 Dec\nrule (auto accepted, or assigned to you). With the flag off, the transfer\npages are closed as well as the link.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T13:08:51Z",
+        "fileCount": 2,
+        "commits": [
+          {
+            "sha": "2416fc6dddda02bdd61fe9f1c9dc2aa3d9eaaf6a",
+            "shortSha": "2416fc6",
+            "subject": "v4 approved people: the transfer flag covers every new application",
+            "isoDate": "2026-12-15T13:08:51Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/2416fc6dddda02bdd61fe9f1c9dc2aa3d9eaaf6a"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4: Back on a case returns to the list tab last open",
+        "body": "Approved people, registration and packaging data now remember the list\ntab, as CSoC does, so Back on a case returns to it. Approved people\nalways went to the first tab; registration and packaging data went to\nthe tab the case is in now. The redirects after a packaging decision\nare unchanged.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T13:03:58Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "f8fa7e0dfe3e4d348c565264c0a39cc9c60009d9",
+            "shortSha": "f8fa7e0",
+            "subject": "v4: Back on a case returns to the list tab last open",
+            "isoDate": "2026-12-15T13:03:58Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f8fa7e0dfe3e4d348c565264c0a39cc9c60009d9"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 approved people: transfer to a regulator behind a feature flag",
+        "body": "Transfer to another environmental regulator is a future release. The\norganisation page's transfer link now shows only when the new home page\nflag \"Transfer to a regulator\" (a21-transfer) is on. Off by default.\n\nCopy-from-user: chat, 15 Dec 2026, flag label \"Transfer to a regulator\"",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T12:59:23Z",
+        "fileCount": 3,
+        "commits": [
+          {
+            "sha": "1b8e366decf19063b885b0f95f65f4597c14e202",
+            "shortSha": "1b8e366",
+            "subject": "v4 approved people: transfer to a regulator behind a feature flag",
+            "isoDate": "2026-12-15T12:59:23Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/1b8e366decf19063b885b0f95f65f4597c14e202"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4: turn off the unassigned case message for user research",
+        "body": "An unassigned case now shows no buttons and no message, so research can\ntest what people make of the missing actions. The message stays in the\ncode behind _showUnassigned in holder-message.njk.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T10:03:43Z",
+        "fileCount": 1,
+        "commits": [
+          {
+            "sha": "8c1cfb137fc099c9c6b2ed77d2830cab44e93b23",
+            "shortSha": "8c1cfb1",
+            "subject": "v4: turn off the unassigned case message for user research",
+            "isoDate": "2026-12-15T10:03:43Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8c1cfb137fc099c9c6b2ed77d2830cab44e93b23"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "v4 CSoC: screen reader text review and fixes",
+        "body": "The error and empty states audit gets a \"Show screen reader text\" option:\neach state has a second screenshot with hidden text and aria-labels shown\nin place. The audit's states follow the lists' new caseId links.\n\nAccessibility review of the screen reader text on 66 states:\n- Every v4 list's \"select at least one\" error links to the inline message,\n  and select all is described by it (was: focus went just off screen).\n- Accept and cancel banners on certificate details have role alert, so\n  they take focus and are read out.\n- The people search announces how many people match. Words are a\n  placeholder for the content designer.\nReport updated. Its v4 CSoC accessibility child in _assessments.json\nwent in with 919b49f0.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T09:17:26Z",
+        "fileCount": 57,
+        "commits": [
+          {
+            "sha": "3a511ea349669de8335d9d3c6f745ee77fb2a607",
+            "shortSha": "3a511ea",
+            "subject": "v4 CSoC: screen reader text review and fixes",
+            "isoDate": "2026-12-15T09:17:26Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/3a511ea349669de8335d9d3c6f745ee77fb2a607"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "CSoC Iteration 2: a stable version for build, with assign to self only and no previous years",
         "body": "The home page's Caseworking in CDP card gets a Stable versions for build\nsection: a CSoC details with an Iteration 2 link, and an empty Registration\ndetails. Iteration 2 reuses the all users CSoC's routes, session, words and\ncomponents. It leaves out assign to others, Previous years, activity and\nevery feature flag.\n\nBrief: briefs/2026-12-14-stable-iterations.md",
         "date": "2026-12-14",
@@ -5041,499 +5520,6 @@
             "subject": "CSoC Iteration 2: a stable version for build, with assign to self only and no previous years",
             "isoDate": "2026-12-14T20:45:58Z",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/001ef432f624642e6f6fb81a769e8e0d3ea60d3b"
-          }
-        ]
-      },
-      {
-        "slug": "reopen-closed-case",
-        "title": "Registration: Completed offers only what can be cancelled, and a cancel keeps its grant in the history",
-        "body": "Completed has a checkbox only on a granted original with no open\nre-submission that nobody holds; an assign posted for any other decided\ncase changes nothing. A decided registration someone holds stays in\nCompleted, naming its holder, and its Back link goes there. A held case\nthat can no longer be cancelled says so ([Placeholder text]) and offers\nUnassign. After a cancel, the submission history keeps the grant it\nfollows. Packaging data, approved people and CSoC are unchanged.\n\nBrief: briefs/2026-12-09-reopen-closed-case.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T17:09:57Z",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "7059e6d9ae5f84c648359f4ea6492f9998748837",
-            "shortSha": "7059e6d",
-            "subject": "Registration: Completed offers only what can be cancelled, and a cancel keeps its grant in the history",
-            "isoDate": "2026-12-14T17:09:57Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7059e6d9ae5f84c648359f4ea6492f9998748837"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Record assign and unassign on registration, packaging data and approved people",
-        "body": "Each case that moves gets one history row naming who assigned it, to whom\nand when, as certificates do: the case clicked and each of its producer's\nopen cases that moved with it, January to June packaging data included.\nDecided cases no longer take their producer's holder, so they stay in\nCompleted. A transfer to another regulator adds a row to the organisation's\nhistory. Rows from the same minute show newest first, decisions included.\n\nBrief: briefs/2026-12-11-record-assign-and-unassign.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T16:52:55Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "26fe79181dcd4608c81b7dba34d26c530f7e2554",
-            "shortSha": "26fe791",
-            "subject": "Record assign and unassign on registration, packaging data and approved people",
-            "isoDate": "2026-12-14T16:52:55Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/26fe79181dcd4608c81b7dba34d26c530f7e2554"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "CSoC all users: comment says the reopen design keeps Assign on Accepted",
-        "body": "Comment only; no behaviour change.",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T14:30:57Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "e8e19496c00af4bf36f23f55269a284aefee8c49",
-            "shortSha": "e8e1949",
-            "subject": "CSoC all users: comment says the reopen design keeps Assign on Accepted",
-            "isoDate": "2026-12-14T14:30:57Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e8e19496c00af4bf36f23f55269a284aefee8c49"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "CSoC all users: an old address of another nation's case is not found, not redirected",
-        "body": "Phase 1 verify found that ?orgId= for another nation's certificate redirected\nto its case id before the 404, which showed the case exists (S20). Verify\nresults recorded in the brief.\n\nBrief: briefs/2026-11-26-case-management-model.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T13:51:07Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "d3b9fa2ba1163f4a640c1fccd20fe0f2eaf85bb0",
-            "shortSha": "d3b9fa2",
-            "subject": "CSoC all users: an old address of another nation's case is not found, not redirected",
-            "isoDate": "2026-12-14T13:51:07Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d3b9fa2ba1163f4a640c1fccd20fe0f2eaf85bb0"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "CSoC all users: not-found, no-nation, partial bulk assign and a note limit",
-        "body": "An unknown or other-nation case id now gives a not-found page (404) and\nsaves nothing. A regulator with no nation gets a no-nation page (403).\nBulk assign assigns the free cases and lists the rest as failures, as the\nbackend does (R06). A case note over 4,000 characters is refused with\nthe text kept (R14). Admin and basic user explorations are unchanged.\n\nBrief: briefs/2026-11-26-case-management-model.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T13:39:34Z",
-        "fileCount": 15,
-        "commits": [
-          {
-            "sha": "7c6e9fe91bd90540ae50d8b3c3d1d036e3060a81",
-            "shortSha": "7c6e9fe",
-            "subject": "CSoC all users: not-found, no-nation, partial bulk assign and a note limit",
-            "isoDate": "2026-12-14T13:39:34Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7c6e9fe91bd90540ae50d8b3c3d1d036e3060a81"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "CSoC all users: nothing decided sits in a work tab",
-        "body": "A decided certificate someone holds stays in Completed. Completed keeps\na checkbox only on Accepted rows, so an Accepted certificate can still be\ntaken to cancel it until the reopen design lands. A stale post for a\ncancelled case is refused. The explorations keep their rules.\n\nSlice 2 of Phase 1 (D2, R02, S6-S8).\n\nBrief: briefs/2026-11-26-case-management-model.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T13:27:36Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "ad9a37981c2da9cb83f537760183692671aeec39",
-            "shortSha": "ad9a379",
-            "subject": "CSoC all users: nothing decided sits in a work tab",
-            "isoDate": "2026-12-14T13:27:36Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ad9a37981c2da9cb83f537760183692671aeec39"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "CSoC all users pages pick a case by its production case id",
-        "body": "Links, forms and checkboxes on the v4 CSoC all users pages carry the\ncase id from certificates.json's case wrapper. Inside, certificates stay\nkeyed by orgId: the all users routes translate on the way in. An old\n?orgId= case page address redirects. The explorations are unchanged.\n\nSlice 1 of Phase 1 (D5).\n\nBrief: briefs/2026-11-26-case-management-model.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T13:18:42Z",
-        "fileCount": 11,
-        "commits": [
-          {
-            "sha": "24a6eccb211e80793bfddd373c8583ce2b8843ac",
-            "shortSha": "24a6ecc",
-            "subject": "CSoC all users pages pick a case by its production case id",
-            "isoDate": "2026-12-14T13:18:42Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/24a6eccb211e80793bfddd373c8583ce2b8843ac"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 registration: a granted original that can be cancelled has Assign to me and Unassign on its details page",
-        "body": "As certificates: a regulator can find it by search and take it to cancel,\nthen undo that on the same page. Only while it can be cancelled, so not\nwhile a re-submission is open. Refused, cancelled and re-submissions are\nunchanged. The journey check now expects Assign to me before the assign.",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T09:42:03Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "8d7c7ff8211b93811faf02022247133ece366278",
-            "shortSha": "8d7c7ff",
-            "subject": "v4 registration: a granted original that can be cancelled has Assign to me and Unassign on its details page",
-            "isoDate": "2026-12-14T09:42:03Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/8d7c7ff8211b93811faf02022247133ece366278"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Data: store certificates, organisations and submissions in the production shape",
-        "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T09:24:43Z",
-        "fileCount": 50,
-        "commits": [
-          {
-            "sha": "c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32",
-            "shortSha": "c7ac8f0",
-            "subject": "Data: store certificates, organisations and submissions in the production shape",
-            "isoDate": "2026-12-14T09:24:43Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/c7ac8f0a00db107b1bd248bdc3e6dcac8b973c32"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 certificates: an accepted certificate's details page has Unassign, as a pending one does",
-        "body": "Whoever takes an accepted certificate to cancel can now undo it on the\nsame page, without going back to the list. A cancelled certificate is\nunchanged: its row shows only while someone holds it, with no link.",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T09:19:23Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "d37bd40bd0add6ecb0d5fdde0ad2f418b6a8b7c3",
-            "shortSha": "d37bd40",
-            "subject": "v4 certificates: an accepted certificate's details page has Unassign, as a pending one does",
-            "isoDate": "2026-12-14T09:19:23Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/d37bd40bd0add6ecb0d5fdde0ad2f418b6a8b7c3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 certificates: an accepted certificate nobody holds shows Assign to me on its details page",
-        "body": "So a regulator can find an accepted certificate by search and take it to\ncancel, without scrolling a long Completed tab. Same link as a pending\ncase. A cancelled one still shows the row only while someone holds it, and\na decided case still has no Unassign link. The reopen brief\n(briefs/2026-12-09-reopen-closed-case.md) revisits this.",
-        "date": "2026-12-14",
-        "isoDate": "2026-12-14T08:48:28Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "82830e139f34cb0328e64af04f3289eb00cee5b3",
-            "shortSha": "82830e1",
-            "subject": "v4 certificates: an accepted certificate nobody holds shows Assign to me on its details page",
-            "isoDate": "2026-12-14T08:48:28Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/82830e139f34cb0328e64af04f3289eb00cee5b3"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 registration: a completed registration someone holds now names them on its page, and in search when cancelled",
-        "body": "Same rule as certificates (0e41ff55). Someone can take a completed\nregistration, to cancel a granted one for example, but its page had no\nAssigned to row and search said Not applicable on a cancelled one. The row\nhas no link: Unassign stays on the list. Packaging data is unchanged, as an\naccepted submission cannot be cancelled.",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T17:17:21Z",
-        "fileCount": 6,
-        "commits": [
-          {
-            "sha": "9d3d042b544cd4981f77319eea2622504b0c5e61",
-            "shortSha": "9d3d042",
-            "subject": "v4 registration: a completed registration someone holds now names them on its page, and in search when cancelled",
-            "isoDate": "2026-12-11T17:17:21Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9d3d042b544cd4981f77319eea2622504b0c5e61"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 certificates: a completed certificate someone holds now names them, in search and on its page",
-        "body": "Search said Not applicable and the details page had no Assigned to row,\neven after someone took the certificate from Completed. Both now name the\nholder, on the producer's current submission only. Actioned by is\nunchanged. The details row has no link: Unassign stays on the list.\n\nReplaces, for certificates, the 9 Dec 2026 decision that a completed case\nshows no Assigned to row.",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T16:41:54Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "0e41ff551ad7f33a8448bea094ea9422f4bb3b37",
-            "shortSha": "0e41ff5",
-            "subject": "v4 certificates: a completed certificate someone holds now names them, in search and on its page",
-            "isoDate": "2026-12-11T16:41:54Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/0e41ff551ad7f33a8448bea094ea9422f4bb3b37"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: search the applications by organisation name or ID",
-        "body": "The list gets the search the certificates list has: part of the name or ID,\nacross every tab, with who holds or actioned each result, and an error when\nit is empty or under 3 characters. It finds the applications on this page,\nnot every organisation. Replaces the 7 December \"no search\" decision (user,\n11 Dec 2026).\n\nCopy-from-user: agreed in chat, 11 Dec 2026, from the wording list taken verbatim from the certificates search",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T16:33:36Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "9bb4b1d67e8f04b4336eed7a6300e9ce4868b63e",
-            "shortSha": "9bb4b1d",
-            "subject": "v4 approved people: search the applications by organisation name or ID",
-            "isoDate": "2026-12-11T16:33:36Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9bb4b1d67e8f04b4336eed7a6300e9ce4868b63e"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 lists: a decided case someone holds is in their tab only, not in Completed too",
-        "body": "Completed now lists only decided cases nobody holds, on CSoC, registration,\npackaging data and approved people. Assigning one moves it to Assigned to me or\nAssigned to others, and Unassign puts it back. A cancelled CSoC moves too. The\ndetails page's back link follows the row. Replaces the 3 December rule that\nlisted it in both (user, 11 Dec 2026).",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T16:26:38Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "05631a6f00a88ad2211be11fcf9716419e5d8964",
-            "shortSha": "05631a6",
-            "subject": "v4 lists: a decided case someone holds is in their tab only, not in Completed too",
-            "isoDate": "2026-12-11T16:26:38Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/05631a6f00a88ad2211be11fcf9716419e5d8964"
-          }
-        ]
-      },
-      {
-        "slug": "approved-people-transfer-auto-accepted",
-        "title": "v4 approved people: transfer an auto accepted application to another regulator",
-        "body": "An auto accepted application is held by no one, and only the holder could\ntransfer, so the link under Registered nation never showed on one. Any\nuser can now transfer it. One that needs manual checks is still\ntransferred only while pending, by whoever holds it.\n\nEvery transfer now has a check page before it happens, as reject does.\nIts new wording is placeholders. It still lands on the list with the\nexisting banner.\n\nBrief: briefs/2026-12-09-reopen-closed-case.md",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T10:56:33Z",
-        "fileCount": 4,
-        "commits": [
-          {
-            "sha": "f6cf01c569e87b44a0e241807e827e7c3c9cda8a",
-            "shortSha": "f6cf01c",
-            "subject": "v4 approved people: transfer an auto accepted application to another regulator",
-            "isoDate": "2026-12-11T10:56:33Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f6cf01c569e87b44a0e241807e827e7c3c9cda8a"
-          }
-        ]
-      },
-      {
-        "slug": "approved-people-completed-no-assign",
-        "title": "v4 approved people: the Completed tab has no checkboxes or Assign buttons",
-        "body": "A completed application can't be opened and cancelled, so there is nothing\nto assign. Status and Actioned by stay. Only this list's Completed tab\nchanges: the shared allocation cells, and the other lists, are untouched.",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T10:56:00Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "44907d900dbf6eea2d5d78b66261ca99295ab70a",
-            "shortSha": "44907d9",
-            "subject": "v4 approved people: the Completed tab has no checkboxes or Assign buttons",
-            "isoDate": "2026-12-11T10:56:00Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/44907d900dbf6eea2d5d78b66261ca99295ab70a"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 allocation lists: the Assign to me button's hidden text now follows its visible words (WCAG 2.5.3)",
-        "body": "On the registration, packaging data and approved people lists the button was\nnamed \"Assign selected unassigned submissions to me\", so its visible words\nwere not one string in its name. It is now \"Assign to me selected unassigned\nsubmissions\", as CSoC has been since 8 December. The visible words do not\nchange. Agreed by the user in the v4 allocation triage, 11 December 2026.\nTested in the browser: 35 Assign and Unassign buttons across every lane and\ntab start with their visible words. The approved people user flow clicks the\nbutton by its new name.",
-        "date": "2026-12-11",
-        "isoDate": "2026-12-11T10:16:19Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "7feb9170565139dfe804d6684cdd8d4e9ab15626",
-            "shortSha": "7feb917",
-            "subject": "v4 allocation lists: the Assign to me button's hidden text now follows its visible words (WCAG 2.5.3)",
-            "isoDate": "2026-12-11T10:16:19Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/7feb9170565139dfe804d6684cdd8d4e9ab15626"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "heading update",
-        "body": "",
-        "date": "2026-12-10",
-        "isoDate": "2026-12-10T10:44:01Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "dc59dc7aa5b96af0f8ec267f0d89fd5df62b446d",
-            "shortSha": "dc59dc7",
-            "subject": "heading update",
-            "isoDate": "2026-12-10T10:44:01Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/dc59dc7aa5b96af0f8ec267f0d89fd5df62b446d"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 approved people: the Completed tab drops its [Placeholder text] notice",
-        "body": "The CDP approved people user flows and sitemap show the Completed tab\nunsorted, as the page opens, with Accepted, Rejected and Auto accepted\nrows. Only that screen is recaptured.\n\nCopy-from-user: chat, 10 Dec 2026 (\"remove placeholder text [Placeholder text]\")",
-        "date": "2026-12-10",
-        "isoDate": "2026-12-10T10:41:09Z",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "9164f1bdc8ce129f7639b01af027e5e80919dac5",
-            "shortSha": "9164f1b",
-            "subject": "v4 approved people: the Completed tab drops its [Placeholder text] notice",
-            "isoDate": "2026-12-10T10:41:09Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9164f1bdc8ce129f7639b01af027e5e80919dac5"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Regulator index exploration: grouping cards, with unassigned and assigned counts",
-        "body": "A new exploration (explorations/regulator-index/grouped) groups the\nfirst-release index links into Data submissions and People applications,\nwith Manage your account on its own. Four visual designs by ?design=;\ndesign d uses the MoJ clickable cards, and for the admin user each review\nqueue's card shows its unassigned and assigned counts, from the same rows\nas the list tabs. Listed on the home page.\n\nCopy-from-user: chat, 10 Dec 2026 (\"Data submissions\", \"People applications\", \"unassigned\", \"assigned\", home page label and hint)",
-        "date": "2026-12-10",
-        "isoDate": "2026-12-10T09:52:45Z",
-        "fileCount": 5,
-        "commits": [
-          {
-            "sha": "a03c1a30852175e716d30ab67ae3a1884ae16582",
-            "shortSha": "a03c1a3",
-            "subject": "Regulator index exploration: grouping cards, with unassigned and assigned counts",
-            "isoDate": "2026-12-10T09:52:45Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/a03c1a30852175e716d30ab67ae3a1884ae16582"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 registration, packaging data and approved people: first release always runs as all-users; the admin user and basic user move to explorations",
-        "body": "The first release addresses (and approved people's details in\nmanage-organisation) set the all-users persona, whatever the session held.\nThe role split is served at /v4/explorations/<area>/{admin-user,basic-user}/\nby one layer over the existing routes, which keeps each page's links and\nredirects in its exploration. ?persona= on a first release GET redirects\nthere. The release index and the basic user's dashboard queues link to the\npersona's own lists.\n\nBrief: briefs/2026-12-09-v4-reg-packaging-all-users.md",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T21:56:20Z",
-        "fileCount": 9,
-        "commits": [
-          {
-            "sha": "bdf015692be64a06ff4fe2b4d6fdc22900c43205",
-            "shortSha": "bdf0156",
-            "subject": "v4 registration, packaging data and approved people: first release always runs as all-users; the admin user and basic user move to explorations",
-            "isoDate": "2026-12-09T21:56:20Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bdf015692be64a06ff4fe2b4d6fdc22900c43205"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 CSoC allocation: bulk assign survives another tab; activity dates in order",
-        "body": "CSA-S-039: the bulk assign review form carries its plan, so Confirm still\nassigns after the list was opened in another tab. Cases assigned to someone\nelse before Confirm bring the review back with an error summary (existing\nshortfall words; title and prefix from step 1's words). Confirm pressed\nagain on a finished assign goes back to the list.\n\nCSA-S-076: assignments, notes and decisions on a certificate are dated by\none clock: the day after the latest date on its record, and after the last\nevent on its timeline. The decision stamp takes an optional notBefore;\nv3 does not pass it, so v3 is unchanged.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T21:24:01Z",
-        "fileCount": 7,
-        "commits": [
-          {
-            "sha": "9e725841b89d24ba2730ee5ca8a8339e2d404bfe",
-            "shortSha": "9e72584",
-            "subject": "v4 CSoC allocation: bulk assign survives another tab; activity dates in order",
-            "isoDate": "2026-12-09T21:24:01Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9e725841b89d24ba2730ee5ca8a8339e2d404bfe"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "Content editor: the switch says Close editor when on, and the panel says where saved words go",
-        "body": "Copy-from-user: chat, 9 Dec 2026 (\"close editor\"; panel message, with \"for it\" confirmed)",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T20:55:03Z",
-        "fileCount": 3,
-        "commits": [
-          {
-            "sha": "5cfb7a797069c7c0f28df8a491733a0c388c618b",
-            "shortSha": "5cfb7a7",
-            "subject": "Content editor: the switch says Close editor when on, and the panel says where saved words go",
-            "isoDate": "2026-12-09T20:55:03Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/5cfb7a797069c7c0f28df8a491733a0c388c618b"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4: the prototype links stick to the top of the footer on short pages",
-        "body": "The package keeps the footer at the bottom of a short page with\nposition: sticky, but the links sat outside it and stayed under the\ncontent. They and the footer are now one sticky block.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T17:16:08Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "991a6c16e0469747d0e45f683d49094ea83a57db",
-            "shortSha": "991a6c1",
-            "subject": "v4: the prototype links stick to the top of the footer on short pages",
-            "isoDate": "2026-12-09T17:16:08Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/991a6c16e0469747d0e45f683d49094ea83a57db"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 regulator index explorations: the CSoC link opens each persona's own folder",
-        "body": "The admin user's link went to the old /admin-user/ address, which now\nredirects to first release. It now opens the exploration admin user; the\nbasic user's opens the exploration basic user without a redirect.",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T17:12:51Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "37f8b3c134c0b2696cc713efdf5d085103448d08",
-            "shortSha": "37f8b3c",
-            "subject": "v4 regulator index explorations: the CSoC link opens each persona's own folder",
-            "isoDate": "2026-12-09T17:12:51Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/37f8b3c134c0b2696cc713efdf5d085103448d08"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 regulator index: new wording for the approved and delegated people applications link",
-        "body": "Copy-from-user: chat, 9 Dec 2026",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T17:11:39Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "953875ad99abda3aa9c8a1f08fd59c603f050f97",
-            "shortSha": "953875a",
-            "subject": "v4 regulator index: new wording for the approved and delegated people applications link",
-            "isoDate": "2026-12-09T17:11:39Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/953875ad99abda3aa9c8a1f08fd59c603f050f97"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 regulator index: new wording for the delegated person applications link",
-        "body": "Copy-from-user: chat, 9 Dec 2026",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T17:00:31Z",
-        "fileCount": 1,
-        "commits": [
-          {
-            "sha": "bdca6917ab953713f867dca3cc87a5890dcf8d91",
-            "shortSha": "bdca691",
-            "subject": "v4 regulator index: new wording for the delegated person applications link",
-            "isoDate": "2026-12-09T17:00:31Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/bdca6917ab953713f867dca3cc87a5890dcf8d91"
-          }
-        ]
-      },
-      {
-        "slug": null,
-        "title": "v4 regulator index: content design wording for the two approved person links",
-        "body": "Copy-from-user: chat, 9 Dec 2026",
-        "date": "2026-12-09",
-        "isoDate": "2026-12-09T16:27:22Z",
-        "fileCount": 2,
-        "commits": [
-          {
-            "sha": "ed8c9805853cbc4ab570121f07c8888d898c0f68",
-            "shortSha": "ed8c980",
-            "subject": "v4 regulator index: content design wording for the two approved person links",
-            "isoDate": "2026-12-09T16:27:22Z",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/ed8c9805853cbc4ab570121f07c8888d898c0f68"
           }
         ]
       }
@@ -6567,6 +6553,40 @@
     "caseworking-data-comparison": [
       {
         "slug": null,
+        "title": "Match approved people and organisation names to Companies House",
+        "body": "Every accepted approved person at a Companies House company is now a\ncurrent officer of it, with that officer's name and role. Organisation\nnames that differed from Companies House take its name. The live data\nis stored once, in app/data/companies-house.json, and the mock reads it.\n\n- scripts/sync-companies-house.js fetches the data and rewrites the\n  people through the production shape.\n- Canon Europa NV gets FC012104. Conglom International and Under Armour\n  Europe are overseas companies.\n- The validator now matches surnames of two words or with extra spaces.\n- A test keeps people and names in step, with the user's exceptions.\n\nBrief: briefs/2026-12-16-companies-house-data-consistency.md",
+        "date": "2026-12-16",
+        "isoDate": "2026-12-16T16:20:10Z",
+        "fileCount": 14,
+        "commits": [
+          {
+            "sha": "802f32891bc101421a088b14a36a4bd26a39f304",
+            "shortSha": "802f328",
+            "subject": "Match approved people and organisation names to Companies House",
+            "isoDate": "2026-12-16T16:20:10Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/802f32891bc101421a088b14a36a4bd26a39f304"
+          }
+        ]
+      },
+      {
+        "slug": null,
+        "title": "A bunch of approved person content",
+        "body": "",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T17:49:47Z",
+        "fileCount": 9,
+        "commits": [
+          {
+            "sha": "9a31ad188cdcdc56a030cece0c5cec16703ea554",
+            "shortSha": "9a31ad1",
+            "subject": "A bunch of approved person content",
+            "isoDate": "2026-12-15T17:49:47Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/9a31ad188cdcdc56a030cece0c5cec16703ea554"
+          }
+        ]
+      },
+      {
+        "slug": null,
         "title": "Data: store certificates, organisations and submissions in the production shape",
         "body": "The three data files now hold each record in the shape and values the\nproduction services use, so design and engineering can talk about the\nsame fields. Every page reads them through one compatibility view\n(app/lib/data/current-shape.js), so nothing anyone sees has changed.\n\n- CSoC: case (case management), declaration (Waste Obligations),\n  organisation (Waste Organisations), persons (Account API), and\n  notInProduction for everything the prototype has that production\n  does not yet. A never-submitted CSoC has no case and no declaration.\n- Organisations: organisation, with UUID and businessCountry, plus\n  notInProduction.\n- Submissions: every current field kept; a case management wrapper\n  added to each registration, packaging data and person record.\n- v4 nation comes from the stored businessCountry; a test proves it\n  matches the old rule for every organisation.\n- The converter (scripts/production-shape/) refuses to write unless the\n  view rebuilds every record exactly. The five old data generators now\n  stop before they write.\n\nSnapshot: 1,537 pages, 0 changed. Excel exports identical.\n\nBrief: briefs/2026-12-13-production-data-shape.md",
         "date": "2026-12-14",
@@ -6939,6 +6959,23 @@
       }
     ],
     "design-system-branding": [
+      {
+        "slug": null,
+        "title": "v4 includes: group search, chrome words and the area filter into folders",
+        "body": "search/ holds the search button and the search too short words, chrome/\nthe words the layout and app/lib read (chrome, defra-internal-frontend,\npersonas), and the area filter moves into allocation/. before-content,\nfooter and changelog-modal stay at the root: every version's layout finds\nthem at version ~ \"/includes/…\". Files moved byte for byte; references\nupdated. Snapshot compare: 1592 pages, 0 changed.",
+        "date": "2026-12-15",
+        "isoDate": "2026-12-15T16:40:53Z",
+        "fileCount": 23,
+        "commits": [
+          {
+            "sha": "116453cd8bb127f883a3c329d88c2331ed3983f5",
+            "shortSha": "116453c",
+            "subject": "v4 includes: group search, chrome words and the area filter into folders",
+            "isoDate": "2026-12-15T16:40:53Z",
+            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/116453cd8bb127f883a3c329d88c2331ed3983f5"
+          }
+        ]
+      },
       {
         "slug": null,
         "title": "Load the Defra components from npm, not from GitHub",
@@ -7457,44 +7494,6 @@
             "subject": "change(v3): empty the service navigation",
             "isoDate": "2026-08-24T17:14:21+01:00",
             "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/e535dd09209fc807ef64532411bb2123f303ca64"
-          }
-        ]
-      },
-      {
-        "slug": "regulator-in-header-account-in-navigation",
-        "title": "docs(branding): update the component docs for the swapped bars",
-        "body": "The implementation doc and the component README both described the header as\nholding the signed-in person and the band as holding the regulator. Both now\ndescribe the pair the other way round, and the verbatim template and SCSS\nblocks in the doc are re-synced from source.\n\n\nClaude-Session: https://claude.ai/code/session_019tvU6b6rccLCvk6wLs7z4c",
-        "date": "2026-08-24",
-        "isoDate": "2026-08-24T14:14:51+01:00",
-        "fileCount": 10,
-        "commits": [
-          {
-            "sha": "f2f8ea7cc20ab724637c542af5fc8cbe80e14747",
-            "shortSha": "f2f8ea7",
-            "subject": "docs(branding): update the component docs for the swapped bars",
-            "isoDate": "2026-08-24T14:14:51+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/f2f8ea7cc20ab724637c542af5fc8cbe80e14747"
-          },
-          {
-            "sha": "04def917e4b22281d6eb142db90a6ee315216f5f",
-            "shortSha": "04def91",
-            "subject": "change(branding): swap the regulator and the account menu between the bars",
-            "isoDate": "2026-08-24T14:10:39+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/04def917e4b22281d6eb142db90a6ee315216f5f"
-          },
-          {
-            "sha": "061f6a5e12df40275a73d6ee00c21949cf592705",
-            "shortSha": "061f6a5",
-            "subject": "change(branding): line the regulator up with the service name",
-            "isoDate": "2026-08-24T14:01:29+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/061f6a5e12df40275a73d6ee00c21949cf592705"
-          },
-          {
-            "sha": "6d021cc2609f25bcc60506f4217651bb2ad889ac",
-            "shortSha": "6d021cc",
-            "subject": "change(branding): keep the regulator to the right on small viewports",
-            "isoDate": "2026-08-24T11:44:53+01:00",
-            "url": "https://github.com/defra-design/regulator-responsibility-prototype/commit/6d021cc2609f25bcc60506f4217651bb2ad889ac"
           }
         ]
       }
