@@ -243,6 +243,17 @@ $govuk-images-path: "/plugin-assets/govuk-frontend/dist/govuk/assets/images/";
         left: -6px;
     }
 
+    // A ticked grid box is green with a white tick, so it stands out (user, 17 Dec 2026).
+    td .govuk-checkboxes__input:checked + .govuk-checkboxes__label::before {
+        border-color: govuk-colour("green");
+        background-color: govuk-colour("green");
+    }
+
+    td .govuk-checkboxes__input:checked + .govuk-checkboxes__label::after {
+        border-color: govuk-colour("white");
+        border-top-color: transparent;
+    }
+
     // The docs pill (.app-pills .status), outlined: no fill, border in its text colour (user, 17 Dec 2026).
     .status {
         background: none;
