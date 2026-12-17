@@ -134,8 +134,6 @@ person:
     actionedBy: "{verb} by"
     actionedDate: "{verb} date"
     rejectionReason: Reason for rejection
-  # The status, when the application was approved automatically
-  autoAccepted: Auto accepted
   # Under the status of an application verified at Companies House, whatever
   # its status
   verified: Verified on Companies House
@@ -154,4 +152,14 @@ person:
   # The buttons, each followed by the person's name as hidden text
   accept: Accept
   reject: Reject
+
+# ── START feature flag: Auto accept applications verified at Companies House ──
+# Feature flag only: these words show only when "Auto accept applications
+# verified at Companies House" is ticked in the home page's feature flags
+# (a21-auto-accept).
+autoAcceptFlag:
+  section: "Feature flag only: Auto accept applications verified at Companies House"
+  # The status, when the system accepted the application
+  autoAccepted: Auto accepted
+# ── END feature flag: Auto accept applications verified at Companies House ──
 ---

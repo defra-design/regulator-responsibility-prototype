@@ -281,4 +281,7 @@ The list's status column also says "Auto accepted" with the flag on. That text i
   - S25: snapshot: no registration, packaging data, CSoC or Changes page changed.
   - Not walked, unchanged code read instead: S4, S5, S6 (Remove is not in the New view; `isAutoApproved` reads the row's `autoApproved`), S10, S14, S17, S18, S19, S20, S24, S26, S30 (a rejection's session entry gets the notified line, from the same code as S1), S32.
 - Assessments: the v4 approved people scenarios catalogue and its findings register are now stale (V4AP-S-004, -005, -037, -043, -061 hold with the flag on only). Not re-assessed.
-- Commit: see the commit with this brief.
+- Branches (user, 16 Dec 2026): kept off main so the screens tested in user research stay live. Two stacked branches:
+  - `approved-people-updates`: the Companies House check column, the verified line for any status, the Companies House history event and the notified line. No flag; auto accept stays as on main.
+  - `approved-people-auto-accept-flag`, on top of it: the `a21-auto-accept` flag, off by default, the 20 Pending, the seeded caseworker decisions, the home page checkbox and the flag's tests.
+  - Both: `npm test` exits 0 and the copy check passes.

@@ -46,7 +46,6 @@ approvedPeopleEvents:
   rejected: Rejected application
   # The events the organisation details page adds, as placeholders. Read by
   # app/routes/v4/cdp-migration.js
-  autoApproved: "[Body]"
   removed: "[Body]"
   # An organisation transferred to another regulator, then its name
   transferred: "[Body]"
@@ -55,4 +54,14 @@ approvedPeopleEvents:
   # On an accepted, rejected or auto approved event, under it: the producer
   # was notified. Read by activity.njk
   notified: "[Body]"
+
+# ── START feature flag: Auto accept applications verified at Companies House ──
+# Feature flag only: these words show only when "Auto accept applications
+# verified at Companies House" is ticked in the home page's feature flags
+# (a21-auto-accept). Read by app/routes/v4/cdp-migration.js
+autoAcceptFlag:
+  section: "Feature flag only: Auto accept applications verified at Companies House"
+  # The approved people history event when the system accepted the application
+  autoApproved: "[Body]"
+# ── END feature flag: Auto accept applications verified at Companies House ──
 ---
