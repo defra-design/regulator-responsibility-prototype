@@ -472,7 +472,7 @@
                      every cell. #}
                   {% if option.featureFlags %}
                     {% set _grid = featureFlagGrid %}
-                    <form method="post" action="/v4/feature-flags" novalidate class="index__feature-flags" id="feature-flags-form">
+                    <form method="post" action="/v4/feature-flags" novalidate class="index__feature-flags app-pills" id="feature-flags-form">
                       <div class="moj-scrollable-pane" role="region" tabindex="0">
                         <table class="govuk-table">
                           <caption class="govuk-table__caption govuk-table__caption--s">
@@ -491,7 +491,7 @@
                             {% for row in _grid.rows %}
                               <tr class="govuk-table__row">
                                 <th scope="row" class="govuk-table__header govuk-!-font-size-16">
-                                  {% if row.group %}<div class="govuk-!-margin-bottom-1">{{ govukTag({ text: row.group, classes: "govuk-tag--grey" }) }}</div>{% endif %}
+                                  {% if row.group %}<div class="govuk-!-margin-bottom-1"><span class="status status--neutral">{{ row.group }}</span></div>{% endif %}
                                   {{ row.label }}
                                   {% if row.hint %}<div class="govuk-hint govuk-!-margin-bottom-0">{{ row.hint }}</div>{% endif %}
                                 </th>
