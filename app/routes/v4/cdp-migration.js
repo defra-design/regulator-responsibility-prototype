@@ -273,7 +273,7 @@ function resubmissionTree (req, wf) {
 }
 
 // Filtering submissions by area (brief 2026-11-19-allocation-by-region): a
-// home page feature flag, off by default, for the admin user on registration
+// home page feature flag, off by default, for every user on registration
 // and packaging data only. The chosen area is held in the session (the kit
 // stores the form's a21-area), so it stays across tabs, sort, pages, lanes
 // and both lists until All areas is chosen. Rows always carry their `area`;
@@ -282,7 +282,7 @@ function resubmissionTree (req, wf) {
 // one key both workflows share (S33).
 var AREA_KEY = 'a21-area'
 function areaFilterOn (req, wf) {
-  return featureFlags.isOn(req.session.data, 'area-filter', wf) && allocationLayer.isAdmin(req)
+  return featureFlags.isOn(req.session.data, 'area-filter', wf)
 }
 function chosenArea (req, wf) {
   var value = req.session.data[AREA_KEY]
