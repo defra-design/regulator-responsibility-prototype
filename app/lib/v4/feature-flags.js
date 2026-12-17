@@ -59,6 +59,7 @@ function grid (data) {
     workflows: FLAGS.workflows,
     rows: FLAGS.rows.map(function (r) {
       return {
+        group: r.group,
         label: r.label,
         hint: r.hint,
         cells: FLAGS.workflows.map(function (w) {

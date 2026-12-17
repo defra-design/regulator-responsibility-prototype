@@ -491,6 +491,7 @@
                             {% for row in _grid.rows %}
                               <tr class="govuk-table__row">
                                 <th scope="row" class="govuk-table__header govuk-!-font-size-16">
+                                  {% if row.group %}<div class="govuk-!-margin-bottom-1">{{ govukTag({ text: row.group, classes: "govuk-tag--grey" }) }}</div>{% endif %}
                                   {{ row.label }}
                                   {% if row.hint %}<div class="govuk-hint govuk-!-margin-bottom-0">{{ row.hint }}</div>{% endif %}
                                 </th>

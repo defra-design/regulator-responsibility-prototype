@@ -7,9 +7,9 @@
     { "id": "approved-persons", "label": "Approved people" }
   ],
   "rows": [
-    { "id": "assign-others", "label": "Assign to others", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
-    { "id": "team-workload", "label": "Team workload", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
-    { "id": "area-filter", "label": "Filtering submissions by area", "hint": "Admin user only.", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-area-filter", "on": "on", "off": "off" } },
+    { "id": "assign-others", "group": "Allocation", "label": "Assign to others", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
+    { "id": "team-workload", "group": "Allocation", "label": "Team workload", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
+    { "id": "area-filter", "group": "Allocation", "label": "Filtering submissions by area", "hint": "Admin user only.", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-area-filter", "on": "on", "off": "off" } },
     { "id": "history", "label": "Case notes", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
     { "id": "historical-submissions", "label": "Historical submissions", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
     { "id": "tree-view", "label": "Use tree view to display re-submissions and previous submissions", "workflows": ["registration", "packaging-data"], "from": { "key": "resubmissions", "on": "tree", "off": "column" } },
