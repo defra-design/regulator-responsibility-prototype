@@ -15,7 +15,7 @@ note:
   error: Enter a note
   # A note over the 4,000-character limit, CSoC all users only (R14)
   tooLong: "[Placeholder text]"
-  button: Add note
+  button: Save note
   lead: Note added
 assignedTo: "Assigned to {name}"
 by: "by {name}"
@@ -52,8 +52,8 @@ approvedPeopleEvents:
   # A verified new application's Companies House outcome, at submission
   companiesHouseVerified: "[Body]"
   # On an accepted, rejected or auto approved event, under it: the producer
-  # was notified. Read by activity.njk
-  notified: "[Body]"
+  # was notified. Read by activity.njk, which renders the <br> as HTML
+  notified: "An email has been sent to the organisation.<br><br>\"Insert email content here\""
 
 # ── START feature flag: Auto accept applications verified at Companies House ──
 # Feature flag only: these words show only when "Auto accept applications
