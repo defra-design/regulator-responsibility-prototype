@@ -1291,6 +1291,8 @@ var chChecks = require('../../data/v4-companies-house-checks.json').new
 function organisationTypeFor (record) {
   return (record && record.organisationType) || null
 }
+// The organisation types that have a Companies House number (user, 17 Dec 2026).
+var COMPANIES_HOUSE_TYPES = ['UK limited company', 'Limited liability partnership', 'Limited partnership', 'Overseas organisation registered with Companies House']
 
 // One approved person per organisation (user, 3 Dec 2026). Under the V1
 // change process the old approved person is removed before the new one comes
@@ -3980,8 +3982,8 @@ function registerCdpMigrationRoutes (router) {
         // The record's organisationType (Companies House Company, Sole
         // Trader), as the live enrolment request page shows it (user, 3 Dec 2026).
         organisationType: organisationTypeFor(record),
-        // Only a Companies House company has a Companies House number (user, 3 Dec 2026).
-        showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House company',
+        // Only a Companies House type has a Companies House number (user, 3 Dec 2026).
+        showCompaniesHouse: !organisationTypeFor(record) || COMPANIES_HOUSE_TYPES.indexOf(organisationTypeFor(record)) !== -1,
         decisionRefused: decisionRefused,
         // Once, after Assign to me or Unassign in the Assigned to row.
         assignSuccess: assignSuccess,
@@ -4294,5 +4296,6 @@ module.exports = {
   apHeldBack,
   // A getter, so the words are read when asked for, not when the file loads.
   get REJECTION_REASONS () { return rejectionReasons(pageContent.load) },
-  REPLACED_AP_IDS
+  REPLACED_AP_IDS,
+  COMPANIES_HOUSE_TYPES
 }
