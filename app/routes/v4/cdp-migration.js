@@ -1293,6 +1293,8 @@ var chChecks = require('../../data/v4-companies-house-checks.json').new
 function organisationTypeFor (record) {
   return (record && record.organisationType) || null
 }
+// The organisation types that have a Companies House number (user, 17 Dec 2026).
+var COMPANIES_HOUSE_TYPES = ['UK limited company', 'Limited liability partnership', 'Limited partnership', 'Overseas organisation registered with Companies House']
 
 // One approved person per organisation (user, 3 Dec 2026). Under the V1
 // change process the old approved person is removed before the new one comes
@@ -1352,10 +1354,35 @@ function chCheckWords () {
 function apActivityLabels () {
   var activityWords = pageContent.pageContent('v4/includes/allocation/activity')
   return Object.assign({}, allocationWorkflows.approvedPersonsActivityLabels(), {
-    autoApproved: activityWords.approvedPeopleEvents.autoApproved,
+    autoApproved: activityWords.autoAcceptFlag.autoApproved,
+    companiesHouseVerified: activityWords.approvedPeopleEvents.companiesHouseVerified,
     removed: activityWords.approvedPeopleEvents.removed,
     transferred: activityWords.approvedPeopleEvents.transferred
   })
+}
+
+// Auto-accept is iteration 2 (Confluence v26 BR-13), behind a home page flag,
+// off by default, so iteration 1 is what a developer sees (brief
+// 2026-12-16-approved-people-auto-accept-flag).
+function autoAcceptOn (req) {
+  return !!req && featureFlags.isOn(req.session.data, 'auto-accept', 'approved-persons')
+}
+
+// A verified new approved person as the flag has them. Off: the 20 marked
+// pendingWhenAutoAcceptOff wait in Unassigned, dated like any pending
+// application, and the other verified ones were accepted by a caseworker. On:
+// as the data, auto accepted. One of the 20 that a person decided this
+// session stays a person's decision either way (S2, S3).
+function apPersonForFlag (person, record, flagOn, bag) {
+  var entry = person.type === 'Approved person' ? chChecks[person.id] : null
+  if (!entry || entry.check !== 'verified') return person
+  if (entry.pendingWhenAutoAcceptOff && (!flagOn || bag[person.id])) {
+    return applications.recentPending(Object.assign({}, person, { applicationStatus: 'Pending', decision: null }), new Date())
+  }
+  if (!flagOn && person.applicationStatus === 'Accepted' && !person.decision) {
+    return Object.assign({}, person, { decision: seededDecision({ refNumber: person.id, date: person.applicationDate || record.date }, 'Accepted') })
+  }
+  return person
 }
 
 // The check result for one application: a new approved person's from the
@@ -1395,6 +1422,7 @@ function loadRequests (req, uncapped, scope) {
   var transfers = req ? (req.session.data[AP_SESSION.TRANSFERS] || {}) : {}
   var demoted = demotedOrgIds(req)
   var removedIds = removedPersonIds(req)
+  var flagOn = autoAcceptOn(req)
   var rows = []
   var tagWords = chCheckWords()
   // Another nation's producers are never this regulator's, as a transfer.
@@ -1405,9 +1433,10 @@ function loadRequests (req, uncapped, scope) {
     // already decided stays on record in Completed.
     if (a.person.type === 'Delegated person' && demoted.indexOf(record.orgId) !== -1 &&
       (a.person.applicationStatus || 'Pending') === 'Pending') return
-    var person = withApplicationOverride(a.person, bag)
+    var person = withApplicationOverride(apPersonForFlag(a.person, record, flagOn, bag), bag)
     var check = chCheckFor(a.person, record, tagWords)
-    var autoApproved = check.key === 'verified' && person.status === 'Accepted'
+    // Only with the flag on, and never one a person decided this session.
+    var autoApproved = flagOn && check.key === 'verified' && person.status === 'Accepted' && !bag[person.id]
     var status = person.status
     // Removed after the decision: flagged in the status column (user, 3 Dec 2026).
     // Wording and grey tag from v3 producer-view/version-2 section-approved-persons.njk:30.
@@ -1905,24 +1934,32 @@ function apHistoryFor (req, orgId) {
   var items = []
   function sortKey (date, time) { return toIsoDateTime(date, time) || '' }
   var tagWords = chCheckWords()
+  var flagOn = autoAcceptOn(req)
   applications.getApplicants(function (o) { return String(o) !== String(orgId) }, { withEnrolments: true, recentPending: true }).forEach(function (a) {
-    var p = a.person
+    var p = apPersonForFlag(a.person, a.record, flagOn, bag)
     var date = p.applicationDate || a.record.date
     var check = chCheckFor(p, a.record, tagWords)
     items.push({ kind: 'system', event: 'submitted', detail: p.name, dateText: date, timeText: p.applicationTime, sortKey: sortKey(date, p.applicationTime) })
-    // No separate check row: it repeated the submission row (user, 3 Dec 2026).
-    if (check.key === 'verified' && p.applicationStatus === 'Accepted') {
-      items.push({ kind: 'system', event: 'autoApproved', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
+    // The Companies House outcome from submission, whoever decides it
+    // (Confluence v26 BR-03; brings back the row dropped on 3 Dec 2026).
+    if (check.key === 'verified') {
+      items.push({ kind: 'system', event: 'companiesHouseVerified', detail: p.name, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'a' })
+    }
+    // notified: the producer was told, on the decision row (FR-22 to FR-24,
+    // user 16 Dec 2026). Every notification shows as sent.
+    if (flagOn && check.key === 'verified' && p.applicationStatus === 'Accepted') {
+      items.push({ kind: 'system', event: 'autoApproved', detail: p.name, notified: true, dateText: date, sortKey: sortKey(date, p.applicationTime) + 'b' })
     } else if (p.applicationStatus === 'Accepted' || p.applicationStatus === 'Rejected') {
       var seeded = p.decision || seededDecision({ refNumber: p.id, date: date }, p.applicationStatus)
-      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, reason: seeded.reason, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
+      if (seeded) items.push({ kind: 'system', event: p.applicationStatus.toLowerCase(), detail: p.name, by: seeded.by, reason: seeded.reason, notified: true, dateText: seeded.date, timeText: seeded.time, sortKey: sortKey(seeded.date, seeded.time) })
     }
     // Removed after acceptance, from the data: on record as a session removal is.
     if (p.removal) {
       items.push({ kind: 'system', event: 'removed', detail: p.name, by: p.removal.by, reason: p.removal.reason, dateText: p.removal.date, timeText: p.removal.time, sortKey: sortKey(p.removal.date, p.removal.time) })
     }
     ;((bag[p.id] || {}).historyEntries || []).forEach(function (entry, i) {
-      items.push({ kind: 'system', event: String(entry.action).toLowerCase(), detail: p.name, by: entry.by, reason: entry.reason, dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time), seq: 2 * i + 1 })
+      var event = String(entry.action).toLowerCase()
+      items.push({ kind: 'system', event: event, detail: p.name, by: entry.by, reason: entry.reason, notified: event === 'accepted' || event === 'rejected', dateText: entry.date, timeText: entry.time, sortKey: sortKey(entry.date, entry.time), seq: 2 * i + 1 })
     })
   })
   // No separate notified row: it repeated the decision or removal (user, 16 Dec 2026).
@@ -2972,14 +3009,15 @@ function registerCdpMigrationRoutes (router) {
     organisation: function (r) { return String(r.organisation || '').toLowerCase() },
     organisationId: function (r) { return String(r.submissionId || '') },
     organisationType: function (r) { return String(r.check.organisationType || '').toLowerCase() },
-    dateSubmitted: function (r) { return r.applicationAt || '' }
+    dateSubmitted: function (r) { return r.applicationAt || '' },
+    companiesHouseCheck: function (r) { return r.check.sortValue }
   }, ALLOCATION_SORT_COLUMNS)
 
   // One row per request, not per person. Newest first: regulators find a
   // request by when it arrived, not by type, so the list has no type filter.
   // The Type cell says instead whether a request holds one person or several.
   router.get([BASE + '/approved-persons', BASE + '/approved-persons/index'], function (req, res) {
-    var requests = apAllocation.stamp(req, loadRequests(req, false, 'new'))
+    var requests = releaseAutoAccepted(req, apAllocation.stamp(req, loadRequests(req, false, 'new')))
     var sort = newestFirst('applicationAt', 'organisation')
 
     // Shown once, straight after a transfer.
@@ -3041,6 +3079,16 @@ function registerCdpMigrationRoutes (router) {
     if (apAllocation.holds(req, request.id)) return false
     apAllocation.refuse(req, request.id)
     return true
+  }
+
+  // With the flag on, one of the 20 someone held is auto accepted: a decided
+  // case is held by no one, so its holder goes (S11, S12). rows: stamped.
+  function releaseAutoAccepted (req, rows) {
+    return rows.map(function (r) {
+      if (!r.autoApproved || !r.allocatedTo) return r
+      apAllocation.release(req, r.id)
+      return Object.assign({}, r, { allocatedTo: null, allocatedToName: null })
+    })
   }
 
   // Who may transfer: any user, on any new approved person application, and
@@ -3911,6 +3959,7 @@ function registerCdpMigrationRoutes (router) {
     // Each applicant's application, with whether this user can decide it
     // (allocation) and whether it waits on the request's approved person.
     var requests = loadRequests(req, true).filter(function (r) { return r.submissionId === organisation.orgId })
+    releaseAutoAccepted(req, apAllocation.stamp(req, requests))
     // The first new application: transfer moves the whole organisation.
     var transferable = requests.filter(function (r) { return canTransfer(r, req) })[0]
     var applicationsById = {}
@@ -3965,8 +4014,8 @@ function registerCdpMigrationRoutes (router) {
         // The record's organisationType (Companies House Company, Sole
         // Trader), as the live enrolment request page shows it (user, 3 Dec 2026).
         organisationType: organisationTypeFor(record),
-        // Only a Companies House company has a Companies House number (user, 3 Dec 2026).
-        showCompaniesHouse: !organisationTypeFor(record) || organisationTypeFor(record) === 'Companies House company',
+        // Only a Companies House type has a Companies House number (user, 3 Dec 2026).
+        showCompaniesHouse: !organisationTypeFor(record) || COMPANIES_HOUSE_TYPES.indexOf(organisationTypeFor(record)) !== -1,
         decisionRefused: decisionRefused,
         // Once, after Assign to me or Unassign in the Assigned to row.
         assignSuccess: assignSuccess,
@@ -4277,7 +4326,9 @@ module.exports = {
   loadRequests,
   searchApplications,
   apHeldBack,
+  apHistoryFor,
   // A getter, so the words are read when asked for, not when the file loads.
   get REJECTION_REASONS () { return rejectionReasons(pageContent.load) },
-  REPLACED_AP_IDS
+  REPLACED_AP_IDS,
+  COMPANIES_HOUSE_TYPES
 }

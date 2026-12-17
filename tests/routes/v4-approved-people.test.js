@@ -1,6 +1,6 @@
 // v4 approved people, one row per application with a Companies House check
 // (brief 2026-12-03-approved-people-companies-house-verification).
-const { loadRequests, searchApplications, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS } = require('../../app/routes/v4/cdp-migration')
+const { loadRequests, searchApplications, apHeldBack, REJECTION_REASONS, REPLACED_AP_IDS, COMPANIES_HOUSE_TYPES } = require('../../app/routes/v4/cdp-migration')
 const checks = require('../../app/data/v4-companies-house-checks.json').new
 
 const rows = loadRequests(null)
@@ -18,8 +18,11 @@ test('a delegated person waits while the organisation\'s approved person is pend
   expect(apHeldBack(ap, rows)).toBe(false)
 })
 
-test('only verified new approved people are auto-approved, and no person is named as the decider', () => {
-  const auto = rows.filter(r => r.autoApproved)
+// Auto-accept is iteration 2, behind a flag (brief 2026-12-16-approved-people-auto-accept-flag).
+const flagOn = () => ({ session: { data: { 'ff-auto-accept-approved-persons': 'on' } } })
+
+test('with the auto-accept flag on, only verified new approved people are auto-approved, and no person is named as the decider', () => {
+  const auto = loadRequests(flagOn()).filter(r => r.autoApproved)
   expect(auto.map(r => r.id).sort()).toEqual(Object.keys(checks).filter(id => checks[id].check === 'verified').sort())
   auto.forEach(r => {
     expect(r.applicationStatus).toBe('Accepted')
@@ -63,7 +66,7 @@ test('the organisation page reads every application, so the cap never splits an 
 })
 
 test('a person removed after being accepted shows Removed in the status column', () => {
-  const req = { session: { data: { 'a21org-removed-person-ids': ['app-9218'] } } }
+  const req = { session: { data: { 'a21org-removed-person-ids': ['app-9218'], 'ff-auto-accept-approved-persons': 'on' } } }
   const after = loadRequests(req, true)
   const removed = after.find(r => r.id === 'app-9218')
   expect(removed.displayStatus).toBe('Removed')
@@ -89,9 +92,13 @@ describe('approved people agree with the central data', () => {
   const { enrolments } = require('../../app/lib/data/applications')
   const all = loadRequests(null, true)
   const isoOf = d => { const x = new Date(d); return isNaN(x) ? null : x.toISOString().slice(0, 10) }
+  // The 20 held back with the auto-accept flag off are at organisations with
+  // submissions, dated in the last 28 days: an inconsistency the user accepted
+  // (brief 2026-12-16-approved-people-auto-accept-flag, option 1).
+  const heldBack = r => !!(checks[r.id] && checks[r.id].pendingWhenAutoAcceptOff)
 
   test('a new application is the organisation\'s first approved person, made before any submission', () => {
-    all.filter(r => r.check.isNew).forEach(r => {
+    all.filter(r => r.check.isNew && !heldBack(r)).forEach(r => {
       const records = subs.filter(s => s.orgId === r.submissionId).concat(enrolments.filter(e => e.orgId === r.submissionId))
       const others = new Set(records.flatMap(s => s.persons || []).filter(p => p.type === 'Approved person' && p.id !== r.id).map(p => p.id))
       expect([r.submissionId, others.size]).toEqual([r.submissionId, 0])
@@ -101,7 +108,7 @@ describe('approved people agree with the central data', () => {
   })
 
   test('a pending new application belongs to an organisation with no submissions', () => {
-    all.filter(r => r.check.isNew && r.applicationStatus === 'Pending')
+    all.filter(r => r.check.isNew && r.applicationStatus === 'Pending' && !heldBack(r))
       .forEach(r => expect([r.submissionId, subs.some(s => s.orgId === r.submissionId)]).toEqual([r.submissionId, false]))
   })
 
@@ -109,9 +116,9 @@ describe('approved people agree with the central data', () => {
     all.filter(r => r.check.isNew).forEach(r => {
       const org = orgs[r.submissionId]
       if (r.check.key === 'not-on-companies-house') {
-        expect([r.submissionId, r.record.organisationType === 'Companies House company', !!org.companyNumber]).toEqual([r.submissionId, false, false])
+        expect([r.submissionId, COMPANIES_HOUSE_TYPES.includes(r.record.organisationType), !!org.companyNumber]).toEqual([r.submissionId, false, false])
       } else {
-        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'Companies House company', true])
+        expect([r.submissionId, r.record.organisationType, !!org.companyNumber]).toEqual([r.submissionId, 'UK limited company', true])
       }
     })
   })

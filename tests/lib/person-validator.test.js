@@ -194,6 +194,35 @@ describe('namesMatch', () => {
   test('case insensitive: "graham king" matches "KING, GRAHAM"', () => {
     expect(namesMatch('graham king', 'KING, GRAHAM')).toBe(true)
   })
+
+  test('surname of two words: "Paul Van Danzig" matches "VAN DANZIG, Paul Barry"', () => {
+    expect(namesMatch('Paul Van Danzig', 'VAN DANZIG, Paul Barry')).toBe(true)
+  })
+
+  test('extra spaces in a Companies House surname: "Kenny Adeoje Adeoje" matches "ADEOJE   ADEOJE, Kenny"', () => {
+    expect(namesMatch('Kenny Adeoje Adeoje', 'ADEOJE   ADEOJE, Kenny')).toBe(true)
+  })
+
+  test('"Paul Danzig" does NOT match "VAN DANZIG, Paul"', () => {
+    expect(namesMatch('Paul Danzig', 'VAN DANZIG, Paul')).toBe(false)
+  })
+})
+
+describe('LLP members', () => {
+  test('a Member matches an LLP designated member', () => {
+    const result = validatePerson({ id: 'p1', name: 'Stephen Gillies', type: 'Approved person', role: 'Member' }, [{ name: 'GILLIES, Stephen', role: 'llp-designated-member' }])
+    expect(result.status).toBe('green')
+  })
+
+  test('a Member matches an LLP member', () => {
+    const result = validatePerson({ id: 'p1', name: 'Stephen Gillies', type: 'Approved person', role: 'Member' }, [{ name: 'GILLIES, Stephen', role: 'llp-member' }])
+    expect(result.status).toBe('green')
+  })
+
+  test('a Member does NOT match a director', () => {
+    const result = validatePerson({ id: 'p1', name: 'Stephen Gillies', type: 'Approved person', role: 'Member' }, [{ name: 'GILLIES, Stephen', role: 'director' }])
+    expect(result.status).toBe('amber')
+  })
 })
 
 // ============================================

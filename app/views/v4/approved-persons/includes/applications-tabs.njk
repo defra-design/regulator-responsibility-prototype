@@ -5,8 +5,10 @@
    One row per application (brief 2026-12-03-approved-people-companies-
    house-verification). New approved person applications only, so no Role
    or Application type column (briefs/2026-12-07-approved-people-three-pages.md,
-   C2 and question 7). No Companies House column: an auto-approved row's
-   status says Auto accepted (user, 3 Dec 2026).
+   C2 and question 7). A Companies House check column on every tab, flag on
+   or off, so a verified application can be told apart without opening it
+   (brief 2026-12-16-approved-people-auto-accept-flag). With the auto-accept
+   flag on, an auto-approved row's status says Auto accepted.
 
    The enrolment allocation mirror's tabs with the allocation
    removed: no "Assigned to me" tab, no "Assigned to" column, no
@@ -78,6 +80,7 @@
             {{ wrcSortingColumnHeader({ columnName: "organisation", columnLabel: _words.columns.orgName, sort: listSort, firstColumn: true }) }}
             {{ wrcSortingColumnHeader({ columnName: "organisationId", columnLabel: _words.columns.orgId, sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "organisationType", columnLabel: _words.columns.organisationType, sort: listSort }) }}
+            {{ wrcSortingColumnHeader({ columnName: "companiesHouseCheck", columnLabel: _words.columns.companiesHouseCheck, sort: listSort }) }}
             {{ wrcSortingColumnHeader({ columnName: "dateSubmitted", columnLabel: _words.columns.dateSubmitted, sort: listSort, defaultDirection: "desc" if id == "completed" else "asc" }) }}
             {{ alloc.headTrail(kind, null, kind != 'own' and kind != 'completed', listSort) }}
           </tr>
@@ -92,6 +95,8 @@
               {# Tells a Companies House company (needs checking by hand when
                  it is pending) from one not on Companies House (user, 4 Dec 2026). #}
               <td class="govuk-table__cell">{{ app.check.organisationType or _words.notProvided }}</td>
+              {# The organisation page's icons; Other company type has none (user, 16 Dec 2026). #}
+              <td class="govuk-table__cell" data-sort-value="{{ app.check.sortValue }}">{{ app.check.tagText }}{% if app.check.key == "verified" %}<span class="v4-verified-tick" aria-hidden="true"></span>{% elif app.check.key == "entered-by-hand" %}<span class="v4-not-verified-icon" aria-hidden="true"></span>{% endif %}</td>
               <td class="govuk-table__cell" data-sort-value="{{ app.applicationAt }}">{{ app.applicationDate or '—' }}</td>
               {{ alloc.rowTrail(kind, app, app.displayStatus, app.displayStatusClass, null, kind != 'own' and kind != 'completed') }}
             </tr>

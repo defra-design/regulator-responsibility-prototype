@@ -243,6 +243,16 @@ page width. `a21-page-width` (`wide` puts every v4 page, chrome included, at
 setting for all of v4. CSoC Iteration 2 ignores the grid, and the CSoC
 exploration's admin user keeps `?view=future`. Brief:
 `briefs/2026-12-15-feature-flag-grid.md`.
+Auto accept is a grid row for approved people only (`ff-auto-accept-approved-persons`;
+the old switch `?a21-auto-accept=on|off` still works). It is iteration 2's
+auto-accept (Confluence v26 BR-13). Off is iteration 1, what
+developers build: every new application is decided by a person, the 20 newest
+verified applications at organisations with no delegated people
+(`pendingWhenAutoAcceptOff` in `app/data/v4-companies-house-checks.json`) wait
+in Unassigned, and the other verified ones were accepted by a caseworker. On:
+verified applications are Auto accepted, as before. One flag per iteration 2
+item, not one iteration switch, in case delivery plans change (user, 16 Dec
+2026). Brief: `briefs/2026-12-16-approved-people-auto-accept-flag.md`.
 
 **Each producer's own files (19 Nov 2026).** The Download links on
 registration and packaging data details, and on every Submission history row,

@@ -33,6 +33,7 @@ const NATION_VALUE = 'a nation value worked out from the data and matched, not a
 const PERIOD_VALUE = 'a submission period value, matched against the data and built into one, not a label (user, 9 Dec 2026)'
 const DOC_TYPE_VALUE = 'a document type value a submission carries, matched, not a label (user, 9 Dec 2026)'
 const PRODUCER_TYPE_VALUE = 'a producer type value held in the data (typeLabel) and matched, not a label (user, 9 Dec 2026: data values stay)'
+const ORG_TYPE_VALUE = 'an organisation type value held in the data (organisationType) and matched, not a label (user, 17 Dec 2026)'
 const PERSON_TYPE_VALUE = 'a person type value held in the data (person.type) and matched, not a label (user, 9 Dec 2026: data values stay)'
 const CSOC_EXPORT = "the CSoC Excel export's column headings, fixed values and file name, which stay in the route: the export is a file, not a page (user, 9 Dec 2026)"
 const HTTP_HEADER = 'the start of the HTTP header that names a downloaded file: code, not words'
@@ -99,6 +100,10 @@ const ALLOWED_IN = {
     '"attachment; filename=\\""': CSOC_EXPORT
   },
   'app/routes/v4/cdp-migration.js': {
+    '"UK limited company"': ORG_TYPE_VALUE,
+    '"Limited liability partnership"': ORG_TYPE_VALUE,
+    '"Limited partnership"': ORG_TYPE_VALUE,
+    '"Overseas organisation registered with Companies House"': ORG_TYPE_VALUE,
     '"Compliance scheme"': PRODUCER_TYPE_VALUE,
     '"Large producer"': PRODUCER_TYPE_VALUE,
     '"Small producer"': PRODUCER_TYPE_VALUE,

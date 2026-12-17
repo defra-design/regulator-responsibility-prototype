@@ -50,9 +50,9 @@ describe('Mock mode (no API key)', () => {
     expect(result.success).toBe(true)
     expect(result.data.officers).toBeDefined()
     expect(Array.isArray(result.data.officers)).toBe(true)
-    // Aluminium Packaging has 5 active officers, none resigned
-    expect(result.data.officers.length).toBe(5)
-    expect(result.data.activeCount).toBe(5)
+    // Aluminium Packaging has 10 current officers in app/data/companies-house.json (fetched 16 Dec 2026)
+    expect(result.data.officers.length).toBe(10)
+    expect(result.data.activeCount).toBe(10)
   })
 
   test('getCompanyOfficers returns not_found for unknown company (CHAPI-04)', async () => {
@@ -87,8 +87,9 @@ describe('Mock mode (no API key)', () => {
 
   test('officer names are in "SURNAME, Forename" format', async () => {
     const result = await getCompanyOfficers('02837918')
-    for (const officer of result.data.officers) {
-      expect(officer.name).toMatch(/^[A-Z]+, [A-Z]/)
+    // Officers that are companies (corporate-*) have no forename.
+    for (const officer of result.data.officers.filter(o => !o.role.startsWith('corporate'))) {
+      expect(officer.name).toMatch(/^[A-Z][A-Z' -]*, [A-Z]/)
     }
   })
 

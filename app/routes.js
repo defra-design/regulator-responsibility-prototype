@@ -813,7 +813,7 @@ const DOCS_SECTIONS = [
   {
     slug: 'cdp-approved-people',
     title: 'Approved and delegated people',
-    key: ['approved-person-enrolment-requirements', 'cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options', 'approved-people-process-map', 'cdp-user-flows-new-approved-people-applications', 'approved-people-sitemap', 'approved-people-prototype-gaps-v4', 'v4-approved-people-accessibility', 'v4-approved-people-error-and-empty-states']
+    key: ['cdp-option-2-1-approved-people-side-by-side', 'manage-people-design-options', 'approved-people-process-map', 'cdp-user-flows-new-approved-people-applications', 'approved-people-sitemap', 'approved-people-prototype-gaps-v4', 'v4-approved-people-accessibility', 'v4-approved-people-error-and-empty-states']
   },
   {
     slug: 'allocation',

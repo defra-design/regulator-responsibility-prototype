@@ -1,6 +1,6 @@
 ---
 name: feature-breakdown
-description: Breaks a new workflow, page or change into the features and building blocks it needs. For each one, it says whether it already exists in the prototype or a component library (reuse as is, extend) or is new. It then stack-ranks them in dependency order, so product and engineering can see what needs doing and in what order. Use at the start of a piece of work, at stage 3 (Approach) of a brief, or when the user says "break this down", "what features does this need", "what do we need to build", "what already exists for this", "what is new here", "stack rank", "feature breakdown", "building blocks", or "what are the parts of this page". It works at two levels. Micro is a feature added to a page that exists, or new behaviour on something that exists. Macro is the core building blocks of a new page or journey. Returns a ranked table and Mermaid diagrams (where each part sits, and the build order) for the brief's Approach section or for chat. When the request is unclear, it returns clarifying questions for the caller to ask the user, plus the rows that hold whatever the answers are. Read only.
+description: Breaks a new workflow, page or change into the features and building blocks it needs. For each one, it says whether it already exists in the prototype or a component library (reuse as is, extend) or is new. It then stack-ranks them in dependency order, so product and engineering can see what needs doing and in what order. Use at the start of a piece of work, at stage 3 (Approach) of a brief, or when the user says "break this down", "what features does this need", "what do we need to build", "what already exists for this", "what is new here", "stack rank", "feature breakdown", "building blocks", or "what are the parts of this page". It works at two levels. Micro is a feature added to a page that exists, or new behaviour on something that exists. Macro is the core building blocks of a new page or journey. Returns a ranked table and a Mermaid diagram of the user's journey, showing what is new or changed for the user as areas with sub-areas like the capability maps, with the components each part uses, for the brief's Approach section or for chat. When the request is unclear, it returns clarifying questions for the caller to ask the user, plus the rows that hold whatever the answers are. Read only.
 tools: Read, Glob, Grep
 model: sonnet
 ---
@@ -121,32 +121,81 @@ If two rows depend on each other, they **must ship together**. Work out their la
 
 When the ranking is done, number the IDs in rank order, so F1 is rank 1. Give each row a one-line reason that names the step that decided it. For example: "Layer 1: the list reads this field", or "Layer 2, New, 2 needs".
 
-## 5. Draw the diagrams
+## 5. Draw the user journey
 
-Stakeholders read the diagrams first, so they must stand on their own. Return each one as a Mermaid `flowchart` block in the report. You are read only, so never write them to a file. Briefs and `app/docs/` Markdown render Mermaid as it is.
+Stakeholders read the diagram first, so it shows the change as the user meets it, not as it is built. Draw one diagram, "The user's journey", at both levels. The Stack rank table and "Build first" carry the build order. Return it as a Mermaid block in the report. You are read only, so never write it to a file. Briefs and `app/docs/` Markdown render Mermaid as it is.
 
-**Node label:** ID, the plain words from the Feature cell (at most 6 words), and the class as one word, New, Extend or Reuse: `F5["F5 · Copy request · New"]`. IDs follow rank, so the ID is the rank. No file paths, code names or values. Never put `"`, `(`, `)`, `[` or `]` inside a label or a `subgraph` title. Keep each `subgraph` title to 4 words or fewer, because Mermaid cuts off a title wider than its column. Context nodes take IDs C1, C2 and so on, with no class word.
+**Layout: areas with sub-areas, as in the capability maps.** The reference is the direct registrants capability map (`app/docs/caseworking/product/_casework-model-diagram.html`). Its areas are stacked top to bottom with an arrow between each. Every area is a bordered panel with an uppercase label, and its sub-areas are cards in a row inside it. Here an area is a stage of the task, and a sub-area is one thing the user does or sees in it.
 
-**Micro: one diagram, "What changes".** `flowchart LR`. One `subgraph` for the page that changes, holding its features from the table. Put features that sit on another page (a home page flag) or on no page (a route, a helper) in a second `subgraph`, "Elsewhere". A solid arrow goes from the row that comes first to the row that needs it: `F1 --> F5`. Add each other page or route from "Also uses this" as a context node, joined to the part it shares with a dotted arrow: `F6 -.->|also used by| C1`. If there would be more than 20 arrows, draw the macro diagrams instead and say why.
+**Start:** one rounded node for the user, from the brief's "Who", with an arrow into the first area: `U(["Regulator with applications to check by hand"]) -->|starts in| A1`.
 
-**Macro: two diagrams, with no arrows.** At this size, arrows turn into a tangle. The Stack rank table holds every dependency.
-1. **"Where it sits":** one `subgraph` column for each page, in the order the user meets them. Put "Shared rules, no page" as the first column, if there is one. Each column holds that page's features. Name each context page from "Also uses this" as a grey node in a last column, "Shares a part".
-2. **"Build order":** one `subgraph` column for each layer from step 4, titled "Layer 1: first", "Layer 2" and so on, to "Layer N: last". Each column holds that layer's features, in rank order. No context nodes.
+**Areas:** 1 to 4, in the order the user meets them, named in the user's words in capitals, 3 words or fewer: "FINDING WORK", "ASSIGNING WORK". Join them with solid arrows, area to area: `A1 --> A2`. Label an arrow only when it says how the areas link, in 4 words or fewer: `A2 -->|assigned work appears in| A3`. Never draw an arrow to or from a card: it breaks the rows.
 
-Mermaid draws unlinked columns right to left. So use `flowchart TB`, give no `direction` inside a subgraph, draw no link between subgraphs, and **declare the columns last first**. Put `%% Columns are declared last first, so they read left to right.` as the first line after `flowchart TB`.
+**Cards:** 1 to 4 in each area, left to right in the order the user meets them. Number them through the whole diagram.
+- Take each card from the brief's "Done looks like", its decisions or its scenarios, or from the page as it is today. Mark a card with no source "Assumption", or leave it out. Never add one to join two others up.
+- 12 cards at most. Beyond that, merge cards in the same area.
+- Show unchanged cards only where they are needed to follow the journey.
+- End on what the user came to do, even when it happens outside the service, such as "Pastes them into FAME".
+- What goes wrong, or another way in, is a card in the area where it happens, titled with the condition: "If nothing is ticked". 2 at most, from the scenarios.
 
-**Colour by class**, with these exact `classDef` lines, the GOV.UK tag colours. Apply them with `class F1,F5 new`. The class word in every label means colour is never the only signal.
+Each area is an outer `subgraph` holding one inner `subgraph` with `direction TB` and the cards. The inner group is what lays the cards out in a row:
 
 ```
-classDef new fill:#dbd5e9,stroke:#3d2375,color:#3d2375,stroke-width:2px
-classDef extend fill:#fff7bf,stroke:#594d00,color:#594d00,stroke-width:2px
-classDef reuse fill:#cce2d8,stroke:#005a30,color:#005a30,stroke-width:2px
-classDef context fill:#e5e6e7,stroke:#282d30,color:#282d30,stroke-dasharray:4 3
+flowchart TB
+  subgraph A1["<b>FINDING WORK</b>"]
+    subgraph A1i[" "]
+      direction TB
+      S1["..."]
+      S2["..."]
+    end
+  end
 ```
 
-**Legend:** one line under each diagram: "Purple: New. Yellow: Extend existing. Green: Reuse as is. Grey, dashed: other pages that share a part." For micro, add: "An arrow points from what comes first to what needs it."
+**Card label:** four parts, as on the capability map.
+1. In bold, the number and a short title, 5 words or fewer: `<b>2. Ticks the applications</b>`.
+2. After `<br>`: what the user does or sees, in plain words, 12 words or fewer, with no line breaks of your own (Mermaid wraps it).
+3. After `<br>`: the status tag in capitals, inside `<small>`: `<small>CHANGED</small>`.
+4. After `<hr>`: the components the card uses, one per line with `<br>` between.
+   - Mark each component for itself, not for the feature: `Checkboxes · Extend`.
+     - **Reuse:** a library or the prototype already has it, and it is used as it is, even inside a new feature. A GOV.UK Button, Textarea or Inset text is Reuse.
+     - **Extend:** an existing one needs a change.
+     - **New:** nothing exists.
+   - Use the name its library gives it: the GOV.UK Design System, MoJ Frontend or the waste regulator components docs. For example "Error summary", "Sub navigation" or "Notification banner".
+   - Name a part no library has in plain words, such as "Copy button · New".
+   - Take them from the rows that make the card. List at most 4, then add "and 2 more".
+   - A card with no component of its own, such as one outside the service, has no `<hr>` part.
 
-The diagrams and the Stack rank table must agree: the same IDs and classes, and in "Build order" the same layers.
+`S2["<b>2. Ticks the applications</b><br>Ticks the ones to check by hand<br><small>CHANGED</small><hr>Checkboxes · Extend<br>Error summary · Reuse"]`
+
+A label describes what the user does or sees. It never proposes wording for the screen. Use a heading, label or column name only when the user has already given it, verbatim. Never use F-IDs, file paths, macro names or values. Never put `"`, `(`, `)`, `[` or `]` in a label or a `subgraph` title. The only HTML is `<b>`, `<br>`, `<small>` and `<hr>`.
+
+**Status tag,** compared with the page today. This is not the row's class: a page built from "Reuse as is" parts is still NEW to the user. The components show the class.
+- **NEW:** the user could not do or see this before.
+- **CHANGED:** the user did this before, and now it looks or works differently.
+- **NO CHANGE:** the user does this today, in the same way.
+- **OUTSIDE THE SERVICE:** done in another app or off screen.
+
+**Style:** put this line first in the block, before `flowchart TB`, so the diagram looks the same on GitHub and in `/docs`:
+
+```
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"arial","fontSize":"16px","primaryTextColor":"#0b0c0c","lineColor":"#0b0c0c","clusterBkg":"#ffffff","clusterBorder":"#b1b4b6","edgeLabelBackground":"#ffffff"},"flowchart":{"nodeSpacing":12,"rankSpacing":40,"padding":18}}}%%
+```
+
+**Colour:** copy all five `classDef` lines below into every diagram, exactly as they are: without them the cards have no colour. They use the GOV.UK palette. "No change" and "outside the service" take the capability map's colours for "in the service today" and "not in the service". Apply the classes with `class S2,S3 new`, each card in one class only. The tag in every card means colour is never the only signal. Give every area a 3px border, and hide every inner group, with one `style` line for each.
+
+```
+classDef new fill:#dbd5e9,stroke:#3d2375,color:#0b0c0c,stroke-width:2px
+classDef changed fill:#fff7bf,stroke:#594d00,color:#0b0c0c,stroke-width:2px
+classDef same fill:#d2e2f1,stroke:#1d70b8,color:#0b0c0c,stroke-width:2px
+classDef outside fill:#f3f2f1,stroke:#505a5f,color:#0b0c0c,stroke-width:2px,stroke-dasharray:6 4
+classDef person fill:#1d70b8,stroke:#1d70b8,color:#ffffff,font-weight:bold
+style A1 stroke-width:3px
+style A1i fill:none,stroke:none
+```
+
+**Legend:** one line under the diagram: "Purple: new for the user. Yellow: changed. Blue: no change. Grey, dashed: outside the service. Areas run top to bottom; cards in an area run left to right. Under the line in each card: the components it uses, and whether each is reused as is, extended or new."
+
+**Cards and features:** under the legend, list which rows make each card, by its number: "2: F4, F7". Then one line for the rows the user never sees, such as a flag, a route or a rule: "Behind the scenes: F1, F2, F3". Every row from the table appears once in this list.
 
 ## Output
 
@@ -174,12 +223,16 @@ Otherwise, return the following. For micro, leave out "Pages and building blocks
 - Layer 2: [...]
 - [Any open question that would remove rows, with the IDs it removes.]
 
-## Diagram
-[Micro: "What changes". Macro: "Where it sits", then "Build order". Each as its own block.]
+## The user's journey
 ```mermaid
 [The flowchart from step 5]
 ```
 [Legend line.]
+
+Cards and features:
+- 1: [F-IDs]
+- [...]
+- Behind the scenes: [F-IDs]
 
 ## Pages and building blocks
 [Macro only.]
@@ -225,4 +278,4 @@ The Feature cell has no code names or values. They go in "Reuse or extend from".
 - [Each file read and each place searched, with what it gave: the sibling, the files and macros cited, the need IDs found, or "nothing for this". A source you could not find is listed as not found.]
 ````
 
-A full report is not finished if it has no "Sources read", has no diagram, has a diagram node that is not in the table, has a row with no "Depends on" entry, or has a Reuse or Extend row with no file or macro cited.
+A full report is not finished if it has no "Sources read", has no user journey, has a NEW or CHANGED card that no row makes, has an F-ID, file path or code name inside the diagram, leaves a row out of "Cards and features", has a row with no "Depends on" entry, or has a Reuse or Extend row with no file or macro cited.
