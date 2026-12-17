@@ -22,6 +22,8 @@ router.use(require('./lib/page-content').middleware);
 // Edit the words on a v4 page itself, on this computer only (app/lib/words-edit.js)
 router.use(require('./lib/words-edit').middleware);
 require('./lib/words-edit').routes(router);
+// The home page feature flag grid: old URL switches and the copy link (app/lib/v4/feature-flags.js)
+router.use(require('./lib/v4/feature-flags').middleware);
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
@@ -796,7 +798,7 @@ const DOCS_SECTIONS = [
     slug: 'cdp-migration',
     title: 'Across journeys',
     description: 'Audits and design thinking for the regulator journeys as they move to CDP — registration, packaging data, approved and delegated people, manage your account, organisation details, and manage organisation and their approved person.',
-    key: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'cdp-production-error-and-empty-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'case-management-alignment', 'v4-against-production-code']
+    key: ['cdp-option-2-1-requirements-log', 'live-regulator-service-requirements', 'live-service-v4-gap-analysis', 'error-states', 'cdp-production-error-and-empty-states', 'regulator-journeys', 'case-status-changes', 'regulator-index-layout-design-options', 'list-filters', 'wide-tables-design-options', 'outcome-tabs-analysis', 'resubmissions-display', 'case-management-alignment', 'v4-against-production-code', 'feature-flag-grid-design-options']
   },
   {
     slug: 'cdp-registration',

@@ -132,7 +132,7 @@ const NOT_WORDS_KEYS = new Set(['classes', 'href', 'name', 'id', 'idPrefix', 'va
 const notWordsKey = k => NOT_WORDS_KEYS.has(k) || /(Classes|Href|Url|Id|Name|Key|Value|Attributes)$/.test(k)
 const WORDS_KEY = /text|html|label|hint|caption|legend|title|heading|message|summary|placeholder|prefix|suffix/i
 // A path or format handed to a function or filter: pageContent("v4/…"), date("D MMMM YYYY").
-const NOT_WORDS_ARGS = new Set(['pageContent', 'date', 'replace', 'split', 'startsWith', 'endsWith', 'indexOf', 'includes'])
+const NOT_WORDS_ARGS = new Set(['pageContent', 'date', 'replace', 'split', 'startsWith', 'endsWith', 'indexOf', 'includes', 'ffOn'])
 // Ids the templates pass about: tab, filter and sort names, flag values.
 const ID_TOKENS = new Set(['mine', 'unassigned', 'unallocated', 'team', 'completed', 'own', 'met', 'none', 'all', 'true', 'false', 'ascending', 'descending', 'button', 'zzz'])
 // Attributes a person reads or hears (value only on an input button).

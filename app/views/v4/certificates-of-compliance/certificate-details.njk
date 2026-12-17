@@ -200,7 +200,7 @@
        current one), and not when the Activity section (flag
        a21-previous-submissions) replaces it further down (user, 17 Nov 2026). #}
     {# A stable iteration reads no feature flags (ignoreFlags, from its route) #}
-    {% set _submissionHistoryOn = data['a21-previous-submissions'] == 'on' and not ignoreFlags %}
+    {% set _submissionHistoryOn = ffOn('history', 'csoc') and not ignoreFlags %}
     {% if not _submissionHistoryOn and cert.reviewStatus != 'Cancelled' and not snapshot %}
       <hr class="govuk-section-break govuk-section-break--l">
 

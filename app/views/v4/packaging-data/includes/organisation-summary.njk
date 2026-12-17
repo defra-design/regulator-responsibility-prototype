@@ -1,6 +1,6 @@
 {# The organisation summary under the H1, on packaging data details and its
    Submission history page. Expects `submission` and `historyUrl`; set
-   hidePowerBi to leave out the links. Flag a21-previous-submissions on:
+   hidePowerBi to leave out the links. Grid row Historical submissions on:
    Submission history and Power BI rows; off: the Packaging data row. #}
 {% set _words = pageContent("v4/packaging-data/includes/organisation-summary") -%}
 {% set orgSummaryRows = [
@@ -26,7 +26,7 @@
   {% set _ = orgSummaryRows.push({ key: { text: _words.areaFlag.area }, value: { text: area } }) %}
 {% endif %}
 {% if not hidePowerBi %}
-  {% if data['a21-previous-submissions'] == 'on' %}
+  {% if ffOn('historical-submissions', 'packaging-data') %}
     {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">{{ _words.historyFlag.link }}</a>{% endset %}
     {% set _ = orgSummaryRows.push({
       key: { text: _words.historyFlag.rowName },

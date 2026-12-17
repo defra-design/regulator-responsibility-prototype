@@ -7,7 +7,7 @@
 # ── START feature flag: Use tree view to display re-submissions and previous submissions ──
 # Feature flag only: every word in this file shows only when "Use tree view
 # to display re-submissions and previous submissions" is ticked in the home
-# page's feature flags (a21-resubmission-view, or ?resubmissions=tree).
+# page's feature flag grid (tree view row, or ?resubmissions=tree).
 section: "Feature flag only: Use tree view to display re-submissions and previous submissions"
 # Under the organisation name of a re-submission
 marker:

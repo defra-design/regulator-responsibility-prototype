@@ -1,0 +1,20 @@
+{
+  "_about": "The home page feature flag grid (briefs/2026-12-15-feature-flag-grid.md). One entry per row: the workflows it is built on, and the old URL switch it maps from. Read by app/lib/v4/feature-flags.js. Every cell is off unless ticked.",
+  "workflows": [
+    { "id": "csoc", "label": "CSoC" },
+    { "id": "registration", "label": "Registration" },
+    { "id": "packaging-data", "label": "Packaging data" },
+    { "id": "approved-persons", "label": "Approved people" }
+  ],
+  "rows": [
+    { "id": "assign-others", "label": "Assign to others", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
+    { "id": "team-workload", "label": "Team workload", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
+    { "id": "area-filter", "label": "Filtering submissions by area", "hint": "Admin user only.", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-area-filter", "on": "on", "off": "off" } },
+    { "id": "history", "label": "Application or submission history", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
+    { "id": "historical-submissions", "label": "Historical submissions", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
+    { "id": "tree-view", "label": "Use tree view to display re-submissions and previous submissions", "workflows": ["registration", "packaging-data"], "from": { "key": "resubmissions", "on": "tree", "off": "column" } },
+    { "id": "cancelled-tab", "label": "Re-introduce the cancelled tab for CSoC", "hint": "Admin user only.", "workflows": ["csoc"], "from": { "key": "a21-cancelled-tab", "on": "on", "off": "off" } },
+    { "id": "transfer", "label": "Transfer to a regulator", "workflows": ["approved-persons"], "from": { "key": "a21-transfer", "on": "on", "off": "off" } },
+    { "id": "auto-accept", "label": "Auto accept applications verified at Companies House", "hint": "Verified applications are accepted with no caseworker named.", "workflows": ["approved-persons"], "from": { "key": "a21-auto-accept", "on": "on", "off": "off" } }
+  ]
+}

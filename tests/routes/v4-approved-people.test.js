@@ -19,7 +19,7 @@ test('a delegated person waits while the organisation\'s approved person is pend
 })
 
 // Auto-accept is iteration 2, behind a flag (brief 2026-12-16-approved-people-auto-accept-flag).
-const flagOn = () => ({ session: { data: { 'a21-auto-accept': 'on' } } })
+const flagOn = () => ({ session: { data: { 'ff-auto-accept-approved-persons': 'on' } } })
 
 test('with the auto-accept flag on, only verified new approved people are auto-approved, and no person is named as the decider', () => {
   const auto = loadRequests(flagOn()).filter(r => r.autoApproved)
@@ -66,7 +66,7 @@ test('the organisation page reads every application, so the cap never splits an 
 })
 
 test('a person removed after being accepted shows Removed in the status column', () => {
-  const req = { session: { data: { 'a21org-removed-person-ids': ['app-9218'], 'a21-auto-accept': 'on' } } }
+  const req = { session: { data: { 'a21org-removed-person-ids': ['app-9218'], 'ff-auto-accept-approved-persons': 'on' } } }
   const after = loadRequests(req, true)
   const removed = after.find(r => r.id === 'app-9218')
   expect(removed.displayStatus).toBe('Removed')

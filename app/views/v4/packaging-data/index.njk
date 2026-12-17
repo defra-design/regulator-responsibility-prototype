@@ -191,7 +191,7 @@
 
       {% include "v4/includes/allocation/panel-above-tabs.njk" %}
 
-      <form method="post" action="{{ allocActionBase }}/assign-to-basic-user" novalidate>
+      <form method="post" action="{{ allocActionBase }}/{{ 'assign-to-me' if selfAssignOnly else 'assign-to-basic-user' }}" novalidate>
         <input type="hidden" name="producer-type" value="{{ producerType }}">
 
       {% if a21.isAdmin %}

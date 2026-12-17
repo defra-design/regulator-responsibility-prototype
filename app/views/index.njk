@@ -464,67 +464,73 @@
                     {% endfor %}
                   {% endfor %}
 
-                  {# v4 prototype feature flags, held in the session
-                     (brief 2026-11-11-v4-list-pages-1280-width). POST
-                     /v4/feature-flags writes the keys the URL toggles use. #}
+                  {# v4 prototype feature flags: a grid of a feature per row and a
+                     workflow per column, each tick its own session key
+                     (briefs/2026-12-15-feature-flag-grid.md,
+                     app/lib/v4/feature-flags.js). POST /v4/feature-flags saves
+                     every cell. #}
                   {% if option.featureFlags %}
+                    {% set _grid = featureFlagGrid %}
                     <form method="post" action="/v4/feature-flags" novalidate class="index__feature-flags" id="feature-flags-form">
+                      <div class="moj-scrollable-pane" role="region" tabindex="0">
+                        <table class="govuk-table">
+                          <caption class="govuk-table__caption govuk-table__caption--s">
+                            Feature flags
+                            <div class="govuk-hint govuk-!-margin-top-2 govuk-!-margin-bottom-0">Prototype only. Select all that apply.</div>
+                          </caption>
+                          <thead class="govuk-table__head">
+                            <tr class="govuk-table__row">
+                              <th scope="col" class="govuk-table__header">Feature</th>
+                              {% for wf in _grid.workflows %}
+                                <th scope="col" class="govuk-table__header">{{ wf.label }}</th>
+                              {% endfor %}
+                            </tr>
+                          </thead>
+                          <tbody class="govuk-table__body">
+                            {% for row in _grid.rows %}
+                              <tr class="govuk-table__row">
+                                <th scope="row" class="govuk-table__header govuk-!-font-weight-regular">
+                                  {{ row.label }}
+                                  {% if row.hint %}<div class="govuk-hint govuk-!-margin-bottom-0">{{ row.hint }}</div>{% endif %}
+                                </th>
+                                {% for cell in row.cells %}
+                                  {% if cell %}
+                                    <td class="govuk-table__cell">
+                                      {{ govukCheckboxes({
+                                        name: cell.name,
+                                        classes: "govuk-checkboxes--small",
+                                        formGroup: { classes: "govuk-!-margin-bottom-0" },
+                                        items: [{
+                                          value: "on",
+                                          html: '<span class="govuk-visually-hidden">' + row.label + ' for ' + cell.workflow + '</span>',
+                                          checked: cell.checked
+                                        }]
+                                      }) }}
+                                    </td>
+                                  {% else %}
+                                    <td class="govuk-table__cell govuk-hint govuk-!-margin-bottom-0">Not applicable</td>
+                                  {% endif %}
+                                {% endfor %}
+                              </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
                       {{ govukCheckboxes({
-                        name: "feature-flags",
+                        name: "a21-page-width",
                         classes: "govuk-checkboxes--small",
-                        fieldset: {
-                          legend: {
-                            text: "Feature flags",
-                            classes: "govuk-fieldset__legend--s"
-                          }
-                        },
-                        hint: {
-                          text: "Prototype only. Select all that apply."
-                        },
-                        items: [
-                          {
-                            value: "page-width",
-                            text: "Increase max width to 1280x",
-                            hint: { text: "When off, every page is 960 pixels wide." },
-                            checked: data['a21-page-width'] == 'wide'
-                          },
-                          {
-                            value: "previous-submissions",
-                            text: "Use tree view to display re-submissions and previous submissions",
-                            hint: { text: "Registration and packaging data lists. Replaces the Submission type column." },
-                            checked: data['a21-resubmission-view'] == 'tree'
-                          },
-                          {
-                            value: "cancelled-tab",
-                            text: "Re-introduce the cancelled tab for CSoC",
-                            hint: { text: "Admin user only. Completed becomes Accepted." },
-                            checked: data['a21-cancelled-tab'] == 'on'
-                          },
-                          {
-                            value: "previous-submissions-details",
-                            text: "Showing previous submissions on the current submission",
-                            checked: data['a21-previous-submissions'] == 'on'
-                          },
-                          {
-                            value: "area-filter",
-                            text: "Filtering submissions by area",
-                            hint: { text: "Admin user only. Adds an Area filter and column to registration and packaging data lists." },
-                            checked: data['a21-area-filter'] == 'on'
-                          },
-                          {
-                            value: "transfer",
-                            text: "Transfer to a regulator",
-                            checked: data['a21-transfer'] == 'on'
-                          },
-                          {
-                            value: "auto-accept",
-                            text: "Auto accept applications verified at Companies House",
-                            hint: { text: "Verified applications are accepted with no caseworker named." },
-                            checked: data['a21-auto-accept'] == 'on'
-                          }
-                        ]
+                        items: [{
+                          value: "wide",
+                          text: "Increase max width to 1280x",
+                          hint: { text: "When off, every page is 960 pixels wide." },
+                          checked: _grid.pageWidthWide
+                        }]
                       }) }}
-                      {{ govukButton({ text: "Save feature flags", classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+                      <div class="govuk-button-group govuk-!-margin-bottom-0">
+                        {{ govukButton({ text: "Save feature flags", classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+                        {# Shown by the script below: without JavaScript there is no copy #}
+                        {{ govukButton({ text: "Copy link", type: "button", classes: "govuk-button--secondary govuk-!-margin-bottom-0", attributes: { id: "feature-flags-copy", hidden: "" } }) }}
+                      </div>
                     </form>
                     {# Saving posts in the background and says so here, so the
                        page stays where it is. Without JavaScript the form
@@ -1070,23 +1076,51 @@
     });
 
     // Feature flags: save without leaving the page, then a toast at the top.
+    // Copy link: a home page address carrying every tick, on or off, and the
+    // page width, so another browser opens with the same grid.
     (function () {
       var form = document.getElementById('feature-flags-form');
       var toast = document.querySelector('.index__toast');
       if (!form || !toast || !window.fetch) return;
       var timer;
+      function show (text, link) {
+        toast.innerHTML = link ? '' : '<span aria-hidden="true">✓</span> ';
+        toast.appendChild(document.createTextNode(text));
+        clearTimeout(timer);
+        if (link) {
+          var a = document.createElement('a');
+          a.className = 'govuk-link';
+          a.href = a.textContent = link;
+          toast.appendChild(document.createTextNode(' '));
+          toast.appendChild(a);
+          return;
+        }
+        timer = setTimeout(function () {
+          toast.innerHTML = '';
+        }, 4000);
+      }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
           .then(function (res) {
             if (!res.ok) throw new Error(res.status);
-            toast.innerHTML = '<span aria-hidden="true">✓</span> Feature flags updated';
-            clearTimeout(timer);
-            timer = setTimeout(function () {
-              toast.innerHTML = '';
-            }, 4000);
+            show('Feature flags updated');
           })
           .catch(function () { form.submit(); });
+      });
+      var copy = document.getElementById('feature-flags-copy');
+      if (!copy) return;
+      copy.hidden = false;
+      copy.addEventListener('click', function () {
+        var params = new URLSearchParams({ tab: 'caseworking', section: 'cdp-migration' });
+        form.querySelectorAll('input[type="checkbox"][name^="ff-"]').forEach(function (box) {
+          params.append(box.name, box.checked ? 'on' : 'off');
+        });
+        var width = form.querySelector('input[name="a21-page-width"]');
+        params.append('a21-page-width', width && width.checked ? 'wide' : 'standard');
+        var url = location.origin + '/?' + params.toString();
+        var copied = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject();
+        copied.then(function () { show('Link copied'); }, function () { show('Copy this link:', url); });
       });
     })();
   </script>

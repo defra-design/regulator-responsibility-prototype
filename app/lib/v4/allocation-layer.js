@@ -51,6 +51,7 @@ var navigation = require('../navigation')
 // load(), so they carry no edit marks; words a page shows straight away with
 // pageContent().
 var pageContent = require('../page-content')
+var featureFlags = require('./feature-flags')
 
 var TEAM = 'compliance-schemes'
 var PERSONA_KEY = 'a21-persona'
@@ -296,6 +297,17 @@ function createAllocation (config) {
   }
 
   var subNavParam = config.subNavParam || null
+
+  // A grid cell for this workflow is off. Only a section on the home page
+  // grid (config.grid) has cells; any other keeps everything on, as do the
+  // explorations served from these routes (/v4/explorations/<area>/…), which
+  // stay as they were.
+  function gridded (req) {
+    return !!config.grid && (req.originalUrl || '').indexOf('/explorations/') === -1
+  }
+  function gridOff (req, row) {
+    return gridded(req) && !featureFlags.isOn(req.session.data, row, config.key)
+  }
 
   // The workflow shape the shared allocation screens read.
   var wf = {
@@ -660,9 +672,13 @@ function createAllocation (config) {
     var held = byHolder(rows.filter(function (r) { return isActive(r) || (!keepDone && !!r.allocatedTo) }), user.id)
     var mine = held.mine
 
+    // grid: Team workload and assign to others follow this workflow's cells
+    // on the home page grid (briefs/2026-12-15-feature-flag-grid.md).
+    var selfAssignOnly = gridOff(req, 'assign-others')
     var locals = {
       allocWf: wf,
-      futureView: futureView(req),
+      futureView: gridded(req) ? !gridOff(req, 'team-workload') : futureView(req),
+      selfAssignOnly: selfAssignOnly,
       allocListUrl: listUrl(subNavValue),
       allocActionBase: config.urlBase,
       currentUserId: user.id,
@@ -696,7 +712,7 @@ function createAllocation (config) {
         caseworkerAllocations: people,
         myAllocation: me,
         workloadTotals: totals,
-        showDistributeButton: true,
+        showDistributeButton: !selfAssignOnly,
         distributeHref: config.urlBase + '/distribute-settings' + (subNavParam ? '?' + subNavParam + '=' + encodeURIComponent(subNavValue) : ''),
         assignCountBase: config.urlBase + '/assign-count'
       })
@@ -790,6 +806,10 @@ function createAllocation (config) {
         var paths = ['/assign-to-basic-user', '/unassign', '/assign-to-me', '/assign-count', '/distribute-settings', '/distribute-review']
         var hit = paths.some(function (p) { return req.path === p || req.path.indexOf(p + '/') === 0 })
         if (hit && !isAdmin(req)) return res.redirect(listUrl(lane(req.body && req.body[subNavParam])))
+        // Assign to others off on the grid: its addresses go back to the list (S14)
+        var others = ['/assign-to-basic-user', '/assign-count', '/distribute-settings', '/distribute-review']
+        var toOthers = others.some(function (p) { return req.path === p || req.path.indexOf(p + '/') === 0 })
+        if (toOthers && gridOff(req, 'assign-others')) return res.redirect(listUrl(lane((req.body && req.body[subNavParam]) || req.query[subNavParam])))
         next()
       })
     }

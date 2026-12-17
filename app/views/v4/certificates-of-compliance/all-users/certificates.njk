@@ -32,7 +32,7 @@
      The allocation panel — To assign, Assigned, the Assign button and Team
      workload — is the future option, shown with ?view=future. #}
   {% if futureView %}
-    {% set showDistributeButton = true %}
+    {% set showDistributeButton = not selfAssignOnly %}
     {% set allocationPanelInclude = "v4/includes/allocation/panel.njk" %}
   {% endif %}
   {# Feature flag: the route sets cancellationsTab only when the Cancelled tab is on. #}

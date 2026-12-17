@@ -72,7 +72,7 @@
           {% for col in wf.workloadColumns %}
             <th scope="col" class="govuk-table__header govuk-table__header--numeric">{{ col.label }}</th>
           {% endfor %}
-          {% if wf.workloadRowAction %}
+          {% if wf.workloadRowAction and not selfAssignOnly %}
             <th scope="col" class="govuk-table__header">{{ _words.columns.action }}</th>
           {% endif %}
         </tr>
@@ -84,7 +84,7 @@
             {% for col in wf.workloadColumns %}
               <td class="govuk-table__cell govuk-table__cell--numeric">{{ cw[col.key] | numComma }}</td>
             {% endfor %}
-            {% if wf.workloadRowAction %}
+            {% if wf.workloadRowAction and not selfAssignOnly %}
               <td class="govuk-table__cell">
                 {# Someone outside this producer type's team holds some of its
                    cases, but can't be assigned more from here. #}
@@ -100,7 +100,7 @@
           {% for col in wf.workloadColumns %}
             <td class="govuk-table__cell govuk-table__cell--numeric">{{ myAllocation[col.key] | numComma }}</td>
           {% endfor %}
-          {% if wf.workloadRowAction %}
+          {% if wf.workloadRowAction and not selfAssignOnly %}
             <td class="govuk-table__cell"></td>
           {% endif %}
         </tr>
@@ -109,7 +109,7 @@
           {% for col in wf.workloadColumns %}
             <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ workloadTotals[col.key] | numComma }}</td>
           {% endfor %}
-          {% if wf.workloadRowAction %}
+          {% if wf.workloadRowAction and not selfAssignOnly %}
             <td class="govuk-table__cell"></td>
           {% endif %}
         </tr>

@@ -7,7 +7,7 @@ const checks = require('../../app/data/v4-companies-house-checks.json').new
 
 const heldIds = Object.keys(checks).filter(id => checks[id].pendingWhenAutoAcceptOff)
 const session = (data) => ({ session: { data: Object.assign({ currentUser: { id: 'u1', name: 'Test Person' } }, data) } })
-const on = (data) => session(Object.assign({ 'a21-auto-accept': 'on' }, data))
+const on = (data) => session(Object.assign({ 'ff-auto-accept-approved-persons': 'on' }, data))
 const newRows = req => loadRequests(req, false, 'new')
 const byId = (rows, id) => rows.find(r => r.id === id)
 // A person's decision this session, as the accept page stores it.
