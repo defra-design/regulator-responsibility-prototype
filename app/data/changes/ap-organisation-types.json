@@ -1,0 +1,38 @@
+{
+  "slug": "ap-organisation-types",
+  "title": "Use the producer service's 9 organisation types on approved person applications",
+  "type": "change",
+  "categories": ["data", "content", "logic"],
+  "date": "2026-12-17",
+  "why": "The organisation types in the data did not match the types a producer selects on the \"Select your organisation type\" page. Most organisations said \"Companies House company\", which is not one of the 9 types.\n\n**What changed**\n\n- Companies House company is now UK limited company. Organisations with an OC number are Limited liability partnership. Organisations with an FC or BR number are Overseas organisation registered with Companies House.\n- Sole trader is now Sole trader or individual.\n- Overseas company is now Overseas organisation established in the UK.\n- Joint venture, mutual society and the co-operative society are now Other.\n- Harbourside Packaging Joint Venture is now a Charity, so one pending application shows that type.\n- The Companies House number shows only for UK limited company, Limited liability partnership, Limited partnership and Overseas organisation registered with Companies House. All other types show \"Not applicable\".\n\n**Not changed**\n\n- No organisation is a Limited partnership yet. Limited liability partnership and Overseas organisation registered with Companies House are only on accepted applications.\n- The v3 application details pages read the same data, so they show the new types too.",
+  "milestones": ["cdp-migration-option-2-1"],
+  "pages": [
+    { "label": "Approved person applications list", "url": "/v4/approved-persons/index" },
+    { "label": "Organisation page, Charity", "url": "/v4/manage-organisation/organisation-details?id=900185&view=new" },
+    { "label": "Organisation page, UK limited company", "url": "/v4/manage-organisation/organisation-details?id=900186&view=new" },
+    { "label": "v3 application details", "url": "/v3/cdp-migration/approved-persons/application-details?id=del-9120" }
+  ],
+  "wide": true,
+  "beforeAfter": [
+    {
+      "label": "Applications list: the Organisation type column uses the 9 types",
+      "before": "changes/ap-organisation-types/before--applications-list.png",
+      "after": "changes/ap-organisation-types/after--applications-list.png"
+    },
+    {
+      "label": "Organisation page: Joint venture is now Charity, with no Companies House number",
+      "before": "changes/ap-organisation-types/before--organisation-page-charity.png",
+      "after": "changes/ap-organisation-types/after--organisation-page-charity.png"
+    },
+    {
+      "label": "Organisation page: Companies House company is now UK limited company, with its number",
+      "before": "changes/ap-organisation-types/before--organisation-page-uk-limited-company.png",
+      "after": "changes/ap-organisation-types/after--organisation-page-uk-limited-company.png"
+    },
+    {
+      "label": "v3 application details: the same data, so the new type shows",
+      "before": "changes/ap-organisation-types/before--v3-application-details.png",
+      "after": "changes/ap-organisation-types/after--v3-application-details.png"
+    }
+  ]
+}
