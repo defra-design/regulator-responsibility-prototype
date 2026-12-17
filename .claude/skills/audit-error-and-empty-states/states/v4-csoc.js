@@ -133,7 +133,6 @@ add('to-action-empty', async (p) => {
   await go(p, list('basic', 'compliance-scheme', 'to-action')); return emptyIn(p, 'You have no submissions to action.')
 })
 add('completed-empty', async (p) => { await go(p, list('admin', 'compliance-scheme', 'completed')); return emptyIn(p, 'No completed submissions.') })
-add('accepted-empty', async (p) => { await go(p, list('admin', 'compliance-scheme', 'accepted', '&a21-cancelled-tab=on')); return emptyIn(p, 'No accepted submissions.') })
 add('search-no-results', async (p) => {
   await go(p, list('admin', 'direct-producer', 'unassigned'))
   await p.locator('input[name="mvp-coc-search"]').fill('zzzz'); await p.locator('.moj-search__button').first().click()
@@ -146,7 +145,6 @@ add('distribute-nothing-to-distribute', async (p) => {
 add('distribute-review-nothing', async (p) => { await go(p, `${B}/distribute-review?producer-type=compliance-scheme`); const t = textIn(p, 'Nothing to assign yet'); return { hl: [t], text: t } })
 add('list-cell-not-applicable', async (p) => { await go(p, list('admin', 'direct-producer', 'completed')); const t = p.locator('main td').filter({ hasText: /^\s*Not applicable\s*$/ }).first(); return { hl: [t], text: t } })
 add('list-cell-no-data', async (p) => { await go(p, list('admin', 'direct-producer', 'unassigned')); const t = p.locator('main td').filter({ hasText: /^\s*No data\s*$/ }).first(); return { hl: [t], text: t } })
-add('cancelled-table-no-data', async (p) => { await go(p, list('admin', 'direct-producer', 'cancelled', '&a21-cancelled-tab=on')); const t = p.locator('main td').filter({ hasText: /^\s*No data\s*$/ }).first(); return { hl: [t], text: t } })
 const details = (persona, org) => `${B}/${persona}-user/certificate-details?${/=/.test(org) ? org : 'orgId=' + org}`
 add('details-no-history', async (p) => { await go(p, details('admin', '106635')); const t = textIn(p, 'No previous submissions'); return { hl: [t], text: t } })
 add('details-company-no-data', async (p) => { await go(p, details('admin', '106635')); const row = p.locator('main .govuk-summary-list__row').filter({ hasText: 'Company number' }).first(); return { hl: [row], text: row.locator('dd').first() } })
