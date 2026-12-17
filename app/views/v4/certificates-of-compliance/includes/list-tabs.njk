@@ -45,8 +45,7 @@
                        named include, which reads extraTabActiveTab for the
                        tab the page opens on and is responsible for its own
                        govuk-tabs__panel markup, including hiding itself
-                       when it is not that tab. Certificates add their
-                       Cancelled tab this way. Never on the own-work shape.
+                       when it is not that tab. Never on the own-work shape.
 
    This component knows nothing about any one process. What a process adds
    to the list — a report download, a tab of records that are not cases — it
@@ -106,7 +105,7 @@
     {# An allocation action on this tab failed: the message sits by the
        checkboxes, inside an error group, as GOV.UK does for a checkbox group.
        The error summary above the heading links to the select-all. #}
-    {% set _showError = o.assignErrorText and tab.id == o.activeTab and (tab.sections or (tab.rows and tab.rows.length > 0)) and _multiSelect %}
+    {% set _showError = o.assignErrorText and tab.id == o.activeTab and tab.rows and tab.rows.length > 0 and _multiSelect %}
     {% if _showError %}
       <div class="govuk-form-group govuk-form-group--error">
         <p class="govuk-error-message" id="{{ tab.id }}-selection-error">
@@ -114,91 +113,71 @@
         </p>
     {% endif %}
 
-    {# A panel holds one table, or with tab.sections several, each under its
-       own heading with its own buttons (the Assigned tab, Cancelled tab flag on). The
-       download covers the whole tab, so it comes once, above them. #}
-    {% set _blocks = tab.sections or [tab] %}
-    {% if tab.sections %}
-      {% if o.tabDownloadBase and tab.downloadable %}
-        <p class="govuk-body govuk-!-margin-bottom-4">
-          <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
-        </p>
-      {% endif %}
-    {% endif %}
-    {% for _b in _blocks %}
-      {# The Assigned to me table's buttons say what the Assigned to me tab's do #}
-      {% set _bPhrase = _phrase if not tab.sections else ((_words.selectedMine | fill({ noun: o.wf.caseNoun or _words.defaultNoun })) if _b.columnsFrom == 'mine' else (_words.selected | fill({ object: _b.buttonObject }))) %}
-      {% if tab.sections %}
-        <h2 class="govuk-heading-m{% if not loop.first %} govuk-!-margin-top-6{% endif %}">{{ _b.heading }}</h2>
-      {% endif %}
-      {% if _b.rows and _b.rows.length > 0 and _multiSelect and _actionButtonText %}
-        {# Panels that override the wrapping form action use the secondary button
-           style; the calling page can also opt the default button into secondary. #}
-        {% set _useSecondary = _panelFormAction or o.actionButtonSecondary %}
-        {% if _secondaryButtonText or _tertiaryButtonText %}
-          <div class="govuk-button-group govuk-!-margin-bottom-4">
-            {{ govukButton({
-              name: "tab",
-              value: _b.id,
-              html: namedButton(_actionButtonText, _bPhrase),
-              classes: ("govuk-button--secondary" if _useSecondary else ""),
-              attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
-            }) }}
-            {% if _tertiaryButtonText %}
-              {{ govukButton({
-                name: "tab",
-                value: _b.id,
-                html: namedButton(_tertiaryButtonText, _bPhrase),
-                classes: "govuk-button--secondary",
-                attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
-              }) }}
-            {% endif %}
-            {% if _secondaryButtonText %}
-              {{ govukButton({
-                name: "tab",
-                value: _b.id,
-                html: namedButton(_secondaryButtonText, _bPhrase),
-                classes: "govuk-button--secondary",
-                attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
-              }) }}
-            {% endif %}
-          </div>
-        {% else %}
+    {% if tab.rows and tab.rows.length > 0 and _multiSelect and _actionButtonText %}
+      {# Panels that override the wrapping form action use the secondary button
+         style; the calling page can also opt the default button into secondary. #}
+      {% set _useSecondary = _panelFormAction or o.actionButtonSecondary %}
+      {% if _secondaryButtonText or _tertiaryButtonText %}
+        <div class="govuk-button-group govuk-!-margin-bottom-4">
           {{ govukButton({
             name: "tab",
-            value: _b.id,
-            html: namedButton(_actionButtonText, _bPhrase),
-            classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
+            value: tab.id,
+            html: namedButton(_actionButtonText, _phrase),
+            classes: ("govuk-button--secondary" if _useSecondary else ""),
             attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
           }) }}
-        {% endif %}
-      {% endif %}
-
-      {% if not tab.sections %}
-        {# Sits under the assign buttons: those act on the rows the user has ticked,
-           this leaves the page with the whole tab — so it is a link, and it comes
-           after the actions. Rendered outside the has-rows guard so an empty tab
-           still offers the download; that file is the header row on its own. #}
-        {% if o.tabDownloadBase and tab.downloadable %}
-          <p class="govuk-body govuk-!-margin-bottom-4">
-            <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
-          </p>
-        {% endif %}
-      {% endif %}
-
-      {% if _b.rows and _b.rows.length > 0 %}
-        {{ cells.renderRowsTable(_b, _b.captionText, _multiSelect, o.showSelectAll,
-             _selectable, o.detailBasePath, o.currentUserId, o.wf,
-             (tab.id + '-selection-error') if _showError else '') }}
-        {# The package's pagination reads the page's `pagination`, set by the
-           route for this tab, and shows nothing for one page. #}
-        {% if _b.pagination %}
-          {% include "wrc/components/pagination/template.njk" %}
-        {% endif %}
+          {% if _tertiaryButtonText %}
+            {{ govukButton({
+              name: "tab",
+              value: tab.id,
+              html: namedButton(_tertiaryButtonText, _phrase),
+              classes: "govuk-button--secondary",
+              attributes: ({ formaction: o.tertiaryButtonFormAction } if o.tertiaryButtonFormAction else {})
+            }) }}
+          {% endif %}
+          {% if _secondaryButtonText %}
+            {{ govukButton({
+              name: "tab",
+              value: tab.id,
+              html: namedButton(_secondaryButtonText, _phrase),
+              classes: "govuk-button--secondary",
+              attributes: ({ formaction: o.secondaryButtonFormAction } if o.secondaryButtonFormAction else {})
+            }) }}
+          {% endif %}
+        </div>
       {% else %}
-        <p class="govuk-body">{{ _b.emptyText }}</p>
+        {{ govukButton({
+          name: "tab",
+          value: tab.id,
+          html: namedButton(_actionButtonText, _phrase),
+          classes: ("govuk-!-margin-bottom-4 govuk-button--secondary" if _useSecondary else "govuk-!-margin-bottom-4"),
+          attributes: ({ formaction: _panelFormAction } if _panelFormAction else {})
+        }) }}
       {% endif %}
-    {% endfor %}
+    {% endif %}
+
+    {# Sits under the assign buttons: those act on the rows the user has ticked,
+       this leaves the page with the whole tab — so it is a link, and it comes
+       after the actions. Rendered outside the has-rows guard so an empty tab
+       still offers the download; that file is the header row on its own. #}
+    {% if o.tabDownloadBase and tab.downloadable %}
+      <p class="govuk-body govuk-!-margin-bottom-4">
+        <a class="govuk-link" data-module="app-table-download" href="{{ o.tabDownloadBase }}?tab={{ tab.id }}{% if o.subNavParam %}&amp;{{ o.subNavParam }}={{ o.subNavValue }}{% endif %}">{{ _words.downloadCsv }}</a>
+      </p>
+    {% endif %}
+
+    {% if tab.rows and tab.rows.length > 0 %}
+      {{ cells.renderRowsTable(tab, tab.captionText, _multiSelect, o.showSelectAll,
+           _selectable, o.detailBasePath, o.currentUserId, o.wf,
+           (tab.id + '-selection-error') if _showError else '') }}
+      {# The package's pagination reads the page's `pagination`, set by the
+         route for this tab, and shows nothing for one page. #}
+      {% if tab.pagination %}
+        {% include "wrc/components/pagination/template.njk" %}
+      {% endif %}
+    {% else %}
+      <p class="govuk-body">{{ tab.emptyText }}</p>
+    {% endif %}
 
     {% if _showError %}
       </div>

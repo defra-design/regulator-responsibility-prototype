@@ -83,8 +83,6 @@ var VIEW = version + (opts.viewRoot || ROUTE_ROOT)
 // assign to others, no Previous years, and no home page feature flags.
 var STABLE = !!opts.stable
 var ADMIN_LIST = VIEW + (STABLE ? '/' + ADMIN : '/all-users') + '/certificates'
-// Its words are the all users list's, so a wording change reaches both (Q1).
-var ADMIN_LIST_WORDS = VIEW + '/all-users/certificates'
 var DETAILS_VIEW = VIEW + (STABLE ? '/' + ADMIN : '') + '/certificate-details'
 // The all users pages follow the case management model (brief
 // 2026-11-26-case-management-model.md, Phase 1). They pick a case by its
@@ -284,8 +282,7 @@ function heldCancelReason (req, cert) {
   return held && held.orgId === cert.orgId && CANCEL_REASON_TEMPLATES[held.reason] ? held.reason : null
 }
 
-// The list's tabs, so ?tab= can only name one that exists. Cancelled only
-// while its feature flag is on.
+// The list's tabs, so ?tab= can only name one that exists.
 var LIST_TAB_IDS = WF.tabs.map(function (t) { return t.id })
 // The search, for a list's sort and page links, so it stays on screen.
 function searchQuery (req) {
@@ -293,36 +290,8 @@ function searchQuery (req) {
   return term ? '&mvp-coc-search=' + encodeURIComponent(String(term)) : ''
 }
 
-function validTab (tab, cancelledTabOn) {
-  if (!cancelledTabOn) return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
-  // Assigned to me is merged into the team tab, so its links open that, as
-  // do its two tables' own ids.
-  if (tab === 'mine' || tab === 'team-mine' || tab === 'team-others') return 'team'
-  return LIST_TAB_IDS.indexOf(tab) !== -1 || tab === 'cancelled' ? tab : null
-}
-
-// Feature flag (?a21-cancelled-tab=on, or the home page grid's CSoC cell):
-// Completed becomes Accepted, and cancellations get their own tab with main's
-// columns. So five tabs fit at 960, Assigned to me and Assigned to others merge
-// into one Assigned tab of two tables, Assigned to me then Assigned to others,
-// each sorted as the team tab always was (brief
-// 2026-11-12-v4-certificates-tabs-wrap). Tabs keep the ids 'team' and
-// 'completed' so their columns and buttons are unchanged.
-// A function, not a constant, so the words are read when the page is built.
-function cancelledTabSpecs (words) {
-  var statusWords = pageContent.load('v4/certificates-of-compliance/includes/status-tags')
-  var panelWords = pageContent.load('v4/includes/allocation/panel')
-  return WF.tabs.filter(function (t) { return t.id !== 'mine' }).map(function (t) {
-    if (t.id === 'team') {
-      return Object.assign({}, t, { label: panelWords.assigned, summaryText: words.assignedTab.summaryText })
-    }
-    return t.id !== 'completed' ? t : Object.assign({}, t, {
-      label: statusWords.submissionStatus.Accepted,
-      summaryText: words.acceptedTab.summaryText,
-      captionText: words.acceptedTab.caption,
-      emptyText: words.acceptedTab.empty
-    })
-  })
+function validTab (tab) {
+  return LIST_TAB_IDS.indexOf(tab) !== -1 ? tab : null
 }
 
 // ============================================
@@ -1375,7 +1344,6 @@ function buildListPageData (allCerts, currentUserId, journeyBase) {
     teamTab: { data: team, count: team.length },
     mineTab: { data: mine, count: mine.length },
     completedTab: { data: completed, count: completed.length },
-    unheldCancellations: unheldCancellations,
     pendingCount: pending.length,
     acceptedCount: accepted.length,
     notSubmittedCount: notSubmitted.length,
@@ -1939,29 +1907,7 @@ function registerM3AllocationRoutes (router) {
     var assignError = req.session.data[SESSION_KEYS.ASSIGN_ERROR]
     delete req.session.data[SESSION_KEYS.ASSIGN_ERROR]
 
-    var adminWords = pageContent.load(ADMIN_LIST_WORDS)
-    var cancelledTabOn = !STABLE && featureFlags.isOn(req.session.data, 'cancelled-tab', 'csoc')
-    if (cancelledTabOn) {
-      var mineTabWords = WF.tabs.find(function (t) { return t.id === 'mine' })
-      var teamTabWords = WF.tabs.find(function (t) { return t.id === 'team' })
-      var accepted = data.completedTab.data.filter(function (r) { return r.displayStatus === 'Accepted' })
-      data.completedTab = { data: accepted, count: accepted.length }
-      // The Assigned tab's two tables, each with its own rows, buttons and sort.
-      data.teamTab = {
-        data: [],
-        count: data.mineTab.count + data.teamTab.count,
-        sections: [
-          // The normal design's Assigned to me and Assigned to others tab words (tabs-list.content.md)
-          { id: 'team-mine', heading: mineTabWords.label, columnsFrom: 'mine', emptyText: mineTabWords.emptyText, data: data.mineTab.data },
-          { id: 'team-others', heading: teamTabWords.label, buttonObject: teamTabWords.buttonObject, emptyText: teamTabWords.emptyText, data: data.teamTab.data }
-        ]
-      }
-      // Same columns as main's Cancelled tab: one row per cancellation nobody holds.
-      data.cancellationsTab = { data: data.unheldCancellations, count: data.unheldCancellations.length }
-    }
-
     var listLocals = listView.buildListLocals(LIST_WF, data, {
-      tabSpecs: cancelledTabOn ? cancelledTabSpecs(adminWords.cancelledTabFlag) : null,
       columns: WF.columnsFor(producerType),
       searchColumns: WF.searchColumnsFor(producerType),
       subNavValue: producerType,
@@ -1970,7 +1916,7 @@ function registerM3AllocationRoutes (router) {
     })
 
     // Only a tab the list has; remembered so details' back link returns to it.
-    var activeTab = validTab(req.query.tab, cancelledTabOn) || 'unassigned'
+    var activeTab = validTab(req.query.tab) || 'unassigned'
     req.session.data[SESSION_KEYS.TAB] = activeTab
     // Each tab is its own page, sorted and paged here.
     var pagination = listView.sortAndPageTab(listLocals.listTabs, activeTab, req.query,
@@ -3364,18 +3310,6 @@ function register (router) {
   }
   // The shared allocation routes: assign, unassign, assign to me and assign
   // by count under the admin user's path, bulk assign under the journey's.
-  // Assigned tab (Cancelled tab flag on): each table's Unassign acts on that table's ticked
-  // rows only, though both tables share the page's one form.
-  router.post(ROUTE_ROOT + '/' + ADMIN + '/unassign', function (req, res, next) {
-    var section = req.body.tab
-    if (section !== 'team-mine' && section !== 'team-others') return next()
-    var bag = req.session.data[SESSION_KEYS.ALLOCATIONS] || {}
-    var me = (req.session.data.currentUser || {}).id
-    req.body['selected-orgs'] = [].concat(req.body['selected-orgs'] || []).filter(function (id) {
-      return id === '_unchecked' || (section === 'team-mine' ? bag[id] === me : bag[id] && bag[id] !== me)
-    })
-    next()
-  })
   // A stable iteration assigns to self only: the routes that assign to
   // someone else are not registered, so their addresses are not found (S16).
   var ASSIGN_OTHERS = /\/(assign-to-basic-user|assign-count|distribute-settings|distribute-review)$/

@@ -227,7 +227,7 @@ reads a cell (`isOn`, and `ffOn(row, workflow)` in templates), saves the form
 (`POST /v4/feature-flags`, every cell written) and maps the old URL switches,
 which still work and set every workflow their row reaches:
 `?a21-previous-submissions=on|off` (history and historical submissions),
-`?resubmissions=tree|column` (tree view), `?a21-cancelled-tab`,
+`?resubmissions=tree|column` (tree view),
 `?a21-area-filter`, `?a21-transfer`, and `?view=future` (assign to others and
 Team workload on everywhere; `?view=first-release` changes nothing). A grid key
 in the same URL wins. Rows: assign to others (the Assign button, the people
@@ -235,7 +235,7 @@ picker, bulk assign and assign by count; off, those addresses go back to the
 list), Team workload (the panel), area filter, application or submission
 history (`activity.njk`, case notes included; approved people's Application
 history too), historical submissions (the Submission history row; its page
-still opens by URL), tree view, cancelled tab, transfer. The chosen area
+still opens by URL), tree view, transfer. The chosen area
 `a21-area` is shared by registration and packaging data and forgotten only
 when both are off. Copy link builds a home page URL with every cell and the
 page width. `a21-page-width` (`wide` puts every v4 page, chrome included, at

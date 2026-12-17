@@ -107,11 +107,8 @@ describe('case model guards (D3, D4)', () => {
 })
 
 describe('flags are ignored', () => {
-  test('the Cancelled tab flag and the future view do not reach iteration-2', async () => {
-    data['a21-cancelled-tab'] = 'on'
-    expect((await get(IT2 + '/certificates?tab=cancelled')).status).toBe(200)
+  test('the future view does not reach iteration-2', async () => {
     expect((await get(IT2 + '/certificates?view=future')).status).toBe(200)
-    expect(data['a21-cancelled-tab']).toBe('on')
   })
 })
 

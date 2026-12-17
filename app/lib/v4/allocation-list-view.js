@@ -159,21 +159,7 @@ function buildTabs (tabSpecs, columns, data, opts) {
       // Rows nobody holds have nothing to unassign.
       noUnassign: !!spec.noUnassign,
       // Rows somebody holds can only be unassigned.
-      unassignOnly: !!spec.unassignOnly,
-      // Optional: more than one table in the panel, each a { id, heading,
-      // data } of its own, sorted as the tab is. columnsFrom shows the columns
-      // another tab would (e.g. 'mine', which has no Assigned to).
-      sections: tabData.sections ? tabData.sections.map(function (sec) {
-        var secCols = columnsForTab(columns, sec.columnsFrom || spec.id)
-        return Object.assign({}, sec, {
-          count: sec.data.length,
-          rows: stampRows(sec.data, secCols, spec.sortColumn),
-          columns: secCols,
-          sortColumn: spec.sortColumn,
-          sortDir: spec.sortDir || 'ascending',
-          captionText: sec.heading
-        })
-      }) : null
+      unassignOnly: !!spec.unassignOnly
     })
   })
 
@@ -234,7 +220,7 @@ function buildListLocals (wf, data, opts) {
 // The defra-internal-frontend package's sorting and pagination (brief
 // 2026-11-23, step 3): the active tab sorted by the column the reader chose,
 // from the same sort values the browser's sortable table used, and cut to one
-// page. A tab of several tables (tab.sections) sorts each one and pages none.
+// page.
 // Sets tab.sort and tab.pagination for the template, and returns the
 // pagination: the package's pagination template reads it as a page-level
 // `pagination`, which a {% set %} inside a macro cannot provide.
@@ -249,15 +235,6 @@ function sortAndPageTab (tabs, activeTab, query, baseUrl, nameField) {
   if (!tab) return
   var nameOf = function (row) { return row[nameField || 'orgName'] }
   var defaultSort = { column: tab.sortColumn, direction: tab.sortDir === 'descending' ? 'desc' : 'asc' }
-
-  if (tab.sections) {
-    tab.sections.forEach(function (sec) {
-      var columns = sortableColumns(sec.columns, tab.id)
-      sec.rows = serverListLib.sortBy(sec.rows, query.sort, columns, nameOf)
-      sec.sort = Object.assign({}, serverListLib.parseSort(query.sort, columns) || defaultSort, { baseUrl: baseUrl })
-    })
-    return
-  }
 
   var list = serverListLib.serverList(tab.rows, query, {
     columns: sortableColumns(tab.columns, tab.id),

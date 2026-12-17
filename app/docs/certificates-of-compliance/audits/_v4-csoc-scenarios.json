@@ -10,7 +10,7 @@
     "idPrefix": "V4C-",
     "summary": [
       "Whether reviewing and deciding a certificate or statement in v4 is ready for development: search, certificate details, accept, cancel, the cancelled submission, the cancellation email, a previous year's certificate and the Excel report, for the admin user and the basic user. Allocation on the same lists is in the <a class=\"govuk-link\" href=\"/docs/certificates-of-compliance/audits/allocation-prototype-gaps-csoc\">allocation prototype gaps for CSoC</a>.",
-      "<strong>Scenarios.</strong> 72 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 69, 62 work and 7 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Five are low: the signer's label (V4C-S-013), the page title when a decision does not save (V4C-S-030), and no record shows empty materials (V4C-S-019), an empty Completed tab (V4C-S-070) or an empty flagged Accepted tab (V4C-S-071). Four scenarios are the basic user, a future release (user, 10 Dec 2026): V4C-S-055, 056, 068 and 069.",
+      "<strong>Scenarios.</strong> 71 scenarios. 3 no longer apply, because v4 shows nothing for an organisation that has not submitted (V4C-S-015, 016 and 048). Of the other 68, 62 work and 6 are gaps. None is high severity. Two are medium: the Excel report lists organisations from every nation (V4C-S-054), and a cancelled submission shows today's figures (V4C-S-044). Four are low: the signer's label (V4C-S-013), the page title when a decision does not save (V4C-S-030), and no record shows empty materials (V4C-S-019) or an empty Completed tab (V4C-S-070). Four scenarios are the basic user, a future release (user, 10 Dec 2026): V4C-S-055, 056, 068 and 069.",
       "<strong>Not checked.</strong> What happens after 31 January: v4 has no way to move past the deadline. Screen readers and accessibility: see the feature's accessibility check."
     ],
     "method": [
@@ -1199,30 +1199,6 @@
         "severity": "low",
         "gap": "No example has an empty Completed tab, so nobody can check what it looks like.",
         "suggestedFix": "Add an example with no decided submissions, or a way to open the empty tab.",
-        "source": "v4 CSoC error and empty states (In the code, not reached)"
-      }
-    },
-    {
-      "id": "V4C-S-071",
-      "journey": "Lists",
-      "situation": "The Accepted tab with nothing in it (feature flag \"Re-introduce the cancelled tab for CSoC\")",
-      "preconditions": "The feature flag \"Re-introduce the cancelled tab for CSoC\" is on.",
-      "expected": "The tab says there are no accepted submissions, with no rows.",
-      "source": "v4 CSoC error and empty states (In the code, not reached: Accepted tab)",
-      "sourceKind": "grounded",
-      "exampleUrl": "/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=completed&a21-cancelled-tab=on",
-      "lenses": [
-        "edges",
-        "state-x-page"
-      ],
-      "result": "gap",
-      "checkedUrl": "http://localhost:3000/v4/certificates-of-compliance/all-users/certificates?producer-type=compliance-scheme&tab=completed&a21-cancelled-tab=on",
-      "observed": "With the flag on, Completed becomes Accepted (compliance schemes 4) beside Cancelled. Both producer types have accepted submissions, so \"No accepted submissions.\" never shows.",
-      "gap": {
-        "type": "no-example-data",
-        "severity": "low",
-        "gap": "No example has an empty Accepted tab, so nobody can check what it looks like.",
-        "suggestedFix": "Add an example with no accepted submissions, or a way to open the empty tab.",
         "source": "v4 CSoC error and empty states (In the code, not reached)"
       }
     },
