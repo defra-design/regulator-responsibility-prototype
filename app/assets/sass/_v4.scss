@@ -2543,6 +2543,18 @@ body:has(.v4-sticky-actions) {
     -webkit-mask: $icon no-repeat center / contain;
     mask: $icon no-repeat center / contain;
   }
+
+  // Smaller in the approved people list's table (user, 17 Dec 2026): both
+  // icons at 80%, so they keep the same size as each other.
+  .govuk-table__cell .v4-verified-tick,
+  .govuk-table__cell .v4-not-verified-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .govuk-table__cell .v4-verified-tick {
+    background-size: 10px 8px;
+  }
 }
 
 // Edit the words on the page itself, on this computer only
