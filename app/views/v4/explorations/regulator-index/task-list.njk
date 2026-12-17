@@ -1,0 +1,58 @@
+{% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/regulator-index") %}
+
+{# Design option for the regulator index — not the live page.
+   Option H: the first-release links (regulator-index.njk), word for word and
+   to the same addresses, as GOV.UK task lists under option G's groups
+   (grouped.njk), with Manage your account on its own (user, 17 Dec 2026).
+   A link with a review queue shows option D's pending count as its status
+   (taskCounts, from the route shared with options D and F, so this page is
+   not auto-served); the others have no status.
+   Compared at /docs/cdp-across-journeys/design-options/regulator-index-layout-design-options #}
+
+{% block pageTitle %}
+  {{ words.pageTitle | safe }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set base = "/" + version + "" %}
+{% set groups = [
+  { title: "Data submissions", items: [
+    { task: "registration", href: a21.areas.registration + "/index", copy: words.links.registration },
+    { task: "packaging", href: a21.areas["packaging-data"] + "/index", copy: words.links.packagingData },
+    { task: "certificates", href: a21.csocBase + "/certificates" + ("?tab=pending" if a21.isAdmin else ""), copy: words.links.certificates }
+  ] },
+  { title: "People applications", items: [
+    { task: "people", href: a21.areas["approved-persons"] + "/index", copy: words.links.approvedPersons },
+    { href: base + "/current-service/applications", copy: words.links.applications },
+    { href: base + "/current-service/search", copy: words.links.organisations }
+  ] }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-visually-hidden">{{ words.heading | safe }}</h1>
+
+    {% for g in groups %}
+      <h2 class="govuk-heading-l">{{ g.title }}</h2>
+      {% set items = [] %}
+      {% for i in g.items %}
+        {% set status = { tag: { text: taskCounts[i.task] + " pending", classes: "govuk-tag--light-blue" } } if i.task else { text: "" } %}
+        {% set _ = items.push({ title: { text: i.copy.link }, hint: { text: i.copy.description }, href: i.href, status: status }) %}
+      {% endfor %}
+      {{ govukTaskList({ idPrefix: "task-list-" + loop.index, classes: "govuk-!-margin-bottom-9", items: items }) }}
+    {% endfor %}
+
+    {{ govukTaskList({ idPrefix: "task-list-account", items: [
+      { title: { text: words.links.manageAccount.link }, hint: { text: words.links.manageAccount.description }, href: base + "/manage-account/index", status: { text: "" } }
+    ] }) }}
+
+  </div>
+</div>
+{% endblock %}

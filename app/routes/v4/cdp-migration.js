@@ -2254,8 +2254,9 @@ function registerCdpMigrationRoutes (router) {
   // of each submission service's cases are pending, from the same rows and
   // shared decisions the lists use. Kept here because it reads this file's
   // loaders (briefs/2026-11-13-v4-explorations-folder.md, option A).
-  // Option F (summary) shows the same counts as tiles.
-  router.get([BASE + '/explorations/regulator-index/dashboard', BASE + '/explorations/regulator-index/summary'], function (req, res) {
+  // Option F (summary) shows the same counts as tiles, option H (task-list)
+  // as task list statuses.
+  router.get([BASE + '/explorations/regulator-index/dashboard', BASE + '/explorations/regulator-index/summary', BASE + '/explorations/regulator-index/task-list'], function (req, res) {
     var layout = req.path.split('/').pop()
     function pending (rows, field) {
       return rows.filter(function (r) { return r[field] === 'Pending' }).length
