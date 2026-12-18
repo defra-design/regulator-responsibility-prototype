@@ -346,17 +346,12 @@
               { summaryText: "CSoC", links: [
                 { text: "Iteration 2", href: "/v4/certificates-of-compliance/iteration-2/certificates" }
               ] },
-              { summaryText: "Registration", links: [] },
               { summaryText: "Approved people", links: [
                 { text: "Iteration 1", href: "/v4/approved-persons/iteration/1" },
                 { text: "Iteration 2", href: "/v4/approved-persons/iteration/2" }
               ] }
             ],
-            linkGroups: [
-              { heading: "First release", links: [
-                { text: "Open prototype", href: "/v4/regulator-index?persona=all-users&view=first-release" }
-              ] }
-            ],
+            prototypeLink: { text: "Open prototype", href: "/v4/regulator-index?persona=all-users&view=first-release" },
             variants: [
               { text: "Regulator index: search and MoJ cards", href: "/v4/explorations/regulator-index/search-cards?persona=admin-user", hint: "A search for a producer, then the services as cards grouped by section" },
               { text: "Regulator index: service links", href: "/v4/explorations/regulator-index/service-list?persona=admin-user", hint: "Services three to a row, from the Digital Prison Services home page" },
@@ -456,18 +451,27 @@
                     }) }}
                   {% endfor %}
 
-                  {# Links grouped by release: Option 2.1 delivers the admin
-                     user first, then both personas in a later iteration. #}
-                  {% for group in option.linkGroups %}
-                    <h5 class="govuk-heading-s govuk-!-margin-top-4 govuk-!-margin-bottom-2">{{ group.heading }}</h5>
-                    {% for link in group.links %}
-                      {{ govukButton({
-                        text: link.text,
-                        href: link.href,
-                        classes: "govuk-!-margin-bottom-2"
+                  {# Stable versions for build: one details per journey, its
+                     iterations inside (briefs/2026-12-14-stable-iterations.md) #}
+                  {% if option.stableVersions %}
+                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Stable versions for build</h5>
+                    {% for journey in option.stableVersions %}
+                      {% set journeyHtml %}
+                        {% if journey.links.length %}
+                          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
+                            {% for item in journey.links %}
+                              <li><a href="{{ item.href }}" class="govuk-link">{{ item.text }}</a></li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      {% endset %}
+                      {{ govukDetails({
+                        summaryText: journey.summaryText,
+                        html: journeyHtml,
+                        classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
                       }) }}
                     {% endfor %}
-                  {% endfor %}
+                  {% endif %}
 
                   {# v4 prototype feature flags: a grid of a feature per row and a
                      workflow per column, each tick its own session key
@@ -534,6 +538,7 @@
                       }) }}
                       <div class="govuk-button-group govuk-!-margin-bottom-0">
                         {{ govukButton({ text: "Save feature flags", classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+                        {{ govukButton({ text: option.prototypeLink.text, href: option.prototypeLink.href, classes: "govuk-!-margin-bottom-0" }) }}
                         {# Shown by the script below: without JavaScript there is no copy #}
                         {{ govukButton({ text: "Copy link", type: "button", classes: "govuk-button--secondary govuk-!-margin-bottom-0", attributes: { id: "feature-flags-copy", hidden: "" } }) }}
                       </div>
@@ -542,29 +547,6 @@
                        page stays where it is. Without JavaScript the form
                        posts as normal. #}
                     <div class="index__toast" role="status" aria-live="polite"></div>
-                  {% endif %}
-
-                  {# Stable versions for build: one details per journey, its
-                     iterations inside (briefs/2026-12-14-stable-iterations.md) #}
-                  {% if option.stableVersions %}
-                    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-                    <h5 class="govuk-heading-s govuk-!-margin-bottom-2">Stable versions for build</h5>
-                    {% for journey in option.stableVersions %}
-                      {% set journeyHtml %}
-                        {% if journey.links.length %}
-                          <ul class="govuk-list govuk-list--spaced govuk-!-margin-bottom-0">
-                            {% for item in journey.links %}
-                              <li><a href="{{ item.href }}" class="govuk-link">{{ item.text }}</a></li>
-                            {% endfor %}
-                          </ul>
-                        {% endif %}
-                      {% endset %}
-                      {{ govukDetails({
-                        summaryText: journey.summaryText,
-                        html: journeyHtml,
-                        classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
-                      }) }}
-                    {% endfor %}
                   {% endif %}
 
                   {% set _contexts = option.contexts or ([option.context] if option.context else []) %}
