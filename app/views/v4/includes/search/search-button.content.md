@@ -1,7 +1,7 @@
 ---
-# Words on the icon search button of a v4 search box built by hand
-# (search-button.njk), such as the people search on the allocation pages.
+# The word on the search button of a v4 search box built by hand: the icon
+# button (search-button.njk) and the people search on the allocation pages.
 section: Search button
-# Read out by screen readers only: the button shows a magnifying glass
+# On the icon button, read out by screen readers only
 search: Search
 ---

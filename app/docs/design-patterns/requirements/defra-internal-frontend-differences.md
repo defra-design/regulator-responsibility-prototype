@@ -110,7 +110,7 @@ One page lost something: `/v3/branding/regulator-index-gds` uses GOV.UK chrome w
 | Button | A text button, "Search" | v4 used MoJ's icon button | v4 shows a text button |
 | Input attributes | No param for them | `spellcheck="false"` and `autocomplete="off"` | Both are lost on the four searches |
 | Form method | Always GET | One v4 search posts | `v4/explorations/regulator-index/dashboard.njk` is not converted |
-| Filtering without a form | Always renders a form | One v4 search filters a list on the page | `v4/includes/allocation/people-search.njk` is not converted |
+| Filtering without a form | Always renders a form | One v4 search filters a list on the page | `v4/includes/allocation/people-search.njk` is not converted, but is built to look the same (18 Dec 2026) |
 | Hidden fields | A `hiddenFields` object. A field with no value is skipped | Hand-written hidden inputs | Works. A field name that is only known at run time cannot be passed, so the shared search names its two possible fields |
 | Wrapper | Its own `div` with the class `v3-search-panel` | `v4-search-panel` in v4 | The v4 pages have both. Neither class has styles |
 | Label | Always bold | One search has a regular weight label | No change on the four converted searches |

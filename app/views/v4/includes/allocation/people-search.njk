@@ -5,7 +5,10 @@
    so it never posts, and Enter filters rather than submitting the form.
    Search or Enter with nothing typed shows an inline error and the error
    summary above the H1 (added to the page's own summary if it has one),
-   cleared by typing.
+   cleared by typing. Looks and reads like the organisation search on the
+   lists (wrcSearch, list-search.njk): text button, result count and Clear
+   search, from the same words. Not wrcSearch itself, which renders its own
+   form: this one sits inside the page's form.
 
    Hidden until its script runs, so without JavaScript the full A-Z list
    shows. A hidden person's count still posts, and a checked radio stays
@@ -16,6 +19,8 @@
                         item. Its name is its first label or cell.
      peopleSearchLabel  the search label, in the page's own word for people.
    ============================================================ #}{% set _words = pageContent("v4/includes/allocation/people-search") %}
+{% set _listSearchWords = pageContent("v4/certificates-of-compliance/includes/list-search") %}
+{% set _listMessageWords = pageContent("v4/includes/allocation/list-messages") %}
 {{ govukErrorSummary({
   titleText: _words.errorSummaryTitle,
   errorList: [{ text: _words.errorMessage, href: "#people-search-input" }],
@@ -23,9 +28,12 @@
 }) }}
 <div class="v4-people-search govuk-!-margin-bottom-6" data-people-search="{{ peopleSearchItems }}" hidden>
   <div class="moj-search">
-    {% set searchButtonType = "button" %}
-    {% set searchButtonAttributes = { "data-people-search-button": "" } %}
-    {% set _peopleSearchButton %}{% include "v4/includes/search/search-button.njk" %}{% endset %}
+    {% set _peopleSearchButton %}{{ govukButton({
+      text: pageContent("v4/includes/search/search-button").search,
+      type: "button",
+      classes: "moj-search__button govuk-!-margin-bottom-0 govuk-!-margin-left-2",
+      attributes: { "data-people-search-button": "" }
+    }) }}{% endset %}
     {{ govukInput({
       inputWrapper: { classes: "moj-search__input-wrapper" },
       formGroup: {
@@ -46,9 +54,13 @@
       }
     }) }}
   </div>
+  {# Only the count is live, so Clear search is not read out on every letter. #}
+  <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+    <span aria-live="polite" aria-atomic="true" data-people-search-count></span>
+    <a href="#people-search-input" class="govuk-link govuk-!-margin-left-2" data-people-search-clear hidden>{{ _listSearchWords.clearSearch }}</a>
+  </p>
   <div aria-live="polite">
-    <p class="govuk-body govuk-!-margin-top-4 govuk-!-margin-bottom-0" data-people-search-empty hidden>{{ _words.noMatch }}</p>
-    <p class="govuk-visually-hidden" data-people-search-count></p>
+    <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0" data-people-search-empty hidden>{{ _words.noMatch }}</p>
   </div>
 </div>
 <script>
@@ -59,6 +71,7 @@
     var input = root.querySelector('#people-search-input')
     var empty = root.querySelector('[data-people-search-empty]')
     var count = root.querySelector('[data-people-search-count]')
+    var clear = root.querySelector('[data-people-search-clear]')
     var error = root.querySelector('[data-people-search-error]')
     var group = root.querySelector('.govuk-form-group')
     // GOV.UK puts the message between the label and the input; beforeInput
@@ -92,14 +105,22 @@
       var shown = 0
       items.forEach(function (item, i) {
         var checked = item.querySelector('input:checked')
-        var match = !q || names[i].indexOf(q) !== -1 || !!checked
+        var match = !q || names[i].indexOf(q) !== -1
         // style.display, not hidden: a radio item's display: flex would win.
-        item.style.display = match ? '' : 'none'
+        item.style.display = match || checked ? '' : 'none'
         if (match) shown++
       })
       empty.hidden = shown > 0
-      // The live region reads how many match, as the list narrows.
-      count.textContent = q && shown ? {{ _words.matchCount | dump | safe }}.replace('{n}', shown) : ''
+      clear.hidden = !q
+      count.innerHTML = q ? {{ _listSearchWords.resultsFor | dump | safe }}
+        .replace('{count}', shown)
+        .replace('{s}', shown === 1 ? '' : {{ _listMessageWords.plural | dump | safe }})
+        .replace('{term}', function () { return escapeHtml(input.value.trim()) }) : ''
+    }
+    function escapeHtml (s) {
+      var el = document.createElement('span')
+      el.textContent = s
+      return el.innerHTML
     }
     // Search with nothing typed: the GOV.UK inline error, until they type.
     function showError (on) {
@@ -124,5 +145,14 @@
       if (e.key === 'Enter') { e.preventDefault(); search() }
     })
     root.querySelector('[data-people-search-button]').addEventListener('click', search)
+    // Clears in place: a reload would lose the counts already typed. Focus
+    // moves first, because filter() hides the link.
+    clear.addEventListener('click', function (e) {
+      e.preventDefault()
+      input.value = ''
+      input.focus()
+      showError(false)
+      filter()
+    })
   })
 </script>
