@@ -66,6 +66,23 @@ block that `iteration-2/certificate-details.njk` empties, or it reaches
 Iteration 2. Test: `tests/routes/v4-csoc-iteration-2.test.js`.
 Brief: `briefs/2026-12-14-stable-iterations.md`.
 
+**Iteration links (18 Dec 2026).** Approved people's Iteration 1 and 2 have no
+folder: each is a link, `/v4/approved-persons/iteration/<1|2>`, that clears this
+session's approved people work (the shared application decisions included), sets
+the Approved people column of the feature flag grid and opens the regulator
+index as all users. Add one as a line in `iterations` in
+`app/data/v4-feature-flags.json` and a link in `stableVersions` in
+`app/views/index.njk`; a new workflow also needs its own clean start route.
+
+**Application history (18 Dec 2026).** Historical submissions on for approved
+people adds a row to the organisation page, linking to
+`/v4/manage-organisation/application-history?id=…`: the people who can act for
+the organisation now, then every application, newest first. An organisation has
+a second approved person application only with that cell on: Morgan & Rees
+(900188, rejected then a new one) and Hartley & Shaw (900190, accepted, removed,
+then a new one), from `laterApplication` in `app/data/enrolments.json`. Off,
+both have one, as before. Brief: `briefs/2026-12-18-iteration-links.md`.
+
 ## What v4 owns, and what it shares with v3
 
 v4 runs without any v3 route, template, style or allocation code. Editing

@@ -140,3 +140,57 @@ test('rejections and removals in the data carry who, when and a fixed reason', (
     expect(r.person.removal.reason).toBeTruthy()
   })
 })
+
+// Application history (briefs/2026-12-18-iteration-links.md)
+describe('application history', () => {
+  const { applicationRowsFor, activePeople, peopleFor } = require('../../app/routes/v4/cdp-migration')
+  const req = (data = {}) => ({ session: { data: { 'ff-historical-submissions-approved-persons': 'on', ...data } } })
+  const off = () => ({ session: { data: {} } })
+  const MORGAN = '900188'
+  const HARTLEY = '900190'
+  const statuses = (r, org) => applicationRowsFor(r, org).map(x => [x.person.name, x.displayStatus])
+  const onTab = (r, org) => peopleFor(org, r).approved.map(p => p.name)
+
+  test('with the flag off, the example organisations have one application, as before (S28)', () => {
+    expect(statuses(off(), MORGAN)).toEqual([['Owen Rees', 'Rejected']])
+    expect(statuses(off(), HARTLEY)).toEqual([['Joanna Hartley', 'Accepted']])
+    expect(onTab(off(), HARTLEY)).toEqual(['Joanna Hartley'])
+    expect(loadRequests(off(), true).some(r => ['app-9512', 'app-9513'].includes(r.id))).toBe(false)
+  })
+
+  test('rejected then a new one: both on the history, newest first; only the new one on the tab; the rejected one still in the lists (S24)', () => {
+    expect(statuses(req(), MORGAN)).toEqual([['Gwen Morgan', 'Pending'], ['Owen Rees', 'Rejected']])
+    const owen = applicationRowsFor(req(), MORGAN)[1]
+    expect([owen.actionedBy, owen.decidedOn, !!owen.person.actionReason]).toEqual(['James Cooper', '29 October 2026 at 11:52', true])
+    expect(onTab(req(), MORGAN)).toEqual(['Gwen Morgan'])
+    const list = loadRequests(req(), false, 'new').filter(r => r.submissionId === MORGAN).map(r => r.applicationStatus).sort()
+    expect(list).toEqual(['Pending', 'Rejected'])
+  })
+
+  test('accepted, removed, then a new one: Removed, and nobody active until the new one is accepted (S23)', () => {
+    expect(statuses(req(), HARTLEY)).toEqual([['Peter Shaw', 'Pending'], ['Joanna Hartley', 'Removed']])
+    expect(activePeople(applicationRowsFor(req(), HARTLEY), req(), HARTLEY)).toEqual([])
+    const accepted = req({ 'application-status-overrides': { 'app-9513': { status: 'Accepted', actionedBy: 'Sarah Sheridan', stamp: 'today' } } })
+    expect(activePeople(applicationRowsFor(accepted, HARTLEY), accepted, HARTLEY).map(r => r.person.name)).toEqual(['Peter Shaw'])
+  })
+
+  test('an approved person removed from the data leaves no active people; the approved person comes before delegated people (S22)', () => {
+    expect(activePeople(applicationRowsFor(req(), '900101'), req(), '900101')).toEqual([])
+    const withBoth = [...new Set(loadRequests(req(), true).map(r => r.submissionId))]
+      .map(org => activePeople(applicationRowsFor(req(), org), req(), org).map(r => r.person.type))
+      .filter(types => types.includes('Approved person') && types.includes('Delegated person'))
+    expect(withBoth.length).toBeGreaterThan(0)
+    withBoth.forEach(types => expect(types[0]).toBe('Approved person'))
+  })
+
+  test('a pending delegated person stays on the history once the approved person was rejected, and out of the lists (S22)', () => {
+    expect(applicationRowsFor(req(), '000133').some(r => r.id === 'del-8248')).toBe(true)
+    expect(loadRequests(req(), true).some(r => r.id === 'del-8248')).toBe(false)
+  })
+
+  test('auto accepted names nobody (S25)', () => {
+    const row = applicationRowsFor(req({ 'ff-auto-accept-approved-persons': 'on' }), loadRequests(null).find(r => r.id === 'app-9273').submissionId)
+      .find(r => r.id === 'app-9273')
+    expect([row.displayStatus, row.actionedBy, row.decidedOn]).toEqual(['Auto accepted', null, row.applicationDate])
+  })
+})

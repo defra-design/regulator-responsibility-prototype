@@ -1,0 +1,106 @@
+{# ============================================================
+   Application history — the people who can act for an organisation now, then
+   every approved person and delegated person application it has made. Opened
+   in a new tab from the organisation page's row (grid row Historical
+   submissions). Brief: briefs/2026-12-18-iteration-links.md
+
+   Inputs (from the route):
+     organisation     the organisations.json record
+     activePeople     rows of applicationRows, the approved person first
+     applicationRows  loadRequests rows, newest first, with applicationTime
+                      and decidedOn
+     backHref         the organisation page, in the view it was opened from
+   ============================================================ #}
+
+{% extends "layouts/" + version + ".njk" %}
+{% set words = pageContent("v4/manage-organisation/application-history") %}
+{% set orgWords = pageContent("v4/manage-organisation/organisation-details") %}
+
+{% block pageTitle %}
+  {{ words.pageTitle }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkText = orgWords.back %}
+  {% set backLinkHref = backHref %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{# A value, or why there is none: No data while the application is pending,
+   Not applicable once it never will have one. #}
+{% macro cell(value, pending, words, orgWords) -%}
+  {% if value %}{{ value }}{% else %}<span class="app-empty-state">{{ words.noData if pending else orgWords.notApplicable }}</span>{% endif %}
+{%- endmacro %}
+
+{% block content %}
+  {{ wrcHeading({ text: words.heading, caption: organisation.orgName }) }}
+
+  <h2 class="govuk-heading-m">{{ words.active.heading }}</h2>
+  {% if activePeople.length %}
+    {% set activeRows = [] %}
+    {% for row in activePeople %}
+      {% set _ = activeRows.push([
+        { text: row.person.name },
+        { text: row.person.type },
+        { text: row.person.role or orgWords.notProvided },
+        { html: govukTag({ text: row.displayStatus, classes: row.displayStatusClass }) }
+      ]) %}
+    {% endfor %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        caption: words.active.caption,
+        captionClasses: "govuk-visually-hidden",
+        firstCellIsHeader: true,
+        head: [
+          { text: orgWords.person.rows.name },
+          { text: words.active.personType },
+          { text: orgWords.person.rows.companyRole },
+          { text: orgWords.person.rows.status }
+        ],
+        rows: activeRows
+      }) }}
+    </div>
+  {% else %}
+    <p class="govuk-body">{{ words.active.empty }}</p>
+  {% endif %}
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-6">{{ words.applications.heading }}</h2>
+  {% if applicationRows.length %}
+    {% set historyRows = [] %}
+    {% for row in applicationRows %}
+      {% set isPending = row.displayStatus == "Pending" %}
+      {% set submittedOn = row.applicationDate | displayDate %}
+      {% set _ = historyRows.push([
+        { text: row.person.name },
+        { text: row.person.role or orgWords.notProvided },
+        { text: row.person.type },
+        { text: orgWords.summary.dateAt | fill({ date: submittedOn, time: row.applicationTime }) if row.applicationTime else submittedOn },
+        { html: govukTag({ text: row.displayStatus, classes: row.displayStatusClass }) },
+        { html: cell(row.actionedBy, isPending, words, orgWords) },
+        { html: cell(submittedOn if row.autoApproved else row.decidedOn, isPending, words, orgWords) },
+        { html: cell(row.person.actionReason, isPending, words, orgWords) }
+      ]) %}
+    {% endfor %}
+    <div class="moj-scrollable-pane" role="region" tabindex="0">
+      {{ govukTable({
+        caption: words.applications.caption,
+        captionClasses: "govuk-visually-hidden",
+        firstCellIsHeader: true,
+        head: [
+          { text: orgWords.person.rows.name },
+          { text: orgWords.person.rows.companyRole },
+          { text: orgWords.person.rows.applicationType },
+          { text: orgWords.summary.rows.submittedOn },
+          { text: orgWords.person.rows.status },
+          { text: words.applications.decidedBy },
+          { text: words.applications.decidedOn },
+          { text: orgWords.person.rows.rejectionReason }
+        ],
+        rows: historyRows
+      }) }}
+    </div>
+  {% else %}
+    <p class="govuk-body"><span class="app-empty-state">{{ words.noData }}</span></p>
+  {% endif %}
+{% endblock %}

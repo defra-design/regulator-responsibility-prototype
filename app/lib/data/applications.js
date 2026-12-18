@@ -17,6 +17,19 @@ var allSubmissions = require('./current-shape').submissions
 // 2026). v4 reads them; v3 is kept as a record, so it does not.
 var enrolments = require('../../data/enrolments.json').enrolments
 
+// The enrolments, with each laterApplication (a second approved person, after
+// the first was rejected or removed) added to its people when asked. Only
+// v4's Historical submissions flag asks (briefs/2026-12-18-iteration-links.md, S28).
+function enrolmentRecords (withLater) {
+  if (!withLater) return enrolments
+  return enrolments.map(function (record) {
+    var later = record.laterApplication
+    if (!later) return record
+    var first = record.persons.map(function (p) { return later.removal ? Object.assign({}, p, { removal: later.removal }) : p })
+    return Object.assign({}, record, { persons: first.concat(later.person) })
+  })
+}
+
 var APPLICATION_TYPE_LABELS = ['Approved person', 'Delegated person']
 
 // Records in the order applicants are read: live first, then cancelled.
@@ -46,13 +59,14 @@ function recentPending (person, today) {
 // excludeOrg(orgId) drops an organisation's records (for example one
 // transferred to another regulator this session). options.withEnrolments
 // adds the enrolment-only organisations' people after them;
+// options.withLater adds their later applications (enrolmentRecords);
 // options.recentPending moves pending applications into the last 28 days.
 function getApplicants (excludeOrg, options) {
   var seen = {}
   var out = []
   var today = new Date()
   var records = orderedRecords()
-  if (options && options.withEnrolments) records = records.concat(enrolments)
+  if (options && options.withEnrolments) records = records.concat(enrolmentRecords(options.withLater))
   records.forEach(function (record) {
     if (excludeOrg && excludeOrg(record.orgId)) return
     ;(record.persons || []).forEach(function (person) {
@@ -70,7 +84,7 @@ function getApplicants (excludeOrg, options) {
 function findApplicationRecord (personId) {
   if (!personId) return null
   var match = null
-  allSubmissions.concat(enrolments).forEach(function (record) {
+  allSubmissions.concat(enrolmentRecords(true)).forEach(function (record) {
     var holds = (record.persons || []).some(function (p) { return p.id === personId })
     if (!holds) return
     if (!match || (match.registrationStatus === 'Cancelled' && record.registrationStatus !== 'Cancelled')) {
@@ -86,5 +100,6 @@ module.exports = {
   getApplicants: getApplicants,
   recentPending: recentPending,
   enrolments: enrolments,
+  enrolmentRecords: enrolmentRecords,
   findApplicationRecord: findApplicationRecord
 }

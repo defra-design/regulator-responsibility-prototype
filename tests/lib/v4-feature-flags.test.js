@@ -52,3 +52,29 @@ test('the grid marks unbuilt cells as null', () => {
   const transfer = g.rows.find(r => r.label === 'Transfer to a regulator')
   expect(transfer.cells.map(c => c && c.checked)).toEqual([null, null, null, true])
 })
+
+// Iteration links (briefs/2026-12-18-iteration-links.md)
+describe('iteration links', () => {
+  const column = data => ff.FLAGS.rows.filter(r => r.workflows.includes('approved-persons') && ff.isOn(data, r.id, 'approved-persons')).map(r => r.id).sort()
+
+  test('Iteration 2 then Iteration 1 sets exactly each iteration, and leaves the other columns (S1, S8–S10)', () => {
+    const data = { 'ff-tree-view-registration': 'on', 'ff-team-workload-approved-persons': 'on', 'a21-page-width': 'wide', 'a21-area': 'Thames' }
+    expect(ff.applyIteration(data, 'approved-persons', '2')).toBe(true)
+    expect(column(data)).toEqual(['assign-others', 'auto-accept', 'historical-submissions', 'history', 'transfer'])
+    expect(ff.applyIteration(data, 'approved-persons', '1')).toBe(true)
+    expect(column(data)).toEqual(['assign-others', 'history'])
+    expect(data['ff-transfer-approved-persons']).toBe('off')
+    expect(data).toMatchObject({ 'ff-tree-view-registration': 'on', 'a21-page-width': 'wide', 'a21-area': 'Thames' })
+    expect(Object.keys(data).filter(k => /^ff-/.test(k) && !/-approved-persons$/.test(k))).toEqual(['ff-tree-view-registration'])
+  })
+
+  test('an unknown iteration changes nothing', () => {
+    const data = {}
+    expect(ff.applyIteration(data, 'approved-persons', '9')).toBe(false)
+    expect(data).toEqual({})
+  })
+
+  test('every row an iteration turns on is built on its workflow (S13)', () => {
+    ff.FLAGS.iterations.forEach(i => i.on.forEach(row => expect([row, ff.available(row, i.workflow)]).toEqual([row, true])))
+  })
+})

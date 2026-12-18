@@ -31,7 +31,8 @@ notProvided: Not provided
 # The Companies House number row, when there is none
 notAvailable: Not available
 # The Companies House number row on the new applications view, for an
-# organisation that is not a Companies House company
+# organisation that is not a Companies House company. Also the application
+# history page's cells that will never have a value
 notApplicable: Not applicable
 # The heading of the history section, in place of activity.content.md's.
 # Read by app/routes/v4/cdp-migration.js
@@ -162,4 +163,16 @@ autoAcceptFlag:
   # The status, when the system accepted the application
   autoAccepted: Auto accepted
 # ── END feature flag: Auto accept applications verified at Companies House ──
+
+# ── START feature flag: Historical submissions ──
+# Feature flag only: these words show only when "Historical submissions" is
+# ticked for approved people in the home page's feature flags
+# (ff-historical-submissions-approved-persons).
+historyFlag:
+  section: "Feature flag only: Historical submissions"
+  # The last row of the organisation summary
+  rowName: "[Row name]"
+  # Opens the application history page in a new tab
+  link: "[Link text]"
+# ── END feature flag: Historical submissions ──
 ---

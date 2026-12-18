@@ -37,6 +37,7 @@
   canNominate   — show the nominate link
   detailsBase   — "/v4/approved-persons", for accept, reject and transfer
   nominatedName, acceptedPerson, rejectedPerson — one-time banner subjects
+  historyUrl    — the application history page, for this organisation
   newOnly       — page 1's view (?view=new): no tabs (the approved person
                   panel only), no Remove, no nominating and no
                   removed or nominated banner, as those are on the current
@@ -226,6 +227,10 @@
       {% endif %}
     {% endif %}
 
+    {# Grid row Historical submissions: a link to every application the
+       organisation has made, in both views. #}
+    {% set historyLinkHtml %}<a class="govuk-link govuk-link--no-visited-state" href="{{ historyUrl }}" target="_blank" rel="noreferrer noopener">{{ words.historyFlag.link }}</a>{% endset %}
+
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         {{ govukSummaryList({
@@ -252,6 +257,10 @@
             },
             applicationRows[0] or false,
             applicationRows[1] or false
+            , {
+              key: { text: words.historyFlag.rowName },
+              value: { html: historyLinkHtml }
+            } if ffOn('historical-submissions', 'approved-persons') else false
           ]
         }) }}
       </div>

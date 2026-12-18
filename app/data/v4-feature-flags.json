@@ -1,5 +1,5 @@
 {
-  "_about": "The home page feature flag grid (briefs/2026-12-15-feature-flag-grid.md). One entry per row: the workflows it is built on, and the old URL switch it maps from. Read by app/lib/v4/feature-flags.js. Every cell is off unless ticked.",
+  "_about": "The home page feature flag grid (briefs/2026-12-15-feature-flag-grid.md). One entry per row: the workflows it is built on, and the old URL switch it maps from. Read by app/lib/v4/feature-flags.js. Every cell is off unless ticked. iterations: home page links that set one workflow's whole column (briefs/2026-12-18-iteration-links.md): the rows in on are ticked, its other rows are not.",
   "workflows": [
     { "id": "csoc", "label": "CSoC" },
     { "id": "registration", "label": "Registration" },
@@ -13,7 +13,11 @@
     { "id": "team-workload", "group": "Allocation", "label": "Team workload", "hint": "Shows how many cases each caseworker has.", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "view", "on": "future" } },
     { "id": "area-filter", "group": "Allocation", "label": "Filtering submissions by area", "hint": "Adds an Area filter and column to registration and packaging data lists.", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-area-filter", "on": "on", "off": "off" } },
     { "id": "history", "label": "Case notes", "hint": "Shows the case history and lets users add notes.", "workflows": ["csoc", "registration", "packaging-data", "approved-persons"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
-    { "id": "historical-submissions", "label": "Historical submissions", "hint": "Adds a link on the submission details page to the organisation’s earlier submissions.", "workflows": ["registration", "packaging-data"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
+    { "id": "historical-submissions", "label": "Historical submissions", "hint": "Adds a link on the submission details page to the organisation’s earlier submissions.", "workflows": ["registration", "packaging-data", "approved-persons"], "from": { "key": "a21-previous-submissions", "on": "on", "off": "off" } },
     { "id": "tree-view", "label": "Use tree view to display re-submissions and previous submissions", "hint": "Shows earlier submissions under the latest one, in place of a Submission type column.", "workflows": ["registration", "packaging-data"], "from": { "key": "resubmissions", "on": "tree", "off": "column" } }
+  ],
+  "iterations": [
+    { "workflow": "approved-persons", "id": "1", "on": ["history", "assign-others"] },
+    { "workflow": "approved-persons", "id": "2", "on": ["history", "assign-others", "historical-submissions", "auto-accept", "transfer"] }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "_comment": "Organisations that have enrolled but not submitted anything yet, in the shape of a submissions.json record (orgId, orgName, organisationType, companiesHouseNumber, registeredNation, persons) so the people loaders read them the same way. Each holds only its first approved person, pending, accepted by a person or rejected. Made up (user, 3 Dec 2026); the organisations are in organisations.json. v4 reads them; v3 does not (app/lib/data/applications.js, withEnrolments).",
+  "_comment": "Organisations that have enrolled but not submitted anything yet, in the shape of a submissions.json record (orgId, orgName, organisationType, companiesHouseNumber, registeredNation, persons) so the people loaders read them the same way. Each holds only its first approved person, pending, accepted by a person or rejected. Made up (user, 3 Dec 2026); the organisations are in organisations.json. v4 reads them; v3 does not (app/lib/data/applications.js, withEnrolments). laterApplication: a second approved person, after the first was rejected or removed (removal is the first person's); read only with v4's Historical submissions flag on for approved people (brief 2026-12-18-iteration-links, S28).",
   "enrolments": [
     {
       "orgId": "900181",
@@ -187,7 +187,21 @@
             "reason": "We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role."
           }
         }
-      ]
+      ],
+      "laterApplication": {
+        "person": {
+          "id": "app-9512",
+          "name": "Gwen Morgan",
+          "type": "Approved person",
+          "role": "Partner",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900192",
+          "email": "gwen@morganandrees.co.uk",
+          "applicationDate": "23 Nov 2026",
+          "applicationTime": "10:26",
+          "applicationStatus": "Pending"
+        }
+      }
     },
     {
       "orgId": "900189",
@@ -241,7 +255,27 @@
             "time": "10:37"
           }
         }
-      ]
+      ],
+      "laterApplication": {
+        "removal": {
+          "by": "Priya Patel",
+          "date": "18 November 2026",
+          "time": "14:09",
+          "reason": "We are unable to approve the nominated Approved Person because they are not the correct authority for the organisation to fulfil this role."
+        },
+        "person": {
+          "id": "app-9513",
+          "name": "Peter Shaw",
+          "type": "Approved person",
+          "role": "Partner",
+          "employeeOfOrganisation": "Yes",
+          "telephone": "07700 900193",
+          "email": "peter@hartleyandshaw.co.uk",
+          "applicationDate": "24 Nov 2026",
+          "applicationTime": "15:48",
+          "applicationStatus": "Pending"
+        }
+      }
     },
     {
       "orgId": "900191",

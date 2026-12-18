@@ -52,6 +52,16 @@ function save (data, body) {
   forgetAreaIfOff(data)
 }
 
+// An iteration link: every cell of one workflow's column on or off, the other
+// columns untouched (briefs/2026-12-18-iteration-links.md). False when there
+// is no such iteration.
+function applyIteration (data, workflow, id) {
+  var iteration = FLAGS.iterations.filter(function (i) { return i.workflow === workflow && i.id === id })[0]
+  if (!iteration) return false
+  eachCell(function (r, wf, k) { if (wf === workflow) data[k] = iteration.on.indexOf(r.id) !== -1 ? 'on' : 'off' })
+  return true
+}
+
 // What the home page grid draws: each row's cells in workflow order, null
 // where the feature is not built.
 function grid (data) {
@@ -82,4 +92,4 @@ function middleware (req, res, next) {
   next()
 }
 
-module.exports = { key: key, isOn: isOn, available: available, applyQuery: applyQuery, save: save, grid: grid, middleware: middleware, FLAGS: FLAGS }
+module.exports = { key: key, isOn: isOn, available: available, applyQuery: applyQuery, save: save, applyIteration: applyIteration, grid: grid, middleware: middleware, FLAGS: FLAGS }
